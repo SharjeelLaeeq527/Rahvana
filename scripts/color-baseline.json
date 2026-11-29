@@ -104,7 +104,7 @@
   "app/api/wallet/transactions/statement": 12,
   "app/book-consultation": 2,
   "app/components": 87,
-  "app/components/auth": 74,
+  "app/components/auth": 63,
   "app/components/candidate": 45,
   "app/components/case-health": 65,
   "app/components/Contact": 9,
