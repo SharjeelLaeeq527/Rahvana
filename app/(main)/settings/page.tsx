@@ -30,6 +30,7 @@ import { MFACodeModal } from "@/app/components/shared/MFACodeModal";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { validateStrongPassword } from "@/lib/security/password";
 import SurveyModal from "@/app/components/SurveyModal";
+import { SecuritySessionsPanel } from "@/app/components/settings/SecuritySessionsPanel";
 
 export default function SettingsPage() {
   const { t } = useLanguage();
@@ -55,7 +56,7 @@ export default function SettingsPage() {
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [deleteAccountModalOpen, setDeleteAccountModalOpen] = useState(false);
-  const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
+  // const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -291,12 +292,65 @@ export default function SettingsPage() {
           aria-hidden="true"
         >
           {/* Security Perimeter Rings */}
-          <circle cx="580" cy="520" r="370" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="16 12" opacity="0.6" />
-          <circle cx="580" cy="520" r="290" fill="none" stroke="currentColor" strokeWidth="2.5" opacity="0.45" />
-          <circle cx="580" cy="520" r="210" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="8 8" opacity="0.5" />
-          <line x1="580" y1="120" x2="580" y2="155" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.6" />
-          <line x1="970" y1="520" x2="935" y2="520" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.6" />
-          <line x1="190" y1="520" x2="225" y2="520" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.6" />
+          <circle
+            cx="580"
+            cy="520"
+            r="370"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeDasharray="16 12"
+            opacity="0.6"
+          />
+          <circle
+            cx="580"
+            cy="520"
+            r="290"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            opacity="0.45"
+          />
+          <circle
+            cx="580"
+            cy="520"
+            r="210"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeDasharray="8 8"
+            opacity="0.5"
+          />
+          <line
+            x1="580"
+            y1="120"
+            x2="580"
+            y2="155"
+            stroke="currentColor"
+            strokeWidth="7"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+          <line
+            x1="970"
+            y1="520"
+            x2="935"
+            y2="520"
+            stroke="currentColor"
+            strokeWidth="7"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+          <line
+            x1="190"
+            y1="520"
+            x2="225"
+            y2="520"
+            stroke="currentColor"
+            strokeWidth="7"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
 
           {/* Security Shield Crest Aura */}
           <path
@@ -323,7 +377,15 @@ export default function SettingsPage() {
           {/* Verified Security Badge */}
           <g transform="translate(210, 610)" opacity="0.7">
             <circle cx="36" cy="36" r="32" fill="none" stroke="currentColor" strokeWidth="5" />
-            <circle cx="36" cy="36" r="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 6" />
+            <circle
+              cx="36"
+              cy="36"
+              r="22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+            />
             <polyline
               points="24,36 32,44 48,26"
               fill="none"
@@ -368,7 +430,7 @@ export default function SettingsPage() {
           <div className="absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-primary/5 blur-[130px]" />
         </div>
 
-        <div className="site-main-px relative z-20 pt-6 sm:pt-8 pb-24 mx-auto max-w-[1100px] space-y-6">
+        <div className="site-main-px relative z-20 mx-auto max-w-[1100px] space-y-6 pt-6 pb-24 sm:pt-8">
           {/* TOP SUMMARY CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Signed In As */}
@@ -431,7 +493,7 @@ export default function SettingsPage() {
             <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm divide-y divide-border">
               {/* Two-Factor Authentication (2FA) */}
               <div className="p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       <ShieldCheck className="h-5 w-5" />
@@ -457,7 +519,7 @@ export default function SettingsPage() {
                     </div>
                   </div>
 
-                  <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0">
+                  <div className="flex shrink-0 items-center justify-between gap-2 pt-2 sm:flex-col sm:items-end sm:justify-center sm:pt-0">
                     <Switch
                       id="two-factor"
                       checked={!!profile?.mfa_enabled}
@@ -516,7 +578,10 @@ export default function SettingsPage() {
                               type={showCurrentPassword ? "text" : "password"}
                               value={passwordForm.currentPassword}
                               onChange={(e) =>
-                                setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))
+                                setPasswordForm((prev) => ({
+                                  ...prev,
+                                  currentPassword: e.target.value,
+                                }))
                               }
                               placeholder="Enter current password"
                               autoComplete="current-password"
@@ -529,13 +594,17 @@ export default function SettingsPage() {
                               className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground transition-colors"
                               aria-label={showCurrentPassword ? "Hide password" : "Show password"}
                             >
-                              {showCurrentPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                              {showCurrentPassword ? (
+                                <Eye className="h-4 w-4" />
+                              ) : (
+                                <EyeOff className="h-4 w-4" />
+                              )}
                             </button>
                           </div>
                         </div>
 
                         {/* New Password & Confirm Password */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div className="space-y-1.5">
                             <Label htmlFor="new-password" className="text-xs font-bold text-foreground">
                               New Password
@@ -546,7 +615,10 @@ export default function SettingsPage() {
                                 type={showNewPassword ? "text" : "password"}
                                 value={passwordForm.newPassword}
                                 onChange={(e) =>
-                                  setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))
+                                  setPasswordForm((prev) => ({
+                                    ...prev,
+                                    newPassword: e.target.value,
+                                  }))
                                 }
                                 placeholder="Min. 8 characters"
                                 autoComplete="new-password"
@@ -559,7 +631,11 @@ export default function SettingsPage() {
                                 className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground transition-colors"
                                 aria-label={showNewPassword ? "Hide password" : "Show password"}
                               >
-                                {showNewPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                                {showNewPassword ? (
+                                  <Eye className="h-4 w-4" />
+                                ) : (
+                                  <EyeOff className="h-4 w-4" />
+                                )}
                               </button>
                             </div>
                           </div>
@@ -574,7 +650,10 @@ export default function SettingsPage() {
                                 type={showConfirmPassword ? "text" : "password"}
                                 value={passwordForm.confirmPassword}
                                 onChange={(e) =>
-                                  setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))
+                                  setPasswordForm((prev) => ({
+                                    ...prev,
+                                    confirmPassword: e.target.value,
+                                  }))
                                 }
                                 placeholder="Re-enter password"
                                 autoComplete="new-password"
@@ -587,7 +666,11 @@ export default function SettingsPage() {
                                 className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground transition-colors"
                                 aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                               >
-                                {showConfirmPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                                {showConfirmPassword ? (
+                                  <Eye className="h-4 w-4" />
+                                ) : (
+                                  <EyeOff className="h-4 w-4" />
+                                )}
                               </button>
                             </div>
                           </div>
@@ -597,7 +680,8 @@ export default function SettingsPage() {
                         <div className="rounded-xl border border-primary/20 bg-primary/10 p-3 flex items-start gap-2.5 text-xs text-muted-foreground">
                           <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <span>
-                            Must be at least 8 characters long, containing at least one uppercase letter and one special symbol.
+                            Must be at least 8 characters long, containing at least one uppercase
+                            letter and one special symbol.
                           </span>
                         </div>
 
@@ -621,7 +705,11 @@ export default function SettingsPage() {
                             type="button"
                             onClick={() => {
                               setIsPasswordOpen(false);
-                              setPasswordForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+                              setPasswordForm({
+                                currentPassword: "",
+                                newPassword: "",
+                                confirmPassword: "",
+                              });
                             }}
                             className="px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
                           >
@@ -644,7 +732,9 @@ export default function SettingsPage() {
               </h2>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <SecuritySessionsPanel />
+
+            {/* <div className="overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -667,7 +757,7 @@ export default function SettingsPage() {
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </div>
+            </div> */}
           </section>
 
           {/* DANGER ZONE */}
@@ -742,7 +832,7 @@ export default function SettingsPage() {
         }}
       />
 
-      <ConfirmationModal
+      {/* <ConfirmationModal
         open={confirmSignOutOpen}
         onOpenChange={setConfirmSignOutOpen}
         title="Sign out of all devices?"
@@ -752,7 +842,7 @@ export default function SettingsPage() {
         onConfirm={handleGlobalSignOut}
         loading={isSigningOut}
         confirmVariant="danger"
-      />
+      /> */}
 
       <ConfirmationModal
         open={passwordChangedModalOpen}
@@ -764,8 +854,26 @@ export default function SettingsPage() {
         confirmVariant="primary"
         loading={isSigningOut}
         onConfirm={async () => {
-          setPasswordChangedModalOpen(false);
-          await handleGlobalSignOut();
+          setIsSigningOut(true);
+
+          try {
+            const response = await fetch("/api/auth/signout", {
+              method: "POST",
+            });
+
+            if (!response.ok) {
+              throw new Error("Unable to sign out of all devices.");
+            }
+
+            setPasswordChangedModalOpen(false);
+            router.replace("/login");
+            router.refresh();
+          } catch (error) {
+            console.error("Global sign-out failed:", error);
+            showToast("Unable to sign out of all devices. Please try again.", "error");
+          } finally {
+            setIsSigningOut(false);
+          }
         }}
       />
 
