@@ -618,8 +618,8 @@ export default function WalletTransactionsPage() {
             </div>
 
             {/* Toolbar: search left, filters + date range right */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 bg-slate-50/60 px-6 py-4">
-              <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+            <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-6 sm:py-4">
+              <div className="relative min-w-0 w-full sm:w-auto sm:min-w-[220px] sm:max-w-xs sm:flex-1">
                 <Search
                   size={15}
                   className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400"
@@ -635,9 +635,9 @@ export default function WalletTransactionsPage() {
                 />
               </div>
 
-              <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
+              <div className="flex w-full min-w-0 max-w-full flex-wrap items-center justify-between gap-3 sm:ml-auto sm:w-auto sm:flex-nowrap sm:justify-end">
                 <div
-                  className="scrollbar-hide flex w-full items-center gap-1 overflow-x-auto rounded-full bg-slate-100 p-1 whitespace-nowrap sm:w-fit"
+                  className="scrollbar-hide flex w-full min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-full bg-slate-100 p-1 whitespace-nowrap sm:w-fit"
                   role="group"
                   aria-label="Filter transactions"
                 >
@@ -659,25 +659,27 @@ export default function WalletTransactionsPage() {
                   ))}
                 </div>
 
-                <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
-                  <SelectTrigger
-                    className="w-[150px] rounded-xl border-slate-200 bg-white text-[12.5px] font-semibold text-slate-600 shadow-none"
-                    aria-label="Date range"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {LEDGER_DATE_RANGES.map((r) => (
-                      <SelectItem
-                        key={r.days}
-                        value={String(r.days)}
-                        className="text-[12.5px] font-medium"
-                      >
-                        {r.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <div className="ml-auto shrink-0 sm:ml-0">
+                  <Select value={String(days)} onValueChange={(v) => setDays(Number(v))}>
+                    <SelectTrigger
+                      className="w-[150px] rounded-xl border-slate-200 bg-white text-[12.5px] font-semibold text-slate-600 shadow-none"
+                      aria-label="Date range"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {LEDGER_DATE_RANGES.map((r) => (
+                        <SelectItem
+                          key={r.days}
+                          value={String(r.days)}
+                          className="text-[12.5px] font-medium"
+                        >
+                          {r.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
             </div>
 
