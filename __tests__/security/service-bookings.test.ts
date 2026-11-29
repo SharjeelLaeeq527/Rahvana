@@ -70,6 +70,44 @@ function client() {
 
 jest.mock('@/lib/supabase/server', () => ({ createClient: async () => client() }))
 jest.mock('@supabase/ssr', () => ({ createServerClient: () => client() }))
+jest.mock('@/lib/security/session-guard', () => ({
+  requireActiveSessionForRequest: async () => {
+    if (!currentUser) {
+      return {
+        ok: false,
+        response: new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 }),
+      }
+    }
+    return {
+      ok: true,
+      context: {
+        user: currentUser,
+        sessionId: 'active-session',
+        supabase: client(),
+        device: { deviceName: 'Test device', browser: 'Test browser' },
+        session: {},
+      },
+    }
+  },
+  requireActiveSession: async (supabase: unknown) => {
+    if (!currentUser) {
+      return {
+        ok: false,
+        response: new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 }),
+      }
+    }
+    return {
+      ok: true,
+      context: {
+        user: currentUser,
+        sessionId: 'active-session',
+        supabase,
+        device: { deviceName: 'Test device', browser: 'Test browser' },
+        session: {},
+      },
+    }
+  },
+}))
 jest.mock('@/lib/api/authGuards', () => ({
   getAuthenticatedUser: async () => currentUser,
   requireAdmin: async () => ({ user: currentUser, isAdmin, error: null }),
