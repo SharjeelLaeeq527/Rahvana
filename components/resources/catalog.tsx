@@ -85,10 +85,10 @@ export function CatalogPrice({
   kind,
   amount,
   suffix,
-  size = 26,
+  size = 20,
 }: {
-  kind: CreditIconKind;
-  amount: number;
+  kind?: CreditIconKind;
+  amount?: number;
   suffix?: string;
   size?: number;
 }) {
@@ -365,7 +365,7 @@ export function CatalogShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-[55px] min-h-screen overflow-x-hidden bg-[#F6F4EF] text-[#16302C] antialiased">
+    <div className="mt-[40px] min-h-screen overflow-x-hidden bg-[#F6F4EF] text-[#16302C] antialiased">
       <CatalogBand eyebrow={eyebrow} title={title} tagline={tagline} roomForToolbar={!!toolbar}>
         {bandContent}
       </CatalogBand>
