@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import {
   FileText,
   CheckCircle,
@@ -744,6 +745,20 @@ export default function VisaFormSelector({
   const [isFilterPopoverOpen, setIsFilterPopoverOpen] = useState(false);
   const filterPopoverRef = useRef<HTMLDivElement>(null);
   const filterButtonRef = useRef<HTMLButtonElement>(null);
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!selectedForm) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedForm]);
 
   // Plan gating: Free & Basic can only *start* the I-130 demo in the
   // Smart Form Filler; Premium & Executive start every form in the library.
@@ -1545,22 +1560,23 @@ export default function VisaFormSelector({
         </div>
       </main>
       {/* Form Detail Modal / Drawer */}
-      {selectedForm && (
-        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-8">
+      {mounted && selectedForm && createPortal(
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-2.5 sm:p-6 md:p-8">
           {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
             onClick={() => setSelectedForm(null)}
           />
 
           {/* Modal */}
-          <div className="animate-in fade-in zoom-in-95 relative flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl duration-200 sm:max-h-[90vh]">
+          <div className="animate-in fade-in zoom-in-95 relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl duration-200 sm:max-h-[90vh]">
             {/* Header */}
-            <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-gray-200 bg-white/95 px-5 py-4 backdrop-blur-md sm:px-8 sm:py-6">
-              <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">Form Details</h2>
+            <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-gray-200 bg-white/95 px-4 py-3.5 backdrop-blur-md sm:px-8 sm:py-6">
+              <h2 className="text-lg font-bold text-gray-900 sm:text-2xl">Form Details</h2>
               <button
                 onClick={() => setSelectedForm(null)}
-                className="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                className="cursor-pointer rounded-full p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                aria-label="Close modal"
               >
                 <X className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
@@ -1568,7 +1584,7 @@ export default function VisaFormSelector({
 
             {/* Content */}
             <div className="w-full flex-1 overflow-y-auto">
-              <div className="mx-auto w-full max-w-5xl space-y-6 p-5 sm:space-y-8 sm:p-8">
+              <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:space-y-8 sm:p-8">
                 {/* Basic Info */}
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
                   <div>
@@ -1755,9 +1771,9 @@ export default function VisaFormSelector({
                 ) : null}
               </div>
               {/* Actions Footer */}
-              <div className="shrink-0 border-t border-gray-200 bg-gray-50 p-4 sm:p-8">
-                <div className="mx-auto flex max-w-5xl flex-col flex-wrap gap-3 sm:flex-row">
-                  <button className="bg-primary flex w-full flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0a5a5d] hover:shadow-md sm:py-4 lg:text-base">
+              <div className="shrink-0 border-t border-gray-200 bg-gray-50 p-3.5 sm:p-6">
+                <div className="mx-auto flex max-w-5xl flex-col gap-2.5 sm:flex-row sm:gap-3">
+                  <button className="bg-primary flex w-full flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0a5a5d] hover:shadow-md sm:py-3.5 lg:text-base">
                     <Plus className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                     <span className="truncate">Add to AutoFill Queue</span>
                   </button>
@@ -1765,7 +1781,7 @@ export default function VisaFormSelector({
                   {selectedForm.officialLink && selectedForm.type !== "online" && (
                     <button
                       onClick={() => window.open(selectedForm.officialLink, "_blank")}
-                      className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-4 lg:text-base"
+                      className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-3.5 lg:text-base"
                     >
                       <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                       <span className="truncate">Download PDF</span>
@@ -1781,7 +1797,7 @@ export default function VisaFormSelector({
                       });
                       setTimeout(() => setToast(null), 3000);
                     }}
-                    className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-4 lg:text-base"
+                    className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-3.5 lg:text-base"
                   >
                     <Copy className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                     <span className="truncate">Copy Form Code</span>
@@ -1790,7 +1806,8 @@ export default function VisaFormSelector({
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Toast Notification */}
