@@ -40,6 +40,15 @@ jest.mock('@/lib/supabase/server', () => ({
     }
   },
 }))
+jest.mock('@/lib/security/session-guard', () => ({
+  requireActiveSession: async () => ({
+    ok: true,
+    context: {
+      user: { id: 'user-1', email: 'u@example.com' },
+      sessionId: 'active-session',
+    },
+  }),
+}))
 jest.mock('@/lib/api/authGuards', () => ({
   getServiceRoleClient: () => ({
     rpc: async (_name: string, args: { p_feature_key: string; p_limit: number }) => {
