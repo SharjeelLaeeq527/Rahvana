@@ -365,7 +365,7 @@ export function CatalogShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-[55px] min-h-screen overflow-x-hidden bg-[#F6F4EF] text-[#16302C] antialiased">
+    <div className="mt-[40px] min-h-screen overflow-x-hidden bg-[#F6F4EF] text-[#16302C] antialiased">
       <CatalogBand eyebrow={eyebrow} title={title} tagline={tagline} roomForToolbar={!!toolbar}>
         {bandContent}
       </CatalogBand>
