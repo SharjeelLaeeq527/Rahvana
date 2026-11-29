@@ -85,10 +85,10 @@ export function CatalogPrice({
   kind,
   amount,
   suffix,
-  size = 26,
+  size = 20,
 }: {
-  kind: CreditIconKind;
-  amount: number;
+  kind?: CreditIconKind;
+  amount?: number;
   suffix?: string;
   size?: number;
 }) {
