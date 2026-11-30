@@ -187,8 +187,8 @@ const scenes221g: Scene[] = [
     id: "needs",
     title: "What You'll Need",
     extraContent: (
-      <div className="mx-auto mt-6 max-w-lg space-y-6 text-left">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mx-auto mt-4 sm:mt-6 max-w-lg space-y-4 sm:space-y-6 text-left">
+        <div className="grid grid-cols-1 gap-2.5 sm:gap-4 sm:grid-cols-2">
           {[
             "Your 221(g) refusal letter",
             "Case Number (e.g. ISL...)",
@@ -200,14 +200,14 @@ const scenes221g: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-3 sm:p-4 shadow-sm"
             >
               <div
-                className="h-2.5 w-2.5 rounded-full"
+                className="h-2.5 w-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: colors.dustyRose }}
               />
               <span
-                className="text-[15px] font-semibold leading-snug"
+                className="text-[13.5px] sm:text-[15px] font-semibold leading-snug"
                 style={{ color: colors.deepTeal }}
               >
                 {item}
@@ -219,16 +219,16 @@ const scenes221g: Scene[] = [
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-dashed bg-white p-5 shadow-sm"
+          className="rounded-2xl border border-dashed bg-white p-3.5 sm:p-5 shadow-sm"
           style={{ borderColor: colors.dustyRose }}
         >
           <h4
-            className="mb-2 text-[11px] font-black uppercase tracking-[0.14em]"
+            className="mb-1.5 sm:mb-2 text-[11px] font-black uppercase tracking-[0.14em]"
             style={{ color: colors.dustyRose }}
           >
             Important Note
           </h4>
-          <p className="text-[14px] font-medium leading-6" style={{ color: colors.sageGrey }}>
+          <p className="text-[13px] sm:text-[14px] font-medium leading-5 sm:leading-6" style={{ color: colors.sageGrey }}>
             This tool provides general guidance for Pakistan-based cases (Islamabad/Karachi) and is
             not legal advice. Always prioritize your official letter&apos;s instructions.
           </p>
@@ -1749,362 +1749,347 @@ export function NarrativeModal({
     }
   }, [isOpen, currentScene]);
 
-  return (
-    <>
-      {isRendered && (
-        <motion.div
-          ref={modalScrollRef}
-          initial={
-            reduceHeavyEffects ? { opacity: 0 } : { opacity: 0, backdropFilter: "blur(0px)" }
-          }
-          animate={
-            isOpen
-              ? reduceHeavyEffects
-                ? { opacity: 1 }
-                : { opacity: 1, backdropFilter: "blur(12px)" }
-              : reduceHeavyEffects
-                ? { opacity: 0 }
-                : { opacity: 0, backdropFilter: "blur(0px)" }
-          }
-          onAnimationComplete={() => {
-            if (!isOpen) setIsRendered(false);
-          }}
-          transition={{ duration: compactModalMotion.duration, ease: [0.16, 1, 0.3, 1] }}
-          aria-hidden={!isOpen}
-          className={[
-            "fixed inset-0 z-[150] flex items-center justify-center overflow-y-auto welcome-thick-scrollbar p-3 sm:p-5 md:p-8",
-            isCompactView ? "p-2 sm:p-3" : "",
-          ].join(" ")}
-          style={{
-            background:
-              "radial-gradient(circle at 50% 25%, rgba(255,255,255,0.92) 0%, rgba(248,251,252,0.9) 42%, rgba(13,115,119,0.16) 100%)",
-            scrollbarWidth: "none",
-            // Stop catching clicks the moment the modal is closed, even while it fades out.
-            pointerEvents: isOpen ? "auto" : "none",
-          }}
-        >
-          {!reduceHeavyEffects && (
-            <div className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
-              {particles.map((particle) => (
-                <motion.div
-                  key={particle.id}
-                  className="absolute h-1.5 w-1.5 rounded-full blur-[1px]"
-                  style={{
-                    backgroundColor: particle.color,
-                    left: particle.left,
-                    top: particle.top,
-                    scale: particle.scale,
-                  }}
-                  animate={{
-                    x: [0, particle.dx, 0],
-                    y: [0, particle.dy, 0],
-                    opacity: [0, 0.08, 0],
-                  }}
-                  transition={{
-                    duration: particle.duration,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: particle.delay,
-                  }}
-                />
-              ))}
-            </div>
-          )}
+  if (!mounted || typeof document === "undefined" || !isRendered) {
+    return null;
+  }
 
+  const modalContent = (
+    <motion.div
+      ref={modalScrollRef}
+      initial={
+        reduceHeavyEffects ? { opacity: 0 } : { opacity: 0, backdropFilter: "blur(0px)" }
+      }
+      animate={
+        isOpen
+          ? reduceHeavyEffects
+            ? { opacity: 1 }
+            : { opacity: 1, backdropFilter: "blur(12px)" }
+          : reduceHeavyEffects
+            ? { opacity: 0 }
+            : { opacity: 0, backdropFilter: "blur(0px)" }
+      }
+      onAnimationComplete={() => {
+        if (!isOpen) setIsRendered(false);
+      }}
+      transition={{ duration: compactModalMotion.duration, ease: [0.16, 1, 0.3, 1] }}
+      aria-hidden={!isOpen}
+      className={[
+        "fixed inset-0 z-[99999] flex items-center justify-center overflow-y-auto welcome-thick-scrollbar p-2.5 sm:p-5 md:p-8",
+        isCompactView ? "p-2 sm:p-3" : "",
+      ].join(" ")}
+      style={{
+        background:
+          "radial-gradient(circle at 50% 25%, rgba(255,255,255,0.92) 0%, rgba(248,251,252,0.9) 42%, rgba(13,115,119,0.16) 100%)",
+        scrollbarWidth: "none",
+        // Stop catching clicks the moment the modal is closed, even while it fades out.
+        pointerEvents: isOpen ? "auto" : "none",
+      }}
+    >
+      {!reduceHeavyEffects && (
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
+          {particles.map((particle) => (
+            <motion.div
+              key={particle.id}
+              className="absolute h-1.5 w-1.5 rounded-full blur-[1px]"
+              style={{
+                backgroundColor: particle.color,
+                left: particle.left,
+                top: particle.top,
+                scale: particle.scale,
+              }}
+              animate={{
+                x: [0, particle.dx, 0],
+                y: [0, particle.dy, 0],
+                opacity: [0, 0.08, 0],
+              }}
+              transition={{
+                duration: particle.duration,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: particle.delay,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      <motion.div
+        initial={{
+          scale: reduceHeavyEffects ? 0.992 : 0.98,
+          opacity: 0,
+          y: compactModalMotion.initialY,
+        }}
+        animate={
+          isOpen
+            ? { scale: 1, opacity: 1, y: 0 }
+            : {
+                scale: reduceHeavyEffects ? 0.992 : 0.98,
+                opacity: 0,
+                y: compactModalMotion.exitY,
+              }
+        }
+        transition={{ duration: compactModalMotion.duration, ease: [0.16, 1, 0.3, 1] }}
+        className={[
+          "relative flex w-full max-w-4xl min-h-0 flex-col overflow-hidden border border-[#cfe3e3] bg-[linear-gradient(180deg,#ffffff_0%,#fcffff_100%)] shadow-[0_32px_80px_-34px_rgba(13,115,119,0.35)] ring-1 ring-white/90 antialiased",
+          isCompactView
+            ? "w-full max-w-[95vw] h-[88dvh] max-h-[88dvh] rounded-2xl"
+            : "max-h-[calc(100svh-3rem)] rounded-[1.5rem] sm:rounded-[2rem]",
+        ].join(" ")}
+      >
+        <div className="absolute left-0 right-0 top-0 z-20 h-1 bg-[#f0f7f7]">
           <motion.div
-            initial={{
-              scale: reduceHeavyEffects ? 0.992 : 0.98,
-              opacity: 0,
-              y: compactModalMotion.initialY,
+            className="h-full origin-left"
+            style={{ backgroundColor: colors.deepTeal }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: isPlaying ? 1 : 0 }}
+            key={currentScene + (isPlaying ? "-playing" : "-paused")}
+            transition={{
+              duration: isPlaying ? SCENE_DURATION / 1000 : 0,
+              ease: "linear",
             }}
-            animate={
-              isOpen
-                ? { scale: 1, opacity: 1, y: 0 }
-                : {
-                    scale: reduceHeavyEffects ? 0.992 : 0.98,
-                    opacity: 0,
-                    y: compactModalMotion.exitY,
-                  }
-            }
-            transition={{ duration: compactModalMotion.duration, ease: [0.16, 1, 0.3, 1] }}
-            className={[
-              "relative flex w-full max-w-4xl min-h-0 flex-col overflow-hidden border border-[#cfe3e3] bg-[linear-gradient(180deg,#ffffff_0%,#fcffff_100%)] shadow-[0_32px_80px_-34px_rgba(13,115,119,0.35)] ring-1 ring-white/90 antialiased sm:rounded-[2rem]",
-              isCompactView
-                ? "w-[94vw] max-w-full max-h-[92svh] rounded-[1.2rem] overflow-y-auto welcome-thick-scrollbar"
-                : "max-h-[calc(100svh-3rem)] rounded-[1.5rem]",
-            ].join(" ")}
-            style={
-              isCompactView
-                ? {
-                    scrollbarWidth: "none",
-                    width: "94vw",
-                    height: "92svh",
-                    maxWidth: "100vw",
-                    maxHeight: "92svh",
-                  }
-                : undefined
-            }
+          />
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/75 sm:rounded-[2rem]" />
+
+        <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-2 sm:right-5 sm:top-5 sm:gap-3">
+          <button
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100/80 transition-all duration-200 hover:bg-slate-200/80 hover:opacity-90 sm:h-9 sm:w-9"
+            style={{ color: colors.deepTeal }}
+            type="button"
+            aria-label="Close modal"
           >
-            <div className="absolute left-0 right-0 top-0 z-20 h-1 bg-[#f0f7f7]">
-              <motion.div
-                className="h-full origin-left"
-                style={{ backgroundColor: colors.deepTeal }}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: isPlaying ? 1 : 0 }}
-                key={currentScene + (isPlaying ? "-playing" : "-paused")}
-                transition={{
-                  duration: isPlaying ? SCENE_DURATION / 1000 : 0,
-                  ease: "linear",
-                }}
-              />
-            </div>
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+        </div>
 
-            <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/75 sm:rounded-[2rem]" />
+        {showDontShowAgain && (
+          <label className="absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-[#dbe8e8] bg-white/95 px-3 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-slate-600 shadow-sm sm:flex">
+            <input
+              type="checkbox"
+              checked={dontShowAgain}
+              onChange={(e) => onDontShowAgainChange(e.target.checked)}
+              className="h-3.5 w-3.5 rounded border-slate-300 text-[#0d7377]"
+            />
+            Don&apos;t show again
+          </label>
+        )}
 
-            <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-2 sm:right-5 sm:top-5 sm:gap-3">
+        <div
+          ref={sceneScrollRef}
+          onWheel={handleCompactWheel}
+          className={[
+            "relative flex flex-col min-h-0 flex-1 overflow-x-hidden overscroll-contain bg-gradient-to-b from-white via-[#fbfefe] to-[#f3faf9] w-full",
+            isCompactView
+              ? "overflow-y-auto px-4 pt-10 pb-4"
+              : "items-center justify-center overflow-y-auto px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 md:px-12 md:py-10",
+          ].join(" ")}
+          style={{ scrollbarWidth: "none" }}
+        >
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white/95 to-transparent"
+            style={{ height: isGuideVariant ? "1.5rem" : "2.5rem" }}
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 to-transparent" />
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={scene.id}
+              initial={
+                isCompactView
+                  ? { opacity: 1, filter: "blur(0px)" }
+                  : reduceHeavyEffects
+                    ? { opacity: 0, y: compactModalMotion.sceneInitialY }
+                    : {
+                        opacity: 0,
+                        filter: "blur(12px)",
+                        x: compactModalMotion.sceneInitialX,
+                        scale: 0.98,
+                      }
+              }
+              animate={
+                reduceHeavyEffects
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 1, filter: "blur(0px)", x: 0, scale: 1 }
+              }
+              exit={
+                reduceHeavyEffects
+                  ? { opacity: 0, y: compactModalMotion.sceneExitY }
+                  : {
+                      opacity: 0,
+                      filter: "blur(12px)",
+                      x: compactModalMotion.sceneExitX,
+                      scale: 0.98,
+                    }
+              }
+              transition={{
+                duration: compactModalMotion.sceneDuration,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className={[
+                "flex w-full flex-col gap-4 pb-1 md:flex-row md:justify-center md:gap-8 lg:gap-12 md:items-center",
+                isCompactView ? "gap-4 px-2" : "",
+                isCompactView && isCompactFirstScene
+                  ? "justify-center items-center text-center mt-2"
+                  : "items-center",
+              ].join(" ")}
+            >
+              <div
+                className={[
+                  "w-full flex-none overflow-visible max-w-[180px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[280px]",
+                  isCompactView ? "flex justify-center mb-1 max-w-[160px]" : "mx-auto md:mx-0",
+                  isCompactView && isCompactFirstScene
+                    ? "justify-center items-center text-center mb-1"
+                    : "",
+                ].join(" ")}
+              >
+                <SceneIllustration
+                  scene={scene}
+                  reduceMotion={useSimpleIllustrations}
+                  compactMode={isCompactView}
+                  documentBadgeText={docBadgeText}
+                  outputMode={isGuideVariant ? "guide" : "221g"}
+                  {...(isCompactView && isPagesFourToFiveScene ? { size: 70 } : {})}
+                />
+              </div>
+
+              <div
+                className={[
+                  "relative z-20 w-full max-w-lg flex-1",
+                  isCompactView ? "text-center mt-3 px-2" : "text-center md:text-left",
+                  isCompactView && isCompactFirstScene ? "text-center mt-1" : "",
+                ].join(" ")}
+              >
+                <motion.h2
+                  className={[
+                    "font-black leading-[1.1] tracking-[-0.02em] text-balance break-words w-full",
+                    isCompactView
+                      ? "text-lg sm:text-xl mb-2"
+                      : "text-2xl sm:text-3xl md:text-[2.2rem] mb-3",
+                  ].join(" ")}
+                  style={{ color: colors.deepTeal }}
+                >
+                  {scene.titleLines ? (
+                    <span className="block text-center whitespace-normal md:text-left">
+                      {scene.titleLines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    scene.title
+                  )}
+                </motion.h2>
+
+                {scene.description && (
+                  <motion.p
+                    className={[
+                      "mx-auto max-w-[54ch] text-[14px] font-medium leading-relaxed tracking-[0.002em] sm:text-[15px] md:mx-0 md:text-[16px]",
+                      isCompactPagesThreeToSix ? "text-[13px] leading-[1.45]" : "",
+                    ].join(" ")}
+                    style={{ color: colors.sageGrey }}
+                  >
+                    {scene.description}
+                  </motion.p>
+                )}
+
+                {scene.extraContent && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {scene.extraContent}
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="relative z-20 shrink-0 border-t border-[#d5e7e7] bg-white/97 px-4 py-2.5 sm:px-6 sm:py-3.5 shadow-[0_-8px_24px_-18px_rgba(13,115,119,0.32)]">
+          <img
+            src="/assets/images/mascot.png"
+            alt="Rahvana bird mascot"
+            className={[
+              "pointer-events-none absolute bottom-full -left-1 h-10 w-auto translate-y-1.5 sm:h-24 sm:translate-y-4 md:h-28",
+              isCompactView ? "hidden" : "",
+            ].join(" ")}
+            draggable={false}
+          />
+          <div className="flex items-center justify-between gap-2 sm:grid sm:grid-cols-[auto_1fr_auto] sm:gap-4">
+            <div className="flex items-center justify-start">
               <button
-                onClick={onClose}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100/80 transition-all duration-200 hover:bg-slate-200/80 hover:opacity-90 sm:h-9 sm:w-9"
+                onClick={handlePrev}
+                disabled={currentScene === 0}
+                className="flex items-center gap-1 rounded-xl px-2 py-1 text-[12px] font-semibold tracking-[0.01em] leading-none transition-all duration-300 hover:bg-[#f3f9f9] disabled:cursor-not-allowed disabled:opacity-30 sm:px-3 sm:py-2 sm:text-[16px]"
                 style={{ color: colors.deepTeal }}
                 type="button"
-                aria-label="Close modal"
               >
-                <X className="h-4 w-4 sm:h-5 sm:w-5" />
+                <ChevronLeft className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
+                Back
               </button>
             </div>
 
-            {showDontShowAgain && (
-              <label className="absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-[#dbe8e8] bg-white/95 px-3 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-slate-600 shadow-sm sm:flex">
-                <input
-                  type="checkbox"
-                  checked={dontShowAgain}
-                  onChange={(e) => onDontShowAgainChange(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-[#0d7377]"
-                />
-                Don&apos;t show again
-              </label>
-            )}
-
-            <div
-              ref={sceneScrollRef}
-              onWheel={handleCompactWheel}
-              className={[
-                "relative flex flex-col min-h-0 flex-1 overflow-x-hidden overscroll-contain bg-gradient-to-b from-white via-[#fbfefe] to-[#f3faf9] w-full h-full",
-                isCompactView
-                  ? "overflow-y-auto px-4 pt-12 pb-4"
-                  : "items-center justify-center overflow-y-auto px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 md:px-12 md:py-10",
-              ].join(" ")}
-              style={{ scrollbarWidth: "none" }}
-            >
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white/95 to-transparent"
-                style={{ height: isGuideVariant ? "1.5rem" : "2.5rem" }}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 to-transparent" />
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={scene.id}
-                  initial={
-                    isCompactView
-                      ? { opacity: 1, filter: "blur(0px)" }
-                      : reduceHeavyEffects
-                        ? { opacity: 0, y: compactModalMotion.sceneInitialY }
-                        : {
-                            opacity: 0,
-                            filter: "blur(12px)",
-                            x: compactModalMotion.sceneInitialX,
-                            scale: 0.98,
-                          }
-                  }
-                  animate={
-                    reduceHeavyEffects
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 1, filter: "blur(0px)", x: 0, scale: 1 }
-                  }
-                  exit={
-                    reduceHeavyEffects
-                      ? { opacity: 0, y: compactModalMotion.sceneExitY }
-                      : {
-                          opacity: 0,
-                          filter: "blur(12px)",
-                          x: compactModalMotion.sceneExitX,
-                          scale: 0.98,
-                        }
-                  }
-                  transition={{
-                    duration: compactModalMotion.sceneDuration,
-                    ease: [0.16, 1, 0.3, 1],
+            <div className="flex justify-center gap-1.5 sm:gap-2.5">
+              {scenes.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => {
+                    setCurrentScene(index);
+                    setIsPlaying(true);
                   }}
-                  className={[
-                    "flex w-full flex-col gap-4 pb-1 md:flex-row md:justify-center md:gap-8 lg:gap-12 md:items-center",
-                    isCompactView ? "gap-4 px-2" : "",
-                    isCompactView && isCompactFirstScene
-                      ? "justify-center items-center text-center mt-2"
-                      : "items-center",
-                  ].join(" ")}
+                  className="relative h-1.5 overflow-hidden rounded-full transition-all duration-500"
+                  style={{
+                    width: index === currentScene ? "1.2rem" : "0.38rem",
+                    backgroundColor: "#edf4f4",
+                  }}
+                  type="button"
                 >
-                  <div
-                    className={[
-                      "w-full flex-none overflow-visible max-w-[180px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[280px]",
-                      isCompactView ? "flex justify-center mb-1 max-w-[150px]" : "mx-auto md:mx-0",
-                      isCompactView && isCompactFirstScene
-                        ? "justify-center items-center text-center mb-1"
-                        : "",
-                    ].join(" ")}
-                  >
-                    <SceneIllustration
-                      scene={scene}
-                      reduceMotion={useSimpleIllustrations}
-                      compactMode={isCompactView}
-                      documentBadgeText={docBadgeText}
-                      outputMode={isGuideVariant ? "guide" : "221g"}
-                      {...(isCompactView && isPagesFourToFiveScene ? { size: 70 } : {})}
+                  {index === currentScene && (
+                    <motion.div
+                      className="absolute inset-0 rounded-full"
+                      style={{ backgroundColor: colors.deepTeal }}
+                      layoutId="activeDot"
                     />
-                  </div>
-
-                  <div
-                    className={[
-                      "relative z-20 w-full max-w-lg flex-1",
-                      isCompactView ? "text-center mt-3 px-2" : "text-center md:text-left",
-                      isCompactView && isCompactFirstScene ? "text-center mt-1" : "",
-                    ].join(" ")}
-                  >
-                    <motion.h2
-                      className={[
-                        "font-black leading-[1.1] tracking-[-0.02em] text-balance break-words w-full",
-                        isCompactView
-                          ? "text-lg sm:text-xl mb-2"
-                          : "text-2xl sm:text-3xl md:text-[2.2rem] mb-3",
-                      ].join(" ")}
-                      style={{ color: colors.deepTeal }}
-                    >
-                      {scene.titleLines ? (
-                        <span className="block text-center whitespace-normal md:text-left">
-                          {scene.titleLines.map((line) => (
-                            <span key={line} className="block">
-                              {line}
-                            </span>
-                          ))}
-                        </span>
-                      ) : (
-                        scene.title
-                      )}
-                    </motion.h2>
-
-                    {scene.description && (
-                      <motion.p
-                        className={[
-                          "mx-auto max-w-[54ch] text-[14px] font-medium leading-relaxed tracking-[0.002em] sm:text-[15px] md:mx-0 md:text-[16px]",
-                          isCompactPagesThreeToSix ? "text-[13px] leading-[1.45]" : "",
-                        ].join(" ")}
-                        style={{ color: colors.sageGrey }}
-                      >
-                        {scene.description}
-                      </motion.p>
-                    )}
-
-                    {scene.extraContent && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        {scene.extraContent}
-                      </motion.div>
-                    )}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  )}
+                </button>
+              ))}
             </div>
 
-            <div className="relative z-20 shrink-0 border-t border-[#d5e7e7] bg-white/97 px-4 py-3 shadow-[0_-8px_24px_-18px_rgba(13,115,119,0.32)] sm:px-6 sm:py-3.5">
-              <img
-                src="/assets/images/mascot.png"
-                alt="Rahvana bird mascot"
-                className={[
-                  "pointer-events-none absolute bottom-full -left-1 h-10 w-auto translate-y-1.5 sm:h-24 sm:translate-y-4 md:h-28",
-                  isCompactView ? "hidden" : "",
-                ].join(" ")}
-                draggable={false}
-              />
-              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[auto_1fr_auto] sm:gap-4">
-                <div className="order-1 flex items-center justify-start">
-                  <button
-                    onClick={handlePrev}
-                    disabled={currentScene === 0}
-                    className="flex items-center gap-1 rounded-xl px-2 py-1 text-[12px] font-semibold tracking-[0.01em] leading-none transition-all duration-300 hover:bg-[#f3f9f9] disabled:cursor-not-allowed disabled:opacity-30 sm:px-3 sm:py-2 sm:text-[16px]"
-                    style={{ color: colors.deepTeal }}
-                    type="button"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
-                    Back
-                  </button>
-                </div>
-
-                <div className="order-3 flex justify-center gap-1.5 sm:order-2 sm:gap-2.5">
-                  {scenes.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                        setCurrentScene(index);
-                        setIsPlaying(true);
-                      }}
-                      className="relative h-1.5 overflow-hidden rounded-full transition-all duration-500"
-                      style={{
-                        width: index === currentScene ? "1.2rem" : "0.38rem",
-                        backgroundColor: "#edf4f4",
-                      }}
-                      type="button"
-                    >
-                      {index === currentScene && (
-                        <motion.div
-                          className="absolute inset-0 rounded-full"
-                          style={{ backgroundColor: colors.deepTeal }}
-                          layoutId="activeDot"
-                        />
-                      )}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="order-2 flex items-center justify-end gap-2 sm:order-3 sm:gap-3">
-                  <button
-                    onClick={handleNext}
-                    className="group flex h-9 min-w-[104px] items-center justify-center gap-1.5 rounded-2xl px-3 text-[14px] font-black leading-none tracking-[0.01em] text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 sm:h-11 sm:min-w-[158px] sm:gap-2 sm:px-6 sm:text-[18px]"
-                    style={{
-                      background: `linear-gradient(135deg, ${colors.deepTeal}, #129c9e)`,
-                      boxShadow: "0 12px 28px -10px rgba(13, 115, 119, 0.42)",
-                    }}
-                    type="button"
-                  >
-                    {currentScene === scenes.length - 1 ? "Start Planning" : "Next"}
-                    {currentScene < scenes.length - 1 && (
-                      <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-5 sm:w-5" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <label className="mt-0.5 flex items-center justify-end gap-1 text-[10px] font-semibold tracking-[0.01em] text-slate-600 sm:hidden">
-                <input
-                  type="checkbox"
-                  checked={dontShowAgain}
-                  onChange={(e) => onDontShowAgainChange(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#0d7377]"
-                />
-                Don&apos;t show again
-              </label>
+            <div className="flex items-center justify-end gap-2 sm:gap-3">
+              <button
+                onClick={handleNext}
+                className="group flex h-9 min-w-[96px] sm:min-w-[158px] items-center justify-center gap-1.5 rounded-2xl px-3 sm:px-6 text-[13px] sm:text-[18px] font-black leading-none tracking-[0.01em] text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 sm:h-11"
+                style={{
+                  background: `linear-gradient(135deg, ${colors.deepTeal}, #129c9e)`,
+                  boxShadow: "0 12px 28px -10px rgba(13, 115, 119, 0.42)",
+                }}
+                type="button"
+              >
+                {currentScene === scenes.length - 1 ? "Start Planning" : "Next"}
+                {currentScene < scenes.length - 1 && (
+                  <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-5 sm:w-5" />
+                )}
+              </button>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </>
+          </div>
+
+          <label className="mt-1 flex items-center justify-end gap-1.5 text-[10px] font-semibold tracking-[0.01em] text-slate-600 sm:hidden">
+            <input
+              type="checkbox"
+              checked={dontShowAgain}
+              onChange={(e) => onDontShowAgainChange(e.target.checked)}
+              className="h-3.5 w-3.5 rounded border-slate-300 text-[#0d7377]"
+            />
+            Don&apos;t show again
+          </label>
+        </div>
+      </motion.div>
+    </motion.div>
   );
-
-  if (!mounted || typeof document === "undefined") {
-    return null;
-  }
 
   return createPortal(modalContent, document.body);
 }
@@ -2138,10 +2123,12 @@ function SceneIllustration({
     <div
       className={[
         "relative mx-auto flex aspect-square w-full items-center justify-center overflow-visible",
-        isNeedsScene ? "max-w-[240px] md:max-w-[280px]" : "max-w-[260px] md:max-w-[300px]",
+        isNeedsScene
+          ? (compactMode ? "max-w-[170px]" : "max-w-[240px] md:max-w-[280px]")
+          : (compactMode ? "max-w-[150px]" : "max-w-[260px] md:max-w-[300px]"),
       ].join(" ")}
     >
-      <div className={compactMode ? "h-full w-full scale-[0.82]" : "h-full w-full"}>
+      <div className={compactMode ? "h-full w-full scale-[0.9]" : "h-full w-full"}>
         {!compactMode && (
           <motion.div
             animate={{ scale: [1, 1.05, 1], opacity: [0.4, 0.6, 0.4] }}
@@ -2154,12 +2141,12 @@ function SceneIllustration({
         )}
 
         {scene.illustration === "welcome" ? <WelcomeScene compactMode={compactMode} /> : null}
-        {scene.illustration === "document" && <DocumentScene badgeText={documentBadgeText} />}
-        {scene.illustration === "warning" && <WarningScene />}
-        {scene.illustration === "checklist" && <ChecklistScene />}
-        {scene.illustration === "output" && <OutputScene mode={outputMode} />}
-        {scene.illustration === "wizard" && <WizardScene />}
-        {scene.illustration === "preparation" && <PreparationScene />}
+        {scene.illustration === "document" && <DocumentScene badgeText={documentBadgeText} compactMode={compactMode} />}
+        {scene.illustration === "warning" && <WarningScene compactMode={compactMode} />}
+        {scene.illustration === "checklist" && <ChecklistScene compactMode={compactMode} />}
+        {scene.illustration === "output" && <OutputScene mode={outputMode} compactMode={compactMode} />}
+        {scene.illustration === "wizard" && <WizardScene compactMode={compactMode} />}
+        {scene.illustration === "preparation" && <PreparationScene compactMode={compactMode} />}
       </div>
     </div>
   );
@@ -2328,9 +2315,20 @@ function WelcomeScene({ compactMode = false }: { compactMode?: boolean }) {
   );
 }
 
-function DocumentScene({ badgeText }: { badgeText: string }) {
+function DocumentScene({
+  badgeText,
+  compactMode = false,
+}: {
+  badgeText: string;
+  compactMode?: boolean;
+}) {
   return (
-    <div className="relative flex h-full w-full items-center justify-center">
+    <div
+      className={[
+        "relative flex h-full w-full items-center justify-center",
+        compactMode ? "scale-[0.78]" : "",
+      ].join(" ")}
+    >
       <motion.div
         animate={{ y: [0, -8, 0], rotate: [-8, -4, -8] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -2383,20 +2381,28 @@ function DocumentScene({ badgeText }: { badgeText: string }) {
   );
 }
 
-function WarningScene() {
+function WarningScene({ compactMode = false }: { compactMode?: boolean }) {
+  const radius = compactMode ? 78 : 130;
+
   return (
     <div className="relative flex h-full w-full items-center justify-center">
       <motion.div
         animate={{ y: [0, -10, 0], scale: [1, 1.02, 1] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="z-20 flex h-52 w-52 items-center justify-center rounded-full border-2 border-[#db8090]/20 bg-white shadow-[0_20px_70px_-10px_rgba(219,128,144,0.35)]"
+        className={
+          compactMode
+            ? "z-20 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#db8090]/20 bg-white shadow-md"
+            : "z-20 flex h-52 w-52 items-center justify-center rounded-full border-2 border-[#db8090]/20 bg-white shadow-[0_20px_70px_-10px_rgba(219,128,144,0.35)]"
+        }
       >
-        <AlertTriangle className="h-24 w-24" style={{ color: colors.dustyRose }} />
+        <AlertTriangle
+          className={compactMode ? "h-14 w-14" : "h-24 w-24"}
+          style={{ color: colors.dustyRose }}
+        />
       </motion.div>
 
       {[...Array(5)].map((_, i) => {
         const angle = (i * Math.PI * 2) / 5;
-        const radius = 130;
         return (
           <motion.div
             key={i}
@@ -2409,9 +2415,13 @@ function WarningScene() {
             <motion.div
               animate={{ y: [0, 8, 0], rotate: [-8, 8, -8] }}
               transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }}
-              className="flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-[#db8090]/30 bg-white shadow-xl"
+              className={
+                compactMode
+                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-[#db8090]/30 bg-white shadow-md"
+                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-[#db8090]/30 bg-white shadow-xl"
+              }
             >
-              <X className="h-8 w-8" style={{ color: colors.dustyRose }} />
+              <X className={compactMode ? "h-5 w-5" : "h-8 w-8"} style={{ color: colors.dustyRose }} />
             </motion.div>
           </motion.div>
         );
@@ -2420,9 +2430,14 @@ function WarningScene() {
   );
 }
 
-function ChecklistScene() {
+function ChecklistScene({ compactMode = false }: { compactMode?: boolean }) {
   return (
-    <div className="relative flex h-full w-full items-center justify-center">
+    <div
+      className={[
+        "relative flex h-full w-full items-center justify-center",
+        compactMode ? "scale-[0.8]" : "",
+      ].join(" ")}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -2488,11 +2503,22 @@ function ChecklistScene() {
   );
 }
 
-function OutputScene({ mode }: { mode: "221g" | "guide" }) {
+function OutputScene({
+  mode,
+  compactMode = false,
+}: {
+  mode: "221g" | "guide";
+  compactMode?: boolean;
+}) {
   const isGuideMode = mode === "guide";
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center">
+    <div
+      className={[
+        "relative flex h-full w-full items-center justify-center",
+        compactMode ? "scale-[0.75]" : "",
+      ].join(" ")}
+    >
       <motion.div
         animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -2548,19 +2574,28 @@ function OutputScene({ mode }: { mode: "221g" | "guide" }) {
   );
 }
 
-function WizardScene() {
+function WizardScene({ compactMode = false }: { compactMode?: boolean }) {
+  const radius = compactMode ? 75 : 120;
+
   return (
     <div className="relative flex h-full w-full items-center justify-center">
       <motion.div
         animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-20 flex h-36 w-36 items-center justify-center rounded-full border-4 bg-white shadow-[0_20px_50px_-10px_rgba(13,115,119,0.3)]"
+        className={
+          compactMode
+            ? "relative z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 bg-white shadow-md"
+            : "relative z-20 flex h-36 w-36 items-center justify-center rounded-full border-4 bg-white shadow-[0_20px_50px_-10px_rgba(13,115,119,0.3)]"
+        }
         style={{ borderColor: colors.deepTeal }}
       >
-        <Layers className="h-14 w-14" style={{ color: colors.deepTeal }} />
+        <Layers
+          className={compactMode ? "h-8 w-8" : "h-14 w-14"}
+          style={{ color: colors.deepTeal }}
+        />
       </motion.div>
 
-      {[120, 160].map((radius, index) => (
+      {(compactMode ? [75, 100] : [120, 160]).map((r, index) => (
         <svg key={index} className="absolute inset-0 z-10 h-full w-full" viewBox="0 0 340 340">
           <defs>
             <linearGradient id={`wizardGrad${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2575,10 +2610,10 @@ function WizardScene() {
           <motion.circle
             cx="170"
             cy="170"
-            r={radius}
+            r={r}
             fill="none"
             stroke={`url(#wizardGrad${index})`}
-            strokeWidth="3"
+            strokeWidth={compactMode ? "2" : "3"}
             strokeDasharray={index === 0 ? "10 10" : "20 20"}
             animate={{ rotate: index === 0 ? 360 : -360 }}
             style={{ originX: "50%", originY: "50%" }}
@@ -2589,7 +2624,6 @@ function WizardScene() {
 
       {[...Array(4)].map((_, i) => {
         const angle = (i * Math.PI * 2) / 4;
-        const radius = 120;
         return (
           <motion.div
             key={i}
@@ -2599,7 +2633,11 @@ function WizardScene() {
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="flex h-14 w-14 items-center justify-center rounded-full border-2 bg-white text-2xl font-black shadow-xl"
+              className={
+                compactMode
+                  ? "flex h-9 w-9 items-center justify-center rounded-full border-2 bg-white text-base font-black shadow-md"
+                  : "flex h-14 w-14 items-center justify-center rounded-full border-2 bg-white text-2xl font-black shadow-xl"
+              }
               style={{ borderColor: colors.softAqua, color: colors.deepTeal }}
             >
               {i + 1}
@@ -2611,28 +2649,36 @@ function WizardScene() {
   );
 }
 
-function PreparationScene() {
+function PreparationScene({ compactMode = false }: { compactMode?: boolean }) {
   const items = [
-    { icon: <FileText className="h-8 w-8" />, color: colors.dustyRose },
-    { icon: <span className="text-3xl font-black">#</span>, color: colors.mutedLavender },
-    { icon: <Folder className="h-8 w-8" />, color: colors.softAqua },
-    { icon: <span className="text-3xl font-bold">@</span>, color: colors.sageGrey },
+    { icon: <FileText className={compactMode ? "h-5 w-5" : "h-8 w-8"} />, color: colors.dustyRose },
+    { icon: <span className={compactMode ? "text-xl font-black" : "text-3xl font-black"}>#</span>, color: colors.mutedLavender },
+    { icon: <Folder className={compactMode ? "h-5 w-5" : "h-8 w-8"} />, color: colors.softAqua },
+    { icon: <span className={compactMode ? "text-xl font-bold" : "text-3xl font-bold"}>@</span>, color: colors.sageGrey },
   ];
+
+  const radius = compactMode ? 78 : 140;
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
       <motion.div
-        className="absolute z-20 flex h-44 w-44 items-center justify-center rounded-[2rem] border-2 bg-white shadow-[0_20px_60px_-15px_rgba(205,173,204,0.4)]"
+        className={
+          compactMode
+            ? "absolute z-20 flex h-26 w-26 items-center justify-center rounded-2xl border-2 bg-white shadow-[0_12px_30px_-10px_rgba(205,173,204,0.35)]"
+            : "absolute z-20 flex h-44 w-44 items-center justify-center rounded-[2rem] border-2 bg-white shadow-[0_20px_60px_-15px_rgba(205,173,204,0.4)]"
+        }
         style={{ borderColor: colors.mutedLavender }}
         animate={{ scale: [1, 1.05, 1], rotate: [0, 3, -3, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Folder className="h-20 w-20" style={{ color: colors.mutedLavender }} />
+        <Folder
+          className={compactMode ? "h-12 w-12" : "h-20 w-20"}
+          style={{ color: colors.mutedLavender }}
+        />
       </motion.div>
 
       {items.map((item, i) => {
         const angle = (i * Math.PI * 2) / items.length;
-        const radius = 140;
         return (
           <motion.div
             key={i}
@@ -2643,9 +2689,16 @@ function PreparationScene() {
             style={{ x: Math.cos(angle) * radius, y: Math.sin(angle) * radius }}
           >
             <motion.div
-              animate={{ x: [0, -Math.cos(angle) * 12, 0], y: [0, -Math.sin(angle) * 12, 0] }}
+              animate={{
+                x: [0, -Math.cos(angle) * (compactMode ? 6 : 12), 0],
+                y: [0, -Math.sin(angle) * (compactMode ? 6 : 12), 0],
+              }}
               transition={{ duration: 4 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
-              className="flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-gray-100 bg-white shadow-xl"
+              className={
+                compactMode
+                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-gray-100 bg-white shadow-md"
+                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-gray-100 bg-white shadow-xl"
+              }
               style={{ color: item.color }}
             >
               {item.icon}
@@ -2658,10 +2711,10 @@ function PreparationScene() {
               <motion.line
                 x1="0"
                 y1="0"
-                x2={-Math.cos(angle) * (radius - 55)}
-                y2={-Math.sin(angle) * (radius - 55)}
+                x2={-Math.cos(angle) * (radius - (compactMode ? 32 : 55))}
+                y2={-Math.sin(angle) * (radius - (compactMode ? 32 : 55))}
                 stroke={item.color}
-                strokeWidth="3"
+                strokeWidth={compactMode ? 2 : 3}
                 strokeDasharray="6 6"
                 opacity="0.3"
               />

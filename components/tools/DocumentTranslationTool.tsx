@@ -31,6 +31,7 @@ import {
   SERVICE_SKIN_FAQ,
   SERVICE_SKIN_TAGLINE,
 } from "@/components/tools/service-skin/serviceSkinCopy";
+import FieldLabel from "@/app/components/shared/FieldLabel";
 
 interface DocumentTranslationToolProps extends ToolModeProps {
   showHeader?: boolean;
@@ -241,7 +242,9 @@ export default function DocumentTranslationTool({
         uploadData = await uploadRes.json();
         const created = uploadData as { documentId?: string; error?: string };
         if (!uploadRes.ok || !created.documentId) {
-          throw new Error(created.error || t("documentTranslation.uploadPage.validation.uploadFailed"));
+          throw new Error(
+            created.error || t("documentTranslation.uploadPage.validation.uploadFailed")
+          );
         }
         docId = created.documentId;
         pendingDraftRef.current = docId;
@@ -337,7 +340,8 @@ export default function DocumentTranslationTool({
                 <p className="text-sm font-semibold text-slate-800">{file?.name}</p>
 
                 <p className="text-xs text-slate-500">
-                  Document Type: <span className="font-medium text-slate-700 capitalize">{documentType}</span>
+                  Document Type:{" "}
+                  <span className="font-medium text-slate-700 capitalize">{documentType}</span>
                 </p>
 
                 {userNotes && (
@@ -347,7 +351,6 @@ export default function DocumentTranslationTool({
                 )}
               </div>
             </div>
-
           </div>
 
           {/* RIGHT COLUMN */}
@@ -378,20 +381,18 @@ export default function DocumentTranslationTool({
                   {hasWalletCredits && (
                     <div className="flex items-center justify-between text-sm text-[#0d7377]">
                       <span className="font-medium">Balance After Booking</span>
-                      <span className="font-bold">{(walletBalance ?? 25) - costCredits} Credits</span>
+                      <span className="font-bold">
+                        {(walletBalance ?? 25) - costCredits} Credits
+                      </span>
                     </div>
                   )}
 
                   <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
                     <span className="text-base font-bold text-slate-900">Total Due</span>
 
-                    <span className="text-xl font-black text-slate-900">
-                      25 Credits ($25.00)
-                    </span>
+                    <span className="text-xl font-black text-slate-900">25 Credits ($25.00)</span>
                   </div>
                 </div>
-
-                
               </div>
 
               {error && (
@@ -400,25 +401,25 @@ export default function DocumentTranslationTool({
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-between">
-                <Button
-                  onClick={onBack}
-                  variant="outline"
-                  className="w-full border-slate-300 text-slate-700 hover:bg-slate-100 sm:w-auto"
-                >
-                  Back
-                </Button>
-
+              <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-6">
                 <Button
                   onClick={hasWalletCredits ? onSubmit : () => onTopup(deficit)}
                   disabled={loading}
-                  className="w-full bg-teal-600 text-white hover:bg-teal-700 sm:w-auto"
+                  className="w-full bg-teal-600 text-white hover:bg-teal-700 min-h-11 h-auto py-2.5 px-4 text-sm font-semibold whitespace-normal text-center shadow-xs"
                 >
                   {loading
                     ? "Processing..."
                     : hasWalletCredits
                       ? "Pay 25 Credits & Confirm"
                       : `Top up ${deficit} Credits to Submit`}
+                </Button>
+
+                <Button
+                  onClick={onBack}
+                  variant="outline"
+                  className="w-full border-slate-300 text-slate-700 hover:bg-slate-100 min-h-10 h-auto py-2 px-4 text-sm font-medium"
+                >
+                  Back
                 </Button>
               </div>
             </div>
@@ -504,8 +505,11 @@ export default function DocumentTranslationTool({
 
               {/* Upload */}
               <section>
-                <span className="mb-2 block text-sm font-semibold">
-                  {t("documentTranslation.uploadPage.uploadSectionTitle")}
+                <span className="mb-2 block">
+                  <FieldLabel
+                    title={t("documentTranslation.uploadPage.uploadSectionTitle")}
+                    className="text-sm font-semibold"
+                  />
                 </span>
 
                 <div
@@ -564,8 +568,11 @@ export default function DocumentTranslationTool({
 
                 {/* Document Type Selection */}
                 <div className="mt-5">
-                  <label className="mb-2 block text-sm font-semibold">
-                    {t("documentTranslation.uploadPage.documentTypeLabel")}
+                  <label className="mb-2 block">
+                    <FieldLabel
+                      title={t("documentTranslation.uploadPage.documentTypeLabel")}
+                      className="text-sm font-semibold"
+                    />
                   </label>
                   <CustomDropdown
                     value={documentType}

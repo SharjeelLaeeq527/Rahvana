@@ -134,6 +134,15 @@ describe('/api/feature-usage route', () => {
     jest.doMock('@/lib/supabase/server', () => ({
       createClient: async () => fakeSupabase(tables, { user: { id: 'user-1' } }).client,
     }))
+    jest.doMock('@/lib/security/session-guard', () => ({
+      requireActiveSession: async () => ({
+        ok: true,
+        context: {
+          user: { id: 'user-1', email: 'u@example.com' },
+          sessionId: 'active-session',
+        },
+      }),
+    }))
     jest.doMock('@/lib/usage/checkFeatureUsage', () => ({
       checkFeatureUsage: async (...a: unknown[]) => {
         usageCalls.push(a)
@@ -144,6 +153,7 @@ describe('/api/feature-usage route', () => {
 
   afterAll(() => {
     jest.dontMock('@/lib/supabase/server')
+    jest.dontMock('@/lib/security/session-guard')
     jest.dontMock('@/lib/usage/checkFeatureUsage')
   })
 
@@ -156,11 +166,11 @@ describe('/api/feature-usage route', () => {
     }
   })
 
-  const route = () =>
-    require('@/app/api/feature-usage/route') as typeof import('@/app/api/feature-usage/route')
+  const route = async () => import('@/app/api/feature-usage/route')
 
   it('GET ignores a client-sent tier=executive', async () => {
-    const res = await route().GET(
+    const { GET } = await route()
+    const res = await GET(
       new Request('http://localhost/api/feature-usage?feature=photo_booth&tier=executive')
     )
     expect(res.status).toBe(200)
@@ -169,7 +179,8 @@ describe('/api/feature-usage route', () => {
   })
 
   it('POST ignores a client-sent tier=executive and refuses the locked feature', async () => {
-    const res = await route().POST(
+    const { POST } = await route()
+    const res = await POST(
       new Request('http://localhost/api/feature-usage', {
         method: 'POST',
         body: JSON.stringify({ feature: 'photo_booth', tier: 'executive' }),
@@ -181,7 +192,8 @@ describe('/api/feature-usage route', () => {
   })
 
   it("POST with another user's journey is refused", async () => {
-    const res = await route().POST(
+    const { POST } = await route()
+    const res = await POST(
       new Request('http://localhost/api/feature-usage', {
         method: 'POST',
         body: JSON.stringify({ feature: 'photo_booth', scope: 'journey', journeyId: J_OTHER }),
