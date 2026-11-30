@@ -1719,7 +1719,7 @@ function PoliceApplyContent({
             )}
 
             {currentStep === 3 && (
-              <motion.div key="step3" {...fadeIn} className="space-y-6 md:space-y-8">
+              <motion.div key="step3" {...fadeIn} className="svk-pcc-docs space-y-6 md:space-y-8">
                 <div className="space-y-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:space-y-8 md:rounded-[2.5rem] md:p-8">
                   <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
                     <div className="bg-primary/10 shrink-0 rounded-2xl p-2.5">

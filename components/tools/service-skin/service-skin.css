@@ -499,3 +499,37 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
   min-height: 2.5rem;
   white-space: normal;
 }
+
+/* Police verification, documents step: a calm upload list instead of the cramped
+   icon tiles, and a readable review summary. Visual only (class on step 3). */
+.svk-pcc-docs > div:first-child > .border-b:first-child { display: none; } /* repeats the step heading */
+.svk-pcc-docs > div:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
+.svk-pcc-docs .grid.gap-8 { gap: 1.25em; }
+.svk-pcc-docs .grid.gap-8 label[for] {
+  display: flex; width: 100%; align-items: center; gap: 0.85em;
+  min-height: var(--svk-field); padding: 0.55em 0.7em 0.55em 0.6em;
+  background: #fff; border: 1.5px dashed var(--svk-line); border-radius: 12px;
+  font-size: 1em; font-weight: 400;
+}
+.svk-pcc-docs .grid.gap-8 label[for]:hover { border-color: var(--svk-a); background: var(--svk-at); }
+.svk-pcc-docs .grid.gap-8 label[for] > div:first-child {
+  display: grid; place-items: center; width: 2.4em; height: 2.4em; padding: 0;
+  border-radius: 9px; background: var(--svk-at); box-shadow: none;
+}
+.svk-pcc-docs .grid.gap-8 label[for] > div:first-child svg { width: 1.05em; height: 1.05em; color: var(--svk-a); }
+.svk-pcc-docs .grid.gap-8 label[for] > div:nth-child(2) { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.svk-pcc-docs .grid.gap-8 label[for] > div:nth-child(2) p:first-child { font-size: 0.95em; font-weight: 600; margin: 0; }
+.svk-pcc-docs .grid.gap-8 label[for] > div:nth-child(2) p + p { font-size: 0.82em; margin: 0; color: var(--svk-mut); }
+/* A chosen file (the remove button only shows then): solid accent outline. */
+.svk-pcc-docs .grid.gap-8 label[for]:has(> button) { border-style: solid; border-color: var(--svk-a); }
+.svk-pcc-docs .grid.gap-8 label[for] > button { background: transparent; }
+
+/* Review summary: two roomy columns, values wrap instead of being cut off. */
+.svk-pcc-docs .lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em 1.5em; }
+.svk-pcc-docs .lg\:grid-cols-4 p { overflow: visible; white-space: normal; text-overflow: clip; }
+.svk-pcc-docs .lg\:grid-cols-4 p:first-child {
+  font-size: 0.78em; font-weight: 600; letter-spacing: 0.04em; color: var(--svk-mut); margin-bottom: 2px;
+}
+.svk-pcc-docs .lg\:grid-cols-4 p + p { font-size: 1em; font-weight: 600; color: var(--svk-ink); }
+.svk-pcc-docs .bg-primary\/5 { flex-direction: row; align-items: flex-start; gap: 0.8em; border-radius: 12px; padding: 0.9em 1em; }
+.svk-pcc-docs .bg-primary\/5 p { font-size: 0.9em; }
