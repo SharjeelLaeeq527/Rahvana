@@ -4,7 +4,19 @@
  * the call and tells "Auth is down" apart from "signed out".
  */
 import { AuthRetryableFetchError, AuthApiError } from "@supabase/supabase-js";
-import { getUserWithTimeout } from "@/lib/supabase/middleware";
+import {
+  getUserWithTimeout,
+  isCurrentSecuritySessionActive,
+} from "@/lib/supabase/middleware";
+import { getSecurityContext } from "@/lib/security/security-context";
+import { assertActiveSession } from "@/lib/security/session-registry";
+
+jest.mock("@/lib/security/security-context", () => ({
+  getSecurityContext: jest.fn(),
+}));
+jest.mock("@/lib/security/session-registry", () => ({
+  assertActiveSession: jest.fn(),
+}));
 
 type Client = Parameters<typeof getUserWithTimeout>[0];
 
@@ -69,5 +81,56 @@ describe("getUserWithTimeout", () => {
     const result = await pending;
     expect(result.unavailable).toBe(true);
     if (result.unavailable) expect(result.reason).toMatch(/timeout/);
+  });
+});
+
+describe("isCurrentSecuritySessionActive", () => {
+  const user = { id: "user-1" } as never;
+  const request = {} as never;
+  const supabase = {} as never;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it("rejects a revoked session", async () => {
+    jest.mocked(getSecurityContext).mockResolvedValue({
+      user,
+      sessionId: "e67a4817-093f-4f90-86c0-17b9c68d78f1",
+    } as never);
+    jest.mocked(assertActiveSession).mockResolvedValue(false);
+
+    await expect(
+      isCurrentSecuritySessionActive(supabase, request, user)
+    ).resolves.toBe(false);
+    expect(assertActiveSession).toHaveBeenCalledWith(
+      "user-1",
+      "e67a4817-093f-4f90-86c0-17b9c68d78f1",
+      expect.any(AbortSignal)
+    );
+  });
+
+  it("keeps legacy sessions without a registry ID compatible", async () => {
+    jest.mocked(getSecurityContext).mockResolvedValue({
+      user,
+      sessionId: null,
+    } as never);
+
+    await expect(
+      isCurrentSecuritySessionActive(supabase, request, user)
+    ).resolves.toBe(true);
+    expect(assertActiveSession).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the registry check fails", async () => {
+    jest.mocked(getSecurityContext).mockResolvedValue({
+      user,
+      sessionId: "e67a4817-093f-4f90-86c0-17b9c68d78f1",
+    } as never);
+    jest.mocked(assertActiveSession).mockRejectedValue(new Error("registry unavailable"));
+
+    await expect(
+      isCurrentSecuritySessionActive(supabase, request, user)
+    ).rejects.toThrow("registry unavailable");
   });
 });
