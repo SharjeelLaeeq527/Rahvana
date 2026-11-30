@@ -488,6 +488,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 
 /* Checkout steps: the price box (2/5 of the split) is narrow inside the form column,
    so its action buttons wrap instead of running out of the card. Layout unchanged. */
+.svk .svk-body .md\:col-span-2 .border-t,
 .svk .svk-body .md\:col-span-2 .flex.justify-between.border-t {
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -533,3 +534,23 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 .svk-pcc-docs .lg\:grid-cols-4 p + p { font-size: 1em; font-weight: 600; color: var(--svk-ink); }
 .svk-pcc-docs .bg-primary\/5 { flex-direction: row; align-items: flex-start; gap: 0.8em; border-radius: 12px; padding: 0.9em 1em; }
 .svk-pcc-docs .bg-primary\/5 p { font-size: 0.9em; }
+
+/* Medical, documents step: the upload boxes are <label>s, which the generic label rule
+   above turns inline. Give them the same row look as the Police documents step. */
+.svk-body label[for].h-24.border-dashed {
+  display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.85em;
+  width: 100%; height: auto; min-height: var(--svk-field); padding: 0.55em 0.9em 0.55em 0.6em;
+  background: #fff; border: 1.5px dashed var(--svk-line); border-radius: 12px;
+  font-size: 1em; font-weight: 400; color: var(--svk-ink);
+}
+.svk-body label[for].h-24.border-dashed:hover { border-color: var(--svk-a); background: var(--svk-at); color: var(--svk-ink); }
+.svk-body label[for].h-24.border-dashed > svg {
+  box-sizing: content-box; width: 1.05em; height: 1.05em; margin: 0; padding: 0.68em;
+  border-radius: 9px; background: var(--svk-at); color: var(--svk-a); flex-shrink: 0;
+}
+.svk-body label[for].h-24.border-dashed > span { font-size: 0.95em; font-weight: 600; }
+/* A chosen file shows its name in green under the box: outline the box in the accent. */
+.svk-body .space-y-2:has(> p.text-green-600) > label[for].h-24.border-dashed {
+  border-style: solid; border-color: var(--svk-a);
+}
+.svk-body .space-y-2 > p.text-green-600 { color: var(--svk-a); font-weight: 500; }

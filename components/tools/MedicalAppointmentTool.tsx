@@ -2085,8 +2085,8 @@ const CheckoutStep = ({
                 Secure Transaction
               </h5>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Standalone bookings are paid with your Rahvana Wallet credits ($1 = 1 credit).
-                If your balance is short, you can top up instantly via Stripe.
+                Standalone bookings are paid with your Rahvana Wallet credits ($1 = 1 credit). If
+                your balance is short, you can top up instantly via Stripe.
               </p>
             </div>
           </div>
@@ -2116,9 +2116,7 @@ const CheckoutStep = ({
                 {hasWalletCredits && (
                   <div className="flex items-center justify-between text-sm text-[#0d7377]">
                     <span className="font-medium">Balance After Booking</span>
-                    <span className="font-bold">
-                      {(walletBalance ?? 5) - costCredits} Credits
-                    </span>
+                    <span className="font-bold">{(walletBalance ?? 5) - costCredits} Credits</span>
                   </div>
                 )}
 
@@ -2135,7 +2133,7 @@ const CheckoutStep = ({
               </div>
             )}
 
-            <div className="mt-6 flex justify-between border-t border-slate-200 pt-6">
+            <div className="mt-6 flex flex-col-reverse justify-between border-t border-slate-200 pt-6">
               <Button
                 onClick={onBack}
                 variant="outline"
