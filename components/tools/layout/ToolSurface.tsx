@@ -39,5 +39,5 @@ export function useToolPlacement(): ToolPlacement {
  */
 export function ToolPageFrame({ children }: { children: React.ReactNode }) {
   const placement = useToolPlacement();
-  return <div className={placement === "page" ? "mt-[55px]" : undefined}>{children}</div>;
+  return <div className={placement === "page" ? "" : undefined}>{children}</div>;
 }
