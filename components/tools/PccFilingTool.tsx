@@ -1253,24 +1253,33 @@ function PoliceApplyContent({
                 </div>
 
                 <div className="space-y-2">
-                  <FieldLabel title="Select Your Current District" />
-                  <select
-                    name="district"
-                    value={formData.district}
-                    onChange={handleChange}
-                    className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
-                  >
-                    <option value="">Select District</option>
-                    <option value="Karachi Central">Karachi Central</option>
-                    <option value="Karachi East">Karachi East</option>
-                    <option value="Karachi South">Karachi South</option>
-                    <option value="Karachi West">Karachi West</option>
-                    <option value="Korangi">Korangi</option>
-                    <option value="Malir">Malir</option>
-                    <option value="Hyderabad">Hyderabad</option>
-                    <option value="Sukkur">Sukkur</option>
-                  </select>
-                </div>
+  <FieldLabel title="Select Your Current District" />
+
+  <CustomDropdown
+    value={formData.district}
+    onChange={(value) =>
+      handleChange({
+        target: {
+          name: "district",
+          value,
+        },
+      } as React.ChangeEvent<HTMLSelectElement>)
+    }
+    placeholder="Select District"
+    className="w-full"
+    triggerClassName="min-h-[56px] rounded-2xl border border-transparent bg-gray-50 px-4 py-4 text-sm font-medium text-gray-700 shadow-none hover:bg-white focus:ring-4 focus:ring-primary/5"
+    options={[
+      { value: "Karachi Central", label: "Karachi Central" },
+      { value: "Karachi East", label: "Karachi East" },
+      { value: "Karachi South", label: "Karachi South" },
+      { value: "Karachi West", label: "Karachi West" },
+      { value: "Korangi", label: "Korangi" },
+      { value: "Malir", label: "Malir" },
+      { value: "Hyderabad", label: "Hyderabad" },
+      { value: "Sukkur", label: "Sukkur" },
+    ]}
+  />
+</div>
 
                 <div className="space-y-6 rounded-3xl border border-gray-100 bg-gray-50 p-6 md:rounded-[2.5rem] md:p-8">
                   <FieldLabel title="Presently Residing" />
