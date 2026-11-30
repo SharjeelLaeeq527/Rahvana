@@ -2236,8 +2236,8 @@ function PricingContent() {
                                 }`}
                               >
                                 {isAddingAnotherParent
-                                  ? `${totalEffectiveParents} Total Parents (${parentCount} being added)`
-                                  : `${parentCount} Parents Selected`}
+                                  ? `${totalEffectiveParents} Total Parents (${candidateCount} being added)`
+                                  : `${candidateCount} Parents Selected`}
                               </span>
                             </div>
 
