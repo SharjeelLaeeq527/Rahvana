@@ -219,25 +219,25 @@ const CheckoutStep = ({
               </div>
             )}
 
-            <div className="mt-6 flex flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <button
-                type="button"
-                onClick={onBack}
-                className="w-full rounded-2xl bg-gray-100 px-6 py-3.5 text-center text-sm font-bold text-gray-700 transition-all hover:bg-gray-200 active:scale-[0.99] sm:w-auto sm:py-3"
-              >
-                Back
-              </button>
+            <div className="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-6">
               <button
                 type="button"
                 onClick={hasWalletCredits ? onSubmit : () => onTopup(deficit)}
                 disabled={loading}
-                className="bg-primary hover:bg-primary/90 flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold whitespace-nowrap text-white shadow-sm transition-all active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8 sm:py-3"
+                className="bg-primary hover:bg-primary/90 flex w-full min-h-11 items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold whitespace-normal text-white shadow-sm transition-all active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
                   ? "Processing..."
                   : hasWalletCredits
                     ? "Pay 25 Credits & Confirm"
                     : `Top up ${deficit} Credits to Submit`}
+              </button>
+              <button
+                type="button"
+                onClick={onBack}
+                className="w-full rounded-2xl bg-gray-100 px-6 py-2.5 text-center text-sm font-bold text-gray-700 transition-all hover:bg-gray-200 active:scale-[0.99]"
+              >
+                Back
               </button>
             </div>
           </div>

@@ -488,6 +488,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 
 /* Checkout steps: the price box (2/5 of the split) is narrow inside the form column,
    so its action buttons wrap instead of running out of the card. Layout unchanged. */
+.svk .svk-body .md\:col-span-2 .border-t,
 .svk .svk-body .md\:col-span-2 .flex.justify-between.border-t {
   flex-wrap: wrap;
   gap: 0.75rem;
