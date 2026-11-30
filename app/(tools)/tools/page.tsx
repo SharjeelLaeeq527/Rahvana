@@ -487,16 +487,12 @@ function ToolCard({
       </div>
     ) : (
       <div className="flex items-center justify-between gap-3">
-        <span className="flex items-center">
-          {perItemCredits !== null && !isInsideJourney && (
-            <CatalogPrice
-              kind="tools"
-              size={22}
-              amount={perItemCredits}
-              suffix="credits per form"
-            />
-          )}
-        </span>
+        <CatalogPrice
+          kind="tools"
+          size={22}
+          amount={perItemCredits}
+          suffix={tool.id === "interview-prep" ? "credits per session" : "credits per form"}
+        />
         {isRouteLocked ? (
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-dark)]">
             <Lock size={14} />
