@@ -807,3 +807,84 @@
 .rvd .frame.side .sq { flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 5px; }
 /* The two question links wrap onto a second line when the score column is narrow. */
 .rvd .sq { flex-wrap: wrap; row-gap: 2px; }
+
+
+/* ─── Journey Dashboard Desktop — Dark Mode Overrides ───────────────────────
+   Added by the dark-mode migration (Phase 4).
+   All rules are scoped to .dark .rvd / .dark .rvd-portal so they fire only
+   when the site is in dark mode. We override the CSS custom-properties that
+   were set at the top of this file and patch structural backgrounds.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.dark .rvd,
+.dark .rvd-portal {
+  /* Text */
+  --ink:  #e2e8f0;        /* was #14263a */
+  --mute: #94a3b8;        /* was #6b7e90 */
+
+  /* Brand teal — keep hue, lighten for dark-bg legibility */
+  --t1: #2dd4bf;          /* was #0d7377 */
+  --t2: #14b8a6;          /* was #0d9488 */
+  --t3: #0d9488;          /* was #0a5a5d */
+  --tint: #0f2a2a;        /* was #f4fafa */
+
+  /* Semantic chips */
+  --rose:  #3b1a1f;       /* was #fde8ec */
+  --blue:  #172035;       /* was #e3edf9 */
+  --roseD: #f9a8b8;       /* was #b4405a */
+  --blueD: #93c5fd;       /* was #3b62a0 */
+  --sand:  #d4a74a;       /* same warm gold */
+
+  /* Shadow */
+  --sh: 0 0 0 1px rgba(255,255,255,0.06), 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* ── Page backdrop — lower dashboard.png opacity in dark ─────────────────── */
+@media (min-width: 1024px) {
+  .dark .rv-dash-bg {
+    background:
+      linear-gradient(rgba(15, 23, 42, 0.90), rgba(15, 23, 42, 0.90)),
+      url("/assets/images/dashboard.png") center / cover no-repeat;
+  }
+}
+
+/* ── Structural backgrounds ─────────────────────────────────────────────── */
+.dark .rvd .frame {
+  background: #0f1a1b;
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.04) inset,
+    0 2px 6px rgba(0,0,0,0.4),
+    0 40px 90px -10px rgba(0,0,0,0.5);
+}
+
+.dark .rvd .card {
+  background: #111f20;
+}
+
+.dark .rvd .chip {
+  background: #1a2e30;
+  border-color: rgba(255,255,255,0.10);
+}
+
+.dark .rvd .btn {
+  border-color: rgba(255,255,255,0.12);
+  color: var(--ink);
+}
+.dark .rvd .btn:hover:not(:disabled) {
+  background: #1a2e30;
+  border-color: rgba(255,255,255,0.20);
+}
+
+/* Journey-line step label text shadow — adapt to dark bg */
+.dark .rvd .jl .sl2 {
+  text-shadow:
+    0 0 3px #0f1a1b,
+    0 0 3px #0f1a1b,
+    0 0 2px #0f1a1b;
+}
+
+/* Step tracker nx badge */
+.dark .rvd .nx b {
+  background: #1a2e30;
+}

@@ -1058,14 +1058,14 @@ export default function MyJourneysPage() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-[80vh] flex-col items-center justify-center bg-[#f7fbfb]">
+      <div className="flex min-h-[80vh] flex-col items-center justify-center bg-background">
         <Loader size="md" />
       </div>
     );
   }
 
   return (
-    <main className="relative overflow-hidden bg-[#F6F4EF]">
+    <main className="relative overflow-hidden bg-background">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
         <div className="grid-bg absolute inset-0" />
@@ -1076,7 +1076,7 @@ export default function MyJourneysPage() {
 
         <div className="absolute bottom-0 left-1/3 h-[400px] w-[400px] rounded-full bg-[#0d7377]/5 blur-[130px]" />
 
-        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-white/80 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-background/80 to-transparent" />
       </div>
 
       <div className="relative z-10">
@@ -1199,7 +1199,7 @@ export default function MyJourneysPage() {
           <div className="mx-auto max-w-7xl">
             <div className="mb-8 flex flex-row gap-4 sm:items-center">
               <div className="relative flex-1">
-                <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400">
+                <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground">
                   <Search className="h-4 w-4" />
                 </div>
                 <input
@@ -1207,7 +1207,7 @@ export default function MyJourneysPage() {
                   suppressHydrationWarning
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm shadow-[0_10px_30px_-12px_rgba(22,48,44,0.12)] transition-all outline-none focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 sm:py-4"
+                  className="w-full rounded-xl border border-line bg-card py-3 pr-4 pl-10 text-sm shadow-[0_10px_30px_-12px_rgba(22,48,44,0.12)] transition-all outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 sm:py-4"
                   placeholder="Search by journey name, type, or candidate name..."
                 />
               </div>
@@ -1486,9 +1486,9 @@ function JourneyCard({
       className={`group relative flex h-full cursor-pointer flex-col gap-0 overflow-hidden rounded-3xl border p-0 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-[#14a0a6]/50 focus-visible:outline-none ${
         isActiveJourney
           ? meta.isCurrentActive
-            ? "border-[#0d7377]/40 bg-white/90 shadow-[0_20px_60px_rgba(13,115,119,0.18)] ring-2 ring-[#0d7377]/25 hover:border-[#0d7377]/60 hover:shadow-[0_28px_70px_rgba(13,115,119,0.24)]"
-            : "border-white/80 bg-white/75 shadow-[0_18px_55px_rgba(15,61,63,0.08)] hover:border-[#14a0a6]/30 hover:shadow-[0_28px_70px_rgba(13,115,119,0.16)]"
-          : "border-slate-200/70 bg-slate-100/60 opacity-60 shadow-xs grayscale-[0.75] hover:border-slate-300 hover:opacity-95 hover:shadow-[0_18px_50px_rgba(15,61,63,0.1)] hover:grayscale-0"
+            ? "border-[#0d7377]/40 bg-card/90 shadow-[0_20px_60px_rgba(13,115,119,0.18)] ring-2 ring-[#0d7377]/25 hover:border-[#0d7377]/60 hover:shadow-[0_28px_70px_rgba(13,115,119,0.24)]"
+            : "border-border/80 bg-card/75 shadow-[0_18px_55px_rgba(15,61,63,0.08)] hover:border-[#14a0a6]/30 hover:shadow-[0_28px_70px_rgba(13,115,119,0.16)]"
+          : "border-line/70 bg-muted/60 opacity-60 shadow-xs grayscale-[0.75] hover:border-line hover:opacity-95 hover:shadow-[0_18px_50px_rgba(15,61,63,0.1)] hover:grayscale-0"
       }`}
     >
       {/* Native clickable link overlay so Ctrl+click, Cmd+click, and middle-click open in a new tab */}
@@ -1520,7 +1520,7 @@ function JourneyCard({
       {/* Image */}
       <div
         className={`relative h-58 overflow-hidden ${
-          isActiveJourney ? "bg-[#dbeeee]" : "bg-slate-200"
+          isActiveJourney ? "bg-brand-soft" : "bg-muted"
         }`}
       >
         <Image
@@ -1750,21 +1750,21 @@ function JourneyCard({
 
         {/* Progress block / Multi-Candidate Profile summary */}
         {isMultiCandidate && candidateCount && candidateCount > 0 ? (
-          <div className="relative mt-1 flex items-center justify-between rounded-[20px] border border-[#0d7377]/10 bg-linear-to-br from-[#f2fbfb] to-white p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <div className="relative mt-1 flex items-center justify-between rounded-[20px] border border-primary/10 bg-linear-to-br from-brand-soft to-card p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#e8f6f6] text-[#0d7377] shadow-xs">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-text shadow-xs">
                 <Users className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-800">
+                <p className="truncate text-xs font-bold text-strong">
                   {candidateCount} Beneficiary {candidateCount === 1 ? "Profile" : "Profiles"}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[11px] text-subtle">
                   Select a profile to view progress
                 </p>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0d7377]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0d7377] transition-colors group-hover:bg-[#0d7377] group-hover:text-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-brand-text transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               Launch <ArrowRight className="h-3 w-3" />
             </span>
           </div>
@@ -1772,25 +1772,25 @@ function JourneyCard({
           <div className="my-0.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+                <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
                   Progress
                 </span>
                 <span
                   className={`text-[13px] font-bold tracking-tight ${
-                    isActiveJourney ? "text-[#0a5a5d]" : "text-slate-700"
+                    isActiveJourney ? "text-brand-text" : "text-default"
                   }`}
                 >
                   {progress}%
                 </span>
               </div>
 
-              <p className="text-[11px] font-medium text-slate-500">
-                <span className="font-semibold text-slate-700">{completedSteps}</span>
-                <span className="text-slate-400">/{totalSteps} steps</span>
+              <p className="text-[11px] font-medium text-subtle">
+                <span className="font-semibold text-default">{completedSteps}</span>
+                <span className="text-faint">/{totalSteps} steps</span>
               </p>
             </div>
 
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#dceeed]">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-soft">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
@@ -1868,7 +1868,7 @@ function EmptyJourneyState({
         duration: 0.35,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative overflow-hidden rounded-[28px] border border-[#0d7377]/10 bg-white/85 shadow-[0_24px_70px_rgba(15,61,63,0.08)] backdrop-blur-xl"
+      className="relative overflow-hidden rounded-[28px] border border-primary/10 bg-card/85 shadow-[0_24px_70px_rgba(15,61,63,0.08)] backdrop-blur-xl"
     >
       {/* Subtle decorative glow */}
       <div className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-[#32e0c4]/10 blur-3xl" />
@@ -1876,23 +1876,23 @@ function EmptyJourneyState({
 
       <div className="relative flex flex-col items-center px-6 py-14 text-center sm:px-10 sm:py-16 lg:py-20">
         {/* Icon */}
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#0d7377]/10 bg-[#e8f6f6] text-[#0d7377] shadow-sm">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/10 bg-brand-soft text-brand-text shadow-sm">
           <Route className="h-6 w-6" />
         </div>
 
         {/* Content */}
         <div className="mt-6 max-w-xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#0d7377] uppercase">
+          <p className="text-xs font-semibold tracking-[0.2em] text-brand-text uppercase">
             {isFiltered ? "No matching journeys" : "No journeys yet"}
           </p>
 
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-strong sm:text-3xl">
             {isFiltered
               ? "Try a different search or filter"
               : "Start your first immigration journey"}
           </h2>
 
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-subtle sm:text-base">
             {isFiltered
               ? "No journeys match the current criteria. Clear them to see all of your saved journeys."
               : "Select your visa category and receive a clear, step-by-step roadmap for your immigration process."}
@@ -1902,13 +1902,13 @@ function EmptyJourneyState({
         {/* Action */}
         <Button
           onClick={isFiltered ? onClearFilters : onStartJourney}
-          className="group mt-8 h-12 rounded-full bg-[#0d7377] px-6 font-semibold text-white shadow-[0_12px_28px_rgba(13,115,119,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d] hover:shadow-[0_16px_34px_rgba(13,115,119,0.28)]"
+          className="group mt-8 h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground shadow-[0_12px_28px_rgba(13,115,119,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_16px_34px_rgba(13,115,119,0.28)]"
         >
           {isFiltered ? "Clear Search & Filters" : "Start Your First Journey"}
           <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Button>
 
-        <p className="mt-4 text-xs text-slate-400">
+        <p className="mt-4 text-xs text-faint">
           You can save your progress and continue anytime.
         </p>
       </div>
@@ -1922,10 +1922,10 @@ function JourneyCardsSkeleton() {
       {Array.from({ length: 8 }).map((_, index) => (
         <Card
           key={index}
-          className="relative flex h-full flex-col gap-0 overflow-hidden rounded-3xl border border-white/80 bg-white/75 p-0 shadow-[0_18px_55px_rgba(15,61,63,0.08)]"
+          className="relative flex h-full flex-col gap-0 overflow-hidden rounded-3xl border border-border/80 bg-card/75 p-0 shadow-[0_18px_55px_rgba(15,61,63,0.08)]"
         >
           {/* Image skeleton */}
-          <div className="relative h-58 overflow-hidden bg-slate-200/70">
+          <div className="relative h-58 overflow-hidden bg-muted/70">
             <div className="absolute inset-0 animate-pulse bg-linear-to-r from-slate-200/60 via-slate-100/80 to-slate-200/60" />
 
             {/* Top badges */}

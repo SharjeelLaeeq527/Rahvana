@@ -726,7 +726,7 @@ const PortalWallet: React.FC = () => {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4">
         <Loader size="lg" />
-        <p className="mt-2 text-sm font-medium text-[#0d7377]">Loading your vault...</p>
+        <p className="mt-2 text-sm font-medium text-brand-text">Loading your vault...</p>
       </div>
     );
   }
