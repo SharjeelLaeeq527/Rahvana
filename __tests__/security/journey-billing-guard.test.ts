@@ -93,6 +93,15 @@ jest.mock("@/lib/supabase/server", () => ({
 }));
 jest.mock("@supabase/ssr", () => ({ createServerClient: () => createFakeSupabase(profileTables) }));
 jest.mock("@/lib/encryption", () => ({ encrypt: (v: string) => v, decrypt: (v: string) => v }));
+jest.mock("@/lib/security/session-guard", () => ({
+  requireActiveSession: async () => ({
+    ok: true,
+    context: {
+      user: { id: "u1" },
+      sessionId: "active-session",
+    },
+  }),
+}));
 
 import { POST as profileComplete } from "@/app/api/profile/complete/route";
 

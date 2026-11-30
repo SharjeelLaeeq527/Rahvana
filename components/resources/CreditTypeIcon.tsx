@@ -1,3 +1,4 @@
+import { Coins } from "lucide-react";
 import Image from "next/image";
 
 /**
@@ -60,13 +61,13 @@ export interface CreditTypeIconProps {
 
 export default function CreditTypeIcon({
   size = 28,
-  className = "",
+  className = "text-primary",
   amount,
   suffix = CURRENCY_LABEL,
   layout = "inline",
   amountClassName = "",
 }: CreditTypeIconProps) {
-  const icon = <SeedJarSvg size={size} className={className} />;
+  const icon = <Coins size={size} className={className} />;
 
   // Standalone icon mode
   if (amount === undefined || amount === null) {
@@ -79,11 +80,7 @@ export default function CreditTypeIcon({
         {icon}
         <div className="flex flex-col justify-center leading-tight">
           <span className={NUMBER_CLS}>{amount}</span>
-          {suffix && (
-            <span className={`mt-0.5 text-[12px] ${LABEL_CLS}`}>
-              {suffix}
-            </span>
-          )}
+          {suffix && <span className={`mt-0.5 text-[12px] ${LABEL_CLS}`}>{suffix}</span>}
         </div>
       </div>
     );
@@ -94,11 +91,7 @@ export default function CreditTypeIcon({
       {icon}
       <div className="flex items-baseline gap-1 leading-none">
         <span className={NUMBER_CLS}>{amount}</span>
-        {suffix && (
-          <span className={`text-[13px] ${LABEL_CLS}`}>
-            {suffix}
-          </span>
-        )}
+        {suffix && <span className={`text-[13px] ${LABEL_CLS}`}>{suffix}</span>}
       </div>
     </div>
   );

@@ -211,17 +211,17 @@ export default function PdfToolkitTool({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(id)}
-                  className={`flex flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left transition ${
+                  className={`flex flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left transition shadow-xs ${
                     active
-                      ? "border-[var(--tool-accent)] bg-[var(--tool-accent-tint)]"
+                      ? "border-[var(--tool-accent)] bg-[var(--tool-accent-tint)] shadow-sm ring-1 ring-[var(--tool-accent)]/20"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
                   }`}
                 >
                   <span
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all ${
                       active
-                        ? "bg-[var(--tool-accent)] text-white"
-                        : "bg-[var(--tool-accent-tint)] text-[var(--tool-accent-dark)]"
+                        ? "bg-[var(--tool-accent)] text-white shadow-sm"
+                        : "bg-[var(--tool-accent-tint)] text-[var(--tool-accent)]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
