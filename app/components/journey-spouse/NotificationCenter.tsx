@@ -47,7 +47,7 @@ const PRIORITY_DOT: Record<string, string> = {
   critical: "bg-red-500",
   high: "bg-orange-400",
   normal: "bg-primary",
-  low: "bg-slate-300",
+  low: "bg-muted-foreground/40",
 };
 
 // ─────────────────────────────────────────────────────────────
@@ -171,14 +171,14 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
   const noRealId = !resolvedJourneyId;
 
   return (
-    <div className="flex flex-col h-full bg-white border-l border-[#d0e4f7] shadow-2xl w-[360px] animate-in slide-in-from-right duration-300">
+    <div className="flex flex-col h-full bg-card border-l border-border shadow-2xl w-[360px] animate-in slide-in-from-right duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between p-5 border-b border-[#d0e4f7]">
+      <div className="flex items-center justify-between p-5 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
             <Bell size={16} className="text-primary" />
           </div>
-          <h2 className="text-[15px] font-black text-[#0c1b33]">Notifications</h2>
+          <h2 className="text-[15px] font-black text-foreground">Notifications</h2>
         </div>
         <div className="flex items-center gap-2">
           {unread.length > 0 && (
@@ -189,7 +189,7 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
           {onClose && (
             <button
               onClick={onClose}
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[#6b8097] hover:bg-[#f4f7fb] transition-colors"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
             >
               <X size={14} />
             </button>
@@ -202,13 +202,13 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
         {/* Journey not synced to DB yet */}
         {noRealId && (
           <div className="flex flex-col items-center justify-center h-full p-10 text-center">
-            <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4">
-              <Bell size={24} className="text-slate-200" />
+            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
+              <Bell size={24} className="text-muted-foreground/30" />
             </div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33] mb-1">
+            <h3 className="text-[14px] font-bold text-foreground mb-1">
               Notifications activate after sync
             </h3>
-            <p className="text-[12px] text-[#6b8097] leading-relaxed">
+            <p className="text-[12px] text-muted-foreground leading-relaxed">
               Complete a step to sync your journey to the server, then notifications will appear
               here.
             </p>
@@ -238,11 +238,11 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
         {/* Empty */}
         {!noRealId && !loading && !error && reminders.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full p-10 text-center">
-            <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
               <CheckCircle2 size={24} className="text-green-300" />
             </div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33] mb-1">All caught up!</h3>
-            <p className="text-[12px] text-[#6b8097] leading-relaxed">
+            <h3 className="text-[14px] font-bold text-foreground mb-1">All caught up!</h3>
+            <p className="text-[12px] text-muted-foreground leading-relaxed">
               No pending notifications. When reminders are due, they'll appear here.
             </p>
           </div>
@@ -250,7 +250,7 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
 
         {/* Notification list */}
         {!noRealId && !loading && reminders.length > 0 && (
-          <div className="divide-y divide-[#d0e4f7]/50">
+          <div className="divide-y divide-border/50">
             {reminders.map((r) => {
               const isRead = readIds.has(r.id);
               return (
@@ -259,9 +259,9 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
                   className={`p-5 transition-colors relative group ${
                     !isRead
                       ? r.priority === "critical" || r.priority === "high"
-                        ? "bg-orange-50"
-                        : "bg-[#f0f7ff]"
-                      : "bg-white hover:bg-slate-50"
+                        ? "bg-amber-500/10"
+                        : "bg-brand-soft"
+                      : "bg-card hover:bg-muted/40"
                   }`}
                 >
                   {/* Left border — only when unread */}
@@ -282,11 +282,11 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <span
-                          className={`text-[13px] line-clamp-1 ${isRead ? "font-medium text-[#6b8097]" : "font-bold text-[#0c1b33]"}`}
+                          className={`text-[13px] line-clamp-1 ${isRead ? "font-medium text-muted-foreground" : "font-bold text-foreground"}`}
                         >
                           {r.title}
                         </span>
-                        <span className="text-[10px] text-[#6b8097] whitespace-nowrap ml-2">
+                        <span className="text-[10px] text-muted-foreground whitespace-nowrap ml-2">
                           {new Date(r.created_at).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -295,7 +295,7 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
                       </div>
 
                       <p
-                        className={`text-[12px] leading-relaxed mb-3 line-clamp-3 ${isRead ? "text-[#6b8097]" : "text-[#3a4f63]"}`}
+                        className={`text-[12px] leading-relaxed mb-3 line-clamp-3 ${isRead ? "text-muted-foreground" : "text-foreground/80"}`}
                       >
                         {r.body}
                       </p>
@@ -323,7 +323,7 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
                         )}
                         <button
                           onClick={() => dismiss(r.id)}
-                          className="text-[10px] text-[#6b8097] hover:text-red-400 font-medium ml-auto"
+                          className="text-[10px] text-muted-foreground hover:text-red-400 font-medium ml-auto"
                         >
                           Delete
                         </button>
@@ -339,10 +339,10 @@ export default function NotificationCenter({ journeyId, onClose }: NotificationC
 
       {/* Footer */}
       {!noRealId && reminders.length > 0 && (
-        <div className="p-4 border-t border-[#d0e4f7] bg-slate-50">
+        <div className="p-4 border-t border-border bg-muted/30">
           <button
             onClick={() => reminders.forEach((r) => dismiss(r.id))}
-            className="w-full py-2.5 rounded-lg border border-[#d0e4f7] bg-white text-[12px] font-bold text-[#3a4f63] hover:bg-slate-50 transition-colors"
+            className="w-full py-2.5 rounded-lg border border-border bg-card text-[12px] font-bold text-foreground hover:bg-muted transition-colors"
           >
             Delete all
           </button>
