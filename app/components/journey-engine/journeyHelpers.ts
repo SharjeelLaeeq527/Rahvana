@@ -1,5 +1,10 @@
 import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import type {
+  ApplicantVisibleWhen,
+  JourneyApplicant,
+  StepApplicantMetadataMap,
+} from "@/types/applicant";
 
 /**
  * Get the display number for a step.
@@ -322,5 +327,93 @@ export function getQuestProgress(step: any, state: any) {
     total: totalRequired,
     percentage: Math.round((totalAnswered / totalRequired) * 100),
     isComplete,
+  };
+}
+
+function computeAgeYears(dateOfBirth?: string): number | null {
+  if (!dateOfBirth) return null;
+  const birth = new Date(dateOfBirth);
+  if (isNaN(birth.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - birth.getFullYear();
+  const m = now.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) {
+    age--;
+  }
+  return age;
+}
+
+/**
+ * Filters a journey's applicant roster (principal + derivatives) for a per-applicant step
+ * using `step.applicant_visible_when` and excludes soft-removed applicants.
+ */
+export function getApplicantsForStep(
+  step: RoadmapStepV3,
+  applicants: JourneyApplicant[] = []
+): JourneyApplicant[] {
+  const active = applicants.filter((a) => a.status !== "removed");
+  if (step.applicant_scope !== "per_applicant") return [];
+
+  const rules: ApplicantVisibleWhen | undefined = step.applicant_visible_when;
+  if (!rules) return active;
+
+  return active.filter((applicant) => {
+    if (rules.relation && rules.relation.length > 0 && !rules.relation.includes(applicant.relation)) {
+      return false;
+    }
+    if (rules.status && rules.status.length > 0 && applicant.status !== "removed") {
+      if (!rules.status.includes(applicant.status)) return false;
+    }
+    if (rules.minAge !== undefined || rules.maxAge !== undefined) {
+      const age = computeAgeYears(applicant.dateOfBirth);
+      // If DOB is unknown yet, keep the applicant visible rather than silently hiding a required step.
+      if (age !== null) {
+        if (rules.minAge !== undefined && age < rules.minAge) return false;
+        if (rules.maxAge !== undefined && age > rules.maxAge) return false;
+      }
+    }
+    return true;
+  });
+}
+
+/**
+ * Computes sub-step completion counts for a per-applicant step from `step.metadata.applicants`.
+ * Applicants marked "joining_later" (on their roster entry or sub-step status) do not block
+ * parent step completion.
+ */
+export function getStepApplicantProgress(
+  step: RoadmapStepV3,
+  stepMetadata: { applicants?: StepApplicantMetadataMap } | undefined,
+  applicants: JourneyApplicant[] = []
+) {
+  const visible = getApplicantsForStep(step, applicants);
+  const progressMap: StepApplicantMetadataMap = stepMetadata?.applicants || {};
+
+  let done = 0;
+  let counted = 0;
+  let joiningLater = 0;
+
+  for (const applicant of visible) {
+    const entry = progressMap[applicant.id];
+    const isJoiningLater =
+      applicant.status === "joining_later" || entry?.status === "joining_later";
+
+    if (isJoiningLater) {
+      joiningLater++;
+      continue;
+    }
+
+    counted++;
+    if (entry?.status === "done") {
+      done++;
+    }
+  }
+
+  return {
+    done,
+    counted,
+    joiningLater,
+    totalVisible: visible.length,
+    isComplete: counted > 0 && done >= counted,
   };
 }

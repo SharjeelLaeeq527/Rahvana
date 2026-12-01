@@ -21,6 +21,7 @@ import type { CaseStrengthProfile } from "./types";
 import { IR1_PROFILE } from "./ir1";
 import { IR5_PROFILE } from "./ir5";
 import { IR2_PROFILE } from "./ir2";
+import { F4_PROFILE } from "./f4";
 import { GENERIC_PROFILE } from "./generic";
 
 export type { CaseStrengthProfile } from "./types";
@@ -39,6 +40,13 @@ export {
   IR2_BASELINE_FIELDS,
   detectIr2EligibilityRisks,
 } from "./ir2";
+export {
+  F4_PROFILE,
+  F4_STEP_CHECKERS,
+  F4_STEP_REFS,
+  F4_BASELINE_FIELDS,
+  detectF4EligibilityRisks,
+} from "./f4";
 export { GENERIC_PROFILE, GENERIC_BASELINE_FIELDS } from "./generic";
 
 /** All registered category profiles. Order matters only for iteration/dev UI. */
@@ -46,6 +54,7 @@ export const CASE_STRENGTH_PROFILES: CaseStrengthProfile[] = [
   IR1_PROFILE,
   IR5_PROFILE,
   IR2_PROFILE,
+  F4_PROFILE,
 ];
 
 /** The registered profile for a journey, or null when its category has none. */

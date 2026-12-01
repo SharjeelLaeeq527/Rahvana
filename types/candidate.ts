@@ -5,6 +5,7 @@
 // ============================================================================
 
 import type { PersonName } from "./profile";
+import type { JourneyApplicant } from "./applicant";
 
 export type CandidateRelation =
   | "Mother"
@@ -13,6 +14,7 @@ export type CandidateRelation =
   | "AdoptiveParent"
   | "Child"
   | "Spouse"
+  | "Sibling"
   | "Other";
 
 export type CandidateTier = "free" | "basic" | "premium" | "executive";
@@ -114,6 +116,9 @@ export interface CandidateProfile {
 
   /** Optional custom journey cover image */
   journeyImage?: string;
+
+  /** Derivative applicants (spouse / unmarried children under 21) for F-4 sibling cases */
+  derivatives?: JourneyApplicant[];
 }
 
 export interface CandidateSyncConfig {

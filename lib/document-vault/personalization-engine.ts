@@ -747,7 +747,7 @@ export function getVisaCategoryDisplayName(category: VisaCategory, t?: Translate
     // F2A: "F2A: Spouses/Children of Lawful Permanent Residents",
     // F2B: "F2B: Unmarried Sons/Daughters of LPR",
     // F3: "F3: Married Sons/Daughters of U.S. Citizens",
-    // F4: "F4: Siblings of U.S. Citizens",
+    "F-4": "F-4: Siblings of U.S. Citizens",
   };
 
   return names[category] || category;

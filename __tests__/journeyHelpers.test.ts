@@ -1,6 +1,12 @@
-import { isStageUnlocked, getStageProgress } from "@/app/components/journey-engine/journeyHelpers";
+import {
+  isStageUnlocked,
+  getStageProgress,
+  getApplicantsForStep,
+  getStepApplicantProgress,
+} from "@/app/components/journey-engine/journeyHelpers";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import { RoadmapDataV3 } from "@/app/components/journey-engine/types";
+import { RoadmapDataV3, RoadmapStepV3 } from "@/app/components/journey-engine/types";
+import type { JourneyApplicant } from "@/types/applicant";
 
 describe("journeyHelpers - isStageUnlocked", () => {
   const mockData: RoadmapDataV3 = {
@@ -64,5 +70,74 @@ describe("journeyHelpers - isStageUnlocked", () => {
 
     expect(isStageUnlocked(mockData, 0, state)).toBe(true);
     expect(isStageUnlocked(mockData, 1, state)).toBe(true); // remains unlocked because step 2.1 is completed!
+  });
+});
+
+describe("journeyHelpers - F-4 per-applicant visibility and progress", () => {
+  const today = new Date();
+  const yearsAgo = (years: number) => {
+    const d = new Date(today);
+    d.setFullYear(d.getFullYear() - years);
+    return d.toISOString().slice(0, 10);
+  };
+
+  const applicants: JourneyApplicant[] = [
+    { id: "principal", relation: "Principal", fullName: "Ahmed", dateOfBirth: yearsAgo(38), status: "active" },
+    { id: "drv-spouse", relation: "Spouse", fullName: "Sara", dateOfBirth: yearsAgo(34), status: "active" },
+    { id: "drv-teen", relation: "Child", fullName: "Zain", dateOfBirth: yearsAgo(18), status: "active" },
+    { id: "drv-kid", relation: "Child", fullName: "Ali", dateOfBirth: yearsAgo(10), status: "joining_later" },
+    { id: "drv-removed", relation: "Child", fullName: "Omar", dateOfBirth: yearsAgo(22), status: "removed" },
+  ];
+
+  const baseStep = {
+    step_key: "step_2_4",
+    step_number: 4,
+    step_name: "Prepare Civil Documents",
+    step_short_description: "Civil docs",
+    step_description: "Civil docs",
+    step_type: "tool",
+    dependencies: [],
+    visible_when: {},
+    estimated_duration_days: 10,
+    is_required: true,
+    display_order: 4,
+    applicant_scope: "per_applicant",
+  } as RoadmapStepV3;
+
+  it("excludes removed applicants and applies minAge / relation rules", () => {
+    const pccStep: RoadmapStepV3 = {
+      ...baseStep,
+      applicant_visible_when: { minAge: 16 },
+    };
+    const pccApplicants = getApplicantsForStep(pccStep, applicants);
+    expect(pccApplicants.map((a) => a.id)).toEqual(["principal", "drv-spouse", "drv-teen"]);
+
+    const spouseStep: RoadmapStepV3 = {
+      ...baseStep,
+      applicant_visible_when: { relation: ["Spouse"] },
+    };
+    expect(getApplicantsForStep(spouseStep, applicants).map((a) => a.id)).toEqual(["drv-spouse"]);
+  });
+
+  it("excludes joining_later applicants from blocking parent completion", () => {
+    const progress = getStepApplicantProgress(
+      baseStep,
+      {
+        applicants: {
+          principal: { status: "done" },
+          "drv-spouse": { status: "done" },
+          "drv-teen": { status: "done" },
+        },
+      },
+      applicants
+    );
+
+    expect(progress).toEqual({
+      done: 3,
+      counted: 3,
+      joiningLater: 1,
+      totalVisible: 4,
+      isComplete: true,
+    });
   });
 });

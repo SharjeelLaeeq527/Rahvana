@@ -15,6 +15,7 @@
 
 import fs from "fs";
 import path from "path";
+import type { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
 import {
   Journey,
   JourneyInput,
@@ -100,6 +101,8 @@ interface RawStep {
     icon: string;
     group: string;
   }>;
+  applicant_scope?: ApplicantScope;
+  applicant_visible_when?: ApplicantVisibleWhen;
 }
 
 // CONFIG LOADER CLASS - Loads JSON configs and transforms them into database records
@@ -205,6 +208,8 @@ export class ConfigLoader {
         possible_outcomes: step.possibleOutcomes,
         next_trigger: step.nextTrigger,
         branch: step.branch,
+        applicant_scope: step.applicant_scope,
+        applicant_visible_when: step.applicant_visible_when,
       };
 
       return {
@@ -251,7 +256,9 @@ export class ConfigLoader {
       visaType === "IR2" ||
       visaType === "IR-2" ||
       visaType === "CR2" ||
-      visaType === "CR-2"
+      visaType === "CR-2" ||
+      visaType === "F4" ||
+      visaType === "F-4"
     ) {
       keys.add("filing_method");
       keys.add("visa_category");
@@ -276,6 +283,15 @@ export class ConfigLoader {
       keys.add("child_custody_or_consent_required");
       keys.add("child_date_of_birth");
       keys.add("visaClass");
+    }
+
+    if (visaType === "F4" || visaType === "F-4") {
+      keys.add("priority_date");
+      keys.add("priorityDateCurrent");
+      keys.add("hasDerivativeSpouse");
+      keys.add("hasDerivativeChildren");
+      keys.add("derivativeCount");
+      keys.add("nvc_case_number");
     }
 
     // Extract from visible_when conditions
@@ -312,6 +328,12 @@ export class ConfigLoader {
       child_relationship_type: "string",
       visaClass: "string",
       child_date_of_birth: "date",
+      priority_date: "date",
+      priorityDateCurrent: "boolean",
+      hasDerivativeSpouse: "boolean",
+      hasDerivativeChildren: "boolean",
+      derivativeCount: "number",
+      nvc_case_number: "string",
     };
 
     for (const chapter of rawJSON.chapters) {
@@ -406,6 +428,8 @@ export class ConfigLoader {
       "IR-2": "IR-2",
       CR2: "CR-2",
       "CR-2": "CR-2",
+      F4: "F-4",
+      "F-4": "F-4",
     };
 
     return mapping[journeyType] || journeyType;

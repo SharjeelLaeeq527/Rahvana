@@ -1,3 +1,5 @@
+import type { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
+
 export interface RoadmapStepV3 {
   step_key: string;
   step_number: number;
@@ -59,6 +61,8 @@ export interface RoadmapStepV3 {
   chapter_id?: string | number;
   branch?: "online" | "paper" | "both";
   citations?: { text: string; link: string }[];
+  applicant_scope?: ApplicantScope;
+  applicant_visible_when?: ApplicantVisibleWhen;
 }
 
 export interface QuestOptionV3 {

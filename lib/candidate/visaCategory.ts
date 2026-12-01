@@ -27,6 +27,7 @@ export function getBaseVisaCategory(journeyTypeOrVisa?: string | null): VisaCate
   if (normalized.startsWith("ir2")) return "IR-2";
   if (normalized.startsWith("cr1")) return "CR-1";
   if (normalized.startsWith("cr2")) return "CR-2";
+  if (normalized.startsWith("f4")) return "F-4";
   if (normalized === "f1") return "F-1 Student Visa";
 
   if (/^[a-zA-Z]+[0-9]+$/.test(cleaned)) {
