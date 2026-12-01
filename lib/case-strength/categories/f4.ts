@@ -19,6 +19,7 @@ import type { CrossFormField } from "../consistency";
 import { COMMON_PHASE2_QUESTIONS, runCommonPhase2Checks } from "../consistency-intelligence";
 import { IR5_EVIDENCE_REQUIREMENTS } from "@/lib/journey/evidence-gap/engine";
 import { IR5_EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap/types";
+import { validateAndNormalizeDerivatives, type DerivativeInput } from "@/lib/candidate/derivatives";
 import type { RiskFlag } from "../types";
 import type { CaseStrengthProfile, RelationshipStrengthSignal } from "./types";
 
@@ -83,6 +84,47 @@ const step_2_f4_pd_wait: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_f4_family_updates: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const rawDerivatives = Array.isArray(md.f4Derivatives)
+    ? (md.f4Derivatives as DerivativeInput[])
+    : [];
+
+  if (rawDerivatives.length > 0) {
+    const check = validateAndNormalizeDerivatives(rawDerivatives);
+    for (const err of check.errors) {
+      checks.push({
+        level: "critical",
+        title: "Derivative eligibility issue",
+        hint: err,
+      });
+    }
+    for (const warn of check.warnings) {
+      checks.push({
+        level: "warning",
+        title: "Child turned 21 - check CSPA protection",
+        hint: warn,
+      });
+    }
+  }
+
+  const updates =
+    md.f4FamilyUpdates && typeof md.f4FamilyUpdates === "object"
+      ? (md.f4FamilyUpdates as Record<string, unknown>)
+      : undefined;
+
+  if (!updates?.contactConfirmed) {
+    checks.push({
+      level: "info",
+      title: "Confirm family roster and contact details",
+      hint: "Keep your sibling's spouse, unmarried children, and mailing/email addresses current with USCIS and NVC during the wait so your Welcome Letter is not missed.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -97,6 +139,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_1_12: COMMON_STEP_CHECKERS.step_1_13,
   step_1_13: COMMON_STEP_CHECKERS.step_1_14,
   step_2_f4_pd_wait,
+  step_2_f4_family_updates,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

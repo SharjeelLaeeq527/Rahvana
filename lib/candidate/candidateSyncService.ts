@@ -148,6 +148,23 @@ export function getDefaultCandidatesForVisa(
     ];
   }
 
+  if (normCategory.includes("F-4") || normCategory.includes("F4")) {
+    return [
+      {
+        id: "candidate-1",
+        label: "Candidate 1",
+        relation: "Sibling",
+        fullName: "",
+        visaCategory: "F-4",
+        tier: userTier,
+        isPrimary: true,
+        isPreview: false,
+        createdAt: now,
+        colorTag: "amber",
+      },
+    ];
+  }
+
   // Default for IR-1, CR-1, etc.
   return [
     {
@@ -185,6 +202,8 @@ export function getVisaCategoryForRelation(
       return "IR-1";
     case "Child":
       return "IR-2";
+    case "Sibling":
+      return "F-4";
     default:
       return fallbackVisa || "IR-1";
   }

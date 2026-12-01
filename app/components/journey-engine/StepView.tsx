@@ -144,6 +144,7 @@ import { TrackVisaIssuanceTool } from "./components/TrackVisaIssuanceTool";
 import { Respond221gTool } from "./components/Respond221gTool";
 import { Input221gTool } from "./components/Input221gTool";
 import { PriorityDateWaitTool } from "./components/PriorityDateWaitTool";
+import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -1534,6 +1535,16 @@ export const StepView: React.FC<StepViewProps> = ({
             />
           )}
 
+          {/* F-4 WAIT-PERIOD FAMILY & LIFE EVENT UPDATES */}
+          {tool.type === "f4_family_updates" && (
+            <FamilyUpdatesTool
+              tool={tool}
+              state={state}
+              actions={actions}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
           {/* DQ RECORDING TOOL RENDERING */}
           {tool.type === "dq_recording" && (
             <DqRecordingTool
@@ -2108,7 +2119,8 @@ export const StepView: React.FC<StepViewProps> = ({
             tool.type !== "interview_day" &&
             tool.type !== "adm_processing" &&
             tool.type !== "courier_registration" &&
-            tool.type !== "priority_date_wait" && (
+            tool.type !== "priority_date_wait" &&
+            tool.type !== "f4_family_updates" && (
               <div
                 className={`relative mb-[20px] overflow-hidden rounded-[16px] ${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)] bg-[var(--rv-ch2-module-bg)]" : "border border-white/7 bg-[var(--rv-launch-navy)]"}`}
                 style={

@@ -1,0 +1,177 @@
+import { randomUUID } from "crypto";
+import type { CandidateProfile } from "@/types/candidate";
+import type { ApplicantRelation, ApplicantStatus, JourneyApplicant } from "@/types/applicant";
+
+export interface DerivativeInput {
+  id?: string;
+  relation: "Spouse" | "Child";
+  fullName: string;
+  dateOfBirth?: string;
+  formsFilledBy?: string;
+  status?: ApplicantStatus;
+  maritalStatus?: string;
+  notes?: string;
+}
+
+export interface DerivativeCaseFlags {
+  hasDerivativeSpouse: boolean;
+  hasDerivativeChildren: boolean;
+  derivativeCount: number;
+}
+
+export interface DerivativeValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+  derivatives: JourneyApplicant[];
+  flags: DerivativeCaseFlags;
+}
+
+const VALID_STATUSES: ReadonlySet<ApplicantStatus> = new Set([
+  "active",
+  "joining_later",
+  "removed",
+]);
+
+function computeAgeYears(dateOfBirth?: string, now: Date = new Date()): number | null {
+  if (!dateOfBirth || !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) return null;
+  const birth = new Date(`${dateOfBirth}T00:00:00Z`);
+  if (Number.isNaN(birth.getTime())) return null;
+  let age = now.getUTCFullYear() - birth.getUTCFullYear();
+  const m = now.getUTCMonth() - birth.getUTCMonth();
+  if (m < 0 || (m === 0 && now.getUTCDate() < birth.getUTCDate())) {
+    age--;
+  }
+  return age;
+}
+
+function makeDerivativeId(existingId?: string): string {
+  if (existingId && /^drv-[a-zA-Z0-9_-]{4,64}$/.test(existingId.trim())) {
+    return existingId.trim();
+  }
+  const uuid =
+    typeof randomUUID === "function"
+      ? randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  return `drv-${uuid}`;
+}
+
+/**
+ * Validates and normalizes F-4 derivative entries:
+ * - Only one non-removed Spouse is allowed per sibling case.
+ * - Unmarried children only: a non-removed Child marked "married" is rejected.
+ * - Children 21 or older produce a non-blocking CSPA age-out warning.
+ */
+export function validateAndNormalizeDerivatives(
+  inputs: ReadonlyArray<DerivativeInput>,
+  now: Date = new Date()
+): DerivativeValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const normalized: JourneyApplicant[] = [];
+
+  let activeSpouseCount = 0;
+
+  for (let i = 0; i < inputs.length; i++) {
+    const item = inputs[i];
+    const relation: ApplicantRelation = item.relation === "Spouse" ? "Spouse" : "Child";
+    const status: ApplicantStatus =
+      item.status && VALID_STATUSES.has(item.status) ? item.status : "active";
+    const fullName = typeof item.fullName === "string" ? item.fullName.trim().slice(0, 200) : "";
+    const dateOfBirth =
+      typeof item.dateOfBirth === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.dateOfBirth.trim())
+        ? item.dateOfBirth.trim()
+        : undefined;
+    const maritalStatus =
+      typeof item.maritalStatus === "string" ? item.maritalStatus.trim().toLowerCase() : undefined;
+    const notes = typeof item.notes === "string" ? item.notes.trim().slice(0, 300) : undefined;
+    const formsFilledBy =
+      typeof item.formsFilledBy === "string" && item.formsFilledBy.trim()
+        ? item.formsFilledBy.trim()
+        : undefined;
+
+    if (!fullName && status !== "removed") {
+      errors.push(`Derivative #${i + 1}: full name is required.`);
+    }
+
+    if (item.relation !== "Spouse" && item.relation !== "Child") {
+      errors.push(`Derivative #${i + 1}: relation must be Spouse or Child.`);
+    }
+
+    if (status !== "removed") {
+      if (relation === "Spouse") {
+        activeSpouseCount++;
+      }
+
+      if (relation === "Child" && maritalStatus === "married") {
+        errors.push(
+          `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative if married. Marriage permanently disqualifies a derivative child; mark them as removed.`
+        );
+      }
+
+      if (relation === "Child" && dateOfBirth) {
+        const age = computeAgeYears(dateOfBirth, now);
+        if (age !== null && age >= 21) {
+          warnings.push(
+            `${fullName || `Child #${i + 1}`} is currently ${age} years old. Check CSPA eligibility before assuming they remain covered.`
+          );
+        }
+      }
+    }
+
+    normalized.push({
+      id: makeDerivativeId(item.id),
+      relation,
+      fullName: fullName || (relation === "Spouse" ? "Spouse" : "Child"),
+      ...(dateOfBirth ? { dateOfBirth } : {}),
+      ...(formsFilledBy ? { formsFilledBy } : {}),
+      status,
+      ...(maritalStatus ? { maritalStatus } : {}),
+      ...(notes ? { notes } : {}),
+    });
+  }
+
+  if (activeSpouseCount > 1) {
+    errors.push("Only one active or joining-later spouse can be listed on an F-4 case.");
+  }
+
+  const flags = deriveDerivativeCaseFlags(normalized);
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+    derivatives: normalized,
+    flags,
+  };
+}
+
+export function deriveDerivativeCaseFlags(
+  derivatives: ReadonlyArray<JourneyApplicant> = []
+): DerivativeCaseFlags {
+  const nonRemoved = derivatives.filter((d) => d.status !== "removed");
+  return {
+    hasDerivativeSpouse: nonRemoved.some((d) => d.relation === "Spouse"),
+    hasDerivativeChildren: nonRemoved.some((d) => d.relation === "Child"),
+    derivativeCount: nonRemoved.length,
+  };
+}
+
+export function buildApplicantsForCandidate(
+  candidate?: Pick<CandidateProfile, "fullName" | "label" | "dateOfBirth" | "derivatives"> | null,
+  fallbackDerivatives?: ReadonlyArray<JourneyApplicant>
+): JourneyApplicant[] {
+  const principal: JourneyApplicant = {
+    id: "principal",
+    relation: "Principal",
+    fullName: candidate?.fullName || candidate?.label || "Principal Sibling",
+    ...(candidate?.dateOfBirth ? { dateOfBirth: candidate.dateOfBirth } : {}),
+    status: "active",
+  };
+  const derivatives =
+    candidate?.derivatives && candidate.derivatives.length > 0
+      ? candidate.derivatives
+      : fallbackDerivatives || [];
+
+  return [principal, ...derivatives];
+}
