@@ -10,6 +10,8 @@ import { getJourneyLockStatus } from "@/lib/journey-lock";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
+import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
+import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
 
 export interface WizardState {
   currentStage: number;
@@ -23,6 +25,7 @@ export interface WizardState {
   docUploads: Record<string, { name: string; size: number; lastModified: number }>;
   notes: Record<string, string>;
   started: boolean;
+  applicantProgressByStep: Record<string, Record<string, ApplicantStepState>>;
   answers: Record<string, any>;
   metadata: Record<string, any>;
   unresolvedTasks: string[];
@@ -43,6 +46,7 @@ const DEFAULT_STATE: WizardState = {
   currentStep: null,
   scenarioType: undefined,
   completedSteps: new Set(),
+  applicantProgressByStep: {},
   collapsedSteps: {},
   role: "both",
   filingType: "online",
@@ -209,6 +213,8 @@ export function useWizard(options: UseWizardOptions = {}) {
           { completedAt?: number | null; startedAt?: number | null }
         > = {};
 
+        const applicantProgressByStep: Record<string, Record<string, ApplicantStepState>> = {};
+
         steps.forEach((s: any) => {
           stepMap[s.step_key] = s.id;
           if (s.status === "completed") completedSet.add(s.step_key);
@@ -218,6 +224,10 @@ export function useWizard(options: UseWizardOptions = {}) {
             completedAt: Number.isFinite(completedAt) ? completedAt : null,
             startedAt: Number.isFinite(startedAt) ? startedAt : null,
           };
+          const perPerson = s.metadata?.applicants;
+          if (perPerson && typeof perPerson === "object" && !Array.isArray(perPerson)) {
+            applicantProgressByStep[s.step_key] = perPerson;
+          }
         });
 
         const metadata: Record<string, any> = {};
@@ -265,6 +275,7 @@ export function useWizard(options: UseWizardOptions = {}) {
           stepMap,
           stepTimestamps,
           completedSteps: completedSet,
+          applicantProgressByStep,
           metadata: {
             ...metadata,
             tracking_status: journey?.tracking_status || {},
