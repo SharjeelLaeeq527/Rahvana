@@ -4,6 +4,7 @@
 // Supports IR-5 (Mother & Father) and IR-2 (N Children)
 // ============================================================================
 
+import { JourneyApplicant } from "./applicant";
 import type { PersonName } from "./profile";
 
 export type CandidateRelation =
@@ -13,6 +14,7 @@ export type CandidateRelation =
   | "AdoptiveParent"
   | "Child"
   | "Spouse"
+  | "Sibling"
   | "Other";
 
 export type CandidateTier = "free" | "basic" | "premium" | "executive";
@@ -44,6 +46,9 @@ export interface CandidateProfile {
 
   /** Candidate Date of Birth (ISO YYYY-MM-DD) */
   dateOfBirth?: string;
+
+  // Optional array of derivatives (e.g. children) associated with this candidate
+  derivatives?: JourneyApplicant[];
 
   /** Candidate Place of Birth */
   placeOfBirth?: {

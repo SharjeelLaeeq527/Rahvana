@@ -46,6 +46,7 @@ function primaryCandidateDefaults(canonicalVisa: string): {
 } {
   if (canonicalVisa === "IR-5") return { relation: "Other", colorTag: "purple" };
   if (canonicalVisa === "IR-2") return { relation: "Child", colorTag: "blue" };
+  if (canonicalVisa === "F-4") return { relation: "Sibling", colorTag: "amber" };
   return { relation: "Spouse", colorTag: "emerald" };
 }
 
@@ -133,7 +134,10 @@ export async function provisionCandidateJourneysAndVaults({
     };
 
     /** Stamp the plan on the row for `key`, creating (and seeding) it when missing. */
-    const stampJourney = async (key: string, resetSchedule: boolean): Promise<string | undefined> => {
+    const stampJourney = async (
+      key: string,
+      resetSchedule: boolean
+    ): Promise<string | undefined> => {
       const payload: Record<string, unknown> = {
         subscription_tier: tier,
         stripe_subscription_id: stripeSubscriptionId || undefined,
@@ -316,12 +320,14 @@ export async function provisionCandidateJourneysAndVaults({
 
     // ── 3. Save roster + account summary ──────────────────────────────────────
     const TIER_RANK: Record<string, number> = { free: 0, basic: 1, premium: 2, executive: 3 };
-    const highestRank = roster.reduce((max, c) => {
-      const rank = TIER_RANK[(c.tier || "free").toLowerCase()] || 0;
-      return Math.max(max, rank);
-    }, TIER_RANK[(tier || "free").toLowerCase()] || 0);
-    const highestTier =
-      Object.keys(TIER_RANK).find((k) => TIER_RANK[k] === highestRank) || tier;
+    const highestRank = roster.reduce(
+      (max, c) => {
+        const rank = TIER_RANK[(c.tier || "free").toLowerCase()] || 0;
+        return Math.max(max, rank);
+      },
+      TIER_RANK[(tier || "free").toLowerCase()] || 0
+    );
+    const highestTier = Object.keys(TIER_RANK).find((k) => TIER_RANK[k] === highestRank) || tier;
 
     await supabase
       .from("user_profiles")
