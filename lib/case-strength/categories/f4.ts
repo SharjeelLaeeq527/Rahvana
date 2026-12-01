@@ -125,6 +125,61 @@ const step_2_f4_family_updates: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_f4_wait_docs: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<string, { waitDocs?: { passportStatus?: string; passportExpiryDate?: string } }>)
+      : {};
+
+  let anyRecorded = false;
+  for (const [appId, entry] of Object.entries(applicantsMeta)) {
+    const wd = entry?.waitDocs;
+    if (!wd) continue;
+    anyRecorded = true;
+    if (wd.passportStatus === "expired") {
+      checks.push({
+        level: "critical",
+        title: `Expired passport recorded (${appId === "principal" ? "Principal" : "Derivative"})`,
+        hint: "Renew this applicant's passport before NVC opens the case; an unexpired passport is required for DS-260 and visa issuance.",
+      });
+    } else if (wd.passportStatus === "expiring_soon") {
+      checks.push({
+        level: "warning",
+        title: `Passport expiring soon (${appId === "principal" ? "Principal" : "Derivative"})`,
+        hint: "Plan passport renewal early so at least 6 months of validity remains when NVC schedules your interview.",
+      });
+    } else if (wd.passportExpiryDate && /^\d{4}-\d{2}-\d{2}$/.test(wd.passportExpiryDate)) {
+      const expiryMs = Date.parse(`${wd.passportExpiryDate}T00:00:00Z`);
+      const sixMonthsMs = Date.now() + 180 * 24 * 60 * 60 * 1000;
+      if (!Number.isNaN(expiryMs) && expiryMs < Date.now()) {
+        checks.push({
+          level: "critical",
+          title: `Passport expired (${wd.passportExpiryDate})`,
+          hint: "Renew this passport so your NVC and interview records are not delayed.",
+        });
+      } else if (!Number.isNaN(expiryMs) && expiryMs < sixMonthsMs) {
+        checks.push({
+          level: "warning",
+          title: `Passport expires within 6 months (${wd.passportExpiryDate})`,
+          hint: "Renew this passport soon to satisfy the 6-month travel validity requirement.",
+        });
+      }
+    }
+  }
+
+  if (!anyRecorded) {
+    checks.push({
+      level: "info",
+      title: "Record passport and NADRA status for each applicant",
+      hint: "Save passport expiry dates and verify birth certificate spellings now, but wait until NVC opens before obtaining police certificates or medical exams.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -140,6 +195,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_1_13: COMMON_STEP_CHECKERS.step_1_14,
   step_2_f4_pd_wait,
   step_2_f4_family_updates,
+  step_2_f4_wait_docs,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

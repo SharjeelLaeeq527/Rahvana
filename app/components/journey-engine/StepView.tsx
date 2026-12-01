@@ -60,8 +60,8 @@ import {
   ActionCardV3,
 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import { getAllActiveSteps, getStageProgress } from "./journeyHelpers";
-import { getActiveStepsForStage } from "./journeyHelpers";
+import { getAllActiveSteps, getStageProgress, getActiveStepsForStage, getApplicantsForStep, resolveApplicantsList } from "./journeyHelpers";
+import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
 import CredentialFormModal from "@/app/(main)/portal-wallet/components/CredentialFormModal";
 import ViewCredentialModal from "@/app/(main)/portal-wallet/components/ViewCredentialModal";
 import { ImportUscisModal } from "@/app/components/portal-wallet/ImportUscisModal";
@@ -145,6 +145,7 @@ import { Respond221gTool } from "./components/Respond221gTool";
 import { Input221gTool } from "./components/Input221gTool";
 import { PriorityDateWaitTool } from "./components/PriorityDateWaitTool";
 import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
+import { WaitDocsValidityTool } from "./components/WaitDocsValidityTool";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -275,6 +276,13 @@ interface StepViewProps {
     setStage: (idx: number) => void;
     updateAnswers: (answers: Record<string, unknown>) => void;
     updateMetadata: (data: Record<string, unknown>) => void;
+    setApplicantStepStatus?: (
+      stepKey: string,
+      applicantId: string,
+      status: ApplicantStepStatusValue,
+      step?: any,
+      applicants?: JourneyApplicant[]
+    ) => Promise<void>;
     updateDocumentStatus?: (
       docId: string,
       status: "not-started" | "in-progress" | "reviewed"
@@ -282,6 +290,8 @@ interface StepViewProps {
     savePaymentMethod?: (methodValue: string) => Promise<void>;
     saveMailingDetails?: (carrier: string, trackingNumber: string) => Promise<void>;
   };
+  applicantId?: string | null;
+  onSelectApplicant?: (applicantId: string) => void;
   onBack: () => void;
   onSelectChapter?: (chapterIdx: number) => void;
   onSelectStep?: (chapterIdx: number, stepIdx: number) => void;
@@ -295,6 +305,8 @@ export const StepView: React.FC<StepViewProps> = ({
   state,
   registry,
   actions,
+  applicantId,
+  onSelectApplicant,
   onBack,
   onSelectChapter,
   onSelectStep,
@@ -605,6 +617,28 @@ export const StepView: React.FC<StepViewProps> = ({
     candidateCtx = undefined;
   }
   const activeCandidateId = candidateCtx?.activeCandidateId || null;
+
+  const allStepApplicants = useMemo(
+    () => resolveApplicantsList(candidateCtx?.activeApplicants, state.metadata),
+    [candidateCtx?.activeApplicants, state.metadata]
+  );
+
+  const visibleStepApplicants = useMemo(
+    () =>
+      (currentStep as any)?.applicant_scope === "per_applicant"
+        ? getApplicantsForStep(currentStep as any, allStepApplicants)
+        : [],
+    [currentStep, allStepApplicants]
+  );
+
+  const activeStepApplicant = useMemo(() => {
+    if (visibleStepApplicants.length === 0) return allStepApplicants[0] || null;
+    if (applicantId) {
+      const match = visibleStepApplicants.find((a) => a.id === applicantId);
+      if (match) return match;
+    }
+    return visibleStepApplicants[0];
+  }, [visibleStepApplicants, applicantId, allStepApplicants]);
 
   const {
     uscisCredentials,
@@ -1413,10 +1447,56 @@ export const StepView: React.FC<StepViewProps> = ({
             stepNumber={localIdx + 1}
             chapterNumber={currentChapter?.chapter_number || state.currentStage + 1}
             chapterName={currentChapter?.chapter_name || currentChapter?.name || ""}
-            stepName={currentStep.step_name}
+            stepName={
+              (currentStep as any).applicant_scope === "per_applicant" &&
+              visibleStepApplicants.length > 1 &&
+              activeStepApplicant
+                ? `${currentStep.step_name} (${activeStepApplicant.fullName || activeStepApplicant.relation})`
+                : currentStep.step_name
+            }
             stepDescription={currentStep.step_description}
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
+
+          {/* Per-Applicant Switcher Strip (F-4 multi-person steps) */}
+          {(currentStep as any).applicant_scope === "per_applicant" &&
+            visibleStepApplicants.length > 1 &&
+            activeStepApplicant && (
+              <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[12px] border border-[#d0e4f7] bg-[#f8fbff] p-3">
+                <span className="mr-1 text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+                  Person:
+                </span>
+                {visibleStepApplicants.map((app) => {
+                  const subStatus =
+                    app.status === "joining_later" ||
+                    state.stepMetadata?.[sId]?.applicants?.[app.id]?.status === "joining_later"
+                      ? "joining_later"
+                      : state.stepMetadata?.[sId]?.applicants?.[app.id]?.status === "done"
+                        ? "done"
+                        : "todo";
+                  const isActive = app.id === activeStepApplicant.id;
+                  return (
+                    <button
+                      key={app.id}
+                      type="button"
+                      onClick={() => onSelectApplicant?.(app.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-all ${
+                        isActive
+                          ? "bg-[#520a50] text-white shadow-xs"
+                          : subStatus === "done"
+                            ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
+                            : "border border-[#d0e4f7] bg-white text-[#1c2b3a] hover:bg-[#eef4ff]"
+                      }`}
+                    >
+                      <span>{app.fullName || app.relation}</span>
+                      <span className="text-[10.5px] opacity-80">
+                        ({subStatus === "done" ? "Done" : subStatus === "joining_later" ? "Later" : "To do"})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
           {/* Entitlement Banner — shown when step features are locked for current plan */}
           <StepEntitlementBanner stepKey={sId} state={state} />
@@ -1541,6 +1621,20 @@ export const StepView: React.FC<StepViewProps> = ({
               tool={tool}
               state={state}
               actions={actions}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
+          {/* F-4 WAIT-PERIOD PASSPORTS & CIVIL RECORDS VALIDITY */}
+          {tool.type === "f4_wait_docs" && activeStepApplicant && (
+            <WaitDocsValidityTool
+              tool={tool}
+              currentStep={currentStep as any}
+              state={state}
+              actions={actions}
+              applicant={activeStepApplicant}
+              visibleApplicants={visibleStepApplicants}
+              onSelectApplicant={onSelectApplicant}
               guard={stepEntitlement.guard}
             />
           )}
@@ -2120,7 +2214,8 @@ export const StepView: React.FC<StepViewProps> = ({
             tool.type !== "adm_processing" &&
             tool.type !== "courier_registration" &&
             tool.type !== "priority_date_wait" &&
-            tool.type !== "f4_family_updates" && (
+            tool.type !== "f4_family_updates" &&
+            tool.type !== "f4_wait_docs" && (
               <div
                 className={`relative mb-[20px] overflow-hidden rounded-[16px] ${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)] bg-[var(--rv-ch2-module-bg)]" : "border border-white/7 bg-[var(--rv-launch-navy)]"}`}
                 style={

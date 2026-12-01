@@ -10,6 +10,13 @@ import { getJourneyLockStatus } from "@/lib/journey-lock";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
+import { getStepApplicantProgress } from "@/app/components/journey-engine/journeyHelpers";
+import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
+import type {
+  ApplicantStepStatusValue,
+  JourneyApplicant,
+  StepApplicantMetadataMap,
+} from "@/types/applicant";
 
 export interface WizardState {
   currentStage: number;
@@ -36,6 +43,8 @@ export interface WizardState {
    * the DB `steps` rows on load; `completedAt` is stamped locally on completion.
    */
   stepTimestamps: Record<string, { completedAt?: number | null; startedAt?: number | null }>;
+  /** Per-step DB metadata (e.g. `metadata.applicants` for F-4 per-applicant sub-steps). */
+  stepMetadata?: Record<string, { applicants?: StepApplicantMetadataMap; [key: string]: any }>;
 }
 
 const DEFAULT_STATE: WizardState = {
@@ -56,6 +65,7 @@ const DEFAULT_STATE: WizardState = {
   subscriptionTier: "free",
   stepMap: {},
   stepTimestamps: {},
+  stepMetadata: {},
 };
 
 interface UseWizardOptions {
@@ -208,6 +218,7 @@ export function useWizard(options: UseWizardOptions = {}) {
           string,
           { completedAt?: number | null; startedAt?: number | null }
         > = {};
+        const stepMetadata: Record<string, { applicants?: StepApplicantMetadataMap; [key: string]: any }> = {};
 
         steps.forEach((s: any) => {
           stepMap[s.step_key] = s.id;
@@ -218,6 +229,9 @@ export function useWizard(options: UseWizardOptions = {}) {
             completedAt: Number.isFinite(completedAt) ? completedAt : null,
             startedAt: Number.isFinite(startedAt) ? startedAt : null,
           };
+          if (s.metadata && typeof s.metadata === "object") {
+            stepMetadata[s.step_key] = s.metadata;
+          }
         });
 
         const metadata: Record<string, any> = {};
@@ -264,6 +278,7 @@ export function useWizard(options: UseWizardOptions = {}) {
           subscriptionTier: journey?.subscription_tier || "free", 
           stepMap,
           stepTimestamps,
+          stepMetadata,
           completedSteps: completedSet,
           metadata: {
             ...metadata,
@@ -331,7 +346,7 @@ export function useWizard(options: UseWizardOptions = {}) {
       }).catch(() => {}); // Non-blocking
     };
 
-    return {
+    const actionsObj = {
       setStage: (idx: number) => {
         setState((prev) => {
           const chapters = activeRoadmap.chapters || activeRoadmap.stages;
@@ -662,6 +677,86 @@ export function useWizard(options: UseWizardOptions = {}) {
         }
       },
 
+      setApplicantStepStatus: async (
+        stepKey: string,
+        applicantId: string,
+        status: ApplicantStepStatusValue,
+        step?: RoadmapStepV3,
+        applicants?: JourneyApplicant[]
+      ) => {
+        const currentState = stateRef.current;
+        const { isLocked } = getJourneyLockStatus(currentState.metadata);
+        if (isLocked) {
+          showToast(
+            `${msg(E.DASH_JOURNEY_STEP_LOCKED)}.\nThis journey is in read-only mode.`,
+            "error",
+            { duration: 4000 }
+          );
+          return;
+        }
+
+        const currentTier = (currentState.subscriptionTier || "free").toLowerCase();
+        if (currentTier === "free") {
+          showToast(
+            "Please upgrade your plan to mark steps as completed and save your journey progress.",
+            "error",
+            { duration: 4000 }
+          );
+          return;
+        }
+
+        const prevStepMeta = currentState.stepMetadata?.[stepKey] || {};
+        const prevApplicantsMap = prevStepMeta.applicants || {};
+        const nextApplicantsMap: StepApplicantMetadataMap = {
+          ...prevApplicantsMap,
+          [applicantId]: {
+            status,
+            ...(status === "done" ? { completedAt: new Date().toISOString() } : {}),
+          },
+        };
+        const nextStepMeta = { ...prevStepMeta, applicants: nextApplicantsMap };
+
+        setState((prev) => ({
+          ...prev,
+          stepMetadata: {
+            ...(prev.stepMetadata || {}),
+            [stepKey]: nextStepMeta,
+          },
+        }));
+
+        const stepUuid = currentState.stepMap[stepKey];
+        if (currentState.backendId && stepUuid) {
+          try {
+            const res = await fetch(`/api/steps/${stepUuid}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ metadata: { applicants: nextApplicantsMap } }),
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            invalidateJourneyCache();
+          } catch (err) {
+            console.error("[useWizard] Failed to sync applicant step status:", err);
+            setState((prev) => ({
+              ...prev,
+              stepMetadata: {
+                ...(prev.stepMetadata || {}),
+                [stepKey]: prevStepMeta,
+              },
+            }));
+            showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
+            return;
+          }
+        }
+
+        if (step && applicants && applicants.length > 0) {
+          const progress = getStepApplicantProgress(step, nextStepMeta, applicants);
+          const isParentDone = currentState.completedSteps.has(stepKey);
+          if (progress.isComplete !== isParentDone) {
+            await actionsObj.toggleComplete(stepKey);
+          }
+        }
+      },
+
       updateAnswers: (answers: Record<string, any>) => {
         setState((prev) => ({
           ...prev,
@@ -760,6 +855,7 @@ export function useWizard(options: UseWizardOptions = {}) {
         setHasExistingProgress(true);
       },
     };
+    return actionsObj;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, journeyId, activeRoadmap, effectiveCandidateId]); // STABLE DEPENDENCIES
   // ^ effectiveCandidateId MUST be here: the actions close over it (cache-bust refetch posts

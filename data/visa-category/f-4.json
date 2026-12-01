@@ -4590,8 +4590,68 @@
           }
         },
         {
-          "step_key": "step_2_1",
+          "step_key": "step_2_f4_wait_docs",
           "step_number": 3,
+          "step_name": "Keep Passports & Civil Records Valid",
+          "step_short_description": "Verify each person's passport & NADRA records",
+          "step_description": "During the multi-year priority-date wait, keep every family member's passport, CNIC/B-Form, and birth records valid and identically spelled. Hold off on obtaining police certificates or medical exams until NVC opens your case.",
+          "step_type": "tool",
+          "who": "Each applicant (with petitioner support)",
+          "where": "Passport Office / NADRA / Union Council",
+          "applicant_scope": "per_applicant",
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": null,
+          "is_required": true,
+          "display_order": 3,
+          "actions": [
+            "Check passport validity for each accompanying applicant (renew before NVC opens if expiring)",
+            "Verify NADRA CNIC or CRC (B-Form) and Union Council birth certificate spellings match passport",
+            "Do NOT obtain Police Certificates or a Panel Physician Medical Exam during the multi-year wait"
+          ],
+          "citations": [
+            {
+              "text": "DOS U.S. Visa Reciprocity Schedule - Pakistan",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
+            },
+            {
+              "text": "DOS NVC Civil Documents Guidance",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_wait_docs",
+            "type": "f4_wait_docs",
+            "eyebrow": "Wait-Period Record Check",
+            "title": "Keep Passports & Civil Records Valid",
+            "subtitle": "Track passport expiry and NADRA spelling consistency for each person on your F-4 case.",
+            "chips": [
+              {
+                "label": "Per-Applicant Step",
+                "type": "role"
+              },
+              {
+                "label": "Passports & NADRA",
+                "type": "tool"
+              },
+              {
+                "label": "Multi-Year Wait",
+                "type": "waiting"
+              }
+            ],
+            "guidelines": [
+              "Immigrant visa issuance requires a passport valid for at least 6 months beyond intended U.S. entry.",
+              "Check that given names, surnames, parents' names, and dates of birth match across passports, CNICs, B-Forms (CRC), and birth certificates.",
+              "Wait until NVC opens your case to request Pakistan Police Character Certificates, and wait for your Interview Letter before booking a Panel Physician medical exam."
+            ],
+            "disclaimer": "Rahvana provides educational document readiness guidance. Always confirm country-specific civil document requirements on the State Department Reciprocity Schedule."
+          }
+        },
+        {
+          "step_key": "step_2_1",
+          "step_number": 4,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
           "step_description": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
@@ -4602,7 +4662,7 @@
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 3,
+          "display_order": 4,
           "actions": [
             "Find NVC Case Number (ISL...)",
             "Find Invoice ID Number",
@@ -4718,7 +4778,7 @@
         },
         {
           "step_key": "step_2_2",
-          "step_number": 4,
+          "step_number": 5,
           "step_name": "Pay NVC Fees",
           "step_short_description": "AOS & IV fee payment",
           "step_description": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
@@ -4729,7 +4789,7 @@
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 4,
+          "display_order": 5,
           "actions": [
             "Log into CEAC portal",
             "Open fee payment area",
@@ -4918,7 +4978,7 @@
             ],
             "source_basis": "U.S. Department of State 9 FAM 504.4 (DS-260 adjudication); INA 212(a)(6)(C)."
           },
-          "step_number": 5,
+          "step_number": 6,
           "step_name": "Complete Form DS-260",
           "step_short_description": "Immigrant visa application",
           "step_description": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
@@ -4927,7 +4987,7 @@
           "where": "CEAC Portal",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 5,
+          "display_order": 6,
           "actions": [
             "Launch DS-260 Autoform Filler",
             "Complete guided sections",
@@ -5113,7 +5173,7 @@
         },
         {
           "step_key": "step_2_4",
-          "step_number": 6,
+          "step_number": 7,
           "step_name": "Prepare Civil Documents",
           "step_short_description": "Gather required parent records",
           "step_description": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
@@ -5122,7 +5182,7 @@
           "where": "Document gathering",
           "estimated_duration_days": 10,
           "is_required": true,
-          "display_order": 6,
+          "display_order": 7,
           "actions": [
             "Scan each document in color as a separate file",
             "Include every page and any stamped or written reverse side",
@@ -5864,7 +5924,7 @@
             ],
             "source_basis": "Form I-864 instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a."
           },
-          "step_number": 7,
+          "step_number": 8,
           "step_name": "Affidavit of Support",
           "step_short_description": "Determine and prepare sponsorship",
           "step_description": "First determine the sponsorship setup using Rahvana's calculator, then the correct affidavit forms are generated for your case.",
@@ -5873,7 +5933,7 @@
           "where": "Sponsorship Calculator",
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 7,
+          "display_order": 8,
           "actions": [
             "Check petitioner qualification",
             "Evaluate joint sponsor need",
@@ -6057,7 +6117,7 @@
         },
         {
           "step_key": "step_2_6",
-          "step_number": 8,
+          "step_number": 9,
           "step_name": "Gather Financial Support Documents",
           "step_short_description": "Build financial evidence checklist",
           "step_description": "Based on your sponsorship structure, Rahvana builds a personalized financial evidence checklist for each person involved.",
@@ -6066,7 +6126,7 @@
           "where": "Rahvana Checklist",
           "estimated_duration_days": 4,
           "is_required": true,
-          "display_order": 8,
+          "display_order": 9,
           "actions": [
             "Review Petitioner financials",
             "Review Joint Sponsor documents",
@@ -6632,7 +6692,7 @@
             ],
             "source_basis": "Form I-864 / I-864A instructions; INA 213A, 8 CFR 213a.2."
           },
-          "step_number": 9,
+          "step_number": 10,
           "step_name": "Add Household Member or Joint Sponsor",
           "step_short_description": "Add participants in CEAC",
           "step_description": "If the petitioner cannot qualify using their own income and qualifying assets, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
@@ -6641,7 +6701,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 2,
           "is_required": false,
-          "display_order": 9,
+          "display_order": 10,
           "actions": [
             "Login to CEAC portal",
             "Add Joint Sponsor / Household Member",
@@ -6834,7 +6894,7 @@
         },
         {
           "step_key": "step_2_8",
-          "step_number": 10,
+          "step_number": 11,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
           "step_description": "Your final quality check before sending documents to NVC. Verify every file, every person assignment, and every document type before submitting.",
@@ -6843,7 +6903,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 10,
+          "display_order": 11,
           "actions": [
             "Verify file assignments",
             "Confirm doc types",
@@ -6888,7 +6948,7 @@
         },
         {
           "step_key": "step_2_9",
-          "step_number": 11,
+          "step_number": 12,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
           "step_type": "tool",
@@ -6896,7 +6956,7 @@
           "where": "NVC Review",
           "estimated_duration_days": 60,
           "is_required": true,
-          "display_order": 11,
+          "display_order": 12,
           "actions": [
             "Monitor CEAC status weekly",
             "Check email for updates",
@@ -7003,7 +7063,7 @@
         },
         {
           "step_key": "step_2_10",
-          "step_number": 12,
+          "step_number": 13,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
           "step_description": "Your case has been documentarily qualified, NVC has accepted your package. Record your DQ date to activate scheduling tracking and sync your dashboard.",
@@ -7012,7 +7072,7 @@
           "where": "Email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 12,
+          "display_order": 13,
           "actions": [
             "Receive DQ confirmation email",
             "Review the NVC documentary-completion email and verify that no document corrections remain in CEAC",
@@ -7028,7 +7088,7 @@
         },
         {
           "step_key": "step_2_11",
-          "step_number": 13,
+          "step_number": 14,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
           "step_description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
@@ -7037,7 +7097,7 @@
           "where": "NVC scheduling queue",
           "estimated_duration_days": null,
           "is_required": true,
-          "display_order": 13,
+          "display_order": 14,
           "actions": [
             "Monitor email for interview letter",
             "Ensure passport stays valid",
@@ -7123,7 +7183,7 @@
         },
         {
           "step_key": "step_2_12",
-          "step_number": 14,
+          "step_number": 15,
           "step_name": "Interview Appointment Received",
           "step_short_description": "Interview appointment received",
           "step_description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
@@ -7132,7 +7192,7 @@
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 14,
+          "display_order": 15,
           "actions": [
             "Receive interview appointment",
             "Note date and time",

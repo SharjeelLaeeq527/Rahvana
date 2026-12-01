@@ -417,3 +417,33 @@ export function getStepApplicantProgress(
     isComplete: counted > 0 && done >= counted,
   };
 }
+
+/**
+ * Resolves the active applicant list for a journey, preferring CandidateContext
+ * `activeApplicants` when populated and falling back to `metadata.f4Derivatives`.
+ */
+export function resolveApplicantsList(
+  candidateApplicants?: JourneyApplicant[] | null,
+  metadata?: { f4Derivatives?: JourneyApplicant[] } | null
+): JourneyApplicant[] {
+  if (candidateApplicants && candidateApplicants.length > 0) {
+    const hasDerivativesInCtx = candidateApplicants.some((a) => a.id !== "principal");
+    if (hasDerivativesInCtx || !metadata?.f4Derivatives?.length) {
+      return candidateApplicants;
+    }
+    const principal = candidateApplicants[0];
+    return [principal, ...metadata.f4Derivatives];
+  }
+  const fallbackDerivatives = Array.isArray(metadata?.f4Derivatives)
+    ? metadata!.f4Derivatives
+    : [];
+  return [
+    {
+      id: "principal",
+      relation: "Principal",
+      fullName: "Principal Sibling",
+      status: "active",
+    },
+    ...fallbackDerivatives,
+  ];
+}
