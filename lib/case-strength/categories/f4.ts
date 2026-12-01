@@ -20,6 +20,7 @@ import { COMMON_PHASE2_QUESTIONS, runCommonPhase2Checks } from "../consistency-i
 import { IR5_EVIDENCE_REQUIREMENTS } from "@/lib/journey/evidence-gap/engine";
 import { IR5_EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap/types";
 import { validateAndNormalizeDerivatives, type DerivativeInput } from "@/lib/candidate/derivatives";
+import type { F4CspaWatchRecord } from "@/app/components/journey-engine/components/CspaWatchTool";
 import type { RiskFlag } from "../types";
 import type { CaseStrengthProfile, RelationshipStrengthSignal } from "./types";
 
@@ -180,6 +181,54 @@ const step_2_f4_wait_docs: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<string, { cspaWatch?: F4CspaWatchRecord }>)
+      : {};
+
+  let anyCheck = false;
+  for (const [, entry] of Object.entries(applicantsMeta)) {
+    const rec = entry?.cspaWatch;
+    if (!rec) continue;
+    anyCheck = true;
+
+    if (rec.status === "not_a_child") {
+      checks.push({
+        level: "critical",
+        title: "Derivative child married (disqualified)",
+        hint: "A married child cannot immigrate as an F-4 derivative. Update the family roster.",
+      });
+    } else if (rec.status === "aged_out") {
+      checks.push({
+        level: "critical",
+        title: "Derivative child aged out under F-4 CSPA",
+        hint: "CSPA age has passed 21. Consult a qualified U.S. immigration attorney about options.",
+      });
+    } else if (rec.status === "at_risk" || rec.status === "needs_review") {
+      checks.push({
+        level: "warning",
+        title: "Child CSPA watch requires attention",
+        hint: rec.soughtToAcquireDeadline
+          ? `Seek to acquire (submit DS-260 or pay IV fee) before ${rec.soughtToAcquireDeadline} to preserve CSPA protection.`
+          : `Monitor Final Action cutoff closely before ${rec.effectiveAgeOutDate || "the child's 21st birthday"}.`,
+      });
+    }
+  }
+
+  if (!anyCheck && md.hasDerivativeChildren) {
+    checks.push({
+      level: "info",
+      title: "Run CSPA age watch for each derivative child",
+      hint: "Enter each child's date of birth along with your I-130 Priority Date and Approval Date to monitor their CSPA protected-until date.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -196,6 +245,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_f4_pd_wait,
   step_2_f4_family_updates,
   step_2_f4_wait_docs,
+  step_2_f4_cspa_watch,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

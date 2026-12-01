@@ -146,6 +146,7 @@ import { Input221gTool } from "./components/Input221gTool";
 import { PriorityDateWaitTool } from "./components/PriorityDateWaitTool";
 import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
 import { WaitDocsValidityTool } from "./components/WaitDocsValidityTool";
+import { CspaWatchTool } from "./components/CspaWatchTool";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -1639,6 +1640,20 @@ export const StepView: React.FC<StepViewProps> = ({
             />
           )}
 
+          {/* F-4 DERIVATIVE CHILD AGE WATCH (CSPA PREFERENCE FORMULA) */}
+          {tool.type === "f4_cspa_watch" && activeStepApplicant && (
+            <CspaWatchTool
+              tool={tool}
+              currentStep={currentStep as any}
+              state={state}
+              actions={actions}
+              applicant={activeStepApplicant}
+              visibleApplicants={visibleStepApplicants}
+              onSelectApplicant={onSelectApplicant}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
           {/* DQ RECORDING TOOL RENDERING */}
           {tool.type === "dq_recording" && (
             <DqRecordingTool
@@ -2215,7 +2230,8 @@ export const StepView: React.FC<StepViewProps> = ({
             tool.type !== "courier_registration" &&
             tool.type !== "priority_date_wait" &&
             tool.type !== "f4_family_updates" &&
-            tool.type !== "f4_wait_docs" && (
+            tool.type !== "f4_wait_docs" &&
+            tool.type !== "f4_cspa_watch" && (
               <div
                 className={`relative mb-[20px] overflow-hidden rounded-[16px] ${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)] bg-[var(--rv-ch2-module-bg)]" : "border border-white/7 bg-[var(--rv-launch-navy)]"}`}
                 style={
