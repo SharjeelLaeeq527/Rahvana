@@ -227,14 +227,26 @@
                         "value": "father_unmarried",
                         "outcome": "next"
                       },
-                      { "label": "Stepparent", "value": "stepparent", "outcome": "next" },
-                      { "label": "Adoptive parent", "value": "adoptive", "outcome": "next" },
+                      {
+                        "label": "Stepparent",
+                        "value": "stepparent",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Adoptive parent",
+                        "value": "adoptive",
+                        "outcome": "next"
+                      },
                       {
                         "label": "Foster parent, guardian, relative, or person who raised the petitioner without a qualifying legal relationship",
                         "value": "guardian_other",
                         "outcome": "stop"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -264,7 +276,11 @@
                         "value": "unavailable",
                         "outcome": "review"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -289,7 +305,11 @@
                         "value": "no",
                         "outcome": "stop"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   }
                 ],
@@ -322,7 +342,11 @@
                         "value": "na",
                         "outcome": "next"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -347,7 +371,11 @@
                         "value": "na",
                         "outcome": "next"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -372,7 +400,11 @@
                         "value": "na",
                         "outcome": "next"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -397,7 +429,11 @@
                         "value": "na",
                         "outcome": "next"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -422,7 +458,11 @@
                         "value": "na",
                         "outcome": "next"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   },
                   {
@@ -447,7 +487,11 @@
                         "value": "na",
                         "outcome": "pass"
                       },
-                      { "label": "Not sure", "value": "unsure", "outcome": "review" }
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
                     ]
                   }
                 ],
@@ -1164,7 +1208,9 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": ["step_1_2"],
+          "dependencies": [
+            "step_1_2"
+          ],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1420,7 +1466,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 4,
@@ -1461,7 +1509,9 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1539,7 +1589,9 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": ["step_1_5"],
+          "dependencies": [
+            "step_1_5"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1761,7 +1813,9 @@
           "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": ["step_1_6"],
+          "dependencies": [
+            "step_1_6"
+          ],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1893,7 +1947,13 @@
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
               "max_file_size_mb": 12,
-              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
+              "accepted_formats": [
+                "PDF",
+                "JPG",
+                "JPEG",
+                "TIF",
+                "TIFF"
+              ],
               "guidance": [
                 "Each individual file must be 12 MB or smaller (USCIS portal limit)",
                 "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
@@ -1919,7 +1979,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as submission",
-          "dependencies": ["step_1_7"],
+          "dependencies": [
+            "step_1_7"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2078,7 +2140,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": ["step_1_8"],
+          "dependencies": [
+            "step_1_8"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2265,7 +2329,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "is_required": true,
           "display_order": 10,
           "action_data": {
@@ -2396,7 +2462,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_10"],
+          "dependencies": [
+            "step_1_10"
+          ],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2468,7 +2536,6 @@
                   "value": "Fee Exemption with Form G-1651",
                   "label": "Fee Exemption with Form G-1651"
                 },
-
                 {
                   "value": "Other verified method",
                   "label": "Other verified method"
@@ -2549,7 +2616,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_11"],
+          "dependencies": [
+            "step_1_11"
+          ],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2707,7 +2776,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/mailing-addresses",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_12"],
+          "dependencies": [
+            "step_1_12"
+          ],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2819,7 +2890,10 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "1-2 days after receipt",
-          "dependencies": ["step_1_9", "step_1_13"],
+          "dependencies": [
+            "step_1_9",
+            "step_1_13"
+          ],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3016,7 +3090,9 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "Ongoing after registration",
-          "dependencies": ["step_1_15"],
+          "dependencies": [
+            "step_1_15"
+          ],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3157,13 +3233,19 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Log visits, upload new photos, and keep a clean timeline of the relationship as it continues.",
-                "buttons": ["Add note", "Mark planned"]
+                "buttons": [
+                  "Add note",
+                  "Mark planned"
+                ]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": ["Save reminder", "Open notes"]
+                "buttons": [
+                  "Save reminder",
+                  "Open notes"
+                ]
               }
             ],
             "community": [
@@ -3187,7 +3269,11 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
+                "pills": [
+                  "Receipt number required",
+                  "Last action shown",
+                  "Official USCIS tool"
+                ],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3198,7 +3284,12 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
+                "pills": [
+                  "Received",
+                  "Actively reviewed",
+                  "RFE",
+                  "Approved"
+                ],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3209,7 +3300,11 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": ["Prep checklist", "Coming next", "Useful right now"],
+                "pills": [
+                  "Prep checklist",
+                  "Coming next",
+                  "Useful right now"
+                ],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3220,7 +3315,11 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
+                "pills": [
+                  "Conditional branches",
+                  "Next step unlocks",
+                  "Action clarity"
+                ],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3246,7 +3345,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": ["step_1_16"],
+          "dependencies": [
+            "step_1_16"
+          ],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3254,9 +3355,18 @@
             "title": "USCIS Notice Received",
             "subtitle": "USCIS may ask for additional evidence or information before deciding your petition. Identify the notice type below so Rahvana can guide your response.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "Conditional", "type": "conditional" },
-              { "label": "Action Required", "type": "urgent" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "Conditional",
+                "type": "conditional"
+              },
+              {
+                "label": "Action Required",
+                "type": "urgent"
+              }
             ],
             "alert": {
               "type": "warning",
@@ -3368,7 +3478,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 19,
           "guide_data": {
@@ -3376,9 +3488,18 @@
             "title": "Respond to USCIS RFE",
             "subtitle": "A Request for Evidence (RFE) means USCIS needs more information before deciding your parent petition. This is your opportunity to provide the evidence that closes the gap.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "RFE Response", "type": "urgent" },
-              { "label": "Time-sensitive", "type": "deadline" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "RFE Response",
+                "type": "urgent"
+              },
+              {
+                "label": "Time-sensitive",
+                "type": "deadline"
+              }
             ],
             "alert": {
               "type": "info",
@@ -3536,7 +3657,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3544,9 +3667,18 @@
             "title": "Respond to USCIS RFI",
             "subtitle": "A Request for Additional Information (RFI) means USCIS needs specific clarifying information before proceeding. Read the notice carefully and respond directly to what is asked.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "RFI Response", "type": "urgent" },
-              { "label": "Time-sensitive", "type": "deadline" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "RFI Response",
+                "type": "urgent"
+              },
+              {
+                "label": "Time-sensitive",
+                "type": "deadline"
+              }
             ],
             "alert": {
               "type": "info",
@@ -3595,7 +3727,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3603,9 +3737,18 @@
             "title": "Respond to USCIS RFO",
             "subtitle": "USCIS is requesting an original document. Identify the specific document requested, locate the original, and submit it following the instructions on your notice.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "RFO Response", "type": "urgent" },
-              { "label": "Original document required", "type": "deadline" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "RFO Response",
+                "type": "urgent"
+              },
+              {
+                "label": "Original document required",
+                "type": "deadline"
+              }
             ],
             "alert": {
               "type": "info",
@@ -3654,7 +3797,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3662,9 +3807,18 @@
             "title": "Respond to USCIS NOID",
             "subtitle": "A Notice of Intent to Deny (NOID) means USCIS is considering denying your petition. This is your opportunity to respond with evidence and legal arguments before a final decision is made.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "NOID — Serious", "type": "serious" },
-              { "label": "Act Quickly", "type": "urgent" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "NOID — Serious",
+                "type": "serious"
+              },
+              {
+                "label": "Act Quickly",
+                "type": "urgent"
+              }
             ],
             "alert": {
               "type": "serious",
@@ -3752,7 +3906,13 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
+          "dependencies": [
+            "step_1_19",
+            "step_1_20",
+            "step_1_21",
+            "step_1_22",
+            "step_1_25"
+          ],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3761,9 +3921,18 @@
             "title": "Awaiting USCIS Decision",
             "subtitle": "Your response has been submitted. USCIS is now reviewing your response alongside the original petition. Monitor your case status and be ready for the next update.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "Awaiting Decision", "type": "track" },
-              { "label": "Response Submitted", "type": "status" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "Awaiting Decision",
+                "type": "track"
+              },
+              {
+                "label": "Response Submitted",
+                "type": "status"
+              }
             ],
             "status_card": {
               "heading": "Response submitted — USCIS is reviewing",
@@ -3809,7 +3978,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / EOIR",
           "timeline": "Varies — deadlines apply",
-          "dependencies": ["step_1_23"],
+          "dependencies": [
+            "step_1_23"
+          ],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -3817,9 +3988,18 @@
             "title": "I-130 Denied — Review Your Options",
             "subtitle": "An I-130 denial is a serious outcome, but it may not be the end of the road. Review the denial notice carefully and understand what options may be available.",
             "chips": [
-              { "label": "Petitioner", "type": "role" },
-              { "label": "Denial", "type": "serious" },
-              { "label": "Review Options", "type": "urgent" }
+              {
+                "label": "Petitioner",
+                "type": "role"
+              },
+              {
+                "label": "Denial",
+                "type": "serious"
+              },
+              {
+                "label": "Review Options",
+                "type": "urgent"
+              }
             ],
             "alert": {
               "type": "serious",
@@ -3913,7 +4093,9 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -3921,9 +4103,18 @@
             "title": "Respond to Other USCIS Notice or Request",
             "subtitle": "USCIS issues various types of notices during petition processing. Identify your specific notice type, follow the required instructions, and ensure timely compliance.",
             "chips": [
-              { "label": "Petitioner / Beneficiary", "type": "role" },
-              { "label": "General Notice", "type": "track" },
-              { "label": "Action May Be Required", "type": "urgent" }
+              {
+                "label": "Petitioner / Beneficiary",
+                "type": "role"
+              },
+              {
+                "label": "General Notice",
+                "type": "track"
+              },
+              {
+                "label": "Action May Be Required",
+                "type": "urgent"
+              }
             ],
             "alert": {
               "type": "info",
@@ -4177,7 +4368,10 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": ["Save a digital copy", "Keep the original safe"],
+                "pills": [
+                  "Save a digital copy",
+                  "Keep the original safe"
+                ],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4189,7 +4383,11 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": ["Approval date", "Receipt number", "Priority date if shown"],
+                "pills": [
+                  "Approval date",
+                  "Receipt number",
+                  "Priority date if shown"
+                ],
                 "note": "For IR-5, save the priority date as a record, but do not treat it like the main wait-list driver."
               },
               {
@@ -4203,7 +4401,11 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": ["Civil documents", "Financial prep", "Contact details"],
+                "pills": [
+                  "Civil documents",
+                  "Financial prep",
+                  "Contact details"
+                ],
                 "note": "Use live NVC timeframes for timing context instead of assuming one fixed waiting window."
               }
             ],
@@ -4231,7 +4433,10 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": ["step_1_16", "step_1_18"]
+          "dependencies": [
+            "step_1_16",
+            "step_1_18"
+          ]
         }
       ]
     },
@@ -4244,8 +4449,71 @@
       "display_order": 2,
       "steps": [
         {
-          "step_key": "step_2_1",
+          "step_key": "step_2_f4_pd_wait",
           "step_number": 1,
+          "step_name": "Waiting for Your Priority Date",
+          "step_short_description": "Track F-4 Visa Bulletin cutoffs",
+          "step_description": "F-4 sibling petitions are numerically capped, so your case enters a multi-year wait after I-130 filing. Track the monthly U.S. Visa Bulletin (F4 category) until your Priority Date reaches the Dates for Filing or Final Action cutoff.",
+          "step_type": "tool",
+          "who": "Petitioner and principal sibling",
+          "where": "travel.state.gov Visa Bulletin",
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_1_17"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": null,
+          "is_required": true,
+          "display_order": 1,
+          "actions": [
+            "Confirm your I-130 Priority Date from your I-797C or I-797 notice",
+            "Compare your date against F4 Dates for Filing (Chart B) and Final Action Dates (Chart A)",
+            "Monitor the Visa Bulletin monthly under All Chargeability Areas (for Pakistan)",
+            "Mark when NVC notifies you that your priority date is open for filing"
+          ],
+          "citations": [
+            {
+              "text": "U.S. Department of State Visa Bulletin",
+              "link": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
+            },
+            {
+              "text": "USCIS Visa Availability and Priority Dates",
+              "link": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-and-priority-dates"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_pd_wait",
+            "type": "priority_date_wait",
+            "eyebrow": "F-4 Visa Bulletin Monitor",
+            "title": "Waiting for Your Priority Date",
+            "subtitle": "Compare your I-130 Priority Date against the monthly F-4 Visa Bulletin to know when NVC will open your case.",
+            "chips": [
+              {
+                "label": "F-4 Preference Wait",
+                "type": "waiting"
+              },
+              {
+                "label": "All Chargeability (Pakistan)",
+                "type": "track"
+              },
+              {
+                "label": "Case-Wide Step",
+                "type": "role"
+              }
+            ],
+            "notes_list": [
+              "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
+              "Applicants born in Pakistan fall under the 'All Chargeability Areas Those Listed' column for the F4 category.",
+              "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
+              "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
+              "Once NVC notifies you that a visa is available, INA 203(g) requires you to take action at least once within 1 year or your registration may be terminated."
+            ],
+            "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
+          }
+        },
+        {
+          "step_key": "step_2_1",
+          "step_number": 2,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
           "step_description": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
@@ -4256,7 +4524,7 @@
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 1,
+          "display_order": 2,
           "actions": [
             "Find NVC Case Number (ISL...)",
             "Find Invoice ID Number",
@@ -4372,7 +4640,7 @@
         },
         {
           "step_key": "step_2_2",
-          "step_number": 2,
+          "step_number": 3,
           "step_name": "Pay NVC Fees",
           "step_short_description": "AOS & IV fee payment",
           "step_description": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
@@ -4383,7 +4651,7 @@
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 2,
+          "display_order": 3,
           "actions": [
             "Log into CEAC portal",
             "Open fee payment area",
@@ -4572,7 +4840,7 @@
             ],
             "source_basis": "U.S. Department of State 9 FAM 504.4 (DS-260 adjudication); INA 212(a)(6)(C)."
           },
-          "step_number": 3,
+          "step_number": 4,
           "step_name": "Complete Form DS-260",
           "step_short_description": "Immigrant visa application",
           "step_description": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
@@ -4581,7 +4849,7 @@
           "where": "CEAC Portal",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 3,
+          "display_order": 4,
           "actions": [
             "Launch DS-260 Autoform Filler",
             "Complete guided sections",
@@ -4767,7 +5035,7 @@
         },
         {
           "step_key": "step_2_4",
-          "step_number": 4,
+          "step_number": 5,
           "step_name": "Prepare Civil Documents",
           "step_short_description": "Gather required parent records",
           "step_description": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
@@ -4776,7 +5044,7 @@
           "where": "Document gathering",
           "estimated_duration_days": 10,
           "is_required": true,
-          "display_order": 4,
+          "display_order": 5,
           "actions": [
             "Scan each document in color as a separate file",
             "Include every page and any stamped or written reverse side",
@@ -4802,7 +5070,10 @@
                       "icon": "passport",
                       "title": "Parent Beneficiary Passport Biographic Page",
                       "sub": "Current passport page showing the parent's photo, name, date of birth, and passport details",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
@@ -4826,7 +5097,10 @@
                       "icon": "birth",
                       "title": "Parent Beneficiary Birth Certificate",
                       "sub": "The parent's official civil birth record",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -4850,7 +5124,10 @@
                       "icon": "relationship",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "Core IR-5 relationship record identifying the parent beneficiary",
-                      "tags": ["pet", "govt"],
+                      "tags": [
+                        "pet",
+                        "govt"
+                      ],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -4874,7 +5151,10 @@
                       "icon": "police",
                       "title": "Police Certificate",
                       "sub": "Pakistan Character Certificate and any other required police certificates for the parent",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "external_href": "/guides/police-verification-guide",
                       "status": "not-started",
                       "required": true,
@@ -4905,7 +5185,10 @@
                       "icon": "marriage",
                       "title": "Parent Beneficiary Marriage Certificate",
                       "sub": "Official civil proof of the parent's current or relevant marriage",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": false,
@@ -4929,7 +5212,10 @@
                       "icon": "prior-marriage",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Required if the parent beneficiary had a prior marriage that legally ended",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -4952,7 +5238,10 @@
                       "icon": "death-cert",
                       "title": "Death Certificate of Former Spouse",
                       "sub": "Only if the parent's prior marriage ended by death",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -4971,7 +5260,10 @@
                       "icon": "relationship",
                       "title": "Father-Child Relationship Evidence",
                       "sub": "Additional proof for certain biological-father cases",
-                      "tags": ["both", "govt"],
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -4994,7 +5286,10 @@
                       "icon": "marriage",
                       "title": "Stepparent Relationship Records",
                       "sub": "Marriage and prior-marriage records establishing a qualifying step-relationship",
-                      "tags": ["both", "govt"],
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5013,7 +5308,10 @@
                       "icon": "adoption",
                       "title": "Adoption, Legal Custody, and Joint Residence Records",
                       "sub": "Required in a qualifying adoptive-parent case",
-                      "tags": ["both", "govt"],
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5032,7 +5330,10 @@
                       "icon": "name-change",
                       "title": "Name Change or Identity Discrepancy Documents",
                       "sub": "Legal or supporting proof for different names, spellings, dates, or identities",
-                      "tags": ["both", "govt"],
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5051,7 +5352,10 @@
                       "icon": "court",
                       "title": "Court and Prison Records",
                       "sub": "Required if the parent was arrested, charged, convicted, or imprisoned",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5070,7 +5374,10 @@
                       "icon": "military",
                       "title": "Military or Service Records",
                       "sub": "Required if the parent served in the military or armed forces",
-                      "tags": ["bene", "govt"],
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5089,7 +5396,10 @@
                       "icon": "translations",
                       "title": "Certified English Translations",
                       "sub": "Required for documents that must be translated under NVC or post instructions",
-                      "tags": ["both", "3p"],
+                      "tags": [
+                        "both",
+                        "3p"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5116,7 +5426,10 @@
                       "icon": "help",
                       "title": "Missing Document / Record Unavailability Evidence",
                       "sub": "When a required civil record genuinely cannot be obtained",
-                      "tags": ["both", "3p"],
+                      "tags": [
+                        "both",
+                        "3p"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5146,7 +5459,9 @@
                       "icon": "folder",
                       "title": "IR-5 Relationship Evidence Backup Set",
                       "sub": "Originals and supporting evidence proving the qualifying parent-child relationship",
-                      "tags": ["both"],
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5165,7 +5480,9 @@
                       "icon": "folder",
                       "title": "Organized Translation Set",
                       "sub": "Each required translation clearly paired with its source document",
-                      "tags": ["both"],
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5180,7 +5497,9 @@
                       "icon": "save",
                       "title": "Upload-Ready File Copies",
                       "sub": "Clear, color, properly formatted scans prepared for CEAC",
-                      "tags": ["both"],
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5203,7 +5522,9 @@
                       "icon": "briefcase",
                       "title": "Interview Originals and Certified Copies Set",
                       "sub": "Original or certified civil records corresponding to the CEAC uploads",
-                      "tags": ["both"],
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5465,7 +5786,7 @@
             ],
             "source_basis": "Form I-864 instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a."
           },
-          "step_number": 5,
+          "step_number": 6,
           "step_name": "Affidavit of Support",
           "step_short_description": "Determine and prepare sponsorship",
           "step_description": "First determine the sponsorship setup using Rahvana's calculator, then the correct affidavit forms are generated for your case.",
@@ -5474,7 +5795,7 @@
           "where": "Sponsorship Calculator",
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 5,
+          "display_order": 6,
           "actions": [
             "Check petitioner qualification",
             "Evaluate joint sponsor need",
@@ -5658,7 +5979,7 @@
         },
         {
           "step_key": "step_2_6",
-          "step_number": 6,
+          "step_number": 7,
           "step_name": "Gather Financial Support Documents",
           "step_short_description": "Build financial evidence checklist",
           "step_description": "Based on your sponsorship structure, Rahvana builds a personalized financial evidence checklist for each person involved.",
@@ -5667,7 +5988,7 @@
           "where": "Rahvana Checklist",
           "estimated_duration_days": 4,
           "is_required": true,
-          "display_order": 6,
+          "display_order": 7,
           "actions": [
             "Review Petitioner financials",
             "Review Joint Sponsor documents",
@@ -5698,7 +6019,9 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": ["Petitioner"],
+                "sponsors": [
+                  "Petitioner"
+                ],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -5707,8 +6030,12 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": ["Petitioner"],
-                "householdMembers": ["Household Member 1"],
+                "sponsors": [
+                  "Petitioner"
+                ],
+                "householdMembers": [
+                  "Household Member 1"
+                ],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -5716,18 +6043,28 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": ["Petitioner"],
+                "sponsors": [
+                  "Petitioner"
+                ],
                 "householdMembers": [],
-                "jointSponsors": ["Joint Sponsor 1"],
+                "jointSponsors": [
+                  "Joint Sponsor 1"
+                ],
                 "forms": "I-864 (×2)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": ["Petitioner"],
-                "householdMembers": ["Household Member 1"],
-                "jointSponsors": ["Joint Sponsor 1"],
+                "sponsors": [
+                  "Petitioner"
+                ],
+                "householdMembers": [
+                  "Household Member 1"
+                ],
+                "jointSponsors": [
+                  "Joint Sponsor 1"
+                ],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -6217,7 +6554,7 @@
             ],
             "source_basis": "Form I-864 / I-864A instructions; INA 213A, 8 CFR 213a.2."
           },
-          "step_number": 7,
+          "step_number": 8,
           "step_name": "Add Household Member or Joint Sponsor",
           "step_short_description": "Add participants in CEAC",
           "step_description": "If the petitioner cannot qualify using their own income and qualifying assets, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
@@ -6226,7 +6563,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 2,
           "is_required": false,
-          "display_order": 7,
+          "display_order": 8,
           "actions": [
             "Login to CEAC portal",
             "Add Joint Sponsor / Household Member",
@@ -6419,7 +6756,7 @@
         },
         {
           "step_key": "step_2_8",
-          "step_number": 8,
+          "step_number": 9,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
           "step_description": "Your final quality check before sending documents to NVC. Verify every file, every person assignment, and every document type before submitting.",
@@ -6428,7 +6765,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 8,
+          "display_order": 9,
           "actions": [
             "Verify file assignments",
             "Confirm doc types",
@@ -6473,7 +6810,7 @@
         },
         {
           "step_key": "step_2_9",
-          "step_number": 9,
+          "step_number": 10,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
           "step_type": "tool",
@@ -6481,7 +6818,7 @@
           "where": "NVC Review",
           "estimated_duration_days": 60,
           "is_required": true,
-          "display_order": 9,
+          "display_order": 10,
           "actions": [
             "Monitor CEAC status weekly",
             "Check email for updates",
@@ -6588,7 +6925,7 @@
         },
         {
           "step_key": "step_2_10",
-          "step_number": 10,
+          "step_number": 11,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
           "step_description": "Your case has been documentarily qualified, NVC has accepted your package. Record your DQ date to activate scheduling tracking and sync your dashboard.",
@@ -6597,7 +6934,7 @@
           "where": "Email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 10,
+          "display_order": 11,
           "actions": [
             "Receive DQ confirmation email",
             "Review the NVC documentary-completion email and verify that no document corrections remain in CEAC",
@@ -6613,7 +6950,7 @@
         },
         {
           "step_key": "step_2_11",
-          "step_number": 11,
+          "step_number": 12,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
           "step_description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
@@ -6622,7 +6959,7 @@
           "where": "NVC scheduling queue",
           "estimated_duration_days": null,
           "is_required": true,
-          "display_order": 11,
+          "display_order": 12,
           "actions": [
             "Monitor email for interview letter",
             "Ensure passport stays valid",
@@ -6708,7 +7045,7 @@
         },
         {
           "step_key": "step_2_12",
-          "step_number": 12,
+          "step_number": 13,
           "step_name": "Interview Appointment Received",
           "step_short_description": "Interview appointment received",
           "step_description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
@@ -6717,7 +7054,7 @@
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 12,
+          "display_order": 13,
           "actions": [
             "Receive interview appointment",
             "Note date and time",
@@ -7950,7 +8287,9 @@
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 7,
-          "dependencies": ["step_3_6"],
+          "dependencies": [
+            "step_3_6"
+          ],
           "tool_data": {
             "id": "step_3_7",
             "type": "document_checklist",
@@ -8475,7 +8814,10 @@
           "display_order": 12,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": ["docs_requested", "both"]
+            "outcome221gSubtype": [
+              "docs_requested",
+              "both"
+            ]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -8586,7 +8928,11 @@
           "display_order": 13,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
+            "outcome221gSubtype": [
+              "docs_requested",
+              "further_review",
+              "both"
+            ]
           },
           "actions": [
             "Monitor CEAC status weekly",

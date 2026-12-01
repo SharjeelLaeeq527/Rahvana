@@ -10,6 +10,7 @@
 import {
   COMMON_STEP_CHECKERS,
   COMMON_LOOK_AHEAD,
+  type StepCheck,
   type StepChecker,
 } from "../step-checkers";
 import type { StepRefs } from "../eligibility-quest-detector";
@@ -43,6 +44,45 @@ export function detectF4EligibilityRisks(): RiskFlag[] {
   return [];
 }
 
+const step_2_f4_pd_wait: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const approvalDetails =
+    md.approvalDetails && typeof md.approvalDetails === "object"
+      ? (md.approvalDetails as Record<string, unknown>)
+      : undefined;
+  const pd =
+    md.priorityDate ||
+    md.uscis_priority_date ||
+    approvalDetails?.priorityDate ||
+    md.priority_date;
+
+  if (!pd) {
+    checks.push({
+      level: "warning",
+      title: "Record your I-130 priority date",
+      hint: "Enter the Priority Date from your I-797C Receipt Notice or I-797 Approval Notice so Rahvana can compare it against the monthly F-4 Visa Bulletin.",
+    });
+    return checks;
+  }
+
+  if (md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Priority date is open for NVC action (1-year INA 203(g) rule)",
+      hint: "Once NVC notifies you that a visa is available, pay fees, submit DS-260, or contact NVC within 1 year so your petition is not terminated under INA 203(g).",
+    });
+  } else {
+    checks.push({
+      level: "info",
+      title: `Tracking F-4 priority date ${String(pd)}`,
+      hint: "F-4 cases for Pakistan follow All Chargeability Areas on the monthly Visa Bulletin. Keep family details and passports updated while you wait.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -56,6 +96,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_1_11: COMMON_STEP_CHECKERS.step_1_12,
   step_1_12: COMMON_STEP_CHECKERS.step_1_13,
   step_1_13: COMMON_STEP_CHECKERS.step_1_14,
+  step_2_f4_pd_wait,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {
