@@ -218,7 +218,7 @@ const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
     }
   }
 
-  if (!anyCheck && md.hasDerivativeChildren) {
+  if (!anyCheck && (md.has_derivative_children || md.hasDerivativeChildren)) {
     checks.push({
       level: "info",
       title: "Run CSPA age watch for each derivative child",
@@ -226,6 +226,19 @@ const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
     });
   }
 
+  return checks;
+};
+
+const step_2_1: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  if (!md.nvcCaseNum) {
+    checks.push({
+      level: "info",
+      title: "Save your NVC Case Number and watch the 1-year INA 203(g) rule",
+      hint: "One NVC Case Number covers your sibling and all accompanying derivatives. Once NVC notifies you that a visa is available, contact NVC or act in CEAC within 1 year to avoid termination.",
+    });
+  }
   return checks;
 };
 
@@ -246,6 +259,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_f4_family_updates,
   step_2_f4_wait_docs,
   step_2_f4_cspa_watch,
+  step_2_1,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

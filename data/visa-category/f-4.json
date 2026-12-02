@@ -4599,6 +4599,12 @@
           "who": "Each applicant (with petitioner support)",
           "where": "Passport Office / NADRA / Union Council",
           "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
           "dependencies": [
             "step_2_f4_pd_wait"
           ],
@@ -4662,13 +4668,17 @@
           "applicant_visible_when": {
             "relation": [
               "Child"
+            ],
+            "status": [
+              "active",
+              "joining_later"
             ]
           },
           "dependencies": [
             "step_2_f4_pd_wait"
           ],
           "visible_when": {
-            "hasDerivativeChildren": true
+            "has_derivative_children": true
           },
           "estimated_duration_days": null,
           "is_required": true,
@@ -4723,36 +4733,50 @@
           "step_number": 5,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
-          "step_description": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
+          "step_description": "Once your F-4 priority date opens for filing, NVC sends a Welcome Letter with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
           "step_type": "tool",
           "who": "Petitioner",
           "where": "NVC Welcome Letter / ceac.state.gov",
-          "dependencies": [],
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
           "actions": [
-            "Find NVC Case Number (ISL...)",
-            "Find Invoice ID Number",
-            "Sign in to CEAC portal",
-            "Save credentials to Portal Wallet"
+            "Find NVC Case Number (ISL...) in your Welcome Letter",
+            "Find Invoice ID Number in the same letter",
+            "Sign in to CEAC and confirm petitioner/beneficiary email & agent details (DS-261 if prompted)",
+            "Save CEAC credentials to your Rahvana Portal Wallet"
+          ],
+          "citations": [
+            {
+              "text": "DOS NVC Processing & CEAC Login",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing.html"
+            },
+            {
+              "text": "INA 203(g) - 1-Year Termination Rule (9 FAM 504.13)",
+              "link": "https://fam.state.gov/fam/09FAM/09FAM050413.html"
+            }
           ],
           "tool_data": {
             "id": "step_2_1",
             "title": "Access CEAC Case",
-            "subtitle": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
+            "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
+            "alert_note": "INA 203(g) 1-Year Rule: Once NVC notifies you that your case is open / a visa is available, take action in CEAC or contact NVC at least once within 12 months so the petition is not terminated.",
             "chips": [
               {
                 "label": "Petitioner",
                 "type": "role"
               },
               {
-                "label": "NVC / CEAC",
+                "label": "Case-Wide Step",
                 "type": "tool"
               },
               {
-                "label": "Welcome Letter",
+                "label": "NVC / CEAC",
                 "type": "uscis"
               }
             ],
@@ -4762,10 +4786,10 @@
               "eyebrow": "Official NVC / CEAC Portal",
               "heading": "Open your CEAC case access page",
               "features": [
-                "Find your NVC Case Number in the Welcome Letter",
-                "Find your Invoice ID Number in the same letter",
-                "Use both to sign in to CEAC",
-                "First-time login begins your NVC processing"
+                "One NVC Case Number covers principal sibling + derivatives",
+                "Find your Invoice ID Number in the Welcome Letter",
+                "Confirm address/agent details in CEAC (if prompted)",
+                "Take action within 1 year under INA 203(g)"
               ],
               "button_label": "Open CEAC Portal",
               "href": "https://ceac.state.gov/IV/Login.aspx",
@@ -4776,12 +4800,12 @@
                 "label": "Step 1 of 5, Find your NVC Welcome Letter",
                 "heading": "Find your NVC Welcome Letter",
                 "screenTitle": "Find your NVC Welcome Letter",
-                "instruction": "After USCIS approves your I-130 petition, your case is transferred to the National Visa Center (NVC). The NVC sends a Welcome Letter or email to the petitioner's address, this communication contains the two key details you need to access CEAC.",
+                "instruction": "After your I-130 is approved and your F-4 priority date reaches the Dates for Filing window, the National Visa Center (NVC) sends a Welcome Letter or email to the petitioner. One Welcome Letter covers the principal sibling and all eligible derivative family members on the case.",
                 "url": "NVC Welcome Communication",
                 "ss_label": "NVC Welcome Communication",
                 "ss_headline": "Notice of NVC Receipt",
-                "ss_desc": "Check both physical mail and email. The letter may arrive weeks after I-130 approval. The subject line typically references your NVC Case Number.",
-                "note": "Check both physical mail and email. The letter may arrive weeks after I-130 approval. The subject line typically references your NVC Case Number.",
+                "ss_desc": "Check both physical mail and email (including spam folders). Keep your email updated with NVC so you do not miss this notice.",
+                "note": "Check both physical mail and email. The subject line typically references your NVC Case Number.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step1/01-nvc-welcome-letter.png"
@@ -4791,7 +4815,7 @@
                 "label": "Step 2 of 5, Locate your NVC Case Number",
                 "heading": "Locate your NVC Case Number",
                 "screenTitle": "Locate your NVC Case Number",
-                "instruction": "The NVC Case Number appears clearly in the Welcome Letter or email. For IR-1 spouse cases from Pakistan, it typically follows a format like <strong>ISL2026XXXXXX</strong>, beginning with your consulate code, followed by the year and case digits.",
+                "instruction": "The NVC Case Number appears clearly in the Welcome Letter or email. For F-4 sibling cases from Pakistan, it typically follows a format like <strong>ISL2026XXXXXX</strong>, beginning with your consulate code, followed by the year and case digits.",
                 "url": "NVC Case Number Location",
                 "ss_label": "NVC Case Number Location",
                 "ss_headline": "Notice of NVC Receipt",
@@ -4818,7 +4842,7 @@
               {
                 "label": "Step 4 of 5, Enter your details into CEAC",
                 "heading": "Enter your case details into CEAC",
-                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case for the first time. This creates your CEAC session and allows you to begin the immigrant visa application process.",
+                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case. If CEAC prompts you to confirm your Choice of Address and Agent (DS-261) or contact details, complete that confirmation and verify whether your listed derivatives appear on the case summary.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Portal Login",
                 "ss_headline": "Immigrant Visa Case, CEAC Login",
@@ -4830,8 +4854,8 @@
               },
               {
                 "label": "Step 5 of 5, Return and save your details",
-                "heading": "Return here and save your CEAC details",
-                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. This keeps them secure and easy to retrieve throughout your NVC processing.",
+                "heading": "Return here and save your details",
+                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. Remember INA 203(g): stay active at least once every 12 months so NVC does not terminate your case.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Save to Portal Wallet",
                 "ss_headline": "CEAC accessed successfully",
