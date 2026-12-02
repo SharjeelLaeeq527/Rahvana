@@ -14,9 +14,10 @@ export interface DerivativeInput {
 }
 
 export interface DerivativeCaseFlags {
-  hasDerivativeSpouse: boolean;
-  hasDerivativeChildren: boolean;
-  derivativeCount: number;
+  has_derivative_spouse: boolean;
+  has_derivative_children: boolean;
+  derivative_count: number;
+  has_applicant_age_16_plus: boolean;
 }
 
 export interface DerivativeValidationResult {
@@ -135,7 +136,7 @@ export function validateAndNormalizeDerivatives(
     errors.push("Only one active or joining-later spouse can be listed on an F-4 case.");
   }
 
-  const flags = deriveDerivativeCaseFlags(normalized);
+  const flags = deriveDerivativeCaseFlags(normalized, now);
 
   return {
     valid: errors.length === 0,
@@ -147,13 +148,22 @@ export function validateAndNormalizeDerivatives(
 }
 
 export function deriveDerivativeCaseFlags(
-  derivatives: ReadonlyArray<JourneyApplicant> = []
+  derivatives: ReadonlyArray<JourneyApplicant> = [],
+  now: Date = new Date(),
+  principalDateOfBirth?: string
 ): DerivativeCaseFlags {
   const nonRemoved = derivatives.filter((d) => d.status !== "removed");
+  const principalAge = computeAgeYears(principalDateOfBirth, now);
+  const principalIs16Plus = principalAge === null ? true : principalAge >= 16;
+  const anyDerivative16Plus = nonRemoved.some((d) => {
+    const age = computeAgeYears(d.dateOfBirth, now);
+    return age !== null && age >= 16;
+  });
   return {
-    hasDerivativeSpouse: nonRemoved.some((d) => d.relation === "Spouse"),
-    hasDerivativeChildren: nonRemoved.some((d) => d.relation === "Child"),
-    derivativeCount: nonRemoved.length,
+    has_derivative_spouse: nonRemoved.some((d) => d.relation === "Spouse"),
+    has_derivative_children: nonRemoved.some((d) => d.relation === "Child"),
+    derivative_count: nonRemoved.length,
+    has_applicant_age_16_plus: principalIs16Plus || anyDerivative16Plus,
   };
 }
 

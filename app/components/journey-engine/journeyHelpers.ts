@@ -364,12 +364,11 @@ export function getApplicantsForStep(
     if (rules.status && rules.status.length > 0 && applicant.status !== "removed") {
       if (!rules.status.includes(applicant.status)) return false;
     }
-    if (rules.minAge !== undefined || rules.maxAge !== undefined) {
+    if (rules.minAge !== undefined) {
       const age = computeAgeYears(applicant.dateOfBirth);
       // If DOB is unknown yet, keep the applicant visible rather than silently hiding a required step.
-      if (age !== null) {
-        if (rules.minAge !== undefined && age < rules.minAge) return false;
-        if (rules.maxAge !== undefined && age > rules.maxAge) return false;
+      if (age !== null && age < rules.minAge) {
+        return false;
       }
     }
     return true;

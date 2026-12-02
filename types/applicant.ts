@@ -15,7 +15,6 @@ export type ApplicantStatus = "active" | "joining_later" | "removed";
 export interface ApplicantVisibleWhen {
   relation?: ApplicantRelation[];
   minAge?: number;
-  maxAge?: number;
   status?: Array<"active" | "joining_later">;
 }
 

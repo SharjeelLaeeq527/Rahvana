@@ -177,13 +177,14 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
 
       await actions.updateMetadata({
         f4Derivatives: finalDerivatives,
-        hasDerivativeSpouse: finalFlags.hasDerivativeSpouse,
-        hasDerivativeChildren: finalFlags.hasDerivativeChildren,
-        derivativeCount: finalFlags.derivativeCount,
+        has_derivative_spouse: finalFlags.has_derivative_spouse,
+        has_derivative_children: finalFlags.has_derivative_children,
+        derivative_count: finalFlags.derivative_count,
+        has_applicant_age_16_plus: finalFlags.has_applicant_age_16_plus,
         f4FamilyUpdates: {
           contactConfirmed,
           updatedAt: new Date().toISOString(),
-          derivativeCount: finalFlags.derivativeCount,
+          derivativeCount: finalFlags.derivative_count,
         },
       });
 
@@ -231,14 +232,14 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
               Spouse
             </div>
             <div className="mt-1 text-[14px] font-bold text-white">
-              {flags.hasDerivativeSpouse ? "Listed" : "None"}
+              {flags.has_derivative_spouse ? "Listed" : "None"}
             </div>
           </div>
           <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
             <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
               Derivatives
             </div>
-            <div className="mt-1 text-[14px] font-bold text-white">{flags.derivativeCount}</div>
+            <div className="mt-1 text-[14px] font-bold text-white">{flags.derivative_count}</div>
           </div>
         </div>
       </div>

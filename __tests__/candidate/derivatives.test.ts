@@ -33,9 +33,10 @@ describe("F-4 derivatives roster validation", () => {
     expect(result.derivatives).toHaveLength(2);
     expect(result.derivatives[0].id).toMatch(/^drv-/);
     expect(result.flags).toEqual({
-      hasDerivativeSpouse: true,
-      hasDerivativeChildren: true,
-      derivativeCount: 2,
+      has_derivative_spouse: true,
+      has_derivative_children: true,
+      derivative_count: 2,
+      has_applicant_age_16_plus: true,
     });
   });
 
@@ -83,9 +84,10 @@ describe("F-4 derivatives roster validation", () => {
     );
     expect(removedMarried.valid).toBe(true);
     expect(removedMarried.flags).toEqual({
-      hasDerivativeSpouse: false,
-      hasDerivativeChildren: false,
-      derivativeCount: 0,
+      has_derivative_spouse: false,
+      has_derivative_children: false,
+      derivative_count: 0,
+      has_applicant_age_16_plus: true,
     });
   });
 
@@ -127,6 +129,6 @@ describe("F-4 derivatives roster validation", () => {
       "principal:Principal",
       "drv-1:Spouse",
     ]);
-    expect(deriveDerivativeCaseFlags(applicants.slice(1)).derivativeCount).toBe(1);
+    expect(deriveDerivativeCaseFlags(applicants.slice(1)).derivative_count).toBe(1);
   });
 });

@@ -288,9 +288,10 @@ export class ConfigLoader {
     if (visaType === "F4" || visaType === "F-4") {
       keys.add("priority_date");
       keys.add("priorityDateCurrent");
-      keys.add("hasDerivativeSpouse");
-      keys.add("hasDerivativeChildren");
-      keys.add("derivativeCount");
+      keys.add("has_derivative_spouse");
+      keys.add("has_derivative_children");
+      keys.add("derivative_count");
+      keys.add("has_applicant_age_16_plus");
       keys.add("nvc_case_number");
     }
 
@@ -330,9 +331,10 @@ export class ConfigLoader {
       child_date_of_birth: "date",
       priority_date: "date",
       priorityDateCurrent: "boolean",
-      hasDerivativeSpouse: "boolean",
-      hasDerivativeChildren: "boolean",
-      derivativeCount: "number",
+      has_derivative_spouse: "boolean",
+      has_derivative_children: "boolean",
+      derivative_count: "number",
+      has_applicant_age_16_plus: "boolean",
       nvc_case_number: "string",
     };
 

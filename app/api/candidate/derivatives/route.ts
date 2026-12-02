@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
 import { getJourneyKeyForCandidate } from "@/lib/candidate/candidateKeys";
 import {
+  deriveDerivativeCaseFlags,
   validateAndNormalizeDerivatives,
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
@@ -68,6 +69,11 @@ export async function POST(request: Request) {
       ...roster[idx],
       derivatives: validation.derivatives,
     };
+    const finalFlags = deriveDerivativeCaseFlags(
+      validation.derivatives,
+      new Date(),
+      roster[idx].dateOfBirth
+    );
     const updatedRoster = [...roster];
     updatedRoster[idx] = updatedCandidate;
 
@@ -109,13 +115,18 @@ export async function POST(request: Request) {
         value: unknown;
         type: "boolean" | "number";
       }> = [
-        { key: "hasDerivativeSpouse", value: validation.flags.hasDerivativeSpouse, type: "boolean" },
+        { key: "has_derivative_spouse", value: finalFlags.has_derivative_spouse, type: "boolean" },
         {
-          key: "hasDerivativeChildren",
-          value: validation.flags.hasDerivativeChildren,
+          key: "has_derivative_children",
+          value: finalFlags.has_derivative_children,
           type: "boolean",
         },
-        { key: "derivativeCount", value: validation.flags.derivativeCount, type: "number" },
+        { key: "derivative_count", value: finalFlags.derivative_count, type: "number" },
+        {
+          key: "has_applicant_age_16_plus",
+          value: finalFlags.has_applicant_age_16_plus,
+          type: "boolean",
+        },
       ];
 
       for (const entry of mirrorEntries) {
@@ -141,7 +152,7 @@ export async function POST(request: Request) {
       success: true,
       candidate: updatedCandidate,
       candidates: updatedRoster,
-      flags: validation.flags,
+      flags: finalFlags,
       warnings: validation.warnings,
     });
   } catch (error) {
