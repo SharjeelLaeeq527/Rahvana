@@ -9,6 +9,9 @@ import { getActiveStepsForStage, getStageProgress } from "./journeyHelpers";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { getStepLockStatus, getModalFeatureForTier } from "@/lib/entitlements/hardLockRules";
+import { isPerApplicantStep } from "@/lib/journey/applicantScope";
+import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
+import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
 // import Image from "next/image";
 
 interface ChapterViewProps {
@@ -16,12 +19,14 @@ interface ChapterViewProps {
   chapterIdx: number;
   state: WizardState;
   onBack: () => void;
-  onSelectStep: (chapterIdx: number, stepIdx: number) => void;
+  onSelectStep: (chapterIdx: number, stepIdx: number, applicantId?: string | null) => void;
 }
 
 export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: ChapterViewProps) {
   const plan = useJourneyPlan(state);
   const effectiveTier = plan.tier;
+  // F-4: principal + derivatives of the active sibling (empty for other categories)
+  const activeApplicants = useActiveApplicantsSafe();
   const [upgradeModalFeature, setUpgradeModalFeature] = useState<string | null>(null);
 
   const chapters = data.chapters;
@@ -353,6 +358,19 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     )}
                   </div>
                 )}
+
+                {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
+                {isPerApplicantStep(step) && !isStepLocked && (
+                  <ApplicantSubtaskList
+                    step={step}
+                    applicants={activeApplicants}
+                    progress={state.applicantProgressByStep[sId]}
+                    compact
+                    onSelectApplicant={(applicantId) =>
+                      onSelectStep(chapterIdx, fullStepIdx, applicantId)
+                    }
+                  />
+                )}
               </div>
             );
           })}
@@ -483,6 +501,18 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   >
                     {step.step_short_description || ""}
                   </div>
+                  {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
+                  {isPerApplicantStep(step) && !isStepLocked && (
+                    <ApplicantSubtaskList
+                      step={step}
+                      applicants={activeApplicants}
+                      progress={state.applicantProgressByStep[sId]}
+                      compact
+                      onSelectApplicant={(applicantId) =>
+                        onSelectStep(chapterIdx, fullStepIdx, applicantId)
+                      }
+                    />
+                  )}
                 </div>
                 {isStepLocked ? (
                   <div
