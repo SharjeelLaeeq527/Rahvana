@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Coins, Loader2, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { WALLET_MAX_TOPUP, WALLET_MIN_TOPUP, WALLET_TOPUP_PACKS } from "@/lib/wallet/topup";
 import { createTopupCheckout, currentReturnPath, parseCustomTopup } from "@/lib/wallet/client";
 
@@ -102,8 +103,8 @@ export function WalletTopupModal({ balance, initialAmount, returnUrl, onClose }:
 
         <div className="shrink-0 border-b border-[#0d7377]/15 bg-gradient-to-br from-[#0d7377]/10 to-[#0d7377]/5 px-5 pt-6 pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0d7377] text-white">
-              <Coins size={18} />
+            <div className="flex h-10 w-10 items-center justify-center">
+              <RahvanaCoin size={40} />
             </div>
             <div>
               <h2 id="wallet-topup-title" className="text-[18px] font-extrabold tracking-tight text-[#0d7377]">
@@ -134,7 +135,10 @@ export function WalletTopupModal({ balance, initialAmount, returnUrl, onClose }:
                   }`}
                 >
                   <span className="block text-[17px] font-extrabold text-slate-900">${pack}</span>
-                  <span className="block text-[12px] font-medium text-slate-500">{pack} credits</span>
+                  <span className="flex items-center gap-1 text-[12px] font-medium text-slate-500">
+                    <RahvanaCoin size={14} />
+                    {pack} credits
+                  </span>
                 </button>
               );
             })}
