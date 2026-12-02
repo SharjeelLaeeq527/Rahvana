@@ -4746,6 +4746,18 @@ export const StepView: React.FC<StepViewProps> = ({
         onClose={() => setIsNvcFeeModalOpen(false)}
         data={nvcFeeData}
         onSave={handleSaveNvcFee}
+        applicants={
+          normJourneyType === "F4"
+            ? allStepApplicants
+                .filter((a) => a.status === "active")
+                .map((a) => ({
+                  id: a.id,
+                  name: a.fullName || a.relation,
+                  relationship: a.relation,
+                  isPrincipal: a.relation === "Principal",
+                }))
+            : undefined
+        }
       />
 
       <CeacCredsModal

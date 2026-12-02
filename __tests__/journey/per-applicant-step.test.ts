@@ -83,4 +83,28 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
 
     expect(issues.some((c) => c.level === "critical" && /expired/i.test(c.title))).toBe(true);
   });
+
+  it("checks per-applicant IV fee statuses in F4 step_2_2 checker", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_2;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          nvcFeeStatus: {
+            aos: "Paid",
+            iv: "In process",
+            ivByApplicant: {
+              principal: "Paid",
+              "drv-spouse": "Not paid",
+            },
+          },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(issues.some((c) => /1 accompanying applicant IV fee/i.test(c.title))).toBe(true);
+  });
 });

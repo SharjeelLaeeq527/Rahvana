@@ -4874,38 +4874,52 @@
           "step_number": 6,
           "step_name": "Pay NVC Fees",
           "step_short_description": "AOS & IV fee payment",
-          "step_description": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
+          "step_description": "Pay the Affidavit of Support fee once for the case and the Immigrant Visa fee for each accompanying applicant in CEAC before DS-260 and document submission unlock.",
           "step_type": "tool",
           "who": "Petitioner",
           "where": "CEAC Portal",
-          "dependencies": [],
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_1"
+          ],
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 6,
           "actions": [
             "Log into CEAC portal",
-            "Open fee payment area",
-            "Pay Affidavit of Support fee ($120)",
-            "Pay Immigrant Visa fee ($325)",
-            "Save payment status"
+            "Open the fee payment area and review invoices",
+            "Pay the Affidavit of Support (AOS) fee ($120 once per case)",
+            "Pay the Immigrant Visa (IV) fee ($325 for each accompanying applicant; joining-later derivatives pay later)",
+            "Save payment status in Rahvana Portal Wallet"
+          ],
+          "citations": [
+            {
+              "text": "DOS NVC Step 3: Pay Fees",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-3-pay-fees.html"
+            },
+            {
+              "text": "DOS Fees for Visa Services",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
+            }
           ],
           "tool_data": {
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
-            "subtitle": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
+            "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
+            "alert_note": "CSPA Tip: For derivative children near 21, paying the IV fee (or submitting DS-260) within 1 year of Final Action visa availability helps satisfy the CSPA sought-to-acquire rule.",
             "chips": [
               {
                 "label": "Petitioner",
                 "type": "role"
               },
               {
-                "label": "CEAC Portal",
-                "type": "tool"
+                "label": "AOS $120 Once + IV $325 Each",
+                "type": "pay"
               },
               {
-                "label": "Fee Payment",
-                "type": "uscis"
+                "label": "CEAC Portal",
+                "type": "tool"
               }
             ],
             "launch_module": {
@@ -4914,10 +4928,10 @@
               "eyebrow": "Official NVC / CEAC Portal",
               "heading": "Open CEAC to pay your required fees",
               "features": [
-                "Sign in with your CEAC case details",
-                "Open the fee payment area",
-                "Review the available fee invoices",
-                "Return here after payment is submitted"
+                "Affidavit of Support fee ($120) is paid once per F-4 case",
+                "Immigrant Visa fee ($325) is paid per accompanying person",
+                "Joining-later derivatives do not pay until they apply",
+                "Return here to record each person's payment status"
               ],
               "button_label": "Open CEAC Portal",
               "href": "https://ceac.state.gov/IV/Login.aspx",
@@ -4925,12 +4939,12 @@
             },
             "guide_card": {
               "title": "Step-by-Step Payment Guide",
-              "subtitle": "Shows how to log into CEAC, open the fee section, and submit payment step by step."
+              "subtitle": "Shows how to log into CEAC, verify invoices for your sibling and derivatives, and submit payment."
             },
             "wallet_card": {
               "type": "nvc_fee",
               "title": "Save Fee Payment Status",
-              "subtitle": "Record your NVC fee payment progress in Rahvana's Portal Wallet."
+              "subtitle": "Track the case AOS fee and each accompanying applicant's IV fee in Rahvana's Portal Wallet."
             },
             "tutorial_steps": [
               {
@@ -4966,7 +4980,7 @@
                 "label": "Step 3 of 6, Fee payment area",
                 "heading": "Go to the fee payment section",
                 "screenTitle": "Go to the fee payment section",
-                "instruction": "After entering CEAC, navigate to the payment or invoices area. This is where NVC fee invoices are listed and where you can initiate payment.",
+                "instruction": "After entering CEAC, navigate to the payment or invoices area. This is where the AOS invoice and each accompanying applicant's IV invoice are listed.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Dashboard",
                 "ss_headline": "Fee Payment",
@@ -4978,14 +4992,14 @@
               },
               {
                 "label": "Step 4 of 6, Review fee invoices",
-                "heading": "Review the required fee invoices",
-                "screenTitle": "Review the required fee invoices",
-                "instruction": "CEAC will display the required fee invoices for your case. Review both the Affidavit of Support fee and the Immigrant Visa fee before proceeding.",
+                "heading": "Review the AOS and per-applicant IV invoices",
+                "screenTitle": "Review the AOS and per-applicant IV invoices",
+                "instruction": "Confirm the $120 Affidavit of Support fee (charged once for the petition) and the $325 Immigrant Visa fee for the principal sibling and each accompanying derivative. If a qualifying spouse or unmarried child is missing from CEAC, contact NVC via the Public Inquiry Form before paying.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Invoices",
                 "ss_headline": "Review Fees",
-                "ss_desc": "Affidavit of Support Fee / Immigrant Visa Fee",
-                "note": "Confirm the exact amounts shown in your CEAC portal before paying. Do not rely on third-party estimates.",
+                "ss_desc": "AOS ($120 Case) + IV ($325 per Accompanying Applicant)",
+                "note": "Confirm the exact amounts shown in CEAC. Derivatives joining later should not be paid for until they are ready to apply.",
                 "media": {
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c2_step2/04-payment-method.mp4"
@@ -4993,14 +5007,14 @@
               },
               {
                 "label": "Step 5 of 6, Submit payment",
-                "heading": "Follow the payment prompts carefully",
-                "screenTitle": "Follow the payment prompts carefully",
-                "instruction": "Proceed through the CEAC payment flow. Complete the payment method selection and confirm the transaction according to the portal prompts.",
+                "heading": "Submit payment from a U.S. bank account",
+                "screenTitle": "Submit payment from a U.S. bank account",
+                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; payments typically take 2 to 3 business days to clear from 'In Process' to 'Paid'.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
                 "ss_desc": "Submit Payment",
-                "note": "Do not close the browser tab during payment processing. Wait for the confirmation screen.",
+                "note": "Do not close the browser tab during payment processing. DS-260 unlocks only after status shows Paid.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/05-payment-confirmation.png"
@@ -5008,15 +5022,15 @@
               },
               {
                 "label": "Step 6 of 6, Return and save",
-                "heading": "Return here and save your payment record",
-                "instruction": "Once payment is submitted, return to this Rahvana step and save the fee status in the Portal Wallet for reference throughout your NVC processing.",
+                "heading": "Return here and save each applicant's fee status",
+                "instruction": "Once payment is submitted, return to this Rahvana step and record both the shared AOS fee and each accompanying applicant's IV fee status in the Portal Wallet.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Payment Submitted",
                 "ss_headline": "Return to Rahvana",
-                "ss_desc": "Use the credential vault to save your fee payment status."
+                "ss_desc": "Use the fee modal to record status per applicant."
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nFee availability and status must be confirmed in CEAC. Saved data is local/session-based."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nFee amounts and payment status must be confirmed directly in CEAC (travel.state.gov)."
           }
         },
         {

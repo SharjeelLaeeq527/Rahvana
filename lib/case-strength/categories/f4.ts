@@ -242,6 +242,58 @@ const step_2_1: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_2: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const fee =
+    md.nvcFeeStatus && typeof md.nvcFeeStatus === "object"
+      ? (md.nvcFeeStatus as {
+          aos?: string;
+          iv?: string;
+          ivByApplicant?: Record<string, string>;
+        })
+      : undefined;
+
+  if (!fee) {
+    checks.push({
+      level: "info",
+      title: "Record AOS ($120 case) and IV ($325 per accompanying person) fees",
+      hint: "DS-260 and CEAC document upload unlock only after NVC fee payments post as Paid.",
+    });
+    return checks;
+  }
+
+  const aosStatus = (fee.aos || "").toLowerCase();
+  if (aosStatus && aosStatus !== "paid") {
+    checks.push({
+      level: "info",
+      title: `Affidavit of Support fee status: ${fee.aos}`,
+      hint: "Wait for the $120 AOS fee to clear in CEAC so you can submit the financial sponsorship package.",
+    });
+  }
+
+  if (fee.ivByApplicant && Object.keys(fee.ivByApplicant).length > 0) {
+    const unpaid = Object.values(fee.ivByApplicant).filter(
+      (v) => String(v || "").toLowerCase() !== "paid"
+    );
+    if (unpaid.length > 0) {
+      checks.push({
+        level: "info",
+        title: `${unpaid.length} accompanying applicant IV fee(s) not yet Paid`,
+        hint: "Each accompanying applicant needs a Paid $325 Immigrant Visa fee in CEAC before their DS-260 unlocks. Paying promptly also helps satisfy the 1-year CSPA sought-to-acquire rule.",
+      });
+    }
+  } else if (fee.iv && fee.iv.toLowerCase() !== "paid") {
+    checks.push({
+      level: "info",
+      title: `Immigrant Visa fee status: ${fee.iv}`,
+      hint: "The $325 Immigrant Visa fee is required per accompanying applicant before DS-260 unlocks.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -260,6 +312,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_f4_wait_docs,
   step_2_f4_cspa_watch,
   step_2_1,
+  step_2_2,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {
