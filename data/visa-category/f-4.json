@@ -1208,9 +1208,7 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": [
-            "step_1_2"
-          ],
+          "dependencies": ["step_1_2"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1466,9 +1464,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 4,
@@ -1509,9 +1505,7 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1589,9 +1583,7 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_5"
-          ],
+          "dependencies": ["step_1_5"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1813,9 +1805,7 @@
           "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_6"
-          ],
+          "dependencies": ["step_1_6"],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1947,13 +1937,7 @@
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
               "max_file_size_mb": 12,
-              "accepted_formats": [
-                "PDF",
-                "JPG",
-                "JPEG",
-                "TIF",
-                "TIFF"
-              ],
+              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
               "guidance": [
                 "Each individual file must be 12 MB or smaller (USCIS portal limit)",
                 "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
@@ -1979,9 +1963,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as submission",
-          "dependencies": [
-            "step_1_7"
-          ],
+          "dependencies": ["step_1_7"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2140,9 +2122,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": [
-            "step_1_8"
-          ],
+          "dependencies": ["step_1_8"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2329,9 +2309,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "is_required": true,
           "display_order": 10,
           "action_data": {
@@ -2462,9 +2440,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_10"
-          ],
+          "dependencies": ["step_1_10"],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2616,9 +2592,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_11"
-          ],
+          "dependencies": ["step_1_11"],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2776,9 +2750,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/mailing-addresses",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_12"
-          ],
+          "dependencies": ["step_1_12"],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2890,10 +2862,7 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "1-2 days after receipt",
-          "dependencies": [
-            "step_1_9",
-            "step_1_13"
-          ],
+          "dependencies": ["step_1_9", "step_1_13"],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3090,9 +3059,7 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "Ongoing after registration",
-          "dependencies": [
-            "step_1_15"
-          ],
+          "dependencies": ["step_1_15"],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3233,19 +3200,13 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Log visits, upload new photos, and keep a clean timeline of the relationship as it continues.",
-                "buttons": [
-                  "Add note",
-                  "Mark planned"
-                ]
+                "buttons": ["Add note", "Mark planned"]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": [
-                  "Save reminder",
-                  "Open notes"
-                ]
+                "buttons": ["Save reminder", "Open notes"]
               }
             ],
             "community": [
@@ -3269,11 +3230,7 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": [
-                  "Receipt number required",
-                  "Last action shown",
-                  "Official USCIS tool"
-                ],
+                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3284,12 +3241,7 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": [
-                  "Received",
-                  "Actively reviewed",
-                  "RFE",
-                  "Approved"
-                ],
+                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3300,11 +3252,7 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": [
-                  "Prep checklist",
-                  "Coming next",
-                  "Useful right now"
-                ],
+                "pills": ["Prep checklist", "Coming next", "Useful right now"],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3315,11 +3263,7 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": [
-                  "Conditional branches",
-                  "Next step unlocks",
-                  "Action clarity"
-                ],
+                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3345,9 +3289,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": [
-            "step_1_16"
-          ],
+          "dependencies": ["step_1_16"],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3478,9 +3420,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 19,
           "guide_data": {
@@ -3657,9 +3597,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3727,9 +3665,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3797,9 +3733,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3906,13 +3840,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": [
-            "step_1_19",
-            "step_1_20",
-            "step_1_21",
-            "step_1_22",
-            "step_1_25"
-          ],
+          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3978,9 +3906,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / EOIR",
           "timeline": "Varies — deadlines apply",
-          "dependencies": [
-            "step_1_23"
-          ],
+          "dependencies": ["step_1_23"],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -4093,9 +4019,7 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -4368,10 +4292,7 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": [
-                  "Save a digital copy",
-                  "Keep the original safe"
-                ],
+                "pills": ["Save a digital copy", "Keep the original safe"],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4383,11 +4304,7 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": [
-                  "Approval date",
-                  "Receipt number",
-                  "Priority date if shown"
-                ],
+                "pills": ["Approval date", "Receipt number", "Priority date if shown"],
                 "note": "For IR-5, save the priority date as a record, but do not treat it like the main wait-list driver."
               },
               {
@@ -4401,11 +4318,7 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": [
-                  "Civil documents",
-                  "Financial prep",
-                  "Contact details"
-                ],
+                "pills": ["Civil documents", "Financial prep", "Contact details"],
                 "note": "Use live NVC timeframes for timing context instead of assuming one fixed waiting window."
               }
             ],
@@ -4433,10 +4346,7 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_16",
-            "step_1_18"
-          ]
+          "dependencies": ["step_1_16", "step_1_18"]
         }
       ]
     },
@@ -4458,9 +4368,7 @@
           "who": "Petitioner and principal sibling",
           "where": "travel.state.gov Visa Bulletin",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_1_17"
-          ],
+          "dependencies": ["step_1_17"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4521,9 +4429,7 @@
           "who": "Petitioner and principal sibling",
           "where": "Rahvana Roster / NVC Public Inquiry Form",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4600,14 +4506,9 @@
           "where": "Passport Office / NADRA / Union Council",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4666,17 +4567,10 @@
           "where": "Rahvana F-4 CSPA Watch",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "relation": [
-              "Child"
-            ],
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "relation": ["Child"],
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {
             "has_derivative_children": true
           },
@@ -4738,9 +4632,7 @@
           "who": "Petitioner",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -4748,7 +4640,7 @@
           "actions": [
             "Find NVC Case Number (ISL...) in your Welcome Letter",
             "Find Invoice ID Number in the same letter",
-            "Sign in to CEAC and confirm petitioner/beneficiary email & agent details (DS-261 if prompted)",
+            "Sign in to CEAC and confirm petitioner/beneficiary email",
             "Save CEAC credentials to your Rahvana Portal Wallet"
           ],
           "citations": [
@@ -4788,7 +4680,7 @@
               "features": [
                 "One NVC Case Number covers principal sibling + derivatives",
                 "Find your Invoice ID Number in the Welcome Letter",
-                "Confirm address/agent details in CEAC (if prompted)",
+                "Confirm address details in CEAC (if prompted)",
                 "Take action within 1 year under INA 203(g)"
               ],
               "button_label": "Open CEAC Portal",
@@ -4842,7 +4734,7 @@
               {
                 "label": "Step 4 of 5, Enter your details into CEAC",
                 "heading": "Enter your case details into CEAC",
-                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case. If CEAC prompts you to confirm your Choice of Address and Agent (DS-261) or contact details, complete that confirmation and verify whether your listed derivatives appear on the case summary.",
+                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case. If CEAC prompts you to confirm your Choice of Address or contact details, complete that confirmation and verify whether your listed derivatives appear on the case summary.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Portal Login",
                 "ss_headline": "Immigrant Visa Case, CEAC Login",
@@ -4879,9 +4771,7 @@
           "who": "Petitioner",
           "where": "CEAC Portal",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_1"
-          ],
+          "dependencies": ["step_2_1"],
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
@@ -4901,6 +4791,10 @@
             {
               "text": "DOS Fees for Visa Services",
               "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
+            },
+            {
+              "text": "Department of State – NVC Fee Payment FAQs",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-3-pay-fees/nvc-fee-payment-faqs.html"
             }
           ],
           "tool_data": {
@@ -4944,7 +4838,7 @@
             "wallet_card": {
               "type": "nvc_fee",
               "title": "Save Fee Payment Status",
-              "subtitle": "Track the case AOS fee and each accompanying applicant's IV fee in Rahvana's Portal Wallet."
+              "subtitle": "Track the case AOS fee and each accompanying applicant's IV fee in Rahvana."
             },
             "tutorial_steps": [
               {
@@ -5023,7 +4917,7 @@
               {
                 "label": "Step 6 of 6, Return and save",
                 "heading": "Return here and save each applicant's fee status",
-                "instruction": "Once payment is submitted, return to this Rahvana step and record both the shared AOS fee and each accompanying applicant's IV fee status in the Portal Wallet.",
+                "instruction": "Once payment is submitted, return to this Rahvana step and record both the shared AOS fee and each accompanying applicant's IV fee status.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Payment Submitted",
                 "ss_headline": "Return to Rahvana",
@@ -5036,14 +4930,8 @@
         {
           "step_key": "step_2_3",
           "consistency_requirements": {
-            "disclaimer": "Advisory consistency framework. The DS-260 must repeat the same facts filed on the I-130; form-to-form divergence is a leading cause of NVC delays and interview RFEs. Not an official adjudication rubric.",
+            "disclaimer": "Advisory consistency framework. Each applicant's DS-260 must repeat the same facts filed on the I-130; form-to-form divergence is a leading cause of NVC delays and interview RFEs. Not an official adjudication rubric.",
             "match_fields": [
-              {
-                "id": "marriage_date",
-                "label": "Marriage date",
-                "baseline_source": "I-130 baseline captured at step_1_4",
-                "severity_on_mismatch": "critical"
-              },
               {
                 "id": "petitioner_dob",
                 "label": "Petitioner date of birth",
@@ -5052,7 +4940,7 @@
               },
               {
                 "id": "beneficiary_dob",
-                "label": "Beneficiary date of birth",
+                "label": "Principal sibling date of birth",
                 "baseline_source": "I-130 baseline captured at step_1_4",
                 "severity_on_mismatch": "critical"
               }
@@ -5060,26 +4948,26 @@
             "mandatory_disclosures": [
               {
                 "id": "prior_marriage",
-                "trigger": "Any prior marriage declared at eligibility (q3.q3s1)",
-                "requirement": "List every prior marriage and how it ended; must match the I-130 and termination documents.",
+                "trigger": "Any prior marriage declared at eligibility",
+                "requirement": "List every prior marriage and how it ended for the principal sibling or spouse; must match civil termination documents.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(6)(C), material misrepresentation"
               },
               {
                 "id": "prior_visa_refusal",
-                "trigger": "Prior U.S. visa refusal or application declared (q5.q5s1)",
-                "requirement": "Declare every prior U.S. visa refusal or application. Omission risks a misrepresentation finding.",
+                "trigger": "Prior U.S. visa refusal or application declared",
+                "requirement": "Declare every prior U.S. visa refusal or application for each applicant. Omission risks a misrepresentation finding.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(6)(C), 8 USC 1182(a)(6)(C)"
               },
               {
                 "id": "criminal_record",
-                "trigger": "Arrest, charge, or court/police record declared (q5.q5s2)",
+                "trigger": "Arrest, charge, or court/police record declared",
                 "requirement": "Declare any arrest or charge and bring certified court and police records to the interview.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(2), 8 USC 1182(a)(2) criminal grounds"
               },
               {
                 "id": "prior_overstay",
-                "trigger": "Prior U.S. overstay / unlawful presence declared (q5.q5s4)",
-                "requirement": "Declare any unlawful presence; a provisional waiver (I-601A) may be needed before the interview.",
+                "trigger": "Prior U.S. overstay / unlawful presence declared",
+                "requirement": "Declare any unlawful presence; a provisional waiver (I-601A) or inadmissibility waiver may be needed before the interview.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(9)(B), 8 USC 1182(a)(9)(B) unlawful presence bars"
               }
             ],
@@ -5087,28 +4975,34 @@
           },
           "step_number": 7,
           "step_name": "Complete Form DS-260",
-          "step_short_description": "Immigrant visa application",
-          "step_description": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
+          "step_short_description": "Immigrant visa application for each applicant",
+          "step_description": "Every person immigrating on this F-4 petition files their own DS-260 in CEAC once their IV fee shows Paid. Prepare answers with the Autoform Filler for each applicant, submit in CEAC, and save the confirmation number.",
           "step_type": "tool",
-          "who": "Parent beneficiary",
+          "who": "Each applicant (parents/petitioner may assist minor children)",
           "where": "CEAC Portal",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": ["active", "joining_later"]
+          },
+          "dependencies": ["step_2_2"],
+          "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 7,
           "actions": [
-            "Launch DS-260 Autoform Filler",
-            "Complete guided sections",
-            "Review and generate PDF",
-            "Enter answers in CEAC",
-            "Submit DS-260 and save confirmation"
+            "Launch DS-260 Autoform Filler for the selected applicant",
+            "Complete guided sections with consistent names, DOBs, and shared parents' details",
+            "Review and generate PDF answer key",
+            "Enter and certify answers in CEAC (disclose preparer/parent assistance for minors)",
+            "Submit DS-260 and save each applicant's confirmation number"
           ],
           "tool_data": {
             "id": "step_2_3",
             "title": "Complete Form DS-260",
-            "subtitle": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
+            "subtitle": "Every accompanying applicant (principal sibling, spouse, and each unmarried child) must submit a separate Form DS-260 in CEAC.",
             "chips": [
               {
-                "label": "Beneficiary",
+                "label": "Per-Applicant Step",
                 "role": "role"
               },
               {
@@ -5120,17 +5014,17 @@
                 "uscis": "uscis"
               }
             ],
-            "alert_note": "The DS-260 becomes available in CEAC only after NVC fee payment has been successfully processed.",
+            "alert_note": "Each applicant's DS-260 unlocks in CEAC only after their $325 IV fee posts as Paid. For derivative children under CSPA, submitting DS-260 within 1 year of Final Action visa availability satisfies the sought-to-acquire rule.",
             "launch_module": {
               "icon": "file",
-              "eyebrow": "Autoform Filler · DS-260",
-              "heading": "Complete DS-260 in simpler guided language",
+              "eyebrow": "Autoform Filler - DS-260",
+              "heading": "Prepare DS-260 answers for each applicant",
               "features": [
-                "Easier question flow than the portal",
+                "Separate guided DS-260 draft per family member",
                 "Plain-language guidance for each section",
-                "Built-in review before finalizing",
+                "Cross-form check against your I-130 baseline",
                 "Generate a PDF answer key for CEAC entry",
-                "Save your DS-260 confirmation page for your medical exam and consular interview."
+                "Save each applicant's DS-260 confirmation page for medical and interview"
               ],
               "button_label": "Launch DS-260 Autoform Filler",
               "href": "/visa-forms/ds260/wizard",
@@ -5138,19 +5032,19 @@
             },
             "support_cards": [
               {
-                "label": "Two ways to complete",
+                "label": "F-4 family DS-260 rules",
                 "items": [
-                  "Option 1: Fill in Rahvana first, then use the generated PDF as your CEAC answer key",
-                  "Option 2: Fill the DS-260 directly in CEAC"
+                  "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
+                  "Parents or the petitioner may complete and electronically sign for children under 14 or unable to sign, and must list who assisted",
+                  "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
               {
-                "label": "Good to know",
+                "label": "Consistency across the family",
                 "items": [
-                  "DS-260 is completed by the immigrant visa applicant",
-                  "You can review answers before submitting",
-                  "Keep answers consistent across immigration forms",
-                  "Submit only after a careful final review"
+                  "Keep shared parents' full names, spellings, and dates of birth identical across the I-130 and every family member's DS-260",
+                  "Check passport spellings, prior addresses, and prior U.S. travel/visa history before certifying",
+                  "Submit only after a careful final review - corrections after submission require contacting NVC or requesting reopening"
                 ]
               }
             ],
@@ -5160,7 +5054,7 @@
                 "type": "tutorial",
                 "icon": "tutorial",
                 "title": "Step-by-Step CEAC DS-260 Guide",
-                "subtitle": "Shows how to access, start, continue, review, sign, and submit the DS-260 in CEAC.",
+                "subtitle": "Shows how to access, start, continue, review, sign, and submit DS-260 for each applicant in CEAC.",
                 "cta_label": "View guide"
               },
               {
@@ -5168,7 +5062,7 @@
                 "type": "external",
                 "icon": "portal",
                 "title": "Open DS-260 in CEAC",
-                "subtitle": "Prefer to fill directly? Open the official CEAC portal and complete the DS-260 there.",
+                "subtitle": "Prefer to fill directly? Open the official CEAC portal and complete each applicant's DS-260 there.",
                 "cta_label": "Open CEAC",
                 "href": "https://ceac.state.gov/IV/Login.aspx"
               }
@@ -5178,37 +5072,37 @@
                 "label": "Step 1 of 7, Sign in to CEAC",
                 "heading": "Sign in to CEAC",
                 "screenTitle": "Sign in to CEAC",
-                "instruction": "Enter CEAC using your NVC Case Number and Invoice ID from the Welcome Letter. Your fees must be fully processed before DS-260 is available.",
+                "instruction": "Enter CEAC using your NVC Case Number and Invoice ID from the Welcome Letter. Each applicant's IV fee must show Paid before their DS-260 is available.",
                 "ss_label": "CEAC Login",
                 "ss_headline": "Immigrant Visa Case, Sign In",
-                "ss_desc": "NVC Case Number: ISL2026XXXXXX, Invoice ID: ••••••••••••••••",
+                "ss_desc": "NVC Case Number: ISL2026XXXXXX, Invoice ID confirmed",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/01-case-into-ceac.png"
                 }
               },
               {
-                "label": "Step 2 of 7, Open the DS-260 section",
-                "heading": "Open the DS-260 section",
-                "screenTitle": "Open the DS-260 section",
-                "instruction": "Once fee payment is processed, DS-260 becomes available inside your CEAC case. Navigate to the DS-260 area and select Start or Resume.",
+                "label": "Step 2 of 7, Select the applicant's DS-260",
+                "heading": "Open the DS-260 for each applicant",
+                "screenTitle": "Open the DS-260 for each applicant",
+                "instruction": "Inside your CEAC case summary, each accompanying family member has their own IV Application row. Select Start or Resume next to the person whose DS-260 you are completing.",
                 "ss_label": "CEAC Case",
                 "ss_headline": "DS-260 Immigrant Visa Application",
-                "ss_desc": "Available after NVC fee processing is confirmed.",
-                "note": "If DS-260 is not yet available, confirm both NVC fees are paid.",
+                "ss_desc": "Available per applicant after IV fee processing is confirmed.",
+                "note": "If DS-260 is not yet available for an applicant, confirm their $325 IV fee status is Paid.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/02-fee-process-completed.png"
                 }
               },
               {
-                "label": "Step 3 of 7, Start your DS-260",
-                "heading": "Start your DS-260",
-                "screenTitle": "Start your DS-260",
-                "instruction": "Click Start or Resume to begin. The form is divided into multiple sections. Use your Rahvana-generated PDF as a reference while completing each section.",
+                "label": "Step 3 of 7, Start DS-260",
+                "heading": "Start the applicant's DS-260",
+                "screenTitle": "Start the applicant's DS-260",
+                "instruction": "Click Start or Resume to begin. Use your Rahvana-generated PDF answer key while completing each section for this applicant.",
                 "ss_label": "DS-260 Form",
                 "ss_headline": "Begin Application",
-                "ss_desc": "Work through the form section by section using your prepared answers.",
+                "ss_desc": "Work through the form section by section using prepared answers.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/03-start-DS-260.png"
@@ -5218,21 +5112,21 @@
                 "label": "Step 4 of 7, Complete section by section",
                 "heading": "Complete section by section",
                 "screenTitle": "Complete section by section",
-                "instruction": "Move through each DS-260 section in sequence. Enter your information carefully. Keep answers consistent with other immigration forms in your case.",
+                "instruction": "Move through each DS-260 section in sequence. Ensure names, dates of birth, parents' names, and prior U.S. visa/travel history match the I-130 and civil documents.",
                 "ss_label": "Form Progress",
                 "ss_headline": "Section-by-Section",
-                "ss_desc": "Personal info → Travel history → Work/education → Security questions → Review",
-                "note": "Answers must be consistent with your I-130 and other submitted forms.",
+                "ss_desc": "Personal info -> Family -> Travel history -> Work/education -> Security -> Review",
+                "note": "Answers must be consistent across the I-130 and every family member's DS-260.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/04-sec-by-sec.png"
                 }
               },
               {
-                "label": "Step 5 of 7, Review your answers carefully",
-                "heading": "Review your answers carefully",
-                "screenTitle": "Review your answers carefully",
-                "instruction": "Use the review stage to check for errors or missing information before certifying. This is your last opportunity to make edits.",
+                "label": "Step 5 of 7, Review answers carefully",
+                "heading": "Review answers carefully",
+                "screenTitle": "Review answers carefully",
+                "instruction": "Use the review stage to check every section for typos or missing dates before signing. This is your last opportunity to edit before submission.",
                 "ss_label": "Review",
                 "ss_headline": "Review All Answers",
                 "ss_desc": "Check each section before proceeding to final certification.",
@@ -5245,21 +5139,21 @@
                 "label": "Step 6 of 7, Sign and submit the DS-260",
                 "heading": "Sign and submit the DS-260",
                 "screenTitle": "Sign and submit the DS-260",
-                "instruction": "The final step requires certification. Read carefully before submitting, changes after submission are not straightforward.",
+                "instruction": "Certify accuracy and electronically sign. If a parent or petitioner helped a minor child complete the form, disclose the preparer/assistant in the signature section.",
                 "ss_label": "Certification",
                 "ss_headline": "Sign and Submit",
-                "ss_desc": "Certify accuracy of your application before final submission.",
-                "note": "Submission is final. Contact the NVC if corrections are needed after submitting.",
+                "ss_desc": "Certify accuracy before final submission.",
+                "note": "Submission is final. Contact NVC via Public Inquiry if corrections are needed after submitting.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/06-sign-and-submit.png"
                 }
               },
               {
-                "label": "Step 7 of 7, Save your confirmation page",
-                "heading": "Save your confirmation page",
-                "screenTitle": "Save your confirmation page",
-                "instruction": "After submission, CEAC displays a confirmation page. Save or print this for your records as proof that DS-260 has been received.",
+                "label": "Step 7 of 7, Save confirmation page",
+                "heading": "Save each applicant's confirmation page",
+                "screenTitle": "Save each applicant's confirmation page",
+                "instruction": "After submission, CEAC displays a confirmation page with a barcode and confirmation number. Save or print it for every applicant (needed for medical exam and interview) and record the confirmation number in Rahvana.",
                 "ss_label": "Certification",
                 "ss_headline": "DS-260 Submitted",
                 "ss_desc": "Application Received",
@@ -5269,7 +5163,7 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview all answers carefully. DS-260 availability depends on NVC fee processing."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview all answers carefully. DS-260 availability depends on NVC IV fee processing."
           },
           "citations": [
             {
@@ -5315,10 +5209,7 @@
                       "icon": "passport",
                       "title": "Parent Beneficiary Passport Biographic Page",
                       "sub": "Current passport page showing the parent's photo, name, date of birth, and passport details",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
@@ -5342,10 +5233,7 @@
                       "icon": "birth",
                       "title": "Parent Beneficiary Birth Certificate",
                       "sub": "The parent's official civil birth record",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5369,10 +5257,7 @@
                       "icon": "relationship",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "Core IR-5 relationship record identifying the parent beneficiary",
-                      "tags": [
-                        "pet",
-                        "govt"
-                      ],
+                      "tags": ["pet", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5396,10 +5281,7 @@
                       "icon": "police",
                       "title": "Police Certificate",
                       "sub": "Pakistan Character Certificate and any other required police certificates for the parent",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/police-verification-guide",
                       "status": "not-started",
                       "required": true,
@@ -5430,10 +5312,7 @@
                       "icon": "marriage",
                       "title": "Parent Beneficiary Marriage Certificate",
                       "sub": "Official civil proof of the parent's current or relevant marriage",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": false,
@@ -5457,10 +5336,7 @@
                       "icon": "prior-marriage",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Required if the parent beneficiary had a prior marriage that legally ended",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5483,10 +5359,7 @@
                       "icon": "death-cert",
                       "title": "Death Certificate of Former Spouse",
                       "sub": "Only if the parent's prior marriage ended by death",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5505,10 +5378,7 @@
                       "icon": "relationship",
                       "title": "Father-Child Relationship Evidence",
                       "sub": "Additional proof for certain biological-father cases",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5531,10 +5401,7 @@
                       "icon": "marriage",
                       "title": "Stepparent Relationship Records",
                       "sub": "Marriage and prior-marriage records establishing a qualifying step-relationship",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5553,10 +5420,7 @@
                       "icon": "adoption",
                       "title": "Adoption, Legal Custody, and Joint Residence Records",
                       "sub": "Required in a qualifying adoptive-parent case",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5575,10 +5439,7 @@
                       "icon": "name-change",
                       "title": "Name Change or Identity Discrepancy Documents",
                       "sub": "Legal or supporting proof for different names, spellings, dates, or identities",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5597,10 +5458,7 @@
                       "icon": "court",
                       "title": "Court and Prison Records",
                       "sub": "Required if the parent was arrested, charged, convicted, or imprisoned",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5619,10 +5477,7 @@
                       "icon": "military",
                       "title": "Military or Service Records",
                       "sub": "Required if the parent served in the military or armed forces",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5641,10 +5496,7 @@
                       "icon": "translations",
                       "title": "Certified English Translations",
                       "sub": "Required for documents that must be translated under NVC or post instructions",
-                      "tags": [
-                        "both",
-                        "3p"
-                      ],
+                      "tags": ["both", "3p"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5671,10 +5523,7 @@
                       "icon": "help",
                       "title": "Missing Document / Record Unavailability Evidence",
                       "sub": "When a required civil record genuinely cannot be obtained",
-                      "tags": [
-                        "both",
-                        "3p"
-                      ],
+                      "tags": ["both", "3p"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5704,9 +5553,7 @@
                       "icon": "folder",
                       "title": "IR-5 Relationship Evidence Backup Set",
                       "sub": "Originals and supporting evidence proving the qualifying parent-child relationship",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5725,9 +5572,7 @@
                       "icon": "folder",
                       "title": "Organized Translation Set",
                       "sub": "Each required translation clearly paired with its source document",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5742,9 +5587,7 @@
                       "icon": "save",
                       "title": "Upload-Ready File Copies",
                       "sub": "Clear, color, properly formatted scans prepared for CEAC",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -5767,9 +5610,7 @@
                       "icon": "briefcase",
                       "title": "Interview Originals and Certified Copies Set",
                       "sub": "Original or certified civil records corresponding to the CEAC uploads",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
                       "sections": [
@@ -6264,9 +6105,7 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -6275,12 +6114,8 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -6288,28 +6123,18 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864 (×2)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -8532,9 +8357,7 @@
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 7,
-          "dependencies": [
-            "step_3_6"
-          ],
+          "dependencies": ["step_3_6"],
           "tool_data": {
             "id": "step_3_7",
             "type": "document_checklist",
@@ -9059,10 +8882,7 @@
           "display_order": 12,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "both"]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -9173,11 +8993,7 @@
           "display_order": 13,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "further_review",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
           },
           "actions": [
             "Monitor CEAC status weekly",

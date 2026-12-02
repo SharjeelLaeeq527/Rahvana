@@ -107,4 +107,35 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
 
     expect(issues.some((c) => /1 accompanying applicant IV fee/i.test(c.title))).toBe(true);
   });
+
+  it("checks principal I-130 vs DS-260 DOB mismatch in F4 step_2_3 checker", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_3;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          consistencyBaseline: {
+            petitionerDateOfBirth: "1980-01-10",
+            beneficiaryDateOfBirth: "1985-04-20",
+          },
+          applicants: {
+            principal: {
+              ds260Baseline: {
+                petitionerDateOfBirth: "1980-01-10",
+                beneficiaryDateOfBirth: "1985-04-21",
+                capturedAt: "2026-12-01T00:00:00Z",
+              },
+            },
+          },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(issues.some((c) => c.level === "critical" && /does not match I-130/i.test(c.title))).toBe(
+      true
+    );
+  });
 });

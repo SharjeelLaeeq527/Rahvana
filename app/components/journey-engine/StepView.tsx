@@ -147,6 +147,7 @@ import { PriorityDateWaitTool } from "./components/PriorityDateWaitTool";
 import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
 import { WaitDocsValidityTool } from "./components/WaitDocsValidityTool";
 import { CspaWatchTool } from "./components/CspaWatchTool";
+import { Ds260ApplicantTracker } from "./components/Ds260ApplicantTracker";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -2588,12 +2589,12 @@ export const StepView: React.FC<StepViewProps> = ({
             (() => {
               // Both baselines are derived from the profile the SAME way step_1_4
               // derives the I-130 baseline: passport-derived DOBs win over any
-              // stale saved value, marriage date keeps saved-first priority. This
-              // (a) auto-fills the DS-260 dates from the uploaded passport, and
-              // (b) compares against an equally-fresh I-130 baseline, so the two
-              // forms agree by default and the user only sees a mismatch when they
-              // intentionally type a different DS-260 value.
+              // stale saved value, marriage date keeps saved-first priority.
               const prof = profile as Record<string, any> | null;
+              const isF4PerApplicant = normJourneyType === "F4" && !!activeStepApplicant;
+              const isDerivativeApplicant =
+                isF4PerApplicant && activeStepApplicant?.relation !== "Principal";
+
               const savedI130 = state.metadata?.consistencyBaseline as
                 ConsistencyBaseline | undefined;
               const i130Derived: ConsistencyBaseline = {
@@ -2603,9 +2604,26 @@ export const StepView: React.FC<StepViewProps> = ({
                 petitionerDateOfBirth:
                   prof?.dateOfBirth || savedI130?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
-                  prof?.beneficiary?.dateOfBirth || savedI130?.beneficiaryDateOfBirth || undefined,
+                  (isDerivativeApplicant
+                    ? activeStepApplicant?.dateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || activeStepApplicant?.dateOfBirth) ||
+                  savedI130?.beneficiaryDateOfBirth ||
+                  undefined,
               };
-              const savedDs260 = state.metadata?.ds260Baseline as Ds260Baseline | undefined;
+
+              const applicantsMeta =
+                state.metadata?.applicants && typeof state.metadata.applicants === "object"
+                  ? (state.metadata.applicants as Record<string, any>)
+                  : {};
+              const savedDs260 = (
+                isF4PerApplicant && activeStepApplicant
+                  ? applicantsMeta[activeStepApplicant.id]?.ds260Baseline ||
+                    (activeStepApplicant.relation === "Principal"
+                      ? state.metadata?.ds260Baseline
+                      : undefined)
+                  : state.metadata?.ds260Baseline
+              ) as Ds260Baseline | undefined;
+
               const ds260Derived: Ds260Baseline = {
                 ...savedDs260,
                 marriageDate:
@@ -2613,15 +2631,58 @@ export const StepView: React.FC<StepViewProps> = ({
                 petitionerDateOfBirth:
                   prof?.dateOfBirth || savedDs260?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
-                  prof?.beneficiary?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth || undefined,
+                  (isDerivativeApplicant
+                    ? activeStepApplicant?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || activeStepApplicant?.dateOfBirth) ||
+                  savedDs260?.beneficiaryDateOfBirth ||
+                  undefined,
               };
+
               return (
-                <Ds260BaselineCapture
-                  i130Baseline={i130Derived}
-                  baseline={ds260Derived}
-                  journeyType={data.journey_type}
-                  onSave={(next) => actions.updateMetadata({ ds260Baseline: next })}
-                />
+                <>
+                  {isF4PerApplicant && activeStepApplicant && (
+                    <Ds260ApplicantTracker
+                      currentStep={currentStep as any}
+                      state={state}
+                      actions={actions}
+                      applicant={activeStepApplicant}
+                      visibleApplicants={visibleStepApplicants}
+                      onSelectApplicant={onSelectApplicant}
+                      guard={stepEntitlement.guard}
+                    />
+                  )}
+                  <Ds260BaselineCapture
+                    key={activeStepApplicant?.id || "default"}
+                    i130Baseline={i130Derived}
+                    baseline={ds260Derived}
+                    journeyType={data.journey_type}
+                    applicantLabel={
+                      isF4PerApplicant && activeStepApplicant
+                        ? activeStepApplicant.fullName || activeStepApplicant.relation
+                        : undefined
+                    }
+                    isDerivative={isDerivativeApplicant}
+                    onSave={(next) => {
+                      if (isF4PerApplicant && activeStepApplicant) {
+                        const nextApplicantsMeta = {
+                          ...applicantsMeta,
+                          [activeStepApplicant.id]: {
+                            ...(applicantsMeta[activeStepApplicant.id] || {}),
+                            ds260Baseline: next,
+                          },
+                        };
+                        actions.updateMetadata({
+                          applicants: nextApplicantsMeta,
+                          ...(activeStepApplicant.relation === "Principal"
+                            ? { ds260Baseline: next }
+                            : {}),
+                        });
+                      } else {
+                        actions.updateMetadata({ ds260Baseline: next });
+                      }
+                    }}
+                  />
+                </>
               );
             })()}
 

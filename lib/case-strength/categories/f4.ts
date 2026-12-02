@@ -15,7 +15,7 @@ import {
 } from "../step-checkers";
 import type { StepRefs } from "../eligibility-quest-detector";
 import { DEFAULT_DOCUMENT_ESCALATION } from "../alert-gating";
-import type { CrossFormField } from "../consistency";
+import { compareFields, type CrossFormField } from "../consistency";
 import { COMMON_PHASE2_QUESTIONS, runCommonPhase2Checks } from "../consistency-intelligence";
 import { IR5_EVIDENCE_REQUIREMENTS } from "@/lib/journey/evidence-gap/engine";
 import { IR5_EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap/types";
@@ -294,6 +294,55 @@ const step_2_2: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_3: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const i130 = md.consistencyBaseline as Record<string, unknown> | undefined;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<
+          string,
+          {
+            ds260Baseline?: Record<string, unknown>;
+            ds260Confirmation?: { confirmationNumber?: string };
+          }
+        >)
+      : {};
+  const principalDs260 =
+    applicantsMeta.principal?.ds260Baseline ||
+    (md.ds260Baseline as Record<string, unknown> | undefined);
+
+  if (!i130?.petitionerDateOfBirth && !i130?.beneficiaryDateOfBirth) {
+    checks.push({
+      level: "info",
+      title: "Match I-130 dates and parents' names on every DS-260",
+      hint: "Keep the petitioner's, principal sibling's, and shared parents' names and dates of birth identical across the I-130 and every family member's DS-260.",
+    });
+  } else if (principalDs260?.capturedAt) {
+    const mismatches = compareFields(i130, principalDs260, F4_BASELINE_FIELDS);
+    for (const m of mismatches) {
+      checks.push({
+        level: "critical",
+        title: `DS-260 does not match I-130: ${m.label}`,
+        hint: `I-130 says ${m.aValue}, DS-260 says ${m.bValue}. Correct one so both forms agree before submitting (9 FAM 504.4).`,
+      });
+    }
+  }
+
+  const confirmedCount = Object.values(applicantsMeta).filter(
+    (entry) => Boolean(entry?.ds260Confirmation?.confirmationNumber)
+  ).length;
+  if (confirmedCount === 0) {
+    checks.push({
+      level: "info",
+      title: "Save each applicant's DS-260 confirmation number",
+      hint: "Every accompanying family member submits their own DS-260 in CEAC once their $325 IV fee shows Paid.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -313,6 +362,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_f4_cspa_watch,
   step_2_1,
   step_2_2,
+  step_2_3,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {
