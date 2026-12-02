@@ -60,7 +60,12 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { PageGate } from "@/app/components/entitlements/PageGate";
-import { ir1journeyHref, ir5journeyHref } from "@/lib/constants/routes";
+import {
+  explorejourneyHref,
+  getJourneyHrefByType,
+  ir1journeyHref,
+  ir5journeyHref,
+} from "@/lib/constants/routes";
 import type { Journey } from "@/lib/journey/types";
 import {
   getFriendlyJourneyName,
@@ -257,6 +262,10 @@ export default function DocumentVaultPage() {
           if (baseCategory === "IR-2" || baseCategory === "CR-2") {
             return cat === "IR-2" || cat === "CR-2" || c.relation === "Child";
           }
+          if (baseCategory === "F-4") {
+            // String compare: the "Sibling" relation is added with the F-4 candidate work.
+            return cat === "F-4" || String(c.relation) === "Sibling";
+          }
           return cat === baseCategory;
         });
 
@@ -289,7 +298,9 @@ export default function DocumentVaultPage() {
                   : journeySlot === 2
                     ? "Father"
                     : "Other"
-                : "Child",
+                : baseCategory === "F-4"
+                  ? "Sibling"
+                  : "Child",
             fullName: "",
           };
         }
@@ -348,6 +359,10 @@ export default function DocumentVaultPage() {
           cardImage = "/assets/images/ir2-doc-vault-image.jpg";
           cardDesc =
             "Child of a U.S. Citizen Visa Document Vault. Keep track of birth certificates, NADRA CRC, custody records, and relationship evidence.";
+        } else if (cleanCategory === "F4") {
+          // No dedicated F-4 artwork yet; the generic journey image below is used.
+          cardDesc =
+            "Sibling of a U.S. Citizen Visa Document Vault. Keep track of both siblings' birth certificates, common-parent records, derivative family documents, and sponsor files.";
         }
       }
       if (!cardImage) {
@@ -381,7 +396,7 @@ export default function DocumentVaultPage() {
   const isCandidateJourney = useMemo(() => {
     if (!activeJourney?.journey_type) return false;
     const base = getBaseVisaCategory(activeJourney.journey_type);
-    return ["IR-5", "IR-2", "IR-1", "CR-1"].includes(base);
+    return ["IR-5", "IR-2", "IR-1", "CR-1", "F-4"].includes(base);
   }, [activeJourney]);
 
   const journeyRoadmapHref = useMemo(() => {
@@ -391,6 +406,11 @@ export default function DocumentVaultPage() {
     }
     if (type?.startsWith("ir2") || type?.startsWith("cr2")) {
       return "/visa-category/ir2-journey";
+    }
+    if (type?.startsWith("f4")) {
+      // The F-4 route is registered by the journey work; until getJourneyHrefByType knows
+      // it, send the user to the journey explorer rather than to the IR-1 roadmap.
+      return getJourneyHrefByType(activeJourney?.journey_type) || explorejourneyHref;
     }
     return ir1journeyHref;
   }, [activeJourney]);
