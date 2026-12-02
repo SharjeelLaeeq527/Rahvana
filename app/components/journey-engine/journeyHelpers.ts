@@ -1,5 +1,5 @@
 import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
-import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 
 /**
  * Get the display number for a step.
@@ -324,3 +324,18 @@ export function getQuestProgress(step: any, state: any) {
     isComplete,
   };
 }
+
+// ── F-4 applicant helpers (pure; implemented in lib so API routes can import them) ──
+export {
+  PRINCIPAL_APPLICANT_ID,
+  calculateUtcAge,
+  buildApplicantRoster,
+  applicantMatchesRule,
+  getApplicantsForStep,
+  getApplicantsMissingDobForStep,
+  getApplicantStepState,
+  getStepApplicantProgress,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
+export type { StepApplicantProgress } from "@/lib/journey/applicantHelpers";
+export { getStepApplicantRules, isPerApplicantStep } from "@/lib/journey/applicantScope";
