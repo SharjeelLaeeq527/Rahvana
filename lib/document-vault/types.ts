@@ -7,12 +7,12 @@ export type VisaCategory =
   | "CR-2" // Conditional Resident - Unmarried Child under 21 of U.S. Citizen
   | "IR-5" // Immediate Relative - Parent of U.S. Citizen
   | "F-1 Student Visa"
-  | "Australia Student Visa (Subclass 500)"
-  | "China Student Visa (X1 & X2)";
+  | "F-4"; // Family Fourth Preference - Siblings of U.S. Citizens
+// | "Australia Student Visa (Subclass 500)"
+// | "China Student Visa (X1 & X2)"
 // | "F2A" // Family Second Preference - Spouses/Children of LPR
 // | "F2B" // Family Second Preference - Unmarried Sons/Daughters of LPR
 // | "F3" // Family Third Preference - Married Sons/Daughters of U.S. Citizens
-// | "F4"; // Family Fourth Preference - Siblings of U.S. Citizens
 
 export type ProcessStage = "USCIS" | "NVC" | "INTERVIEW" | "DS260_SUBMISSION";
 

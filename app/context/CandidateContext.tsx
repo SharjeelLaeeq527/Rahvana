@@ -36,6 +36,8 @@ import {
   getJourneyKeyForCandidate,
   slotPool,
 } from "@/lib/candidate/candidateKeys";
+import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
+import type { JourneyApplicant } from "@/types/applicant";
 import { useToast } from "@/app/components/shared/ToastProvider";
 
 const ACTIVE_CANDIDATE_STORAGE_KEY = "rahvana_active_candidate_id";
@@ -88,6 +90,9 @@ function writeCandidatesToStorage(
 interface CandidateContextType {
   /** Array of all candidate profiles associated with the account */
   candidates: CandidateProfile[];
+
+  /** Principal applicant + active derivatives of the selected candidate */
+  activeApplicants: JourneyApplicant[];
 
   /** Currently selected/active candidate profile */
   activeCandidate: CandidateProfile;
@@ -553,6 +558,15 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
     );
   }, [candidates, activeCandidateId, profile?.visaCategory, profile?.visaType]);
 
+  // ── Active Applicants (Principal + Derivatives) ────────────────────────
+// The principal is stored separately. Derivatives are persisted inside
+// profile_details.candidates[i].derivatives.
+// Never add derivatives to the candidates roster or candidate switcher.
+
+const activeApplicants: JourneyApplicant[] = useMemo(() => {
+  return buildApplicantRoster(activeCandidate);
+}, [activeCandidate]);
+
   const activeCandidateTier: CandidateTier = useMemo(() => {
     if (activeCandidate.isPreview || activeCandidate.tier === "free") {
       return "free";
@@ -578,6 +592,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
     () => ({
       candidates,
       activeCandidate,
+      activeApplicants,
       activeCandidateId,
       setActiveCandidateId,
       addCandidate,
@@ -592,6 +607,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
     [
       candidates,
       activeCandidate,
+      activeApplicants,
       activeCandidateId,
       setActiveCandidateId,
       addCandidate,
