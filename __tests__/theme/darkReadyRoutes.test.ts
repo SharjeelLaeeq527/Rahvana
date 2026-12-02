@@ -29,7 +29,7 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("", ready)).toBe(false);
   });
 
-  it("starts with Phase 3 dark-ready routes enabled", () => {
+  it("lists the converted routes (Phase 3 shell + Phase 6 tools)", () => {
     expect(DARK_READY_PREFIXES).toEqual([
       "/login",
       "/signup",
@@ -39,11 +39,13 @@ describe("isDarkReadyRoute", () => {
       "/complete-profile",
       "/settings",
       "/profile",
+      "/iv-tool",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
     expect(isDarkReadyRoute("/settings")).toBe(true);
     expect(isDarkReadyRoute("/profile")).toBe(true);
+    expect(isDarkReadyRoute("/iv-tool")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
   });
 });

@@ -32,7 +32,7 @@ export function ToolBottomBar({
 
   return (
     <div
-      className={`mx-auto max-w-6xl flex flex-wrap items-center gap-y-2 gap-x-6 pt-5 pb-14 text-sm text-[#66787A] ${className}`}
+      className={`mx-auto max-w-6xl flex flex-wrap items-center gap-y-2 gap-x-6 pt-5 pb-14 text-sm text-tool-muted ${className}`}
     >
       {/* Optional Drawer link triggers */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -40,7 +40,7 @@ export function ToolBottomBar({
           <button
             type="button"
             onClick={() => onOpenDrawerTab("rules")}
-            className="cursor-pointer font-medium text-[#0A4F49] underline underline-offset-4 transition-opacity hover:opacity-75"
+            className="cursor-pointer font-medium text-tool-link underline underline-offset-4 transition-opacity hover:opacity-75"
           >
             Rules
           </button>
@@ -50,7 +50,7 @@ export function ToolBottomBar({
           <button
             type="button"
             onClick={() => onOpenDrawerTab("faq")}
-            className="cursor-pointer font-medium text-[#0A4F49] underline underline-offset-4 transition-opacity hover:opacity-75"
+            className="cursor-pointer font-medium text-tool-link underline underline-offset-4 transition-opacity hover:opacity-75"
           >
             Common questions
           </button>
@@ -60,7 +60,7 @@ export function ToolBottomBar({
           <button
             type="button"
             onClick={() => onOpenDrawerTab("src")}
-            className="cursor-pointer font-medium text-[#0A4F49] underline underline-offset-4 transition-opacity hover:opacity-75"
+            className="cursor-pointer font-medium text-tool-link underline underline-offset-4 transition-opacity hover:opacity-75"
           >
             Official sources
           </button>
@@ -69,7 +69,7 @@ export function ToolBottomBar({
 
       {/* Optional Disclaimer (floats to right on desktop) */}
       {disclaimer && (
-        <span className="sm:ml-auto text-xs sm:text-[13px] text-[#66787A]/90 italic">
+        <span className="sm:ml-auto text-xs sm:text-[13px] text-tool-muted/90 italic">
           {disclaimer}
         </span>
       )}

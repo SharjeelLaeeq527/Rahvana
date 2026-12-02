@@ -992,8 +992,15 @@ into `user_profiles.profile_details`** so tools share one profile.
   light, `.dark` dark) exposed as classes `bg-surface` / `-raised` / `-sunken`, `text-strong` /
   `-default` / `-subtle` / `-faint`, `border-line`, `text-brand-text`, `bg-brand-soft`,
   `bg-success-soft text-success` (also warning / danger / info), `bg-overlay`; the shadcn
-  variables map onto them in `.dark`. There is no plain `brand` colour class (old vault classes
-  `bg-brand` / `text-brand` would start rendering); use `bg-primary`. Toggle:
+  variables map onto them in `.dark`. A plain `bg-brand` / `text-brand` class also exists (added
+  in Phase 3), so the old vault classes with those names now render teal. **Shared tool layout
+  (Phase 6):** `ToolLayout` / `ToolDrawer` / `ToolBottomBar` use tool tokens (`bg-tool-paper`,
+  `bg-tool-card`, `text-tool-ink`, `text-tool-muted`, `border-tool-line`, `text-tool-link`,
+  `bg-tool-btn text-tool-btn-text` = the solid "ink" button, inverted in dark). The layout root
+  carries `.tool-surface`, which adds `--tool-accent-ink` (accent safe for TEXT: accent-dark in
+  light, a light mix in dark; use it instead of `var(--tool-accent-dark)` for text) and turns
+  `--tool-accent-tint` into a dark wash in dark. `--tool-accent-dark` is unchanged in dark because
+  it is also a button / band background with white text. Toggle:
   `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
   `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
   when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above

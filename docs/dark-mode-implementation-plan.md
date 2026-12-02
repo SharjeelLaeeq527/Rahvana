@@ -20,9 +20,8 @@ Draft ready: `docs/dark-mode-palette.md` (tokens, contrast check, open decisions
 ## Phase 2: Foundation (hidden from users) - DONE
 
 Notes from the build:
-- There is no plain `bg-brand` / `text-brand` class on purpose: some vault components already
-  carry those class names and they render nothing today, so defining them would change the
-  light site. Use `bg-primary` for the brand fill and `text-brand-text` for brand text.
+- Phase 2 left out a plain `bg-brand` / `text-brand` class (old vault components carry those
+  names); Phase 3 added `--color-brand`, so those vault classes now render teal.
 - `--rahvana-primary` / `-light` / `-dark` keep their light values in dark mode: they are used
   both as button backgrounds (white text) and as text colours, so each screen moves to tokens
   during its migration.
@@ -165,6 +164,22 @@ One PR each, in this order. Add the route to the list after its PR is merged.
 ---
 
 ## Phase 6: Tools and guides
+
+Progress:
+- [x] `ToolLayout` chrome (`ToolLayout`, `ToolDrawer`, `ToolBottomBar`) on tool tokens; `ToolHeader`
+  band is the same in both themes (deep accent band, white text).
+- [x] DQ Status Check (`components/tools/DqStatusCheckTool.tsx`), route `/iv-tool` dark-ready.
+- [ ] Next on `ToolLayout`, smallest first: Passport Photo, Snap & Sign, Interview Prep,
+  221(g) intake, CSPA, Case Status, Smart Form Filler library, Sponsorship. PDF Toolkit last
+  (its editor canvas stays light).
+
+How to convert a tool on `ToolLayout`:
+- Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
+  `bg-tool-paper` (inset boxes).
+- Accent: fills and borders keep `var(--tool-accent)`; accent TEXT uses
+  `text-[var(--tool-accent)] dark:text-tool-accent-ink` (or `text-tool-accent-ink` where the light
+  colour was accent-dark). Never `text-[var(--tool-accent-dark)]` for new text.
+- Dark ink buttons (`bg-[#16302C] text-white`): `bg-tool-btn text-tool-btn-text hover:bg-tool-btn-hover`.
 
 - One tool per PR, starting with tools on `ToolLayout` (fix `ToolLayout` first).
 - Guides: fix the shared wizard shell first, then each guide's steps.
