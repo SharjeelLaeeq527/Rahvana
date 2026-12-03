@@ -190,9 +190,9 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           toDerivativeInputs(check.derivatives),
           state.backendId || null
         );
-        finalDerivatives = result.derivatives;
-        finalFlags = result.flags;
-        finalWarnings = result.warnings;
+        finalDerivatives = result.derivatives || check.derivatives;
+        finalFlags = result.flags || check.flags;
+        finalWarnings = result.warnings || check.warnings;
         savedViaServerRoute = true;
       }
 
@@ -205,7 +205,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         f4FamilyUpdates: {
           contactConfirmed,
           updatedAt: new Date().toISOString(),
-          derivativeCount: finalFlags.derivative_count,
+          derivativeCount: finalFlags?.derivative_count ?? check.flags.derivative_count,
         },
       });
       if (savedViaServerRoute && actions.refreshProgress) {
