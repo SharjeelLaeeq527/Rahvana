@@ -740,6 +740,7 @@ export function getVisaCategoryDisplayName(category: VisaCategory, t?: Translate
     "IR-2": "IR-2: Immediate Relative - Unmarried Child under 21",
     "CR-2": "CR-2: Conditional Resident - Unmarried Child under 21",
     "IR-5": "IR-5: Immediate Relative - Parent of U.S. Citizen",
+    "F-4": "F-4: Family Fourth Preference - Brother or Sister of U.S. Citizen",
     // F1: "F1: Unmarried Sons/Daughters of U.S. Citizens",
     "F-1 Student Visa": "F-1 Student Visa",
     "Australia Student Visa (Subclass 500)": "Australia Student Visa (Subclass 500)",

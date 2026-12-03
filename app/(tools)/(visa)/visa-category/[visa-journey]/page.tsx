@@ -10,6 +10,7 @@ import { isJourneySlug } from "../data/journeys";
 import ir1Data from "@/data/visa-category/ir-1.json";
 import ir5Data from "@/data/visa-category/ir-5.json";
 import ir2Data from "@/data/visa-category/ir-2.json";
+import f4Data from "@/data/visa-category/f-4.json";
 import f1Data from "@/data/visa-category/f-1.json";
 import germanyData from "@/data/visa-category/germany-student-journey.json";
 
@@ -17,6 +18,7 @@ const JOURNEY_DATA_MAP: Record<string, any> = {
   "ir-1": ir1Data,
   "ir-5": ir5Data,
   "ir-2": ir2Data,
+  "f-4": f4Data,
   "f-1": f1Data,
   "germany-student-journey": germanyData,
 };
@@ -26,6 +28,7 @@ const JOURNEY_SLUG_TO_DATA_KEY: Record<string, string> = {
   "ir1-journey": "ir-1",
   "ir5-journey": "ir-5",
   "ir2-journey": "ir-2",
+  "f4-journey": "f-4",
   f1: "f-1",
   "germany-student": "germany-student-journey",
 };
@@ -37,6 +40,7 @@ function resolveJourneyData(visaJourney: string): any | null {
   // CR-2 shares the IR-2 journey (decision D1).
   if (norm.startsWith("ir2") || norm.startsWith("cr2")) return ir2Data;
   if (norm.startsWith("ir1") || norm.startsWith("cr1")) return ir1Data;
+  if (norm.startsWith("f4")) return f4Data;
   if (norm.startsWith("f1")) return f1Data;
   if (norm.includes("germany")) return germanyData;
   return JOURNEY_DATA_MAP[visaJourney] ?? null;
@@ -45,7 +49,7 @@ import { useAuth } from "@/app/context/AuthContext";
 import { useWizard, type WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { IR2_ENABLED, IR5_ENABLED } from "@/lib/feature-flags";
+import { F4_ENABLED, IR2_ENABLED, IR5_ENABLED } from "@/lib/feature-flags";
 import { motion } from "framer-motion";
 import {
   ChevronDown,
@@ -167,7 +171,9 @@ export default function IR1JourneyPage() {
   const isIr5Route = visaJourneyParam === "ir-5" || visaJourneyParam === "ir5-journey";
   // IR-2 is gated the same way (lib/feature-flags), covering both slugs.
   const isIr2Route = visaJourneyParam === "ir-2" || visaJourneyParam === "ir2-journey";
-  const isHiddenRoute = (isIr5Route && !IR5_ENABLED) || (isIr2Route && !IR2_ENABLED);
+  const isF4Route = visaJourneyParam === "f-4" || visaJourneyParam === "f4-journey";
+  const isHiddenRoute =
+    (isIr5Route && !IR5_ENABLED) || (isIr2Route && !IR2_ENABLED) || (isF4Route && !F4_ENABLED);
 
   // The journey URL is AUTHORITATIVE for the category (PROJECT_KNOWLEDGE 4.7: "URL base is
   // authoritative ... deliberately NOT candidate-authoritative"). We deliberately do NOT

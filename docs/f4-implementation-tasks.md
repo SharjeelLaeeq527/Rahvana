@@ -133,6 +133,15 @@ U.S. citizen petitioner (the account)
       `step_1_4` was removed; the priority-date copy (`step_1_15`-`step_1_17`) now treats it as the
       key F-4 date. Not routed yet (no `JOURNEY_DATA_MAP` entry). Listed in `AWAITING_PROFILE` in
       `__tests__/case-strength/category-contract.test.ts` until `categories/f4.ts` exists.
+- [x] **Chapter 1 review fixes applied (Dec 2026)** directly in `f-4.json` (the scratchpad build
+      script is retired; edit the JSON). Follow-ups that need CODE, not JSON:
+      - Receipt step (`step_1_15`): the priority date must be required in the receipt tool itself.
+        `registration_panel.manual_fields` (now marked `required: true`) and
+        `step_1_16.tool_data.community` are not read by any component.
+      - I-130 autofill: Part 1 Brother/Sister + the "related by adoption?" question, and the
+        Part 4 list of the beneficiary's spouse and children prefilled from the family roster.
+      - Not verified, so NOT in the copy: "documents on rupee stamp paper are not accepted"
+        (no official source found). Check the State Department Pakistan reciprocity page.
 - [ ] Create `data/visa-category/f-4.json` in the **chapters schema** (copy the shape of
       `ir-5.json`: `journey_type: "F4"`, `journey_name`, `journey_description`,
       `total_estimated_months`, `chapters[]`, `documents`, plus any `*_tutorial_steps` /
@@ -254,11 +263,36 @@ U.S. citizen petitioner (the account)
       shared across siblings.
 - [ ] Removing a derivative: soft remove (`status: "removed"` + reason) so history and uploaded
       documents are kept; their sub-steps disappear.
+- [x] **Portal logins are per sibling case, not per person (decided Dec 2026).** CEAC is one login per
+      NVC case (the spouse and children share it; each has their own DS-260 / fee inside it); a
+      following-to-join derivative stays on the same CEAC case with status "Follow-to-join" (CEAC
+      FAQ). The USCIS account is the petitioner's only. Portal Wallet keeps its per-candidate scoping;
+      no per-derivative credential entries.
+- [x] **Courier registration, Islamabad (working assumption, Dec 2026; source: team notes, no link).**
+      ONE courier account per case (the principal sibling's login, stored once in Portal Wallet),
+      with each person added as a dependent. Registration itself is PER PERSON: every applicant,
+      infants included, needs their own passport details, DS-260 confirmation number and pickup /
+      delivery choice. Courier partner AEG: free pickup at AEG offices (Islamabad, Karachi, Lahore,
+      Multan, Sialkot) or paid home delivery, chosen per applicant. One family member may collect
+      all passports with a signed authorization letter listing every applicant plus ID copies.
+      Implications: the Chapter 3 courier step is `per_applicant` (`applicant_visible_when:
+      { "status": ["active"] }`; joining-later people register when they interview), and its tool
+      stores per-person delivery details, not per-person logins.
+- [ ] **Confirm before launch:** the current portal name (USTravelDocs vs usvisascheduling.com was
+      reported) and the rules above, on the Islamabad IV supplement (official pages blocked
+      automated access).
 - [ ] `PortalWalletManager.tsx` (`NvcFeeModal`): pass the F-4 applicants explicitly. Today it falls
       back to `candidateCtx.candidates`, which for F-4 would list the other SIBLINGS as if they were
       family members on this case.
 
 ## 5. Candidates (multi-sibling), routing, slugs and feature flag
+
+- [x] **Routing foundation done (Dec 2026):** `F4_ENABLED` / `NEXT_PUBLIC_ENABLE_F4`; `f-4.json` in
+      `JOURNEY_DATA_MAP` + `f4-journey` slug (page.tsx and `JourneyEnvironmentContext`) + hidden-route
+      gate (page + layout); `ROUTES.F4_JOURNEY` / `getJourneyHrefByType`; `getBaseVisaCategory` handles
+      `f4-journey`; `"F-4"` added to `VisaCategory`; `journeyConfig` seeds `f-4.json`; config-loader
+      category map; vault names / labels ("Sibling"). Tests: `__tests__/f4/f4-routing.test.ts`.
+      Still open below: `AddCandidateModal`, launcher modal, explorer card / nav, `routes.ts` SEO.
 
 - [ ] `lib/candidate/candidateSyncService.ts`: - `getBaseVisaCategory`: add an explicit `f4` branch. Today `"f4-journey"` falls through to
       the uppercase fallback and returns `"F4-JOURNEY"`, and a bare `"f4"` sits next to the
