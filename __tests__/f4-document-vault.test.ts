@@ -249,15 +249,23 @@ describe("F-4 vault: journey association", () => {
   });
 
   it("does not apply parent (IR-5) or child (IR-2) rows to an F-4 journey", () => {
-    for (const id of ["parent-mrc", "nadra-crc", "child-adoption-decree"]) {
+    for (const id of ["parent-mrc", "parents-marriage-cert", "nadra-crc", "child-adoption-decree"]) {
       const row = ALL_DOCUMENTS.find((d) => d.id === id)!;
       expect(isDocumentApplicableToJourney(row.id, row.name, "f4")).toBe(false);
     }
   });
 
+  it("maps the F-4 journey's sibling titles to the sibling rows", () => {
+    expect(mapDocumentNameToId("Siblings' Parents' Marriage Certificate")).toBe("sibling-parents-marriage-cert");
+    expect(mapDocumentNameToId("Father's Marriage Certificates to Each Sibling's Mother")).toBe(
+      "sibling-father-marriage-certs"
+    );
+    expect(mapDocumentNameToId("Adopted Sibling's Final Adoption Decree")).toBe("sibling-adoption-decree");
+  });
+
   it("applies the shared rows the F-4 journey steps reference by name", () => {
-    // f-4.json steps use these IR-5 / IR-2 titles, so the rows also list F-4.
-    for (const id of ["parents-marriage-cert", "adoption-decree", "child-custody-order-consent"]) {
+    // Derivative-child documents in f-4.json use these IR-5 / IR-2 titles, so the rows also list F-4.
+    for (const id of ["adoption-decree", "child-custody-order-consent"]) {
       const row = ALL_DOCUMENTS.find((d) => d.id === id)!;
       expect(row.applicableVisas).toContain("F-4");
       expect(isDocumentApplicableToJourney(row.id, row.name, "f4")).toBe(true);

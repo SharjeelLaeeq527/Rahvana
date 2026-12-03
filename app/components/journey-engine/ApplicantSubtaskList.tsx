@@ -1,117 +1,140 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Circle, Clock } from "lucide-react";
+import { Check, Clock, Circle, AlertTriangle } from "lucide-react";
 import { useLanguage } from "@/app/context/LanguageContext";
 import type { ApplicantStepState, JourneyApplicant } from "@/types/applicant";
-import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
+import type { RoadmapStepV3 } from "./types";
 import {
-  getApplicantStepState,
   getApplicantsForStep,
   getApplicantsMissingDobForStep,
+  getApplicantStepState,
   getStepApplicantProgress,
 } from "@/lib/journey/applicantHelpers";
 
 interface ApplicantSubtaskListProps {
   step: RoadmapStepV3;
   applicants: JourneyApplicant[];
-  progress?: Record<string, ApplicantStepState>;
+  progress: Record<string, ApplicantStepState> | undefined;
   selectedApplicantId?: string | null;
+  onSelectApplicant?: (applicantId: string) => void;
+  /** Chapter list: compact summary rows. Step view: full rows. */
   compact?: boolean;
-  onSelectApplicant: (applicantId: string) => void;
 }
 
-export const ApplicantSubtaskList: React.FC<ApplicantSubtaskListProps> = ({
+/**
+ * F-4 per-applicant sub-tasks of one parent step: "done of counted" plus one row
+ * per matching person. Rows are 44px touch targets and wrap at 390px.
+ */
+export function ApplicantSubtaskList({
   step,
   applicants,
   progress,
-  selectedApplicantId = null,
-  compact = false,
+  selectedApplicantId,
   onSelectApplicant,
-}) => {
+  compact = false,
+}: ApplicantSubtaskListProps) {
   const { t } = useLanguage();
-  const recipients = getApplicantsForStep(step, applicants);
+  const people = getApplicantsForStep(step, applicants);
   const missingDob = getApplicantsMissingDobForStep(step, applicants);
   const summary = getStepApplicantProgress(step, { applicants: progress }, applicants);
 
-  if (recipients.length === 0 && missingDob.length === 0) {
-    return null;
-  }
+  if (people.length === 0 && missingDob.length === 0) return null;
+
+  const nameOf = (id?: string) => applicants.find((a) => a.id === id)?.fullName || "";
 
   return (
-    <div className={compact ? "mt-2 space-y-1.5" : "mt-2.5 space-y-2"}>
-      {recipients.length > 0 && (
-        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-          <span>
-            {t("journeyApplicants.progress", {
-              done: summary.done,
-              counted: summary.counted,
-            })}
-          </span>
-        </div>
-      )}
-
-      <div className="flex flex-wrap gap-1.5">
-        {recipients.map((person) => {
-          const entry = getApplicantStepState(progress, person.id);
-          const effectiveStatus =
-            person.status === "joining_later" ? "joining_later" : entry.status;
-          const isSelected = selectedApplicantId === person.id;
-          const displayName = person.fullName || t(`journeyApplicants.relation.${person.relation}`);
-
-          return (
-            <button
-              key={person.id}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectApplicant(person.id);
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-semibold transition-all ${
-                isSelected
-                  ? "border-[#520a50] bg-[#520a50] text-white shadow-xs"
-                  : effectiveStatus === "done"
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                    : effectiveStatus === "joining_later"
-                      ? "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              {effectiveStatus === "done" ? (
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-              ) : effectiveStatus === "joining_later" ? (
-                <Clock className="h-3.5 w-3.5 shrink-0" />
-              ) : (
-                <Circle className="h-3.5 w-3.5 shrink-0" />
-              )}
-              <span>{displayName}</span>
-              {!compact && (
-                <span className="text-[10.5px] opacity-80">
-                  (
-                  {effectiveStatus === "done"
-                    ? t("journeyApplicants.statusDone")
-                    : effectiveStatus === "joining_later"
-                      ? t("journeyApplicants.statusJoiningLater")
-                      : t("journeyApplicants.statusTodo")}
-                  )
-                </span>
-              )}
-            </button>
-          );
-        })}
+    <div className="mt-2 w-full" onClick={(e) => e.stopPropagation()}>
+      <div className="mb-1.5 text-[11px] font-bold text-slate-500">
+        {t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
       </div>
 
-      {missingDob.length > 0 && (
-        <div className="space-y-1">
-          {missingDob.map((person) => (
-            <p key={`dob-warn-${person.id}`} className="text-[11px] font-medium text-amber-700">
-              {t("journeyApplicants.missingDob", {
-                name: person.fullName || t(`journeyApplicants.relation.${person.relation}`),
-              })}
-            </p>
-          ))}
-        </div>
-      )}
+      <ul className="flex flex-col gap-1.5">
+        {people.map((person) => {
+          const state = getApplicantStepState(progress, person.id);
+          const joiningLater =
+            person.status === "joining_later" || state.status === "joining_later";
+          const isDone = !joiningLater && state.status === "done";
+          const isSelected = selectedApplicantId === person.id;
+          const relationLabel = t(`journeyApplicants.relation.${person.relation}`);
+
+          return (
+            <li key={person.id}>
+              <button
+                type="button"
+                onClick={() => onSelectApplicant?.(person.id)}
+                className={`flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors ${
+                  isSelected
+                    ? "border-primary bg-primary/5"
+                    : "border-slate-200 bg-white hover:bg-slate-50"
+                }`}
+                aria-pressed={isSelected}
+              >
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                    isDone
+                      ? "bg-emerald-600 text-white"
+                      : joiningLater
+                        ? "bg-amber-100 text-amber-700"
+                        : "border border-slate-300 text-slate-400"
+                  }`}
+                >
+                  {isDone ? (
+                    <Check size={14} />
+                  ) : joiningLater ? (
+                    <Clock size={13} />
+                  ) : (
+                    <Circle size={10} />
+                  )}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-bold text-slate-800">
+                    {person.fullName || relationLabel}
+                  </span>
+                  <span className="block text-[11px] font-semibold text-slate-500">
+                    {relationLabel}
+                    {!compact && person.formsFilledBy && person.formsFilledBy !== person.id && (
+                      <>
+                        {" | "}
+                        {t("journeyApplicants.formsFilledBy", {
+                          name:
+                            nameOf(person.formsFilledBy) ||
+                            t("journeyApplicants.relation.Principal"),
+                        })}
+                      </>
+                    )}
+                  </span>
+                </span>
+                <span
+                  className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                    isDone
+                      ? "bg-emerald-50 text-emerald-700"
+                      : joiningLater
+                        ? "bg-amber-50 text-amber-700"
+                        : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {isDone
+                    ? t("journeyApplicants.statusDone")
+                    : joiningLater
+                      ? t("journeyApplicants.statusJoiningLater")
+                      : t("journeyApplicants.statusTodo")}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      {missingDob.map((person) => (
+        <p
+          key={`dob-${person.id}`}
+          className="mt-1.5 flex items-start gap-1.5 text-[11px] font-semibold text-amber-700"
+        >
+          <AlertTriangle size={12} className="mt-0.5 shrink-0" />
+          {t("journeyApplicants.missingDob", { name: person.fullName })}
+        </p>
+      ))}
     </div>
   );
-};
+}

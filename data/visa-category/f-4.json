@@ -982,7 +982,7 @@
             },
             {
               "id": "doc_parents_marriage",
-              "name": "Parents' Marriage Certificate",
+              "name": "Siblings' Parents' Marriage Certificate",
               "subtitle": "Required in many petitions for a biological father and useful where parentage depends on the parents' legal marriage",
               "tag": "both",
               "guideUrl": "/guides/nikah-nama-guide",
@@ -1026,7 +1026,7 @@
             },
             {
               "id": "doc_adoption_decree",
-              "name": "Final Adoption Decree",
+              "name": "Adopted Sibling's Final Adoption Decree",
               "subtitle": "Establishes the legal adoption in a qualifying adoptive-parent case",
               "tag": "both",
               "guideUrl": "/guides",
@@ -5485,7 +5485,7 @@
                     {
                       "id": "parents-marriage",
                       "icon": "marriage",
-                      "title": "Parents' Marriage Certificate (Half-Sibling / Father Link)",
+                      "title": "Father's Marriage Certificates to Each Sibling's Mother",
                       "sub": "Required when siblings share only a father (half-siblings), showing father's marriages to each mother",
                       "tags": [
                         "both",
@@ -9817,7 +9817,7 @@
       ]
     },
     "doc_adoption_decree": {
-      "title": "Final Adoption Decree",
+      "title": "Adopted Sibling's Final Adoption Decree",
       "sub": "Legal requirements for adoptive parent petitions",
       "sourceType": "internal",
       "sections": [
