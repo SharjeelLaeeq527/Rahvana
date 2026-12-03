@@ -18,6 +18,8 @@ export const JOURNEY_CATEGORY_MAP: Record<string, string> = {
   'CR-2': 'ir-2-child',
   'F1': 'f1-student',
   'F-1': 'f1-student',
+  'F4': 'f4-sibling',
+  'F-4': 'f4-sibling',
 };
 
 /**
@@ -57,7 +59,7 @@ export function getCategoryForJourney(journeyType: string): string {
  * @returns Array of journey type keys
  */
 export function getSupportedJourneyTypes(): string[] {
-  return ['IR1', 'IR5', 'IR2', 'CR1', 'CR2', 'F1'];
+  return ['IR1', 'IR5', 'IR2', 'CR1', 'CR2', 'F1', 'F4'];
 }
 
 export function isJourneyTypeSupported(journeyType: string): boolean {
@@ -76,6 +78,7 @@ export function resolveCategorySlug(input?: string | null): string | null {
     clean === "ir-1-spouse" ||
     clean === "ir-5-parent" ||
     clean === "ir-2-child" ||
+    clean === "f4-sibling" ||
     clean === "f1-student" ||
     clean === "au-student" ||
     clean === "ca-student" ||
@@ -91,6 +94,9 @@ export function resolveCategorySlug(input?: string | null): string | null {
   }
 
   const upper = clean.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (upper.startsWith("F4") || upper.includes("SIBLING")) {
+    return "f4-sibling";
+  }
   if (upper.includes("IR5") || upper.includes("PARENT") || upper === "5" || upper.includes("IR5JOURNEY")) {
     return "ir-5-parent";
   }
@@ -114,7 +120,7 @@ export function resolveCategorySlug(input?: string | null): string | null {
 export function isMultiCandidateCategorySlug(categorySlugOrJourney?: string | null): boolean {
   if (!categorySlugOrJourney) return false;
   const slug = resolveCategorySlug(categorySlugOrJourney) || categorySlugOrJourney;
-  return slug === "ir-5-parent" || slug === "ir-2-child";
+  return slug === "ir-5-parent" || slug === "ir-2-child" || slug === "f4-sibling";
 }
 
-
+

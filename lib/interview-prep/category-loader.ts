@@ -79,6 +79,7 @@ class CategoryLoaderService {
       ...(IR5_ENABLED ? ["ir-5-parent"] : []),
       // IR-2 is hidden on production (see lib/feature-flags) until it launches.
       ...(IR2_ENABLED ? ["ir-2-child"] : []),
+      "f4-sibling",
     ];
 
     const results = await Promise.allSettled(slugs.map((slug) => this.loadCategory(slug)));

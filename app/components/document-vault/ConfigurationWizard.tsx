@@ -22,6 +22,7 @@ const VISA_CATEGORIES: VisaCategory[] = [
   "IR-2",
   "CR-2",
   "IR-5",
+  "F-4",
   // "F1",
   "F-1 Student Visa",
   "Australia Student Visa (Subclass 500)",
@@ -29,7 +30,6 @@ const VISA_CATEGORIES: VisaCategory[] = [
   // "F2A",
   // "F2B",
   // "F3",
-  // "F4",
 ];
 
 export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardProps) {
@@ -172,7 +172,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                                 >
                                   <input
                                     type="radio"
-                                    name={field.key}
+                                    name={String(field.key)}
                                     value={String(opt.value)}
                                     checked={scenarioFlags[field.key] === opt.value}
                                     onChange={() => handleFlagChange(field.key, opt.value as any)}
@@ -198,7 +198,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                               className="mt-1"
                               checked={isChecked}
                               onCheckedChange={(checked) => {
-                                const value = field.key === "primary_record_available" ? !checked : checked;
+                                const value = field.key === "primary_record_available" ? checked !== true : checked === true;
                                 handleFlagChange(field.key, value);
                               }}
                             />

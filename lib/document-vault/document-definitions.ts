@@ -3005,6 +3005,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Original birth certificate of the U.S. citizen petitioner, showing both parents' names.",
     category: "CIVIL",
+    // F-4: the petitioner's birth record is half of the common-parent proof.
     applicableVisas: ["IR-5", "F-4"],
     roles: ["PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
@@ -3418,6 +3419,268 @@ const CHILD_DOCS: DocumentDefinition[] = [
 ];
 
 // ============================================================================
+// SIBLING-SPECIFIC DOCUMENT DEFINITIONS (F-4 - beneficiary is the petitioner's brother or sister)
+// ============================================================================
+// Primary proof is the two birth certificates showing at least one common parent
+// (birth-cert-petitioner + birth-cert-beneficiary). The rows below add what each
+// relationship path needs on top of that, plus the derivative spouse's documents.
+// Derivative children reuse children-birth-certs / children-passports (has_children).
+const SIBLING_DOCS: DocumentDefinition[] = [
+  {
+    id: "sibling-family-registration-cert",
+    key: "SIBLING_FRC",
+    name: "Family Registration Certificate (FRC) Showing Both Siblings",
+    description:
+      "NADRA certificate listing the family, showing the petitioner and the beneficiary under the same parent or parents. Supports the birth certificates.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: false,
+    multipleFilesAllowed: false,
+    validityType: "none",
+    // One family record covers every sibling the petitioner sponsors.
+    shareableAcrossCandidates: true,
+  },
+  {
+    id: "sibling-parents-marriage-cert",
+    key: "SIBLING_PARENTS_MARRIAGE_CERT",
+    name: "Siblings' Parents' Marriage Certificate",
+    description:
+      "Marriage certificate (Nikah Nama / NADRA MRC) of the parents both siblings share. Supporting evidence that both siblings were born to the same married parents.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: false,
+    multipleFilesAllowed: false,
+    validityType: "none",
+    shareableAcrossCandidates: true,
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_sibling_relationship: "full_siblings" },
+    },
+  },
+  {
+    id: "sibling-father-marriage-certs",
+    key: "SIBLING_FATHER_MARRIAGE_CERTS",
+    name: "Father's Marriage Certificates to Each Sibling's Mother",
+    description:
+      "Marriage certificates of the common father to the petitioner's mother and to the beneficiary's mother, required when the siblings share only their father.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    shareableAcrossCandidates: true,
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_sibling_relationship: "paternal_half" },
+    },
+  },
+  {
+    id: "sibling-parent-prior-marriage-terminations",
+    key: "SIBLING_PARENT_PRIOR_MARRIAGE_TERMINATIONS",
+    name: "Termination of the Siblings' Parents' Prior Marriages",
+    description:
+      "Divorce decrees, annulments or death certificates ending any earlier marriage of a parent named in the sibling relationship.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    shareableAcrossCandidates: true,
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_parent_prior_marriages: true },
+    },
+  },
+  {
+    id: "sibling-legitimation-evidence",
+    key: "SIBLING_LEGITIMATION_EVIDENCE",
+    name: "Sibling Legitimation or Bona Fide Father-Child Relationship Evidence",
+    description:
+      "For a sibling born to unmarried parents where the claim runs through the father: proof of legitimation, or evidence of a genuine father-child relationship (support, shared residence, school and family records).",
+    category: "RELATIONSHIP",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_born_out_of_wedlock: true },
+    },
+  },
+  {
+    id: "sibling-step-marriage-cert",
+    key: "SIBLING_STEP_MARRIAGE_CERT",
+    name: "Marriage Certificate Creating the Stepsibling Relationship",
+    description:
+      "Marriage certificate of the parents whose marriage made the petitioner and the beneficiary stepsiblings. The marriage must have taken place before both siblings turned 18.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: false,
+    validityType: "none",
+    shareableAcrossCandidates: true,
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_sibling_relationship: "step_siblings" },
+    },
+  },
+  {
+    id: "sibling-adoption-decree",
+    key: "SIBLING_ADOPTION_DECREE",
+    name: "Adopted Sibling's Final Adoption Decree",
+    description:
+      "Final adoption decree for the adopted sibling, showing the adoption was completed before age 16 (before 18 under the natural-sibling exception).",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_sibling_relationship: "adopted" },
+    },
+  },
+  {
+    id: "sibling-adoption-custody-residence",
+    key: "SIBLING_ADOPTION_CUSTODY_RESIDENCE",
+    name: "Adopted Sibling's Legal Custody and 2-Year Joint Residence Evidence",
+    description:
+      "Evidence that the adoptive parent had at least 2 years of legal custody of, and lived with, the adopted sibling.",
+    category: "RELATIONSHIP",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_sibling_relationship: "adopted" },
+    },
+  },
+  {
+    id: "sibling-secondary-relationship-evidence",
+    key: "SIBLING_SECONDARY_RELATIONSHIP_EVIDENCE",
+    name: "Secondary Evidence of the Sibling Relationship",
+    description:
+      "When a primary birth record is unavailable or late-registered: a non-availability statement plus school, religious or family records and affidavits naming the common parent.",
+    category: "RELATIONSHIP",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY", "PETITIONER"],
+    stages: ["USCIS", "NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_primary_record_unavailable: true },
+    },
+  },
+  {
+    id: "f4-beneficiary-marriage-cert",
+    key: "F4_BENEFICIARY_MARRIAGE_CERT",
+    name: "Sibling Beneficiary's Marriage Certificate (Nikah Nama / NADRA MRC)",
+    description:
+      "Marriage certificate of the sibling beneficiary and the derivative spouse. Lets the spouse immigrate with the beneficiary.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY"],
+    stages: ["NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_derivative_spouse: true },
+    },
+  },
+  {
+    id: "f4-derivative-spouse-passport",
+    key: "F4_DERIVATIVE_SPOUSE_PASSPORT",
+    name: "Derivative Spouse's Passport Biographic Page",
+    description: "Valid passport of the beneficiary's spouse who will immigrate as a derivative.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY"],
+    stages: ["NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: false,
+    validityType: "user_set",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_derivative_spouse: true },
+    },
+  },
+  {
+    id: "f4-derivative-spouse-birth-cert",
+    key: "F4_DERIVATIVE_SPOUSE_BIRTH_CERT",
+    name: "Derivative Spouse's Birth Certificate",
+    description: "Birth certificate of the beneficiary's spouse, with a certified English translation if needed.",
+    category: "CIVIL",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY"],
+    stages: ["NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: false,
+    validityType: "none",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_derivative_spouse: true },
+    },
+  },
+  {
+    id: "f4-derivative-spouse-police-cert",
+    key: "F4_DERIVATIVE_SPOUSE_POLICE_CERT",
+    name: "Derivative Spouse's Police Certificate",
+    description:
+      "Police certificate for the beneficiary's spouse from every country where they lived for 12 months or more after age 16.",
+    category: "POLICE",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY"],
+    stages: ["NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "policy_variable",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { f4_derivative_spouse: true },
+    },
+  },
+  {
+    id: "f4-derivative-children-police-certs",
+    key: "F4_DERIVATIVE_CHILDREN_POLICE_CERTS",
+    name: "Derivative Children's Police Certificates (Ages 16+)",
+    description:
+      "Police certificates for each derivative child aged 16 or older, from every country where the child lived for 12 months or more after age 16.",
+    category: "POLICE",
+    applicableVisas: ["F-4"],
+    roles: ["BENEFICIARY"],
+    stages: ["NVC", "INTERVIEW"],
+    required: true,
+    multipleFilesAllowed: true,
+    validityType: "policy_variable",
+    requiredWhen: {
+      visaCategories: ["F-4"],
+      scenarioFlags: { has_children: true, f4_derivative_child_16_or_older: true },
+    },
+  },
+];
+
+// ============================================================================
 // MASTER DOCUMENT DATABASE
 // ============================================================================
 
@@ -3447,6 +3710,7 @@ export const ALL_DOCUMENTS: DocumentDefinition[] = [
   ...OTHER_DOCS,
   ...PARENT_DOCS,
   ...CHILD_DOCS,
+  ...SIBLING_DOCS,
 ];
 
 // Index by key for quick lookup

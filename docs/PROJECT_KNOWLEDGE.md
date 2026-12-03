@@ -836,6 +836,20 @@ Vault files are AES-256-GCM encrypted with a **per-user** key
 (`file-encryption.ts`, `SHA-256(PORTAL_WALLET_SECRET + ":" + userId)`, `RVLT` magic
 header) — this per-user derivation is unique to vault files (see 23).
 
+**F-4 (sibling) vault.** `"F-4"` is a vault `VisaCategory` and part of `FAMILY_VISAS`, so the
+generic family rows (I-864, medical, DS-260, beneficiary passport / CNIC / police) apply. The
+common-parent proof is `birth-cert-petitioner` (now IR-5 + F-4) plus `birth-cert-beneficiary`.
+F-4-only rows live in `SIBLING_DOCS` (`sibling-*` relationship evidence, `f4-*` derivative
+spouse / children police docs; derivative children reuse `children-birth-certs` /
+`children-passports` via `has_children`) and are driven by the `VISA_FLAG_REGISTRY["F-4"]` flags
+(`f4_sibling_relationship`, `f4_born_out_of_wedlock`, `f4_parent_prior_marriages`,
+`f4_primary_record_unavailable`, `f4_derivative_spouse`, `f4_derivative_child_16_or_older`), which
+`syncQuestionnaireAnswersToFlags` reads under the same answer keys. Their titles all name the
+sibling / derivative case on purpose, and `mapDocumentNameToId`'s fuzzy fallback only considers
+F-4-only rows when the name mentions sibling / derivative / F-4, so IR-2 / IR-5 titles keep their
+own rows. Step JSON should reference them by the exact titles or the `doc_f4_*` keys.
+Test: `__tests__/f4-document-vault.test.ts`.
+
 **OCR pipeline (`document-ocr/extractPipeline.ts`).** Note the real order (NOT a
 "fallback"):
 
