@@ -5,7 +5,10 @@ import { requireActiveSession } from "@/lib/security/session-guard";
 import { getJourneyKeyForCandidate } from "@/lib/candidate/candidateKeys";
 import { getVisaCategoryForRelation } from "@/lib/candidate/candidateSyncService";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
-import { ensureF4ApplicantProjection } from "@/lib/journey/f4ApplicantProjection";
+import {
+  ensureF4ApplicantProjection,
+  type F4VisibilityProjection,
+} from "@/lib/journey/f4ApplicantProjection";
 import { reconcilePerApplicantStepsForRosterChange } from "@/lib/journey/reconcilePerApplicantSteps";
 import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
 import {
@@ -318,7 +321,7 @@ export async function POST(request: Request) {
     }
 
     // Recompute F-4 case_data visibility flags & reconcile completed per_applicant steps
-    let projection: Record<string, unknown> | null = null;
+    let projection: F4VisibilityProjection | null = null;
     try {
       const { data: journeyRow, error: jErr } = await supabaseAdmin
         .from("journeys")

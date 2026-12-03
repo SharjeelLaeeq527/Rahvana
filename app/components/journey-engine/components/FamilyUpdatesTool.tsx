@@ -40,6 +40,21 @@ const REMOVAL_REASONS = [
   "Added in error",
 ];
 
+function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeInput[] {
+  return items
+    .filter((d): d is JourneyApplicant & { relation: "Spouse" | "Child" } => d.relation !== "Principal")
+    .map((d) => ({
+      id: d.id,
+      relation: d.relation,
+      fullName: d.fullName,
+      dateOfBirth: d.dateOfBirth,
+      formsFilledBy: d.formsFilledBy,
+      status: d.status,
+      isMarried: d.isMarried,
+      notes: d.statusReason,
+    }));
+}
+
 export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   tool,
   state,
@@ -93,7 +108,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
     setSavedBanner(false);
 
     const candidateList: DerivativeInput[] = [
-      ...derivatives,
+      ...toDerivativeInputs(derivatives),
       {
         relation: newRelation,
         fullName: newName,
@@ -138,8 +153,8 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const handleRestore = (id: string) => {
     setErrorMsg(null);
     setSavedBanner(false);
-    const nextList: DerivativeInput[] = derivatives.map((d) =>
-      d.id === id ? { ...d, status: "active" as const } : d
+    const nextList: DerivativeInput[] = toDerivativeInputs(
+      derivatives.map((d) => (d.id === id ? { ...d, status: "active" as const, removed: false } : d))
     );
     const check = validateAndNormalizeDerivatives(nextList);
     if (!check.valid) {
@@ -157,7 +172,8 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
     setSavedBanner(false);
 
     try {
-      const check = validateAndNormalizeDerivatives(derivatives);
+      const normalizedInputs = toDerivativeInputs(derivatives);
+      const check = validateAndNormalizeDerivatives(normalizedInputs);
       if (!check.valid) {
         setErrorMsg(check.errors[0] || "Please fix derivative entries before saving.");
         return;
@@ -171,8 +187,8 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       if (candidateCtx?.saveDerivatives && candidateCtx?.activeCandidate?.id) {
         const result = await candidateCtx.saveDerivatives(
           candidateCtx.activeCandidate.id,
-          check.derivatives,
-          state.journeyId || null
+          toDerivativeInputs(check.derivatives),
+          state.backendId || null
         );
         finalDerivatives = result.derivatives;
         finalFlags = result.flags;

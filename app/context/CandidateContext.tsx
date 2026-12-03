@@ -155,11 +155,6 @@ interface CandidateContextType {
   activeCandidateTier: CandidateTier;
 
   /**
-   * Principal + derivative applicants for the active candidate (used by F-4 per-applicant steps).
-   */
-  activeApplicants: JourneyApplicant[];
-
-  /**
    * Persists F-4 derivatives for a candidate through the server-owned route.
    */
   saveDerivatives: (
@@ -661,7 +656,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     }),
     [
@@ -678,7 +672,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     ]
   );
