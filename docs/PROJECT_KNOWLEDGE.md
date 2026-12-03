@@ -505,6 +505,22 @@ The **client-side single source of truth** for the active journey. `WizardState`
 `updateMetadata`, `updateAnswers`, `setStage`, `setCurrentStep`, `setRole`,
 `setFilingType`, `setScenario`, `uploadDocument`, `resetProgress`, `startJourney`.
 
+**F-4 per-applicant steps (sibling + derivatives).** A step with `applicant_scope:
+"per_applicant"` (in the JSON, copied to `steps.metadata`) is ONE parent row with a
+sub-task per matching person (`principal` + `drv-<uuid>` derivatives of the active
+sibling candidate; `CandidateContext.activeApplicants`). `WizardState.applicantProgressByStep`
+(stepKey -> applicantId -> `{status: todo|done|joining_later, completedAt}`) is hydrated from
+`steps[].metadata.applicants`. Actions: `setApplicantStepStatus` (`PATCH
+/api/steps/{uuid}/applicant-progress`; the server merges one person atomically and completes
+the parent only when every counted person is done), `updateApplicantData` (`PATCH
+/api/case_data/applicant`, person-specific tool values under case_data `applicants[id]`),
+`refreshProgress` (silent re-initialize after a roster change). `completedSteps` and all
+totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView),
+`RoadmapLayoutEngine.selectedApplicantId`, `useApplicantScopedWizard` (tools in a
+per-applicant step read/write the selected person), `FamilyRosterTool` (roster editor via
+`POST /api/candidate/derivatives`). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+section 7.
+
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),
 `PATCH /api/journeys/{id}` (save position; `DELETE` for reset),
 `POST/PATCH /api/steps/{uuid}?action=complete` (complete/uncomplete + started_at),
