@@ -320,4 +320,40 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       )
     ).toBe(true);
   });
+
+  it("reminds F4 step_2_7 checker to cover all accompanying applicants when adding a joint sponsor or household member", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_7;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          jsCount: 1,
+          hhCount: 0,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+            {
+              id: "drv-child",
+              relation: "Child",
+              fullName: "Ali",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /Include all 3 accompanying F-4 applicants/i.test(c.title))
+    ).toBe(true);
+  });
 });

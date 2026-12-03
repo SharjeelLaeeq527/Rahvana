@@ -6868,19 +6868,20 @@
         {
           "step_key": "step_2_7",
           "joint_sponsor_requirements": {
-            "disclaimer": "A joint sponsor is only needed when the petitioner cannot meet the income requirement alone. Advisory guidance, confirm against the current Form I-864/I-864A instructions.",
+            "disclaimer": "A joint sponsor or household member is only needed when the petitioner cannot meet the 125% income requirement alone for the sibling and accompanying family. Advisory guidance only; confirm against the current Form I-864/I-864A instructions.",
             "guidance": [
               "A joint sponsor must be a U.S. citizen or LPR, at least 18, and domiciled in the United States.",
-              "The joint sponsor must independently satisfy the applicable 125% requirement for the joint sponsor's household size, including the IR-5 parent beneficiary and all other persons required by Form I-864 instructions. The petitioner's income is not combined with the joint sponsor's income.",
-              "A household member who is not the sponsor uses Form I-864A to contribute their income.",
-              "The joint sponsor submits their own federal tax returns and proof of status."
+              "The joint sponsor must independently satisfy the 125% HHS Poverty Guideline requirement for the joint sponsor's household size, including the principal F-4 sibling and all accompanying derivatives (spouse and unmarried eligible children) covered by that Form I-864. The petitioner's income is not combined with the joint sponsor's income.",
+              "If accompanying derivatives are included, one joint sponsor typically sponsors the entire family; under Form I-864 rules, a case may have at most two joint sponsors total when splitting accompanying family members.",
+              "A qualifying household member living with the petitioner (or claimed as a dependent) uses Form I-864A to combine their income with the petitioner's Form I-864.",
+              "Each joint sponsor submits their own signed Form I-864, federal tax returns/IRS transcripts, and proof of U.S. citizenship or LPR status and U.S. domicile."
             ],
             "source_basis": "Form I-864 / I-864A instructions; INA 213A, 8 CFR 213a.2."
           },
           "step_number": 11,
           "step_name": "Add Household Member or Joint Sponsor",
           "step_short_description": "Add participants in CEAC",
-          "step_description": "If the petitioner cannot qualify using their own income and qualifying assets, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
+          "step_description": "If the petitioner cannot qualify using their own income and qualifying assets for the principal sibling and accompanying derivatives, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
           "step_type": "tool",
           "who": "Petitioner or financial sponsor",
           "where": "CEAC Portal / Rahvana",
@@ -6962,7 +6963,7 @@
                   "label": "Step 4 of 6, Add household member",
                   "heading": "Add a household member to your sponsorship",
                   "screenTitle": "Add a household member to your sponsorship",
-                  "instruction": "Add an eligible household member only when their income or assets will be combined with the petitioner's sponsorship. The household member must qualify under Form I-864A rules and sign Form I-864A, making the income or assets available to support the parent beneficiary.",
+                  "instruction": "Add an eligible household member only when their income or assets will be combined with the petitioner's sponsorship. The household member must qualify under Form I-864A rules and sign Form I-864A, making their income or assets available to support the principal sibling and all accompanying derivatives.",
                   "url": "ceac.state.gov",
                   "ss_label": "Add Member",
                   "ss_headline": "Household Member Addition",
@@ -7015,7 +7016,7 @@
                   "label": "Step 4 of 6, Click on joint sponsor option",
                   "heading": "Select the joint sponsor option in CEAC",
                   "screenTitle": "Select the joint sponsor option in CEAC",
-                  "instruction": "Select the joint sponsor option when an eligible person will independently meet the sponsorship requirement. The petitioner must still submit their own Form I-864, and the joint sponsor submits a separate Form I-864 with separate supporting evidence.",
+                  "instruction": "Select the joint sponsor option when an eligible U.S. citizen or LPR will independently meet the 125% requirement for their household plus the principal sibling and accompanying derivatives they sponsor. The petitioner must still submit their own Form I-864, and the joint sponsor submits a separate Form I-864 with separate supporting evidence.",
                   "url": "ceac.state.gov",
                   "ss_label": "Joint Sponsor",
                   "ss_headline": "Add Joint Sponsor",
@@ -7064,7 +7065,7 @@
                 }
               ]
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Relationship-proof requirements may vary, confirm with your attorney or NVC guidance."
+            "disclaimer": "Rahvana provides structured guidance only and not legal advice. Household-member relationship proof and Form I-864 / I-864A eligibility depend on your family facts; confirm with NVC guidance."
           },
           "citations": [
             {
@@ -7075,7 +7076,12 @@
               "text": "USCIS Affidavit of Support Guidance",
               "link": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/affidavit-of-support"
             }
-          ]
+          ],
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_6"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_8",

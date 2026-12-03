@@ -473,6 +473,35 @@ const step_2_6: StepChecker = (ctx) => {
   return checks;
 };
 
+const step_2_7: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_7
+    ? [...COMMON_STEP_CHECKERS.step_2_7(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const result = md.sponsorshipResult as { isEligible?: boolean } | undefined;
+  const jsCount = Number(md.jsCount ?? 0);
+  const hhCount = Number(md.hhCount ?? 0);
+
+  if (activeImmigrants > 1 && result && result.isEligible === false && jsCount === 0 && hhCount === 0) {
+    checks.push({
+      level: "info",
+      title: `Cover all ${activeImmigrants} accompanying applicants with your sponsor setup`,
+      hint: `Larger F-4 households raise the 125% guideline. A joint sponsor must qualify for their own household plus all ${activeImmigrants} accompanying applicants on a separate Form I-864, or a household member must combine income via Form I-864A.`,
+    });
+  } else if (activeImmigrants > 1 && (jsCount > 0 || hhCount > 0)) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on joint/household forms`,
+      hint: `Verify every joint sponsor's Form I-864 (or household member's Form I-864A) reflects the principal sibling and ${activeImmigrants - 1} active derivative(s); follow-to-join derivatives are excluded until they immigrate.`,
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -496,6 +525,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_4,
   step_2_5,
   step_2_6,
+  step_2_7,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {
