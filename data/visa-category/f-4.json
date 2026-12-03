@@ -295,6 +295,35 @@
                     ]
                   },
                   {
+                    "id": "q2s2b",
+                    "label": "Father's Earlier Marriages",
+                    "question": "If the siblings share a father but have different mothers, did each of the father's earlier marriages legally end before the next one began?",
+                    "helper": "USCIS asks for the father's marriage certificate to each mother and proof that any earlier marriage legally ended. If the father was married to both mothers at the same time, the case needs legal review before filing.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, each earlier marriage legally ended before the next one",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, he was married to both mothers at the same time",
+                        "value": "no",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "Not applicable, the siblings do not share only a father",
+                        "value": "na",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  },
+                  {
                     "id": "q2s3",
                     "label": "Legitimation or Father-Child Relationship",
                     "question": "If a sibling was born to unmarried parents, was that sibling legitimated before 18, or did a genuine father-child relationship exist while that sibling was unmarried and under 21?",
@@ -354,10 +383,44 @@
                     ]
                   },
                   {
+                    "id": "q2s4b",
+                    "label": "Step-Relationship Today",
+                    "question": "If you are step-siblings, is the marriage that created the step-relationship still in place?",
+                    "helper": "Step-siblings qualify while that marriage exists. If it ended by divorce, death, or legal separation, they can still qualify when a family relationship between the step-siblings continues in fact; USCIS decides this from the facts of each case.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, the marriage is still in place",
+                        "value": "intact",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "It ended, but we still have a family relationship",
+                        "value": "ended_continuing",
+                        "outcome": "caution"
+                      },
+                      {
+                        "label": "It ended and we no longer have a family relationship",
+                        "value": "ended_no_relationship",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "Not applicable, this is not a step-sibling case",
+                        "value": "na",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  },
+                  {
                     "id": "q2s5",
                     "label": "Adoption Rules",
                     "question": "If a sibling was adopted, was the adoption completed before age 16, with at least 2 years of legal custody and living with the adoptive parent?",
-                    "helper": "An adoption generally counts only if it was completed before age 16 and the child lived with and was in the legal custody of the adoptive parent for at least 2 years. A narrow exception allows an adoption before 18 when a birth sibling was adopted before 16 by the same parents. A guardianship order or an informal custody affidavit is not enough.",
+                    "helper": "An adoption generally counts only if it was completed before age 16 and the child lived with and was in the legal custody of the adoptive parent for at least 2 years. A narrow exception allows an adoption before 18 when a birth sibling was adopted before 16 by the same parents. A guardianship order or an informal custody affidavit is not enough. Pakistani law does not recognize adoption: a Pakistani guardianship order, or an affidavit or court paper saying a child was adopted in Pakistan, does not count for U.S. immigration.",
                     "type": "single",
                     "options": [
                       {
@@ -413,7 +476,7 @@
                     ]
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (['unsure'].includes(answers['q2s1']) || ['unsure'].includes(answers['q2s2']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs individual review\", body: \"Some answers point to rules that need a closer look: a birth outside marriage, a step-relationship, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get the facts confirmed before filing.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['no','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: overlapping marriages of the father, a birth outside marriage, a step-relationship that has ended, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -657,7 +720,7 @@
                     "id": "q4s5",
                     "label": "The F-4 Wait",
                     "question": "F-4 has a long wait for a visa number after the I-130 is approved, currently well over a decade for Pakistan. Is the family planning for this wait?",
-                    "helper": "The wait depends on the priority date (the date USCIS receives the I-130) and the monthly Visa Bulletin. During the wait, family changes matter: a child of the beneficiary who turns 21 or marries may no longer be able to come along. Rahvana tracks the priority date for you in the next chapter.",
+                    "helper": "The wait depends on the priority date (the date USCIS receives the I-130) and the monthly Visa Bulletin. During the wait, family changes matter: a child of the beneficiary who turns 21 or marries may no longer be able to come along. Save the priority date from the receipt notice and compare it with the F4 dates in each month's Visa Bulletin.",
                     "type": "single",
                     "options": [
                       {
@@ -732,6 +795,14 @@
                 "source_basis": "8 CFR 204.2(g)(2)(i); USCIS: Bringing Siblings to Live in the United States"
               },
               {
+                "id": "father_overlapping_marriages",
+                "title": "Father's marriages may overlap",
+                "trigger_field": "eligibility_quest_q2s2b",
+                "severity": "warning",
+                "advisory": "Paternal half-sibling cases need proof that each of the father's earlier marriages legally ended before the next one. If the father was married to both mothers at the same time, get legal review before filing.",
+                "source_basis": "8 CFR 204.2(g)(2)(i)"
+              },
+              {
                 "id": "late_step_relationship",
                 "title": "Step-relationship created after age 18",
                 "trigger_field": "eligibility_quest_q2s4",
@@ -739,6 +810,14 @@
                 "severity": "critical",
                 "advisory": "The marriage that creates the step-relationship must happen before the stepchild turns 18. A later marriage does not create a qualifying step-sibling relationship.",
                 "source_basis": "INA 101(b)(1)(B); USCIS: Bringing Siblings to Live in the United States"
+              },
+              {
+                "id": "step_relationship_ended",
+                "title": "The marriage that created the step-relationship has ended",
+                "trigger_field": "eligibility_quest_q2s4b",
+                "severity": "warning",
+                "advisory": "Step-siblings still qualify after a divorce, death, or legal separation only if a family relationship between them continues in fact. Gather evidence of that ongoing relationship, or get legal review.",
+                "source_basis": "Matter of Mourillon, 18 I&N Dec. 122 (BIA 1981)"
               },
               {
                 "id": "adoption_requirements_unclear",
@@ -803,7 +882,7 @@
                 "title": "Family may not be planning for the F-4 wait",
                 "trigger_field": "eligibility_quest_q4s5",
                 "severity": "advisory",
-                "advisory": "F-4 cases wait many years for a visa number. Children of the beneficiary may age out or marry during the wait; keep the family's details current.",
+                "advisory": "F-4 cases usually wait more than a decade for a visa number. Children of the beneficiary may age out or marry during the wait; keep the family's details current.",
                 "source_basis": "Department of State Visa Bulletin (F4); INA 203(h)"
               }
             ]
@@ -824,6 +903,14 @@
             {
               "text": "Form I-130, Petition for Alien Relative",
               "link": "https://www.uscis.gov/i-130"
+            },
+            {
+              "text": "Matter of Mourillon, 18 I&N Dec. 122 (BIA 1981): step-siblings",
+              "link": "https://www.justice.gov/sites/default/files/eoir/legacy/2012/08/14/2882.pdf"
+            },
+            {
+              "text": "U.S. Department of State: Pakistan reciprocity and civil documents",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
             }
           ],
           "applicant_scope": "case"
@@ -831,8 +918,8 @@
         {
           "step_key": "step_1_f4_family",
           "step_number": 2,
-          "step_name": "Who Is Coming With You?",
-          "step_short_description": "Add the sibling's spouse and children",
+          "step_name": "Who Is Coming With Your Sibling?",
+          "step_short_description": "Add your sibling's spouse and children",
           "step_description": "Your brother or sister can bring their spouse and their unmarried children under 21 on the same petition, without a separate I-130. Add each person here so Rahvana can list them on Form I-130 and later give each of them their own tasks (DS-260, documents, medical). You can update this list at any time, and mark anyone who will travel after your sibling as joining later. Expecting a baby? Add the child after the birth: a child of your sibling's current marriage can still join later on this petition, even if born after your sibling moves to the U.S.",
           "step_type": "tool",
           "who": "Petitioner and Sibling beneficiary",
@@ -846,12 +933,12 @@
           "is_required": true,
           "display_order": 2,
           "actions": [
-            "Add the sibling's spouse, if any",
+            "Add your sibling's spouse, if any",
             "Add each unmarried child under 21",
             "Choose who fills in each child's forms",
             "Mark anyone who will join later"
           ],
-          "notes": "Only the sibling's spouse and unmarried children under 21 can come on this petition. A child of the sibling's existing marriage can join later, even if born after the sibling immigrates. A spouse the sibling marries after becoming a permanent resident, or a child from that later marriage, cannot join this petition; the sibling would need to file a new petition for them. A child who marries or turns 21 during the wait may no longer qualify; keep this list current.",
+          "notes": "Only the sibling's spouse and unmarried children under 21 can come on this petition. A child of the sibling's existing marriage can join later, even if born after the sibling immigrates. A spouse the sibling marries after becoming a permanent resident, or a child from that later marriage, cannot join this petition; the sibling would need to file a new petition for them. A child who marries or turns 21 during the wait may no longer qualify; keep this list current. Married children and children 21 or older cannot be listed on this petition. Other routes may open for them later, for example once your sibling is a permanent resident or a U.S. citizen.",
           "citations": [
             {
               "text": "USCIS: Bringing Siblings to Live in the United States",
@@ -884,7 +971,7 @@
             "Check the current I-130 instructions at uscis.gov for the required document list"
           ],
           "stageWarnings": [
-            "Do not get police certificates, medical exams, or financial documents now. They are needed only at the NVC stage, which for F-4 is usually many years away."
+            "Do not get police certificates, medical exams, or financial documents now. They are needed only at the NVC stage, which for F-4 is usually more than a decade away."
           ],
           "step_short_description": "Relationship and civil documents for an F-4 sibling petition",
           "step_description": "Before filing Form I-130, collect the documents that prove the petitioner's U.S. citizenship and that the petitioner and the beneficiary share at least one parent. The core proof is both siblings' birth certificates. Half-siblings through the father, step-siblings, and adopted siblings need extra records. Documents not in English need a certified English translation.",
@@ -1036,7 +1123,7 @@
             {
               "id": "doc_frc",
               "name": "Family Registration Certificate (FRC)",
-              "subtitle": "NADRA family record listing both siblings under the same parents. Useful supporting evidence now and often asked for later.",
+              "subtitle": "NADRA family record listing both siblings under the same parents. It supports the birth certificates, and can stand in for one that is not available.",
               "tag": "beneficiary",
               "guideUrl": "/guides/frc-guide",
               "icon": "FileText",
@@ -1056,7 +1143,7 @@
               "required": false
             }
           ],
-          "pakistanSpecific": "For Pakistani records, use documents from the competent issuing authority. A Birth Registration Certificate comes from the local Union Council, Municipal Corporation, CDA or Cantonment Board. The NADRA Family Registration Certificate (FRC) lists family members under the parents and is strong supporting evidence that both siblings belong to the same family; it supports the birth certificates and does not replace them. Late-registered births and spelling differences in parents' names are common, so compare both siblings' records early and prepare an explanation for any difference. For a Muslim marriage, the Marriage Registration Certificate (MRC) usually comes from the same local authority.",
+          "pakistanSpecific": "For Pakistani records, use documents from the competent issuing authority. A Birth Registration Certificate comes from the local Union Council, Municipal Corporation, CDA or Cantonment Board. The NADRA Family Registration Certificate (FRC) lists family members under the parents and is strong supporting evidence that both siblings belong to the same family. Submit the birth registration certificate when it exists; when it is not available, the State Department's Pakistan page lists the NADRA Child Registration Certificate (CRC, or B-Form) and the FRC as alternatives. An FRC only shows family members who are registered with NADRA. Late-registered births and spelling differences in parents' names are common, so compare both siblings' records early and prepare an explanation for any difference. For a Muslim marriage, the Marriage Registration Certificate (MRC) usually comes from the same local authority.",
           "relevantTools": [
             {
               "label": "Birth Certificate Guide",
@@ -1104,6 +1191,10 @@
             {
               "text": "Form I-130, Petition for Alien Relative",
               "link": "https://www.uscis.gov/i-130"
+            },
+            {
+              "text": "U.S. Department of State: Pakistan reciprocity and civil documents",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
             }
           ],
           "display_order": 3,
@@ -1130,7 +1221,7 @@
           "filing_data": {
             "id": "filing-method-comparison",
             "title": "Decide Filing Method",
-            "subtitle": "Choose how to file Form I-130 with USCIS. Both methods are fully accepted and take the same amount of time to process, select the one that works best for you.",
+            "subtitle": "Choose how to file Form I-130 with USCIS. Both methods are accepted; select the one that works best for you. Before you file, check that the form is complete, signed, and paid correctly: a rejected petition gets no receipt date, and for F-4 that means losing your place in line.",
             "methods": [
               {
                 "id": "online",
@@ -1324,16 +1415,17 @@
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
           "dependencies": [
-            "step_1_3"
+            "step_1_3",
+            "step_1_f4_family"
           ],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 5,
           "actions": [
-            "Complete Part 1: Relationship",
-            "Complete Part 2: Petitioner information",
-            "Complete Part 3: Beneficiary information",
-            "Complete Parts 4-10",
+            "Complete Part 1: Relationship (select Brother/Sister and answer whether you are related by adoption)",
+            "Complete Parts 2 and 3: Information about you, the petitioner",
+            "Complete Part 4: Information about your sibling, including their spouse and children",
+            "Complete the remaining parts (statement, contact details, and signature)",
             "Review all information",
             "Upload supporting documents"
           ],
@@ -1402,7 +1494,9 @@
                 "items": [
                   "A separate Form I-130 is required for each brother or sister",
                   "You can save progress and return",
-                  "USCIS account setup and final filing are separate steps"
+                  "USCIS account setup and final filing are separate steps",
+                  "Part 1: select Brother/Sister and answer the question about being related by adoption",
+                  "Use the current edition of Form I-130 from uscis.gov/i-130; USCIS rejects editions it no longer accepts"
                 ]
               }
             ],
@@ -1554,7 +1648,7 @@
             },
             "tutorial_steps": [
               {
-                "label": "Step 1 of 10, Sign in to USCIS",
+                "label": "Step 1 of 8, Sign in to USCIS",
                 "heading": "Sign in to your USCIS account",
                 "instruction": "Go to <strong>myaccount.uscis.gov</strong> and sign in with the email address and password you set up when creating the account. Complete the two-step verification prompt.",
                 "url": "myaccount.uscis.gov",
@@ -1582,7 +1676,7 @@
                 "note": "Two-step verification is required on every login, have your phone or authenticator app ready."
               },
               {
-                "label": "Step 2 of 10, Go to myUSCIS",
+                "label": "Step 2 of 8, Go to myUSCIS",
                 "heading": "Navigate to myUSCIS",
                 "instruction": "After signing in, you will be directed to the <strong>myUSCIS portal homepage</strong>. This is your central hub for filing forms, checking case status, and managing your USCIS cases.",
                 "url": "my.uscis.gov",
@@ -1601,7 +1695,7 @@
                 "note": null
               },
               {
-                "label": "Step 3 of 10, MyUSCIS Account Homepage",
+                "label": "Step 3 of 8, MyUSCIS Account Homepage",
                 "heading": "View your account homepage",
                 "instruction": "Your myUSCIS account homepage displays your <strong>filed cases, notices, and filing options</strong>. This is where you will manage all your online USCIS applications.",
                 "url": "my.uscis.gov",
@@ -1620,7 +1714,7 @@
                 "note": null
               },
               {
-                "label": "Step 4 of 10, File a Form Online",
+                "label": "Step 4 of 8, File a Form Online",
                 "heading": "Click 'File a Form Online'",
                 "instruction": "From your account homepage, locate and click the <strong>\"File a Form Online\"</strong> button. This is the starting point for all online form submissions.",
                 "url": "my.uscis.gov",
@@ -1639,7 +1733,7 @@
                 "note": "If you don't see this button immediately, scroll down, its position may vary on the dashboard."
               },
               {
-                "label": "Step 5 of 10, Select Form I-130",
+                "label": "Step 5 of 8, Select Form I-130",
                 "heading": "Find and select Form I-130",
                 "instruction": "After clicking \"File a Form Online,\" you will see a list of available forms. Locate <strong>Form I-130, Petition for Alien Relative</strong> and select it to begin.",
                 "url": "my.uscis.gov/file-online",
@@ -1658,7 +1752,7 @@
                 "note": null
               },
               {
-                "label": "Step 6 of 10, Review Filing Methods",
+                "label": "Step 6 of 8, Review Filing Methods",
                 "heading": "Confirm your filing method",
                 "instruction": "USCIS may ask you to confirm your filing preference: <strong>guided online workflow</strong> or <strong>PDF upload method</strong>. Choose the guided online workflow for step-by-step assistance.",
                 "url": "my.uscis.gov",
@@ -1677,7 +1771,7 @@
                 "note": null
               },
               {
-                "label": "Step 7 of 10, Begin the I-130 Form",
+                "label": "Step 7 of 8, Begin the I-130 Form",
                 "heading": "Start filling out Form I-130",
                 "instruction": "The USCIS portal will walk you through the form <strong>section by section</strong>. Enter your information carefully, progress saves automatically as you go.",
                 "url": "my.uscis.gov",
@@ -1696,7 +1790,7 @@
                 "note": "You can save your progress and return later to continue, the system will remember where you left off."
               },
               {
-                "label": "Step 8 of 10, Fill Required Fields",
+                "label": "Step 8 of 8, Fill Required Fields",
                 "heading": "Complete all required sections",
                 "instruction": "Fill in all required fields carefully and accurately. <strong>Your answers must match your official documents</strong>. Check twice before moving to the next section.",
                 "url": "my.uscis.gov",
@@ -2101,7 +2195,8 @@
               "details": [
                 "Confirm the exact amount shown in your portal",
                 "Fees are confirmed non-refundable once submitted",
-                "Credit, debit, or ACH bank transfer accepted"
+                "Credit, debit, or ACH bank transfer accepted",
+                "A rejected filing gets no receipt date; for F-4 that means losing your place in line, so check every field before you pay"
               ]
             },
             "guide_card": {
@@ -2120,7 +2215,7 @@
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c1_step9(online)/step3of5.png"
                 },
-                "caption": "The online filing fee for I-130 is currently $625 (as of March 2026 per USCIS G-1055). Confirm the amount shown in your portal.",
+                "caption": "The online filing fee for I-130 is currently $625 per the USCIS fee schedule (Form G-1055); fees change, so check the current schedule. Confirm the amount shown in your portal.",
                 "note": null
               },
               {
@@ -2423,7 +2518,7 @@
                 "label": "Payment guide · Step 5",
                 "title": "Save your payment method in Rahvana and continue",
                 "text": "Once your payment item is ready, go back to the step card and select your payment method from the dropdown shown in the video above. Saving your selection in Rahvana confirms this step is complete and unlocks the next stage of packet assembly.",
-                "url": "rahvana.com/visa-category/ir1-journey",
+                "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<video src=\"/assets/videos/ir1-journey/c1_step7(mailing)/guide_laststep.mp4\" autoplay loop muted playsinline style=\"width:100%;border-radius:8px;\" />",
                 "note": "Payment preparation must be complete before you build the final paper packet. Do not skip this, the packet checklist step depends on it."
               }
@@ -2574,7 +2669,7 @@
                   "id": "birth_certificate",
                   "label": "Petitioner's and beneficiary's birth certificates showing a shared parent",
                   "position": "supporting section",
-                  "required_when": "applicable to the claimed relationship"
+                  "required": true
                 },
                 {
                   "id": "marriage_certificate",
@@ -2595,10 +2690,10 @@
                   "required_when": "a sibling was adopted"
                 },
                 {
-                  "id": "stepparent_marriage",
-                  "label": "Stepparent's marriage certificate, and proof that any prior marriage of either spouse ended",
+                  "id": "step_marriage",
+                  "label": "Marriage certificate of the parent and step-parent that created the step-sibling relationship, and proof that any earlier marriage of either ended",
                   "position": "supporting section",
-                  "required_when": "the petitioner is a stepparent"
+                  "required_when": "you and the beneficiary are step-siblings"
                 },
                 {
                   "id": "father_child_evidence",
@@ -2700,7 +2795,7 @@
               {
                 "label": "Mailing guide · Step 2",
                 "title": "Confirm the current USCIS filing address",
-                "text": "Before mailing, open the official USCIS page Direct Filing Addresses for Form I-130 and pick the address that matches your situation: the petitioner lives inside the United States, the petitioner lives outside the United States, or the I-130 is filed together with Form I-485 (concurrent filing, where applicable).",
+                "text": "Before mailing, open the official USCIS page Direct Filing Addresses for Form I-130 and pick the address that matches your situation: the petitioner lives inside the United States, or the petitioner lives outside the United States.",
                 "url": "uscis.gov/i-130-addresses",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step1.jpg\" alt=\"Confirm USCIS filing address\" style=\"width:100%;\" />",
                 "note": "Do not mail to an old address saved from a previous screenshot or conversation."
@@ -2716,7 +2811,7 @@
                 "label": "Mailing guide · Step 4",
                 "title": "Mail the packet and save the tracking details",
                 "text": "As soon as the packet is mailed, save the carrier and tracking number in Rahvana.",
-                "url": "rahvana.com/visa-category/ir1-journey",
+                "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<video src=\"/assets/videos/ir1-journey/c1_step9(mailing)/guide-step-4.mp4\" autoplay loop muted playsinline style=\"width:100%;border-radius:8px;\" />",
                 "note": "Do not wait until later to record the tracking number. Save it the same day you mail the packet."
               },
@@ -2724,7 +2819,7 @@
                 "label": "Mailing guide · Step 5",
                 "title": "Watch for delivery, then wait for the USCIS receipt notice",
                 "text": "Once the carrier shows delivered, keep the proof and then watch for USCIS acceptance and the receipt notice.",
-                "url": "rahvana.com/visa-category/ir1-journey",
+                "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step3.jpg\" alt=\"Watch for delivery and receipt notice\" style=\"width:100%;\" />",
                 "note": "After delivery, the paper path rejoins the same receipt-notice and case-tracking flow used in the online branch."
               }
@@ -2791,7 +2886,8 @@
               "Receipt numbers use 3 letters followed by 10 numbers.",
               "Save the priority date as soon as it appears on the receipt. For F-4 it decides when your sibling can get a visa.",
               "Upload and manual entry are both supported.",
-              "Tracking should be treated as monitored status lookup, not a guaranteed USCIS API feed."
+              "Tracking should be treated as monitored status lookup, not a guaranteed USCIS API feed.",
+              "If the priority date is missing or wrong on the notice, contact USCIS to request a corrected notice. For F-4 the priority date sets your place in line."
             ],
             "cards": [
               {
@@ -2818,8 +2914,9 @@
                   "placeholder": ""
                 },
                 {
-                  "label": "Priority Date",
-                  "placeholder": ""
+                  "label": "Priority Date (required)",
+                  "placeholder": "",
+                  "required": true
                 },
                 {
                   "label": "Case Label (optional)",
@@ -2908,7 +3005,7 @@
                 "label": "Step 3 of 4, Decide how to register it",
                 "heading": "Choose the easiest intake path",
                 "instruction": "If you already have the document, upload the notice. If you only have the receipt number from the portal or an e-notification, manual entry is faster.",
-                "url": "rahvana.com/visa-category/ir1-journey",
+                "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step15/step3.png\" alt=\"Decide the path\" style=\"width:100%; \" />",
                 "caption": "Upload is useful for preserving the notice. Manual entry is useful when speed matters more."
               },
@@ -2916,7 +3013,7 @@
                 "label": "Step 4 of 4, Save and turn on monitoring",
                 "heading": "Confirm the details and enable tracking",
                 "instruction": "Before saving, confirm the receipt number and any dates shown on the notice. After that, Rahvana can store the case record, enable tracking, and keep a timeline of changes.",
-                "url": "rahvana.com/visa-category/ir1-journey",
+                "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step15/step4.png\" alt=\"Save\" style=\"width:100%; height:500px; -mt-4 \" />"
               }
             ],
@@ -3109,18 +3206,6 @@
                 ]
               }
             ],
-            "community": [
-              {
-                "quote": "\"While our case was quiet, we used the waiting time to clean up all of our civil documents and relationship evidence. When the next stage came, we were not scrambling.\"",
-                "meta": "Anonymized IR-family journey",
-                "sub": "Illustrative prep pattern · not legal advice"
-              },
-              {
-                "quote": "\"The most helpful thing during the pending phase was having a simple list of what we could do now versus what truly needed to wait.\"",
-                "meta": "Common insight from similar journeys",
-                "sub": "Lightweight, practical, and grounded in real waiting-stage habits"
-              }
-            ],
             "tutorial_steps": [
               {
                 "label": "Step 1 of 4, Open official USCIS status tools",
@@ -3184,7 +3269,7 @@
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
-            "footer_note": "USCIS processing can take several months. Check your case status here whenever you want an update, and use the phases above to see what usually comes next."
+            "footer_note": "Sibling petitions often take years at USCIS, much longer than spouse or parent petitions, and the whole F-4 wait is usually more than a decade. Check the USCIS processing times page for the current estimate, and check your case status here whenever you want an update."
           },
           "citations": [
             {
@@ -3368,7 +3453,7 @@
             "alert": {
               "type": "info",
               "heading": "An RFE does not mean your petition was denied",
-              "body": "Receiving an RFE means USCIS is giving you a chance to provide additional evidence before making a final decision. Many sibling petitions are approved after a successful RFE response."
+              "body": "Receiving an RFE means USCIS is giving you a chance to provide additional evidence before making a final decision."
             },
             "warning_banner": {
               "type": "warning",
@@ -3397,7 +3482,7 @@
                   "label": "Missing, incomplete, or secondary civil documentation",
                   "description": "USCIS may determine that submitted birth or marriage documentation is insufficient, late-registered, or missing required civil registration details.",
                   "evidence_examples": [
-                    "Union Council / relevant local government Birth Registration Certificate. A NADRA CRC (B-Form) or FRC may also be used as supporting or alternate civil documentation, as applicable.",
+                    "Union Council / relevant local government Birth Registration Certificate. When it is not available, the State Department's Pakistan page lists the NADRA CRC (B-Form) or FRC as alternatives.",
                     "Certified English translations with translator certification",
                     "Secondary evidence for a late-registered birth (school, vaccination, or hospital records)",
                     "Affidavits of birth from older relatives with personal knowledge of the birth",
@@ -3880,26 +3965,26 @@
                   "id": "appeal",
                   "label": "Appeal to the Board of Immigration Appeals (BIA)",
                   "description": "Certain I-130 decisions can be appealed to the Board of Immigration Appeals using Form EOIR-29 (Notice of Appeal to the Board of Immigration Appeals from a Decision of a DHS Officer). USCIS confirms that I-130 appeals are among the appeals filed using Form EOIR-29.",
-                  "important": "Appeals have strict deadlines. The appeal is generally due within 30 days of service of the decision. Form EOIR-29 must be filed with USCIS (the lockbox listed on the EOIR-29 page for the office that issued the decision), following the instructions in the denial notice, not mailed directly to the BIA. An I-130 appeal is not filed on Form I-290B. Confirm the exact deadline in your denial notice.",
+                  "important": "Appeals have strict deadlines. The appeal is generally due within 30 days of service of the decision. Form EOIR-29 must be filed with USCIS (the lockbox listed on the EOIR-29 page for the office that issued the decision), following the instructions in the denial notice, not mailed directly to the BIA. An I-130 appeal is not filed on Form I-290B. Confirm the exact deadline in your denial notice. If it succeeds, the petition keeps its original priority date.",
                   "url": "https://www.uscis.gov/eoir-29"
                 },
                 {
                   "id": "motion_reopen",
                   "label": "Motion to Reopen",
                   "description": "A motion to reopen asks the USCIS office that denied the petition to reopen the case based on new facts, supported by affidavits or other documentary evidence. It is filed on Form I-290B (Notice of Appeal or Motion).",
-                  "important": "File within 30 calendar days of service of the denial (33 days if USCIS mailed the decision). The new facts must show the sibling relationship qualified when the I-130 was filed. Submit any brief or evidence together with the motion."
+                  "important": "File within 30 calendar days of service of the denial (33 days if USCIS mailed the decision). The new facts must show the sibling relationship qualified when the I-130 was filed. Submit any brief or evidence together with the motion. If it succeeds, the petition keeps its original priority date."
                 },
                 {
                   "id": "motion_reconsider",
                   "label": "Motion to Reconsider",
                   "description": "A motion to reconsider asks USCIS to reconsider its decision because it was based on an incorrect application of law or policy to the evidence already in the record. It is filed on Form I-290B (Notice of Appeal or Motion).",
-                  "important": "File within 30 calendar days of service of the denial (33 days if USCIS mailed the decision), with citations to the statutes, regulations, or precedent decisions that support it. Use it for a legal error, not when you simply have new evidence."
+                  "important": "File within 30 calendar days of service of the denial (33 days if USCIS mailed the decision), with citations to the statutes, regulations, or precedent decisions that support it. Use it for a legal error, not when you simply have new evidence. If it succeeds, the petition keeps its original priority date."
                 },
                 {
                   "id": "new_petition",
                   "label": "File a new petition",
                   "description": "Depending on the denial reason, it may sometimes be appropriate to file a new I-130 petition with corrected information or additional evidence. This should be carefully evaluated based on the specific denial reason.",
-                  "important": "Filing a new petition when an appeal or motion is more appropriate may not be the best strategy. Consult an immigration attorney."
+                  "important": "Filing a new petition when an appeal or motion is more appropriate may not be the best strategy. Consult an immigration attorney. A new petition gets a new priority date (the date USCIS receives it), so you lose your place in the F-4 line."
                 }
               ]
             },
@@ -4137,7 +4222,7 @@
             "launchModule": {
               "eyebrow": "USCIS milestone · petition approved",
               "heading": "Your petition has moved past the USCIS stage",
-              "copy": "After USCIS approves the I-130, the approved petition is sent to the National Visa Center. For F-4, NVC holds the case until the priority date is close to current, which usually takes many years. This page helps you save the approval notice and the priority date.",
+              "copy": "After USCIS approves the I-130, the approved petition is sent to the National Visa Center. For F-4, NVC holds the case until the priority date is close to current. Counted from the filing date, the whole F-4 wait is usually more than a decade. This page helps you save the approval notice and the priority date.",
               "badge": "Approved"
             },
             "metrics": [
@@ -4200,7 +4285,7 @@
                 },
                 {
                   "title": "The case waits for the priority date",
-                  "copy": "A visa number is available only when the priority date is earlier than the F4 date in the monthly Visa Bulletin. Rahvana tracks this for you in the next chapter."
+                  "copy": "A visa number is available only when the priority date is earlier than the F4 date in the monthly Visa Bulletin. Compare your priority date with the F4 dates in each month's Visa Bulletin."
                 },
                 {
                   "title": "NVC contacts you when the date is near",
@@ -9140,12 +9225,12 @@
   "inline_guide_data": {
     "doc_citizenship": {
       "title": "Proof of U.S. Citizenship",
-      "sub": "Establishes the petitioner's right to file for an IR-1 spouse",
+      "sub": "Establishes that the petitioner is a U.S. citizen who can file for a brother or sister",
       "sourceType": "internal",
       "sections": [
         {
           "title": "What this is",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">The petitioner, the U.S. citizen spouse, must prove their citizenship to USCIS when filing Form I-130. This is the foundational document of the entire petition.</p>"
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">The petitioner, the U.S. citizen brother or sister, must prove their citizenship to USCIS when filing Form I-130. This is the foundational document of the entire petition.</p>"
         },
         {
           "title": "Accepted documents",
@@ -9158,52 +9243,6 @@
         {
           "title": "Key pitfall",
           "htmlContent": "<div class=\"bg-[#fef8e8] border border-[#f0d98a] rounded-[9px] p-[13px_16px] mt-[14px]\">\n          <p class=\"text-[13px] text-[#8a6200] leading-[1.6] m-0\"><strong class=\"text-[#6b4900] font-semibold\">Avoid this:</strong> Do not submit an expired U.S. passport without also providing another valid proof. An expired passport alone may not be accepted, check the current I-130 filing instructions.</p>\n        </div>"
-        }
-      ]
-    },
-    "doc_relationship": {
-      "title": "Relationship Evidence",
-      "sub": "Proof the marriage is genuine and entered in good faith",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "Why this matters",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">USCIS adjudicators will assess whether the marriage is bona fide, entered in good faith for a genuine life together, not primarily to obtain immigration benefits. Evidence across multiple categories significantly strengthens the case.</p>"
-        },
-        {
-          "title": "Strong evidence categories",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">Gather evidence across as many of these categories as possible:</p>\n        <ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Communication history</strong>, WhatsApp/call logs, screenshots of messages over time, email correspondence showing an ongoing relationship</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Photos together</strong>, wedding photos, casual photos, photos across different dates and locations, family gatherings</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Travel history</strong>, plane tickets, boarding passes, hotel bookings showing in-person visits</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Shared finances</strong>, joint bank account statements, shared bills, financial transfers between spouses</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Shared residence</strong>, lease agreements, utility bills, or mail showing a shared address</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Family evidence</strong>, children together, family photos that show integration into each other's families</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Affidavits</strong>, signed statements from family members or friends who personally know the couple and can attest to the relationship</li>\n        </ul>"
-        },
-        {
-          "title": "For the I-130 stage specifically",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">At the USCIS I-130 filing stage, the petitioner submits the I-130 along with supporting evidence. A strong bona fide marriage package typically includes:</p>\n        <ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">At least 3–5 photos showing the couple together across different occasions</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Evidence of ongoing communication (call logs or chat screenshots with metadata)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Evidence of at least one in-person visit (travel documentation)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Affidavits if direct joint evidence is limited</li>\n        </ul>\n        <div class=\"bg-[#e8f1fb] border border-[#d0e4f7] rounded-[9px] p-[13px_16px] mt-[14px]\">\n          <p class=\"text-[13px] text-[#3a4f63] leading-[1.6] m-0\">There is no single &quot;required&quot; evidence list from USCIS, the goal is to present a convincing overall picture of a genuine relationship. More varied evidence across categories is better than one large category alone.</p>\n        </div>"
-        },
-        {
-          "title": "What to avoid",
-          "htmlContent": "<ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Do not submit hundreds of pages of chat history, curate and organize</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Avoid submitting only one type of evidence (e.g. photos only)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Ensure affidavits are signed, dated, and specific about how the writer knows the couple</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Do not use generic template affidavits, they are easily spotted and carry little weight</li>\n        </ul>"
-        }
-      ]
-    },
-    "doc_prior_marriage": {
-      "title": "Prior Marriage Termination Proof",
-      "sub": "Required if either spouse had a previous marriage",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "When this applies",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">This document is required if either the petitioner or the beneficiary was previously married. USCIS must confirm that every prior marriage ended legally before the current marriage began.</p>\n        <p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">If neither spouse has a prior marriage, this item does not apply to your case.</p>"
-        },
-        {
-          "title": "Accepted termination documents",
-          "htmlContent": "<ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Divorce decree or divorce certificate</strong>, final court order ending the prior marriage</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Annulment order</strong>, court order declaring the marriage void</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Death certificate</strong>, if the prior spouse is deceased</li>\n        </ul>"
-        },
-        {
-          "title": "Pakistan-specific, divorce",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">In Pakistan, divorce proceedings vary by religious law. For Muslims, the process typically involves:</p>\n        <ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Talaq</strong>, the husband's pronouncement, registered with the Union Council, followed by a mandatory 90-day reconciliation period (iddat); Union Council issues a divorce certificate after this period</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Khula</strong>, wife-initiated dissolution through Family Court; court issues the final decree</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\"><strong class=\"font-semibold text-[#1c2b3a]\">Judicial divorce</strong>, through Family Court; court issues the final decree</li>\n        </ul>\n        <div class=\"bg-[#fef8e8] border border-[#f0d98a] rounded-[9px] p-[13px_16px] mt-[14px]\">\n          <p class=\"text-[13px] text-[#8a6200] leading-[1.6] m-0\"><strong class=\"text-[#6b4900] font-semibold\">Important:</strong> For talaq, the divorce is not legally effective in Pakistan until the 90-day reconciliation period expires and the Union Council issues the divorce certificate. Ensure you have the final certificate, not just the initial notice.</p>\n        </div>"
-        },
-        {
-          "title": "Translation requirement",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">All divorce decrees and termination documents in Urdu or other non-English languages must be accompanied by a full certified English translation.</p>"
         }
       ]
     },
@@ -9230,121 +9269,33 @@
         }
       ]
     },
-    "doc_passport_photos": {
-      "title": "Passport Photos",
-      "sub": "Required at consular and visa application stages",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "When these are needed",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">Passport photos are <strong class=\"font-semibold text-[#1c2b3a]\">not required</strong> for the USCIS I-130 petition filing. They are required at later stages:</p>\n        <ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097] mb-[10px]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">The <strong class=\"font-semibold text-[#1c2b3a]\">DS-260 immigrant visa application</strong> (online form submitted to the NVC)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">At the <strong class=\"font-semibold text-[#1c2b3a]\">consular interview</strong>, the U.S. Embassy in Islamabad typically requires passport-size photos</li>\n        </ul>\n        <p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">Gather them closer to those stages rather than now.</p>"
-        },
-        {
-          "title": "U.S. visa photo specifications",
-          "htmlContent": "<ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\">\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">2 × 2 inches (51 × 51 mm)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">White or off-white plain background</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Taken within the last 6 months</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Full front view, neutral expression, eyes open</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">No glasses (as of 2016 U.S. visa photo rules)</li>\n          <li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Head coverings only for religious reasons, and must not obscure the face</li>\n        </ul>\n        <div class=\"bg-[#e8f1fb] border border-[#d0e4f7] rounded-[9px] p-[13px_16px] mt-[14px]\">\n          <p class=\"text-[13px] text-[#3a4f63] leading-[1.6] m-0\">The DS-260 online application accepts a digital photo upload, check the U.S. State Department's photo upload tool and specifications at the time of filing.</p>\n        </div>"
-        }
-      ]
-    },
-    "doc_parent_identity_match": {
-      "title": "Parent Identity & Name-Match Evidence",
-      "sub": "Resolving spelling and name variations for parent beneficiaries",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "What this is",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">USCIS needs to be certain that the parent you're sponsoring is the exact same person named on your birth certificate. Name mismatches across civil documents are common in many countries, especially where naming conventions, honorifics, or transliteration differ from Western formats. In Pakistan, for example, names are frequently written in a different order, or with a title added or dropped.</p>"
-        },
-        {
-          "title": "Common types of discrepancies",
-          "htmlContent": "<ul><li>A different name order (first/last swapped)</li><li>A title or honorific added or dropped</li><li>A different spelling from transliteration</li><li>One document using a father's name, another using a spouse's name</li></ul>"
-        },
-        {
-          "title": "Official Correction",
-          "htmlContent": "<p>If the discrepancy is significant, it's usually best to correct it at the source through your country's civil registry, in Pakistan, this means going to a NADRA office to correct your parent's CNIC/NICOP, using older records like school certificates as proof of the relationship, and then requesting a fresh Family Registration Certificate (FRC) with the correct name.</p>"
-        },
-        {
-          "title": "One-and-the-Same Affidavits",
-          "htmlContent": "<p>For minor spelling differences, most countries accept a sworn affidavit confirming both spellings refer to the same person, instead of a formal correction. In Pakistan, this needs to be signed by a close relative or family friend who knows your family well, and notarized by a registered Notary Public. Requirements can vary by province, so confirm the current process locally before preparing it.</p>"
-        }
-      ]
-    },
-    "doc_father_bona_fide_relationship": {
-      "title": "Bona Fide Father-Child Relationship Evidence",
-      "sub": "Proving financial and emotional ties if parents were unmarried at birth",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "When this is required",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">If you're sponsoring your biological father and your parents weren't legally married when you were born, you'll need to show a genuine father-child relationship existed before you turned 21, regardless of which country you're filing from.</p>"
-        },
-        {
-          "title": "Financial support proof",
-          "htmlContent": "<ul><li><strong>Remittances:</strong> Money transfer receipts showing your father sending money to you or your mother over the years</li><li><strong>School fees:</strong> Admission sheets, school tuition receipts, or report cards bearing the father's signature or name as guardian.</li><li><strong>Medical bills:</strong> Hospital registration sheets, vaccination cards, or prescription records mentioning the father's name as the responsible parent.</li></ul>"
-        },
-        {
-          "title": "Social & Emotional proof",
-          "htmlContent": "<ul><li><strong>Photographs:</strong> Family photographs spanning different ages of the child, showing the father together with the child at birthdays, Eid, school events, or trips.</li><li><strong>Letters/Messages:</strong> Old letters, emails, or chat logs showing communication between father and child.</li><li><strong>Affidavits:</strong> Notarized sworn statements from school teachers, neighbors, or relatives who witnessed the father actively raising and supporting the child.</li></ul>"
-        },
-        {
-          "title": "DNA testing",
-          "htmlContent": "<p>In cases where document proof is weak or questioned, USCIS or the Embassy may suggest DNA testing. Do not obtain DNA testing proactively on your own; wait for an official instruction from the Embassy or USCIS, as they require testing to be conducted through an AABB-accredited lab and follow a strict chain-of-custody protocol.</p>"
-        }
-      ]
-    },
-    "doc_stepparent_prior_marriages": {
-      "title": "Termination of Prior Marriages for Step-Relationship",
-      "sub": "Proving the step-relationship marriage is legally valid",
-      "sourceType": "internal",
-      "sections": [
-        {
-          "title": "What is required",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">For step-relationship petitions, you'll need to show that any earlier marriages of both your biological parent and your stepparent were legally ended before their current marriage. The step-relationship itself must have started before you turned 18. How this is proven depends on which country and legal system the marriage falls under.</p>"
-        },
-        {
-          "title": "Talaq (Divorce)",
-          "htmlContent": "<p>Divorce under the Muslim Family Laws Ordinance, 1961 requires a Divorce Certificate issued by the local Union Council, Cantonment Board, or Municipal Committee. This certificate only comes after a required 90-day notice and arbitration period, so a notice of Talaq alone, or a raw Talaqnama, isn't accepted as proof of legal termination.</p>"
-        },
-        {
-          "title": "Khula / Judicial Dissolution",
-          "htmlContent": "<p>If the wife initiated the divorce through Family Court (Khula), you'll need the certified Court Decree along with confirmation that the Union Council registered the decree and the waiting period was completed.</p>"
-        },
-        {
-          "title": "If a different personal law applies",
-          "htmlContent": "<p>Some marriages fall under a different law entirely, for example, the Christian Divorce Act, 1869 or the Hindu Marriage Act, 2017. In these cases, the divorce is generally granted directly by a Family Court after a case is filed, and it's usually not registered with a Union Council the way a Talaq or Khula is. What you'll need here is the Family Court decree itself, since a Union Council certificate typically won't exist.</p>"
-        },
-        {
-          "title": "Death Certificates",
-          "htmlContent": "<p>If a prior marriage ended in death, provide the civil death certificate from the relevant civil authority. Hospital or cemetery records alone generally aren't sufficient proof, regardless of country.</p>"
-        }
-      ]
-    },
     "doc_adoption_decree": {
       "title": "Final Adoption Decree",
-      "sub": "Legal requirements for adoptive parent petitions",
+      "sub": "When an adoption counts for a sibling petition",
       "sourceType": "internal",
       "sections": [
         {
-          "title": "U.S. Immigration Adoption Rules",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">To qualify as an adoptive parent, the adoption must have taken place before you turned 16 (or 18 if adopting a biological sibling), and your adoptive parent must have had legal custody of you and lived with you for at least two years.</p>"
+          "title": "U.S. immigration adoption rules",
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">An adopted sibling counts only if the adoption was completed before age 16, and the adopted child was in the legal custody of, and lived with, the adoptive parent for at least 2 years.</p>\n<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">A narrow exception allows an adoption before 18 when a birth sibling was adopted before 16 by the same parents.</p>"
         },
         {
-          "title": "When a country doesn't have a legal adoption system",
-          "htmlContent": "<p>Some countries don't have adoption as a legal category at all, instead they use a guardianship or custody arrangement that doesn't fully end the biological parents' rights or make the child a legal heir. U.S. immigration law requires a full, final adoption decree that does both of those things, so a guardianship order from one of these countries, no matter how it's worded, can't be submitted as a final adoption decree.</p><p class=\"mt-[8px]\">Pakistan is a common example: Pakistani courts can only issue a guardianship order under the Guardians and Wards Act, 1890, and this doesn't end a biological parent's legal rights or make the child a legal heir.</p><p class=\"mt-[8px]\"><strong>The orphan petition route (I-600):</strong> In these cases, the orphan petition process is generally the path available instead. To qualify, you generally need to meet the U.S. definition of an \"orphan\", for example, both parents have died, disappeared, or have irrevocably released the child in writing for emigration and adoption. From there, the adoption can happen abroad (with Form I-600 filed) or after arriving in the U.S.</p>"
+          "title": "Pakistan",
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">Pakistani law does not recognize adoption. A guardianship order from a Pakistani family court, or an affidavit or court paper saying a child was adopted in Pakistan, is not an adoption decree for U.S. immigration.</p>"
         },
         {
           "title": "How to comply",
-          "htmlContent": "<p>If your country has a genuine legal adoption process, an immigration attorney can confirm your decree meets U.S. federal adoption criteria. If it doesn't, as in Pakistan, your existing guardianship order isn't wasted; it can still support your case as evidence of who's been caring for you, even though it can't stand in as the adoption decree itself.</p>"
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">If the adoption was completed under the law of a country that has a full legal adoption process, an immigration attorney can confirm that the decree meets the U.S. rules. If the family only has a guardianship order, speak with an attorney before filing on the basis of an adoption.</p>"
         }
       ]
     },
     "doc_adoption_custody_residence": {
       "title": "Legal Custody & Joint Residence Evidence",
-      "sub": "Establishing the 2-year physical and legal custody requirement",
+      "sub": "Showing 2 years of legal custody and living together",
       "sourceType": "internal",
       "sections": [
         {
-          "title": "The Two-Year Rule",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">You need to show your adoptive parent had legal custody of you and lived with you for at least two years before the petition is filed. These two years can happen before, during, or after the final adoption decree, and this requirement is the same regardless of which country you're filing from.</p>"
+          "title": "The two-year rule",
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">Show that the adopted sibling was in the legal custody of the adoptive parent, and lived with that parent, for at least 2 years. The two years can fall before or after the final adoption decree.</p>"
         },
         {
           "title": "Proof of Legal Custody",
@@ -9380,8 +9331,8 @@
       ]
     },
     "doc_secondary_relationship": {
-      "title": "Secondary Parent-Child Relationship Evidence",
-      "sub": "Alternative evidence when a primary birth record is unavailable",
+      "title": "Secondary Sibling Relationship Evidence",
+      "sub": "Alternative evidence when a birth record is unavailable or inconsistent",
       "sourceType": "internal",
       "sections": [
         {
@@ -9394,7 +9345,7 @@
         },
         {
           "title": "Civil and Family Certificates",
-          "htmlContent": "<p>NGovernment-issued family registration documents showing your parent-child relationship are accepted as supporting evidence, in Pakistan, this includes NADRA Family Registration Certificates (FRC) or B-Forms.</p>"
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">When a birth registration certificate is not available, the State Department's Pakistan page lists the NADRA Child Registration Certificate (CRC, or B-Form) and the Family Registration Certificate (FRC) as alternatives. An FRC that lists both siblings under the same parents is especially useful. It only shows family members who are registered with NADRA.</p>"
         },
         {
           "title": "Religious and Local Records",
@@ -9421,18 +9372,53 @@
         }
       ]
     },
-    "doc_parent_marriage_history": {
-      "title": "Parent's Marriage & Prior-Marriage Records",
-      "sub": "Documenting the beneficiary's marital history",
+    "doc_legitimation": {
+      "title": "Legitimation or Father-Child Relationship Evidence",
+      "sub": "When the sibling link runs through the father and a sibling was born to unmarried parents",
       "sourceType": "internal",
       "sections": [
         {
-          "title": "Why this is needed",
-          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px]\">At the NVC and consular stages, your parent needs to document their full marriage history, proving their marriage to your other parent (if applicable) and proving any earlier marriages were legally ended. Required documents vary by country and by the specific law that governed the marriage.</p>"
+          "title": "When this is required",
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">If you and your sibling share a father and either of you was born to parents who were not married to each other, show one of these for that sibling:</p>\n<ul class=\"pl-[20px] mt-[6px] list-disc marker:text-[#6b8097]\"><li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Legitimation before age 18, for example the parents marrying each other later</li><li class=\"text-[14px] text-[#3a4f63] leading-[1.65] mb-[6px] last:mb-0\">Or a genuine father-child relationship while that sibling was unmarried and under 21</li></ul>\n<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">Records made at the time carry the most weight.</p>"
         },
         {
-          "title": "Required documents",
-          "htmlContent": "<ul><li><strong>Nikah Nama:</strong> The traditional Islamic marriage contract. It Must be fully translated and certified.</li><li><strong>NADRA Marriage Registration Certificate (MRC):</strong> The official bilingual certificate issued by the local Union Council/NADRA registrar. Highly recommended to submit both the Nikah Nama and the MRC to avoid RFEs.</li><li><strong>Divorce Certificates:</strong> Union Council-issued final divorce certificates or court decrees.</li><li><strong>Death Certificates:</strong> Union Council/NADRA-issued death certificates for former spouses.</li></ul>"
+          "title": "Financial support proof",
+          "htmlContent": "<ul><li><strong>Remittances:</strong> Money transfer receipts showing your father sending money to the child or the child's mother over the years</li><li><strong>School fees:</strong> Admission sheets, school tuition receipts, or report cards bearing the father's signature or name as guardian.</li><li><strong>Medical bills:</strong> Hospital registration sheets, vaccination cards, or prescription records mentioning the father's name as the responsible parent.</li></ul>"
+        },
+        {
+          "title": "Social & Emotional proof",
+          "htmlContent": "<ul><li><strong>Photographs:</strong> Family photographs spanning different ages of the child, showing the father together with the child at birthdays, Eid, school events, or trips.</li><li><strong>Letters/Messages:</strong> Old letters, emails, or chat logs showing communication between father and child.</li><li><strong>Affidavits:</strong> Notarized sworn statements from school teachers, neighbors, or relatives who witnessed the father actively raising and supporting the child.</li></ul>"
+        },
+        {
+          "title": "DNA testing",
+          "htmlContent": "<p>In cases where document proof is weak or questioned, USCIS or the Embassy may suggest DNA testing. Do not obtain DNA testing proactively on your own; wait for an official instruction from the Embassy or USCIS, as they require testing to be conducted through an AABB-accredited lab and follow a strict chain-of-custody protocol.</p>"
+        }
+      ]
+    },
+    "doc_parents_prior_marriages": {
+      "title": "Termination of the Parents' Earlier Marriages",
+      "sub": "Showing each earlier marriage ended before the next one",
+      "sourceType": "internal",
+      "sections": [
+        {
+          "title": "What is required",
+          "htmlContent": "<p class=\"text-[14px] text-[#3a4f63] leading-[1.7] mb-[10px] last:mb-0\">For half-siblings who share a father, and for step-siblings, show that any earlier marriage of the parents legally ended before the later marriage. How this is proven depends on the law the marriage falls under. If a parent was married to two people at the same time, get legal review before filing.</p>"
+        },
+        {
+          "title": "Talaq (Divorce)",
+          "htmlContent": "<p>Divorce under the Muslim Family Laws Ordinance, 1961 requires a Divorce Certificate issued by the local Union Council, Cantonment Board, or Municipal Committee. This certificate only comes after a required 90-day notice and arbitration period, so a notice of Talaq alone, or a raw Talaqnama, isn't accepted as proof of legal termination.</p>"
+        },
+        {
+          "title": "Khula / Judicial Dissolution",
+          "htmlContent": "<p>If the wife initiated the divorce through Family Court (Khula), you'll need the certified Court Decree along with confirmation that the Union Council registered the decree and the waiting period was completed.</p>"
+        },
+        {
+          "title": "If a different personal law applies",
+          "htmlContent": "<p>Some marriages fall under a different law entirely, for example, the Christian Divorce Act, 1869 or the Hindu Marriage Act, 2017. In these cases, the divorce is generally granted directly by a Family Court after a case is filed, and it's usually not registered with a Union Council the way a Talaq or Khula is. What you'll need here is the Family Court decree itself, since a Union Council certificate typically won't exist.</p>"
+        },
+        {
+          "title": "Death Certificates",
+          "htmlContent": "<p>If a prior marriage ended in death, provide the civil death certificate from the relevant civil authority. Hospital or cemetery records alone generally aren't sufficient proof, regardless of country.</p>"
         }
       ]
     }
