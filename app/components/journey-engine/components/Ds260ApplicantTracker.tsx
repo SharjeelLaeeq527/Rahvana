@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, FileCheck } from "lucide-react";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
-import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
+import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
 
 export interface Ds260ConfirmationRecord {
   confirmationNumber?: string;
@@ -21,10 +21,8 @@ interface Ds260ApplicantTrackerProps {
     setApplicantStepStatus?: (
       stepKey: string,
       applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: RoadmapStepV3,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
   };
   applicant: JourneyApplicant;
   visibleApplicants: JourneyApplicant[];
@@ -51,7 +49,8 @@ export const Ds260ApplicantTracker: React.FC<Ds260ApplicantTrackerProps> = ({
     [md.applicants]
   );
 
-  const savedConf = (applicantsObj[applicant.id]?.ds260Confirmation ||
+  const savedConf = (md.ds260Confirmation ||
+    applicantsObj[applicant.id]?.ds260Confirmation ||
     {}) as Ds260ConfirmationRecord;
 
   const [confirmationNumber, setConfirmationNumber] = useState(
@@ -63,26 +62,27 @@ export const Ds260ApplicantTracker: React.FC<Ds260ApplicantTrackerProps> = ({
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const rec = (applicantsObj[applicant.id]?.ds260Confirmation ||
+    const rec = (md.ds260Confirmation ||
+      applicantsObj[applicant.id]?.ds260Confirmation ||
       {}) as Ds260ConfirmationRecord;
     setConfirmationNumber(rec.confirmationNumber || "");
     setSubmittedDate(rec.submittedDate || "");
     setAssistedBy(rec.assistedBy || "");
     setSavedMsg(null);
-  }, [applicant.id, applicantsObj]);
+  }, [applicant.id, md.ds260Confirmation, applicantsObj]);
 
   const currentSubStatus =
     applicant.status === "joining_later" ||
-    state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "joining_later"
+    state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "joining_later"
       ? "joining_later"
-      : state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "done"
+      : state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "done"
         ? "done"
         : "todo";
 
   const nextApplicant = useMemo(() => {
     const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
     if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.stepMetadata?.[stepKey]?.applicants || {};
+    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
     const remaining = visibleApplicants.find(
       (a, i) =>
         i !== idx &&
@@ -91,36 +91,32 @@ export const Ds260ApplicantTracker: React.FC<Ds260ApplicantTrackerProps> = ({
         stepMeta[a.id]?.status !== "done"
     );
     return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.stepMetadata, stepKey]);
+  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
 
   const handleSave = async (markDone: boolean) => {
     if (guard && !guard()) return;
     setSaving(true);
     setSavedMsg(null);
     try {
-      const nextApplicantsMeta = {
-        ...applicantsObj,
-        [applicant.id]: {
-          ...(applicantsObj[applicant.id] || {}),
-          ds260Confirmation: {
-            confirmationNumber: confirmationNumber.trim().toUpperCase() || undefined,
-            submittedDate: submittedDate || undefined,
-            assistedBy: assistedBy.trim() || undefined,
-            updatedAt: new Date().toISOString(),
-          },
-        },
+      const confirmationPayload = {
+        confirmationNumber: confirmationNumber.trim().toUpperCase() || undefined,
+        submittedDate: submittedDate || undefined,
+        assistedBy: assistedBy.trim() || undefined,
+        updatedAt: new Date().toISOString(),
       };
 
-      await actions.updateMetadata({ applicants: nextApplicantsMeta });
+      await actions.updateMetadata({
+        ds260Confirmation: confirmationPayload,
+        ...(confirmationPayload.confirmationNumber
+          ? { ds260ConfirmationNumber: confirmationPayload.confirmationNumber }
+          : {}),
+        ...(confirmationPayload.submittedDate
+          ? { ds260SubmittedAt: confirmationPayload.submittedDate }
+          : {}),
+      });
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(
-          stepKey,
-          applicant.id,
-          "done",
-          currentStep,
-          visibleApplicants
-        );
+        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
       }
 
       setSavedMsg(
@@ -141,9 +137,7 @@ export const Ds260ApplicantTracker: React.FC<Ds260ApplicantTrackerProps> = ({
       await actions.setApplicantStepStatus(
         stepKey,
         applicant.id,
-        currentSubStatus === "joining_later" ? "todo" : "joining_later",
-        currentStep,
-        visibleApplicants
+        currentSubStatus === "joining_later" ? "todo" : "joining_later"
       );
       setSavedMsg(
         currentSubStatus === "joining_later"

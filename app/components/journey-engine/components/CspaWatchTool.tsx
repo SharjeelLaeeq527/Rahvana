@@ -6,7 +6,7 @@ import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import { calculateF4Cspa, type F4CspaInput, type F4CspaStatus } from "@/lib/tools/cspa/f4Cspa";
 import { formatAge, formatDate } from "@/lib/tools/cspa/ageOut";
-import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
+import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
 
 export interface F4CspaWatchRecord {
   input: F4CspaInput;
@@ -28,10 +28,8 @@ interface CspaWatchToolProps {
     setApplicantStepStatus?: (
       stepKey: string,
       applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: RoadmapStepV3,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
   };
   applicant: JourneyApplicant;
   visibleApplicants: JourneyApplicant[];
@@ -95,7 +93,8 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     [md.applicants]
   );
 
-  const savedRecord = applicantsObj[applicant.id]?.cspaWatch as F4CspaWatchRecord | undefined;
+  const savedRecord = (md.cspaWatch ||
+    applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
 
   const defaultPriorityDate = String(
     md.priorityDate || md.uscis_priority_date || approvalDetails?.priorityDate || md.priority_date || ""
@@ -105,7 +104,7 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
   const [dob, setDob] = useState(savedRecord?.input?.dateOfBirth || applicant.dateOfBirth || "");
   const [maritalStatus, setMaritalStatus] = useState<F4CspaInput["maritalStatus"]>(
     savedRecord?.input?.maritalStatus ||
-      (applicant.maritalStatus === "married" ? "married" : "never_married")
+      (applicant.isMarried ? "married" : "never_married")
   );
   const [priorityDate, setPriorityDate] = useState(
     savedRecord?.input?.priorityDate || defaultPriorityDate
@@ -123,18 +122,19 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const rec = applicantsObj[applicant.id]?.cspaWatch as F4CspaWatchRecord | undefined;
+    const rec = (md.cspaWatch ||
+      applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
     setDob(rec?.input?.dateOfBirth || applicant.dateOfBirth || "");
     setMaritalStatus(
       rec?.input?.maritalStatus ||
-        (applicant.maritalStatus === "married" ? "married" : "never_married")
+        (applicant.isMarried ? "married" : "never_married")
     );
     setPriorityDate(rec?.input?.priorityDate || defaultPriorityDate);
     setI130ApprovalDate(rec?.input?.i130ApprovalDate || defaultApprovalDate);
     setVisaAvailableDate(rec?.input?.visaAvailableDate || "");
     setSoughtToAcquireDate(rec?.input?.soughtToAcquireDate || "");
     setSavedMsg(null);
-  }, [applicant.id, applicant.dateOfBirth, applicant.maritalStatus, applicantsObj, defaultPriorityDate, defaultApprovalDate]);
+  }, [applicant.id, applicant.dateOfBirth, applicant.isMarried, md.cspaWatch, applicantsObj, defaultPriorityDate, defaultApprovalDate]);
 
   const result = useMemo(
     () =>
@@ -152,7 +152,7 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
   const nextChild = useMemo(() => {
     const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
     if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.stepMetadata?.[stepKey]?.applicants || {};
+    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
     const remaining = visibleApplicants.find(
       (a, i) =>
         i !== idx &&
@@ -161,7 +161,7 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
         stepMeta[a.id]?.status !== "done"
     );
     return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.stepMetadata, stepKey]);
+  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
 
   const handleSave = async (markDone: boolean) => {
     if (guard && !guard()) return;
@@ -183,24 +183,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
         updatedAt: new Date().toISOString(),
       };
 
-      const nextApplicantsMeta = {
-        ...applicantsObj,
-        [applicant.id]: {
-          ...(applicantsObj[applicant.id] || {}),
-          cspaWatch: record,
-        },
-      };
-
-      await actions.updateMetadata({ applicants: nextApplicantsMeta });
+      await actions.updateMetadata({ cspaWatch: record });
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(
-          stepKey,
-          applicant.id,
-          "done",
-          currentStep,
-          visibleApplicants
-        );
+        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
       }
 
       setSavedMsg(

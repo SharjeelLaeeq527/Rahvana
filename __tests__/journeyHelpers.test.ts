@@ -82,11 +82,11 @@ describe("journeyHelpers - F-4 per-applicant visibility and progress", () => {
   };
 
   const applicants: JourneyApplicant[] = [
-    { id: "principal", relation: "Principal", fullName: "Ahmed", dateOfBirth: yearsAgo(38), status: "active" },
-    { id: "drv-spouse", relation: "Spouse", fullName: "Sara", dateOfBirth: yearsAgo(34), status: "active" },
-    { id: "drv-teen", relation: "Child", fullName: "Zain", dateOfBirth: yearsAgo(18), status: "active" },
-    { id: "drv-kid", relation: "Child", fullName: "Ali", dateOfBirth: yearsAgo(10), status: "joining_later" },
-    { id: "drv-removed", relation: "Child", fullName: "Omar", dateOfBirth: yearsAgo(22), status: "removed" },
+    { id: "principal", relation: "Principal", fullName: "Ahmed", dateOfBirth: yearsAgo(38), status: "active", removed: false },
+    { id: "drv-spouse", relation: "Spouse", fullName: "Sara", dateOfBirth: yearsAgo(34), status: "active", removed: false },
+    { id: "drv-teen", relation: "Child", fullName: "Zain", dateOfBirth: yearsAgo(18), status: "active", removed: false },
+    { id: "drv-kid", relation: "Child", fullName: "Ali", dateOfBirth: yearsAgo(10), status: "joining_later", removed: false },
+    { id: "drv-removed", relation: "Child", fullName: "Omar", dateOfBirth: yearsAgo(22), status: "removed", removed: true },
   ];
 
   const baseStep = {
@@ -135,9 +135,10 @@ describe("journeyHelpers - F-4 per-applicant visibility and progress", () => {
     expect(progress).toEqual({
       done: 3,
       counted: 3,
+      todo: 0,
       joiningLater: 1,
-      totalVisible: 4,
       isComplete: true,
+      pct: 100,
     });
   });
 });

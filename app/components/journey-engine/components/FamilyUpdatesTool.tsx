@@ -17,7 +17,7 @@ import {
   validateAndNormalizeDerivatives,
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
-import type { ApplicantStatus, JourneyApplicant } from "@/types/applicant";
+import type { JourneyApplicant, JourneyApplicantStatus } from "@/types/applicant";
 
 interface FamilyUpdatesToolProps {
   tool: {
@@ -27,6 +27,7 @@ interface FamilyUpdatesToolProps {
   state: WizardState;
   actions: {
     updateMetadata: (data: Record<string, unknown>) => void | Promise<void>;
+    refreshProgress?: () => Promise<void>;
   };
   guard?: () => boolean;
 }
@@ -73,7 +74,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const [newRelation, setNewRelation] = useState<"Spouse" | "Child">("Spouse");
   const [newName, setNewName] = useState("");
   const [newDob, setNewDob] = useState("");
-  const [newStatus, setNewStatus] = useState<ApplicantStatus>("active");
+  const [newStatus, setNewStatus] = useState<JourneyApplicantStatus>("active");
   const [contactConfirmed, setContactConfirmed] = useState<boolean>(
     Boolean(savedCheckpoint?.contactConfirmed)
   );
@@ -128,7 +129,9 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const handleSoftRemove = (id: string, reason: string) => {
     setSavedBanner(false);
     setDerivatives((prev) =>
-      prev.map((d) => (d.id === id ? { ...d, status: "removed", notes: reason } : d))
+      prev.map((d) =>
+        d.id === id ? { ...d, status: "removed", removed: true, statusReason: reason } : d
+      )
     );
   };
 
@@ -163,6 +166,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       let finalDerivatives = check.derivatives;
       let finalFlags = check.flags;
       let finalWarnings = check.warnings;
+      let savedViaServerRoute = false;
 
       if (candidateCtx?.saveDerivatives && candidateCtx?.activeCandidate?.id) {
         const result = await candidateCtx.saveDerivatives(
@@ -173,20 +177,24 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         finalDerivatives = result.derivatives;
         finalFlags = result.flags;
         finalWarnings = result.warnings;
+        savedViaServerRoute = true;
       }
 
       await actions.updateMetadata({
-        f4Derivatives: finalDerivatives,
-        has_derivative_spouse: finalFlags.has_derivative_spouse,
-        has_derivative_children: finalFlags.has_derivative_children,
-        derivative_count: finalFlags.derivative_count,
-        has_applicant_age_16_plus: finalFlags.has_applicant_age_16_plus,
+        ...(savedViaServerRoute
+          ? {}
+          : {
+              f4Derivatives: finalDerivatives,
+            }),
         f4FamilyUpdates: {
           contactConfirmed,
           updatedAt: new Date().toISOString(),
           derivativeCount: finalFlags.derivative_count,
         },
       });
+      if (savedViaServerRoute && actions.refreshProgress) {
+        await actions.refreshProgress();
+      }
 
       setDerivatives(finalDerivatives);
       setWarnings(finalWarnings);
@@ -409,7 +417,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                   className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-slate-600"
                 >
                   <span>
-                    {person.fullName} ({person.relation}) - {person.notes || "Removed"}
+                    {person.fullName} ({person.relation}) - {person.statusReason || "Removed"}
                   </span>
                   <button
                     type="button"

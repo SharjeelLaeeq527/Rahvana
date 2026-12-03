@@ -137,12 +137,18 @@ const step_2_f4_wait_docs: StepChecker = ({ state }) => {
   const md = (state.metadata || {}) as Record<string, unknown>;
   const applicantsMeta =
     md.applicants && typeof md.applicants === "object"
-      ? (md.applicants as Record<string, { waitDocs?: { passportStatus?: string; passportExpiryDate?: string } }>)
+      ? (md.applicants as Record<
+          string,
+          {
+            waitDocsStatus?: { passportStatus?: string; passportExpiryDate?: string };
+            waitDocs?: { passportStatus?: string; passportExpiryDate?: string };
+          }
+        >)
       : {};
 
   let anyRecorded = false;
   for (const [appId, entry] of Object.entries(applicantsMeta)) {
-    const wd = entry?.waitDocs;
+    const wd = entry?.waitDocsStatus || entry?.waitDocs;
     if (!wd) continue;
     anyRecorded = true;
     if (wd.passportStatus === "expired") {

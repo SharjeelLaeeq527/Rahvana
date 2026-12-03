@@ -30,10 +30,10 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
 
   it("falls back cleanly to metadata.f4Derivatives when CandidateContext has only principal", () => {
     const fallbackDerivatives: JourneyApplicant[] = [
-      { id: "drv-1", relation: "Spouse", fullName: "Sara", status: "active" },
+      { id: "drv-1", relation: "Spouse", fullName: "Sara", status: "active", removed: false },
     ];
     const resolved = resolveApplicantsList(
-      [{ id: "principal", relation: "Principal", fullName: "Ahmed", status: "active" }],
+      [{ id: "principal", relation: "Principal", fullName: "Ahmed", status: "active", removed: false }],
       { f4Derivatives: fallbackDerivatives }
     );
     expect(resolved.map((a) => a.id)).toEqual(["principal", "drv-1"]);
@@ -41,8 +41,8 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
 
   it("completes parent only when all counted applicants are done and reopens if a person is added", () => {
     const initialApplicants: JourneyApplicant[] = [
-      { id: "principal", relation: "Principal", fullName: "Ahmed", status: "active" },
-      { id: "drv-spouse", relation: "Spouse", fullName: "Sara", status: "active" },
+      { id: "principal", relation: "Principal", fullName: "Ahmed", status: "active", removed: false },
+      { id: "drv-spouse", relation: "Spouse", fullName: "Sara", status: "active", removed: false },
     ];
 
     const stepMeta = {
@@ -57,7 +57,7 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
     // Adding a new active child reopens completion until they are also marked done or joining later
     const withNewChild: JourneyApplicant[] = [
       ...initialApplicants,
-      { id: "drv-baby", relation: "Child", fullName: "Zain", status: "active" },
+      { id: "drv-baby", relation: "Child", fullName: "Zain", status: "active", removed: false },
     ];
     const reopened = getStepApplicantProgress(step, stepMeta, withNewChild);
     expect(reopened.done).toBe(2);
@@ -173,6 +173,7 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       fullName: "Young Child",
       dateOfBirth: "2015-05-01",
       status: "active",
+      removed: false,
     };
     const spouse: JourneyApplicant = {
       id: "spouse-1",
@@ -180,6 +181,7 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       fullName: "Spouse One",
       dateOfBirth: "1988-02-01",
       status: "active",
+      removed: false,
     };
 
     const childReqIds =
@@ -210,6 +212,7 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
               fullName: "Spouse One",
               dateOfBirth: "1988-02-01",
               status: "active",
+              removed: false,
             },
           ],
           applicants: {

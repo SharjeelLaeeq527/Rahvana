@@ -4,10 +4,7 @@ import React, { useMemo, useState } from "react";
 import { AlertTriangle, ArrowRight, CheckCircle2, FileCheck2, ShieldAlert } from "lucide-react";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
-import type {
-  ApplicantStepStatusValue,
-  JourneyApplicant,
-} from "@/types/applicant";
+import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
 
 export interface WaitDocsApplicantRecord {
   passportStatus?: "valid" | "expiring_soon" | "expired" | "needs_passport";
@@ -29,10 +26,8 @@ interface WaitDocsValidityToolProps {
     setApplicantStepStatus?: (
       stepKey: string,
       applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: RoadmapStepV3,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
   };
   applicant: JourneyApplicant;
   visibleApplicants: JourneyApplicant[];
@@ -68,7 +63,11 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
         : {},
     [md.applicants]
   );
-  const savedWaitDocs = (applicantsObj[applicant.id]?.waitDocs || {}) as WaitDocsApplicantRecord;
+  const savedWaitDocs = (md.waitDocsStatus ||
+    md.waitDocs ||
+    applicantsObj[applicant.id]?.waitDocsStatus ||
+    applicantsObj[applicant.id]?.waitDocs ||
+    {}) as WaitDocsApplicantRecord;
 
   const [passportStatus, setPassportStatus] = useState<
     NonNullable<WaitDocsApplicantRecord["passportStatus"]>
@@ -87,13 +86,17 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
 
   // Keep form synced when switching between applicants
   React.useEffect(() => {
-    const nextMeta = (applicantsObj[applicant.id]?.waitDocs || {}) as WaitDocsApplicantRecord;
+    const nextMeta = (md.waitDocsStatus ||
+      md.waitDocs ||
+      applicantsObj[applicant.id]?.waitDocsStatus ||
+      applicantsObj[applicant.id]?.waitDocs ||
+      {}) as WaitDocsApplicantRecord;
     setPassportStatus(nextMeta.passportStatus || "valid");
     setPassportExpiryDate(nextMeta.passportExpiryDate || "");
     setCnicOrBFormStatus(nextMeta.cnicOrBFormStatus || "valid");
     setBirthCertVerified(Boolean(nextMeta.birthCertVerified));
     setSavedMsg(null);
-  }, [applicant.id, applicantsObj]);
+  }, [applicant.id, md.waitDocsStatus, md.waitDocs, applicantsObj]);
 
   const monthsLeft = useMemo(
     () => getMonthsUntilExpiry(passportExpiryDate),
@@ -103,7 +106,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
   const nextApplicant = useMemo(() => {
     const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
     if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.stepMetadata?.[stepKey]?.applicants || {};
+    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
     const remaining = visibleApplicants.find(
       (a, i) =>
         i !== idx &&
@@ -112,13 +115,13 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
         stepMeta[a.id]?.status !== "done"
     );
     return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.stepMetadata, stepKey]);
+  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
 
   const currentSubStatus =
     applicant.status === "joining_later" ||
-    state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "joining_later"
+    state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "joining_later"
       ? "joining_later"
-      : state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "done"
+      : state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "done"
         ? "done"
         : "todo";
 
@@ -127,30 +130,18 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
     setSaving(true);
     setSavedMsg(null);
     try {
-      const nextApplicantsMeta = {
-        ...applicantsObj,
-        [applicant.id]: {
-          ...(applicantsObj[applicant.id] || {}),
-          waitDocs: {
-            passportStatus,
-            passportExpiryDate: passportExpiryDate || undefined,
-            cnicOrBFormStatus,
-            birthCertVerified,
-            updatedAt: new Date().toISOString(),
-          },
+      await actions.updateMetadata({
+        waitDocsStatus: {
+          passportStatus,
+          passportExpiryDate: passportExpiryDate || undefined,
+          cnicOrBFormStatus,
+          birthCertVerified,
+          updatedAt: new Date().toISOString(),
         },
-      };
-
-      await actions.updateMetadata({ applicants: nextApplicantsMeta });
+      });
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(
-          stepKey,
-          applicant.id,
-          "done",
-          currentStep,
-          visibleApplicants
-        );
+        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
       }
 
       setSavedMsg(
@@ -171,9 +162,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
       await actions.setApplicantStepStatus(
         stepKey,
         applicant.id,
-        currentSubStatus === "joining_later" ? "todo" : "joining_later",
-        currentStep,
-        visibleApplicants
+        currentSubStatus === "joining_later" ? "todo" : "joining_later"
       );
       setSavedMsg(
         currentSubStatus === "joining_later"

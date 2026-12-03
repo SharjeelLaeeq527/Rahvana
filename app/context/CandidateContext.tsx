@@ -27,7 +27,6 @@ import { useAuth } from "@/app/context/AuthContext";
 import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
 import type { JourneyApplicant } from "@/types/applicant";
 import {
-  buildApplicantsForCandidate,
   type DerivativeCaseFlags,
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
@@ -43,7 +42,6 @@ import {
   slotPool,
 } from "@/lib/candidate/candidateKeys";
 import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
-import type { JourneyApplicant } from "@/types/applicant";
 import { useToast } from "@/app/components/shared/ToastProvider";
 
 const ACTIVE_CANDIDATE_STORAGE_KEY = "rahvana_active_candidate_id";
@@ -645,11 +643,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
   );
   const activeJourneyKey = useMemo(
     () => getJourneyKeyForCandidate(activeCandidate),
-    [activeCandidate]
-  );
-
-  const activeApplicants = useMemo(
-    () => buildApplicantsForCandidate(activeCandidate),
     [activeCandidate]
   );
 

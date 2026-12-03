@@ -4,8 +4,8 @@ import React, { useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, FileCheck2 } from "lucide-react";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
-import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
-import { computeAgeYears } from "@/app/components/journey-engine/journeyHelpers";
+import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
+import { calculateUtcAge } from "@/app/components/journey-engine/journeyHelpers";
 
 interface CivilDocsApplicantTrackerProps {
   currentStep: RoadmapStepV3;
@@ -14,10 +14,8 @@ interface CivilDocsApplicantTrackerProps {
     setApplicantStepStatus?: (
       stepKey: string,
       applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: RoadmapStepV3,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
   };
   applicant: JourneyApplicant;
   visibleApplicants: JourneyApplicant[];
@@ -42,20 +40,20 @@ export const CivilDocsApplicantTracker: React.FC<CivilDocsApplicantTrackerProps>
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
   const applicantName = applicant.fullName || applicant.relation;
-  const ageYears = computeAgeYears(applicant.dateOfBirth);
+  const ageYears = calculateUtcAge(applicant.dateOfBirth);
 
   const currentSubStatus =
     applicant.status === "joining_later" ||
-    state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "joining_later"
+    state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "joining_later"
       ? "joining_later"
-      : state.stepMetadata?.[stepKey]?.applicants?.[applicant.id]?.status === "done"
+      : state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "done"
         ? "done"
         : "todo";
 
   const nextApplicant = useMemo(() => {
     const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
     if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.stepMetadata?.[stepKey]?.applicants || {};
+    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
     const remaining = visibleApplicants.find(
       (a, i) =>
         i !== idx &&
@@ -64,7 +62,7 @@ export const CivilDocsApplicantTracker: React.FC<CivilDocsApplicantTrackerProps>
         stepMeta[a.id]?.status !== "done"
     );
     return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.stepMetadata, stepKey]);
+  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
 
   const roleHint = useMemo(() => {
     if (applicant.relation === "Principal") {
@@ -79,18 +77,12 @@ export const CivilDocsApplicantTracker: React.FC<CivilDocsApplicantTrackerProps>
     return "Required for unmarried derivative child under 21 (Police Certificate applies at age 16+).";
   }, [applicant.relation, ageYears]);
 
-  const handleSetSubStatus = async (status: ApplicantStepStatusValue) => {
+  const handleSetSubStatus = async (status: ApplicantStepStatus) => {
     if (guard && !guard()) return;
     if (!actions.setApplicantStepStatus) return;
     setUpdatingStatus(true);
     try {
-      await actions.setApplicantStepStatus(
-        stepKey,
-        applicant.id,
-        status,
-        currentStep,
-        visibleApplicants
-      );
+      await actions.setApplicantStepStatus(stepKey, applicant.id, status);
     } finally {
       setUpdatingStatus(false);
     }

@@ -121,6 +121,7 @@ describe("F-4 derivatives roster validation", () => {
           relation: "Spouse",
           fullName: "Sara Khan",
           status: "active",
+          removed: false,
         },
       ],
     });

@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import type { CandidateProfile } from "@/types/candidate";
-import type { ApplicantRelation, ApplicantStatus, JourneyApplicant } from "@/types/applicant";
+import type { ApplicantRelation, JourneyApplicant, JourneyApplicantStatus } from "@/types/applicant";
 
 export interface DerivativeInput {
   id?: string;
@@ -8,7 +8,8 @@ export interface DerivativeInput {
   fullName: string;
   dateOfBirth?: string;
   formsFilledBy?: string;
-  status?: ApplicantStatus;
+  status?: JourneyApplicantStatus;
+  isMarried?: boolean;
   maritalStatus?: string;
   notes?: string;
 }
@@ -28,7 +29,7 @@ export interface DerivativeValidationResult {
   flags: DerivativeCaseFlags;
 }
 
-const VALID_STATUSES: ReadonlySet<ApplicantStatus> = new Set([
+const VALID_STATUSES: ReadonlySet<JourneyApplicantStatus> = new Set([
   "active",
   "joining_later",
   "removed",
@@ -76,7 +77,7 @@ export function validateAndNormalizeDerivatives(
   for (let i = 0; i < inputs.length; i++) {
     const item = inputs[i];
     const relation: ApplicantRelation = item.relation === "Spouse" ? "Spouse" : "Child";
-    const status: ApplicantStatus =
+    const status: JourneyApplicantStatus =
       item.status && VALID_STATUSES.has(item.status) ? item.status : "active";
     const fullName = typeof item.fullName === "string" ? item.fullName.trim().slice(0, 200) : "";
     const dateOfBirth =
@@ -104,7 +105,7 @@ export function validateAndNormalizeDerivatives(
         activeSpouseCount++;
       }
 
-      if (relation === "Child" && maritalStatus === "married") {
+      if (relation === "Child" && (item.isMarried === true || maritalStatus === "married")) {
         errors.push(
           `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative if married. Marriage permanently disqualifies a derivative child; mark them as removed.`
         );
@@ -121,14 +122,15 @@ export function validateAndNormalizeDerivatives(
     }
 
     normalized.push({
+      removed: status === "removed",
       id: makeDerivativeId(item.id),
       relation,
       fullName: fullName || (relation === "Spouse" ? "Spouse" : "Child"),
       ...(dateOfBirth ? { dateOfBirth } : {}),
+      ...(item.isMarried !== undefined ? { isMarried: item.isMarried } : maritalStatus === "married" ? { isMarried: true } : {}),
       ...(formsFilledBy ? { formsFilledBy } : {}),
       status,
-      ...(maritalStatus ? { maritalStatus } : {}),
-      ...(notes ? { notes } : {}),
+      ...(notes ? { statusReason: notes } : {}),
     });
   }
 
@@ -172,6 +174,7 @@ export function buildApplicantsForCandidate(
   fallbackDerivatives?: ReadonlyArray<JourneyApplicant>
 ): JourneyApplicant[] {
   const principal: JourneyApplicant = {
+    removed: false,
     id: "principal",
     relation: "Principal",
     fullName: candidate?.fullName || candidate?.label || "Principal Sibling",
