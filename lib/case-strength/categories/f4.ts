@@ -419,6 +419,36 @@ const step_2_4: StepChecker = ({ state, uploadedDocuments, eligibilityAnswers, s
   return checks;
 };
 
+const step_2_5: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_5
+    ? [...COMMON_STEP_CHECKERS.step_2_5(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const result = md.sponsorshipResult as
+    | { householdSize?: number; isEligible?: boolean }
+    | undefined;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const minExpectedHousehold = 1 + Math.max(1, activeImmigrants);
+
+  if (result && typeof result.householdSize === "number" && result.householdSize < minExpectedHousehold) {
+    checks.push({
+      level: "warning",
+      title: `Household size (${result.householdSize}) may omit accompanying F-4 family members`,
+      hint: `Count the petitioner plus ${activeImmigrants} active accompanying intending immigrant(s) (minimum household size ${minExpectedHousehold}). Derivatives joining later are excluded until they immigrate.`,
+    });
+  } else if (!result && activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Count all ${activeImmigrants} accompanying applicants in Form I-864`,
+      hint: "Form I-864EZ cannot be used when the sibling is accompanied by a spouse or children; use Form I-864 and include them in Part 5 household size.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -440,6 +470,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_2,
   step_2_3,
   step_2_4,
+  step_2_5,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

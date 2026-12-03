@@ -252,4 +252,42 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       }
     }
   });
+
+  it("warns in F4 step_2_5 checker when sponsorship householdSize undercounts accompanying derivatives", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_5;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+            {
+              id: "drv-child",
+              relation: "Child",
+              fullName: "Ali",
+              status: "active",
+              removed: false,
+            },
+          ],
+          sponsorshipResult: {
+            householdSize: 2,
+            isEligible: true,
+          },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => c.level === "warning" && /may omit accompanying F-4 family members/i.test(c.title))
+    ).toBe(true);
+  });
 });

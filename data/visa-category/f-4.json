@@ -6063,53 +6063,53 @@
         {
           "step_key": "step_2_5",
           "financial_requirements": {
-            "disclaimer": "Affidavit of Support thresholds are set by the annual HHS Poverty Guidelines and Form I-864 instructions. Figures below are the rule structure, not a specific year's dollar amounts.",
+            "disclaimer": "Affidavit of Support thresholds are set by the annual HHS Poverty Guidelines and Form I-864 instructions. Figures below summarize the legal rule structure rather than a single year's dollar table.",
             "minimum_income_percent": 125,
             "guidance": [
-              "For an IR-5 parent case, the sponsor generally must demonstrate income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
-              "The active-duty military 100% exception does not apply when sponsoring a parent.",
-              "Household size includes the sponsor, qualifying dependents, the parent beneficiary, certain previously sponsored immigrants, and any other persons required by Form I-864 instructions.",
-              "The petitioner must submit Form I-864 even if a joint sponsor is used.",
-              "Each additional joint sponsor submits a separate Form I-864."
+              "For an F-4 sibling case, the U.S. citizen sponsor must demonstrate household income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
+              "The 100% active-duty military exception applies only to petitions for a spouse or minor child; it does not apply to an F-4 sibling petition, and qualifying asset shortfalls use a 5x multiplier.",
+              "Household size counts the sponsor, qualifying dependents, the principal sibling beneficiary, every accompanying active spouse or unmarried child immigrating now, certain previously sponsored immigrants, and any household member whose income is included.",
+              "Derivatives marked as following to join later are excluded from household size until they apply to immigrate; if accompanying derivatives are included, Form I-864EZ cannot be used (file Form I-864).",
+              "The petitioner must submit a signed Form I-864 even when using a joint sponsor, and each joint sponsor submits a separate Form I-864."
             ],
-            "source_basis": "Form I-864 instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a."
+            "source_basis": "Form I-864 & I-864EZ instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a.2."
           },
           "step_number": 9,
           "step_name": "Affidavit of Support",
-          "step_short_description": "Determine and prepare sponsorship",
-          "step_description": "First determine the sponsorship setup using Rahvana's calculator, then the correct affidavit forms are generated for your case.",
+          "step_short_description": "Calculate income & prepare Form I-864",
+          "step_description": "Determine whether the U.S. citizen sibling meets the 125% HHS Poverty Guideline for the full household (including any accompanying spouse and children) using Rahvana's calculator, then prepare the required Form I-864 package.",
           "step_type": "tool",
-          "who": "Petitioner",
+          "who": "U.S. Citizen Petitioner (with Joint Sponsor / Household Member if needed)",
           "where": "Sponsorship Calculator",
-          "estimated_duration_days": 2,
+          "estimated_duration_days": 3,
           "is_required": true,
           "display_order": 9,
           "actions": [
-            "Check petitioner qualification",
-            "Evaluate joint sponsor need",
-            "Generate Form I-864 and any applicable I-864A or joint sponsor I-864 forms",
-            "Review supporting financials"
+            "Include the principal sibling and all accompanying active derivatives in household size",
+            "Check petitioner qualification against the 125% poverty guideline",
+            "Evaluate household member (I-864A) or joint sponsor (I-864) need if income falls short",
+            "Generate Form I-864 (not I-864EZ if derivatives accompany) and review supporting financials"
           ],
           "tool_data": {
             "id": "step_2_5",
             "type": "sponsorship_calculator",
             "title": "Complete Affidavit of Support",
-            "subtitle": "Determine and prepare the required sponsorship forms.",
+            "subtitle": "Calculate F-4 household income requirements and generate your I-864 forms.",
             "launch_module": {
               "label": "Affidavit Support Calculator",
               "title": "Determine your sponsorship setup first",
               "icon": "calculator",
               "features": [
-                "Check whether the petitioner qualifies alone",
-                "See if household member income is needed",
-                "See if joint sponsor support is needed",
-                "Generate Form I-864, I-864A, and joint sponsor forms required for the IR-5 case"
+                "Count the principal sibling plus all accompanying spouse and children",
+                "Check whether the petitioner qualifies alone at 125% FPL",
+                "See if household member (I-864A) or joint sponsor (I-864) support is needed",
+                "Generate Form I-864, I-864A, and joint sponsor forms required for your F-4 case"
               ],
               "buttonText": "Start Sponsorship Calculator"
             },
             "guide_card": {
-              "title": "Step-by-Step Affidavit of Support Guide",
-              "subtitle": "Walk through paying sponsorship fees, submitting financial documents, and uploading supporting evidence to CEAC."
+              "title": "Step-by-Step F-4 Affidavit of Support Guide",
+              "subtitle": "Walk through the $120 AOS fee, Form I-864 household sizing for siblings and derivatives, and CEAC financial uploads."
             },
             "tutorial_steps": [
               {
@@ -6123,7 +6123,7 @@
                 "ss_desc": "$120 required payment",
                 "ss_highlight": null,
                 "caption": "AOS fee is separate from the Immigrant Visa fee, both must be paid before document submission.",
-                "note": null,
+                "note": "In an F-4 sibling case, a single $120 AOS fee covers the principal sibling and accompanying derivatives processed under the same NVC case.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step5/01-pay-aos-fees.png"
@@ -6150,7 +6150,7 @@
                 "label": "Step 3 of 8, Start AOS and financial document submission",
                 "heading": "Begin the Affidavit of Support document submission",
                 "screenTitle": "Begin the Affidavit of Support document submission",
-                "instruction": "Once the AOS fee is paid, navigate to the Affidavit of Support section in CEAC. This is where you will upload the completed I-864 or I-864EZ form and all supporting financial documents for the petitioner and any joint sponsors or household members.",
+                "instruction": "Once the AOS fee is paid, navigate to the Affidavit of Support section in CEAC. This is where you will upload the completed Form I-864 (Form I-864EZ cannot be used if derivatives are accompanying) and supporting financial documents for the petitioner and any joint sponsors or household members.",
                 "url": "ceac.state.gov",
                 "ss_label": "AOS Submission",
                 "ss_headline": "Start Financial Documents",
@@ -6249,7 +6249,21 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific decisions."
+            "citations": [
+              {
+                "label": "INA 213A (Requirements for Sponsor's Affidavit of Support)",
+                "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1183a&num=0&edition=prelim"
+              },
+              {
+                "label": "8 CFR 213a.2 (Use of Affidavit of Support & Household Size)",
+                "url": "https://www.ecfr.gov/current/title-8/section-213a.2"
+              },
+              {
+                "label": "USCIS Form I-864P HHS Poverty Guidelines",
+                "url": "https://www.uscis.gov/i-864p"
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific sponsorship decisions."
           },
           "url": "/affidavit-support/i-864",
           "relevantTools": [
@@ -6263,7 +6277,12 @@
               "href": "/signature-image-processing",
               "type": "tool"
             }
-          ]
+          ],
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_4"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_6",
