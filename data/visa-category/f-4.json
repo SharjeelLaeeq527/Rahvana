@@ -1208,7 +1208,9 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": ["step_1_2"],
+          "dependencies": [
+            "step_1_2"
+          ],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1464,7 +1466,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 4,
@@ -1505,7 +1509,9 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1583,7 +1589,9 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": ["step_1_5"],
+          "dependencies": [
+            "step_1_5"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1805,7 +1813,9 @@
           "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": ["step_1_6"],
+          "dependencies": [
+            "step_1_6"
+          ],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1937,7 +1947,13 @@
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
               "max_file_size_mb": 12,
-              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
+              "accepted_formats": [
+                "PDF",
+                "JPG",
+                "JPEG",
+                "TIF",
+                "TIFF"
+              ],
               "guidance": [
                 "Each individual file must be 12 MB or smaller (USCIS portal limit)",
                 "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
@@ -1963,7 +1979,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as submission",
-          "dependencies": ["step_1_7"],
+          "dependencies": [
+            "step_1_7"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2122,7 +2140,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": ["step_1_8"],
+          "dependencies": [
+            "step_1_8"
+          ],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2309,7 +2329,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_3"],
+          "dependencies": [
+            "step_1_3"
+          ],
           "is_required": true,
           "display_order": 10,
           "action_data": {
@@ -2440,7 +2462,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_10"],
+          "dependencies": [
+            "step_1_10"
+          ],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2592,7 +2616,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_11"],
+          "dependencies": [
+            "step_1_11"
+          ],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2750,7 +2776,9 @@
           "who": "Petitioner",
           "where": "uscis.gov/mailing-addresses",
           "timeline": "1-2 hours",
-          "dependencies": ["step_1_12"],
+          "dependencies": [
+            "step_1_12"
+          ],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2862,7 +2890,10 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "1-2 days after receipt",
-          "dependencies": ["step_1_9", "step_1_13"],
+          "dependencies": [
+            "step_1_9",
+            "step_1_13"
+          ],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3059,7 +3090,9 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "Ongoing after registration",
-          "dependencies": ["step_1_15"],
+          "dependencies": [
+            "step_1_15"
+          ],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3200,13 +3233,19 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Log visits, upload new photos, and keep a clean timeline of the relationship as it continues.",
-                "buttons": ["Add note", "Mark planned"]
+                "buttons": [
+                  "Add note",
+                  "Mark planned"
+                ]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": ["Save reminder", "Open notes"]
+                "buttons": [
+                  "Save reminder",
+                  "Open notes"
+                ]
               }
             ],
             "community": [
@@ -3230,7 +3269,11 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
+                "pills": [
+                  "Receipt number required",
+                  "Last action shown",
+                  "Official USCIS tool"
+                ],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3241,7 +3284,12 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
+                "pills": [
+                  "Received",
+                  "Actively reviewed",
+                  "RFE",
+                  "Approved"
+                ],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3252,7 +3300,11 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": ["Prep checklist", "Coming next", "Useful right now"],
+                "pills": [
+                  "Prep checklist",
+                  "Coming next",
+                  "Useful right now"
+                ],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3263,7 +3315,11 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
+                "pills": [
+                  "Conditional branches",
+                  "Next step unlocks",
+                  "Action clarity"
+                ],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3289,7 +3345,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": ["step_1_16"],
+          "dependencies": [
+            "step_1_16"
+          ],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3420,7 +3478,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 19,
           "guide_data": {
@@ -3597,7 +3657,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3665,7 +3727,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3733,7 +3797,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3840,7 +3906,13 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
+          "dependencies": [
+            "step_1_19",
+            "step_1_20",
+            "step_1_21",
+            "step_1_22",
+            "step_1_25"
+          ],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3906,7 +3978,9 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / EOIR",
           "timeline": "Varies — deadlines apply",
-          "dependencies": ["step_1_23"],
+          "dependencies": [
+            "step_1_23"
+          ],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -4019,7 +4093,9 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": ["step_1_18"],
+          "dependencies": [
+            "step_1_18"
+          ],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -4292,7 +4368,10 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": ["Save a digital copy", "Keep the original safe"],
+                "pills": [
+                  "Save a digital copy",
+                  "Keep the original safe"
+                ],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4304,7 +4383,11 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": ["Approval date", "Receipt number", "Priority date if shown"],
+                "pills": [
+                  "Approval date",
+                  "Receipt number",
+                  "Priority date if shown"
+                ],
                 "note": "For IR-5, save the priority date as a record, but do not treat it like the main wait-list driver."
               },
               {
@@ -4318,7 +4401,11 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": ["Civil documents", "Financial prep", "Contact details"],
+                "pills": [
+                  "Civil documents",
+                  "Financial prep",
+                  "Contact details"
+                ],
                 "note": "Use live NVC timeframes for timing context instead of assuming one fixed waiting window."
               }
             ],
@@ -4346,7 +4433,10 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": ["step_1_16", "step_1_18"]
+          "dependencies": [
+            "step_1_16",
+            "step_1_18"
+          ]
         }
       ]
     },
@@ -4368,7 +4458,9 @@
           "who": "Petitioner and principal sibling",
           "where": "travel.state.gov Visa Bulletin",
           "applicant_scope": "case",
-          "dependencies": ["step_1_17"],
+          "dependencies": [
+            "step_1_17"
+          ],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4429,7 +4521,9 @@
           "who": "Petitioner and principal sibling",
           "where": "Rahvana Roster / NVC Public Inquiry Form",
           "applicant_scope": "case",
-          "dependencies": ["step_2_f4_pd_wait"],
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4506,9 +4600,14 @@
           "where": "Passport Office / NADRA / Union Council",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": ["active", "joining_later"]
+            "status": [
+              "active",
+              "joining_later"
+            ]
           },
-          "dependencies": ["step_2_f4_pd_wait"],
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4567,10 +4666,17 @@
           "where": "Rahvana F-4 CSPA Watch",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "relation": ["Child"],
-            "status": ["active", "joining_later"]
+            "relation": [
+              "Child"
+            ],
+            "status": [
+              "active",
+              "joining_later"
+            ]
           },
-          "dependencies": ["step_2_f4_pd_wait"],
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
           "visible_when": {
             "has_derivative_children": true
           },
@@ -4632,7 +4738,9 @@
           "who": "Petitioner",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
-          "dependencies": ["step_2_f4_pd_wait"],
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -4771,7 +4879,9 @@
           "who": "Petitioner",
           "where": "CEAC Portal",
           "applicant_scope": "case",
-          "dependencies": ["step_2_1"],
+          "dependencies": [
+            "step_2_1"
+          ],
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
@@ -4793,7 +4903,7 @@
               "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
             },
             {
-              "text": "Department of State – NVC Fee Payment FAQs",
+              "text": "Department of State - NVC Fee Payment FAQs",
               "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-3-pay-fees/nvc-fee-payment-faqs.html"
             }
           ],
@@ -4982,9 +5092,14 @@
           "where": "CEAC Portal",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": ["active", "joining_later"]
+            "status": [
+              "active",
+              "joining_later"
+            ]
           },
-          "dependencies": ["step_2_2"],
+          "dependencies": [
+            "step_2_2"
+          ],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -5176,27 +5291,38 @@
           "step_key": "step_2_4",
           "step_number": 8,
           "step_name": "Prepare Civil Documents",
-          "step_short_description": "Gather required parent records",
-          "step_description": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
+          "step_short_description": "Gather sibling, spouse, and child civil records",
+          "step_description": "Prepare and scan required civil documents for the principal sibling beneficiary and each accompanying spouse or unmarried child under 21, including birth and marriage records proving common parentage with the U.S. citizen petitioner.",
           "step_type": "tool",
-          "who": "Parent beneficiary, with petitioner support",
-          "where": "Document gathering",
-          "estimated_duration_days": 10,
+          "who": "Each immigrating applicant (with petitioner birth and parent records)",
+          "where": "Document gathering / Vault",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
+          "dependencies": [
+            "step_2_3"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 14,
           "is_required": true,
           "display_order": 8,
           "actions": [
-            "Scan each document in color as a separate file",
+            "Review the required civil documents for each accompanying family member",
+            "Scan each document in color as a separate PDF or JPEG file",
             "Include every page and any stamped or written reverse side",
-            "Prepare certified English translations where required",
-            "Verify all names, dates, seals, and relationship details",
-            "Keep each file at or below the current CEAC size limit",
-            "Name files clearly and retain originals for the interview"
+            "Attach certified English translations with translator certifications where needed",
+            "Keep each file at or below the 4 MB CEAC upload limit",
+            "Keep original civil records organized per applicant for the consular interview"
           ],
           "tool_data": {
-            "id": "step_2_4",
+            "id": "civil-documents-prep",
             "type": "doc_list",
-            "title": "Prepare Civil Documents",
-            "subtitle": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
+            "title": "F-4 Civil Documents Checklist",
+            "subtitle": "Prepare scanned copies and certified translations per applicant for CEAC submission",
             "doc_list": {
               "groups": [
                 {
@@ -5207,96 +5333,145 @@
                     {
                       "id": "passport",
                       "icon": "passport",
-                      "title": "Parent Beneficiary Passport Biographic Page",
-                      "sub": "Current passport page showing the parent's photo, name, date of birth, and passport details",
-                      "tags": ["bene", "govt"],
+                      "title": "Beneficiary Passport Biographic Page",
+                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (at least 6 months validity recommended)",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
                           "t": "Requirement",
-                          "c": "<p>Upload a clear color scan of the biographic page from the parent beneficiary's current passport. The passport information should match the DS-260 and the civil records submitted to NVC.</p>"
+                          "c": "<p>Upload a clear color scan of the biographic page from this applicant's current passport. Name spelling, date of birth, and place of birth should match the applicant's DS-260 and civil records.</p>"
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>The parent will need an unexpired passport for the immigrant visa interview and travel. If the passport will expire soon, consider renewing it before the interview stage.</p>"
+                          "c": "<p>Each immigrating family member needs an unexpired passport valid for at least 6 months beyond intended U.S. entry at the time of interview and visa issuance.</p>"
                         },
                         {
                           "t": "Consistency",
-                          "c": "<div class=\"note-box\"><p>Check the spelling of the parent's name, date of birth, place of birth, and passport number before uploading. Explain and document any discrepancy.</p></div>"
+                          "c": "<div class=\"note-box\"><p>Double-check passport numbers and name spellings against the submitted DS-260 before uploading civil records.</p></div>"
                         }
                       ]
                     },
                     {
-                      "id": "parent-birth",
+                      "id": "applicant-birth",
                       "icon": "birth",
-                      "title": "Parent Beneficiary Birth Certificate",
-                      "sub": "The parent's official civil birth record",
-                      "tags": ["bene", "govt"],
-                      "external_href": "/guides/birth-certificate-guide",
+                      "title": "Applicant Birth Certificate",
+                      "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "What to provide",
-                          "c": "<p>Provide the birth certificate issued by the competent civil authority. For Pakistan, this may be issued through a Union Council, Cantonment Board, Municipal Corporation, CDA where applicable, or another authority recognized in the Department of State reciprocity schedule.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Every immigrant visa applicant (the principal sibling, accompanying spouse, and each unmarried derivative child) must upload their own official birth certificate issued by the Union Council, Municipality, or NADRA civil authority.</p>"
                         },
                         {
-                          "t": "Pakistan alternatives",
-                          "c": "<p>If the standard birth registration certificate is unavailable, follow the Pakistan reciprocity instructions regarding accepted alternate or secondary records. Do not substitute an informal family document without explaining why the primary record is unavailable.</p>"
+                          "t": "F-4 Sibling Proof",
+                          "c": "<p>For the principal sibling beneficiary, the birth certificate must list at least one parent in common with the U.S. citizen petitioner's birth certificate.</p>"
                         },
                         {
-                          "t": "Consistency",
-                          "c": "<div class=\"note-box\"><p>The parent's name, date of birth, place of birth, and parents' names should be consistent with the passport, DS-260, and the petitioner's relationship evidence.</p></div>"
+                          "t": "Delayed Registration or Secondary Proof",
+                          "c": "<div class=\"note-box\"><p>If the birth was registered late or a primary civil record is unavailable, consult the Pakistan reciprocity schedule at travel.state.gov and gather official unavailability letters plus early school, hospital, or NADRA Family Registration Certificate (FRC) records.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "petitioner-birth",
-                      "icon": "relationship",
+                      "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
-                      "sub": "Core IR-5 relationship record identifying the parent beneficiary",
-                      "tags": ["pet", "govt"],
-                      "external_href": "/guides/birth-certificate-guide",
+                      "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
+                      "tags": [
+                        "pet",
+                        "govt"
+                      ],
+                      "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "Why this is required",
-                          "c": "<p>For an IR-5 parent case, the petitioner's birth certificate is the central record showing the qualifying parent-child relationship. NVC instructions specifically identify the petitioner's original or certified birth certificate for IR-5 cases.</p>"
+                          "t": "Why It Is Required for F-4",
+                          "c": "<p>Even though NVC focuses on beneficiary civil records, F-4 sibling eligibility requires proving that the U.S. citizen petitioner and the principal sibling beneficiary share at least one common parent.</p>"
                         },
                         {
-                          "t": "What to verify",
-                          "c": "<p>Confirm that the parent beneficiary is correctly named and that names, dates, and spellings are consistent with the approved I-130 petition and the parent's current identity documents.</p>"
+                          "t": "Consistency Check",
+                          "c": "<div class=\"note-box\"><p>Confirm the shared parent's name spelling matches between the petitioner's birth certificate and the principal sibling's birth certificate. Explain any variations with official name-change or identity records.</p></div>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "spouse-marriage",
+                      "icon": "marriage",
+                      "title": "Nikah Nama and NADRA Marriage Registration Certificate",
+                      "sub": "Official proof of valid marriage between the principal sibling beneficiary and accompanying spouse",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "external_href": "/guides/nikah-nama-guide",
+                      "status": "not-started",
+                      "required": true,
+                      "applicant_relations": [
+                        "Spouse"
+                      ],
+                      "sections": [
+                        {
+                          "t": "Requirement for Derivative Spouse",
+                          "c": "<p>An accompanying spouse qualifies for an F-4 derivative visa based on a legally valid marriage to the principal sibling beneficiary existing before the principal's admission or adjustment.</p>"
                         },
                         {
-                          "t": "Interview readiness",
-                          "c": "<div class=\"info-box\"><p>Keep the original or a certified copy ready for the consular interview, even if a scan is uploaded to CEAC.</p></div>"
+                          "t": "Pakistan Documents",
+                          "c": "<div class=\"note-box\"><p>In Pakistan, include both the original signed Urdu Nikah Nama (with certified English translation) and the computer-printed NADRA Marriage Registration Certificate (MRC).</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "police",
                       "icon": "police",
-                      "title": "Police Certificate",
-                      "sub": "Pakistan Character Certificate and any other required police certificates for the parent",
-                      "tags": ["bene", "govt"],
-                      "external_href": "/guides/police-verification-guide",
+                      "title": "Police Certificate (Ages 16+ Only)",
+                      "sub": "Required for applicants aged 16 or older who lived 6+ months in another country or 12+ months in nationality country",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "external_href": "/guides/police-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "Who needs this",
-                          "c": "<p>The parent beneficiary generally needs police certificates under the Department of State's age and residence rules, including certificates from Pakistan and other countries where required.</p>"
+                          "t": "Age 16+ Rule (9 FAM 504.4-4)",
+                          "c": "<p>Police certificates are required only for applicants aged 16 and older: for countries of nationality or current residence if lived there 6 months or more since turning 16 (and 12 months or more for any other country since age 16).</p>"
                         },
                         {
-                          "t": "Pakistan document",
-                          "c": "<p>For Pakistan, the relevant record is commonly called a Police Character Certificate or Character Certificate. Obtain it from the competent police authority according to the current Pakistan reciprocity instructions.</p>"
-                        },
-                        {
-                          "t": "Validity",
-                          "c": "<div class=\"note-box\"><p>Police-certificate validity rules can affect interview readiness. If the certificate becomes too old or the applicant continues residing in the issuing country, an updated certificate may be required.</p></div>"
+                          "t": "Pakistan Reciprocity Note",
+                          "c": "<div class=\"note-box\"><p>Check the U.S. Department of State Pakistan Reciprocity Schedule before uploading. While Pakistani Police Character Certificates are commonly obtained locally, follow current NVC and U.S. Embassy Islamabad guidance for Pakistan-based residence periods versus third-country residence periods.</p></div>"
                         }
                       ]
                     }
@@ -5308,148 +5483,145 @@
                   "badge": "cond",
                   "items": [
                     {
-                      "id": "parent-marriage",
+                      "id": "parents-marriage",
                       "icon": "marriage",
-                      "title": "Parent Beneficiary Marriage Certificate",
-                      "sub": "Official civil proof of the parent's current or relevant marriage",
-                      "tags": ["bene", "govt"],
+                      "title": "Parents' Marriage Certificate (Half-Sibling / Father Link)",
+                      "sub": "Required when siblings share only a father (half-siblings), showing father's marriages to each mother",
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Prepare the parent's marriage record when CEAC requests it based on the parent's marital history, or when the marriage is relevant to the approved parent-child relationship.</p>"
-                        },
-                        {
-                          "t": "Pakistan-specific",
-                          "c": "<p>For a Muslim marriage registered in Pakistan, retain the Nikah Nama and the official Marriage Registration Certificate issued through the competent local authority.</p>"
-                        },
-                        {
-                          "t": "Relationship relevance",
-                          "c": "<div class=\"note-box\"><p>In some petitions for a father or stepparent, the marriage record is also part of the evidence establishing the qualifying relationship. Ensure it matches what was submitted to USCIS.</p></div>"
+                          "t": "Half-Sibling Requirement (8 CFR 204.2)",
+                          "c": "<p>If the U.S. citizen petitioner and principal beneficiary share the same father but have different mothers, provide marriage certificates (and any prior marriage terminations) showing the father's legal marriages to both mothers or legitimation under applicable law before age 18.</p>"
                         }
                       ]
                     },
                     {
                       "id": "prior-marriage",
-                      "icon": "prior-marriage",
+                      "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
-                      "sub": "Required if the parent beneficiary had a prior marriage that legally ended",
-                      "tags": ["bene", "govt"],
+                      "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "external_href": "/guides/divorce-certificate",
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Accepted documents",
-                          "c": "<ul><li>Final divorce decree or divorce registration certificate</li><li>Annulment order</li><li>Death certificate of the former spouse</li></ul>"
+                          "t": "Who Needs This",
+                          "c": "<p>Required if this applicant was previously married. For a derivative spouse, prior marriages of both the principal sibling and the spouse must be shown as legally terminated before their current marriage. For a derivative child, any prior marriage must be terminated so they legally qualify as unmarried.</p>"
                         },
                         {
-                          "t": "Pakistan-specific",
-                          "c": "<p>For a Pakistani Muslim divorce, provide the final record issued after completion of the legally required process. A notice of talaq alone may not establish that the divorce became legally effective.</p>"
-                        },
-                        {
-                          "t": "Consistency",
-                          "c": "<p>The marital-history dates must match the DS-260 and any records previously submitted to USCIS.</p>"
+                          "t": "Pakistan Requirement",
+                          "c": "<div class=\"note-box\"><p>Include the Union Council Divorce Registration / Effectiveness Certificate alongside any Family Court decree or Talaq documentation.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "death-cert",
-                      "icon": "death-cert",
+                      "icon": "death",
                       "title": "Death Certificate of Former Spouse",
-                      "sub": "Only if the parent's prior marriage ended by death",
-                      "tags": ["bene", "govt"],
+                      "sub": "Required if a prior marriage of this applicant ended through death of a spouse",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide a civil death certificate when the parent beneficiary reports that a prior spouse died.</p>"
-                        },
-                        {
-                          "t": "Translation",
-                          "c": "<p>Include a complete English translation where required by NVC or the interviewing post.</p>"
+                          "t": "Requirement",
+                          "c": "<p>If any prior marriage ended due to the death of a former spouse, upload the official civil death certificate issued by the Union Council, Cantonment Board, or NADRA with a certified English translation if not in English.</p>"
                         }
                       ]
                     },
                     {
-                      "id": "father-relationship",
-                      "icon": "relationship",
-                      "title": "Father-Child Relationship Evidence",
-                      "sub": "Additional proof for certain biological-father cases",
-                      "tags": ["both", "govt"],
+                      "id": "child-custody",
+                      "icon": "legal",
+                      "title": "Custody Order and Non-Accompanying Parent Consent",
+                      "sub": "Court custody order or notarized written consent if a minor derivative child immigrates with one parent",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>This may be relevant when the parent beneficiary is the petitioner's biological father and the petitioner's parents were not legally married at the petitioner's birth or the relationship required legitimation or bona fide relationship evidence.</p>"
-                        },
-                        {
-                          "t": "Examples",
-                          "c": "<ul><li>Parents' marriage or legitimation records</li><li>Financial-support records</li><li>School or medical records showing the father's involvement</li><li>Correspondence, photographs, and co-residence evidence</li></ul>"
-                        },
-                        {
-                          "t": "Interview readiness",
-                          "c": "<div class=\"info-box\"><p>Even if USCIS approved the I-130, keep the original relationship evidence available for the consular interview.</p></div>"
+                          "t": "Minor Child Travel Consent",
+                          "c": "<p>When an unmarried minor derivative child is immigrating with only one parent (for example, after divorce or separation), the consular officer may verify sole legal custody or written, notarized consent from the non-accompanying parent.</p>"
                         }
                       ]
                     },
                     {
-                      "id": "stepparent-records",
-                      "icon": "marriage",
-                      "title": "Stepparent Relationship Records",
-                      "sub": "Marriage and prior-marriage records establishing a qualifying step-relationship",
-                      "tags": ["both", "govt"],
+                      "id": "stepchild-adoption",
+                      "icon": "legal",
+                      "title": "Stepparent Marriage or Adoption Records",
+                      "sub": "Marriage before age 18 (stepchild) or final adoption before age 16 (before 18 with sibling exception) plus 2-year custody",
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>For an IR-5 stepparent case, retain the marriage certificate showing that the marriage creating the step-relationship occurred before the petitioner turned 18.</p>"
+                          "t": "Step-Sibling or Derivative Stepchild",
+                          "c": "<p>To qualify as a stepchild or step-sibling under U.S. immigration law, the marriage creating the step-relationship must have occurred before the child turned 18.</p>"
                         },
                         {
-                          "t": "Additional records",
-                          "c": "<p>Include proof that any earlier marriages of the biological parent or stepparent legally ended before the qualifying marriage.</p>"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "adoption-records",
-                      "icon": "adoption",
-                      "title": "Adoption, Legal Custody, and Joint Residence Records",
-                      "sub": "Required in a qualifying adoptive-parent case",
-                      "tags": ["both", "govt"],
-                      "status": "not-started",
-                      "required": false,
-                      "sections": [
-                        {
-                          "t": "What to include",
-                          "c": "<ul><li>Final adoption decree</li><li>Legal custody orders</li><li>Evidence of the required joint residence</li><li>Any supporting civil records used in the approved I-130 petition</li></ul>"
-                        },
-                        {
-                          "t": "Pakistan warning",
-                          "c": "<div class=\"note-box\"><p>Pakistan generally recognizes guardianship rather than adoption in the same sense used by U.S. immigration law. A guardianship order alone may not establish a qualifying adoptive-parent relationship.</p></div>"
+                          "t": "Adoption Note (Pakistan)",
+                          "c": "<div class=\"note-box\"><p>Under INA 101(b)(1)(E), a qualifying adoption generally requires a full and final adoption before age 16 (or before age 18 for a natural sibling) plus 2 years of legal custody and joint residence. Guardianship under Pakistan's Guardians and Wards Act alone is not equivalent to full adoption; seek qualified legal advice if relying on adoption or guardianship.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "namechange",
-                      "icon": "name-change",
+                      "icon": "identity",
                       "title": "Name Change or Identity Discrepancy Documents",
-                      "sub": "Legal or supporting proof for different names, spellings, dates, or identities",
-                      "tags": ["both", "govt"],
+                      "sub": "Official proof linking differing spellings, maiden names, or dates across birth, CNIC, and passport records",
+                      "tags": [
+                        "both",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide documentation if the parent or petitioner's name differs across the passport, birth records, marriage records, I-130 petition, or DS-260.</p>"
-                        },
-                        {
-                          "t": "Examples",
-                          "c": "<ul><li>Court-issued name-change order</li><li>Marriage certificate showing a surname change</li><li>Corrected civil record</li><li>Old passports, CNIC/NICOP, FRC, or other identity-linking records</li></ul>"
+                          "t": "Requirement",
+                          "c": "<p>Provide court orders, gazette notifications, marriage records, or NADRA correction records for any name change or spelling variation between the applicant's birth certificate, CNIC, passport, and DS-260.</p>"
                         }
                       ]
                     },
@@ -5457,18 +5629,23 @@
                       "id": "court-prison",
                       "icon": "court",
                       "title": "Court and Prison Records",
-                      "sub": "Required if the parent was arrested, charged, convicted, or imprisoned",
-                      "tags": ["bene", "govt"],
+                      "sub": "Certified records of any arrest, charge, conviction, or sentencing anywhere",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide certified records for every relevant arrest, charge, conviction, sentence, or court disposition, even where the case was later dismissed or expunged, subject to the applicable instructions.</p>"
-                        },
-                        {
-                          "t": "Pakistan-specific",
-                          "c": "<p>Follow the Pakistan reciprocity schedule regarding the availability and correct issuing authority for court and prison records.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Applicants who have ever been arrested, charged, or convicted must upload certified court and prison disposition records, even if charges were dismissed, expunged, or occurred long ago.</p>"
                         }
                       ]
                     },
@@ -5476,68 +5653,69 @@
                       "id": "military",
                       "icon": "military",
                       "title": "Military or Service Records",
-                      "sub": "Required if the parent served in the military or armed forces",
-                      "tags": ["bene", "govt"],
+                      "sub": "Official service, discharge, or retirement records if the applicant served in armed forces",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide the available military, discharge, retirement, or service-separation record when the parent reports military service.</p>"
-                        },
-                        {
-                          "t": "Availability",
-                          "c": "<p>Use the Pakistan reciprocity schedule to determine which military records are available and acceptable.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Upload certified military discharge or service records if this applicant served in the armed forces of any country.</p>"
                         }
                       ]
                     },
                     {
                       "id": "translations",
-                      "icon": "translations",
+                      "icon": "translation",
                       "title": "Certified English Translations",
-                      "sub": "Required for documents that must be translated under NVC or post instructions",
-                      "tags": ["both", "3p"],
+                      "sub": "Complete English translation and signed translator competence statement for any non-English record",
+                      "tags": [
+                        "both",
+                        "3p"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Requirement",
-                          "c": "<p>Prepare a complete English translation for each document that requires translation under NVC or U.S. Embassy Islamabad instructions.</p>"
-                        },
-                        {
-                          "t": "What certified means",
-                          "c": "<p>The translator should certify that the translation is complete and accurate and that the translator is competent to translate from the source language into English.</p>"
-                        },
-                        {
-                          "t": "Upload pairing",
-                          "c": "<p>Keep the original and translation clearly paired. Follow CEAC's current upload instructions for combining or separately uploading the files.</p>"
-                        },
-                        {
-                          "t": "Watch out for",
-                          "c": "<div class=\"note-box\"><p>Do not submit a summary or partial translation. Translate all text, stamps, handwritten entries, and annotations that form part of the record.</p></div>"
+                          "t": "Translation Standard",
+                          "c": "<p>Every document not in English (such as an Urdu Nikah Nama or Urdu birth record) must include a full word-for-word English translation accompanied by a signed statement from the translator certifying accuracy and competence to translate.</p>"
                         }
                       ]
                     },
                     {
                       "id": "missing",
-                      "icon": "help",
+                      "icon": "missing",
                       "title": "Missing Document / Record Unavailability Evidence",
-                      "sub": "When a required civil record genuinely cannot be obtained",
-                      "tags": ["both", "3p"],
+                      "sub": "Official non-availability letter plus secondary evidence when a primary civil record cannot be obtained",
+                      "tags": [
+                        "both",
+                        "3p"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "What to provide",
-                          "c": "<ul><li>Evidence or a statement from the issuing authority regarding unavailability, where obtainable</li><li>Credible secondary evidence supporting the missing fact</li><li>A concise explanation identifying the missing record and efforts made to obtain it</li></ul>"
-                        },
-                        {
-                          "t": "Pakistan examples",
-                          "c": "<p>Depending on the missing fact and the reciprocity guidance, secondary evidence may include FRC, CRC/B-Form, school records, medical records, vaccination records, older identity documents, or affidavits.</p>"
-                        },
-                        {
-                          "t": "Caution",
-                          "c": "<div class=\"note-box\"><p>Do not select 'not available' merely because the document is inconvenient to obtain. NVC may reject the submission if the reciprocity schedule shows that the record is available.</p></div>"
+                          "t": "When Primary Records Are Unavailable",
+                          "c": "<p>Follow travel.state.gov reciprocity rules: obtain a written statement of unavailability from the issuing civil authority and pair it with secondary records such as school certificates, hospital records, census entries, or NADRA Family Registration Certificates.</p>"
                         }
                       ]
                     }
@@ -5550,77 +5728,87 @@
                   "items": [
                     {
                       "id": "relationship-backup",
-                      "icon": "folder",
-                      "title": "IR-5 Relationship Evidence Backup Set",
-                      "sub": "Originals and supporting evidence proving the qualifying parent-child relationship",
-                      "tags": ["both"],
+                      "icon": "relationship",
+                      "title": "Sibling and Family Relationship Backup Set",
+                      "sub": "NADRA Family Registration Certificate (FRC), old B-Forms, and family records linking siblings and derivatives",
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "Why keep this ready",
-                          "c": "<p>The petitioner's birth certificate is essential, but relationship-specific cases may require additional evidence at interview. Keep the evidence used for the approved I-130 organized and available.</p>"
-                        },
-                        {
-                          "t": "What to include",
-                          "c": "<ul><li>Petitioner's birth certificate</li><li>Parents' marriage or legitimation records</li><li>Father-child relationship evidence, where applicable</li><li>Stepparent marriage and prior-marriage records</li><li>Adoption, custody, and joint-residence records</li><li>Name-discrepancy evidence</li></ul>"
+                          "t": "Strengthen Sibling Proof",
+                          "c": "<p>Keep NADRA Family Registration Certificates (FRC), B-Forms, old school leaving certificates, and parent CNICs ready as supporting secondary evidence in case a consular officer asks additional questions about common parentage.</p>"
                         }
                       ]
                     },
                     {
                       "id": "transet",
-                      "icon": "folder",
+                      "icon": "translation",
                       "title": "Organized Translation Set",
-                      "sub": "Each required translation clearly paired with its source document",
-                      "tags": ["both"],
+                      "sub": "Each certified translation scanned directly after its matching non-English original",
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Suggested organization",
-                          "c": "<ul><li>Use clear file names identifying the person and document</li><li>Keep the source document and translation together or clearly cross-referenced</li><li>Retain the translator's certification page</li></ul>"
+                          "t": "Organization Tip",
+                          "c": "<p>Pair every Urdu or non-English civil record with its certified English translation and translator certificate in one PDF per document item so NVC reviewers can verify both side by side.</p>"
                         }
                       ]
                     },
                     {
                       "id": "upload-copies",
-                      "icon": "save",
+                      "icon": "upload",
                       "title": "Upload-Ready File Copies",
-                      "sub": "Clear, color, properly formatted scans prepared for CEAC",
-                      "tags": ["both"],
+                      "sub": "Clear color scans kept under CEAC's 4 MB file size limit with descriptive filenames",
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Current standards",
-                          "c": "<p>Each CEAC file must be no larger than 4 MB. Scan in color, include all pages, and include the reverse side when it contains stamps, seals, handwriting, or other information.</p>"
-                        },
-                        {
-                          "t": "File safety",
-                          "c": "<p>Do not use password-protected, zipped, or editable/modifiable files. PDF is generally preferable for multi-page records, with JPG or JPEG used where appropriate.</p>"
-                        },
-                        {
-                          "t": "File naming",
-                          "c": "<ul><li>Parent_Passport_Bio.pdf</li><li>Parent_Birth_Certificate.pdf</li><li>Petitioner_Birth_Certificate.pdf</li><li>Pakistan_Police_Certificate.pdf</li></ul>"
+                          "t": "CEAC Formatting Rules",
+                          "c": "<p>Scan all pages right-side up in color (PDF or JPG/JPEG) and keep every file at or under 4 MB without making small seals or signatures blurry.</p>"
                         }
                       ]
                     },
                     {
                       "id": "interview-originals",
-                      "icon": "briefcase",
+                      "icon": "originals",
                       "title": "Interview Originals and Certified Copies Set",
-                      "sub": "Original or certified civil records corresponding to the CEAC uploads",
-                      "tags": ["both"],
+                      "sub": "Physical originals organized in labeled folders per applicant for the U.S. Embassy Islamabad interview",
+                      "tags": [
+                        "both"
+                      ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Why this matters",
-                          "c": "<p>The parent beneficiary must bring original or certified copies of the civil documents uploaded to CEAC to the immigrant visa interview.</p>"
-                        },
-                        {
-                          "t": "Best practice",
-                          "c": "<p>Keep the interview set separate from the everyday document folder and do not surrender irreplaceable originals except when the consular officer specifically requests them.</p>"
+                          "t": "Interview Preparation",
+                          "c": "<p>Every civil document uploaded to CEAC must be brought in original or certified copy form to the visa interview, organized cleanly for each immigrating family member.</p>"
                         }
                       ]
                     }
@@ -5629,22 +5817,22 @@
               ]
             },
             "guide_card": {
-              "title": "Step-by-Step IR-5 Civil Document Preparation Guide",
-              "subtitle": "Walk through reviewing, scanning, translating, uploading, correcting, and preserving the parent's civil documents for CEAC and interview."
+              "title": "Step-by-Step F-4 Civil Document Preparation Guide",
+              "subtitle": "Walk through reviewing, scanning, translating, uploading, and organizing civil documents for the sibling and accompanying family members."
             },
             "tutorial_steps": [
               {
                 "label": "Step 1 of 13, Sign in to CEAC",
                 "heading": "Sign in to CEAC",
                 "screenTitle": "Sign in to CEAC",
-                "instruction": "Enter CEAC using the NVC Case Number and Invoice ID from the Welcome Letter. Confirm that the required fees show as paid and that the parent beneficiary's DS-260 has been completed before preparing the civil document submission.",
+                "instruction": "Enter CEAC using the F-4 case's NVC Case Number and Invoice ID from the Welcome Letter. Confirm that required AOS and IV fees show as Paid and that each immigrating applicant's DS-260 has been submitted before finalizing civil uploads.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Login",
                 "ss_headline": "Access Your Case",
                 "ss_desc": "Sign in with Case Number and Invoice ID",
                 "ss_highlight": null,
-                "caption": "Login credentials are found in your NVC Welcome Letter.",
-                "note": "If both parents are immigrating, use the correct NVC Case Number and Invoice ID for this parent. Each parent has a separate case.",
+                "caption": "Use the same shared NVC Case Number for the principal sibling and derivatives.",
+                "note": "In an F-4 petition, the principal sibling, spouse, and qualifying unmarried children under 21 are listed under the same NVC case number.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/01-case-into-ceac.png"
@@ -5654,30 +5842,30 @@
                 "label": "Step 2 of 13, Confirm IV and AOS fees are paid",
                 "heading": "Confirm all fees are paid",
                 "screenTitle": "Confirm all fees are paid",
-                "instruction": "Before document submission begins, verify in CEAC that both the Affidavit of Support fee ($120) and the Immigrant Visa fee ($325) have been successfully processed.",
+                "instruction": "Before uploading civil documents, verify in CEAC that the single Affidavit of Support fee ($120) and the Immigrant Visa fee ($325) for each accompanying family member show as Paid.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Status",
                 "ss_headline": "NVC Fees Paid",
-                "ss_desc": "AOS + IV fees required before document upload",
+                "ss_desc": "$120 AOS once + $325 IV per accompanying applicant",
                 "ss_highlight": null,
-                "caption": "If a payment was recently submitted, allow CEAC time to process it. Contact NVC only if the payment remains unresolved or CEAC displays an error.",
-                "note": "The $325 immigrant visa fee is required separately for each parent beneficiary. The AOS fee may cover qualifying related cases processed together, depending on the CEAC case setup.",
+                "caption": "If a payment was recently submitted, allow CEAC time to clear before uploading.",
+                "note": "If a spouse or child is following to join later, their civil documents are uploaded when they proceed with their own IV fee and DS-260.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/02-submit-iv-fees.png"
                 }
               },
               {
-                "label": "Step 3 of 13, Start civil document upload",
-                "heading": "Navigate to the civil documents section",
-                "screenTitle": "Navigate to the civil documents section",
-                "instruction": "In CEAC, locate and open the parent beneficiary's civil documents upload area. This is where you will attach the parent's passport biographic page, birth certificate, police certificates, the petitioner's birth certificate, and any case-specific relationship or civil records requested by CEAC.",
+                "label": "Step 3 of 13, Open each applicant's civil documents section",
+                "heading": "Navigate to Civil Documents for each applicant",
+                "screenTitle": "Navigate to Civil Documents for each applicant",
+                "instruction": "In CEAC, open the Civil Documents tab for each accompanying family member (principal sibling, spouse, and each derivative child). Review the specific list CEAC generates for that person based on age, marital status, and DS-260 answers.",
                 "url": "ceac.state.gov",
                 "ss_label": "Document Upload",
-                "ss_headline": "Civil Documents Section",
-                "ss_desc": "Begin document submission",
+                "ss_headline": "Per-Applicant Civil Documents",
+                "ss_desc": "Begin document submission per person",
                 "ss_highlight": null,
-                "caption": "Review the document list generated for this parent beneficiary before uploading. CEAC creates the list based on the case and DS-260 information.",
+                "caption": "Each accompanying applicant has their own civil document slot list in CEAC.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5688,13 +5876,13 @@
                 "label": "Step 4 of 13, Upload documents to CEAC",
                 "heading": "Upload each document individually",
                 "screenTitle": "Upload each document individually",
-                "instruction": "Select and upload each civil document under the correct CEAC document category. Each file must be no larger than 4 MB. For a document requiring translation, include the complete source document, complete certified English translation, and translator certification in the file arrangement accepted by the applicable CEAC upload category.",
+                "instruction": "Select and upload each civil document under the matching CEAC category. Each file must be no larger than 4 MB. Combine the source civil record and its certified English translation with translator statement in one complete file.",
                 "url": "ceac.state.gov",
                 "ss_label": "File Upload",
                 "ss_headline": "Select Files to Upload",
                 "ss_desc": "PDF, JPG, or JPEG files, maximum 4 MB each",
                 "ss_highlight": null,
-                "caption": "Upload multi-page records as one complete file in the correct page order whenever possible.",
+                "caption": "Upload multi-page civil documents together in order.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5705,98 +5893,98 @@
                 "label": "Step 5 of 13, Upload documents one by one",
                 "heading": "Process each upload sequentially",
                 "screenTitle": "Process each upload sequentially",
-                "instruction": "Continue uploading each remaining document under its matching CEAC category. After each upload, confirm that the correct file name and upload status appear before moving to the next document.",
+                "instruction": "Continue uploading each remaining civil document for the principal sibling and every accompanying derivative. Confirm the filename and document category match the applicant whose slot you selected.",
                 "url": "ceac.state.gov",
-                "ss_label": "Sequential Upload",
-                "ss_headline": "Upload Queue",
-                "ss_desc": "One document at a time, wait for confirmation",
+                "ss_label": "File Selection",
+                "ss_headline": "Verify Applicant & Category",
+                "ss_desc": "Confirm filename and applicant before proceeding",
                 "ss_highlight": null,
-                "caption": "Review each category carefully so a document is not uploaded under the wrong heading.",
-                "note": "Do not close or refresh the browser while a file is actively uploading.",
+                "caption": "Use descriptive filenames with the applicant's name so files never get mixed.",
+                "note": null,
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/05-upload-1-by-1.png"
                 }
               },
               {
-                "label": "Step 6 of 13, Upload all required documents",
-                "heading": "Complete the full civil document set",
-                "screenTitle": "Complete the full civil document set",
-                "instruction": "Upload every document listed as required for the parent beneficiary in CEAC. The core IR-5 set commonly includes the parent's passport biographic page, the parent's birth certificate, required police certificates, and the petitioner's birth certificate establishing the parent-child relationship. Add marriage, divorce, name-change, court, military, father-child, stepparent, adoption, and translation records when applicable.",
+                "label": "Step 6 of 13, Track uploaded status",
+                "heading": "Confirm the file appears as Uploaded",
+                "screenTitle": "Confirm the file appears as Uploaded",
+                "instruction": "Verify that the newly attached file appears with the status 'Uploaded' for the right applicant before moving to the next item.",
                 "url": "ceac.state.gov",
-                "ss_label": "Complete Set",
-                "ss_headline": "All Documents Uploaded",
-                "ss_desc": "Required documents checklist completed",
+                "ss_label": "Upload Confirmation",
+                "ss_headline": "Document Uploaded",
+                "ss_desc": "File ready for submission in CEAC",
                 "ss_highlight": null,
-                "caption": "Use Rahvana's IR-5 civil document checklist together with the case-specific CEAC document list.",
+                "caption": "'Uploaded' means attached locally in CEAC; you must still click Submit.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-all-req-doc.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-status.png"
                 }
               },
               {
-                "label": "Step 7 of 13, Document unavailable? Use comments",
-                "heading": "Report missing or unavailable documents",
-                "screenTitle": "Report missing or unavailable documents",
-                "instruction": "If a required record is genuinely unavailable under the issuing country's civil-document rules, use the applicable CEAC unavailable option or comments area. Explain the reason briefly and identify any official unavailability evidence and substitute records submitted.",
+                "label": "Step 7 of 13, Submit documents to NVC",
+                "heading": "Submit uploaded civil documents",
+                "screenTitle": "Submit uploaded civil documents",
+                "instruction": "When all required civil documents are attached for an applicant, click the Submit Documents button in CEAC so NVC receives them for review.",
                 "url": "ceac.state.gov",
-                "ss_label": "Comments Section",
-                "ss_headline": "Explain Missing Documents",
-                "ss_desc": "Use comments to document unavailability",
+                "ss_label": "Final Submission",
+                "ss_headline": "Submit Documents",
+                "ss_desc": "Send civil package to NVC",
                 "ss_highlight": null,
-                "caption": "Check the Department of State reciprocity schedule before marking a document unavailable.",
+                "caption": "Review every file before clicking Submit.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/07-documnet-unavailable.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/07-click-submit.png"
                 }
               },
               {
-                "label": "Step 8 of 13, Write comments for missing documents",
-                "heading": "Document your explanation in comments",
-                "screenTitle": "Document your explanation in comments",
-                "instruction": "In the comment section, write a clear explanation for any document that is unavailable. Include the document name, reason for unavailability, and any substitute documents submitted. Keep the explanation brief and professional.",
+                "label": "Step 8 of 13, Documents submitted",
+                "heading": "Status changes to Submitted",
+                "screenTitle": "Status changes to Submitted",
+                "instruction": "After submission, CEAC marks the documents as 'Submitted,' meaning they are queued for NVC document review.",
                 "url": "ceac.state.gov",
-                "ss_label": "Comment Entry",
-                "ss_headline": "Explain Availability Issues",
-                "ss_desc": "Provide context for missing documents",
+                "ss_label": "NVC Review",
+                "ss_headline": "Submitted for Review",
+                "ss_desc": "Queued with NVC",
                 "ss_highlight": null,
-                "caption": "Example: 'The issuing authority confirmed that no birth record is available. Uploaded the authority's unavailability statement together with school, vaccination, and family registration records as secondary evidence.'",
+                "caption": "Save screenshots of your Submitted screen for your records.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/08-in-comment-section-write-the-reason.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/08-submitted-status.png"
                 }
               },
               {
-                "label": "Step 9 of 13, Document rejected? Review and correct",
-                "heading": "Review rejection reasons and correct issues",
-                "screenTitle": "Review rejection reasons and correct issues",
-                "instruction": "If NVC marks a document as Rejected or Invalid Doc, review the Response Note or document instructions in CEAC. Correct the specific problem, such as the wrong document type, missing pages, poor legibility, an outdated record, an incomplete translation, or an incorrect upload category.",
+                "label": "Step 9 of 13, Review any NVC feedback",
+                "heading": "Check CEAC messages if NVC rejects a file",
+                "screenTitle": "Check CEAC messages if NVC rejects a file",
+                "instruction": "If NVC marks a document as 'Rejected' or 'Invalid' (for example, an illegible Nikah Nama scan or a missing back side), read the NVC message inside CEAC carefully.",
                 "url": "ceac.state.gov",
-                "ss_label": "Rejection Notice",
-                "ss_headline": "Document Rejected",
-                "ss_desc": "Review rejection reason and resubmit corrected file",
+                "ss_label": "Feedback Review",
+                "ss_headline": "Correction Requested",
+                "ss_desc": "Check NVC note for exact fix",
                 "ss_highlight": null,
-                "caption": "Follow the specific NVC Response Note rather than assuming the problem is only file size or image quality.",
+                "caption": "NVC feedback explains why a document could not be accepted.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/09-if-civil-doc-rejected.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/09-see-rejection.png"
                 }
               },
               {
-                "label": "Step 10 of 13, Re-upload rejected documents",
-                "heading": "Upload the corrected document",
-                "screenTitle": "Upload the corrected document",
-                "instruction": "After correcting the issue identified by NVC, upload the replacement document under the correct category and submit it again. If the file exceeds 4 MB, compress it without making the text unreadable. If the scan is unclear, rescan it in color at sufficient quality for all text, stamps, seals, and handwriting to remain legible.",
+                "label": "Step 10 of 13, Resubmit corrected document",
+                "heading": "Upload replacement document",
+                "screenTitle": "Upload replacement document",
+                "instruction": "After fixing the scan, missing translation, or file size issue, upload the replacement under the right applicant and category and submit again.",
                 "url": "ceac.state.gov",
                 "ss_label": "Resubmission",
                 "ss_headline": "Upload Corrected File",
-                "ss_desc": "Resubmit corrected document",
+                "ss_desc": "Resubmit corrected file under 4 MB",
                 "ss_highlight": null,
-                "caption": "Use Rahvana's Document Vault compression tool if file size is the issue.",
+                "caption": "Use Rahvana's Document Vault compression if file size exceeded 4 MB.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5807,13 +5995,13 @@
                 "label": "Step 11 of 13, Document accepted",
                 "heading": "Confirmation that document was accepted",
                 "screenTitle": "Confirmation that document was accepted",
-                "instruction": "When NVC accepts a document, CEAC will display the status as 'Accepted.' This means NVC found no correction necessary for that document at the time of review. Continue resolving all remaining document and financial-document requirements.",
+                "instruction": "When NVC accepts a document, CEAC shows the status as 'Accepted.' Continue resolving any remaining financial or derivative civil documents.",
                 "url": "ceac.state.gov",
                 "ss_label": "Acceptance",
                 "ss_headline": "Document Accepted",
-                "ss_desc": "File is now in case record",
+                "ss_desc": "Accepted into case record",
                 "ss_highlight": null,
-                "caption": "An Accepted status applies to that document; documentary completion requires the entire case package to be complete.",
+                "caption": "Entire family case becomes documentarily complete only after all required items are accepted.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5821,16 +6009,16 @@
                 }
               },
               {
-                "label": "Step 12 of 13, Check submission status",
-                "heading": "Verify your overall submission status",
-                "screenTitle": "Verify your overall submission status",
-                "instruction": "After uploading and submitting the civil documents, verify that each required item shows the appropriate CEAC status. 'Uploaded' means the file has not yet been submitted to NVC; 'Submitted' means it is awaiting NVC review; 'Accepted' means NVC reviewed it and did not request a correction.",
+                "label": "Step 12 of 13, Verify all applicants' statuses",
+                "heading": "Verify overall submission status",
+                "screenTitle": "Verify overall submission status",
+                "instruction": "Confirm every accompanying family member shows 'Submitted' or 'Accepted' across all required civil slots and no file remains stuck in 'Uploaded.'",
                 "url": "ceac.state.gov",
                 "ss_label": "Status Check",
-                "ss_headline": "Submission Status",
-                "ss_desc": "Confirm documents are Submitted or Accepted",
+                "ss_headline": "All Applicants Checked",
+                "ss_desc": "Confirm Submitted or Accepted for every person",
                 "ss_highlight": null,
-                "caption": "Do not stop at 'Uploaded.' Uploaded files must also be submitted for NVC review.",
+                "caption": "Do not leave any derivative slot in 'Uploaded' status.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5839,23 +6027,37 @@
               },
               {
                 "label": "Step 13 of 13, Case ready for NVC review",
-                "heading": "Your case is ready for NVC processing",
-                "screenTitle": "Your case is ready for NVC processing",
-                "instruction": "Once the required fees, Affidavit of Support package, financial evidence, DS-260, and civil documents have all been submitted, NVC can review the complete case. If all requirements are satisfied, NVC will notify the parties that the case is documentarily complete and will hold it for interview scheduling based on U.S. Embassy or Consulate appointment availability.",
+                "heading": "Your F-4 case is ready for NVC review",
+                "screenTitle": "Your F-4 case is ready for NVC review",
+                "instruction": "Once fees, Form I-864 financial package, all DS-260s, and civil documents for every accompanying family member are submitted, NVC reviews the file. When satisfied, NVC issues Documentary Qualification (DQ) and places the case in the interview queue subject to priority date currency and U.S. Embassy Islamabad capacity.",
                 "url": "ceac.state.gov",
                 "ss_label": "Ready for Review",
                 "ss_headline": "Case Pending NVC Review",
-                "ss_desc": "Awaiting Documentary Qualification determination",
+                "ss_desc": "Awaiting Documentary Qualification",
                 "ss_highlight": null,
-                "caption": "Check the official NVC Timeframes page for the current document-review date. Review times change and should not be shown as a fixed 4-8 week estimate.",
-                "note": "Documentary completion does not mean the interview is immediately scheduled. Scheduling depends on post capacity and appointment availability.",
+                "caption": "Check the official NVC Timeframes page for current review dates.",
+                "note": "An F-4 interview is scheduled only when both Documentary Qualification is complete AND the Final Action Date is current.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/13-case-ready.png"
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured educational guidance only. This is not legal advice or an official NVC determination. CEAC generates case-specific document requirements, and applicants should verify current instructions at travel.state.gov, the Pakistan reciprocity schedule, and the U.S. Embassy Islamabad page before submission."
+            "citations": [
+              {
+                "label": "9 FAM 504.4 (Immigrant Visa Civil Documents)",
+                "url": "https://fam.state.gov/fam/09FAM/09FAM050404.html"
+              },
+              {
+                "label": "8 CFR 204.2 (Sibling Relationship Evidence)",
+                "url": "https://www.ecfr.gov/current/title-8/section-204.2"
+              },
+              {
+                "label": "DOS Pakistan Reciprocity and Civil Documents",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
+              }
+            ],
+            "disclaimer": "Rahvana provides structured educational guidance only and not legal advice. CEAC generates applicant-specific document requirements; always verify instructions at travel.state.gov, the Pakistan reciprocity schedule, and the U.S. Embassy Islamabad page before submission."
           }
         },
         {
@@ -6105,7 +6307,9 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": ["Petitioner"],
+                "sponsors": [
+                  "Petitioner"
+                ],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -6114,8 +6318,12 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": ["Petitioner"],
-                "householdMembers": ["Household Member 1"],
+                "sponsors": [
+                  "Petitioner"
+                ],
+                "householdMembers": [
+                  "Household Member 1"
+                ],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -6123,18 +6331,28 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": ["Petitioner"],
+                "sponsors": [
+                  "Petitioner"
+                ],
                 "householdMembers": [],
-                "jointSponsors": ["Joint Sponsor 1"],
+                "jointSponsors": [
+                  "Joint Sponsor 1"
+                ],
                 "forms": "I-864 (×2)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": ["Petitioner"],
-                "householdMembers": ["Household Member 1"],
-                "jointSponsors": ["Joint Sponsor 1"],
+                "sponsors": [
+                  "Petitioner"
+                ],
+                "householdMembers": [
+                  "Household Member 1"
+                ],
+                "jointSponsors": [
+                  "Joint Sponsor 1"
+                ],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -8357,7 +8575,9 @@
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 7,
-          "dependencies": ["step_3_6"],
+          "dependencies": [
+            "step_3_6"
+          ],
           "tool_data": {
             "id": "step_3_7",
             "type": "document_checklist",
@@ -8882,7 +9102,10 @@
           "display_order": 12,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": ["docs_requested", "both"]
+            "outcome221gSubtype": [
+              "docs_requested",
+              "both"
+            ]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -8993,7 +9216,11 @@
           "display_order": 13,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
+            "outcome221gSubtype": [
+              "docs_requested",
+              "further_review",
+              "both"
+            ]
           },
           "actions": [
             "Monitor CEAC status weekly",

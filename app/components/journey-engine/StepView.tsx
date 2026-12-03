@@ -60,7 +60,14 @@ import {
   ActionCardV3,
 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import { getAllActiveSteps, getStageProgress, getActiveStepsForStage, getApplicantsForStep, resolveApplicantsList } from "./journeyHelpers";
+import {
+  getAllActiveSteps,
+  getStageProgress,
+  getActiveStepsForStage,
+  getApplicantsForStep,
+  resolveApplicantsList,
+  filterCivilDocGroupsForApplicant,
+} from "./journeyHelpers";
 import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
 import CredentialFormModal from "@/app/(main)/portal-wallet/components/CredentialFormModal";
 import ViewCredentialModal from "@/app/(main)/portal-wallet/components/ViewCredentialModal";
@@ -148,6 +155,7 @@ import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
 import { WaitDocsValidityTool } from "./components/WaitDocsValidityTool";
 import { CspaWatchTool } from "./components/CspaWatchTool";
 import { Ds260ApplicantTracker } from "./components/Ds260ApplicantTracker";
+import { CivilDocsApplicantTracker } from "./components/CivilDocsApplicantTracker";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -774,7 +782,29 @@ export const StepView: React.FC<StepViewProps> = ({
   const [activeCivilDoc, setActiveCivilDoc] = useState<any>(null);
   const [isCivilDocGuideOpen, setIsCivilDocGuideOpen] = useState(false);
   const [docGuideContext, setDocGuideContext] = useState<"civil" | "gathering">("civil");
-  const civilDocsStatus = (state.metadata.civilDocsStatus as Record<string, string>) || {};
+  const applicantsMetaRoot = useMemo(
+    () =>
+      state.metadata.applicants && typeof state.metadata.applicants === "object"
+        ? (state.metadata.applicants as Record<string, Record<string, unknown>>)
+        : {},
+    [state.metadata.applicants]
+  );
+  const rawCivilDocsStatus = useMemo(
+    () => (state.metadata.civilDocsStatus as Record<string, string>) || {},
+    [state.metadata.civilDocsStatus]
+  );
+  const isF4CivilDocsPerApplicant =
+    normJourneyType === "F4" && sId === "step_2_4" && !!activeStepApplicant;
+  const civilDocsStatus = useMemo(() => {
+    if (isF4CivilDocsPerApplicant && activeStepApplicant) {
+      const scoped = applicantsMetaRoot[activeStepApplicant.id]?.civilDocsStatus as
+        | Record<string, string>
+        | undefined;
+      if (scoped) return scoped;
+      return activeStepApplicant.relation === "Principal" ? rawCivilDocsStatus : {};
+    }
+    return rawCivilDocsStatus;
+  }, [isF4CivilDocsPerApplicant, activeStepApplicant, applicantsMetaRoot, rawCivilDocsStatus]);
   const gatheringDocsStatus = (state.metadata.gatheringDocsStatus as Record<string, string>) || {};
 
   // Financial Documents States (Step 6)
@@ -1258,6 +1288,21 @@ export const StepView: React.FC<StepViewProps> = ({
     }
 
     const next = { ...civilDocsStatus, [docId]: "reviewed" };
+    if (isF4CivilDocsPerApplicant && activeStepApplicant) {
+      const nextApplicantsMeta = {
+        ...applicantsMetaRoot,
+        [activeStepApplicant.id]: {
+          ...(applicantsMetaRoot[activeStepApplicant.id] || {}),
+          civilDocsStatus: next,
+        },
+      };
+      actions.updateMetadata({
+        applicants: nextApplicantsMeta,
+        ...(activeStepApplicant.relation === "Principal" ? { civilDocsStatus: next } : {}),
+      });
+      return;
+    }
+
     actions.updateMetadata({ civilDocsStatus: next });
 
     // Auto-complete step 2.4 if all are reviewed
@@ -2093,63 +2138,90 @@ export const StepView: React.FC<StepViewProps> = ({
           {tool.doc_list &&
             (() => {
               const rawGroups = tool.doc_list.groups || [];
-              const personalizedGroups = rawGroups
-                .map((group: any) => {
-                  const filteredItems = group.items.filter((item: any) => {
-                    const docDefId = mapDocumentNameToId(item.title);
-                    return requiredDocuments.some((rd) => rd.id === docDefId);
-                  });
-                  return { ...group, items: filteredItems };
-                })
-                .filter((group: any) => group.items.length > 0);
+              const personalizedGroups =
+                isF4CivilDocsPerApplicant && activeStepApplicant
+                  ? filterCivilDocGroupsForApplicant(rawGroups, activeStepApplicant)
+                  : rawGroups
+                      .map((group: any) => {
+                        const filteredItems = group.items.filter((item: any) => {
+                          const docDefId = mapDocumentNameToId(item.title);
+                          return requiredDocuments.some((rd) => rd.id === docDefId);
+                        });
+                        return { ...group, items: filteredItems };
+                      })
+                      .filter((group: any) => group.items.length > 0);
+
+              const requiredGroupItems =
+                personalizedGroups.find((g: any) => g.id === "required")?.items || [];
+              const preparedRequiredCount = requiredGroupItems.filter((item: any) => {
+                if (civilDocsStatus[item.id] === "reviewed") return true;
+                return Boolean(
+                  findVaultDocForItem(item.title, mapDocumentNameToId(item.title), uploadedDocuments)
+                );
+              }).length;
 
               return (
-                <DocListSection
-                  groups={personalizedGroups}
-                  docsStatus={civilDocsStatus}
-                  uploadedDocuments={uploadedDocuments}
-                  isDeletingIds={isDeletingIds}
-                  isReloadingDocs={isReloadingDocs}
-                  getVaultId={(item) => mapDocumentNameToId(item.title)}
-                  findVaultDoc={(item, docs) =>
-                    findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
-                  }
-                  showTags={true}
-                  onItemClick={(item) => {
-                    setDocActionModal({
-                      isOpen: true,
-                      doc: { ...item, name: item.title },
-                      title: item.title,
-                      subtitle: item.sub,
-                      onReadGuide: () => {
-                        if (!stepEntitlement.guard()) return;
-                        setActiveCivilDoc(item);
-                        setDocGuideContext("civil");
-                        setIsCivilDocGuideOpen(true);
-                      },
-                      onUpload: () => {
-                        if (!stepEntitlement.guard()) return;
-                        const defId = mapDocumentNameToId(item.title);
-                        if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
-                          console.warn(
-                            "[upload] Unknown documentDefId:",
-                            defId,
-                            "for:",
-                            item.title
-                          );
-                          return;
-                        }
-                        setActiveUploadId(item.id);
-                        setActiveUploadType("doc");
-                        openUploadModal(defId);
-                      },
-                    });
-                  }}
-                  onPreview={(uploadedDocId) =>
-                    window.open(`/api/documents/${uploadedDocId}/download`, "_blank")
-                  }
-                  onDelete={(id, name) => setDocumentToDelete({ id, name })}
-                />
+                <>
+                  {isF4CivilDocsPerApplicant && activeStepApplicant && (
+                    <CivilDocsApplicantTracker
+                      currentStep={currentStep as any}
+                      state={state}
+                      actions={actions}
+                      applicant={activeStepApplicant}
+                      visibleApplicants={visibleStepApplicants}
+                      requiredCount={requiredGroupItems.length}
+                      preparedRequiredCount={preparedRequiredCount}
+                      onSelectApplicant={onSelectApplicant}
+                      guard={stepEntitlement.guard}
+                    />
+                  )}
+                  <DocListSection
+                    groups={personalizedGroups}
+                    docsStatus={civilDocsStatus}
+                    uploadedDocuments={uploadedDocuments}
+                    isDeletingIds={isDeletingIds}
+                    isReloadingDocs={isReloadingDocs}
+                    getVaultId={(item) => mapDocumentNameToId(item.title)}
+                    findVaultDoc={(item, docs) =>
+                      findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
+                    }
+                    showTags={true}
+                    onItemClick={(item) => {
+                      setDocActionModal({
+                        isOpen: true,
+                        doc: { ...item, name: item.title },
+                        title: item.title,
+                        subtitle: item.sub,
+                        onReadGuide: () => {
+                          if (!stepEntitlement.guard()) return;
+                          setActiveCivilDoc(item);
+                          setDocGuideContext("civil");
+                          setIsCivilDocGuideOpen(true);
+                        },
+                        onUpload: () => {
+                          if (!stepEntitlement.guard()) return;
+                          const defId = mapDocumentNameToId(item.title);
+                          if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
+                            console.warn(
+                              "[upload] Unknown documentDefId:",
+                              defId,
+                              "for:",
+                              item.title
+                            );
+                            return;
+                          }
+                          setActiveUploadId(item.id);
+                          setActiveUploadType("doc");
+                          openUploadModal(defId);
+                        },
+                      });
+                    }}
+                    onPreview={(uploadedDocId) =>
+                      window.open(`/api/documents/${uploadedDocId}/download`, "_blank")
+                    }
+                    onDelete={(id, name) => setDocumentToDelete({ id, name })}
+                  />
+                </>
               );
             })()}
 

@@ -9,10 +9,10 @@ const FAMILY_VISAS: VisaCategory[] = [
   "IR-2",
   "CR-2",
   "IR-5",
+  "F-4",
   // "F2A",
   // "F2B",
   // "F3",
-  // "F4",
 ];
 const USA_STUDENT_VISAS: VisaCategory[] = ["F-1 Student Visa"];
 const AUSTRALIA_STUDENT_VISAS: VisaCategory[] = ["Australia Student Visa (Subclass 500)"];
@@ -3005,7 +3005,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Original birth certificate of the U.S. citizen petitioner, showing both parents' names.",
     category: "CIVIL",
-    applicableVisas: ["IR-5"],
+    applicableVisas: ["IR-5", "F-4"],
     roles: ["PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: true,
@@ -3067,7 +3067,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Marriage certificate of the petitioner's biological parents, generally required to establish relationship with biological father.",
     category: "CIVIL",
-    applicableVisas: ["IR-5"],
+    applicableVisas: ["IR-5", "F-4"],
     roles: ["BENEFICIARY", "PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,
@@ -3137,7 +3137,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     name: "Final Adoption Decree",
     description: "Official decree establishing the legal adoption of the petitioner.",
     category: "CIVIL",
-    applicableVisas: ["IR-5"],
+    applicableVisas: ["IR-5", "F-4"],
     roles: ["BENEFICIARY", "PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,
@@ -3357,7 +3357,7 @@ const CHILD_DOCS: DocumentDefinition[] = [
     description:
       "Custody order and the other parent's written consent, or a legal basis for proceeding without it, when a child immigrates with one parent.",
     category: "LEGAL",
-    applicableVisas: ["IR-2", "CR-2"],
+    applicableVisas: ["IR-2", "CR-2", "F-4"],
     roles: ["PETITIONER", "BENEFICIARY"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,

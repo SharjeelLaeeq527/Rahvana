@@ -16,7 +16,13 @@ import {
 import type { StepRefs } from "../eligibility-quest-detector";
 import { DEFAULT_DOCUMENT_ESCALATION } from "../alert-gating";
 import { compareFields, type CrossFormField } from "../consistency";
+import { analyzeCivilDocs, type CivilDocGroup } from "../civil-docs";
 import { COMMON_PHASE2_QUESTIONS, runCommonPhase2Checks } from "../consistency-intelligence";
+import {
+  filterCivilDocGroupsForApplicant,
+  resolveApplicantsList,
+} from "@/app/components/journey-engine/journeyHelpers";
+import type { ApplicantRelation } from "@/types/applicant";
 import { IR5_EVIDENCE_REQUIREMENTS } from "@/lib/journey/evidence-gap/engine";
 import { IR5_EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap/types";
 import { validateAndNormalizeDerivatives, type DerivativeInput } from "@/lib/candidate/derivatives";
@@ -343,6 +349,70 @@ const step_2_3: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_4: StepChecker = ({ state, uploadedDocuments, eligibilityAnswers, step }) => {
+  type F4CivilDocGroup = CivilDocGroup & {
+    items: Array<
+      NonNullable<CivilDocGroup["items"]>[number] & {
+        applicant_relations?: ApplicantRelation[];
+        min_age?: number;
+      }
+    >;
+  };
+
+  const groups = (
+    step as unknown as { tool_data?: { doc_list?: { groups?: F4CivilDocGroup[] } } }
+  )?.tool_data?.doc_list?.groups;
+  if (!groups || groups.length === 0) return [];
+
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<string, Record<string, unknown>>)
+      : {};
+  const fallbackCivil = md.civilDocsStatus as Record<string, string> | undefined;
+
+  const activeApplicants = resolveApplicantsList(undefined, md).filter(
+    (app) => app.status === "active"
+  );
+  const targetApplicants =
+    activeApplicants.length > 0
+      ? activeApplicants
+      : resolveApplicantsList(undefined, md).slice(0, 1);
+
+  const multiPerson = targetApplicants.length > 1;
+  const checks: StepCheck[] = [];
+  const seenInfoDocIds = new Set<string>();
+
+  for (const app of targetApplicants) {
+    const appCivilStatus =
+      (applicantsMeta[app.id]?.civilDocsStatus as Record<string, string> | undefined) ??
+      (app.relation === "Principal" ? fallbackCivil : undefined);
+    const filteredGroups = filterCivilDocGroupsForApplicant(groups, app);
+    const issues = analyzeCivilDocs(filteredGroups, {
+      civilDocsStatus: appCivilStatus,
+      uploadedDocuments,
+      eligibilityAnswers,
+    });
+
+    const label = app.fullName || app.relation;
+    for (const issue of issues) {
+      if (issue.level === "info") {
+        if (seenInfoDocIds.has(issue.docId)) continue;
+        seenInfoDocIds.add(issue.docId);
+      }
+      checks.push({
+        level: issue.level,
+        title:
+          multiPerson && issue.level !== "info" ? `[${label}] ${issue.title}` : issue.title,
+        hint: issue.hint,
+        resolved: issue.resolved,
+      });
+    }
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -363,6 +433,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_1,
   step_2_2,
   step_2_3,
+  step_2_4,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

@@ -1,6 +1,7 @@
 import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type {
+  ApplicantRelation,
   ApplicantVisibleWhen,
   JourneyApplicant,
   StepApplicantMetadataMap,
@@ -330,7 +331,7 @@ export function getQuestProgress(step: any, state: any) {
   };
 }
 
-function computeAgeYears(dateOfBirth?: string): number | null {
+export function computeAgeYears(dateOfBirth?: string): number | null {
   if (!dateOfBirth) return null;
   const birth = new Date(dateOfBirth);
   if (isNaN(birth.getTime())) return null;
@@ -341,6 +342,41 @@ function computeAgeYears(dateOfBirth?: string): number | null {
     age--;
   }
   return age;
+}
+
+/**
+ * Filters a `doc_list` group array for an F-4 applicant by optional
+ * `applicant_relations` and `min_age` item constraints.
+ */
+export function filterCivilDocGroupsForApplicant<
+  TItem extends {
+    applicant_relations?: ApplicantRelation[];
+    min_age?: number;
+  },
+  TGroup extends {
+    items: TItem[];
+  },
+>(groups: TGroup[], applicant: JourneyApplicant | null | undefined): TGroup[] {
+  if (!applicant) return groups;
+  const age = computeAgeYears(applicant.dateOfBirth);
+  return groups
+    .map((group) => ({
+      ...group,
+      items: (group.items || []).filter((item) => {
+        if (
+          item.applicant_relations &&
+          item.applicant_relations.length > 0 &&
+          !item.applicant_relations.includes(applicant.relation)
+        ) {
+          return false;
+        }
+        if (typeof item.min_age === "number" && age !== null && age < item.min_age) {
+          return false;
+        }
+        return true;
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
 }
 
 /**

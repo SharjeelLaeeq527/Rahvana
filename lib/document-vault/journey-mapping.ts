@@ -379,6 +379,13 @@ export function mapDocumentNameToId(name: string): string {
     "child's passport": "passport-beneficiary",
     "doc_child_passport": "passport-beneficiary",
 
+    // F-4 (Sibling & Derivatives) Civil Document Mappings
+    "applicant birth certificate": "birth-cert-beneficiary",
+    "nikah nama and nadra marriage registration certificate": "nadra-mrc",
+    "parents' marriage certificate (half-sibling / father link)": "parents-marriage-cert",
+    "stepparent marriage or adoption records": "adoption-decree",
+    "sibling and family relationship backup set": "relationship-evidence-backup",
+
     "police certificate (ages 16+ only)": "police-certificate-pakistan",
     "doc_police_cert": "police-certificate-pakistan",
 
