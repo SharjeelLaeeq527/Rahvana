@@ -251,7 +251,9 @@ export class ConfigLoader {
       visaType === "IR2" ||
       visaType === "IR-2" ||
       visaType === "CR2" ||
-      visaType === "CR-2"
+      visaType === "CR-2" ||
+      visaType === "F4" ||
+      visaType === "F-4"
     ) {
       keys.add("filing_method");
       keys.add("visa_category");
@@ -406,6 +408,8 @@ export class ConfigLoader {
       "IR-2": "IR-2",
       CR2: "CR-2",
       "CR-2": "CR-2",
+      F4: "F-4",
+      "F-4": "F-4",
     };
 
     return mapping[journeyType] || journeyType;

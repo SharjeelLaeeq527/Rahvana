@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
+import { IR5_ENABLED, IR2_ENABLED, F4_ENABLED } from "@/lib/feature-flags";
 import { JourneyLayoutClient } from "./JourneyLayoutClient";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahvana.com";
@@ -8,7 +8,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahvana.com";
  * belongs to a gated category whose flag is off. Both slug forms are covered. */
 const isGatedJourneySlug = (slug: string) =>
   (!IR5_ENABLED && (slug === "ir-5" || slug === "ir5-journey")) ||
-  (!IR2_ENABLED && (slug === "ir-2" || slug === "ir2-journey"));
+  (!IR2_ENABLED && (slug === "ir-2" || slug === "ir2-journey")) ||
+  (!F4_ENABLED && (slug === "f-4" || slug === "f4-journey"));
 
 /**
  * Per-journey metadata for /visa-category/[visa-journey].

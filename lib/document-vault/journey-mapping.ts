@@ -468,6 +468,9 @@ export const FRIENDLY_JOURNEY_NAMES: Record<string, string> = {
   ir2: "IR-2 Child Visa Journey",
   "ir-2": "IR-2 Child Visa Journey",
   "IR-2": "IR-2 Child Visa Journey",
+  f4: "F-4 Sibling Visa Journey",
+  "f-4": "F-4 Sibling Visa Journey",
+  "F-4": "F-4 Sibling Visa Journey",
   cr1: "CR-1 Spouse Visa Journey",
   "cr-1": "CR-1 Spouse Visa Journey",
   "CR-1": "CR-1 Spouse Visa Journey",
@@ -561,7 +564,7 @@ export function getCandidateDisplayNameForJourney(
   const cand = getCandidateForJourneyType(journeyType, candidates);
   if (cand) {
     const trimmedName = (cand.fullName || "").trim();
-    const DEFAULT_NAME_RE = /^(mother|father|child|spouse|stepparent|adoptive ?parent)\s*\d*$/i;
+    const DEFAULT_NAME_RE = /^(mother|father|child|spouse|sibling|stepparent|adoptive ?parent)\s*\d*$/i;
     if (trimmedName && !DEFAULT_NAME_RE.test(trimmedName)) {
       return trimmedName;
     }
@@ -573,6 +576,7 @@ export function getCandidateDisplayNameForJourney(
     if (base === "IR-1" || base === "CR-1") return "Spouse";
     if (base === "IR-2" || base === "CR-2") return slot > 1 ? `Child ${slot}` : "Child";
     if (base === "IR-5") return `Parent ${slot}`;
+    if (base === "F-4") return slot > 1 ? `Sibling ${slot}` : "Sibling";
     return `Candidate ${slot}`;
   }
 
@@ -580,6 +584,7 @@ export function getCandidateDisplayNameForJourney(
   const base = getBaseVisaCategory(journeyType);
   if (base === "IR-1" || base === "CR-1") return "Spouse";
   if (base === "IR-2" || base === "CR-2") return "Child";
+  if (base === "F-4") return "Sibling";
   if (base === "IR-5") {
     const match = (journeyType || "").toLowerCase().match(/candidate[-_]?(\d+)/);
     const num = match ? match[1] : "1";
@@ -613,7 +618,7 @@ export function resolveCandidateCardTag(
   }
 
   const base = getBaseVisaCategory(journeyType);
-  if (base === "IR-5" || base === "IR-2" || base === "CR-2") {
+  if (base === "IR-5" || base === "IR-2" || base === "CR-2" || base === "F-4") {
     return "Candidate 1";
   }
 
@@ -672,6 +677,9 @@ export const JOURNEY_TYPE_TO_VISA: Record<string, string> = {
   ir2: "IR-2",
   "ir-2": "IR-2",
   "IR-2": "IR-2",
+  f4: "F-4",
+  "f-4": "F-4",
+  "F-4": "F-4",
   cr1: "CR-1",
   "cr-1": "CR-1",
   "CR-1": "CR-1",

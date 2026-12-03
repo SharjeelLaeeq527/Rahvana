@@ -6,6 +6,7 @@ export type VisaCategory =
   | "IR-2" // Immediate Relative - Unmarried Child under 21 of U.S. Citizen
   | "CR-2" // Conditional Resident - Unmarried Child under 21 of U.S. Citizen
   | "IR-5" // Immediate Relative - Parent of U.S. Citizen
+  | "F-4" // Family Fourth Preference - Brother or Sister of U.S. Citizen
   | "F-1 Student Visa"
   | "Australia Student Visa (Subclass 500)"
   | "China Student Visa (X1 & X2)";
