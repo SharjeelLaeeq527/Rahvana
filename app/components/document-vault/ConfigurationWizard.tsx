@@ -172,7 +172,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                                 >
                                   <input
                                     type="radio"
-                                    name={field.key}
+                                    name={String(field.key)}
                                     value={String(opt.value)}
                                     checked={scenarioFlags[field.key] === opt.value}
                                     onChange={() => handleFlagChange(field.key, opt.value as any)}
@@ -198,7 +198,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                               className="mt-1"
                               checked={isChecked}
                               onCheckedChange={(checked) => {
-                                const value = field.key === "primary_record_available" ? !checked : checked;
+                                const value = field.key === "primary_record_available" ? checked !== true : checked === true;
                                 handleFlagChange(field.key, value);
                               }}
                             />

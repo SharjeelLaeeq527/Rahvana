@@ -3005,10 +3005,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Original birth certificate of the U.S. citizen petitioner, showing both parents' names.",
     category: "CIVIL",
-<<<<<<< HEAD
     // F-4: the petitioner's birth record is half of the common-parent proof.
-=======
->>>>>>> b2a676b5c325a9f06d8bc811f6170227a3d20b7a
     applicableVisas: ["IR-5", "F-4"],
     roles: ["PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],

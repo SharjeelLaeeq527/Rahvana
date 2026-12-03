@@ -246,7 +246,7 @@ export function LiveConfigPanel() {
                           <Checkbox
                             checked={isChecked}
                             onCheckedChange={(checked) => {
-                              const value = field.key === "primary_record_available" ? !checked : checked;
+                              const value = field.key === "primary_record_available" ? checked !== true : checked === true;
                               handleFlagChange(field.key, value);
                             }}
                           />
