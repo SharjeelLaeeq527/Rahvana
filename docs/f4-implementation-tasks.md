@@ -40,7 +40,10 @@ U.S. citizen petitioner (the account)
 
 ## 0. Decisions to make before writing code
 
-- [ ] **Step-key strategy.** Same problem as IR-4: `hardLockRules.ts`, `stepFeatureMap.ts`,
+- [ ] **Step-key strategy.** Chapter 1 done: it reuses IR-2's Chapter 1 keys as-is
+      (`step_1_1`..`step_1_25`, no I-130A, so every key means the same thing). Still open for
+      Chapters 2 and 3.
+      Original note: Same problem as IR-4: `hardLockRules.ts`, `stepFeatureMap.ts`,
       `StepView.tsx`, `step-checkers.ts` and `reminderRegistry.ts` key on the bare `step_key`.
       Recommendation (same as IR-4): reuse IR-5 keys only where the step means exactly the same
       thing (DS-261, DS-260, medical, interview, 221(g)), give F-4-only steps new keys
@@ -69,8 +72,36 @@ U.S. citizen petitioner (the account)
       each (section 5).
 - [ ] **Pricing: NOT DECIDED YET (blocks section 7).** F-4 is special because Chapter 2 is a wait
 
-- [ ] **Free-tier preview.** Free is locked past Chapter 1 step 1, so the "Who is coming with
-      you?" step would be locked. Decide whether family setup is part of the free preview.
+- [x] **Family roster lives in Chapter 1 (decided Dec 2026).** The count of derivatives is asked at
+      payment; the people themselves are added in the case-level step `step_1_f4_family`
+      ("Who Is Coming With You?", `tool_data.id: "f4_family_roster"`), right after eligibility.
+- [x] **JSON engine fields (spec, Dec 2026).** Every step carries `applicant_scope` (`"case"` |
+      `"per_applicant"`) and explicit `dependencies` / `visible_when` (empty `[]` / `{}` allowed).
+      Per-applicant steps add `applicant_visible_when` with only `relation`
+      (`Principal|Spouse|Child`), `minAge`, `status` (`active` / `joining_later`); no key = every
+      active and joining-later person. If the rule can match nobody (spouse-only, 16+ only), the
+      step also needs a case-level `visible_when` on a roster flag the backend derives:
+      `has_derivative_spouse`, `has_derivative_children`, `derivative_count`,
+      `has_applicant_age_16_plus`. All Chapter 1 steps are `case`.
+- [x] **Chapter 1 eligibility checks the petitioner, not the sponsor (decided Dec 2026).** The quest
+      covers the petitioner (U.S. citizen, 21+), the sibling relationship, relationship evidence and
+      beneficiary screening. I-864 / sponsor / domicile questions belong to Chapter 2 (NVC), years
+      later, so they are left out of Chapter 1.
+- [x] **Joining later / after-born children (rule confirmed, 9 FAM 503.3-2(D), 03-03-2023).**
+      A child of a marriage that existed before the principal's admission is a derivative with the
+      same priority date even if born AFTER the principal immigrates (follows to join). A spouse or
+      child acquired after the principal's admission (other than a child of that existing marriage)
+      is NOT a derivative; the principal needs a new F-2A petition. 22 CFR 42.53: acquired after
+      visa issuance but before admission still counts. Roster rules this implies:
+      - an unborn child is not added as a roster entry (no name / DOB); the parent adds the child
+        after the birth, usually as `joining_later` if the principal has already immigrated;
+      - after the principal's admission, the roster must refuse a new spouse, and refuse a new child
+        unless the child is from the marriage that existed at admission (explain the F-2A route);
+      - the roster therefore needs the principal's admission date and the marriage date of the
+        spouse on file.
+      Open: whether the roster tool should also offer an "expecting a baby" note (no sub-tasks).
+- [ ] **Free-tier preview.** Free is locked past Chapter 1 step 1, so the roster step
+      (`step_1_f4_family`, step 2) is locked for free users. Decide whether it should be open.
 
 ### Research tasks (answer before building the affected sections)
 
@@ -95,6 +126,13 @@ U.S. citizen petitioner (the account)
 
 ## 1. Journey data (source of truth)
 
+- [x] **Chapter 1 written (Dec 2026).** `data/visa-category/f-4.json` holds Chapter 1 only, built
+      from IR-2's Chapter 1: the eligibility quest (`step_1_1`: petitioner, sibling relationship,
+      evidence, beneficiary screening + F-4 wait) and the documents step (`step_1_2`) are new;
+      child-specific copy elsewhere was rewritten for siblings; the CSPA companion tool on
+      `step_1_4` was removed; the priority-date copy (`step_1_15`-`step_1_17`) now treats it as the
+      key F-4 date. Not routed yet (no `JOURNEY_DATA_MAP` entry). Listed in `AWAITING_PROFILE` in
+      `__tests__/case-strength/category-contract.test.ts` until `categories/f4.ts` exists.
 - [ ] Create `data/visa-category/f-4.json` in the **chapters schema** (copy the shape of
       `ir-5.json`: `journey_type: "F4"`, `journey_name`, `journey_description`,
       `total_estimated_months`, `chapters[]`, `documents`, plus any `*_tutorial_steps` /
