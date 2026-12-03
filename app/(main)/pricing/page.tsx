@@ -1895,7 +1895,10 @@ function PricingContent() {
               {/* Journey Cards */}
               <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
                 {EXPLORER_CARDS.map((card) => {
-                  const isLive = card.status === "Live" && Boolean(card.href);
+                  // A live journey is buyable only once checkout supports its category
+                  // (AVAILABLE_VISA_IDS). F-4 is live on /visa-category but not sold yet.
+                  const isLive =
+                    card.status === "Live" && Boolean(card.href) && AVAILABLE_VISA_IDS.includes(card.code);
                   const isSelected = card.code === visa;
                   const isIr1Card =
                     card.code.includes("IR-1") ||

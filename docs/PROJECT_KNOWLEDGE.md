@@ -182,12 +182,17 @@ Filing-method branching is expressed via `visible_when.filingMethod` (plus a leg
 **Dashboard routing (which visa renders which UI).** Single entry component
 `app/(tools)/(visa)/visa-category/[visa-journey]/page.tsx`. It does NOT load JSON
 dynamically: it statically imports the journeys it serves through **`JOURNEY_DATA_MAP`**
-(today `ir-1`, `ir-5`, `f-1`, `germany-student-journey`) and maps URL slugs to data keys
-(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `f1`->`f-1`,
-`germany-student`->`germany-student-journey`). If `isJourneySlug(slug)` matches a
-marketing slug it renders `JourneyDetailPage` first. **Adding a category = a JSON file +
-a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see below);
-the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layout.tsx` ->
+(today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to
+data keys (`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`,
+`f4-journey`->`f-4`, `f1`->`f-1`, `germany-student`->`germany-student-journey`). If
+`isJourneySlug(slug)` matches a marketing slug (`ir-1`, `ir-5`, `ir-2`, `cr-2`, `f-4` in
+`visa-category/data/journeys.ts`) it renders `JourneyDetailPage` first. **Adding a category =
+a JSON file + a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see
+below) + a `getJourneyHrefByType` route (`lib/constants/routes.ts`; the vault, My Journeys and
+the explorer's Start Journey button all link through it); the two slug maps must stay in
+sync.** A Live explorer card is buyable on `/pricing` only once its id is in that page's
+`AVAILABLE_VISA_IDS` (F-4 is live but not sold yet: checkout's `journeyTypeForVisaCategory`
+has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the

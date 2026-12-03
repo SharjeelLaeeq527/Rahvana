@@ -1,6 +1,6 @@
-import { ir1journeyHref, ir5journeyHref, ir2journeyHref } from "@/lib/constants/routes";
+import { ir1journeyHref, ir5journeyHref, ir2journeyHref, f4journeyHref } from "@/lib/constants/routes";
 
-export const JOURNEY_SLUGS = ["ir-1", "ir-5", "ir-2", "cr-2"] as const;
+export const JOURNEY_SLUGS = ["ir-1", "ir-5", "ir-2", "cr-2", "f-4"] as const;
 
 export type JourneySlug = (typeof JOURNEY_SLUGS)[number];
 
@@ -131,16 +131,18 @@ export const EXPLORER_CARDS: ExplorerJourneyCard[] = [
     highlights: ["Unmarried child under 21", "Immediate relative", "Separate petition for each child"],
   },
   {
-    // Becomes a Live card (slug + href + JOURNEY_DETAILS entry) once the F-4 journey route ships.
+    slug: "f-4",
     code: "F-4",
     title: "Sibling Visa",
     audience: "Brother or sister of a U.S. citizen age 21+",
     category: "Family",
     summary:
       "Family preference pathway for brothers and sisters of U.S. citizens, with a spouse and children able to come as derivatives.",
-    timeline: "Coming soon",
+    timeline: "Priority date based",
     successRate: "--",
-    status: "Coming soon",
+    status: "Live",
+    featured: true,
+    href: "/visa-category/f-4",
     image: "/assets/images/f4-sbilings.png",
     highlights: ["Age 21+ petitioner", "Priority date wait", "Spouse and children can join"],
   },
@@ -621,6 +623,152 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     ctaPrimary: {
       label: "Start IR-2 assessment",
       href: ir2journeyHref,
+    },
+    ctaSecondary: {
+      label: "Talk to an expert",
+      href: "/book-consultation",
+    },
+  },
+  "f-4": {
+    slug: "f-4",
+    code: "F-4",
+    title: "F-4 Sibling Visa Journey",
+    subtitle: "Brother or sister of a U.S. citizen age 21+",
+    summary:
+      "A family preference visa pathway for brothers and sisters of U.S. citizens. The sibling's spouse and unmarried children under 21 can immigrate on the same case as derivatives.",
+    heroEyebrow: "Family preference category",
+    heroImage: "/assets/images/f4-sbilings.png",
+    heroOverlay: "linear-gradient(180deg, rgba(4, 67, 73, 0.10) 0%, rgba(4, 67, 73, 0.74) 100%)",
+    quickFacts: [
+      { label: "Petitioner", value: "U.S. citizen brother or sister, age 21 or older" },
+      { label: "Qualifying relationship", value: "At least one common parent, by birth, step-relationship or adoption" },
+      { label: "Family members", value: "Spouse and unmarried children under 21 as derivatives" },
+      { label: "Visa availability", value: "Annual limit; wait for the priority date to become current" },
+    ],
+    timeline: [
+      {
+        stage: "Stage 1",
+        title: "Confirm eligibility and file Form I-130",
+        summary:
+          "The U.S. citizen sibling files Form I-130, proving citizenship and that both siblings share at least one parent.",
+        detail:
+          "Both siblings' birth certificates must show the common parent. Half, step and adopted siblings need extra records, such as the parents' marriage and divorce papers or the adoption decree. The filing date becomes the priority date.",
+        metric: "Focus: common-parent evidence and I-130 petition",
+        duration: "Varies by USCIS processing times",
+        outcome:
+          "USCIS approves the petition and sends it to the National Visa Center, where the case waits for the priority date.",
+        rahvanaSupport:
+          "Rahvana helps identify the sibling relationship type, organize both siblings' civil records, and prepare the I-130 document checklist.",
+      },
+      {
+        stage: "Stage 2",
+        title: "Priority date wait and National Visa Center (NVC) processing",
+        summary:
+          "The case waits until the priority date is current in the Visa Bulletin, then NVC collects fees, DS-260 forms, financial sponsorship and civil documents.",
+        detail:
+          "The wait is often many years. During it, keep family details current: marriages, new children and children turning 21 can change who qualifies. Each derivative family member needs a DS-260, and the petitioner files Form I-864.",
+        metric: "Focus: priority date, family updates, DS-260 and I-864",
+        duration: "Depends on the Visa Bulletin",
+        outcome:
+          "NVC declares the case documentarily complete and schedules the interview once a visa number is available.",
+        rahvanaSupport:
+          "Rahvana tracks the priority date, flags children at risk of aging out, and organizes documents for every applicant on the case.",
+      },
+      {
+        stage: "Stage 3",
+        title: "Medical examination and consular interview",
+        summary:
+          "Every applicant completes a medical examination with an authorized panel physician and attends the immigrant visa interview.",
+        detail:
+          "Bring passports, DS-260 confirmations, the appointment letter, original civil documents and police certificates for applicants aged 16 and older. The officer may ask detailed questions about the sibling relationship and the family.",
+        metric: "Focus: medical examinations, original documents and interview",
+        duration: "After the interview is scheduled",
+        outcome:
+          "The consular officer may issue the visas, request more evidence, or place the case in administrative processing.",
+        rahvanaSupport:
+          "Rahvana helps track medical preparation, original documents and F-4 interview practice for the whole family.",
+      },
+    ],
+    preparationHeading: "What Families Need Along the F-4 Sibling Visa Journey",
+    preparationDescription:
+      "F-4 cases require proof of the petitioner's U.S. citizenship, a common parent shared by both siblings, and the eligibility of every derivative family member. Rahvana helps organize the documents, applications and interview preparation for the whole family.",
+    preparationCategories: [
+      {
+        title: "Sibling Relationship Evidence",
+        description:
+          "Both siblings' birth certificates showing the common parent, plus parents' marriage, divorce, step or adoption records where needed.",
+        icon: "relationship",
+      },
+      {
+        title: "Derivative Family Records",
+        description:
+          "The beneficiary's marriage certificate and the birth certificates and passports of a spouse and children immigrating on the case.",
+        icon: "identity",
+      },
+      {
+        title: "Financial Sponsorship",
+        description:
+          "The petitioner's Form I-864, income evidence and, when needed, a joint sponsor's documents.",
+        icon: "financial",
+      },
+      {
+        title: "Government Forms & NVC Submissions",
+        description:
+          "Accurate Form I-130 and a DS-260 for each applicant, fee payments and supporting documents submitted through CEAC.",
+        icon: "forms",
+      },
+      {
+        title: "Medical & Interview Preparation",
+        description:
+          "Panel-physician medical examinations, police certificates for applicants aged 16 and older, and the original documents for the interview.",
+        icon: "interview",
+      },
+      {
+        title: "Priority Date and Age Watch",
+        description:
+          "Follow the Visa Bulletin and review CSPA age protection for children who may turn 21 during the wait.",
+        icon: "arrival",
+      },
+    ],
+    supportingResources: [
+      {
+        title: "Sibling Relationship Organizer",
+        description:
+          "Organize the birth, marriage and adoption records that prove the common parent.",
+      },
+      {
+        title: "Family NVC Document Checklist",
+        description:
+          "Track forms, civil documents and interview requirements for the beneficiary, spouse and children.",
+      },
+    ],
+    evidence: [
+      "Petitioner's proof of U.S. citizenship",
+      "Both siblings' birth certificates showing the common parent",
+      "Parents' marriage, divorce, step or adoption records, where applicable",
+      "Beneficiary's marriage certificate and children's birth certificates",
+      "Form I-864 and financial evidence",
+      "Passports, police certificates, translations and interview records for each applicant",
+    ],
+    checklist: [
+      "Confirm the petitioner is a U.S. citizen age 21 or older",
+      "Confirm both siblings share at least one parent",
+      "File Form I-130 and keep the receipt notice and priority date",
+      "Watch the Visa Bulletin until the priority date is current",
+      "Keep family details current and review CSPA for children near 21",
+      "Complete a DS-260 for each applicant and submit civil documents",
+      "Prepare the Affidavit of Support and any joint sponsor documents",
+      "Complete medical examinations and attend the consular interview",
+    ],
+    callout: {
+      eyebrow: "Important eligibility note",
+      title: "F-4 visas have a long wait and an annual limit.",
+      body:
+        "A visa number is available only when the priority date is current. Children who turn 21 or marry during the wait may stop qualifying as derivatives unless CSPA protects them.",
+    },
+    ctaPrimary: {
+      label: "Start F-4 assessment",
+      href: f4journeyHref,
     },
     ctaSecondary: {
       label: "Talk to an expert",
