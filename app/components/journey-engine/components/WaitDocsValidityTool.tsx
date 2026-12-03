@@ -81,11 +81,26 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
   const [birthCertVerified, setBirthCertVerified] = useState<boolean>(
     Boolean(savedWaitDocs.birthCertVerified)
   );
-  const [saving, setSaving] = useState(false);
+  const [pendingAction, setPendingAction] = useState<"save" | "complete" | "joining_later" | null>(
+    null
+  );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const prevApplicantIdRef = React.useRef<string>(applicant.id);
+  const isDirtyRef = React.useRef<boolean>(false);
 
-  // Keep form synced when switching between applicants
+  // Sync from cloud only when switching applicants or before the user edits the form
   React.useEffect(() => {
+    const switchedApplicant = prevApplicantIdRef.current !== applicant.id;
+    if (switchedApplicant) {
+      prevApplicantIdRef.current = applicant.id;
+      isDirtyRef.current = false;
+      setSavedMsg(null);
+      setErrorMsg(null);
+    }
+    if (!switchedApplicant && isDirtyRef.current) {
+      return;
+    }
     const nextMeta = (md.waitDocsStatus ||
       md.waitDocs ||
       applicantsObj[applicant.id]?.waitDocsStatus ||
@@ -95,7 +110,6 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
     setPassportExpiryDate(nextMeta.passportExpiryDate || "");
     setCnicOrBFormStatus(nextMeta.cnicOrBFormStatus || "valid");
     setBirthCertVerified(Boolean(nextMeta.birthCertVerified));
-    setSavedMsg(null);
   }, [applicant.id, md.waitDocsStatus, md.waitDocs, applicantsObj]);
 
   const monthsLeft = useMemo(
@@ -127,8 +141,10 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
 
   const persistWaitDocs = async (markDone: boolean) => {
     if (guard && !guard()) return;
-    setSaving(true);
+    setPendingAction(markDone ? "complete" : "save");
     setSavedMsg(null);
+    setErrorMsg(null);
+    isDirtyRef.current = true;
     try {
       await actions.updateMetadata({
         waitDocsStatus: {
@@ -139,9 +155,16 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
           updatedAt: new Date().toISOString(),
         },
       });
+      isDirtyRef.current = false;
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        if (!res) {
+          setErrorMsg(
+            "Record notes saved, but marking this applicant complete failed to sync to the cloud. Try again."
+          );
+          return;
+        }
       }
 
       setSavedMsg(
@@ -149,28 +172,38 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
           ? `Saved and marked complete for ${applicant.fullName || applicant.relation}.`
           : `Saved document status for ${applicant.fullName || applicant.relation}.`
       );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not save changes. Please try again.");
     } finally {
-      setSaving(false);
+      setPendingAction(null);
     }
   };
 
   const handleJoiningLater = async () => {
     if (guard && !guard()) return;
     if (!actions.setApplicantStepStatus) return;
-    setSaving(true);
+    setPendingAction("joining_later");
+    setSavedMsg(null);
+    setErrorMsg(null);
     try {
-      await actions.setApplicantStepStatus(
+      const res = await actions.setApplicantStepStatus(
         stepKey,
         applicant.id,
         currentSubStatus === "joining_later" ? "todo" : "joining_later"
       );
+      if (!res) {
+        setErrorMsg("Could not update applicant status. Please try again.");
+        return;
+      }
       setSavedMsg(
         currentSubStatus === "joining_later"
           ? `${applicant.fullName || applicant.relation} marked as accompanying.`
           : `${applicant.fullName || applicant.relation} marked as joining later.`
       );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not update status. Please try again.");
     } finally {
-      setSaving(false);
+      setPendingAction(null);
     }
   };
 
@@ -216,11 +249,12 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             </span>
             <select
               value={passportStatus}
-              onChange={(e) =>
+              onChange={(e) => {
+                isDirtyRef.current = true;
                 setPassportStatus(
                   e.target.value as NonNullable<WaitDocsApplicantRecord["passportStatus"]>
-                )
-              }
+                );
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             >
               <option value="valid">Valid passport on hand</option>
@@ -237,7 +271,10 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             <input
               type="date"
               value={passportExpiryDate}
-              onChange={(e) => setPassportExpiryDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setPassportExpiryDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -261,11 +298,12 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             </span>
             <select
               value={cnicOrBFormStatus}
-              onChange={(e) =>
+              onChange={(e) => {
+                isDirtyRef.current = true;
                 setCnicOrBFormStatus(
                   e.target.value as NonNullable<WaitDocsApplicantRecord["cnicOrBFormStatus"]>
-                )
-              }
+                );
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             >
               <option value="valid">Valid &amp; matches passport</option>
@@ -278,7 +316,10 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             <input
               type="checkbox"
               checked={birthCertVerified}
-              onChange={(e) => setBirthCertVerified(e.target.checked)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setBirthCertVerified(e.target.checked);
+              }}
               className="h-4 w-4 accent-[#520a50]"
             />
             <span className="text-[13px] font-medium text-[#1c2b3a]">
@@ -293,12 +334,14 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
               <button
                 type="button"
                 onClick={handleJoiningLater}
-                disabled={saving}
-                className="rounded-[10px] border border-[#d0e4f7] bg-[#fafcff] px-3.5 py-2 text-[12.5px] font-semibold text-[#3a4f63] hover:bg-[#eef4ff]"
+                disabled={pendingAction !== null}
+                className="rounded-[10px] border border-[#d0e4f7] bg-[#fafcff] px-3.5 py-2 text-[12.5px] font-semibold text-[#3a4f63] hover:bg-[#eef4ff] disabled:opacity-50"
               >
-                {currentSubStatus === "joining_later"
-                  ? "Mark Accompanying"
-                  : `${applicant.fullName || applicant.relation} will join later`}
+                {pendingAction === "joining_later"
+                  ? "Saving..."
+                  : currentSubStatus === "joining_later"
+                    ? "Mark Accompanying"
+                    : `${applicant.fullName || applicant.relation} will join later`}
               </button>
             )}
           </div>
@@ -307,18 +350,18 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             <button
               type="button"
               onClick={() => persistWaitDocs(false)}
-              disabled={saving}
-              className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb]"
+              disabled={pendingAction !== null}
+              className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
             >
-              Save Notes
+              {pendingAction === "save" ? "Saving..." : "Save Notes"}
             </button>
             <button
               type="button"
               onClick={() => persistWaitDocs(true)}
-              disabled={saving}
+              disabled={pendingAction !== null}
               className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-4 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
             >
-              {saving
+              {pendingAction === "complete"
                 ? "Saving..."
                 : currentSubStatus === "done"
                   ? "Update & Keep Complete"
@@ -336,6 +379,13 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             )}
           </div>
         </div>
+
+        {errorMsg && (
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+            <AlertTriangle size={16} className="shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
         {savedMsg && (
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">

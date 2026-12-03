@@ -118,10 +118,23 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
   const [soughtToAcquireDate, setSoughtToAcquireDate] = useState(
     savedRecord?.input?.soughtToAcquireDate || ""
   );
-  const [saving, setSaving] = useState(false);
+  const [pendingAction, setPendingAction] = useState<"save" | "complete" | null>(null);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const prevApplicantIdRef = React.useRef<string>(applicant.id);
+  const isDirtyRef = React.useRef<boolean>(false);
 
   useEffect(() => {
+    const switchedApplicant = prevApplicantIdRef.current !== applicant.id;
+    if (switchedApplicant) {
+      prevApplicantIdRef.current = applicant.id;
+      isDirtyRef.current = false;
+      setSavedMsg(null);
+      setErrorMsg(null);
+    }
+    if (!switchedApplicant && isDirtyRef.current) {
+      return;
+    }
     const rec = (md.cspaWatch ||
       applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
     setDob(rec?.input?.dateOfBirth || applicant.dateOfBirth || "");
@@ -133,7 +146,6 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     setI130ApprovalDate(rec?.input?.i130ApprovalDate || defaultApprovalDate);
     setVisaAvailableDate(rec?.input?.visaAvailableDate || "");
     setSoughtToAcquireDate(rec?.input?.soughtToAcquireDate || "");
-    setSavedMsg(null);
   }, [applicant.id, applicant.dateOfBirth, applicant.isMarried, md.cspaWatch, applicantsObj, defaultPriorityDate, defaultApprovalDate]);
 
   const result = useMemo(
@@ -165,8 +177,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
 
   const handleSave = async (markDone: boolean) => {
     if (guard && !guard()) return;
-    setSaving(true);
+    setPendingAction(markDone ? "complete" : "save");
     setSavedMsg(null);
+    setErrorMsg(null);
+    isDirtyRef.current = true;
     try {
       const record: F4CspaWatchRecord = {
         input: {
@@ -184,9 +198,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       };
 
       await actions.updateMetadata({ cspaWatch: record });
+      isDirtyRef.current = false;
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        if (!res) {
+          setErrorMsg("CSPA watch saved, but step completion could not sync yet. Please try again.");
+          return;
+        }
       }
 
       setSavedMsg(
@@ -194,8 +213,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           ? `CSPA watch saved and marked complete for ${applicant.fullName || "child"}.`
           : `CSPA watch saved for ${applicant.fullName || "child"}.`
       );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not save CSPA watch. Please try again.");
     } finally {
-      setSaving(false);
+      setPendingAction(null);
     }
   };
 
@@ -277,7 +298,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={dob}
-              onChange={(e) => setDob(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setDob(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -288,7 +312,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             </span>
             <select
               value={maritalStatus}
-              onChange={(e) => setMaritalStatus(e.target.value as F4CspaInput["maritalStatus"])}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setMaritalStatus(e.target.value as F4CspaInput["maritalStatus"]);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             >
               <option value="never_married">Never married (unmarried)</option>
@@ -304,7 +331,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={priorityDate}
-              onChange={(e) => setPriorityDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setPriorityDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -316,7 +346,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={i130ApprovalDate}
-              onChange={(e) => setI130ApprovalDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setI130ApprovalDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -328,7 +361,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={visaAvailableDate}
-              onChange={(e) => setVisaAvailableDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setVisaAvailableDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -340,7 +376,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={soughtToAcquireDate}
-              onChange={(e) => setSoughtToAcquireDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setSoughtToAcquireDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -377,18 +416,20 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           <button
             type="button"
             onClick={() => handleSave(false)}
-            disabled={saving}
-            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb]"
+            disabled={pendingAction !== null}
+            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
           >
-            Save Check
+            {pendingAction === "save" ? "Saving..." : "Save Check"}
           </button>
           <button
             type="button"
             onClick={() => handleSave(true)}
-            disabled={saving || !dob}
+            disabled={pendingAction !== null || !dob}
             className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-4 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
           >
-            {saving ? "Saving..." : `Mark ${applicant.fullName || "Child"} Checked`}
+            {pendingAction === "complete"
+              ? "Saving..."
+              : `Mark ${applicant.fullName || "Child"} Checked`}
           </button>
           {nextChild && onSelectApplicant && (
             <button
@@ -401,6 +442,13 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             </button>
           )}
         </div>
+
+        {errorMsg && (
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+            <AlertTriangle size={16} className="shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
         {savedMsg && (
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
