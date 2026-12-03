@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   Heart,
   UsersRound,
+  Users,
   Baby,
   UserRound,
   type LucideIcon,
@@ -119,6 +120,7 @@ const CATEGORY_ICON_MAP: Record<string, LucideIcon> = {
   heart: Heart,
   "users-round": UsersRound,
   baby: Baby,
+  users: Users,
 };
 
 const getCategoryIcon = (iconName: string): LucideIcon => {

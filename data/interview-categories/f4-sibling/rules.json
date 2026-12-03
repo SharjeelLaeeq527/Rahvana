@@ -1,0 +1,612 @@
+{
+  "categorySlug": "f4-sibling",
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-03",
+  "description": "F-4 sibling immigrant visa interview preparation rules using the f4-sibling questionnaire keys and question-bank categories.",
+  "designPrinciples": {
+    "philosophy": "Select F-4 questions by sibling relationship route (full, half, step, adopted), derivative family, petition timeline, sponsorship, and travel or admissibility risk.",
+    "baseQuestions": "Petitioner relationship, common parents, petition history, personal background, travel and relocation categories apply to every completed F-4 profile.",
+    "selectiveAdditions": "Half, step and adoption categories and the derivative spouse and children category are added only when the intake reports them; question-level conditions narrow individual questions.",
+    "conditionalsWork": "Rules use only f4-sibling/questionnaire.json keys and values, and includeCategories match f4-sibling/question-bank.json category names exactly."
+  },
+  "selectionStrategy": {
+    "approach": "Layered category filtering with risk-based priority boosts.",
+    "baselineQuestionCount": 35,
+    "maxQuestionsPerSession": 51,
+    "priorityHierarchy": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "questionSelectionRules": [
+    {
+      "id": "rule-critical-f4-foundation",
+      "name": "Critical F-4 foundation - petitioner, parents, petition history, background, travel and plans",
+      "description": "Every F-4 interview covers who petitioned, the shared parents, the petition timeline, personal background, admissibility and the settlement plan.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Applicant & Petitioner Relationship",
+          "Common Parents & Family Background",
+          "Petition History & Priority Date",
+          "Education, Work & Personal Background",
+          "Travel & Immigration History",
+          "Financial Support & Relocation Plans"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 100,
+        "reason": "Core F-4 readiness requires knowing the petitioner, proving common parents, and giving consistent background, admissibility and relocation answers."
+      }
+    },
+    {
+      "id": "rule-half-sibling-proof",
+      "name": "Half siblings - prove the shared parent and that parent's marriages",
+      "description": "Half sibling cases turn on one shared parent, so the marriages and divorces of that parent must be clear.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "sibling_relationship_type",
+            "operator": "in",
+            "values": [
+              "Half Siblings (Same Mother Only)",
+              "Half Siblings (Same Father Only)",
+              "Other / Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Half Sibling Relationship"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 108,
+        "reason": "Half sibling eligibility depends on proof of the shared parent and the marriage history behind each birth."
+      }
+    },
+    {
+      "id": "rule-step-or-adopted-proof",
+      "name": "Step or adopted siblings - verify marriage or adoption timing",
+      "description": "Step-sibling cases need the parents' marriage before each sibling turned 18; adoption cases need a qualifying adoption.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "sibling_relationship_type",
+            "operator": "in",
+            "values": [
+              "Stepsiblings (Through a Parent's Marriage)",
+              "Adopted Sibling",
+              "Other / Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Step or Adopted Sibling Relationship"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 110,
+        "reason": "Step and adoption routes are technical, so dates and household history must be consistent and documented."
+      }
+    },
+    {
+      "id": "rule-father-outside-marriage",
+      "name": "Relationship through the father with a birth outside marriage - legitimation questions",
+      "description": "If the shared father was not married to the mother at a sibling's birth, the officer will look for legitimation or a bona fide father-child relationship.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "parents_married_at_birth",
+            "operator": "in",
+            "values": [
+              "No",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Common Parents & Family Background",
+          "Half Sibling Relationship"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 112,
+        "reason": "A paternal link with a birth outside marriage needs extra proof that the father legally recognised the child."
+      }
+    },
+    {
+      "id": "rule-married-derivative-spouse",
+      "name": "Married applicant - derivative spouse questions",
+      "description": "A married applicant should expect questions about the spouse and the marriage, since the spouse may be on the same case.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "applicant_marital_status",
+            "operator": "in",
+            "values": [
+              "Married"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Spouse & Children (Derivatives)"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 96,
+        "reason": "Derivative spouses qualify through a valid marriage that matches the DS-260 and the marriage certificate."
+      }
+    },
+    {
+      "id": "rule-previous-marriage",
+      "name": "Divorced or widowed applicant - prior marriage questions",
+      "description": "Officers confirm that earlier marriages legally ended.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "applicant_marital_status",
+            "operator": "in",
+            "values": [
+              "Divorced",
+              "Widowed"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Spouse & Children (Derivatives)"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 92,
+        "reason": "Proof that a prior marriage ended keeps the applicant's family record clear."
+      }
+    },
+    {
+      "id": "rule-children-derivatives",
+      "name": "Applicant has children - derivative children questions",
+      "description": "Children must be listed, and only unmarried children under 21 can immigrate as derivatives.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "has_children",
+            "operator": "in",
+            "values": [
+              "Yes"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Spouse & Children (Derivatives)"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 96,
+        "reason": "Derivative children need to be listed correctly and still qualify on the interview date."
+      }
+    },
+    {
+      "id": "rule-child-aged-out",
+      "name": "Child turned 21 or married after filing - CSPA and eligibility",
+      "description": "A child who aged out or married may lose derivative status unless the CSPA age calculation protects them.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "child_aged_out",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Spouse & Children (Derivatives)",
+          "Petition History & Priority Date"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 110,
+        "reason": "Age-out and marriage after filing are common F-4 problems and need a clear, honest answer."
+      }
+    },
+    {
+      "id": "rule-life-changes-since-filing",
+      "name": "Life changes since filing - keep forms and facts consistent",
+      "description": "Marriage, children, divorce or a death after filing must be reflected on the forms.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "life_changes_since_filing",
+            "operator": "in",
+            "values": [
+              "Married After Filing",
+              "Had Children After Filing",
+              "Divorced or Widowed After Filing",
+              "Several Changes"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Spouse & Children (Derivatives)",
+          "Petition History & Priority Date"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 94,
+        "reason": "Changes during the long F-4 wait are checked against the DS-260 and civil documents."
+      }
+    },
+    {
+      "id": "rule-long-wait",
+      "name": "Petition filed 10 or more years ago - current intent and changes",
+      "description": "After a long wait, the officer may confirm that the plan to immigrate is still real and the facts are current.",
+      "priority": "medium",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "petition_filed_years_ago",
+            "operator": "in",
+            "values": [
+              "10-15 years",
+              "More than 15 years"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Petition History & Priority Date",
+          "Financial Support & Relocation Plans"
+        ],
+        "priorityBoost": [
+          "medium"
+        ],
+        "relevanceScore": 80,
+        "reason": "Long waits make it more likely that family facts and plans have changed."
+      }
+    },
+    {
+      "id": "rule-limited-contact",
+      "name": "Limited or no contact with the petitioner - relationship continuity",
+      "description": "Rare contact shifts focus onto how the sibling relationship has been kept up.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "communication_frequency",
+            "operator": "in",
+            "values": [
+              "Occasionally",
+              "Rarely",
+              "No Contact"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Applicant & Petitioner Relationship",
+          "Common Parents & Family Background"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 90,
+        "reason": "A weak contact pattern needs a clear explanation of the ongoing family relationship."
+      }
+    },
+    {
+      "id": "rule-joint-sponsor",
+      "name": "Joint sponsor involved - sponsorship questions",
+      "description": "When a joint sponsor is used, the applicant should know who they are and why they were needed.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "financial_sponsor",
+            "operator": "in",
+            "values": [
+              "Petitioner With a Joint Sponsor",
+              "Joint Sponsor Only",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Financial Support & Relocation Plans"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 90,
+        "reason": "Officers can ask about every person who signed an Affidavit of Support."
+      }
+    },
+    {
+      "id": "rule-not-working",
+      "name": "Not working, student or retired - household support questions",
+      "description": "Applicants without work should be ready to explain how the household is supported.",
+      "priority": "medium",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "employment_status",
+            "operator": "in",
+            "values": [
+              "Not Working / Homemaker",
+              "Retired",
+              "Student"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Education, Work & Personal Background",
+          "Financial Support & Relocation Plans"
+        ],
+        "priorityBoost": [
+          "medium"
+        ],
+        "relevanceScore": 80,
+        "reason": "Household support questions follow naturally when the applicant has no current job."
+      }
+    },
+    {
+      "id": "rule-prior-us-travel",
+      "name": "Prior U.S. visit or residence - dates, status and consistency",
+      "description": "Past U.S. travel creates records that will be checked against the applicant's answers.",
+      "priority": "high",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "us_travel_history",
+            "operator": "in",
+            "values": [
+              "Yes, for a visit",
+              "Yes, previously lived in the U.S.",
+              "Currently in the U.S."
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Travel & Immigration History"
+        ],
+        "priorityBoost": [
+          "high"
+        ],
+        "relevanceScore": 92,
+        "reason": "Accurate travel history prevents contradictions with entry and exit records."
+      }
+    },
+    {
+      "id": "rule-visa-refusal",
+      "name": "Visa refusal reported - explain the refusal",
+      "description": "A reported or uncertain refusal must be explained consistently with consular records.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "previous_visa_refusal",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Travel & Immigration History"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 105,
+        "reason": "Refusal history is visible to the officer and must be explained truthfully."
+      }
+    },
+    {
+      "id": "rule-immigration-violation",
+      "name": "Possible immigration violation - maximum admissibility scrutiny",
+      "description": "Overstays or status violations can create inadmissibility and need careful, truthful answers.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "immigration_violation",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Travel & Immigration History"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 115,
+        "reason": "Status violations are a serious admissibility issue."
+      }
+    },
+    {
+      "id": "rule-removal-history",
+      "name": "Removal or deportation history - detailed questioning",
+      "description": "A prior removal or deportation will be explored in depth.",
+      "priority": "critical",
+      "condition": {
+        "type": "AND",
+        "conditions": [
+          {
+            "field": "caseType",
+            "operator": "equals",
+            "value": "sibling"
+          },
+          {
+            "field": "deportation_removal_history",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "includeCategories": [
+          "Travel & Immigration History"
+        ],
+        "priorityBoost": [
+          "critical"
+        ],
+        "relevanceScore": 115,
+        "reason": "Removal history can bar admission without a waiver and will be examined closely."
+      }
+    }
+  ]
+}

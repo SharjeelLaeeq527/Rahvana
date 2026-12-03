@@ -17,6 +17,7 @@ const CONFIG_KEY_BY_CATEGORY: Record<string, string> = {
   "IR-2": "ir-2",
   "CR-2": "ir-2",
   "IR-5": "ir-5",
+  "F-4": "f-4",
 };
 
 /** Base category of the journey a purchase or journey_type belongs to (CR-2 -> IR-2). */

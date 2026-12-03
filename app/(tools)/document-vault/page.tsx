@@ -360,7 +360,7 @@ export default function DocumentVaultPage() {
           cardDesc =
             "Child of a U.S. Citizen Visa Document Vault. Keep track of birth certificates, NADRA CRC, custody records, and relationship evidence.";
         } else if (cleanCategory === "F4") {
-          // No dedicated F-4 artwork yet; the generic journey image below is used.
+          cardImage = "/assets/images/f4-sbilings.png";
           cardDesc =
             "Sibling of a U.S. Citizen Visa Document Vault. Keep track of both siblings' birth certificates, common-parent records, derivative family documents, and sponsor files.";
         }

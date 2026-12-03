@@ -42,6 +42,10 @@ interface Ds260BaselineCaptureProps {
   baseline: Ds260Baseline | undefined | null;
   onSave: (next: Ds260Baseline) => void;
   journeyType?: string;
+  /** Optional applicant label for multi-applicant journeys (F-4). */
+  applicantLabel?: string;
+  /** True when capturing a derivative applicant (hides petitioner DOB comparison). */
+  isDerivative?: boolean;
 }
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -51,6 +55,8 @@ export function Ds260BaselineCapture({
   baseline,
   onSave,
   journeyType,
+  applicantLabel,
+  isDerivative = false,
 }: Ds260BaselineCaptureProps) {
   const [marriageDate, setMarriageDate] = useState(baseline?.marriageDate ?? "");
   const [petitionerDob, setPetitionerDob] = useState(baseline?.petitionerDateOfBirth ?? "");
@@ -138,7 +144,9 @@ export function Ds260BaselineCapture({
               <CalendarDays size={18} color="#1e40af" />
             </div>
             <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] leading-snug">
-              Confirm these dates match your DS-260
+              {applicantLabel
+                ? `Confirm DS-260 dates for ${applicantLabel}`
+                : "Confirm these dates match your DS-260"}
             </h3>
           </div>
           <p className="text-[12px] text-[#57534e] leading-relaxed">
@@ -204,7 +212,7 @@ export function Ds260BaselineCapture({
           </div>
           <div className="flex flex-col gap-1">
             <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
-              Beneficiary DOB
+              {isDerivative ? `${applicantLabel || "Applicant"} DOB` : "Beneficiary DOB"}
             </label>
             <input
               type="date"

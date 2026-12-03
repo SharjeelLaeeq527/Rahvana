@@ -4381,5 +4381,42 @@
         }
       }
     }
+  },
+  "journeyApplicants": {
+    "progress": "{done} of {counted} done",
+    "statusTodo": "To do",
+    "statusDone": "Done",
+    "statusJoiningLater": "Joining later",
+    "markDoneFor": "Mark done for {name}",
+    "markTodoFor": "Mark {name} as not done",
+    "markJoiningLater": "{name} is joining later",
+    "resumeApplicant": "{name} is joining now",
+    "workingOnFor": "You are working on this step for",
+    "formsFilledBy": "Forms filled by {name}",
+    "nextPerson": "Next: {name}",
+    "missingDob": "Add a date of birth for {name} to see age-based tasks.",
+    "relation": {
+      "Principal": "You",
+      "Spouse": "Spouse",
+      "Child": "Child"
+    },
+    "roster": {
+      "title": "Who is coming with you?",
+      "subtitle": "Add your spouse and unmarried children under 21. You can change this later.",
+      "add": "Add family member",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "remove": "Remove",
+      "removeReason": "Why are you removing this person?",
+      "fullName": "Full name",
+      "relationLabel": "Relationship",
+      "dateOfBirth": "Date of birth",
+      "isMarried": "Married",
+      "statusLabel": "Status",
+      "empty": "No family members added yet.",
+      "saved": "Family members updated",
+      "syncFailed": "Saved, but progress could not refresh. Reload the page."
+    }
   }
 }

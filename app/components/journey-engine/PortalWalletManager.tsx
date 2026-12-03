@@ -242,15 +242,21 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      const normalizeFee = (v: unknown) =>
+        v === "Not Started" ? "Not paid" : v === "Pending" ? "In process" : String(v || "");
+      const rawIvByApplicant =
+        data?.ivByApplicant && typeof data.ivByApplicant === "object"
+          ? (data.ivByApplicant as Record<string, string>)
+          : {};
+      const normalizedIvByApplicant: Record<string, string> = {};
+      for (const [k, v] of Object.entries(rawIvByApplicant)) {
+        normalizedIvByApplicant[k] = normalizeFee(v);
+      }
       setLocalData({
         ...data,
-        aos:
-          data.aos === "Not Started"
-            ? "Not paid"
-            : data.aos === "Pending"
-              ? "In process"
-              : data.aos,
-        iv: data.iv === "Not Started" ? "Not paid" : data.iv === "Pending" ? "In process" : data.iv,
+        aos: normalizeFee(data?.aos),
+        iv: normalizeFee(data?.iv),
+        ivByApplicant: normalizedIvByApplicant,
       });
       if (effectiveApplicants.length > 0) {
         setSelectedApplicantId(effectiveApplicants[0].id);
@@ -261,6 +267,10 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   if (!isOpen) return null;
 
   const currentApplicant = effectiveApplicants.find((a) => a.id === selectedApplicantId);
+  const currentApplicantIv =
+    effectiveApplicants.length > 1 && currentApplicant
+      ? localData?.ivByApplicant?.[currentApplicant.id] ?? localData.iv ?? ""
+      : localData.iv || "";
 
   return (
     <div className="fixed inset-0 z-300 flex items-center justify-center p-5">
@@ -349,8 +359,25 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                   </span>
                 </div>
                 <CustomDropdown
-                  value={localData.iv}
-                  onChange={(value) => setLocalData({ ...localData, iv: value })}
+                  value={currentApplicantIv}
+                  onChange={(value) => {
+                    if (effectiveApplicants.length > 1 && currentApplicant) {
+                      const nextMap = {
+                        ...(localData.ivByApplicant || {}),
+                        [currentApplicant.id]: value,
+                      };
+                      const allPaid = effectiveApplicants.every(
+                        (a) => (nextMap[a.id] || localData.iv) === "Paid"
+                      );
+                      setLocalData({
+                        ...localData,
+                        ivByApplicant: nextMap,
+                        iv: allPaid ? "Paid" : value,
+                      });
+                    } else {
+                      setLocalData({ ...localData, iv: value });
+                    }
+                  }}
                   options={[
                     { value: "", label: "Select status..." },
                     { value: "Not paid", label: "Not paid" },

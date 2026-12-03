@@ -871,7 +871,7 @@ export class CaseDataValidationEngine {
     },
 
     visa_category: (value) => {
-      const valid = ["IR-1", "IR-5", "IR-2", "CR-2"];
+      const valid = ["IR-1", "IR-5", "IR-2", "CR-2", "F-4"];
       return !valid.includes(value)
         ? [`Must be a valid visa category from: ${valid.join(", ")}`]
         : [];
@@ -1098,6 +1098,12 @@ export class JourneyService {
       // Create journey in database
       const journey = await db.createJourneyDB(journeyInput, client);
 
+      const createdCaseData = await Promise.all(
+        caseDataInput.map((item) =>
+          db.upsertCaseDataDB(journey.id, item.data_key, item, client)
+        )
+      );      
+
       // Create chapters and steps
       const createdChapters: Chapter[] = [];
       let totalStepsCreated = 0;
@@ -1167,7 +1173,7 @@ export class JourneyService {
         chapters: createdChapters,
         total_steps_created: totalStepsCreated,
         case_data_keys: caseDataKeys,
-        // case_data_initialized: createdCaseData.length,
+        case_data_initialized: createdCaseData.length,
         progress_summary: progressSummary,
         interview_session_created: interviewSessionCreated,
         message: `Journey created: ${journeyInput.journey_name} (${createdChapters.length} chapters, ${totalStepsCreated} steps)`,

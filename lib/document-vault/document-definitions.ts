@@ -3005,7 +3005,10 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Original birth certificate of the U.S. citizen petitioner, showing both parents' names.",
     category: "CIVIL",
+<<<<<<< HEAD
     // F-4: the petitioner's birth record is half of the common-parent proof.
+=======
+>>>>>>> b2a676b5c325a9f06d8bc811f6170227a3d20b7a
     applicableVisas: ["IR-5", "F-4"],
     roles: ["PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
@@ -3068,7 +3071,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Marriage certificate of the petitioner's biological parents, generally required to establish relationship with biological father.",
     category: "CIVIL",
-    applicableVisas: ["IR-5"],
+    applicableVisas: ["IR-5", "F-4"],
     roles: ["BENEFICIARY", "PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,
@@ -3138,7 +3141,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
     name: "Final Adoption Decree",
     description: "Official decree establishing the legal adoption of the petitioner.",
     category: "CIVIL",
-    applicableVisas: ["IR-5"],
+    applicableVisas: ["IR-5", "F-4"],
     roles: ["BENEFICIARY", "PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,
@@ -3358,7 +3361,7 @@ const CHILD_DOCS: DocumentDefinition[] = [
     description:
       "Custody order and the other parent's written consent, or a legal basis for proceeding without it, when a child immigrates with one parent.",
     category: "LEGAL",
-    applicableVisas: ["IR-2", "CR-2"],
+    applicableVisas: ["IR-2", "CR-2", "F-4"],
     roles: ["PETITIONER", "BENEFICIARY"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,
