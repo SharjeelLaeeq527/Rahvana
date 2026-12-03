@@ -408,8 +408,6 @@ export default function DocumentVaultPage() {
       return "/visa-category/ir2-journey";
     }
     if (type?.startsWith("f4")) {
-      // The F-4 route is registered by the journey work; until getJourneyHrefByType knows
-      // it, send the user to the journey explorer rather than to the IR-1 roadmap.
       return getJourneyHrefByType(activeJourney?.journey_type) || explorejourneyHref;
     }
     return ir1journeyHref;

@@ -3068,7 +3068,8 @@ const PARENT_DOCS: DocumentDefinition[] = [
     description:
       "Marriage certificate of the petitioner's biological parents, generally required to establish relationship with biological father.",
     category: "CIVIL",
-    applicableVisas: ["IR-5", "F-4"],
+    // F-4 uses its own "Siblings' Parents' Marriage Certificate" row (sibling-parents-marriage-cert).
+    applicableVisas: ["IR-5"],
     roles: ["BENEFICIARY", "PETITIONER"],
     stages: ["USCIS", "NVC", "INTERVIEW"],
     required: false,

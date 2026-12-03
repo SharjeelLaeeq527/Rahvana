@@ -121,7 +121,13 @@ export function mapDocumentNameToId(name: string): string {
   }
 
   // Petitioner birth certificate check
-  if (normalized.includes("birth certificate of petitioner") || normalized.includes("birth certificate (petitioner)")) {
+  // "Petitioner's Original or Certified Birth Certificate" (F-4) is the petitioner's own record;
+  // citizenship-proof titles that merely list a birth certificate keep their own row.
+  if (
+    normalized.includes("birth certificate of petitioner") ||
+    normalized.includes("birth certificate (petitioner)") ||
+    (normalized.startsWith("petitioner") && normalized.includes("birth certificate") && !normalized.includes("citizenship"))
+  ) {
     return "birth-cert-petitioner";
   }
 
@@ -211,7 +217,11 @@ export function mapDocumentNameToId(name: string): string {
     }
   }
 
-  // Route packets and backup evidence
+  // Route packets and backup evidence. A relationship backup set (e.g. the F-4 "Sibling and
+  // Family Relationship Backup Set") is relationship evidence, not prior-year tax backup.
+  if (normalized.includes("relationship") && normalized.includes("backup")) {
+    return "relationship-evidence-backup";
+  }
   if (normalized.includes("prior-year") || normalized.includes("prior year") || normalized.includes("backup")) {
     return "prior-year-backup";
   }
