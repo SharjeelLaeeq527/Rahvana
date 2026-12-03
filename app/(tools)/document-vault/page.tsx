@@ -12,8 +12,7 @@ import {
   getDocumentsByCategory,
 } from "@/lib/document-vault/personalization-engine";
 import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
-import type { UploadedDocument, VisaCategory, ScenarioFlags } from "@/lib/document-vault/types";
-import { VISA_FLAG_REGISTRY } from "@/lib/document-vault/flag-registry";
+import type { UploadedDocument, ScenarioFlags } from "@/lib/document-vault/types";
 import { DocumentCard } from "@/app/components/document-vault/DocumentCard";
 import { DocumentTableView } from "@/app/components/document-vault/DocumentTableView";
 import { DocumentPreviewModal } from "@/app/components/document-vault/DocumentPreviewModal";
@@ -27,20 +26,13 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
   Search,
   X as CloseIcon,
   ShieldCheck,
   ChevronDown,
-  Zap,
-  CheckCircle,
   AlertCircle,
   List,
   LayoutGrid,
@@ -1038,6 +1030,17 @@ export default function DocumentVaultPage() {
     return ["all", "required", "optional", ...cats];
   }, [filteredDocumentsByCategory]);
 
+  const visibleCategories = useMemo(() => {
+    const visible = categories.slice(0, 5);
+    if (!categories.slice(5).includes(activeTab)) return visible;
+    return [...visible.slice(0, 4), activeTab];
+  }, [activeTab, categories]);
+
+  const moreCategories = useMemo(
+    () => categories.filter((category) => !visibleCategories.includes(category)),
+    [categories, visibleCategories]
+  );
+
   if (authLoading || isInitializing || journeysLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -1752,12 +1755,12 @@ export default function DocumentVaultPage() {
 
                 {/* Right Side: Document Management Tabs */}
                 <div className="lg:col-span-9">
-                  <Tabs defaultValue="required" className="w-full" onValueChange={setActiveTab}>
+                  <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
                     <div className="mb-6 flex flex-col justify-between gap-3 rounded-[24px] border border-[#E2E5E8] bg-white p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)] xl:mb-8 xl:flex-row xl:items-center">
                       <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
                         <div className="no-scrollbar w-full overflow-x-auto">
                           <TabsList className="inline-flex h-auto min-w-max shrink-0 bg-transparent p-0">
-                            {categories.slice(0, 5).map((cat) => (
+                            {visibleCategories.map((cat) => (
                               <TabsTrigger
                                 key={cat}
                                 value={cat}
@@ -1772,28 +1775,21 @@ export default function DocumentVaultPage() {
                                       : getCategoryDisplayName(cat, t)}
                               </TabsTrigger>
                             ))}
-                            {categories.length > 5 && (
-                              <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    className="h-9 gap-1 rounded-lg px-3 text-xs font-bold"
-                                  >
-                                    {t("documentVaultPage.page.more")}{" "}
-                                    <ChevronDown className="h-3 w-3" />
-                                  </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                  {categories.slice(5).map((cat) => (
-                                    <DropdownMenuItem key={cat} onClick={() => setActiveTab(cat)}>
-                                      {cat === "optional"
-                                        ? "Optional"
-                                        : getCategoryDisplayName(cat, t)}
-                                    </DropdownMenuItem>
-                                  ))}
-                                </DropdownMenuContent>
-                              </DropdownMenu>
+                            {moreCategories.length > 0 && (
+                              <CustomDropdown
+                              value={moreCategories.includes(activeTab) ? activeTab : ""}
+                              onChange={(value) => setActiveTab(value)}
+                              placeholder={t("documentVaultPage.page.more")}
+                              className="w-auto min-w-[130px]"
+                              triggerClassName="h-9 min-h-9 rounded-lg border border-transparent bg-transparent px-3 text-xs font-bold text-gray-700 shadow-none hover:bg-gray-100"
+                              options={moreCategories.map((cat) => ({
+                                value: cat,
+                                label:
+                                  cat === "optional"
+                                    ? "Optional"
+                                    : getCategoryDisplayName(cat, t),
+                              }))}
+                            />
                             )}
                           </TabsList>
                         </div>

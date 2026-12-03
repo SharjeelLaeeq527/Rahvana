@@ -1170,7 +1170,7 @@ export default function BookConsultationTool({
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <FieldLabel title="Issue Category"/> 
+                <FieldLabel title="Issue Category" />
                 <CustomDropdown
                   value={formData.issue_category}
                   onChange={(value) => {
@@ -1257,7 +1257,7 @@ export default function BookConsultationTool({
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <FieldLabel title="Full Name"/>
+                <FieldLabel title="Full Name" />
                 <div className="relative">
                   <User className="absolute top-3.5 left-3 h-5 w-5 text-gray-400" />
                   <input
@@ -1455,35 +1455,37 @@ export default function BookConsultationTool({
                 <p className="mt-1 text-sm text-red-600">{errors.case_summary}</p>
               )}
             </div>
-            <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5">
-              <label className="group flex cursor-pointer items-start gap-3">
-                <div className="relative mt-0.5 flex h-5 items-center">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={formData.consent}
-                    onChange={(e) => {
-                      handleInputChange("consent", e.target.checked);
-                      // Clear error when user checks the box
-                      if (errors.consent && e.target.checked) {
-                        setErrors((prev) => {
-                          const newErrors = { ...prev };
-                          delete newErrors.consent;
-                          return newErrors;
-                        });
-                      }
-                    }}
-                    className={`h-4 w-4 cursor-pointer rounded text-teal-600 focus:ring-teal-500 ${
-                      errors.consent ? "border-red-500" : "border-gray-300"
-                    }`}
-                  />
-                </div>
-                <span className="text-xs leading-relaxed font-medium text-gray-600 transition-colors group-hover:text-teal-900">
+            <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5 sm:p-6">
+              <label className="group flex cursor-pointer items-start gap-3.5">
+                <input
+                  type="checkbox"
+                  required
+                  checked={formData.consent}
+                  onChange={(e) => {
+                    handleInputChange("consent", e.target.checked);
+
+                    if (errors.consent && e.target.checked) {
+                      setErrors((prev) => {
+                        const newErrors = { ...prev };
+                        delete newErrors.consent;
+                        return newErrors;
+                      });
+                    }
+                  }}
+                  className={`mt-0.5 h-3 w-3 shrink-0 cursor-pointer rounded border ${
+                    errors.consent ? "border-red-500" : "border-gray-300"
+                  } text-teal-600 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2`}
+                />
+
+                <span className="min-w-0 flex-1 pl-2 text-[14px] leading-6 font-medium text-gray-600 transition-colors group-hover:text-teal-900">
                   I consent to being contacted via email and WhatsApp. I understand this
                   consultation provides general guidance and does not constitute legal advice.
                 </span>
               </label>
-              {errors.consent && <p className="mt-1 text-sm text-red-600">{errors.consent}</p>}
+
+              {errors.consent && (
+                <p className="mt-2.5 pl-[30px] text-sm text-red-600">{errors.consent}</p>
+              )}
             </div>
           </div>
         );
@@ -2490,7 +2492,7 @@ export default function BookConsultationTool({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && fetchUserBookings(searchQuery)}
-                    className="w-full pr-4 pl-10"
+                  className="w-full pr-4 pl-10"
                 />
                 <Globe className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400" />
               </div>
@@ -2695,12 +2697,7 @@ export default function BookConsultationTool({
             service="consult"
             title="Expert consultation"
             tagline={SERVICE_SKIN_TAGLINE.consult}
-            steps={[
-              "Your case",
-              "Contact",
-              "Pick a time",
-              ...(isJourney ? [] : ["Review & pay"]),
-            ]}
+            steps={["Your case", "Contact", "Pick a time", ...(isJourney ? [] : ["Review & pay"])]}
             current={consultShowIntro ? -1 : consultCurrentStep - 1}
             onStepSelect={consultShowIntro ? undefined : (j) => setCurrentStep(j + 1)}
             heading={
@@ -2779,9 +2776,8 @@ export default function BookConsultationTool({
                 )}
 
                 <p className="mt-6 text-[12px] leading-[1.65] text-[#66787a]">
-                  Consultation slots are subject to expert availability. Rahvana provides
-                  scheduling and guidance only; final immigration decisions rest with USCIS and
-                  your consulate.
+                  Consultation slots are subject to expert availability. Rahvana provides scheduling
+                  and guidance only; final immigration decisions rest with USCIS and your consulate.
                 </p>
               </div>
             ) : (

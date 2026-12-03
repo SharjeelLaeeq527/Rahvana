@@ -104,27 +104,27 @@ const VISA_FORMS: VisaForm[] = [
   //   description:
   //     "Petition for fiancé(e) visa (K-1). Allows fiancé to enter US to marry within 90 days. Marriage must occur before AOS filing.",
   // },
-  // {
-  //   id: "i485",
-  //   code: "I-485",
-  //   name: "Application to Register Permanent Residence or Adjust Status",
-  //   agency: "USCIS",
-  //   journeys: ["AOS"],
-  //   stage: "USCIS Filing",
-  //   category: ["AOS"],
-  //   keywords: [
-  //     "adjustment",
-  //     "status",
-  //     "green card",
-  //     "aos",
-  //     "permanent residence",
-  //   ],
-  //   type: "pdf",
-  //   officialLink:
-  //     "https://www.uscis.gov/sites/default/files/document/forms/i-485.pdf",
-  //   description:
-  //     "Main application for adjustment of status to permanent resident. Filed by beneficiaries already in the US seeking green card.",
-  // },
+  {
+    id: "i485",
+    code: "I-485",
+    name: "Application to Register Permanent Residence or Adjust Status",
+    agency: "USCIS",
+    journeys: ["IR1-CR1", "IR5"],
+    stage: "USCIS Filing",
+    category: ["Family Based", "AOS"],
+    keywords: [
+      "adjustment",
+      "status",
+      "green card",
+      "aos",
+      "permanent residence",
+    ],
+    type: "pdf",
+    officialLink:
+      "https://www.uscis.gov/sites/default/files/document/forms/i-485.pdf",
+    description:
+      "Main application for adjustment of status to permanent resident. Filed by beneficiaries already in the US seeking green card.",
+  },
   // {
   //   id: "i765",
   //   code: "I-765",
