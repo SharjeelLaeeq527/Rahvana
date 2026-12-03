@@ -15,7 +15,6 @@
 
 import fs from "fs";
 import path from "path";
-import type { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
 import {
   Journey,
   JourneyInput,
@@ -26,6 +25,7 @@ import {
   CaseData,
   CaseDataInput,
 } from "./types";
+import { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
 
 // Raw JSON structure from visa-category data files
 interface RawJourneyJSON {
@@ -64,6 +64,10 @@ interface RawStep {
   logic?: string;
   dependencies?: string[];
   visible_when?: Record<string, unknown>;
+  /** F-4: "case" (default) or "per_applicant". */
+  applicant_scope?: ApplicantScope;
+  /** F-4: which applicants receive a sub-task on a per_applicant step. */
+  applicant_visible_when?: ApplicantVisibleWhen;
   estimated_duration_days?: number;
   is_required?: boolean;
   display_order: number;
@@ -101,8 +105,6 @@ interface RawStep {
     icon: string;
     group: string;
   }>;
-  applicant_scope?: ApplicantScope;
-  applicant_visible_when?: ApplicantVisibleWhen;
 }
 
 // CONFIG LOADER CLASS - Loads JSON configs and transforms them into database records
@@ -208,8 +210,11 @@ export class ConfigLoader {
         possible_outcomes: step.possibleOutcomes,
         next_trigger: step.nextTrigger,
         branch: step.branch,
-        applicant_scope: step.applicant_scope,
-        applicant_visible_when: step.applicant_visible_when,
+        // F-4 applicant scope (absent on IR-1/IR-2/IR-5 -> treated as "case")
+        ...(step.applicant_scope && { applicant_scope: step.applicant_scope }),
+        ...(step.applicant_visible_when && {
+          applicant_visible_when: step.applicant_visible_when,
+        }),
       };
 
       return {
@@ -285,16 +290,6 @@ export class ConfigLoader {
       keys.add("visaClass");
     }
 
-    if (visaType === "F4" || visaType === "F-4") {
-      keys.add("priority_date");
-      keys.add("priorityDateCurrent");
-      keys.add("has_derivative_spouse");
-      keys.add("has_derivative_children");
-      keys.add("derivative_count");
-      keys.add("has_applicant_age_16_plus");
-      keys.add("nvc_case_number");
-    }
-
     // Extract from visible_when conditions
     for (const chapter of rawJSON.chapters) {
       for (const step of chapter.steps) {
@@ -329,13 +324,6 @@ export class ConfigLoader {
       child_relationship_type: "string",
       visaClass: "string",
       child_date_of_birth: "date",
-      priority_date: "date",
-      priorityDateCurrent: "boolean",
-      has_derivative_spouse: "boolean",
-      has_derivative_children: "boolean",
-      derivative_count: "number",
-      has_applicant_age_16_plus: "boolean",
-      nvc_case_number: "string",
     };
 
     for (const chapter of rawJSON.chapters) {
@@ -432,7 +420,7 @@ export class ConfigLoader {
       "CR-2": "CR-2",
       F4: "F-4",
       "F-4": "F-4",
-    };
+    };    
 
     return mapping[journeyType] || journeyType;
   }

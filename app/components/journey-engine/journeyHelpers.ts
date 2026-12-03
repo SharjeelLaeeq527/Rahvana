@@ -1,11 +1,7 @@
 import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
-import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import type {
-  ApplicantRelation,
-  ApplicantVisibleWhen,
-  JourneyApplicant,
-  StepApplicantMetadataMap,
-} from "@/types/applicant";
+import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import type { ApplicantRelation, JourneyApplicant } from "@/types/applicant";
+import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
 
 /**
  * Get the display number for a step.
@@ -331,22 +327,24 @@ export function getQuestProgress(step: any, state: any) {
   };
 }
 
-export function computeAgeYears(dateOfBirth?: string): number | null {
-  if (!dateOfBirth) return null;
-  const birth = new Date(dateOfBirth);
-  if (isNaN(birth.getTime())) return null;
-  const now = new Date();
-  let age = now.getFullYear() - birth.getFullYear();
-  const m = now.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) {
-    age--;
-  }
-  return age;
-}
+// ── F-4 applicant helpers (pure; implemented in lib so API routes can import them) ──
+export {
+  PRINCIPAL_APPLICANT_ID,
+  calculateUtcAge,
+  buildApplicantRoster,
+  applicantMatchesRule,
+  getApplicantsForStep,
+  getApplicantsMissingDobForStep,
+  getApplicantStepState,
+  getStepApplicantProgress,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
+export type { StepApplicantProgress } from "@/lib/journey/applicantHelpers";
+export { getStepApplicantRules, isPerApplicantStep } from "@/lib/journey/applicantScope";
 
 /**
  * Filters a `doc_list` group array for an F-4 applicant by optional
- * `applicant_relations` and `min_age` item constraints.
+ * `applicant_relations` and `min_age` item constraints using UTC calendar age.
  */
 export function filterCivilDocGroupsForApplicant<
   TItem extends {
@@ -358,7 +356,7 @@ export function filterCivilDocGroupsForApplicant<
   },
 >(groups: TGroup[], applicant: JourneyApplicant | null | undefined): TGroup[] {
   if (!applicant) return groups;
-  const age = computeAgeYears(applicant.dateOfBirth);
+  const age = calculateUtcAge(applicant.dateOfBirth);
   return groups
     .map((group) => ({
       ...group,
@@ -380,82 +378,8 @@ export function filterCivilDocGroupsForApplicant<
 }
 
 /**
- * Filters a journey's applicant roster (principal + derivatives) for a per-applicant step
- * using `step.applicant_visible_when` and excludes soft-removed applicants.
- */
-export function getApplicantsForStep(
-  step: RoadmapStepV3,
-  applicants: JourneyApplicant[] = []
-): JourneyApplicant[] {
-  const active = applicants.filter((a) => a.status !== "removed");
-  if (step.applicant_scope !== "per_applicant") return [];
-
-  const rules: ApplicantVisibleWhen | undefined = step.applicant_visible_when;
-  if (!rules) return active;
-
-  return active.filter((applicant) => {
-    if (rules.relation && rules.relation.length > 0 && !rules.relation.includes(applicant.relation)) {
-      return false;
-    }
-    if (rules.status && rules.status.length > 0 && applicant.status !== "removed") {
-      if (!rules.status.includes(applicant.status)) return false;
-    }
-    if (rules.minAge !== undefined) {
-      const age = computeAgeYears(applicant.dateOfBirth);
-      // If DOB is unknown yet, keep the applicant visible rather than silently hiding a required step.
-      if (age !== null && age < rules.minAge) {
-        return false;
-      }
-    }
-    return true;
-  });
-}
-
-/**
- * Computes sub-step completion counts for a per-applicant step from `step.metadata.applicants`.
- * Applicants marked "joining_later" (on their roster entry or sub-step status) do not block
- * parent step completion.
- */
-export function getStepApplicantProgress(
-  step: RoadmapStepV3,
-  stepMetadata: { applicants?: StepApplicantMetadataMap } | undefined,
-  applicants: JourneyApplicant[] = []
-) {
-  const visible = getApplicantsForStep(step, applicants);
-  const progressMap: StepApplicantMetadataMap = stepMetadata?.applicants || {};
-
-  let done = 0;
-  let counted = 0;
-  let joiningLater = 0;
-
-  for (const applicant of visible) {
-    const entry = progressMap[applicant.id];
-    const isJoiningLater =
-      applicant.status === "joining_later" || entry?.status === "joining_later";
-
-    if (isJoiningLater) {
-      joiningLater++;
-      continue;
-    }
-
-    counted++;
-    if (entry?.status === "done") {
-      done++;
-    }
-  }
-
-  return {
-    done,
-    counted,
-    joiningLater,
-    totalVisible: visible.length,
-    isComplete: counted > 0 && done >= counted,
-  };
-}
-
-/**
- * Resolves the active applicant list for a journey, preferring CandidateContext
- * `activeApplicants` when populated and falling back to `metadata.f4Derivatives`.
+ * Resolves the active applicant roster, preferring CandidateContext `activeApplicants`
+ * and falling back to `metadata.f4Derivatives` with a synthesized Principal entry.
  */
 export function resolveApplicantsList(
   candidateApplicants?: JourneyApplicant[] | null,
@@ -466,8 +390,7 @@ export function resolveApplicantsList(
     if (hasDerivativesInCtx || !metadata?.f4Derivatives?.length) {
       return candidateApplicants;
     }
-    const principal = candidateApplicants[0];
-    return [principal, ...metadata.f4Derivatives];
+    return [candidateApplicants[0], ...metadata.f4Derivatives];
   }
   const fallbackDerivatives = Array.isArray(metadata?.f4Derivatives)
     ? metadata!.f4Derivatives
@@ -478,6 +401,7 @@ export function resolveApplicantsList(
       relation: "Principal",
       fullName: "Principal Sibling",
       status: "active",
+      removed: false,
     },
     ...fallbackDerivatives,
   ];

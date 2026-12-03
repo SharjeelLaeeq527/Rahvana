@@ -3,7 +3,35 @@ import { stepService } from "@/lib/journey/service";
 import * as db from "@/lib/journey/data-access";
 import type { StepUpdate } from "@/lib/journey/types";
 import { stepCompletionEngine } from "@/lib/journey/service";
+import { resolveServerStepRules } from "@/lib/journey/applicantStepRules";
+import { aggregateForStep } from "@/lib/journey/applicantStepProgressService";
+import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
+import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { createClient } from "@/lib/supabase/server";
+import type { CandidateProfile } from "@/types/candidate";
 import { E, msg, normalizeError } from "@/lib/errors";
+
+/**
+ * For a per_applicant parent: { perApplicant: true, isComplete } from the server-side
+ * aggregate. For every other step: { perApplicant: false }.
+ */
+async function perApplicantGate(step: { step_key: string; metadata?: any }, journeyType: string) {
+  const rules = resolveServerStepRules(step, journeyType);
+  if (rules.scope !== "per_applicant") return { perApplicant: false as const };
+
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  const { data: profileRow } = await supabase
+    .from("user_profiles")
+    .select("profile_details")
+    .eq("id", auth.user?.id ?? "")
+    .maybeSingle();
+  const details = (profileRow?.profile_details || {}) as { candidates?: unknown };
+  const roster = Array.isArray(details.candidates) ? (details.candidates as CandidateProfile[]) : [];
+  const candidate = findCandidateForJourneyKey(roster, journeyType);
+  const progress = aggregateForStep(rules, step.metadata, buildApplicantRoster(candidate));
+  return { perApplicant: true as const, isComplete: progress.isComplete };
+}
 
 // GET /api/steps/[id] - Get step details with metadata and visibility context
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -93,6 +121,44 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     const stepId = (await params).id;
     const updates: StepUpdate = await request.json();
 
+    const existing = await db.getStepDB(stepId);
+    if (!existing) {
+      return NextResponse.json(
+        { error: msg(E.CASE_DATA_NOT_FOUND), code: "NOT_FOUND" },
+        { status: 404 }
+      );
+    }
+
+    // Never let a client replace metadata.applicants (sub-task state is server-owned).
+    if (updates.metadata !== undefined) {
+      const current = (existing.metadata || {}) as Record<string, unknown>;
+      const incoming = { ...(updates.metadata as Record<string, unknown>) };
+      delete incoming.applicants;
+      updates.metadata = {
+        ...current,
+        ...incoming,
+        ...(current.applicants !== undefined && { applicants: current.applicants }),
+      };
+    }
+
+    // A status write on a per_applicant parent must agree with its sub-tasks.
+    if (updates.status) {
+      const chapter = await db.getChapterDB(existing.chapter_id);
+      const journey = chapter ? await db.getJourneyDB(chapter.journey_id) : null;
+      if (journey) {
+        const gate = await perApplicantGate(existing, journey.journey_type);
+        if (gate.perApplicant) {
+          return NextResponse.json(
+            {
+              error: "Per-applicant steps are updated per person.",
+              code: "PER_APPLICANT_STEP",
+            },
+            { status: 409 }
+          );
+        }
+      }
+    }
+
     const result = await stepService.updateStep(stepId, updates);
 
     return NextResponse.json({ success: true, data: result }, { status: 200 });
@@ -164,6 +230,17 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json(
         { error: "Upgrade required to complete steps", code: "UPGRADE_REQUIRED" },
         { status: 403 }
+      );
+    }
+
+    const gate = await perApplicantGate(step, journey.journey_type);
+    if (gate.perApplicant && !gate.isComplete) {
+      return NextResponse.json(
+        {
+          error: "Complete this step for each applicant first.",
+          code: "PER_APPLICANT_INCOMPLETE",
+        },
+        { status: 409 }
       );
     }
 

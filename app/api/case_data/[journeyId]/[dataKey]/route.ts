@@ -3,6 +3,7 @@ import { caseDataService } from "@/lib/journey/service";
 import * as db from "@/lib/journey/data-access";
 import type { CaseDataUpdate } from "@/lib/journey/types";
 import { normalizeError, E } from "@/lib/errors";
+import { SERVER_OWNED_CASE_DATA_KEYS } from "@/lib/journey/applicantDataKeys";
 
 // GET /api/case_data/[journeyId]/[dataKey] - Retrieve single case data
 export async function GET(
@@ -35,6 +36,17 @@ export async function PATCH(
 ) {
   try {
     const { journeyId, dataKey } = await params;
+
+    if (SERVER_OWNED_CASE_DATA_KEYS.has(dataKey)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `This key is managed by the server: ${dataKey}`,
+        },
+        { status: 400 }
+      );
+    }
+
     const updates: CaseDataUpdate = await request.json();
 
     // Use upsert to handle both create and update cases
@@ -73,6 +85,16 @@ export async function DELETE(
 ) {
   try {
     const { journeyId, dataKey } = await params;
+
+    if (SERVER_OWNED_CASE_DATA_KEYS.has(dataKey)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `This key is managed by the server: ${dataKey}`,
+        },
+        { status: 400 }
+      );
+    }
 
     await caseDataService.deleteCaseData(journeyId, dataKey);
 

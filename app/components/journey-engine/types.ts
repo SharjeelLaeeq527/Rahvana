@@ -1,4 +1,4 @@
-import type { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
+import { ApplicantScope, ApplicantStepState, ApplicantVisibleWhen } from "@/types/applicant";
 
 export interface RoadmapStepV3 {
   step_key: string;
@@ -25,6 +25,17 @@ export interface RoadmapStepV3 {
   tool_integration?: string | null;
   dependencies: string[];
   visible_when: Record<string, string | number | boolean | string[] | null>;
+  /** F-4: "case" (default) or "per_applicant". Read from the JSON. */
+  applicant_scope?: ApplicantScope;
+  /** F-4: sub-task recipients for per_applicant steps. */
+  applicant_visible_when?: ApplicantVisibleWhen;
+  /** DB-seeded steps carry the same fields (and per-person progress) here. */
+  metadata?: {
+    applicant_scope?: ApplicantScope;
+    applicant_visible_when?: ApplicantVisibleWhen;
+    applicants?: Record<string, ApplicantStepState>;
+    [key: string]: unknown;
+  };
   estimated_duration_days: number;
   is_required: boolean;
   display_order: number;
@@ -61,8 +72,6 @@ export interface RoadmapStepV3 {
   chapter_id?: string | number;
   branch?: "online" | "paper" | "both";
   citations?: { text: string; link: string }[];
-  applicant_scope?: ApplicantScope;
-  applicant_visible_when?: ApplicantVisibleWhen;
 }
 
 export interface QuestOptionV3 {

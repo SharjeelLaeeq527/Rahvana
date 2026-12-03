@@ -53,6 +53,7 @@ export const SHARED_PETITIONER_FIELDS: ReadonlyArray<string> = [
  */
 export const CANDIDATE_SPECIFIC_FIELDS: ReadonlyArray<string> = [
   "beneficiary",
+  "derivatives",
   "dateOfBirth",
   "placeOfBirth",
   "passportNumber",
@@ -164,6 +165,7 @@ export function getDefaultCandidatesForVisa(
       },
     ];
   }
+  
 
   // Default for IR-1, CR-1, etc.
   return [

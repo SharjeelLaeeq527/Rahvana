@@ -8,19 +8,19 @@ import { getAppGroupItemLabel } from "@/lib/constants/journey-app-groups";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
 import { ChapterView } from "./ChapterView";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import {
-  getActiveStepsForStage,
-  getApplicantsForStep,
-  resolveApplicantsList,
-} from "./journeyHelpers";
-import { useCandidate } from "@/app/context/CandidateContext";
-import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
-import type { RoadmapStepV3 } from "./types";
+import { getActiveStepsForStage } from "./journeyHelpers";
 import { resolveCaseStrengthProfile } from "@/lib/case-strength/categories";
 import { ChevronRight, ArrowLeft, Check, X, LayoutDashboard } from "lucide-react";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { useAuth } from "@/app/context/AuthContext";
 import { useInitDocumentVault } from "@/lib/document-vault/useInitDocumentVault";
+import { isPerApplicantStep } from "@/lib/journey/applicantScope";
+import {
+  getApplicantsForStep,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
+import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
+import type { ApplicantStepStatus } from "@/types/applicant";
 
 /** Lazy-load StepView — only fetched when user navigates to a step */
 const LazyStepView = React.lazy(() =>
@@ -56,10 +56,10 @@ interface RoadmapLayoutEngineProps {
     setApplicantStepStatus?: (
       stepKey: string,
       applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: RoadmapStepV3,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
+    updateApplicantData?: (applicantId: string, patch: Record<string, unknown>) => Promise<void>;
+    refreshProgress?: () => Promise<void>;
   };
 }
 
@@ -68,7 +68,9 @@ type ViewType = "dashboard" | "chapter" | "step";
 export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLayoutEngineProps) {
   const [view, setView] = useState<ViewType>("dashboard");
   const [selectedChapterIdx, setSelectedChapterIdx] = useState<number>(0);
+  // F-4: person whose sub-task is open on a per_applicant step (null otherwise)
   const [selectedApplicantId, setSelectedApplicantId] = useState<string | null>(null);
+  const activeApplicants = useActiveApplicantsSafe();
   const [activeToolKey, setActiveToolKey] = useState<string | null>(null);
   // When a tool is launched from a specific roadmap step (e.g. the Medical/PCC module
   // cards), remember that step so finishing the service can tick it off in the toolbox
@@ -104,19 +106,6 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   const { showToast } = useToast();
   const { user } = useAuth();
 
-  let candidateCtx;
-  try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    candidateCtx = useCandidate();
-  } catch {
-    candidateCtx = undefined;
-  }
-
-  const allApplicants = useMemo(
-    () => resolveApplicantsList(candidateCtx?.activeApplicants, state.metadata),
-    [candidateCtx?.activeApplicants, state.metadata]
-  );
-
   const isDevelopment = process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
 
   // Prefetch the document vault as soon as the journey opens (on the dashboard),
@@ -137,6 +126,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   }, [state.currentStage]);
 
   const handleSelectChapter = (idx: number) => {
+    setSelectedApplicantId(null);
     setSelectedChapterIdx(idx);
     actions.setStage(idx);
     setView("chapter");
@@ -144,7 +134,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
-  const handleSelectStep = (cIdx: number, sIdx: number, applicantId?: string) => {
+  const handleSelectStep = (cIdx: number, sIdx: number, applicantId?: string | null) => {
     const chapters = data.chapters || [];
     const targetStep = chapters[cIdx]?.steps[sIdx];
     const targetKey = targetStep?.step_key;
@@ -161,8 +151,20 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
       return;
     }
 
+    // F-4 per-applicant parent: open the requested person, else the next todo person,
+    // else the first recipient. Case-scoped steps carry no person.
+    let personId: string | null = null;
+    if (targetStep && targetKey && isPerApplicantStep(targetStep)) {
+      const progress = { applicants: state.applicantProgressByStep[targetKey] };
+      personId =
+        applicantId ||
+        getNextTodoApplicantForStep(targetStep, progress, activeApplicants)?.id ||
+        getApplicantsForStep(targetStep, activeApplicants)[0]?.id ||
+        null;
+    }
+    setSelectedApplicantId(personId);
+
     setSelectedChapterIdx(cIdx);
-    setSelectedApplicantId(applicantId || null);
     actions.setStage(cIdx);
     actions.setCurrentStep(sIdx);
     setView("step");
@@ -170,20 +172,20 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   };
 
   const handleBackToDashboard = () => {
+    setSelectedApplicantId(null);
     if (journeyOverlayName) {
       window.dispatchEvent(new Event("journey-overlay-close"));
     }
-    setSelectedApplicantId(null);
     setView("dashboard");
     actions.setCurrentStep(-1);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
   const handleBackToChapter = () => {
+    setSelectedApplicantId(null);
     if (journeyOverlayName) {
       window.dispatchEvent(new Event("journey-overlay-close"));
     }
-    setSelectedApplicantId(null);
     setView("chapter");
     actions.setCurrentStep(-1);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -194,64 +196,34 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     else if (view === "chapter") handleBackToDashboard();
   };
 
-  const activeStepObj =
-    view === "step" && state.currentStep !== null && state.currentStep !== -1
-      ? data.chapters?.[state.currentStage]?.steps[state.currentStep]
-      : undefined;
-
-  const activeStepVisibleApplicants = useMemo(
-    () =>
-      activeStepObj?.applicant_scope === "per_applicant"
-        ? getApplicantsForStep(activeStepObj, allApplicants)
-        : [],
-    [activeStepObj, allApplicants]
-  );
-
-  const effectiveApplicant = useMemo(() => {
-    if (activeStepVisibleApplicants.length === 0) return null;
-    if (selectedApplicantId) {
-      const found = activeStepVisibleApplicants.find((a) => a.id === selectedApplicantId);
-      if (found) return found;
-    }
-    return activeStepVisibleApplicants[0];
-  }, [activeStepVisibleApplicants, selectedApplicantId]);
-
   const isStepDone =
     view === "step" &&
     state.currentStep !== null &&
     state.currentStep !== -1 &&
     (() => {
-      const sId = activeStepObj?.step_key;
-      if (!sId) return false;
-      if (activeStepObj?.applicant_scope === "per_applicant" && effectiveApplicant) {
-        return state.stepMetadata?.[sId]?.applicants?.[effectiveApplicant.id]?.status === "done";
-      }
+      const chapter = data.chapters?.[state.currentStage];
+      const step = chapter?.steps[state.currentStep];
+      const sId = step?.step_key;
       return state.completedSteps.has(sId);
     })();
 
   const handleToggleComplete = () => {
     if (state.currentStep == null || state.currentStep === -1) return;
-    const sKey = activeStepObj?.step_key;
-    if (!sKey) return;
-
-    if (
-      activeStepObj?.applicant_scope === "per_applicant" &&
-      effectiveApplicant &&
-      actions.setApplicantStepStatus
-    ) {
-      const nextStatus: ApplicantStepStatusValue = isStepDone ? "todo" : "done";
-      actions.setApplicantStepStatus(
-        sKey,
-        effectiveApplicant.id,
-        nextStatus,
-        activeStepObj,
-        allApplicants
-      );
+    const chapter = data.chapters?.[state.currentStage];
+    const step = chapter?.steps[state.currentStep ?? 0];
+    const sKey = step?.step_key;
+    // F-4: a per-applicant parent completes per person, never directly
+    if (step && sKey && isPerApplicantStep(step)) {
+      if (selectedApplicantId && actions.setApplicantStepStatus) {
+        void actions.setApplicantStepStatus(sKey, selectedApplicantId, "done");
+      }
       return;
     }
-
-    if (state.completedSteps.has(sKey)) return;
-    actions.toggleComplete(sKey);
+    // if (sKey) actions.toggleComplete(sKey);
+    if (sKey) {
+      if (state.completedSteps.has(sKey)) return;
+      actions.toggleComplete(sKey);
+    }
   };
 
   const currentStepDisplayNum = (() => {
@@ -384,10 +356,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
                 />
                 <span className="breadcrumb-item breadcrumb-current">
                   <span className="bc-text">
-                    {journeyOverlayName ||
-                      (activeStepVisibleApplicants.length > 1 && effectiveApplicant
-                        ? `Step ${currentStepDisplayNum} - ${effectiveApplicant.fullName || effectiveApplicant.relation}`
-                        : `Step ${currentStepDisplayNum}`)}
+                    {journeyOverlayName || `Step ${currentStepDisplayNum}`}
                   </span>
                 </span>
               </li>
@@ -509,13 +478,13 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
                   data={data}
                   state={state}
                   registry={csProfile.stepCheckers}
-                  applicantId={effectiveApplicant?.id ?? null}
-                  onSelectApplicant={(id) => setSelectedApplicantId(id)}
                   onBack={handleBackToChapter}
                   onSelectChapter={handleSelectChapter}
                   onSelectStep={handleSelectStep}
                   onLaunchTool={launchTool}
                   actions={actions}
+                  selectedApplicantId={selectedApplicantId}
+                  onSelectApplicant={setSelectedApplicantId}
                 />
               </Suspense>
             )}

@@ -5,17 +5,13 @@ import React, { useMemo, useState } from "react";
 import { ChevronRight, AlertTriangle, Lock } from "lucide-react";
 import { RoadmapDataV3 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import {
-  getActiveStepsForStage,
-  getStageProgress,
-  getApplicantsForStep,
-  getStepApplicantProgress,
-  resolveApplicantsList,
-} from "./journeyHelpers";
+import { getActiveStepsForStage, getStageProgress } from "./journeyHelpers";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
-import { useCandidate } from "@/app/context/CandidateContext";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { getStepLockStatus, getModalFeatureForTier } from "@/lib/entitlements/hardLockRules";
+import { isPerApplicantStep } from "@/lib/journey/applicantScope";
+import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
+import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
 // import Image from "next/image";
 
 interface ChapterViewProps {
@@ -23,26 +19,15 @@ interface ChapterViewProps {
   chapterIdx: number;
   state: WizardState;
   onBack: () => void;
-  onSelectStep: (chapterIdx: number, stepIdx: number, applicantId?: string) => void;
+  onSelectStep: (chapterIdx: number, stepIdx: number, applicantId?: string | null) => void;
 }
 
 export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: ChapterViewProps) {
   const plan = useJourneyPlan(state);
   const effectiveTier = plan.tier;
+  // F-4: principal + derivatives of the active sibling (empty for other categories)
+  const activeApplicants = useActiveApplicantsSafe();
   const [upgradeModalFeature, setUpgradeModalFeature] = useState<string | null>(null);
-
-  let candidateCtx;
-  try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    candidateCtx = useCandidate();
-  } catch {
-    candidateCtx = undefined;
-  }
-
-  const applicants = useMemo(
-    () => resolveApplicantsList(candidateCtx?.activeApplicants, state.metadata),
-    [candidateCtx?.activeApplicants, state.metadata]
-  );
 
   const chapters = data.chapters;
   const chapter = chapters[chapterIdx];
@@ -262,14 +247,6 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             const accessTierLabel =
               accessTier === "basic" ? "Basic" : accessTier === "premium" ? "Premium" : "Executive";
 
-            const isPerApplicant = step.applicant_scope === "per_applicant";
-            const visibleApplicants = isPerApplicant ? getApplicantsForStep(step, applicants) : [];
-            const showMultiApplicant = isPerApplicant && visibleApplicants.length > 1;
-            const applicantProgress = showMultiApplicant
-              ? getStepApplicantProgress(step, state.stepMetadata?.[sId], applicants)
-              : null;
-            const stepApplicantsMeta = state.stepMetadata?.[sId]?.applicants || {};
-
             const chapterBg = isChapter3
               ? "bg-[#051738]"
               : isChapter2
@@ -363,47 +340,6 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                       </div>
                     )}
 
-                    {showMultiApplicant && applicantProgress && !isStepLocked && (
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        <span className="rounded-full border border-[#d0e4f7] bg-[#f4f8fd] px-2 py-0.5 text-[10.5px] font-bold text-[#2d4a6e]">
-                          For each person: {applicantProgress.done} of {applicantProgress.counted} done
-                        </span>
-                        {visibleApplicants.map((app) => {
-                          const entryStatus =
-                            app.status === "joining_later" ||
-                            stepApplicantsMeta[app.id]?.status === "joining_later"
-                              ? "joining_later"
-                              : stepApplicantsMeta[app.id]?.status === "done"
-                                ? "done"
-                                : "todo";
-                          return (
-                            <button
-                              key={`m-${app.id}`}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onSelectStep(chapterIdx, fullStepIdx, app.id);
-                              }}
-                              className={`min-h-[34px] rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                                entryStatus === "done"
-                                  ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
-                                  : entryStatus === "joining_later"
-                                    ? "border border-slate-200 bg-slate-100 text-slate-500"
-                                    : "border border-[#d0e4f7] bg-white text-[#0c1b33]"
-                              }`}
-                            >
-                              {app.fullName || app.relation}:{" "}
-                              {entryStatus === "done"
-                                ? "Done"
-                                : entryStatus === "joining_later"
-                                  ? "Joining later"
-                                  : "To do"}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
                     {isStepLocked && (
                       <div className="mt-1.5 flex items-center">
                         <span
@@ -421,6 +357,19 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                       </div>
                     )}
                   </div>
+                )}
+
+                {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
+                {isPerApplicantStep(step) && !isStepLocked && (
+                  <ApplicantSubtaskList
+                    step={step}
+                    applicants={activeApplicants}
+                    progress={state.applicantProgressByStep[sId]}
+                    compact
+                    onSelectApplicant={(applicantId) =>
+                      onSelectStep(chapterIdx, fullStepIdx, applicantId)
+                    }
+                  />
                 )}
               </div>
             );
@@ -447,14 +396,6 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             const accessTier = lockStatus.requiredPlan || "basic";
             const accessTierLabel =
               accessTier === "basic" ? "Basic" : accessTier === "premium" ? "Premium" : "Executive";
-
-            const isPerApplicant = step.applicant_scope === "per_applicant";
-            const visibleApplicants = isPerApplicant ? getApplicantsForStep(step, applicants) : [];
-            const showMultiApplicant = isPerApplicant && visibleApplicants.length > 1;
-            const applicantProgress = showMultiApplicant
-              ? getStepApplicantProgress(step, state.stepMetadata?.[sId], applicants)
-              : null;
-            const stepApplicantsMeta = state.stepMetadata?.[sId]?.applicants || {};
 
             let borderColor = isChapter3
               ? "border-[#051738]"
@@ -560,52 +501,17 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   >
                     {step.step_short_description || ""}
                   </div>
-                  {showMultiApplicant && applicantProgress && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
-                          isCompleted
-                            ? "bg-white/20 text-white"
-                            : "border border-[#d0e4f7] bg-[#f4f8fd] text-[#2d4a6e]"
-                        }`}
-                      >
-                        For each person: {applicantProgress.done} of {applicantProgress.counted} done
-                      </span>
-                      {!isStepLocked &&
-                        visibleApplicants.map((app) => {
-                          const entryStatus =
-                            app.status === "joining_later" ||
-                            stepApplicantsMeta[app.id]?.status === "joining_later"
-                              ? "joining_later"
-                              : stepApplicantsMeta[app.id]?.status === "done"
-                                ? "done"
-                                : "todo";
-                          return (
-                            <button
-                              key={app.id}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onSelectStep(chapterIdx, fullStepIdx, app.id);
-                              }}
-                              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
-                                entryStatus === "done"
-                                  ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
-                                  : entryStatus === "joining_later"
-                                    ? "border border-slate-200 bg-slate-100 text-slate-500"
-                                    : "border border-[#d0e4f7] bg-white text-[#0c1b33] hover:bg-[#eef4ff]"
-                              }`}
-                            >
-                              {app.fullName || app.relation}:{" "}
-                              {entryStatus === "done"
-                                ? "Done"
-                                : entryStatus === "joining_later"
-                                  ? "Joining later"
-                                  : "To do"}
-                            </button>
-                          );
-                        })}
-                    </div>
+                  {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
+                  {isPerApplicantStep(step) && !isStepLocked && (
+                    <ApplicantSubtaskList
+                      step={step}
+                      applicants={activeApplicants}
+                      progress={state.applicantProgressByStep[sId]}
+                      compact
+                      onSelectApplicant={(applicantId) =>
+                        onSelectStep(chapterIdx, fullStepIdx, applicantId)
+                      }
+                    />
                   )}
                 </div>
                 {isStepLocked ? (

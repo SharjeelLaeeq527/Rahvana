@@ -7,6 +7,13 @@ import React, { useEffect, useLayoutEffect, useMemo, useState, useCallback, useR
 import { JourneyGuidePage } from "@/app/components/shared/GuidePageOverlay";
 import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
 import { E, msg } from "@/lib/errors";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getStepApplicantRules } from "@/lib/journey/applicantScope";
+import { getApplicantStepState, getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
+import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
+import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
+import { FamilyRosterTool } from "./components/FamilyRosterTool";
+import type { ApplicantStepStatus } from "@/types/applicant";
 import {
   ArrowLeft,
   Zap,
@@ -68,7 +75,6 @@ import {
   resolveApplicantsList,
   filterCivilDocGroupsForApplicant,
 } from "./journeyHelpers";
-import type { ApplicantStepStatusValue, JourneyApplicant } from "@/types/applicant";
 import CredentialFormModal from "@/app/(main)/portal-wallet/components/CredentialFormModal";
 import ViewCredentialModal from "@/app/(main)/portal-wallet/components/ViewCredentialModal";
 import { ImportUscisModal } from "@/app/components/portal-wallet/ImportUscisModal";
@@ -286,42 +292,79 @@ interface StepViewProps {
     setStage: (idx: number) => void;
     updateAnswers: (answers: Record<string, unknown>) => void;
     updateMetadata: (data: Record<string, unknown>) => void;
-    setApplicantStepStatus?: (
-      stepKey: string,
-      applicantId: string,
-      status: ApplicantStepStatusValue,
-      step?: any,
-      applicants?: JourneyApplicant[]
-    ) => Promise<void>;
     updateDocumentStatus?: (
       docId: string,
       status: "not-started" | "in-progress" | "reviewed"
     ) => Promise<void>;
     savePaymentMethod?: (methodValue: string) => Promise<void>;
     saveMailingDetails?: (carrier: string, trackingNumber: string) => Promise<void>;
+    /** F-4 per-applicant sub-task (see useWizard). */
+    setApplicantStepStatus?: (
+      stepKey: string,
+      applicantId: string,
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
+    updateApplicantData?: (applicantId: string, patch: Record<string, unknown>) => Promise<void>;
+    refreshProgress?: () => Promise<void>;
   };
-  applicantId?: string | null;
-  onSelectApplicant?: (applicantId: string) => void;
   onBack: () => void;
   onSelectChapter?: (chapterIdx: number) => void;
-  onSelectStep?: (chapterIdx: number, stepIdx: number) => void;
+  onSelectStep?: (chapterIdx: number, stepIdx: number, applicantId?: string | null) => void;
   /** Launch a service/tool through the shared roadmap toolbox (breadcrumb chrome).
    *  The optional second arg is the step key to auto-complete when the service is saved. */
   onLaunchTool?: (toolKey: string, autoCompleteStepKey?: string | null) => void;
+  /** F-4: person whose sub-task is open (per_applicant steps only). */
+  selectedApplicantId?: string | null;
+  onSelectApplicant?: (applicantId: string | null) => void;
 }
 
 export const StepView: React.FC<StepViewProps> = ({
   data,
-  state,
+  state: rawState,
   registry,
-  actions,
-  applicantId,
-  onSelectApplicant,
+  actions: rawActions,
   onBack,
   onSelectChapter,
   onSelectStep,
   onLaunchTool,
+  selectedApplicantId = null,
+  onSelectApplicant,
 }) => {
+  // ── F-4 per-applicant scope (no-op for case-scoped steps and IR-1/IR-2/IR-5) ──
+  const { t } = useLanguage();
+  const ctxApplicants = useActiveApplicantsSafe();
+  const activeApplicants = useMemo(
+    () =>
+      ctxApplicants.length > 0
+        ? ctxApplicants
+        : resolveApplicantsList(null, rawState.metadata),
+    [ctxApplicants, rawState.metadata]
+  );
+  const rawChapters = data.chapters || (data as any).stages;
+  const rawStep = rawChapters?.[rawState.currentStage]?.steps?.[rawState.currentStep || 0];
+  const applicantRules = getStepApplicantRules(rawStep);
+  const isPerApplicant = applicantRules.scope === "per_applicant";
+  const visibleStepApplicants = useMemo(
+    () => (isPerApplicant ? getApplicantsForStep(rawStep, activeApplicants) : []),
+    [isPerApplicant, rawStep, activeApplicants]
+  );
+  const selectedApplicant = isPerApplicant
+    ? (activeApplicants.find((a) => a.id === selectedApplicantId) ??
+      visibleStepApplicants[0] ??
+      null)
+    : null;
+  // Tools inside a per-applicant step read/write only the selected person's data.
+  // Everything below keeps using `state` / `actions`.
+  const { state, actions } = useApplicantScopedWizard(
+    rawState,
+    rawActions,
+    isPerApplicant ? (selectedApplicant?.id ?? null) : null
+  );
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
   const [guideOverlayUrl, setGuideOverlayUrl] = useState<string | null>(null);
   const [toolOverlayHref, setToolOverlayHref] = useState<string | null>(null);
 
@@ -559,9 +602,37 @@ export const StepView: React.FC<StepViewProps> = ({
     options: [],
   });
 
-  const isCompleted = state.completedSteps.has(sId);
+  // F-4: on a per-applicant step "completed" means the selected person is done
+  const selectedPersonState =
+    isPerApplicant && selectedApplicant
+      ? getApplicantStepState(state.applicantProgressByStep[sId], selectedApplicant.id)
+      : null;
+  const isCompleted = isPerApplicant
+    ? selectedPersonState?.status === "done"
+    : state.completedSteps.has(sId);
 
   const handleToggleComplete = useCallback(() => {
+    // F-4 per-applicant parent: toggle the selected person only, then move to the
+    // next todo person on the SAME parent. The server completes the parent.
+    if (isPerApplicant) {
+      if (!selectedApplicant || !actions.setApplicantStepStatus) return;
+      const stepKeyForPerson = currentStep.step_key || sId;
+      const nextStatus = selectedPersonState?.status === "done" ? "todo" : "done";
+      void actions
+        .setApplicantStepStatus(stepKeyForPerson, selectedApplicant.id, nextStatus)
+        .then((result) => {
+          if (!result || nextStatus !== "done") return;
+          const next = getNextTodoApplicantForStep(
+            currentStep,
+            { applicants: stateRef.current.applicantProgressByStep[stepKeyForPerson] },
+            activeApplicants,
+            selectedApplicant.id
+          );
+          if (next) onSelectApplicant?.(next.id);
+        });
+      return;
+    }
+
     const stepKey = currentStep.step_key || sId;
     const isIr5 = isIr5Journey;
 
@@ -575,24 +646,39 @@ export const StepView: React.FC<StepViewProps> = ({
             step_1_17: { key: "approvalDate", value: () => new Date().toISOString().slice(0, 10) }, // Approval
           }
         : isIr5
-        ? {
-            // IR-5 Chapter 1 (no I-130A step, so keys are shifted down by 1 vs IR-1).
-            // step_1_15 is "Register Receipt in CEAC Portal"; approval is step_1_17.
-            step_1_5: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account — triggers c1_portal_not_saved reminder
-            step_1_8: { key: "filingFeeDate", value: () => new Date().toISOString().slice(0, 10) }, // Pay Filing Fee
-            step_1_9: { key: "submissionDate", value: () => new Date().toISOString().slice(0, 10) }, // Review & Submit — triggers c1_receipt_missing reminder
-            step_1_17: { key: "approvalDate", value: () => new Date().toISOString().slice(0, 10) }, // Receive Approval Notice
-          }
-        : {
-            // IR-1 Chapter 1 (has I-130A form step, so numbers include it)
-            step_1_6: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account — triggers c1_portal_not_saved reminder
-            step_1_9: { key: "filingFeeDate", value: () => new Date().toISOString().slice(0, 10) }, // Pay Filing Fee
-            step_1_10: {
-              key: "submissionDate",
-              value: () => new Date().toISOString().slice(0, 10),
-            }, // Review & Submit — triggers c1_receipt_missing reminder
-            step_1_17: { key: "approvalDate", value: () => new Date().toISOString().slice(0, 10) }, // Approval
-          }),
+          ? {
+              // IR-5 Chapter 1 (no I-130A step, so keys are shifted down by 1 vs IR-1).
+              // step_1_15 is "Register Receipt in CEAC Portal"; approval is step_1_17.
+              step_1_5: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account — triggers c1_portal_not_saved reminder
+              step_1_8: {
+                key: "filingFeeDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Pay Filing Fee
+              step_1_9: {
+                key: "submissionDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Review & Submit — triggers c1_receipt_missing reminder
+              step_1_17: {
+                key: "approvalDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Receive Approval Notice
+            }
+          : {
+              // IR-1 Chapter 1 (has I-130A form step, so numbers include it)
+              step_1_6: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account — triggers c1_portal_not_saved reminder
+              step_1_9: {
+                key: "filingFeeDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Pay Filing Fee
+              step_1_10: {
+                key: "submissionDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Review & Submit — triggers c1_receipt_missing reminder
+              step_1_17: {
+                key: "approvalDate",
+                value: () => new Date().toISOString().slice(0, 10),
+              }, // Approval
+            }),
       // Shared Chapter 2 & 3 milestones (step numbers align across IR1 and IR5)
       step_2_10: { key: "dqDate", value: () => new Date().toISOString().slice(0, 10) },
       step_3_1: { key: "med_date", value: () => new Date().toISOString().slice(0, 10) }, // Medical exam date (if manually entered)
@@ -616,7 +702,17 @@ export const StepView: React.FC<StepViewProps> = ({
       const value = metaObj.value ? metaObj.value() : new Date().toISOString().slice(0, 10);
       actions.updateMetadata({ [metaObj.key]: value });
     }
-  }, [sId, currentStep, actions, state.metadata]);
+  }, [
+    sId,
+    currentStep,
+    actions,
+    state.metadata,
+    isPerApplicant,
+    selectedApplicant,
+    selectedPersonState,
+    activeApplicants,
+    onSelectApplicant,
+  ]);
 
   // --- 1. Extracted Hooks for State Management ---
   let candidateCtx;
@@ -627,28 +723,6 @@ export const StepView: React.FC<StepViewProps> = ({
     candidateCtx = undefined;
   }
   const activeCandidateId = candidateCtx?.activeCandidateId || null;
-
-  const allStepApplicants = useMemo(
-    () => resolveApplicantsList(candidateCtx?.activeApplicants, state.metadata),
-    [candidateCtx?.activeApplicants, state.metadata]
-  );
-
-  const visibleStepApplicants = useMemo(
-    () =>
-      (currentStep as any)?.applicant_scope === "per_applicant"
-        ? getApplicantsForStep(currentStep as any, allStepApplicants)
-        : [],
-    [currentStep, allStepApplicants]
-  );
-
-  const activeStepApplicant = useMemo(() => {
-    if (visibleStepApplicants.length === 0) return allStepApplicants[0] || null;
-    if (applicantId) {
-      const match = visibleStepApplicants.find((a) => a.id === applicantId);
-      if (match) return match;
-    }
-    return visibleStepApplicants[0];
-  }, [visibleStepApplicants, applicantId, allStepApplicants]);
 
   const {
     uscisCredentials,
@@ -782,29 +856,7 @@ export const StepView: React.FC<StepViewProps> = ({
   const [activeCivilDoc, setActiveCivilDoc] = useState<any>(null);
   const [isCivilDocGuideOpen, setIsCivilDocGuideOpen] = useState(false);
   const [docGuideContext, setDocGuideContext] = useState<"civil" | "gathering">("civil");
-  const applicantsMetaRoot = useMemo(
-    () =>
-      state.metadata.applicants && typeof state.metadata.applicants === "object"
-        ? (state.metadata.applicants as Record<string, Record<string, unknown>>)
-        : {},
-    [state.metadata.applicants]
-  );
-  const rawCivilDocsStatus = useMemo(
-    () => (state.metadata.civilDocsStatus as Record<string, string>) || {},
-    [state.metadata.civilDocsStatus]
-  );
-  const isF4CivilDocsPerApplicant =
-    normJourneyType === "F4" && sId === "step_2_4" && !!activeStepApplicant;
-  const civilDocsStatus = useMemo(() => {
-    if (isF4CivilDocsPerApplicant && activeStepApplicant) {
-      const scoped = applicantsMetaRoot[activeStepApplicant.id]?.civilDocsStatus as
-        | Record<string, string>
-        | undefined;
-      if (scoped) return scoped;
-      return activeStepApplicant.relation === "Principal" ? rawCivilDocsStatus : {};
-    }
-    return rawCivilDocsStatus;
-  }, [isF4CivilDocsPerApplicant, activeStepApplicant, applicantsMetaRoot, rawCivilDocsStatus]);
+  const civilDocsStatus = (state.metadata.civilDocsStatus as Record<string, string>) || {};
   const gatheringDocsStatus = (state.metadata.gatheringDocsStatus as Record<string, string>) || {};
 
   // Financial Documents States (Step 6)
@@ -1288,25 +1340,10 @@ export const StepView: React.FC<StepViewProps> = ({
     }
 
     const next = { ...civilDocsStatus, [docId]: "reviewed" };
-    if (isF4CivilDocsPerApplicant && activeStepApplicant) {
-      const nextApplicantsMeta = {
-        ...applicantsMetaRoot,
-        [activeStepApplicant.id]: {
-          ...(applicantsMetaRoot[activeStepApplicant.id] || {}),
-          civilDocsStatus: next,
-        },
-      };
-      actions.updateMetadata({
-        applicants: nextApplicantsMeta,
-        ...(activeStepApplicant.relation === "Principal" ? { civilDocsStatus: next } : {}),
-      });
-      return;
-    }
-
     actions.updateMetadata({ civilDocsStatus: next });
 
-    // Auto-complete step 2.4 if all are reviewed
-    if (sId === "step_2_4") {
+    // Auto-complete step 2.4 if all are reviewed (except F-4 per-applicant step, where user completes per person)
+    if (sId === "step_2_4" && !(normJourneyType === "F4" && isPerApplicant)) {
       const tool = currentStep.tool_data;
       if (tool?.doc_list) {
         const total = tool.doc_list.groups.reduce((acc: number, g: any) => acc + g.items.length, 0);
@@ -1414,6 +1451,16 @@ export const StepView: React.FC<StepViewProps> = ({
     const tool = currentStep.tool_data as any;
     if (!tool) return null;
 
+    // F-4 case-scoped roster step ("Who is coming with you?")
+    if (tool.id === "f4_family_roster") {
+      return (
+        <FamilyRosterTool
+          onRosterSaved={() => actions.refreshProgress?.()}
+          guard={stepEntitlement.guard}
+        />
+      );
+    }
+
     if (tool.type === "awaiting_review") {
       return <AwaitingReviewStep data={tool} />;
     }
@@ -1494,56 +1541,43 @@ export const StepView: React.FC<StepViewProps> = ({
             stepNumber={localIdx + 1}
             chapterNumber={currentChapter?.chapter_number || state.currentStage + 1}
             chapterName={currentChapter?.chapter_name || currentChapter?.name || ""}
-            stepName={
-              (currentStep as any).applicant_scope === "per_applicant" &&
-              visibleStepApplicants.length > 1 &&
-              activeStepApplicant
-                ? `${currentStep.step_name} (${activeStepApplicant.fullName || activeStepApplicant.relation})`
-                : currentStep.step_name
-            }
+            stepName={currentStep.step_name}
             stepDescription={currentStep.step_description}
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
 
-          {/* Per-Applicant Switcher Strip (F-4 multi-person steps) */}
-          {(currentStep as any).applicant_scope === "per_applicant" &&
-            visibleStepApplicants.length > 1 &&
-            activeStepApplicant && (
-              <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[12px] border border-[#d0e4f7] bg-[#f8fbff] p-3">
-                <span className="mr-1 text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-                  Person:
-                </span>
-                {visibleStepApplicants.map((app) => {
-                  const subStatus =
-                    app.status === "joining_later" ||
-                    state.stepMetadata?.[sId]?.applicants?.[app.id]?.status === "joining_later"
-                      ? "joining_later"
-                      : state.stepMetadata?.[sId]?.applicants?.[app.id]?.status === "done"
-                        ? "done"
-                        : "todo";
-                  const isActive = app.id === activeStepApplicant.id;
-                  return (
-                    <button
-                      key={app.id}
-                      type="button"
-                      onClick={() => onSelectApplicant?.(app.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-all ${
-                        isActive
-                          ? "bg-[#520a50] text-white shadow-xs"
-                          : subStatus === "done"
-                            ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
-                            : "border border-[#d0e4f7] bg-white text-[#1c2b3a] hover:bg-[#eef4ff]"
-                      }`}
-                    >
-                      <span>{app.fullName || app.relation}</span>
-                      <span className="text-[10.5px] opacity-80">
-                        ({subStatus === "done" ? "Done" : subStatus === "joining_later" ? "Later" : "To do"})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+          {/* F-4 per-applicant step: who this step is being completed for */}
+          {isPerApplicant && (
+            <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-slate-200 bg-white p-4">
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+                {t("journeyApplicants.workingOnFor")}
+              </p>
+              <ApplicantSubtaskList
+                step={currentStep}
+                applicants={activeApplicants}
+                progress={state.applicantProgressByStep[sId]}
+                selectedApplicantId={selectedApplicant?.id ?? null}
+                onSelectApplicant={(id) => onSelectApplicant?.(id)}
+              />
+              {selectedApplicant && actions.setApplicantStepStatus && (
+                <button
+                  type="button"
+                  className="mt-3 min-h-11 w-full rounded-xl border border-amber-300 bg-amber-50 px-3 text-[13px] font-bold text-amber-800"
+                  onClick={() =>
+                    actions.setApplicantStepStatus!(
+                      sId,
+                      selectedApplicant.id,
+                      selectedPersonState?.status === "joining_later" ? "todo" : "joining_later"
+                    )
+                  }
+                >
+                  {selectedPersonState?.status === "joining_later"
+                    ? t("journeyApplicants.resumeApplicant", { name: selectedApplicant.fullName })
+                    : t("journeyApplicants.markJoiningLater", { name: selectedApplicant.fullName })}
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Entitlement Banner — shown when step features are locked for current plan */}
           <StepEntitlementBanner stepKey={sId} state={state} />
@@ -1673,13 +1707,13 @@ export const StepView: React.FC<StepViewProps> = ({
           )}
 
           {/* F-4 WAIT-PERIOD PASSPORTS & CIVIL RECORDS VALIDITY */}
-          {tool.type === "f4_wait_docs" && activeStepApplicant && (
+          {tool.type === "f4_wait_docs" && selectedApplicant && (
             <WaitDocsValidityTool
               tool={tool}
               currentStep={currentStep as any}
               state={state}
               actions={actions}
-              applicant={activeStepApplicant}
+              applicant={selectedApplicant}
               visibleApplicants={visibleStepApplicants}
               onSelectApplicant={onSelectApplicant}
               guard={stepEntitlement.guard}
@@ -1687,13 +1721,13 @@ export const StepView: React.FC<StepViewProps> = ({
           )}
 
           {/* F-4 DERIVATIVE CHILD AGE WATCH (CSPA PREFERENCE FORMULA) */}
-          {tool.type === "f4_cspa_watch" && activeStepApplicant && (
+          {tool.type === "f4_cspa_watch" && selectedApplicant && (
             <CspaWatchTool
               tool={tool}
               currentStep={currentStep as any}
               state={state}
               actions={actions}
-              applicant={activeStepApplicant}
+              applicant={selectedApplicant}
               visibleApplicants={visibleStepApplicants}
               onSelectApplicant={onSelectApplicant}
               guard={stepEntitlement.guard}
@@ -2138,9 +2172,11 @@ export const StepView: React.FC<StepViewProps> = ({
           {tool.doc_list &&
             (() => {
               const rawGroups = tool.doc_list.groups || [];
+              const isF4CivilDocsPerApplicant =
+                normJourneyType === "F4" && sId === "step_2_4" && isPerApplicant && !!selectedApplicant;
               const personalizedGroups =
-                isF4CivilDocsPerApplicant && activeStepApplicant
-                  ? filterCivilDocGroupsForApplicant(rawGroups, activeStepApplicant)
+                isF4CivilDocsPerApplicant && selectedApplicant
+                  ? filterCivilDocGroupsForApplicant(rawGroups, selectedApplicant)
                   : rawGroups
                       .map((group: any) => {
                         const filteredItems = group.items.filter((item: any) => {
@@ -2162,12 +2198,12 @@ export const StepView: React.FC<StepViewProps> = ({
 
               return (
                 <>
-                  {isF4CivilDocsPerApplicant && activeStepApplicant && (
+                  {isF4CivilDocsPerApplicant && selectedApplicant && (
                     <CivilDocsApplicantTracker
                       currentStep={currentStep as any}
                       state={state}
                       actions={actions}
-                      applicant={activeStepApplicant}
+                      applicant={selectedApplicant}
                       visibleApplicants={visibleStepApplicants}
                       requiredCount={requiredGroupItems.length}
                       preparedRequiredCount={preparedRequiredCount}
@@ -2300,11 +2336,7 @@ export const StepView: React.FC<StepViewProps> = ({
             tool.type !== "interview_prep" &&
             tool.type !== "interview_day" &&
             tool.type !== "adm_processing" &&
-            tool.type !== "courier_registration" &&
-            tool.type !== "priority_date_wait" &&
-            tool.type !== "f4_family_updates" &&
-            tool.type !== "f4_wait_docs" &&
-            tool.type !== "f4_cspa_watch" && (
+            tool.type !== "courier_registration" && (
               <div
                 className={`relative mb-[20px] overflow-hidden rounded-[16px] ${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)] bg-[var(--rv-ch2-module-bg)]" : "border border-white/7 bg-[var(--rv-launch-navy)]"}`}
                 style={
@@ -2659,13 +2691,10 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* DS-260 CROSS-FORM CONSISTENCY CAPTURE — step_2_3 (Fill DS-260) */}
           {sId === "step_2_3" &&
             (() => {
-              // Both baselines are derived from the profile the SAME way step_1_4
-              // derives the I-130 baseline: passport-derived DOBs win over any
-              // stale saved value, marriage date keeps saved-first priority.
               const prof = profile as Record<string, any> | null;
-              const isF4PerApplicant = normJourneyType === "F4" && !!activeStepApplicant;
+              const isF4PerApplicant = normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
               const isDerivativeApplicant =
-                isF4PerApplicant && activeStepApplicant?.relation !== "Principal";
+                isF4PerApplicant && selectedApplicant?.relation !== "Principal";
 
               const savedI130 = state.metadata?.consistencyBaseline as
                 ConsistencyBaseline | undefined;
@@ -2677,25 +2706,12 @@ export const StepView: React.FC<StepViewProps> = ({
                   prof?.dateOfBirth || savedI130?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
                   (isDerivativeApplicant
-                    ? activeStepApplicant?.dateOfBirth
-                    : prof?.beneficiary?.dateOfBirth || activeStepApplicant?.dateOfBirth) ||
+                    ? selectedApplicant?.dateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || selectedApplicant?.dateOfBirth) ||
                   savedI130?.beneficiaryDateOfBirth ||
                   undefined,
               };
-
-              const applicantsMeta =
-                state.metadata?.applicants && typeof state.metadata.applicants === "object"
-                  ? (state.metadata.applicants as Record<string, any>)
-                  : {};
-              const savedDs260 = (
-                isF4PerApplicant && activeStepApplicant
-                  ? applicantsMeta[activeStepApplicant.id]?.ds260Baseline ||
-                    (activeStepApplicant.relation === "Principal"
-                      ? state.metadata?.ds260Baseline
-                      : undefined)
-                  : state.metadata?.ds260Baseline
-              ) as Ds260Baseline | undefined;
-
+              const savedDs260 = state.metadata?.ds260Baseline as Ds260Baseline | undefined;
               const ds260Derived: Ds260Baseline = {
                 ...savedDs260,
                 marriageDate:
@@ -2704,55 +2720,36 @@ export const StepView: React.FC<StepViewProps> = ({
                   prof?.dateOfBirth || savedDs260?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
                   (isDerivativeApplicant
-                    ? activeStepApplicant?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth
-                    : prof?.beneficiary?.dateOfBirth || activeStepApplicant?.dateOfBirth) ||
+                    ? selectedApplicant?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || selectedApplicant?.dateOfBirth) ||
                   savedDs260?.beneficiaryDateOfBirth ||
                   undefined,
               };
-
               return (
                 <>
-                  {isF4PerApplicant && activeStepApplicant && (
+                  {isF4PerApplicant && selectedApplicant && (
                     <Ds260ApplicantTracker
                       currentStep={currentStep as any}
                       state={state}
                       actions={actions}
-                      applicant={activeStepApplicant}
+                      applicant={selectedApplicant}
                       visibleApplicants={visibleStepApplicants}
                       onSelectApplicant={onSelectApplicant}
                       guard={stepEntitlement.guard}
                     />
                   )}
                   <Ds260BaselineCapture
-                    key={activeStepApplicant?.id || "default"}
+                    key={selectedApplicant?.id || "default"}
                     i130Baseline={i130Derived}
                     baseline={ds260Derived}
                     journeyType={data.journey_type}
                     applicantLabel={
-                      isF4PerApplicant && activeStepApplicant
-                        ? activeStepApplicant.fullName || activeStepApplicant.relation
+                      isF4PerApplicant && selectedApplicant
+                        ? selectedApplicant.fullName || selectedApplicant.relation
                         : undefined
                     }
                     isDerivative={isDerivativeApplicant}
-                    onSave={(next) => {
-                      if (isF4PerApplicant && activeStepApplicant) {
-                        const nextApplicantsMeta = {
-                          ...applicantsMeta,
-                          [activeStepApplicant.id]: {
-                            ...(applicantsMeta[activeStepApplicant.id] || {}),
-                            ds260Baseline: next,
-                          },
-                        };
-                        actions.updateMetadata({
-                          applicants: nextApplicantsMeta,
-                          ...(activeStepApplicant.relation === "Principal"
-                            ? { ds260Baseline: next }
-                            : {}),
-                        });
-                      } else {
-                        actions.updateMetadata({ ds260Baseline: next });
-                      }
-                    }}
+                    onSave={(next) => actions.updateMetadata({ ds260Baseline: next })}
                   />
                 </>
               );
@@ -2786,12 +2783,14 @@ export const StepView: React.FC<StepViewProps> = ({
             })()}
 
           {/* FILE QUALITY PRE-CHECK — step_1_7 for no-I-130A layouts (IR-5, IR-2), step_1_8 for IR-1 */}
-          {((usesNoI130aLayout && sId === "step_1_7") || (!usesNoI130aLayout && sId === "step_1_8")) && (
+          {((usesNoI130aLayout && sId === "step_1_7") ||
+            (!usesNoI130aLayout && sId === "step_1_8")) && (
             <FileQualityPreCheck uploadedDocuments={uploadedDocuments} />
           )}
 
           {/* PRE-SUBMISSION SNAPSHOT — step_1_9 for no-I-130A layouts (IR-5, IR-2), step_1_10 for IR-1 */}
-          {((usesNoI130aLayout && sId === "step_1_9") || (!usesNoI130aLayout && sId === "step_1_10")) && (
+          {((usesNoI130aLayout && sId === "step_1_9") ||
+            (!usesNoI130aLayout && sId === "step_1_10")) && (
             <PreSubmissionSnapshot
               journeyType={data.journey_type}
               consistencyBaseline={
@@ -2916,14 +2915,14 @@ export const StepView: React.FC<StepViewProps> = ({
                           e.stopPropagation();
                           setIsImportUscisModalOpen(true);
                         }}
-                        className="mt-3.5 pt-3 border-t border-[#d0e4f7]/80 flex items-center justify-between text-[11px] text-teal-700 font-semibold hover:text-teal-800"
+                        className="mt-3.5 flex items-center justify-between border-t border-[#d0e4f7]/80 pt-3 text-[11px] font-semibold text-teal-700 hover:text-teal-800"
                       >
                         <span className="flex items-center gap-1.5 truncate">
                           <span className="truncate">
                             Saved account: <strong>{previousUscis.username}</strong>
                           </span>
                         </span>
-                        <span className="shrink-0 underline ml-2">Load</span>
+                        <span className="ml-2 shrink-0 underline">Load</span>
                       </div>
                     )}
                   </button>
@@ -4672,8 +4671,12 @@ export const StepView: React.FC<StepViewProps> = ({
         <button
           onClick={() => {
             if (prevStepLock.isLocked) {
-              const psId = prevStep ? ((prevStep as any).step_key || (prevStep as any).id) : undefined;
-              setUpgradeModalFeature(prevStepLock.feature || getModalFeatureForTier(prevStepLock.requiredPlan!, psId));
+              const psId = prevStep
+                ? (prevStep as any).step_key || (prevStep as any).id
+                : undefined;
+              setUpgradeModalFeature(
+                prevStepLock.feature || getModalFeatureForTier(prevStepLock.requiredPlan!, psId)
+              );
               return;
             }
             prevStep && handleNavigate((prevStep as any).step_key || (prevStep as any).id);
@@ -4704,7 +4707,9 @@ export const StepView: React.FC<StepViewProps> = ({
             onClick={() => {
               if (nextStepLock.isLocked) {
                 const nsId = (nextStep as any).step_key || (nextStep as any).id;
-                setUpgradeModalFeature(nextStepLock.feature || getModalFeatureForTier(nextStepLock.requiredPlan!, nsId));
+                setUpgradeModalFeature(
+                  nextStepLock.feature || getModalFeatureForTier(nextStepLock.requiredPlan!, nsId)
+                );
                 return;
               }
               handleNavigate((nextStep as any).step_key || (nextStep as any).id);
@@ -4881,13 +4886,13 @@ export const StepView: React.FC<StepViewProps> = ({
         onSave={handleSaveNvcFee}
         applicants={
           normJourneyType === "F4"
-            ? allStepApplicants
+            ? activeApplicants
                 .filter((a) => a.status === "active")
                 .map((a) => ({
                   id: a.id,
-                  name: a.fullName || a.relation,
+                  name: a.fullName || t(`journeyApplicants.relation.${a.relation}`),
                   relationship: a.relation,
-                  isPrincipal: a.relation === "Principal",
+                  isPrincipal: a.id === "principal",
                 }))
             : undefined
         }
