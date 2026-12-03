@@ -449,6 +449,30 @@ const step_2_5: StepChecker = (ctx) => {
   return checks;
 };
 
+const step_2_6: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_6
+    ? [...COMMON_STEP_CHECKERS.step_2_6(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const selectedScenario = typeof md.selectedScenario === "string" ? md.selectedScenario : "";
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on Form I-864`,
+      hint:
+        selectedScenario === "pet-only"
+          ? "With accompanying derivatives, file standard Form I-864 (not Form I-864EZ) and attach clear IRS transcripts, W-2s, and U.S. domicile evidence for the petitioner."
+          : "Ensure the petitioner and any joint sponsor or household member file complete Form I-864 / I-864A evidence covering the principal sibling and all active derivatives.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -471,6 +495,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_3,
   step_2_4,
   step_2_5,
+  step_2_6,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

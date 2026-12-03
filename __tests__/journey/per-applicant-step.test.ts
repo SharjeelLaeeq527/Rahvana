@@ -290,4 +290,34 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       issues.some((c) => c.level === "warning" && /may omit accompanying F-4 family members/i.test(c.title))
     ).toBe(true);
   });
+
+  it("reminds F4 step_2_6 checker to file standard Form I-864 when derivatives accompany", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_6;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          selectedScenario: "pet-only",
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some(
+        (c) => /accompanying F-4 applicants/i.test(c.title) && /Form I-864EZ/i.test(c.hint || "")
+      )
+    ).toBe(true);
+  });
 });
