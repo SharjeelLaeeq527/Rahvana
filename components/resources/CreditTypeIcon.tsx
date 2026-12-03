@@ -1,17 +1,11 @@
-import { Coins } from "lucide-react";
-import Image from "next/image";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 
 /**
- * Credit-cost icon for standalone resources: the Rahvana "seed jar".
- *
- * public/assets/images/seed-jar.webp is the watercolour corked seed jar (blue
- * string, bird tag) cut from its white background and saved at 281px tall (~24 KB),
- * several times the largest size it is shown at (38px), so it stays sharp on
- * high-DPI screens and when zoomed. It is one cached file shared by every
- * card, served as-is (unoptimized) so there is no blurry placeholder swap.
+ * Credit-cost icon for standalone resources: the Rahvana gold credit coin
+ * (`components/wallet/RahvanaCoin.tsx`), the same coin the header wallet shows.
  *
  * `kind` is kept so a section can get its own variant later; today all three
- * share the jar.
+ * share the coin.
  */
 export type CreditIconKind = "tools" | "guides" | "services";
 
@@ -26,30 +20,11 @@ const NUMBER_CLS =
   "text-[15px] font-bold leading-none tabular-nums text-[#0d7377] dark:text-[#32e0c4]";
 const LABEL_CLS = "font-medium leading-none text-[#0d7377]/80 dark:text-[#32e0c4]/80";
 
-const SEED_JAR_SRC = "/assets/images/seed-jar.webp";
-/** Artwork is 322 x 281; width follows the height. */
-const ASPECT_RATIO = 322 / 281;
-
-function SeedJarSvg({ size, className = "" }: { size: number; className?: string }) {
-  return (
-    <Image
-      src={SEED_JAR_SRC}
-      alt=""
-      aria-hidden="true"
-      width={Math.max(1, Math.round(size * ASPECT_RATIO))}
-      height={size}
-      unoptimized
-      draggable={false}
-      className={`inline-block shrink-0 align-middle select-none ${className}`}
-    />
-  );
-}
-
 export interface CreditTypeIconProps {
   kind: CreditIconKind;
   size?: number;
   className?: string;
-  /** When provided, displays the amount cleanly beside the jar */
+  /** When provided, displays the amount cleanly beside the coin */
   amount?: number | string | null;
   /** Label after the amount (defaults to CURRENCY_LABEL when amount is present) */
   suffix?: string | false;
@@ -61,13 +36,13 @@ export interface CreditTypeIconProps {
 
 export default function CreditTypeIcon({
   size = 28,
-  className = "text-primary",
+  className = "",
   amount,
   suffix = CURRENCY_LABEL,
   layout = "inline",
   amountClassName = "",
 }: CreditTypeIconProps) {
-  const icon = <Coins size={size} className={className} />;
+  const icon = <RahvanaCoin size={size} className={className} />;
 
   // Standalone icon mode
   if (amount === undefined || amount === null) {

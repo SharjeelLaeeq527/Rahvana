@@ -131,6 +131,20 @@ export const EXPLORER_CARDS: ExplorerJourneyCard[] = [
     highlights: ["Unmarried child under 21", "Immediate relative", "Separate petition for each child"],
   },
   {
+    // Becomes a Live card (slug + href + JOURNEY_DETAILS entry) once the F-4 journey route ships.
+    code: "F-4",
+    title: "Sibling Visa",
+    audience: "Brother or sister of a U.S. citizen age 21+",
+    category: "Family",
+    summary:
+      "Family preference pathway for brothers and sisters of U.S. citizens, with a spouse and children able to come as derivatives.",
+    timeline: "Coming soon",
+    successRate: "--",
+    status: "Coming soon",
+    image: "/assets/images/f4-sbilings.png",
+    highlights: ["Age 21+ petitioner", "Priority date wait", "Spouse and children can join"],
+  },
+  {
     code: "K-1",
     title: "Fiance(e) Route",
     audience: "Engaged couples",

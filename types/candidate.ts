@@ -4,8 +4,8 @@
 // Supports IR-5 (Mother & Father) and IR-2 (N Children)
 // ============================================================================
 
-import { JourneyApplicant } from "./applicant";
 import type { PersonName } from "./profile";
+import type { JourneyApplicant } from "./applicant";
 
 export type CandidateRelation =
   | "Mother"

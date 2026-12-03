@@ -282,5 +282,90 @@ export const VISA_FLAG_REGISTRY: Record<string, FlagGroup[]> = {
         }
       ]
     }
-  ]
+  ],
+  "F-4": [
+    {
+      groupName: "Petitioner-Sibling Relationship Type",
+      fields: [
+        {
+          key: "f4_sibling_relationship",
+          type: "radio",
+          label: "How the Petitioner and the Beneficiary Are Siblings",
+          options: [
+            { label: "Full siblings, same mother and same father", value: "full_siblings" },
+            { label: "Half siblings through the mother (same mother only)", value: "maternal_half" },
+            { label: "Half siblings through the father (same father only)", value: "paternal_half" },
+            { label: "Stepsiblings, related through a parent's marriage", value: "step_siblings" },
+            { label: "Adopted sibling", value: "adopted" },
+          ],
+          defaultValue: "full_siblings",
+        },
+      ],
+    },
+    {
+      groupName: "Relationship Evidence Situations",
+      fields: [
+        {
+          key: "f4_born_out_of_wedlock",
+          type: "checkbox",
+          label: "A Sibling Was Born to Unmarried Parents",
+          description:
+            "The relationship runs through the father and the petitioner or the beneficiary was born out of wedlock.",
+          showIf: (flags) =>
+            flags.f4_sibling_relationship === "full_siblings" ||
+            flags.f4_sibling_relationship === "paternal_half",
+        },
+        {
+          key: "f4_parent_prior_marriages",
+          type: "checkbox",
+          label: "A Parent Had a Prior Marriage",
+          description:
+            "A parent named in the sibling relationship was married before. Proof that the earlier marriage ended is needed.",
+        },
+        {
+          key: "f4_primary_record_unavailable",
+          type: "checkbox",
+          label: "Primary Birth Record Unavailable or Late-Registered",
+          description:
+            "A sibling's birth certificate cannot be obtained, was registered late, or has errors.",
+        },
+        {
+          key: "name_change_any_party",
+          type: "checkbox",
+          label: "Name Change or Identity Discrepancy",
+          description: "Different names or spellings across birth records, CNICs and passports.",
+        },
+      ],
+    },
+    {
+      groupName: "Beneficiary Family (Derivatives)",
+      fields: [
+        {
+          key: "f4_derivative_spouse",
+          type: "checkbox",
+          label: "Beneficiary's Spouse Will Immigrate",
+          description: "The beneficiary is married and the spouse will come as a derivative.",
+        },
+        {
+          key: "prior_marriage_beneficiary",
+          type: "checkbox",
+          label: "Beneficiary Was Previously Married",
+          description: "Proof that the beneficiary's earlier marriage ended is needed.",
+        },
+        {
+          key: "has_children",
+          type: "checkbox",
+          label: "Unmarried Children Under 21 Will Immigrate",
+          description: "The beneficiary's unmarried children under 21 will come as derivatives.",
+        },
+        {
+          key: "f4_derivative_child_16_or_older",
+          type: "checkbox",
+          label: "A Derivative Child Is 16 or Older",
+          description: "Police certificates are needed for derivative children aged 16 and older.",
+          showIf: (flags) => flags.has_children === true,
+        },
+      ],
+    },
+  ],
 };

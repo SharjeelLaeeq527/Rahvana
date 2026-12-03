@@ -8,6 +8,10 @@ import { STEP_PRIMARY_FEATURE } from "./stepFeatureMap";
  */
 export const HARD_LOCK_RULES: Record<string, PlanTier[]> = {
   step_1_16: ["free", "basic"],
+  step_2_f4_pd_wait: ["free"],
+  step_2_f4_family_updates: ["free"],
+  step_2_f4_wait_docs: ["free"],
+  step_2_f4_cspa_watch: ["free"],
   step_2_1: ["free"],
   step_2_2: ["free"],
   step_2_3: ["free"],

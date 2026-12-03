@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Lock, ArrowRight, Coins } from "lucide-react";
+import { Lock, ArrowRight } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { usePlan } from "@/app/context/PlanContext";
 import { CreditLaunchModal } from "@/app/components/wallet/CreditLaunchModal";
 import { useStandaloneToolUnlock } from "@/lib/wallet/useStandaloneToolUnlock";
@@ -225,7 +226,7 @@ export function ResultGate({
                 onClick={() => setShowCreditModal(true)}
                 className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0d7377] py-3 text-[14px] font-bold text-white shadow-md transition-colors hover:bg-[#0a5c5f]"
               >
-                <Coins size={15} strokeWidth={2.5} />
+                <RahvanaCoin size={18} />
                 {`Unlock for ${creditItem.credits} credits`}
               </button>
               <p className="mt-3 text-[11px] text-[#9aa5b1]">

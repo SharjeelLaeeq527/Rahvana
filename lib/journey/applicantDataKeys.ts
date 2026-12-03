@@ -9,6 +9,10 @@
 export const APPLICANT_SCOPED_KEYS: ReadonlySet<string> = new Set([
   "ds260ConfirmationNumber",
   "ds260SubmittedAt",
+  "ds260Baseline",
+  "ds260Confirmation",
+  "waitDocsStatus",
+  "cspaWatch",
   "ivFeeReceipt",
   "ivFeePaidAt",
   "civilDocsStatus",

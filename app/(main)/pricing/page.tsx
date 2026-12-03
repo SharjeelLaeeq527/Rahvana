@@ -9,7 +9,6 @@ import {
   Zap,
   Users,
   ShieldCheck,
-  Coins,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +22,7 @@ import {
   ChevronDown,
   Info,
 } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { createClient } from "@/lib/supabase/client";
 import { E, msg, errorCode } from "@/lib/errors";
@@ -3120,7 +3120,7 @@ function PricingContent() {
               {/* How standalone resources are paid */}
               <aside className="bg-card border-border rounded-[22px] border p-5 shadow-md lg:sticky lg:top-[88px]">
                 <div className="border-border mb-3 flex items-center gap-2.5 border-b pb-3">
-                  <Coins className="text-primary h-[18px] w-[18px]" strokeWidth={2} />
+                  <RahvanaCoin size={20} />
                   <span className="text-muted-foreground text-[11px] font-bold tracking-widest uppercase">
                     Paid with credits
                   </span>

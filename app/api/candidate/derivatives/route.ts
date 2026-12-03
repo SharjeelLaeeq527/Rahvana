@@ -5,9 +5,16 @@ import { requireActiveSession } from "@/lib/security/session-guard";
 import { getJourneyKeyForCandidate } from "@/lib/candidate/candidateKeys";
 import { getVisaCategoryForRelation } from "@/lib/candidate/candidateSyncService";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
-import { ensureF4ApplicantProjection } from "@/lib/journey/f4ApplicantProjection";
+import {
+  ensureF4ApplicantProjection,
+  type F4VisibilityProjection,
+} from "@/lib/journey/f4ApplicantProjection";
 import { reconcilePerApplicantStepsForRosterChange } from "@/lib/journey/reconcilePerApplicantSteps";
 import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
+import {
+  validateAndNormalizeDerivatives,
+  type DerivativeInput,
+} from "@/lib/candidate/derivatives";
 import type { CandidateProfile } from "@/types/candidate";
 import type {
   ApplicantRelation,
@@ -29,7 +36,17 @@ type DerivativeRemovePayload = {
   reason: string;
 };
 
-type DerivativeRequest = DerivativeUpsertPayload | DerivativeRemovePayload;
+type DerivativeBatchPayload = {
+  action?: "sync";
+  candidateId: string;
+  derivatives: DerivativeInput[];
+  journeyId?: string | null;
+};
+
+type DerivativeRequest =
+  | DerivativeUpsertPayload
+  | DerivativeRemovePayload
+  | DerivativeBatchPayload;
 
 const ALLOWED_DERIVATIVE_RELATIONS: ReadonlyArray<ApplicantRelation> = ["Spouse", "Child"];
 const ALLOWED_UPSERT_STATUSES: ReadonlyArray<JourneyApplicantStatus> = [
@@ -113,6 +130,8 @@ export async function POST(request: Request) {
     }
 
     let savedCandidate: CandidateProfile | null = null;
+    let savedRoster: CandidateProfile[] = [];
+    let batchWarnings: string[] = [];
     let resolvedJourneyKey = "";
 
     // Compare-and-swap on updated_at so concurrent sibling/derivative edits never silently overwrite
@@ -168,7 +187,7 @@ export async function POST(request: Request) {
 
       let nextDerivatives: JourneyApplicant[];
 
-      if (body.action === "upsert") {
+      if ("action" in body && body.action === "upsert") {
         const validationError = validateUpsertDerivative(
           body.derivative,
           existingDerivatives,
@@ -212,7 +231,7 @@ export async function POST(request: Request) {
         } else {
           nextDerivatives.push(nextEntry);
         }
-      } else if (body.action === "remove") {
+      } else if ("action" in body && body.action === "remove") {
         if (!body.derivativeId) {
           return NextResponse.json(
             { error: "derivativeId is required for remove." },
@@ -242,6 +261,16 @@ export async function POST(request: Request) {
           removed: true,
           statusReason: reason,
         };
+      } else if ("derivatives" in body && Array.isArray(body.derivatives)) {
+        const validation = validateAndNormalizeDerivatives(body.derivatives);
+        if (!validation.valid) {
+          return NextResponse.json(
+            { error: validation.errors[0] || "Invalid derivative roster." },
+            { status: 400 }
+          );
+        }
+        nextDerivatives = validation.derivatives;
+        batchWarnings = validation.warnings;
       } else {
         return NextResponse.json(
           { error: "Unsupported derivative action." },
@@ -278,6 +307,7 @@ export async function POST(request: Request) {
 
       if (casRow) {
         savedCandidate = updatedCandidate;
+        savedRoster = roster;
         break;
       }
       // Concurrent modification detected; retry CAS loop
@@ -291,7 +321,7 @@ export async function POST(request: Request) {
     }
 
     // Recompute F-4 case_data visibility flags & reconcile completed per_applicant steps
-    let projection: Record<string, unknown> | null = null;
+    let projection: F4VisibilityProjection | null = null;
     try {
       const { data: journeyRow, error: jErr } = await supabaseAdmin
         .from("journeys")
@@ -335,9 +365,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
+      candidates: savedRoster,
       candidate: savedCandidate,
       derivatives: savedCandidate.derivatives ?? [],
       activeApplicants: buildApplicantRoster(savedCandidate),
+      flags: projection,
+      warnings: batchWarnings,
       projection,
     });
   } catch (error: unknown) {

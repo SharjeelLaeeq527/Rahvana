@@ -67,8 +67,14 @@ import {
   ActionCardV3,
 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
-import { getAllActiveSteps, getStageProgress } from "./journeyHelpers";
-import { getActiveStepsForStage } from "./journeyHelpers";
+import {
+  getAllActiveSteps,
+  getStageProgress,
+  getActiveStepsForStage,
+  getApplicantsForStep,
+  resolveApplicantsList,
+  filterCivilDocGroupsForApplicant,
+} from "./journeyHelpers";
 import CredentialFormModal from "@/app/(main)/portal-wallet/components/CredentialFormModal";
 import ViewCredentialModal from "@/app/(main)/portal-wallet/components/ViewCredentialModal";
 import { ImportUscisModal } from "@/app/components/portal-wallet/ImportUscisModal";
@@ -150,6 +156,12 @@ import { InterviewOutcomeTool } from "./components/InterviewOutcomeTool";
 import { TrackVisaIssuanceTool } from "./components/TrackVisaIssuanceTool";
 import { Respond221gTool } from "./components/Respond221gTool";
 import { Input221gTool } from "./components/Input221gTool";
+import { PriorityDateWaitTool } from "./components/PriorityDateWaitTool";
+import { FamilyUpdatesTool } from "./components/FamilyUpdatesTool";
+import { WaitDocsValidityTool } from "./components/WaitDocsValidityTool";
+import { CspaWatchTool } from "./components/CspaWatchTool";
+import { Ds260ApplicantTracker } from "./components/Ds260ApplicantTracker";
+import { CivilDocsApplicantTracker } from "./components/CivilDocsApplicantTracker";
 import CaseRegistrationForm from "./components/CaseRegistrationForm";
 import { StepEntitlementBanner } from "@/app/components/entitlements/StepEntitlementBanner";
 import { useStepEntitlement } from "./useStepEntitlement";
@@ -320,13 +332,26 @@ export const StepView: React.FC<StepViewProps> = ({
 }) => {
   // ── F-4 per-applicant scope (no-op for case-scoped steps and IR-1/IR-2/IR-5) ──
   const { t } = useLanguage();
-  const activeApplicants = useActiveApplicantsSafe();
+  const ctxApplicants = useActiveApplicantsSafe();
+  const activeApplicants = useMemo(
+    () =>
+      ctxApplicants.length > 0
+        ? ctxApplicants
+        : resolveApplicantsList(null, rawState.metadata),
+    [ctxApplicants, rawState.metadata]
+  );
   const rawChapters = data.chapters || (data as any).stages;
   const rawStep = rawChapters?.[rawState.currentStage]?.steps?.[rawState.currentStep || 0];
   const applicantRules = getStepApplicantRules(rawStep);
   const isPerApplicant = applicantRules.scope === "per_applicant";
+  const visibleStepApplicants = useMemo(
+    () => (isPerApplicant ? getApplicantsForStep(rawStep, activeApplicants) : []),
+    [isPerApplicant, rawStep, activeApplicants]
+  );
   const selectedApplicant = isPerApplicant
-    ? (activeApplicants.find((a) => a.id === selectedApplicantId) ?? null)
+    ? (activeApplicants.find((a) => a.id === selectedApplicantId) ??
+      visibleStepApplicants[0] ??
+      null)
     : null;
   // Tools inside a per-applicant step read/write only the selected person's data.
   // Everything below keeps using `state` / `actions`.
@@ -1317,8 +1342,8 @@ export const StepView: React.FC<StepViewProps> = ({
     const next = { ...civilDocsStatus, [docId]: "reviewed" };
     actions.updateMetadata({ civilDocsStatus: next });
 
-    // Auto-complete step 2.4 if all are reviewed
-    if (sId === "step_2_4") {
+    // Auto-complete step 2.4 if all are reviewed (except F-4 per-applicant step, where user completes per person)
+    if (sId === "step_2_4" && !(normJourneyType === "F4" && isPerApplicant)) {
       const tool = currentStep.tool_data;
       if (tool?.doc_list) {
         const total = tool.doc_list.groups.reduce((acc: number, g: any) => acc + g.items.length, 0);
@@ -1657,6 +1682,54 @@ export const StepView: React.FC<StepViewProps> = ({
                 onLaunchTool?.("sponsorship_calculator", sId);
               }}
               tool={tool}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
+          {/* F-4 PRIORITY DATE WAIT & VISA BULLETIN TRACKER */}
+          {tool.type === "priority_date_wait" && (
+            <PriorityDateWaitTool
+              tool={tool}
+              state={state}
+              actions={actions}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
+          {/* F-4 WAIT-PERIOD FAMILY & LIFE EVENT UPDATES */}
+          {tool.type === "f4_family_updates" && (
+            <FamilyUpdatesTool
+              tool={tool}
+              state={state}
+              actions={actions}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
+          {/* F-4 WAIT-PERIOD PASSPORTS & CIVIL RECORDS VALIDITY */}
+          {tool.type === "f4_wait_docs" && selectedApplicant && (
+            <WaitDocsValidityTool
+              tool={tool}
+              currentStep={currentStep as any}
+              state={state}
+              actions={actions}
+              applicant={selectedApplicant}
+              visibleApplicants={visibleStepApplicants}
+              onSelectApplicant={onSelectApplicant}
+              guard={stepEntitlement.guard}
+            />
+          )}
+
+          {/* F-4 DERIVATIVE CHILD AGE WATCH (CSPA PREFERENCE FORMULA) */}
+          {tool.type === "f4_cspa_watch" && selectedApplicant && (
+            <CspaWatchTool
+              tool={tool}
+              currentStep={currentStep as any}
+              state={state}
+              actions={actions}
+              applicant={selectedApplicant}
+              visibleApplicants={visibleStepApplicants}
+              onSelectApplicant={onSelectApplicant}
               guard={stepEntitlement.guard}
             />
           )}
@@ -2099,63 +2172,92 @@ export const StepView: React.FC<StepViewProps> = ({
           {tool.doc_list &&
             (() => {
               const rawGroups = tool.doc_list.groups || [];
-              const personalizedGroups = rawGroups
-                .map((group: any) => {
-                  const filteredItems = group.items.filter((item: any) => {
-                    const docDefId = mapDocumentNameToId(item.title);
-                    return requiredDocuments.some((rd) => rd.id === docDefId);
-                  });
-                  return { ...group, items: filteredItems };
-                })
-                .filter((group: any) => group.items.length > 0);
+              const isF4CivilDocsPerApplicant =
+                normJourneyType === "F4" && sId === "step_2_4" && isPerApplicant && !!selectedApplicant;
+              const personalizedGroups =
+                isF4CivilDocsPerApplicant && selectedApplicant
+                  ? filterCivilDocGroupsForApplicant(rawGroups, selectedApplicant)
+                  : rawGroups
+                      .map((group: any) => {
+                        const filteredItems = group.items.filter((item: any) => {
+                          const docDefId = mapDocumentNameToId(item.title);
+                          return requiredDocuments.some((rd) => rd.id === docDefId);
+                        });
+                        return { ...group, items: filteredItems };
+                      })
+                      .filter((group: any) => group.items.length > 0);
+
+              const requiredGroupItems =
+                personalizedGroups.find((g: any) => g.id === "required")?.items || [];
+              const preparedRequiredCount = requiredGroupItems.filter((item: any) => {
+                if (civilDocsStatus[item.id] === "reviewed") return true;
+                return Boolean(
+                  findVaultDocForItem(item.title, mapDocumentNameToId(item.title), uploadedDocuments)
+                );
+              }).length;
 
               return (
-                <DocListSection
-                  groups={personalizedGroups}
-                  docsStatus={civilDocsStatus}
-                  uploadedDocuments={uploadedDocuments}
-                  isDeletingIds={isDeletingIds}
-                  isReloadingDocs={isReloadingDocs}
-                  getVaultId={(item) => mapDocumentNameToId(item.title)}
-                  findVaultDoc={(item, docs) =>
-                    findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
-                  }
-                  showTags={true}
-                  onItemClick={(item) => {
-                    setDocActionModal({
-                      isOpen: true,
-                      doc: { ...item, name: item.title },
-                      title: item.title,
-                      subtitle: item.sub,
-                      onReadGuide: () => {
-                        if (!stepEntitlement.guard()) return;
-                        setActiveCivilDoc(item);
-                        setDocGuideContext("civil");
-                        setIsCivilDocGuideOpen(true);
-                      },
-                      onUpload: () => {
-                        if (!stepEntitlement.guard()) return;
-                        const defId = mapDocumentNameToId(item.title);
-                        if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
-                          console.warn(
-                            "[upload] Unknown documentDefId:",
-                            defId,
-                            "for:",
-                            item.title
-                          );
-                          return;
-                        }
-                        setActiveUploadId(item.id);
-                        setActiveUploadType("doc");
-                        openUploadModal(defId);
-                      },
-                    });
-                  }}
-                  onPreview={(uploadedDocId) =>
-                    window.open(`/api/documents/${uploadedDocId}/download`, "_blank")
-                  }
-                  onDelete={(id, name) => setDocumentToDelete({ id, name })}
-                />
+                <>
+                  {isF4CivilDocsPerApplicant && selectedApplicant && (
+                    <CivilDocsApplicantTracker
+                      currentStep={currentStep as any}
+                      state={state}
+                      actions={actions}
+                      applicant={selectedApplicant}
+                      visibleApplicants={visibleStepApplicants}
+                      requiredCount={requiredGroupItems.length}
+                      preparedRequiredCount={preparedRequiredCount}
+                      onSelectApplicant={onSelectApplicant}
+                      guard={stepEntitlement.guard}
+                    />
+                  )}
+                  <DocListSection
+                    groups={personalizedGroups}
+                    docsStatus={civilDocsStatus}
+                    uploadedDocuments={uploadedDocuments}
+                    isDeletingIds={isDeletingIds}
+                    isReloadingDocs={isReloadingDocs}
+                    getVaultId={(item) => mapDocumentNameToId(item.title)}
+                    findVaultDoc={(item, docs) =>
+                      findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
+                    }
+                    showTags={true}
+                    onItemClick={(item) => {
+                      setDocActionModal({
+                        isOpen: true,
+                        doc: { ...item, name: item.title },
+                        title: item.title,
+                        subtitle: item.sub,
+                        onReadGuide: () => {
+                          if (!stepEntitlement.guard()) return;
+                          setActiveCivilDoc(item);
+                          setDocGuideContext("civil");
+                          setIsCivilDocGuideOpen(true);
+                        },
+                        onUpload: () => {
+                          if (!stepEntitlement.guard()) return;
+                          const defId = mapDocumentNameToId(item.title);
+                          if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
+                            console.warn(
+                              "[upload] Unknown documentDefId:",
+                              defId,
+                              "for:",
+                              item.title
+                            );
+                            return;
+                          }
+                          setActiveUploadId(item.id);
+                          setActiveUploadType("doc");
+                          openUploadModal(defId);
+                        },
+                      });
+                    }}
+                    onPreview={(uploadedDocId) =>
+                      window.open(`/api/documents/${uploadedDocId}/download`, "_blank")
+                    }
+                    onDelete={(id, name) => setDocumentToDelete({ id, name })}
+                  />
+                </>
               );
             })()}
 
@@ -2589,14 +2691,11 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* DS-260 CROSS-FORM CONSISTENCY CAPTURE — step_2_3 (Fill DS-260) */}
           {sId === "step_2_3" &&
             (() => {
-              // Both baselines are derived from the profile the SAME way step_1_4
-              // derives the I-130 baseline: passport-derived DOBs win over any
-              // stale saved value, marriage date keeps saved-first priority. This
-              // (a) auto-fills the DS-260 dates from the uploaded passport, and
-              // (b) compares against an equally-fresh I-130 baseline, so the two
-              // forms agree by default and the user only sees a mismatch when they
-              // intentionally type a different DS-260 value.
               const prof = profile as Record<string, any> | null;
+              const isF4PerApplicant = normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
+              const isDerivativeApplicant =
+                isF4PerApplicant && selectedApplicant?.relation !== "Principal";
+
               const savedI130 = state.metadata?.consistencyBaseline as
                 ConsistencyBaseline | undefined;
               const i130Derived: ConsistencyBaseline = {
@@ -2606,7 +2705,11 @@ export const StepView: React.FC<StepViewProps> = ({
                 petitionerDateOfBirth:
                   prof?.dateOfBirth || savedI130?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
-                  prof?.beneficiary?.dateOfBirth || savedI130?.beneficiaryDateOfBirth || undefined,
+                  (isDerivativeApplicant
+                    ? selectedApplicant?.dateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || selectedApplicant?.dateOfBirth) ||
+                  savedI130?.beneficiaryDateOfBirth ||
+                  undefined,
               };
               const savedDs260 = state.metadata?.ds260Baseline as Ds260Baseline | undefined;
               const ds260Derived: Ds260Baseline = {
@@ -2616,15 +2719,39 @@ export const StepView: React.FC<StepViewProps> = ({
                 petitionerDateOfBirth:
                   prof?.dateOfBirth || savedDs260?.petitionerDateOfBirth || undefined,
                 beneficiaryDateOfBirth:
-                  prof?.beneficiary?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth || undefined,
+                  (isDerivativeApplicant
+                    ? selectedApplicant?.dateOfBirth || savedDs260?.beneficiaryDateOfBirth
+                    : prof?.beneficiary?.dateOfBirth || selectedApplicant?.dateOfBirth) ||
+                  savedDs260?.beneficiaryDateOfBirth ||
+                  undefined,
               };
               return (
-                <Ds260BaselineCapture
-                  i130Baseline={i130Derived}
-                  baseline={ds260Derived}
-                  journeyType={data.journey_type}
-                  onSave={(next) => actions.updateMetadata({ ds260Baseline: next })}
-                />
+                <>
+                  {isF4PerApplicant && selectedApplicant && (
+                    <Ds260ApplicantTracker
+                      currentStep={currentStep as any}
+                      state={state}
+                      actions={actions}
+                      applicant={selectedApplicant}
+                      visibleApplicants={visibleStepApplicants}
+                      onSelectApplicant={onSelectApplicant}
+                      guard={stepEntitlement.guard}
+                    />
+                  )}
+                  <Ds260BaselineCapture
+                    key={selectedApplicant?.id || "default"}
+                    i130Baseline={i130Derived}
+                    baseline={ds260Derived}
+                    journeyType={data.journey_type}
+                    applicantLabel={
+                      isF4PerApplicant && selectedApplicant
+                        ? selectedApplicant.fullName || selectedApplicant.relation
+                        : undefined
+                    }
+                    isDerivative={isDerivativeApplicant}
+                    onSave={(next) => actions.updateMetadata({ ds260Baseline: next })}
+                  />
+                </>
               );
             })()}
 
@@ -4758,13 +4885,15 @@ export const StepView: React.FC<StepViewProps> = ({
         data={nvcFeeData}
         onSave={handleSaveNvcFee}
         applicants={
-          (data.journey_type || "").toUpperCase().replace(/[^A-Z0-9]/g, "") === "F4"
-            ? activeApplicants.map((a) => ({
-                id: a.id,
-                name: a.fullName || t(`journeyApplicants.relation.${a.relation}`),
-                relationship: a.relation,
-                isPrincipal: a.id === "principal",
-              }))
+          normJourneyType === "F4"
+            ? activeApplicants
+                .filter((a) => a.status === "active")
+                .map((a) => ({
+                  id: a.id,
+                  name: a.fullName || t(`journeyApplicants.relation.${a.relation}`),
+                  relationship: a.relation,
+                  isPrincipal: a.id === "principal",
+                }))
             : undefined
         }
       />
