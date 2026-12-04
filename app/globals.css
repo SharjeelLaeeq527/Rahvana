@@ -605,6 +605,8 @@ html {
    - --tool-accent-ink: the accent for TEXT (accent-dark in light, a light mix in dark).
      Use it instead of var(--tool-accent-dark) for text.
    - --tool-accent-dark stays as is in dark: it is a button / band background with white text.
+   - --tool-accent-btn: a solid accent button with white text (accent-dark in light, the brighter
+     accent in dark so the button still stands out on a dark card).
    - --tool-accent-tint becomes a dark wash in dark (!important beats the inline value). */
 :root {
   --tool-paper: #f6f4ef;
@@ -641,10 +643,12 @@ html {
 
 .tool-surface {
   --tool-accent-ink: var(--tool-accent-dark);
+  --tool-accent-btn: var(--tool-accent-dark);
 }
 
 .dark .tool-surface {
   --tool-accent-ink: color-mix(in srgb, var(--tool-accent) 45%, #ffffff);
+  --tool-accent-btn: var(--tool-accent);
   --tool-accent-tint: color-mix(in srgb, var(--tool-accent) 18%, var(--surface-raised)) !important;
 }
 
@@ -766,6 +770,7 @@ html {
   --color-tool-cta: var(--tool-cta);
   --color-tool-scrim: var(--tool-scrim);
   --color-tool-accent-ink: var(--tool-accent-ink);
+  --color-tool-accent-btn: var(--tool-accent-btn);
   --color-tool-btn: var(--tool-btn);
   --color-tool-btn-hover: var(--tool-btn-hover);
   --color-tool-btn-text: var(--tool-btn-text);
