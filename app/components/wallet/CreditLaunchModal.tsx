@@ -206,35 +206,35 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
       aria-labelledby="credit-launch-title"
     >
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-overlay backdrop-blur-sm"
         onClick={() => !charging && !topupBusy && onClose()}
       />
 
-      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-md sm:rounded-3xl">
+      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-surface-raised shadow-2xl sm:max-w-md sm:rounded-3xl">
         <button
           type="button"
           onClick={onClose}
           disabled={charging || topupBusy}
           aria-label="Close"
-          className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/5 transition-colors hover:bg-black/10 disabled:opacity-40"
+          className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-strong/5 transition-colors hover:bg-strong/10 disabled:opacity-40"
         >
-          <X size={14} strokeWidth={2.5} className="text-slate-600" />
+          <X size={14} strokeWidth={2.5} className="text-subtle" />
         </button>
 
         {/* Header */}
-        <div className="shrink-0 border-b border-[#0d7377]/15 bg-gradient-to-br from-[#0d7377]/10 to-[#0d7377]/5 px-5 pt-6 pb-5">
+        <div className="shrink-0 border-b border-rahvana-primary/15 bg-gradient-to-br from-rahvana-primary/10 to-rahvana-primary/5 px-5 pt-6 pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0d7377] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rahvana-primary text-white">
               <Coins size={18} />
             </div>
             <div>
               <h2
                 id="credit-launch-title"
-                className="text-[18px] font-extrabold tracking-tight text-[#0d7377]"
+                className="text-[18px] font-extrabold tracking-tight text-brand-text"
               >
                 {item.resourceType === "service" ? `Book ${item.name}` : `Launch ${item.name}`}
               </h2>
-              <p className="text-[12px] font-medium text-slate-600">
+              <p className="text-[12px] font-medium text-subtle">
                 {shortfall
                   ? "Add credits to continue"
                   : item.resourceType === "service"
@@ -251,8 +251,8 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
 
         {!isAuthenticated ? (
           <div className="px-5 py-8 text-center">
-            <p className="text-[14px] font-semibold text-slate-800">Please sign in to launch</p>
-            <p className="mt-1 text-[12.5px] text-slate-500">
+            <p className="text-[14px] font-semibold text-strong">Please sign in to launch</p>
+            <p className="mt-1 text-[12.5px] text-subtle">
               Your Rahvana Wallet is tied to your account.
             </p>
             <button
@@ -261,7 +261,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                 onClose();
                 router.push(`/login?redirect=${encodeURIComponent(currentReturnPath())}`);
               }}
-              className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#0d7377] px-5 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-[#0a5c5f]"
+              className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-rahvana-primary px-5 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-rahvana-primary-dark"
             >
               <LogIn size={16} /> Sign in
             </button>
@@ -269,7 +269,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
         ) : !shortfall ? (
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5">
             {!isAuthenticated ? null : balance === null ? (
-              <p className="flex items-center gap-2 text-[13.5px] font-medium text-slate-500">
+              <p className="flex items-center gap-2 text-[13.5px] font-medium text-subtle">
                 {isLoading ? (
                   <>
                     <Loader2 size={15} className="animate-spin" /> Checking your wallet...
@@ -280,24 +280,24 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
               </p>
             ) : (
               <>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3">
+                <div className="rounded-2xl border border-line bg-surface-sunken/60 px-4 py-3">
                   <div className="flex items-center justify-between py-1.5 text-[13px]">
-                    <span className="font-medium text-slate-500">Your Wallet Balance</span>
-                    <span className="font-bold text-slate-900 tabular-nums">
+                    <span className="font-medium text-subtle">Your Wallet Balance</span>
+                    <span className="font-bold text-strong tabular-nums">
                       {balance} Credits
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-t border-slate-200 py-1.5 text-[13px]">
-                    <span className="font-medium text-slate-500">{kind} Cost</span>
-                    <span className="font-bold text-slate-900 tabular-nums">
+                  <div className="flex items-center justify-between border-t border-line py-1.5 text-[13px]">
+                    <span className="font-medium text-subtle">{kind} Cost</span>
+                    <span className="font-bold text-strong tabular-nums">
                       {item.credits} Credits
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-t border-slate-200 py-1.5 text-[13px]">
-                    <span className="font-medium text-slate-500">
+                  <div className="flex items-center justify-between border-t border-line py-1.5 text-[13px]">
+                    <span className="font-medium text-subtle">
                       Balance After {item.resourceType === "service" ? "Booking" : "Launch"}
                     </span>
-                    <span className="font-extrabold text-[#0d7377] tabular-nums">
+                    <span className="font-extrabold text-brand-text tabular-nums">
                       {balanceAfter} Credits
                     </span>
                   </div>
@@ -306,12 +306,12 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
             )}
 
             {error && (
-              <p className="rounded-xl bg-red-50 px-3 py-2 text-[12.5px] font-medium text-red-700">
+              <p className="rounded-xl bg-danger-soft px-3 py-2 text-[12.5px] font-medium text-danger">
                 {error}
               </p>
             )}
 
-            <p className="text-[11.5px] leading-relaxed text-slate-500">
+            <p className="text-[11.5px] leading-relaxed text-subtle">
               $1 = 1 credit.{" "}
               {item.resourceType === "service"
                 ? "Services inside your journey never use credits."
@@ -320,29 +320,29 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
           </div>
         ) : (
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3">
+            <div className="rounded-2xl border border-line bg-surface-sunken/60 px-4 py-3">
               <div className="flex items-center justify-between py-1.5 text-[13px]">
-                <span className="font-medium text-slate-500">Your Wallet Balance</span>
-                <span className="font-bold text-slate-900 tabular-nums">
+                <span className="font-medium text-subtle">Your Wallet Balance</span>
+                <span className="font-bold text-strong tabular-nums">
                   {shortfall.available} Credits
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-slate-200 py-1.5 text-[13px]">
-                <span className="font-medium text-slate-500">{kind} Cost</span>
-                <span className="font-bold text-slate-900 tabular-nums">
+              <div className="flex items-center justify-between border-t border-line py-1.5 text-[13px]">
+                <span className="font-medium text-subtle">{kind} Cost</span>
+                <span className="font-bold text-strong tabular-nums">
                   {shortfall.required} Credits
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-slate-200 py-1.5 text-[13px]">
-                <span className="font-medium text-slate-500">Credits Needed</span>
-                <span className="font-extrabold text-amber-600 tabular-nums">
+              <div className="flex items-center justify-between border-t border-line py-1.5 text-[13px]">
+                <span className="font-medium text-subtle">Credits Needed</span>
+                <span className="font-extrabold text-warning tabular-nums">
                   {Math.ceil(shortfall.deficit)} Credits
                 </span>
               </div>
             </div>
 
             <div role="radiogroup" aria-label="Top-up amount" className="flex flex-col gap-2">
-              <p className="text-[12px] font-bold text-slate-700">Top-up needed</p>
+              <p className="text-[12px] font-bold text-default">Top-up needed</p>
               {topupOptions.map((amount) => {
                 const active = amount === selectedTopup;
                 const leftAfter = amount + shortfall.available - shortfall.required;
@@ -356,23 +356,23 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                     disabled={topupBusy}
                     className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
                       active
-                        ? "border-[#0d7377] bg-[#0d7377]/5 ring-1 ring-[#0d7377]"
-                        : "border-slate-200 hover:border-[#0d7377]/40"
+                        ? "border-brand bg-rahvana-primary/5 ring-1 ring-brand"
+                        : "border-line hover:border-brand/40"
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <span
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
-                          active ? "border-[#0d7377]" : "border-slate-300"
+                          active ? "border-brand" : "border-line-strong"
                         }`}
                       >
-                        {active && <span className="h-2 w-2 rounded-full bg-[#0d7377]" />}
+                        {active && <span className="h-2 w-2 rounded-full bg-brand" />}
                       </span>
                       <span>
-                        <span className="block text-[14px] font-bold text-slate-900 tabular-nums">
+                        <span className="block text-[14px] font-bold text-strong tabular-nums">
                           {amount} credits
                         </span>
-                        <span className="block text-[11.5px] font-medium text-slate-500">
+                        <span className="block text-[11.5px] font-medium text-subtle">
                           {/* Spell out the math (balance + top-up - cost) so the
                               leftover is not read as "top-up minus needed". */}
                           {leftAfter <= 0
@@ -381,7 +381,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                         </span>
                       </span>
                     </span>
-                    <span className="text-[14px] font-bold text-slate-900 tabular-nums">
+                    <span className="text-[14px] font-bold text-strong tabular-nums">
                       ${amount}
                     </span>
                   </button>
@@ -390,12 +390,12 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
             </div>
 
             {error && (
-              <p className="rounded-xl bg-red-50 px-3 py-2 text-[12.5px] font-medium text-red-700">
+              <p className="rounded-xl bg-danger-soft px-3 py-2 text-[12.5px] font-medium text-danger">
                 {error}
               </p>
             )}
 
-            <p className="text-[11.5px] leading-relaxed text-slate-500">
+            <p className="text-[11.5px] leading-relaxed text-subtle">
               $1 = 1 credit. Secure payment by Stripe. You come back here after paying and can
               launch right away.
             </p>
@@ -404,14 +404,14 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
 
         {/* Footer */}
         {isAuthenticated && (
-          <div className="shrink-0 border-t border-slate-100 px-5 py-4">
+          <div className="shrink-0 border-t border-line px-5 py-4">
             {!shortfall ? (
               <div className="flex gap-2.5">
                 <button
                   type="button"
                   onClick={onClose}
                   disabled={charging}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[14px] font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
+                  className="rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[14px] font-bold text-default transition-colors hover:bg-surface-sunken disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -420,7 +420,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                   onClick={handleConfirm}
                   disabled={charging || balance === null || shortfall !== null}
                   aria-busy={charging}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0d7377] px-4 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#0a5c5f] disabled:cursor-not-allowed ${
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rahvana-primary px-4 py-3 text-[14px] font-bold text-white transition-colors hover:bg-rahvana-primary-dark disabled:cursor-not-allowed ${
                     charging ? "" : "disabled:opacity-50"
                   }`}
                 >
@@ -442,7 +442,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                   type="button"
                   onClick={onClose}
                   disabled={topupBusy}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[14px] font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[14px] font-bold text-default transition-colors hover:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -450,7 +450,7 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                   type="button"
                   onClick={() => startTopup(selectedTopup)}
                   disabled={topupBusy || selectedTopup <= 0}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0d7377] px-4 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#0a5c5f] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rahvana-primary px-4 py-3 text-[14px] font-bold text-white transition-colors hover:bg-rahvana-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {topupBusy ? (
                     <>

@@ -530,12 +530,12 @@ export default function PassportPhotoTool({
     !hasUnlimitedPhotos && !photoWallet.loading ? (
       <div
         onClick={openPhotoUnlock}
-        className="flex cursor-pointer flex-col items-start justify-between gap-4 rounded-xl border border-[var(--tool-accent,#0d7377)]/20 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-sm transition-all hover:border-[var(--tool-accent,#0d7377)]/40 hover:bg-white hover:shadow-md active:scale-[0.99] md:flex-row md:items-center"
+        className="flex cursor-pointer flex-col items-start justify-between gap-4 rounded-xl border border-[var(--tool-accent)]/20 bg-tool-card/90 px-4 py-3 shadow-sm backdrop-blur-sm transition-all hover:border-[var(--tool-accent)]/40 hover:bg-tool-card hover:shadow-md active:scale-[0.99] md:flex-row md:items-center"
         title={buysPhotoPacks ? "Buy photos" : "Click to view upgrade options"}
       >
         <div>
-          <p className="text-sm font-semibold text-[var(--tool-accent,#0d7377)]">Photos left</p>
-          <p className="text-xs text-gray-500">
+          <p className="text-sm font-semibold text-[var(--tool-accent)] dark:text-tool-accent-ink">Photos left</p>
+          <p className="text-tool-muted text-xs">
             {creditStatusLoading
               ? "Checking how many photos you have left..."
               : buysPhotoPacks
@@ -552,14 +552,11 @@ export default function PassportPhotoTool({
           </p>
         </div>
         <div
-          className="rounded-full px-3 py-1.5 text-xs font-semibold"
-          style={{
-            backgroundColor:
-              remainingCredits !== null
-                ? "color-mix(in srgb, var(--tool-accent, #0d7377) 10%, transparent)"
-                : "rgba(217, 119, 6, 0.1)",
-            color: remainingCredits !== null ? "var(--tool-accent,#0d7377)" : "#b45309",
-          }}
+          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+            remainingCredits !== null
+              ? "bg-[var(--tool-accent)]/10 text-[var(--tool-accent)] dark:text-tool-accent-ink"
+              : "bg-warning-soft text-warning"
+          }`}
         >
           {creditStatusLoading
             ? "Loading"
@@ -605,7 +602,7 @@ export default function PassportPhotoTool({
           </div>
 
           <div className="mt-2.5 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tool-accent,#0d7377)]/20 bg-[var(--tool-accent-tint,#e6f4f4)] px-3 py-1 text-xs font-medium text-[var(--tool-accent,#0d7377)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tool-accent)]/20 bg-[var(--tool-accent-tint)] px-3 py-1 text-xs font-medium text-[var(--tool-accent)] dark:text-tool-accent-ink">
               <CheckCircle className="h-3.5 w-3.5" />
               Verify your head is upright and looking straight ahead
             </span>
@@ -614,7 +611,7 @@ export default function PassportPhotoTool({
           <button
             type="button"
             onClick={reset}
-            className="mx-auto mt-3 flex cursor-pointer items-center gap-1 text-sm text-[#c0756a] transition-colors hover:text-[#a85e54]"
+            className="mx-auto mt-3 flex cursor-pointer items-center gap-1 text-danger/80 text-sm transition-colors hover:text-danger"
           >
             <X className="h-4 w-4" />
             {t("passportPhoto.removePhoto")}
@@ -629,7 +626,7 @@ export default function PassportPhotoTool({
         <button
           type="button"
           onClick={openPhotoUnlock}
-          className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--tool-accent,#0d7377)] py-3.5 font-semibold text-white shadow-[0_4px_18px_rgba(217,119,6,0.3)] transition-all hover:bg-[var(--tool-accent-dark,#0a5f63)] active:scale-[0.99]"
+          className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--tool-accent)] py-3.5 font-semibold text-white shadow-[0_4px_18px_rgba(217,119,6,0.3)] transition-all hover:bg-[var(--tool-accent-dark)] active:scale-[0.99]"
           title={buysPhotoPacks ? "Buy photos to continue" : "Upgrade to generate a photo"}
         >
           <Lock className="h-5 w-5" />
@@ -647,8 +644,8 @@ export default function PassportPhotoTool({
           disabled={!file || loading}
           className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-semibold transition-all ${
             !file || loading
-              ? "cursor-not-allowed bg-[#d1dde3] text-[#8aafc0]"
-              : "cursor-pointer bg-[var(--tool-accent,#0d7377)] text-white shadow-[0_4px_18px_rgba(13,115,119,0.3)] hover:bg-[var(--tool-accent-dark,#0a5f63)]"
+              ? "bg-tool-line text-tool-muted cursor-not-allowed"
+              : "cursor-pointer bg-[var(--tool-accent)] text-white shadow-[0_4px_18px_rgba(13,115,119,0.3)] hover:bg-[var(--tool-accent-dark)]"
           }`}
         >
           {loading ? (
@@ -677,18 +674,18 @@ export default function PassportPhotoTool({
         standaloneGranted={!resultLocked}
       >
         <div
-          className="rounded-2xl border border-[var(--tool-accent,#0d7377)]/30 bg-white/90 p-5 shadow-xl backdrop-blur-md sm:p-7"
+          className="bg-tool-card/90 rounded-2xl border border-[var(--tool-accent)]/30 p-5 shadow-xl backdrop-blur-md sm:p-7"
           style={{
             boxShadow: "0 12px 40px rgba(13,115,119,0.15), 0 2px 8px rgba(0,0,0,0.06)",
           }}
         >
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2 text-base font-semibold text-emerald-700 sm:text-lg">
-              <CheckCircle className="h-5 w-5 text-emerald-600" />
+          <div className="mb-4 flex flex-wrap items-center border-tool-line justify-between gap-2 border-b pb-3">
+            <div className="flex items-center gap-2 text-success text-base font-semibold sm:text-lg">
+              <CheckCircle className="text-success h-5 w-5" />
               <span>{t("passportPhoto.ready")}</span>
             </div>
             {activePhoto && (
-              <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
+              <span className="border-brand/20 bg-brand-soft text-brand-text rounded-full border px-2.5 py-1 text-xs font-semibold">
                 {activePhoto.presetName} ({activePhoto.width}x{activePhoto.height} px)
               </span>
             )}
@@ -707,7 +704,7 @@ export default function PassportPhotoTool({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => activePhoto && handleDownloadPhoto(activePhoto)}
-              className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--tool-accent,#0d7377)] px-6 py-3 font-semibold text-white shadow-[var(--tool-accent,#0d7377)]/30 shadow-lg transition-all hover:bg-[var(--tool-accent-dark,#0a5f63)]"
+              className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--tool-accent)] px-6 py-3 font-semibold text-white shadow-[var(--tool-accent)]/30 shadow-lg transition-all hover:bg-[var(--tool-accent-dark)]"
             >
               <Download className="h-5 w-5" />
               <span>{t("passportPhoto.download")}</span>
@@ -716,7 +713,7 @@ export default function PassportPhotoTool({
             {activePhoto && (
               <button
                 onClick={() => setPhotoToDelete(activePhoto)}
-                className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm font-semibold text-rose-700 transition-all hover:border-rose-300 hover:bg-rose-100"
+                className="flex cursor-pointer items-center gap-1.5 border-danger/25 bg-danger-soft/80 text-danger hover:border-danger/40 hover:bg-danger-soft rounded-xl border px-4 py-3 text-sm font-semibold transition-all"
                 title="Remove this photo from history"
               >
                 <Trash2 className="h-4 w-4" />
@@ -832,21 +829,21 @@ export default function PassportPhotoTool({
             </div>
           ) : showRequirements ? (
             <div>
-              <h2 className="font-serif text-xl font-semibold tracking-tight text-[#16302C]">
+              <h2 className="text-tool-ink font-serif text-xl font-semibold tracking-tight">
                 {t("passportPhoto.requirementsTitle")}
               </h2>
-              <ul className="mt-4 divide-y divide-[#16302C]/10 border-y border-[#16302C]/10">
+              <ul className="mt-4 divide-tool-ink/10 border-tool-ink/10 divide-y border-y">
                 {requirementKeys.map((key) => (
-                  <li key={key} className="flex items-start gap-3 py-2.5 text-sm text-[#16302C]/85">
+                  <li key={key} className="flex items-start gap-3 text-tool-ink/85 py-2.5 text-sm">
                     <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tool-accent)]" />
                     <span>{t(`passportPhoto.requirements.${key}`)}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[13px] text-[#66787A]">Your finished photo will show here.</p>
+              <p className="text-tool-muted mt-4 text-[13px]">Your finished photo will show here.</p>
             </div>
           ) : (
-            <p className="text-sm text-[#66787A]">Your finished photo will show here.</p>
+            <p className="text-tool-muted text-sm">Your finished photo will show here.</p>
           )
         }
         rules={requirementKeys.map((key) => ({
@@ -858,10 +855,10 @@ export default function PassportPhotoTool({
         disclaimer="The embassy or consulate makes the final decision on your photo."
         className={className}
       >
-        <div className="mb-1 text-xs font-semibold tracking-wider text-[var(--tool-accent)] uppercase">
+        <div className="mb-1 text-xs font-semibold tracking-wider text-[var(--tool-accent)] uppercase dark:text-tool-accent-ink">
           Your photo
         </div>
-        <h2 className="mb-5 font-serif text-2xl font-semibold tracking-tight text-[#16302C]">
+        <h2 className="mb-5 text-tool-ink font-serif text-2xl font-semibold tracking-tight">
           {t("passportPhoto.uploadLabel")}
         </h2>
         {creditStatus && <div className="mb-5">{creditStatus}</div>}

@@ -40,6 +40,7 @@ describe("isDarkReadyRoute", () => {
       "/settings",
       "/profile",
       "/iv-tool",
+      "/passport",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
