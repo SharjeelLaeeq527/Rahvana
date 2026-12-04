@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { E, msg } from "@/lib/errors";
 import {
   UsersRound,
+  Users,
   Plus,
   AlertTriangle,
   CheckCircle,
@@ -61,6 +62,7 @@ const CategoryLabel: Record<string, string> = {
   "ir-1-spouse": "IR-1/CR-1 Spouse",
   "ir-5-parent": "IR-5 Parent",
   "ir-2-child": "IR-2 Child",
+  "f4-sibling": "F-4 Sibling",
   "f1-student": "F-1 Student",
 };
 
@@ -381,6 +383,8 @@ export default function MyInterviewSessions({
       return UsersRound;
     } else if (categorySlug.includes("child") || categorySlug.includes("ir-2")) {
       return Baby;
+    } else if (categorySlug.includes("sibling") || categorySlug.includes("f4")) {
+      return Users;
     }
   };
 

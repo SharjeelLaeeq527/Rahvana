@@ -4431,7 +4431,7 @@
             "wallet_card": {
               "type": "nvc_fee",
               "title": "Save Fee Payment Status",
-              "subtitle": "Record your NVC fee payment progress in Rahvana's Portal Wallet."
+              "subtitle": "Record your NVC fee payment progress in Rahvana."
             },
             "tutorial_steps": [
               {
@@ -4510,7 +4510,7 @@
               {
                 "label": "Step 6 of 6, Return and save",
                 "heading": "Return here and save your payment record",
-                "instruction": "Once payment is submitted, return to this Rahvana step and save the fee status in the Portal Wallet for reference throughout your NVC processing.",
+                "instruction": "Once payment is submitted, return to this Rahvana step and save the fee status for reference throughout your NVC processing.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Payment Submitted",
                 "ss_headline": "Return to Rahvana",
@@ -6404,7 +6404,7 @@
                 }
               ]
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Relationship-proof requirements may vary, confirm with your attorney or NVC guidance."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Relationship-proof requirements may vary, confirm with NVC guidance."
           },
           "citations": [
             {

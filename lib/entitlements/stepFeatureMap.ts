@@ -30,6 +30,10 @@ export const STEP_PRIMARY_FEATURE: Record<string, string | null> = {
   step_1_17: "document_vault", // Receive Approval Notice — manual save OK; upload locked
 
   // ── Chapter 2 ──────────────────────────────────────────────────────────────
+  step_2_f4_pd_wait: "tracker_reminders", // Priority Date Wait & Visa Bulletin tracker
+  step_2_f4_family_updates: "step_guides", // Keep Family Details Current During Wait
+  step_2_f4_wait_docs: "step_guides", // Keep Passports & Civil Docs Valid During Wait
+  step_2_f4_cspa_watch: "step_guides", // Child Age Watch (F-4 CSPA)
   step_2_1: "step_guides", // Access CEAC Case — guide locked; credential save OK
   step_2_2: "step_guides", // Pay NVC Fees — guide locked; status save OK
   step_2_3: "step_guides", // Complete Form DS-260

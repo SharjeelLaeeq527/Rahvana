@@ -25,6 +25,12 @@ import React, {
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useAuth } from "@/app/context/AuthContext";
 import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
+import type { JourneyApplicant } from "@/types/applicant";
+import {
+  deriveDerivativeCaseFlags,
+  type DerivativeCaseFlags,
+  type DerivativeInput,
+} from "@/lib/candidate/derivatives";
 import {
   getDefaultCandidatesForVisa,
   getVisaCategoryForRelation,
@@ -36,6 +42,7 @@ import {
   getJourneyKeyForCandidate,
   slotPool,
 } from "@/lib/candidate/candidateKeys";
+import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
 import { useToast } from "@/app/components/shared/ToastProvider";
 
 const ACTIVE_CANDIDATE_STORAGE_KEY = "rahvana_active_candidate_id";
@@ -88,6 +95,9 @@ function writeCandidatesToStorage(
 interface CandidateContextType {
   /** Array of all candidate profiles associated with the account */
   candidates: CandidateProfile[];
+
+  /** Principal applicant + active derivatives of the selected candidate */
+  activeApplicants: JourneyApplicant[];
 
   /** Currently selected/active candidate profile */
   activeCandidate: CandidateProfile;
@@ -144,6 +154,15 @@ interface CandidateContextType {
    * Otherwise returns candidate's assigned tier or user's account tier.
    */
   activeCandidateTier: CandidateTier;
+
+  /**
+   * Persists F-4 derivatives for a candidate through the server-owned route.
+   */
+  saveDerivatives: (
+    candidateId: string,
+    derivatives: DerivativeInput[],
+    journeyId?: string | null
+  ) => Promise<{ flags: DerivativeCaseFlags; warnings: string[]; derivatives: JourneyApplicant[] }>;
 }
 
 export const CandidateContext = createContext<CandidateContextType | undefined>(undefined);
@@ -532,6 +551,56 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
     [activeCandidateId, user?.id, applyServerRoster, showToast]
   );
 
+  const saveDerivatives = useCallback(
+    async (
+      candidateId: string,
+      derivatives: DerivativeInput[],
+      journeyId?: string | null
+    ): Promise<{
+      flags: DerivativeCaseFlags;
+      warnings: string[];
+      derivatives: JourneyApplicant[];
+    }> => {
+      if (!user?.id) {
+        throw new Error("Sign in to save family members.");
+      }
+      const res = await fetch("/api/candidate/derivatives", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidateId, derivatives, journeyId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !Array.isArray(data?.candidates)) {
+        const message =
+          (typeof data?.error === "string" && data.error) ||
+          "Could not save derivative family members.";
+        showToast(message, "error");
+        throw new Error(message);
+      }
+
+      const roster = data.candidates as CandidateProfile[];
+      applyServerRoster(roster, activeCandidateId);
+      const savedCandidate = roster.find((c) => c.id === candidateId);
+
+      const savedDerivatives = savedCandidate?.derivatives || [];
+      const fallbackFlags = deriveDerivativeCaseFlags(
+        savedDerivatives,
+        new Date(),
+        savedCandidate?.dateOfBirth
+      );
+
+      return {
+        flags:
+          data.flags && typeof data.flags === "object"
+            ? (data.flags as DerivativeCaseFlags)
+            : fallbackFlags,
+        warnings: Array.isArray(data.warnings) ? (data.warnings as string[]) : [],
+        derivatives: savedDerivatives,
+      };
+    },
+    [user?.id, applyServerRoster, activeCandidateId, showToast]
+  );
+
   // ── Active Candidate & Tier calculation ──────────────────────────────────
   const activeCandidate = useMemo(() => {
     const found = candidates.find((c) => c.id === activeCandidateId);
@@ -552,6 +621,15 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       }
     );
   }, [candidates, activeCandidateId, profile?.visaCategory, profile?.visaType]);
+
+  // ── Active Applicants (Principal + Derivatives) ────────────────────────
+// The principal is stored separately. Derivatives are persisted inside
+// profile_details.candidates[i].derivatives.
+// Never add derivatives to the candidates roster or candidate switcher.
+
+const activeApplicants: JourneyApplicant[] = useMemo(() => {
+  return buildApplicantRoster(activeCandidate);
+}, [activeCandidate]);
 
   const activeCandidateTier: CandidateTier = useMemo(() => {
     if (activeCandidate.isPreview || activeCandidate.tier === "free") {
@@ -578,6 +656,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
     () => ({
       candidates,
       activeCandidate,
+      activeApplicants,
       activeCandidateId,
       setActiveCandidateId,
       addCandidate,
@@ -588,10 +667,12 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
+      saveDerivatives,
     }),
     [
       candidates,
       activeCandidate,
+      activeApplicants,
       activeCandidateId,
       setActiveCandidateId,
       addCandidate,
@@ -602,6 +683,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
+      saveDerivatives,
     ]
   );
 

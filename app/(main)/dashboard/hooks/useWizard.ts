@@ -10,6 +10,8 @@ import { getJourneyLockStatus } from "@/lib/journey-lock";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
+import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
+import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
 
 export interface WizardState {
   currentStage: number;
@@ -23,6 +25,7 @@ export interface WizardState {
   docUploads: Record<string, { name: string; size: number; lastModified: number }>;
   notes: Record<string, string>;
   started: boolean;
+  applicantProgressByStep: Record<string, Record<string, ApplicantStepState>>;
   answers: Record<string, any>;
   metadata: Record<string, any>;
   unresolvedTasks: string[];
@@ -43,6 +46,7 @@ const DEFAULT_STATE: WizardState = {
   currentStep: null,
   scenarioType: undefined,
   completedSteps: new Set(),
+  applicantProgressByStep: {},
   collapsedSteps: {},
   role: "both",
   filingType: "online",
@@ -209,6 +213,8 @@ export function useWizard(options: UseWizardOptions = {}) {
           { completedAt?: number | null; startedAt?: number | null }
         > = {};
 
+        const applicantProgressByStep: Record<string, Record<string, ApplicantStepState>> = {};
+
         steps.forEach((s: any) => {
           stepMap[s.step_key] = s.id;
           if (s.status === "completed") completedSet.add(s.step_key);
@@ -218,6 +224,10 @@ export function useWizard(options: UseWizardOptions = {}) {
             completedAt: Number.isFinite(completedAt) ? completedAt : null,
             startedAt: Number.isFinite(startedAt) ? startedAt : null,
           };
+          const perPerson = s.metadata?.applicants;
+          if (perPerson && typeof perPerson === "object" && !Array.isArray(perPerson)) {
+            applicantProgressByStep[s.step_key] = perPerson;
+          }
         });
 
         const metadata: Record<string, any> = {};
@@ -265,6 +275,7 @@ export function useWizard(options: UseWizardOptions = {}) {
           stepMap,
           stepTimestamps,
           completedSteps: completedSet,
+          applicantProgressByStep,
           metadata: {
             ...metadata,
             tracking_status: journey?.tracking_status || {},
@@ -615,6 +626,216 @@ export function useWizard(options: UseWizardOptions = {}) {
         }
       },
 
+      /**
+       * F-4 per-applicant sub-task. Optimistic for this person only; reconciles the
+       * parent from the server response; rolls back on failure. Never calls the
+       * ordinary parent completion API.
+       */
+      setApplicantStepStatus: async (
+        stepKey: string,
+        applicantId: string,
+        status: ApplicantStepStatus
+      ): Promise<{ parentStatus: string } | null> => {
+        const currentState = stateRef.current;
+        if (getJourneyLockStatus(currentState.metadata).isLocked) {
+          showToast(msg(E.DASH_JOURNEY_STEP_LOCKED), "error", { duration: 4000 });
+          return null;
+        }
+        if ((currentState.subscriptionTier || "free").toLowerCase() === "free") {
+          showToast(
+            "Please upgrade your plan to mark steps as completed and save your journey progress.",
+            "error",
+            { duration: 4000 }
+          );
+          return null;
+        }
+
+        // Same sequential rule as toggleComplete, applied to the PARENT step
+        if (status === "done" && activeRoadmap) {
+          const ordered = getAllActiveSteps(
+            activeRoadmap,
+            currentState.metadata,
+            currentState.filingType
+          );
+          const idx = ordered.findIndex((s) => s.step_key === stepKey);
+          const blocker =
+            idx > 0
+              ? ordered.slice(0, idx).find((s) => !currentState.completedSteps.has(s.step_key))
+              : undefined;
+          if (blocker) {
+            showToast(
+              `Required step pending: "${blocker.step_name}"\n Please complete the required preceding step first.`,
+              "error",
+              { duration: 4000 }
+            );
+            return null;
+          }
+        }
+
+        const stepUuid = currentState.stepMap[stepKey];
+        if (!currentState.backendId || !stepUuid) {
+          showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
+          return null;
+        }
+
+        const previousEntry = currentState.applicantProgressByStep[stepKey]?.[applicantId];
+        const optimistic: ApplicantStepState = {
+          status,
+          completedAt: status === "done" ? new Date().toISOString() : null,
+        };
+        setState((prev) => ({
+          ...prev,
+          applicantProgressByStep: {
+            ...prev.applicantProgressByStep,
+            [stepKey]: { ...(prev.applicantProgressByStep[stepKey] || {}), [applicantId]: optimistic },
+          },
+        }));
+
+        setIsSyncing(true);
+        try {
+          const res = await fetch(`/api/steps/${stepUuid}/applicant-progress`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ applicantId, status }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json?.success) {
+            throw new Error(json?.error || `Sync failed: HTTP ${res.status}`);
+          }
+
+          const { applicants, parent } = json.data as {
+            applicants: Record<string, ApplicantStepState>;
+            parent: { status: string; completed_at: string | null };
+          };
+
+          setState((prev) => {
+            const completed = new Set(prev.completedSteps);
+            if (parent.status === "completed") completed.add(stepKey);
+            else completed.delete(stepKey);
+            const prevTs = prev.stepTimestamps[stepKey] || {};
+            const completedAt = parent.completed_at ? Date.parse(parent.completed_at) : null;
+            return {
+              ...prev,
+              completedSteps: completed,
+              applicantProgressByStep: { ...prev.applicantProgressByStep, [stepKey]: applicants },
+              stepTimestamps: {
+                ...prev.stepTimestamps,
+                [stepKey]: {
+                  ...prevTs,
+                  completedAt:
+                    parent.status === "completed"
+                      ? completedAt !== null && Number.isFinite(completedAt)
+                        ? completedAt
+                        : Date.now()
+                      : null,
+                },
+              },
+            };
+          });
+
+          window.dispatchEvent(new CustomEvent("refresh-reminders"));
+          invalidateJourneyCache();
+          return { parentStatus: parent.status };
+        } catch (err) {
+          console.error("[useWizard] applicant progress sync failed:", err);
+          setState((prev) => {
+            const stepEntries = { ...(prev.applicantProgressByStep[stepKey] || {}) };
+            if (previousEntry) stepEntries[applicantId] = previousEntry;
+            else delete stepEntries[applicantId];
+            return {
+              ...prev,
+              applicantProgressByStep: { ...prev.applicantProgressByStep, [stepKey]: stepEntries },
+            };
+          });
+          showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
+          return null;
+        } finally {
+          setIsSyncing(false);
+        }
+      },
+
+      /**
+       * Merge person-specific tool/form values into case_data "applicants"[applicantId]
+       * through the atomic server merge (PATCH /api/case_data/applicant). Never replaces
+       * the whole object.
+       */
+      updateApplicantData: async (applicantId: string, patch: Record<string, unknown>) => {
+        const currentState = stateRef.current;
+        if (!currentState.backendId) return;
+
+        const prevApplicants = (currentState.metadata.applicants || {}) as Record<string, any>;
+        setState((prev) => {
+          const all = (prev.metadata.applicants || {}) as Record<string, any>;
+          return {
+            ...prev,
+            metadata: {
+              ...prev.metadata,
+              applicants: { ...all, [applicantId]: { ...(all[applicantId] || {}), ...patch } },
+            },
+          };
+        });
+
+        const res = await fetch("/api/case_data/applicant", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ journeyId: currentState.backendId, applicantId, patch }),
+        });
+        const json = await res.json().catch(() => null);
+        if (!res.ok || !json?.success) {
+          console.error("[useWizard] updateApplicantData failed:", res.status, json);
+          setState((prev) => ({
+            ...prev,
+            metadata: { ...prev.metadata, applicants: prevApplicants },
+          }));
+          showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
+          throw new Error(json?.error || `Applicant data sync failed: HTTP ${res.status}`);
+        }
+        // Server value is authoritative (it includes other people's concurrent edits)
+        setState((prev) => ({
+          ...prev,
+          metadata: { ...prev.metadata, applicants: json.applicants ?? prev.metadata.applicants },
+        }));
+        invalidateJourneyCache();
+      },
+
+      /** Silent refetch after a roster change (case_data flags + step metadata). */
+      refreshProgress: async () => {
+        if (!userId || !journeyId) return;
+        const res = await fetch("/api/journeys/initialize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-cache-bust": "1" },
+          body: JSON.stringify({
+            journey_type: journeyId,
+            candidate_id: effectiveCandidateId,
+            journey_db_id: journeyDbId || undefined,
+          }),
+        });
+        if (!res.ok) return;
+        const { data } = await res.json();
+        const completed = new Set<string>();
+        const perStep: Record<string, Record<string, ApplicantStepState>> = {};
+        const nextMeta: Record<string, any> = {};
+        (data?.steps || []).forEach((s: any) => {
+          if (s.status === "completed") completed.add(s.step_key);
+          if (
+            s.metadata?.applicants &&
+            typeof s.metadata.applicants === "object" &&
+            !Array.isArray(s.metadata.applicants)
+          ) {
+            perStep[s.step_key] = s.metadata.applicants;
+          }
+        });
+        (data?.case_data || []).forEach((cd: any) => {
+          nextMeta[cd.data_key] = cd.data_value;
+        });
+        setState((prev) => ({
+          ...prev,
+          completedSteps: completed,
+          applicantProgressByStep: perStep,
+          metadata: { ...prev.metadata, ...nextMeta },
+        }));
+      },
+
       updateMetadata: async (metadata: Record<string, any>) => {
         const currentState = stateRef.current;
 
@@ -761,7 +982,8 @@ export function useWizard(options: UseWizardOptions = {}) {
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, journeyId, activeRoadmap, effectiveCandidateId]); // STABLE DEPENDENCIES
+  }, [userId, journeyId, activeRoadmap, effectiveCandidateId, journeyDbId]); // STABLE DEPENDENCIES
+  // ^ journeyDbId: refreshProgress posts it to initialize.
   // ^ effectiveCandidateId MUST be here: the actions close over it (cache-bust refetch posts
   //   candidate_id: effectiveCandidateId). Without it, switching the active candidate left the
   //   actions bound to the previous candidate, so refetches/writes hit the wrong journey.

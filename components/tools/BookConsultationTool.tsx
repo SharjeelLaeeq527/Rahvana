@@ -18,8 +18,8 @@ import {
   ShoppingBag,
   Sparkles,
   Lock,
-  Coins,
 } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { useWallet } from "@/app/context/WalletContext";
 import { serviceBookingErrorMessage } from "@/lib/wallet/client";
 import type { ToolModeProps } from "@/types/tool-mode";
@@ -2320,7 +2320,7 @@ export default function BookConsultationTool({
                 </p>
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-md">
-                <Coins className="h-4 w-4 text-amber-300" />
+                <RahvanaCoin size={18} />
                 <span className="text-sm font-semibold">
                   {wallet.isLoading ? "..." : `${wallet.balance ?? 0} Credits Available`}
                 </span>

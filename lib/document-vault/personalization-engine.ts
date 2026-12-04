@@ -7,6 +7,7 @@ import {
   ScenarioFlags,
   DocumentVaultConfig,
   UploadedDocument,
+  DocumentRole,
 } from "./types";
 import { ALL_DOCUMENTS } from "./document-definitions";
 
@@ -558,6 +559,30 @@ export function generateRequiredDocuments(
       if (ir2Map[doc.id]) {
         customName = ir2Map[doc.id];
       }
+    } else if (visaCategory === "F-4") {
+      // Shared rows renamed for the sibling case. The F-4-only rows (sibling-*, f4-*) already
+      // carry sibling-specific names in their definitions.
+      const f4Map: Record<string, string> = {
+        "birth-cert-beneficiary": "Sibling Beneficiary's Birth Certificate",
+        "birth-cert-petitioner": "Petitioner's Birth Certificate (Showing the Common Parent)",
+        "passport-beneficiary": "Sibling Beneficiary's Passport Biographic Page",
+        "cnic-beneficiary": "Sibling Beneficiary's CNIC",
+        "divorce-decree-beneficiary": "Termination of the Beneficiary's Prior Marriages",
+        "children-birth-certs": "Derivative Children's Birth Certificates",
+        "children-passports": "Derivative Children's Passports",
+        "name-change-proof": "Name Change or Identity Discrepancy Documents",
+        "citizenship-proof-petitioner": "Proof of U.S. Citizenship - Petitioner Sibling",
+        "i-864-affidavit": "Form I-864 Affidavit of Support - Petitioner",
+        "tax-returns-petitioner": "Most Recent IRS Tax Transcript or Return - Petitioner",
+        "w2-forms": "W-2 and 1099 Forms - Petitioner",
+        "pay-stubs": "Current Pay Stubs and Employment Verification - Petitioner",
+        "police-certificate-pakistan": "Sibling Beneficiary's Police Certificate",
+        "medical-exam-ds2019": "Medical Examination Reports (Beneficiary and Each Derivative)",
+        "passport-photos": "Passport-Style Photographs (Beneficiary and Each Derivative)",
+      };
+      if (f4Map[doc.id]) {
+        customName = f4Map[doc.id];
+      }
     }
 
     if (customName === doc.name) {
@@ -740,6 +765,7 @@ export function getVisaCategoryDisplayName(category: VisaCategory, t?: Translate
     "IR-2": "IR-2: Immediate Relative - Unmarried Child under 21",
     "CR-2": "CR-2: Conditional Resident - Unmarried Child under 21",
     "IR-5": "IR-5: Immediate Relative - Parent of U.S. Citizen",
+    "F-4": "F-4: Family Fourth Preference - Sibling of U.S. Citizen",
     // F1: "F1: Unmarried Sons/Daughters of U.S. Citizens",
     "F-1 Student Visa": "F-1 Student Visa",
     "Australia Student Visa (Subclass 500)": "Australia Student Visa (Subclass 500)",
@@ -747,7 +773,6 @@ export function getVisaCategoryDisplayName(category: VisaCategory, t?: Translate
     // F2A: "F2A: Spouses/Children of Lawful Permanent Residents",
     // F2B: "F2B: Unmarried Sons/Daughters of LPR",
     // F3: "F3: Married Sons/Daughters of U.S. Citizens",
-    // F4: "F4: Siblings of U.S. Citizens",
   };
 
   return names[category] || category;

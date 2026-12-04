@@ -48,6 +48,7 @@ const RELATIONS: ReadonlySet<CandidateRelation> = new Set([
   "AdoptiveParent",
   "Child",
   "Spouse",
+  "Sibling",
   "Other",
 ]);
 

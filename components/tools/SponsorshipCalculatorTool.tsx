@@ -141,7 +141,15 @@ export const getSponsorshipResult = (d: any) => {
 
   const householdSize = calculateSponsorshipHouseholdSize(d);
   const jurisdiction = resolveJurisdiction(d.state);
-  const povertyLevel = d.isMilitary && d.currentSponsoredApplicant ? 100 : 125;
+  const relLower = d.relationshipToApplicant?.toLowerCase();
+  const isSpouseOrChildPetition =
+    d.beneficiaryRelationship === "spouse" ||
+    d.beneficiaryRelationship === "child" ||
+    relLower === "spouse" ||
+    relLower === "child" ||
+    (!d.beneficiaryRelationship && !relLower);
+  const povertyLevel =
+    d.isMilitary && d.currentSponsoredApplicant && isSpouseOrChildPetition ? 100 : 125;
   const requiredIncome = getSponsorshipThreshold(householdSize, povertyLevel, jurisdiction);
 
   // Primary Income Logic (AGI Fallback)
@@ -499,6 +507,17 @@ export default function SponsorshipCalculatorTool({
             ...prev,
             beneficiaryRelationship: "parent",
             relationshipToApplicant: "parent",
+          };
+        }
+        return prev;
+      });
+    } else if (category === "F-4" || category === "F4") {
+      setData((prev) => {
+        if (!prev.beneficiaryRelationship) {
+          return {
+            ...prev,
+            beneficiaryRelationship: "other",
+            relationshipToApplicant: "other",
           };
         }
         return prev;

@@ -1543,7 +1543,7 @@ export const StepView: React.FC<StepViewProps> = ({
               <div className="mt-[1px] shrink-0 text-[15px] text-[#15744f]">✓</div>
               <div className="flex-1">
                 <div className="mb-[2px] text-[13px] font-semibold text-[#15744f]">
-                  {tool.launch_module?.return_note?.title || "Tool launched in a new tab"}
+                  {tool.launch_module?.return_note?.title}
                 </div>
                 <div className="text-[12px] leading-normal text-[#3a4f63]">
                   {tool.launch_module?.return_note?.body || "Complete the process and return here."}

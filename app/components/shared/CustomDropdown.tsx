@@ -206,7 +206,10 @@ export const CustomDropdown = ({
             )}
             <ChevronDown
               aria-hidden
-              className={cn("h-4 w-4 shrink-0 opacity-50 transition-transform", open && "rotate-180")}
+              className={cn(
+                "h-4 w-4 shrink-0 opacity-50 transition-transform",
+                open && "rotate-180"
+              )}
             />
           </button>
         </PopoverTrigger>

@@ -182,12 +182,17 @@ Filing-method branching is expressed via `visible_when.filingMethod` (plus a leg
 **Dashboard routing (which visa renders which UI).** Single entry component
 `app/(tools)/(visa)/visa-category/[visa-journey]/page.tsx`. It does NOT load JSON
 dynamically: it statically imports the journeys it serves through **`JOURNEY_DATA_MAP`**
-(today `ir-1`, `ir-5`, `f-1`, `germany-student-journey`) and maps URL slugs to data keys
-(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `f1`->`f-1`,
-`germany-student`->`germany-student-journey`). If `isJourneySlug(slug)` matches a
-marketing slug it renders `JourneyDetailPage` first. **Adding a category = a JSON file +
-a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see below);
-the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layout.tsx` ->
+(today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to
+data keys (`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`,
+`f4-journey`->`f-4`, `f1`->`f-1`, `germany-student`->`germany-student-journey`). If
+`isJourneySlug(slug)` matches a marketing slug (`ir-1`, `ir-5`, `ir-2`, `cr-2`, `f-4` in
+`visa-category/data/journeys.ts`) it renders `JourneyDetailPage` first. **Adding a category =
+a JSON file + a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see
+below) + a `getJourneyHrefByType` route (`lib/constants/routes.ts`; the vault, My Journeys and
+the explorer's Start Journey button all link through it); the two slug maps must stay in
+sync.** A Live explorer card is buyable on `/pricing` only once its id is in that page's
+`AVAILABLE_VISA_IDS` (F-4 is live but not sold yet: checkout's `journeyTypeForVisaCategory`
+has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the
@@ -504,6 +509,22 @@ The **client-side single source of truth** for the active journey. `WizardState`
 `candidateId` option so each candidate loads its own journey row. Key actions: `toggleComplete`,
 `updateMetadata`, `updateAnswers`, `setStage`, `setCurrentStep`, `setRole`,
 `setFilingType`, `setScenario`, `uploadDocument`, `resetProgress`, `startJourney`.
+
+**F-4 per-applicant steps (sibling + derivatives).** A step with `applicant_scope:
+"per_applicant"` (in the JSON, copied to `steps.metadata`) is ONE parent row with a
+sub-task per matching person (`principal` + `drv-<uuid>` derivatives of the active
+sibling candidate; `CandidateContext.activeApplicants`). `WizardState.applicantProgressByStep`
+(stepKey -> applicantId -> `{status: todo|done|joining_later, completedAt}`) is hydrated from
+`steps[].metadata.applicants`. Actions: `setApplicantStepStatus` (`PATCH
+/api/steps/{uuid}/applicant-progress`; the server merges one person atomically and completes
+the parent only when every counted person is done), `updateApplicantData` (`PATCH
+/api/case_data/applicant`, person-specific tool values under case_data `applicants[id]`),
+`refreshProgress` (silent re-initialize after a roster change). `completedSteps` and all
+totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView),
+`RoadmapLayoutEngine.selectedApplicantId`, `useApplicantScopedWizard` (tools in a
+per-applicant step read/write the selected person), `FamilyRosterTool` (roster editor via
+`POST /api/candidate/derivatives`). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+section 7.
 
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),
 `PATCH /api/journeys/{id}` (save position; `DELETE` for reset),
@@ -835,6 +856,20 @@ deleting one shared copy never orphans the file for the other journey.
 Vault files are AES-256-GCM encrypted with a **per-user** key
 (`file-encryption.ts`, `SHA-256(PORTAL_WALLET_SECRET + ":" + userId)`, `RVLT` magic
 header) — this per-user derivation is unique to vault files (see 23).
+
+**F-4 (sibling) vault.** `"F-4"` is a vault `VisaCategory` and part of `FAMILY_VISAS`, so the
+generic family rows (I-864, medical, DS-260, beneficiary passport / CNIC / police) apply. The
+common-parent proof is `birth-cert-petitioner` (now IR-5 + F-4) plus `birth-cert-beneficiary`.
+F-4-only rows live in `SIBLING_DOCS` (`sibling-*` relationship evidence, `f4-*` derivative
+spouse / children police docs; derivative children reuse `children-birth-certs` /
+`children-passports` via `has_children`) and are driven by the `VISA_FLAG_REGISTRY["F-4"]` flags
+(`f4_sibling_relationship`, `f4_born_out_of_wedlock`, `f4_parent_prior_marriages`,
+`f4_primary_record_unavailable`, `f4_derivative_spouse`, `f4_derivative_child_16_or_older`), which
+`syncQuestionnaireAnswersToFlags` reads under the same answer keys. Their titles all name the
+sibling / derivative case on purpose, and `mapDocumentNameToId`'s fuzzy fallback only considers
+F-4-only rows when the name mentions sibling / derivative / F-4, so IR-2 / IR-5 titles keep their
+own rows. Step JSON should reference them by the exact titles or the `doc_f4_*` keys.
+Test: `__tests__/f4-document-vault.test.ts`.
 
 **OCR pipeline (`document-ocr/extractPipeline.ts`).** Note the real order (NOT a
 "fallback"):

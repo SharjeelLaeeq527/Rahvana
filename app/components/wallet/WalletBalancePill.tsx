@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Coins, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { useWallet } from "@/app/context/WalletContext";
 
 /** Header badge: "[coin] 25 credits | +". Opens the top-up modal. */
@@ -24,9 +25,9 @@ export function WalletBalancePill({ tone = "default" }: { tone?: "default" | "he
       aria-label={
         balance !== null ? `Wallet balance ${balance} credits. Top up` : "Open Rahvana Wallet"
       }
-      className={`flex h-9 items-center gap-1.5 rounded-full border pr-1 pl-2.5 text-[13px] font-bold transition-colors ${toneCls}`}
+      className={`flex h-9 items-center gap-1.5 rounded-full border pr-1 pl-1.5 text-[13px] font-bold transition-colors ${toneCls}`}
     >
-      <Coins className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <RahvanaCoin size={20} />
       <span className="tabular-nums">{label}</span>
       <span className="text-brand hidden font-medium opacity-80 sm:inline">credits</span>
       <span className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#0d7377] text-white">
