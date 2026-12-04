@@ -630,6 +630,40 @@ const step_2_10: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_11: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.dqDate) {
+    checks.push({
+      level: "info",
+      title: "Record your DQ date in Step 2.10",
+      hint: "Saving your DQ date lets you compare your family case against U.S. Embassy Islamabad's Family-Sponsored Preference scheduling queue.",
+    });
+  }
+
+  if (!md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Both DQ status and a current F-4 Final Action Date are required",
+      hint: "For F-4 sibling cases, NVC schedules interviews only after your priority date is current on Chart A (Final Action Dates) and an Islamabad Family-Sponsored Preference slot opens.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Keep passports valid for all ${activeImmigrants} accompanying applicants`,
+      hint: "Ensure every accompanying applicant holds a passport valid at least 6 months beyond anticipated travel while waiting in the interview queue.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -657,6 +691,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_8,
   step_2_9,
   step_2_10,
+  step_2_11,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

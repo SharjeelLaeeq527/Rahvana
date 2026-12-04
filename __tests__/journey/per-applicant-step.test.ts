@@ -466,4 +466,32 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
     });
     expect(postDq.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
   });
+
+  it("reminds F4 step_2_11 checker about Chart A Final Action Date and passport validity for accompanying applicants", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_11;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          dqDate: "2026-12-01",
+          priorityDateCurrent: false,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(issues.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
+    expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
+  });
 });

@@ -7307,7 +7307,7 @@
           "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
-          "step_description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
+          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only when BOTH your DQ date is reached AND your Priority Date is current under Chart A (Final Action Dates).",
           "step_type": "tool",
           "who": "NVC / U.S. Embassy Islamabad",
           "where": "NVC scheduling queue",
@@ -7315,14 +7315,14 @@
           "is_required": true,
           "display_order": 15,
           "actions": [
-            "Monitor email for interview letter",
-            "Ensure passport stays valid",
-            "Keep civil documents organized",
-            "Review interview preparation checklist"
+            "Confirm your F-4 Priority Date is current on Chart A (Final Action Dates)",
+            "Track U.S. Embassy Islamabad Family-Sponsored Preference scheduling month",
+            "Ensure every accompanying family member's passport remains valid",
+            "Watch email/CEAC for the Interview Letter listing all accompanying applicants"
           ],
           "tool_data": {
             "title": "Waiting for Interview Scheduling",
-            "description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
+            "description": "Your F-4 family case is documentarily qualified (DQ). Interview scheduling requires both a current F-4 Final Action Date (Chart A) on the monthly Visa Bulletin and an available Family-Sponsored Preference appointment at your post.",
             "chips": [
               {
                 "label": "DQ Received",
@@ -7344,15 +7344,15 @@
               "Islamabad": {
                 "official": "Check the Department of State IV Scheduling Status Tool",
                 "trend": "Updated monthly",
-                "detail": "IR-5 is an Immediate Relative immigrant visa category. Select 'Immediate Relative' and 'Islamabad' in the official IV Scheduling Status Tool to view the current scheduling status. Interview timing depends on documentary completion, NVC processing, and appointment capacity provided by U.S. Embassy Islamabad."
+                "detail": "F-4 is a Family-Sponsored Preference immigrant visa category. Select 'Family-Sponsored Preference' and 'Islamabad' in the official IV Scheduling Status Tool to view current post scheduling progress. In addition to post DQ capacity, your F-4 Priority Date must be current under Chart A (Final Action Dates) before NVC issues your interview letter."
               }
             },
             "whileYouWait": [
-              "Watch your registered email for the interview letter",
-              "Ensure your passport stays valid beyond the expected interview window",
-              "Keep civil documents organized and ready for quick access",
-              "Begin reviewing the interview preparation checklist (next chapter)",
-              "Check back on Rahvana dashboard for any scheduling movement updates"
+              "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
+              "Ensure passports for the principal sibling and all accompanying derivatives remain valid beyond the expected travel window",
+              "Verify CSPA sought-to-acquire requirements were satisfied within 1 year of Chart A visa availability for any aging-out children",
+              "Keep all civil originals organized (wait until Chapter 3 / after the Interview Letter arrives before taking fresh PCCs and medical exams)",
+              "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
             "milestones": [
               {
@@ -7385,17 +7385,23 @@
               }
             ],
             "howItWorks": [
-              "NVC can schedule the IR-5 interview only after the case is documentarily complete.",
-              "U.S. Embassy Islamabad provides NVC with available immigrant visa appointment dates.",
-              "NVC generally fills available appointments in case-completion order, subject to operational priorities and post capacity.",
-              "IR-5 is an immediate-relative category and does not wait for a Visa Bulletin priority-date cutoff.",
-              "Use the Department of State IV Scheduling Status Tool and official NVC communications for current scheduling information.",
-              "When an appointment is scheduled, NVC sends the appointment notice to the registered email addresses."
+              "NVC can schedule an F-4 interview only after all accompanying applicants are documentarily qualified (DQ) AND the F-4 Final Action Date (Chart A) is current.",
+              "U.S. Embassy Islamabad provides NVC with monthly appointment capacity for Family-Sponsored Preference visas.",
+              "Once a case's Priority Date is current on Chart A, NVC generally assigns open Family-Sponsored Preference appointments in DQ-date order.",
+              "Check both the monthly Visa Bulletin (F4, Chart A) and the State Department IV Scheduling Status Tool ('Family-Sponsored Preference', 'Islamabad').",
+              "If any child is approaching age 21, verify CSPA protection and keep every accompanying applicant's passport and NADRA civil records valid.",
+              "When an appointment is set, NVC emails the Interview Letter listing the principal sibling and accompanying derivatives scheduled together."
             ],
-            "disclaimer": "Official scheduling status is sourced from the U.S. State Department. Rahvana estimates are trend projections only and carry no guarantee of accuracy. Always verify at travel.state.gov.",
+            "disclaimer": "Official scheduling status is sourced from the U.S. State Department. F-4 interviews also depend on monthly Visa Bulletin Chart A Final Action Date cutoffs. Always verify at travel.state.gov.",
             "id": "step_2_11",
-            "type": "interview_scheduling"
-          }
+            "type": "interview_scheduling",
+            "ivCategory": "family-sponsored"
+          },
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_10"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_12",
