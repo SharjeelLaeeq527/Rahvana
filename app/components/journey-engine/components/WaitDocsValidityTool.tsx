@@ -5,6 +5,20 @@ import { AlertTriangle, ArrowRight, CheckCircle2, FileCheck2, ShieldAlert } from
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+
+const PASSPORT_STATUS_OPTIONS = [
+  { value: "valid", label: "Valid passport on hand" },
+  { value: "expiring_soon", label: "Expiring within 12 months" },
+  { value: "expired", label: "Expired (renewal needed)" },
+  { value: "needs_passport", label: "Not issued yet (e.g. young child)" },
+];
+
+const CNIC_BFORM_OPTIONS = [
+  { value: "valid", label: "Valid & matches passport" },
+  { value: "needs_update", label: "Needs renewal or spelling correction" },
+  { value: "not_applicable", label: "Not applicable (non-Pakistani national)" },
+];
 
 export interface WaitDocsApplicantRecord {
   passportStatus?: "valid" | "expiring_soon" | "expired" | "needs_passport";
@@ -243,26 +257,27 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
       {/* Per-Applicant Form */}
       <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="f4-wait-passport-status"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+            >
               Passport Status
-            </span>
-            <select
+            </label>
+            <CustomDropdown
+              id="f4-wait-passport-status"
               value={passportStatus}
-              onChange={(e) => {
+              onChange={(val) => {
                 isDirtyRef.current = true;
                 setPassportStatus(
-                  e.target.value as NonNullable<WaitDocsApplicantRecord["passportStatus"]>
+                  val as NonNullable<WaitDocsApplicantRecord["passportStatus"]>
                 );
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
-            >
-              <option value="valid">Valid passport on hand</option>
-              <option value="expiring_soon">Expiring within 12 months</option>
-              <option value="expired">Expired (renewal needed)</option>
-              <option value="needs_passport">Not issued yet (e.g. young child)</option>
-            </select>
-          </label>
+              options={PASSPORT_STATUS_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
           <label className="flex flex-col gap-1.5">
             <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
@@ -292,25 +307,27 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
         )}
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="f4-wait-cnic-status"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+            >
               NADRA CNIC / CRC (B-Form)
-            </span>
-            <select
+            </label>
+            <CustomDropdown
+              id="f4-wait-cnic-status"
               value={cnicOrBFormStatus}
-              onChange={(e) => {
+              onChange={(val) => {
                 isDirtyRef.current = true;
                 setCnicOrBFormStatus(
-                  e.target.value as NonNullable<WaitDocsApplicantRecord["cnicOrBFormStatus"]>
+                  val as NonNullable<WaitDocsApplicantRecord["cnicOrBFormStatus"]>
                 );
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
-            >
-              <option value="valid">Valid &amp; matches passport</option>
-              <option value="needs_update">Needs renewal or spelling correction</option>
-              <option value="not_applicable">Not applicable (non-Pakistani national)</option>
-            </select>
-          </label>
+              options={CNIC_BFORM_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
           <label className="flex cursor-pointer items-center gap-2.5 self-end rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] px-3.5 py-2.5">
             <input

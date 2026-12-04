@@ -18,6 +18,12 @@ import {
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
 import type { JourneyApplicant, JourneyApplicantStatus } from "@/types/applicant";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+
+const RELATION_OPTIONS = [
+  { value: "Spouse", label: "Spouse" },
+  { value: "Child", label: "Unmarried Child" },
+];
 
 interface FamilyUpdatesToolProps {
   tool: {
@@ -285,19 +291,22 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-          <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Relation
-            </span>
-            <select
-              value={newRelation}
-              onChange={(e) => setNewRelation(e.target.value as "Spouse" | "Child")}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="f4-new-relation"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
             >
-              <option value="Spouse">Spouse</option>
-              <option value="Child">Unmarried Child</option>
-            </select>
-          </label>
+              Relation
+            </label>
+            <CustomDropdown
+              id="f4-new-relation"
+              value={newRelation}
+              onChange={(val) => setNewRelation(val as "Spouse" | "Child")}
+              options={RELATION_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
           <label className="flex flex-col gap-1 sm:col-span-2">
             <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">

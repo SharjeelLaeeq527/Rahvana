@@ -7,6 +7,13 @@ import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import { calculateF4Cspa, type F4CspaInput, type F4CspaStatus } from "@/lib/tools/cspa/f4Cspa";
 import { formatAge, formatDate } from "@/lib/tools/cspa/ageOut";
 import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+
+const MARITAL_STATUS_OPTIONS = [
+  { value: "never_married", label: "Never married (unmarried)" },
+  { value: "married", label: "Married (ineligible as derivative)" },
+  { value: "previously_married", label: "Previously married (divorced/widowed)" },
+];
 
 export interface F4CspaWatchRecord {
   input: F4CspaInput;
@@ -306,23 +313,25 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             />
           </label>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Child Marital Status
-            </span>
-            <select
-              value={maritalStatus}
-              onChange={(e) => {
-                isDirtyRef.current = true;
-                setMaritalStatus(e.target.value as F4CspaInput["maritalStatus"]);
-              }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="f4-cspa-marital-status"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
             >
-              <option value="never_married">Never married (unmarried)</option>
-              <option value="married">Married (ineligible as derivative)</option>
-              <option value="previously_married">Previously married (divorced/widowed)</option>
-            </select>
-          </label>
+              Child Marital Status
+            </label>
+            <CustomDropdown
+              id="f4-cspa-marital-status"
+              value={maritalStatus || "never_married"}
+              onChange={(val) => {
+                isDirtyRef.current = true;
+                setMaritalStatus(val as F4CspaInput["maritalStatus"]);
+              }}
+              options={MARITAL_STATUS_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
           <label className="flex flex-col gap-1.5">
             <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
