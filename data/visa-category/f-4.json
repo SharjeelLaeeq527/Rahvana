@@ -7088,9 +7088,9 @@
           "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
-          "step_description": "Your final quality check before sending documents to NVC. Verify every file, every person assignment, and every document type before submitting.",
+          "step_description": "Your final quality check before sending documents to NVC. Confirm every accompanying applicant's IV fee and DS-260, verify every file is assigned to the right family member or sponsor, and submit both CEAC tabs.",
           "step_type": "tool",
-          "who": "Petitioner and parent beneficiary",
+          "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
@@ -7124,18 +7124,31 @@
               "heading": "Review every file before sending to NVC",
               "icon": "check",
               "features": [
-                "Verify every document is assigned to the correct parent beneficiary or financial sponsor",
-                "Confirm the petitioner's birth certificate is uploaded in the required IR-5 relationship slot",
-                "Check readability, completeness, and required translation pairing",
-                "Confirm all AOS and Civil Documents items are uploaded",
-                "Press Submit Documents in both CEAC document tabs",
-                "Verify that each submitted item shows the correct CEAC status"
+                "Confirm every accompanying applicant's $325 IV fee and Form DS-260 are Paid and Submitted",
+                "Verify every civil file is assigned to the right person (principal sibling or accompanying derivative)",
+                "Confirm the petitioner's and principal sibling's birth certificates (and parents' marriage/half-sibling proof if applicable) are uploaded",
+                "Verify Form I-864 (plus any I-864A or joint sponsor I-864) and IRS tax evidence cover all accompanying applicants",
+                "Check readability, complete uncropped scans, and certified English translation pairing",
+                "Press Submit Documents in both the AOS and Civil Documents tabs and confirm status changes from Uploaded to Submitted"
               ],
               "button_label": "Start Submission Guide"
             },
-            "correctionsNote": "Before you submit: even a single corrected document returns your case to NVC's full review queue — the clock effectively resets. Take the time to get each file right before submitting.",
-            "disclaimer": "Rahvana provides structured guidance only. Always confirm submission status directly in CEAC after submitting."
-          }
+            "correctionsNote": "Before you submit: even a single corrected or rejected document returns your entire family case to NVC's review queue -- the clock effectively resets. Double-check every accompanying applicant's files before submitting.",
+            "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
+            "checklist_items": [
+              "All accompanying applicants' $325 IV fees ($120 AOS case fee) show Paid",
+              "Every accompanying applicant's Form DS-260 is Submitted (with confirmation numbers saved)",
+              "All required files uploaded and assigned to the right family member or sponsor",
+              "Certified English translations paired in the same file/slot with non-English originals",
+              "Form I-864 and tax evidence reflect the full accompanying family size",
+              "Both CEAC AOS and Civil Documents tabs clicked Submit Documents (not left in Uploaded)"
+            ]
+          },
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_6"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_9",

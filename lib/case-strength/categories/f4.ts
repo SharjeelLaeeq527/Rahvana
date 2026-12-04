@@ -502,6 +502,81 @@ const step_2_7: StepChecker = (ctx) => {
   return checks;
 };
 
+const step_2_8: StepChecker = (ctx) => {
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const baseChecks = COMMON_STEP_CHECKERS.step_2_8 ? COMMON_STEP_CHECKERS.step_2_8(ctx) : [];
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  );
+  const progressByStep = ctx.state?.applicantProgressByStep || {};
+  const ds260Progress = progressByStep.step_2_3 || {};
+  const civilProgress = progressByStep.step_2_4 || {};
+  const done = (key: string) => Boolean(ctx.state?.completedSteps?.has?.(key));
+
+  const missingDs260Names = activeImmigrants
+    .filter((a) => ds260Progress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+  const missingCivilNames = activeImmigrants
+    .filter((a) => civilProgress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+
+  const checks: StepCheck[] = [];
+  for (const c of baseChecks) {
+    // Replace generic Step 3 / Step 4 incomplete messages with F-4 per-applicant specifics when known
+    if (c.title === "DS-260 not finished yet" && activeImmigrants.length > 0 && !done("step_2_3")) {
+      const pendingLabel =
+        missingDs260Names.length > 0 ? `: ${missingDs260Names.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `DS-260 not finished for all accompanying applicants`,
+        hint: `Complete and submit Form DS-260 in Chapter 2 Step 7 before final NVC submission${pendingLabel}.`,
+      });
+      continue;
+    }
+    if (
+      c.title === "Civil documents not all prepared" &&
+      activeImmigrants.length > 0 &&
+      !done("step_2_4")
+    ) {
+      const pendingLabel =
+        missingCivilNames.length > 0 ? `: ${missingCivilNames.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `Civil documents not finished for all accompanying applicants`,
+        hint: `Complete and upload required civil documents in Chapter 2 Step 8 before submitting${pendingLabel}.`,
+      });
+      continue;
+    }
+    checks.push(c);
+  }
+
+  // Catch cases where step completion flag was set or partial per-applicant tracking shows gaps
+  if (done("step_2_3") && Object.keys(ds260Progress).length > 0 && missingDs260Names.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `DS-260 still pending for ${missingDs260Names.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has submitted Form DS-260 before pressing Submit Documents in CEAC.",
+    });
+  }
+  if (done("step_2_4") && Object.keys(civilProgress).length > 0 && missingCivilNames.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `Civil documents still pending for ${missingCivilNames.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has all required civil records uploaded and assigned before submitting.",
+    });
+  }
+
+  if (activeImmigrants.length > 1) {
+    checks.push({
+      level: "info",
+      title: `Verify CEAC shows Submitted for all ${activeImmigrants.length} accompanying applicants`,
+      hint: "Press Submit Documents in both the AOS and Civil Documents tabs so files do not stay stuck in Uploaded status.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -526,6 +601,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_5,
   step_2_6,
   step_2_7,
+  step_2_8,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

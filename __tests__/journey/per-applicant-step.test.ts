@@ -356,4 +356,50 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       issues.some((c) => /Include all 3 accompanying F-4 applicants/i.test(c.title))
     ).toBe(true);
   });
+
+  it("gates F4 step_2_8 checker on per-applicant DS-260 and Civil Docs completion", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_8;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        completedSteps: new Set<string>(),
+        applicantProgressByStep: {
+          step_2_3: {
+            principal: { status: "done" },
+            "drv-spouse": { status: "todo" },
+          },
+          step_2_4: {
+            principal: { status: "done" },
+            "drv-spouse": { status: "done" },
+          },
+        },
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+          sponsorshipResult: { isEligible: false },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some(
+        (c) =>
+          c.level === "warning" &&
+          /DS-260 not finished/i.test(c.title) &&
+          /Sara/.test(c.hint || "")
+      )
+    ).toBe(true);
+    expect(issues.some((c) => c.level === "critical")).toBe(true);
+    expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
+  });
 });
