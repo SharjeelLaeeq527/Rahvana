@@ -131,7 +131,7 @@ export function SecuritySessionsPanel() {
 
   const [sessions, setSessions] = useState<SecuritySession[]>([]);
   const [events, setEvents] = useState<ActivityEvent[]>([]);
-  const PAGE_SIZE = 25;
+  const PAGE_SIZE = 10;
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalItems, setTotalItems] = useState(0);

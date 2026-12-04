@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
     const rawOffset = Number(request.nextUrl.searchParams.get("offset") ?? 0);
     const offset = Number.isSafeInteger(rawOffset) ? Math.max(0, Math.min(rawOffset, 500)) : 0;
-    const pageSize = 25;
+    const pageSize = 10;
     const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
     const hmac = getLoginEmailHmac(context.user.email);
 

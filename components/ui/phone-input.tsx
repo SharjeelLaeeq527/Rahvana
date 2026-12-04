@@ -35,7 +35,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
       return (
         <RPNInput.default
           ref={ref}
-          className={cn("flex w-full", className)}
+          className={cn("flex w-full items-stretch", className)}
           flagComponent={FlagComponent}
           countrySelectComponent={CountrySelect}
           inputComponent={InputComponent}
@@ -63,7 +63,10 @@ const InputComponent = React.forwardRef<
   React.ComponentProps<"input">
 >(({ className, ...props }, ref) => (
   <Input
-    className={cn("rounded-e-lg rounded-s-none", className)}
+    className={cn(
+      "!h-12 !min-h-12 box-border rounded-e-lg rounded-s-none",
+      className
+    )}
     {...props}
     ref={ref}
   />
@@ -99,12 +102,12 @@ const CountrySelect = ({
       }}
     >
       <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-12 flex gap-1 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10"
-          disabled={disabled}
-        >
+      <Button
+  type="button"
+  variant="outline"
+  className="!h-12 !min-h-12 box-border flex shrink-0 items-center gap-1 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10"
+  disabled={disabled}
+>
           <FlagComponent
             country={selectedCountry}
             countryName={selectedCountry}

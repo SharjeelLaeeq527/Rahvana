@@ -152,14 +152,16 @@ export function NotificationCenter() {
       </ScrollArea>
 
       {/* Pagination */}
-      {sortedNotifications.length > itemsPerPage && (
-        <Pagination
-          currentPage={currentPage}
-          totalItems={sortedNotifications.length}
-          itemsPerPage={itemsPerPage}
-          onPageChange={setCurrentPage}
-        />
-      )}
+{sortedNotifications.length > itemsPerPage && (
+  <div className="pb-6 px-8">
+    <Pagination
+      currentPage={currentPage}
+      totalItems={sortedNotifications.length}
+      itemsPerPage={itemsPerPage}
+      onPageChange={setCurrentPage}
+    />
+  </div>
+)}
     </div>
   );
 }

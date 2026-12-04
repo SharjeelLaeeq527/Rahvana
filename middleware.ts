@@ -1,4 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
+import { type NextRequest } from "next/server";
 import { updateSession } from "./lib/supabase/middleware";
 import { assertMiddlewareBodySize } from "@/lib/security/request-body";
 import { assertStagingBasicAuth } from "@/lib/security/staging-basic-auth";

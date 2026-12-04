@@ -49,11 +49,11 @@ export const TOOL_THEMES: Record<ToolThemeKey, ToolThemePalette> = {
     accentDark: "#1B2B44",
     accentTint: "#E5EBF3",
   },
-  // PDF Toolkit: Cool Graphite / Slate
+  // PDF Toolkit: Vibrant Crimson / Adobe Red
   pdf: {
-    accent: "#55616C",
-    accentDark: "#262E36",
-    accentTint: "#EBEDEF",
+    accent: "#DC2626",
+    accentDark: "#7F1D1D",
+    accentTint: "#FEE2E2",
   },
   // Smart Form Filler: Olive / Document Green
   forms: {
