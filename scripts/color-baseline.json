@@ -142,7 +142,7 @@
   "app/components/shared": 122,
   "app/components/shared/table": 15,
   "app/components/visa-checker": 14,
-  "app/components/wallet": 83,
+  "app/components/wallet": 27,
   "app/constants": 21,
   "app/routes": 4,
   "components/blog": 74,
@@ -151,7 +151,7 @@
   "components/pricing": 7,
   "components/resources": 82,
   "components/services": 24,
-  "components/tools": 1133,
+  "components/tools": 1041,
   "components/tools/layout": 48,
   "components/ui": 12
 }

@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Coins, Loader2, LogIn, X } from "lucide-react";
+import { Loader2, LogIn, X } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import {
   PHOTO_BOOTH_PHOTOS_PER_PURCHASE,
   isPhotoBoothItem,
@@ -224,8 +225,8 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
         {/* Header */}
         <div className="shrink-0 border-b border-rahvana-primary/15 bg-gradient-to-br from-rahvana-primary/10 to-rahvana-primary/5 px-5 pt-6 pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rahvana-primary text-white">
-              <Coins size={18} />
+            <div className="flex h-10 w-10 items-center justify-center">
+              <RahvanaCoin size={40} />
             </div>
             <div>
               <h2
@@ -369,7 +370,8 @@ export function CreditLaunchModal({ item, href, onLaunched, onClose, onConfirm }
                         {active && <span className="h-2 w-2 rounded-full bg-brand" />}
                       </span>
                       <span>
-                        <span className="block text-[14px] font-bold text-strong tabular-nums">
+                        <span className="flex items-center gap-1.5 text-[14px] font-bold text-strong tabular-nums">
+                          <RahvanaCoin size={16} />
                           {amount} credits
                         </span>
                         <span className="block text-[11.5px] font-medium text-subtle">

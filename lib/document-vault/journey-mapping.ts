@@ -55,11 +55,35 @@ export function isDocUploadedInVault(
   return false;
 }
 
+/** A row defined only for the F-4 (sibling) vault. */
+function isF4OnlyDocument(doc: { applicableVisas?: string[] }): boolean {
+  return doc.applicableVisas?.length === 1 && doc.applicableVisas[0] === "F-4";
+}
+
 /**
  * Maps common document names from journey JSONs to document tool definition IDs
  */
 export function mapDocumentNameToId(name: string): string {
   const normalized = name.toLowerCase().trim();
+
+  // F-4 derivative family (the sibling beneficiary's spouse and children). Routed first so
+  // "Derivative spouse passport" / "... police certificate" do not fall into the beneficiary's
+  // own passport / police rows below. No other journey names a document "derivative".
+  if (normalized.includes("derivative")) {
+    const isChild = /child|son|daughter/.test(normalized);
+    if (normalized.includes("police") || normalized.includes("pcc")) {
+      return isChild ? "f4-derivative-children-police-certs" : "f4-derivative-spouse-police-cert";
+    }
+    if (normalized.includes("passport") && !normalized.includes("photo")) {
+      return isChild ? "children-passports" : "f4-derivative-spouse-passport";
+    }
+    if (normalized.includes("birth")) {
+      return isChild ? "children-birth-certs" : "f4-derivative-spouse-birth-cert";
+    }
+    if (normalized.includes("marriage") || normalized.includes("nikah")) {
+      return "f4-beneficiary-marriage-cert";
+    }
+  }
 
   // Passport matching (avoiding passport photos)
   if (normalized.includes("passport") && !normalized.includes("photo")) {
@@ -97,7 +121,13 @@ export function mapDocumentNameToId(name: string): string {
   }
 
   // Petitioner birth certificate check
-  if (normalized.includes("birth certificate of petitioner") || normalized.includes("birth certificate (petitioner)")) {
+  // "Petitioner's Original or Certified Birth Certificate" (F-4) is the petitioner's own record;
+  // citizenship-proof titles that merely list a birth certificate keep their own row.
+  if (
+    normalized.includes("birth certificate of petitioner") ||
+    normalized.includes("birth certificate (petitioner)") ||
+    (normalized.startsWith("petitioner") && normalized.includes("birth certificate") && !normalized.includes("citizenship"))
+  ) {
     return "birth-cert-petitioner";
   }
 
@@ -187,7 +217,11 @@ export function mapDocumentNameToId(name: string): string {
     }
   }
 
-  // Route packets and backup evidence
+  // Route packets and backup evidence. A relationship backup set (e.g. the F-4 "Sibling and
+  // Family Relationship Backup Set") is relationship evidence, not prior-year tax backup.
+  if (normalized.includes("relationship") && normalized.includes("backup")) {
+    return "relationship-evidence-backup";
+  }
   if (normalized.includes("prior-year") || normalized.includes("prior year") || normalized.includes("backup")) {
     return "prior-year-backup";
   }
@@ -379,6 +413,13 @@ export function mapDocumentNameToId(name: string): string {
     "child's passport": "passport-beneficiary",
     "doc_child_passport": "passport-beneficiary",
 
+    // F-4 (Sibling & Derivatives) Civil Document Mappings
+    "applicant birth certificate": "birth-cert-beneficiary",
+    "nikah nama and nadra marriage registration certificate": "nadra-mrc",
+    "parents' marriage certificate (half-sibling / father link)": "parents-marriage-cert",
+    "stepparent marriage or adoption records": "adoption-decree",
+    "sibling and family relationship backup set": "relationship-evidence-backup",
+
     "police certificate (ages 16+ only)": "police-certificate-pakistan",
     "doc_police_cert": "police-certificate-pakistan",
 
@@ -388,6 +429,54 @@ export function mapDocumentNameToId(name: string): string {
     "petitioner's proof of u.s. citizenship": "citizenship-proof-petitioner",
     "doc_citizenship": "citizenship-proof-petitioner",
     "petitioner-citizenship": "citizenship-proof-petitioner",
+
+    // Sibling / F-4 Specific Mappings. Every key names the sibling relationship, so it never
+    // captures an IR-2 / IR-5 title (their generic "parents' marriage certificate", "final
+    // adoption decree", "family registration certificate" keep their own rows).
+    "sibling's birth certificate": "birth-cert-beneficiary",
+    "sibling beneficiary's birth certificate": "birth-cert-beneficiary",
+    "sibling beneficiary birth certificate": "birth-cert-beneficiary",
+    "beneficiary's birth certificate showing the common parent": "birth-cert-beneficiary",
+    "doc_f4_beneficiary_birth_cert": "birth-cert-beneficiary",
+    "petitioner's birth certificate showing the common parent": "birth-cert-petitioner",
+    "doc_f4_petitioner_birth_cert": "birth-cert-petitioner",
+
+    "family registration certificate (frc) showing both siblings": "sibling-family-registration-cert",
+    "sibling family registration certificate": "sibling-family-registration-cert",
+    "doc_f4_frc": "sibling-family-registration-cert",
+
+    "siblings' parents' marriage certificate": "sibling-parents-marriage-cert",
+    "common parents' marriage certificate": "sibling-parents-marriage-cert",
+    "doc_f4_parents_marriage": "sibling-parents-marriage-cert",
+
+    "father's marriage certificates to each sibling's mother": "sibling-father-marriage-certs",
+    "doc_f4_father_marriages": "sibling-father-marriage-certs",
+
+    "termination of the siblings' parents' prior marriages": "sibling-parent-prior-marriage-terminations",
+    "doc_f4_parent_prior_marriages": "sibling-parent-prior-marriage-terminations",
+
+    "sibling legitimation or bona fide father-child relationship evidence": "sibling-legitimation-evidence",
+    "sibling legitimation evidence": "sibling-legitimation-evidence",
+    "doc_f4_legitimation": "sibling-legitimation-evidence",
+
+    "marriage certificate creating the stepsibling relationship": "sibling-step-marriage-cert",
+    "stepsibling marriage certificate": "sibling-step-marriage-cert",
+    "doc_f4_step_marriage": "sibling-step-marriage-cert",
+
+    "adopted sibling's final adoption decree": "sibling-adoption-decree",
+    "sibling adoption decree": "sibling-adoption-decree",
+    "doc_f4_adoption_decree": "sibling-adoption-decree",
+
+    "adopted sibling's legal custody and 2-year joint residence evidence": "sibling-adoption-custody-residence",
+    "adopted sibling custody and joint residence evidence": "sibling-adoption-custody-residence",
+    "doc_f4_adoption_custody_residence": "sibling-adoption-custody-residence",
+
+    "secondary evidence of the sibling relationship": "sibling-secondary-relationship-evidence",
+    "doc_f4_secondary_evidence": "sibling-secondary-relationship-evidence",
+
+    "sibling beneficiary's marriage certificate (nikah nama / nadra mrc)": "f4-beneficiary-marriage-cert",
+    "sibling beneficiary's marriage certificate": "f4-beneficiary-marriage-cert",
+    "doc_f4_beneficiary_marriage": "f4-beneficiary-marriage-cert",
 
     // Exact matches from IR-1 journey JSON (lowercased for matching)
     "proof of u.s. citizenship": "citizenship-proof-petitioner",
@@ -445,9 +534,15 @@ export function mapDocumentNameToId(name: string): string {
     if (normalized.includes(key)) return mapping[key];
   }
 
-  // Try to find in ALL_DOCUMENTS by name (fallback)
+  // Try to find in ALL_DOCUMENTS by name (fallback). F-4-only rows join the fuzzy match only
+  // when the name itself is about the sibling case: their long titles ("Siblings' Parents'
+  // Marriage Certificate") would otherwise outrank the IR-2 / IR-5 row for a short or generic
+  // name like "Parents' Marriage" or "Legal Custody".
+  const mentionsF4Case = /sibling|derivative|\bf-?4\b/.test(normalized);
   const allMatches = ALL_DOCUMENTS.filter(
-    (d) => normalized.includes(d.name.toLowerCase()) || d.name.toLowerCase().includes(normalized)
+    (d) =>
+      (mentionsF4Case || !isF4OnlyDocument(d)) &&
+      (normalized.includes(d.name.toLowerCase()) || d.name.toLowerCase().includes(normalized))
   );
 
   if (allMatches.length > 0) {
@@ -471,6 +566,9 @@ export const FRIENDLY_JOURNEY_NAMES: Record<string, string> = {
   cr1: "CR-1 Spouse Visa Journey",
   "cr-1": "CR-1 Spouse Visa Journey",
   "CR-1": "CR-1 Spouse Visa Journey",
+  f4: "F-4 Sibling Visa Journey",
+  "f-4": "F-4 Sibling Visa Journey",
+  "F-4": "F-4 Sibling Visa Journey",
 };
 
 export function getFriendlyJourneyName(journeyType: string, defaultName?: string): string {
@@ -525,6 +623,9 @@ export function getCandidateForJourneyType(
   if (base === "IR-2" || base === "CR-2") {
     return candidates.find((c) => (c as any).relation === "Child") || null;
   }
+  if (base === "F-4") {
+    return candidates.find((c) => (c as { relation?: string }).relation === "Sibling") || null;
+  }
   return null;
 }
 
@@ -561,7 +662,7 @@ export function getCandidateDisplayNameForJourney(
   const cand = getCandidateForJourneyType(journeyType, candidates);
   if (cand) {
     const trimmedName = (cand.fullName || "").trim();
-    const DEFAULT_NAME_RE = /^(mother|father|child|spouse|stepparent|adoptive ?parent)\s*\d*$/i;
+    const DEFAULT_NAME_RE = /^(mother|father|child|spouse|sibling|stepparent|adoptive ?parent)\s*\d*$/i;
     if (trimmedName && !DEFAULT_NAME_RE.test(trimmedName)) {
       return trimmedName;
     }
@@ -573,6 +674,7 @@ export function getCandidateDisplayNameForJourney(
     if (base === "IR-1" || base === "CR-1") return "Spouse";
     if (base === "IR-2" || base === "CR-2") return slot > 1 ? `Child ${slot}` : "Child";
     if (base === "IR-5") return `Parent ${slot}`;
+    if (base === "F-4") return slot > 1 ? `Sibling ${slot}` : "Sibling";
     return `Candidate ${slot}`;
   }
 
@@ -580,6 +682,7 @@ export function getCandidateDisplayNameForJourney(
   const base = getBaseVisaCategory(journeyType);
   if (base === "IR-1" || base === "CR-1") return "Spouse";
   if (base === "IR-2" || base === "CR-2") return "Child";
+  if (base === "F-4") return "Sibling";
   if (base === "IR-5") {
     const match = (journeyType || "").toLowerCase().match(/candidate[-_]?(\d+)/);
     const num = match ? match[1] : "1";
@@ -613,7 +716,7 @@ export function resolveCandidateCardTag(
   }
 
   const base = getBaseVisaCategory(journeyType);
-  if (base === "IR-5" || base === "IR-2" || base === "CR-2") {
+  if (base === "IR-5" || base === "IR-2" || base === "CR-2" || base === "F-4") {
     return "Candidate 1";
   }
 
@@ -675,6 +778,9 @@ export const JOURNEY_TYPE_TO_VISA: Record<string, string> = {
   cr1: "CR-1",
   "cr-1": "CR-1",
   "CR-1": "CR-1",
+  f4: "F-4",
+  "f-4": "F-4",
+  "F-4": "F-4",
 };
 
 export function journeyTypeToVisaCategory(journeyType: string): VisaCategory | null {
@@ -883,6 +989,23 @@ export function syncQuestionnaireAnswersToFlags(
   }
   if (answers.child_age_16_or_older === "yes" || answers.child_age_16_or_older === true) {
     flags.child_age_16_or_older = true;
+  }
+
+  // F-4 (sibling). Keys match VISA_FLAG_REGISTRY["F-4"]; the chapter questionnaires store
+  // answers under these names so the vault picks up the right relationship evidence.
+  if (answers.f4_sibling_relationship) {
+    flags.f4_sibling_relationship = answers.f4_sibling_relationship;
+  }
+  const yesNoF4Flags = [
+    "f4_born_out_of_wedlock",
+    "f4_parent_prior_marriages",
+    "f4_primary_record_unavailable",
+    "f4_derivative_spouse",
+    "f4_derivative_child_16_or_older",
+  ] as const;
+  for (const key of yesNoF4Flags) {
+    if (answers[key] === "yes" || answers[key] === true) flags[key] = true;
+    else if (answers[key] === "no" || answers[key] === false) flags[key] = false;
   }
 
   return flags;

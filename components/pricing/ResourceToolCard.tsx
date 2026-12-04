@@ -3,6 +3,7 @@
 import type { CSSProperties, KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 
 import { RESOURCE_DETAILS } from "@/app/(main)/pricing/data/resourceDetails";
 import { getResourceLaunchHref } from "@/app/(main)/pricing/data/pricing";
@@ -149,11 +150,12 @@ export default function ResourceToolCard({
           {/* Price */}
           <div className="min-w-0 shrink-0">
             <div
-              className="font-serif text-[17px] leading-none text-foreground sm:text-[20px]"
+              className="flex items-center gap-1.5 font-serif text-[17px] leading-none text-foreground sm:text-[20px]"
               style={{
                 fontFamily: '"DM Serif Display", serif',
               }}
             >
+              {credits !== undefined && <RahvanaCoin size={20} />}
               {credits !== undefined ? `${credits} credits` : `$${addon.price}`}
             </div>
 

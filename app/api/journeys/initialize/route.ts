@@ -26,10 +26,21 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasPaidTierHint, verifyJourneyTierWithStripe } from "@/lib/plan/journeyTierRepair";
 import type { CandidateProfile } from "@/types/candidate";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import {
+  buildInitializeCacheKey,
+  getInitializeCache,
+  setInitializeCache,
+  invalidateInitializeCacheForUser,
+} from "@/lib/journey/initializeCache";
+import {
+  buildVirtualF4ProjectionCaseData,
+  ensureF4ApplicantProjection,
+  isF4JourneyType,
+} from "@/lib/journey/f4ApplicantProjection";
+import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
 
-// ── In-memory server cache (resets on cold start, fine for Vercel) ───────────
-const serverCache = new Map<string, { data: any; cachedAt: number }>();
-const CACHE_TTL_MS = 30_000; // 30 seconds
+// The in-memory initialize cache (30s TTL) lives in lib/journey/initializeCache.ts so
+// other routes (derivatives, applicant progress, case_data/applicant) can invalidate it.
 
 // A paid-tier hint that Stripe did not confirm is not re-checked for a while, so a
 // forged hint cannot turn every page load into a Stripe API call.
@@ -131,24 +142,25 @@ export async function POST(req: NextRequest) {
     }
 
     const bustCache = req.headers.get("x-cache-bust") === "1";
-    const cacheKey = `${user.id}_${effectiveJourneyType}_${journey_db_id || ""}`;
-
-    // ── Server cache hit — return immediately (repeat visits ~200ms) ──────────
+    const cacheKey = buildInitializeCacheKey(user.id, effectiveJourneyType, journey_db_id);
     if (!bustCache) {
-      const cached = serverCache.get(cacheKey);
-      if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS) {
+      const cached = getInitializeCache(cacheKey);
+      if (cached) {
         return NextResponse.json(
-          { success: true, data: cached.data, fromCache: true },
-          {
-            headers: {
-              "Cache-Control": "private, max-age=15, stale-while-revalidate=30",
-            },
-          }
+          { success: true, data: cached, fromCache: true },
+          { headers: { "Cache-Control": "private, max-age=15, stale-while-revalidate=30" } }
         );
       }
     } else {
-      serverCache.delete(cacheKey);
+      invalidateInitializeCacheForUser(user.id, effectiveJourneyType);
     }
+
+    // F-4: the sibling candidate that owns this journey key (its derivative roster
+    // drives the case-level visibility flags). Null for every other category.
+    const isF4Journey = isF4JourneyType(effectiveJourneyType);
+    const ownerCandidate = isF4Journey
+      ? findCandidateForJourneyKey(roster, effectiveJourneyType)
+      : null;
 
     // ── Find the journey row: exact canonical key only ────────────────────────
     // Variant rows of the same journey ("ir5", "ir5-journey", "IR5", "ir5_candidate-1")
@@ -234,8 +246,8 @@ export async function POST(req: NextRequest) {
 
     // Free plan users can preview Step 1, but NO journey record should be added to the DB
     if (!isPaid) {
-      // Do NOT cache virtual free journeys in serverCache so subsequent visits check freshly
-      serverCache.delete(cacheKey);
+      // Do NOT cache virtual free journeys so subsequent visits check freshly
+      invalidateInitializeCacheForUser(user.id, effectiveJourneyType);
 
       // If a legacy empty free journey exists in DB, clean it up so it does not linger
       if (
@@ -264,10 +276,14 @@ export async function POST(req: NextRequest) {
         tracking_status: {},
       };
 
+      // F-4 free preview: no DB rows, so project the visibility flags in memory
+      const virtualCaseData =
+        isF4Journey && ownerCandidate ? buildVirtualF4ProjectionCaseData(ownerCandidate) : [];
+
       const responseData = {
         journey: virtualJourney,
         steps: [],
-        case_data: [],
+        case_data: virtualCaseData,
       };
 
       return NextResponse.json(
@@ -304,6 +320,16 @@ export async function POST(req: NextRequest) {
         } else {
           throw createErr;
         }
+      }
+    }
+
+    // ── F-4: refresh the roster-derived case_data flags before reading case_data ──
+    // Non-fatal: a projection failure must not block loading the journey.
+    if (isF4Journey && ownerCandidate) {
+      try {
+        await ensureF4ApplicantProjection(journeyId, ownerCandidate, dbClient);
+      } catch (projectionErr) {
+        console.warn("[initialize] F-4 applicant projection failed:", projectionErr);
       }
     }
 
@@ -357,7 +383,7 @@ export async function POST(req: NextRequest) {
     };
 
     // ── Update server cache ───────────────────────────────────────────────────
-    serverCache.set(cacheKey, { data: responseData, cachedAt: Date.now() });
+    setInitializeCache(cacheKey, responseData);
 
     return NextResponse.json(
       { success: true, data: responseData },

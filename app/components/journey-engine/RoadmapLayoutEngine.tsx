@@ -14,6 +14,13 @@ import { ChevronRight, ArrowLeft, Check, X, LayoutDashboard } from "lucide-react
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { useAuth } from "@/app/context/AuthContext";
 import { useInitDocumentVault } from "@/lib/document-vault/useInitDocumentVault";
+import { isPerApplicantStep } from "@/lib/journey/applicantScope";
+import {
+  getApplicantsForStep,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
+import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
+import type { ApplicantStepStatus } from "@/types/applicant";
 
 /** Lazy-load StepView — only fetched when user navigates to a step */
 const LazyStepView = React.lazy(() =>
@@ -46,6 +53,13 @@ interface RoadmapLayoutEngineProps {
     updateAnswers: (answers: Record<string, any>) => void;
     updateMetadata: (metadata: Record<string, any>) => void;
     resetProgress: () => Promise<void>;
+    setApplicantStepStatus?: (
+      stepKey: string,
+      applicantId: string,
+      status: ApplicantStepStatus
+    ) => Promise<{ parentStatus: string } | null>;
+    updateApplicantData?: (applicantId: string, patch: Record<string, unknown>) => Promise<void>;
+    refreshProgress?: () => Promise<void>;
   };
 }
 
@@ -54,6 +68,9 @@ type ViewType = "dashboard" | "chapter" | "step";
 export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLayoutEngineProps) {
   const [view, setView] = useState<ViewType>("dashboard");
   const [selectedChapterIdx, setSelectedChapterIdx] = useState<number>(0);
+  // F-4: person whose sub-task is open on a per_applicant step (null otherwise)
+  const [selectedApplicantId, setSelectedApplicantId] = useState<string | null>(null);
+  const activeApplicants = useActiveApplicantsSafe();
   const [activeToolKey, setActiveToolKey] = useState<string | null>(null);
   // When a tool is launched from a specific roadmap step (e.g. the Medical/PCC module
   // cards), remember that step so finishing the service can tick it off in the toolbox
@@ -109,6 +126,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   }, [state.currentStage]);
 
   const handleSelectChapter = (idx: number) => {
+    setSelectedApplicantId(null);
     setSelectedChapterIdx(idx);
     actions.setStage(idx);
     setView("chapter");
@@ -116,7 +134,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
-  const handleSelectStep = (cIdx: number, sIdx: number) => {
+  const handleSelectStep = (cIdx: number, sIdx: number, applicantId?: string | null) => {
     const chapters = data.chapters || [];
     const targetStep = chapters[cIdx]?.steps[sIdx];
     const targetKey = targetStep?.step_key;
@@ -133,6 +151,19 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
       return;
     }
 
+    // F-4 per-applicant parent: open the requested person, else the next todo person,
+    // else the first recipient. Case-scoped steps carry no person.
+    let personId: string | null = null;
+    if (targetStep && targetKey && isPerApplicantStep(targetStep)) {
+      const progress = { applicants: state.applicantProgressByStep[targetKey] };
+      personId =
+        applicantId ||
+        getNextTodoApplicantForStep(targetStep, progress, activeApplicants)?.id ||
+        getApplicantsForStep(targetStep, activeApplicants)[0]?.id ||
+        null;
+    }
+    setSelectedApplicantId(personId);
+
     setSelectedChapterIdx(cIdx);
     actions.setStage(cIdx);
     actions.setCurrentStep(sIdx);
@@ -141,6 +172,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   };
 
   const handleBackToDashboard = () => {
+    setSelectedApplicantId(null);
     if (journeyOverlayName) {
       window.dispatchEvent(new Event("journey-overlay-close"));
     }
@@ -150,6 +182,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   };
 
   const handleBackToChapter = () => {
+    setSelectedApplicantId(null);
     if (journeyOverlayName) {
       window.dispatchEvent(new Event("journey-overlay-close"));
     }
@@ -179,6 +212,13 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     const chapter = data.chapters?.[state.currentStage];
     const step = chapter?.steps[state.currentStep ?? 0];
     const sKey = step?.step_key;
+    // F-4: a per-applicant parent completes per person, never directly
+    if (step && sKey && isPerApplicantStep(step)) {
+      if (selectedApplicantId && actions.setApplicantStepStatus) {
+        void actions.setApplicantStepStatus(sKey, selectedApplicantId, "done");
+      }
+      return;
+    }
     // if (sKey) actions.toggleComplete(sKey);
     if (sKey) {
       if (state.completedSteps.has(sKey)) return;
@@ -443,6 +483,8 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
                   onSelectStep={handleSelectStep}
                   onLaunchTool={launchTool}
                   actions={actions}
+                  selectedApplicantId={selectedApplicantId}
+                  onSelectApplicant={setSelectedApplicantId}
                 />
               </Suspense>
             )}

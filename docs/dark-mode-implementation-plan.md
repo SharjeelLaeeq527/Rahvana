@@ -169,7 +169,13 @@ Progress:
 - [x] `ToolLayout` chrome (`ToolLayout`, `ToolDrawer`, `ToolBottomBar`) on tool tokens; `ToolHeader`
   band is the same in both themes (deep accent band, white text).
 - [x] DQ Status Check (`components/tools/DqStatusCheckTool.tsx`), route `/iv-tool` dark-ready.
-- [ ] Next on `ToolLayout`, smallest first: Passport Photo, Snap & Sign, Interview Prep,
+- [x] Photo Booth (`PassportPhotoTool`, `PassportPhotoHistoryModal`) + the shared
+  `app/components/wallet/CreditLaunchModal.tsx` (every priced tool opens it), route `/passport`
+  dark-ready. Brand buttons there use `bg-rahvana-primary` (same `#0d7377` in both themes, white
+  text passes); brand text uses `text-brand-text`.
+- [ ] `UpgradeModal` (Phase 3 list) still has ~87 hardcoded colours; a dark route that opens it
+  shows a light modal until it is converted.
+- [ ] Next on `ToolLayout`, smallest first: Snap & Sign, Interview Prep,
   221(g) intake, CSPA, Case Status, Smart Form Filler library, Sponsorship. PDF Toolkit last
   (its editor canvas stays light).
 

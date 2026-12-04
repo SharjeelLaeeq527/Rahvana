@@ -1,0 +1,23 @@
+{
+  "categorySlug": "f4-sibling",
+  "displayName": "F-4 Sibling Visa",
+  "description": "Family preference immigrant visa for brothers and sisters of U.S. citizens, with spouse and children as derivatives",
+  "visaCountry": "United States",
+  "metadata": {
+    "version": "1.0.0",
+    "questionnaireVersion": "1.0.0",
+    "questionBankVersion": "1.0.0",
+    "estimatedDurationMinutes": 15,
+    "totalQuestions": 51,
+    "totalIntakeQuestions": 17
+  },
+  "features": {
+    "hasRapidFire": true,
+    "hasProfileAutoFill": true
+  },
+  "ui": {
+    "themeColor": "orange",
+    "icon": "users"
+  },
+  "isActive": true
+}

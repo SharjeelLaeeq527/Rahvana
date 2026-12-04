@@ -6,13 +6,13 @@ export type VisaCategory =
   | "IR-2" // Immediate Relative - Unmarried Child under 21 of U.S. Citizen
   | "CR-2" // Conditional Resident - Unmarried Child under 21 of U.S. Citizen
   | "IR-5" // Immediate Relative - Parent of U.S. Citizen
+  | "F-4" // Family Fourth Preference - Brother or Sister of U.S. Citizen (plus derivative spouse / children)
   | "F-1 Student Visa"
   | "Australia Student Visa (Subclass 500)"
   | "China Student Visa (X1 & X2)";
 // | "F2A" // Family Second Preference - Spouses/Children of LPR
 // | "F2B" // Family Second Preference - Unmarried Sons/Daughters of LPR
 // | "F3" // Family Third Preference - Married Sons/Daughters of U.S. Citizens
-// | "F4"; // Family Fourth Preference - Siblings of U.S. Citizens
 
 export type ProcessStage = "USCIS" | "NVC" | "INTERVIEW" | "DS260_SUBMISSION";
 
@@ -99,6 +99,25 @@ export interface ScenarioFlags {
   name_discrepancy?: boolean;
   primary_record_available?: boolean;
   parent_prior_marriages?: boolean;
+
+  // Sibling / F-4 Specific (the petitioner and the beneficiary are brother and sister)
+  /** How the two siblings are related, which decides the relationship evidence USCIS expects. */
+  f4_sibling_relationship?:
+    | "full_siblings"
+    | "maternal_half"
+    | "paternal_half"
+    | "step_siblings"
+    | "adopted";
+  /** The petitioner or the beneficiary was born to parents who were not married to each other (claim runs through the father). */
+  f4_born_out_of_wedlock?: boolean;
+  /** A parent named in the relationship had a marriage before the one that links the siblings. */
+  f4_parent_prior_marriages?: boolean;
+  /** A primary birth record cannot be obtained, was late-registered, or has errors. */
+  f4_primary_record_unavailable?: boolean;
+  /** The beneficiary is married and the spouse will immigrate as a derivative. */
+  f4_derivative_spouse?: boolean;
+  /** A derivative child is 16 or older, so a police certificate is needed for that child. */
+  f4_derivative_child_16_or_older?: boolean;
 }
 
 export interface DocumentDefinition {

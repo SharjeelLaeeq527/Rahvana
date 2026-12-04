@@ -49,6 +49,8 @@ const JOURNEY_ALIASES: Record<string, string> = {
   "ir2-child-visa": "ir2",
   "ir-2-child": "ir2",
   "ir-2-child-visa": "ir2",
+  "f-4": "f4",
+  f4: "f4",
 };
 
 const normalizeJourneyId = (id: string): string => {
@@ -89,6 +91,13 @@ const JOURNEY_META: Record<string, JourneyMeta> = {
     image: "/assets/images/ir2-doc-vault-image.jpg",
     code: "IR-2",
   },
+  f4: {
+    name: "F-4 Sibling Visa",
+    description: "A guided immigration journey for brothers and sisters of U.S. citizens.",
+    route: getJourneyHrefByType("F-4"),
+    image: "/assets/images/f4-sbilings.png",
+    code: "F-4",
+  },
 };
 
 const resolveJourneyMeta = (rawId: string): JourneyMeta & { canonicalId: string } => {
@@ -101,7 +110,9 @@ const resolveJourneyMeta = (rawId: string): JourneyMeta & { canonicalId: string 
         ? "ir1"
         : baseVisa === "IR-2" || baseVisa === "CR-2"
           ? "ir2"
-          : canonical;
+          : baseVisa === "F-4"
+            ? "f4"
+            : canonical;
 
   const meta = JOURNEY_META[baseCanonical] || JOURNEY_META[canonical];
 

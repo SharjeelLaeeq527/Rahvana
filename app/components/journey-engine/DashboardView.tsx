@@ -11,6 +11,9 @@ import {
   getActiveStepsForStage,
 } from "./journeyHelpers";
 import { useCandidate } from "@/app/context/CandidateContext";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
+import { isPerApplicantStep } from "@/lib/journey/applicantScope";
 // import { JourneyRiskCard } from "./components/JourneyRiskCard";
 import { JourneyGuidePage } from "@/app/components/shared/GuidePageOverlay";
 import { Phase2Modal } from "./components/Phase2Modal";
@@ -85,7 +88,7 @@ interface DashboardViewProps {
    */
   evidence?: CaseStrengthProfile["evidence"];
   onSelectChapter: (idx: number) => void;
-  onSelectStep?: (cIdx: number, sIdx: number) => void;
+  onSelectStep?: (cIdx: number, sIdx: number, applicantId?: string | null) => void;
   onLaunchTool?: (componentKey: string) => void;
   actions: {
     setCurrentStep: (idx: number) => void;
@@ -693,6 +696,31 @@ export function DashboardView({
   }
   const activeCandidateId = candidateCtx?.activeCandidateId || null;
 
+  // F-4: identify the person on the next-up card. What counts as "next" is unchanged
+  // (first incomplete PARENT step); only the hero copy and Continue target change.
+  const { t } = useLanguage();
+  const activeApplicants = candidateCtx?.activeApplicants;
+  const nextApplicant = useMemo(() => {
+    const step = nextActionData?.step;
+    if (!step || !isPerApplicantStep(step)) return null;
+    return getNextTodoApplicantForStep(
+      step,
+      { applicants: state.applicantProgressByStep[step.step_key] },
+      activeApplicants ?? []
+    );
+  }, [nextActionData, state.applicantProgressByStep, activeApplicants]);
+  const heroNextAction = useMemo(() => {
+    if (!nextActionData || !nextApplicant) return nextActionData;
+    const baseName = nextActionData.step.step_name || (nextActionData.step as any).name || "";
+    return {
+      ...nextActionData,
+      step: {
+        ...nextActionData.step,
+        step_name: `${baseName} - ${t("journeyApplicants.nextPerson", { name: nextApplicant.fullName })}`,
+      },
+    };
+  }, [nextActionData, nextApplicant, t]);
+
   const [nvcCaseNum, setNvcCaseNum] = useState<string | undefined>(undefined);
   const [nvcInvoice, setNvcInvoice] = useState<string | undefined>(undefined);
 
@@ -789,7 +817,12 @@ export function DashboardView({
       setUpgradeModalFeature(getModalFeatureForTier(nextStepLock.requiredPlan!));
       return;
     }
-    if (onSelectStep) onSelectStep(nextActionData.chapterIdx, nextActionData.stepIdxInChapter);
+    if (onSelectStep)
+      onSelectStep(
+        nextActionData.chapterIdx,
+        nextActionData.stepIdxInChapter,
+        nextApplicant?.id ?? null
+      );
     else {
       actions.setStage(nextActionData.chapterIdx);
       actions.setCurrentStep(nextActionData.stepIdxInChapter);
@@ -802,7 +835,7 @@ export function DashboardView({
     state,
     updateMetadata: actions.updateMetadata,
     helpers: STEP_HELPERS,
-    nextAction: nextActionData,
+    nextAction: heroNextAction,
     upgradeRequired: plan.isLocked("roadmap_access") || nextStepLock.isLocked,
     readOnly: lockStatus.isLocked,
     locks: {
