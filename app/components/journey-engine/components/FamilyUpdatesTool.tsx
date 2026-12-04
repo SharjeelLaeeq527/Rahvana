@@ -323,7 +323,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           <div className="flex flex-col gap-1">
             <label
               htmlFor="f4-new-relation"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             >
               Relation
             </label>
@@ -352,7 +352,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
             <FieldLabel
               htmlFor="f4-new-name"
               title="Full Name"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             />
             <input
               id="f4-new-name"
@@ -369,7 +369,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
               htmlFor="f4-new-dob"
               title="Date of Birth"
               required={newRelation === "Child"}
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             />
             <input
               id="f4-new-dob"
@@ -382,7 +382,12 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
             {newRelation === "Child" && (
-              <span className="text-[11px] text-[#6b8097]">Must be under 21 years old</span>
+              <span
+                title="Must be under 21 years old"
+                className="truncate text-[11px] text-[#6b8097]"
+              >
+                Must be under 21 years old
+              </span>
             )}
           </div>
         </div>
