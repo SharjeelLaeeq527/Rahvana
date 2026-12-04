@@ -315,14 +315,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       {/* Inputs Card */}
       <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col">
-            <span className="">
-              <FieldLabel
-                title="Child Date of Birth"
-                className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
-              />
-            </span>
+          <div className="flex flex-col gap-1.5">
+            <FieldLabel
+              htmlFor="f4-cspa-dob"
+              title="Child Date of Birth"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+            />
             <input
+              id="f4-cspa-dob"
               type="date"
               value={dob}
               onChange={(e) => {
@@ -331,12 +331,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
               }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
-          </label>
+          </div>
 
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="f4-cspa-marital-status"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             >
               Child Marital Status
             </label>
