@@ -7408,23 +7408,23 @@
           "step_number": 16,
           "step_name": "Interview Appointment Received",
           "step_short_description": "Interview appointment received",
-          "step_description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
+          "step_description": "Your consular interview has been scheduled. Verify which family members appear on the NVC Interview Letter, record your appointment details, and unlock Chapter 3 (Medical + Interview).",
           "step_type": "tool",
-          "who": "Parent beneficiary",
+          "who": "Principal sibling and accompanying derivatives",
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 16,
           "actions": [
-            "Receive interview appointment",
-            "Note date and time",
-            "Schedule the medical examination promptly with an embassy-approved panel physician",
-            "Gather original documents",
-            "Make travel arrangements if needed"
+            "Receive NVC Interview Letter and verify all accompanying applicants listed",
+            "Note interview date, time, and U.S. Embassy Islamabad location",
+            "Schedule medical examinations promptly for each interviewing applicant with an approved panel physician",
+            "Gather original civil and F-4 relationship documents",
+            "Contact NVC/embassy immediately if an accompanying derivative was omitted or is following to join"
           ],
           "tool_data": {
             "title": "Interview Appointment Received",
-            "description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
+            "description": "Your consular interview has been scheduled. Confirm that the principal sibling and every accompanying derivative appear on the Interview Letter, then record your appointment details to unlock Chapter 3.",
             "chips": [
               {
                 "label": "Major Milestone",
@@ -7465,7 +7465,7 @@
               "button": "Save Appointment & Unlock Preparation"
             },
             "savedView": {
-              "title": "✓ Interview Appointment Saved",
+              "title": "Interview Appointment Saved",
               "button": "Edit"
             },
             "dashboardUpdate": {
@@ -7484,7 +7484,7 @@
                 {
                   "num": "2",
                   "label": "Original Documents",
-                  "sub": "Gather the parent's original or certified civil records, the petitioner's original or certified birth certificate, and all other interview documents required for the IR-5 case"
+                  "sub": "Gather original or certified civil records for every interviewing applicant, the petitioner's original or certified birth certificate, and all required F-4 relationship and financial documents"
                 },
                 {
                   "num": "3",
@@ -7501,7 +7501,12 @@
             "disclaimer": "Rahvana provides structured guidance only. Always confirm interview details directly from your appointment letter. Contact the embassy or NVC for any discrepancies.",
             "id": "step_2_12",
             "type": "appointment_received"
-          }
+          },
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_11"
+          ],
+          "visible_when": {}
         }
       ]
     },

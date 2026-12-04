@@ -494,4 +494,32 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
     expect(issues.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
     expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
   });
+
+  it("reminds F4 step_2_12 checker to verify all accompanying applicants appear on the Interview Letter", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_12;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          interviewDate: "2027-01-15",
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /all 2 accompanying applicants are listed on the Interview Letter/i.test(c.title))
+    ).toBe(true);
+  });
 });

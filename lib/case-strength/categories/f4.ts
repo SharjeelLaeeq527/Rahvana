@@ -664,6 +664,26 @@ const step_2_11: StepChecker = ({ state }) => {
   return checks;
 };
 
+const step_2_12: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_12
+    ? [...COMMON_STEP_CHECKERS.step_2_12(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Confirm all ${activeImmigrants} accompanying applicants are listed on the Interview Letter`,
+      hint: "Verify the principal sibling and every active derivative appear on the NVC appointment notice. Contact the embassy or NVC immediately if any accompanying family member was omitted.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -692,6 +712,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_9,
   step_2_10,
   step_2_11,
+  step_2_12,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {
