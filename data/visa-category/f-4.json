@@ -7169,11 +7169,11 @@
           ],
           "tool_data": {
             "eyebrow": {
-              "chapter": "Chapter 2 · NVC / CEAC Processing",
-              "step": "Step 9, Awaiting NVC Document Review"
+              "chapter": "Chapter 2 - NVC / CEAC Processing",
+              "step": "Step 13, Awaiting NVC Document Review"
             },
             "title": "Awaiting NVC Document Review",
-            "description": "The required documents have been submitted. NVC is reviewing the DS-260, Affidavit of Support package, financial evidence, civil documents, and IR-5 relationship records for completeness before determining whether the case is documentarily complete.",
+            "description": "The required documents have been submitted. NVC is reviewing every accompanying applicant's Form DS-260, the Form I-864 Affidavit of Support package, financial evidence, civil documents, and F-4 sibling relationship records before determining whether the entire family case is documentarily qualified (DQ).",
             "chips": [
               {
                 "label": "NVC Review",
@@ -7194,7 +7194,7 @@
               "grid": [
                 {
                   "label": "Documents submitted",
-                  "value": "✓ Confirmed"
+                  "value": "Confirmed"
                 },
                 {
                   "label": "Current stage",
@@ -7202,27 +7202,27 @@
                 },
                 {
                   "label": "Next event",
-                  "value": "NVC acceptance or correction request"
+                  "value": "DQ notice or FE checklist message"
                 }
               ]
             },
             "reviewItems": {
               "title": "What NVC is reviewing",
               "items": [
-                "DS-260, immigrant visa application accuracy and completeness",
-                "Civil documents, parent's passport, parent's birth certificate, required police certificates, petitioner's birth certificate, and applicable parent-relationship or civil-status records",
-                "Financial forms, Affidavit of Support and supporting evidence",
-                "Translation pairing and document legibility across all files",
-                "Overall package consistency with DS-260 answers and other filings"
+                "Form DS-260 accuracy and completeness for the principal sibling and all accompanying derivatives",
+                "Civil documents for every accompanying applicant: valid passports, birth certificates/NADRA CRCs, police certificates (age 16+), spouse marriage certificate (if applicable), plus F-4 sibling proof (petitioner's and principal sibling's birth certificates and parents' marriage/half- or step-sibling records)",
+                "Financial forms: petitioner's Form I-864 (plus any Form I-864A or joint sponsor Form I-864), IRS transcripts, W-2s, and U.S. domicile evidence sized for the full accompanying family",
+                "Certified English translation pairing and scan legibility across all uploaded slots",
+                "Cross-form consistency between I-130 facts, names, dates of birth, and every family member's DS-260"
               ]
             },
             "whileYouWait": {
               "title": "While you wait",
               "items": [
-                "Monitor the email address registered with CEAC",
-                "Check CEAC messages periodically for any NVC correspondence",
-                "Keep organized copies of everything you uploaded",
-                "Avoid re-uploading documents unless NVC specifically requests it"
+                "Monitor the email address registered with CEAC for both petitioner and principal sibling",
+                "Check CEAC messages per applicant -- NVC can reject one derivative's civil document while accepting everyone else's",
+                "Keep organized copies of everything submitted in both AOS and Civil Documents tabs",
+                "Keep passports valid and watch INA 203(g) / CSPA messages; avoid re-uploading files unless NVC specifically asks"
               ]
             },
             "timeline": {
@@ -7253,17 +7253,22 @@
             "correctionsAlert": {
               "title": "If NVC requests corrections or additional documents",
               "items": [
-                "Read the checklist notice carefully, NVC will specify exactly what is missing or incorrect",
-                "Replace only the specific document(s) flagged, do not re-upload your entire package",
-                "Upload the corrected file under the same person and document type slot",
-                "Resubmit promptly, delay in responding extends the overall timeline"
+                "Read the FE (Further Evidence) message carefully to see which specific applicant or sponsor slot NVC flagged",
+                "Replace only the specific document(s) flagged; do not re-upload accepted documents for other family members",
+                "Upload the corrected file under the exact same person and document type slot",
+                "Resubmit promptly and click Submit Documents again so NVC places the correction in the review queue"
               ]
             },
-            "correctionsNote": "Note: Even a single corrected or replaced document returns your case to NVC's full review queue — the clock effectively resets. It's worth taking the time to get each correction right before resubmitting.",
+            "correctionsNote": "Note: Even a single corrected or replaced document returns your family case to NVC's review queue -- the clock effectively resets. Take the time to get each correction right before resubmitting.",
             "disclaimer": "Rahvana provides structured guidance only. NVC review timelines vary. Monitor your registered email and CEAC messages directly.",
             "id": "step_2_9",
             "type": "awaiting_review"
-          }
+          },
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_8"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_10",

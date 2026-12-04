@@ -577,6 +577,32 @@ const step_2_8: StepChecker = (ctx) => {
   return checks;
 };
 
+const step_2_9: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.submissionSaved) {
+    checks.push({
+      level: "info",
+      title: "Confirm CEAC submission status in Chapter 2 Step 12",
+      hint: "Record your submission date once both the AOS and Civil Documents tabs show Submitted in CEAC.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Monitor CEAC review messages for all ${activeImmigrants} accompanying applicants`,
+      hint: "NVC can accept documents for some family members while flagging one derivative's civil document. Check each person's CEAC slot so no FE notice is missed.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -602,6 +628,7 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_6,
   step_2_7,
   step_2_8,
+  step_2_9,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

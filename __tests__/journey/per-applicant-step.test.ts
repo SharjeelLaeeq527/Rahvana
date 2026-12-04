@@ -402,4 +402,32 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
     expect(issues.some((c) => c.level === "critical")).toBe(true);
     expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
   });
+
+  it("reminds F4 step_2_9 checker to monitor per-applicant CEAC review messages", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_9;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          submissionSaved: true,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /all 2 accompanying applicants/i.test(c.title))
+    ).toBe(true);
+  });
 });
