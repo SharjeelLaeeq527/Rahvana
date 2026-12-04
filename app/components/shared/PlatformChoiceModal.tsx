@@ -24,12 +24,12 @@ const options = [
     href: ir1journeyHref,
     image: "/assets/images/ir1-journey/guided-journey.png",
     ctaStyle:
-      "bg-teal-600 hover:bg-teal-700 text-white shadow-[0_4px_12px_rgba(13,115,119,0.2)] hover:shadow-[0_6px_16px_rgba(13,115,119,0.35)]",
+      "bg-primary hover:bg-brand-hover text-primary-foreground shadow-[0_4px_12px_rgba(13,115,119,0.2)] hover:shadow-[0_6px_16px_rgba(13,115,119,0.35)]",
     cardClass:
-      "border-teal-200 bg-teal-50/50 hover:border-teal-400 hover:bg-teal-50/85 text-teal-950 shadow-sm hover:shadow-md",
-    taglineClass: "text-teal-600 font-bold",
-    bestForClass: "bg-teal-100/50 border border-teal-200/60 text-teal-900",
-    bulletColor: "text-teal-600",
+      "border-brand/30 bg-brand-soft/50 hover:border-brand/60 hover:bg-brand-soft/85 text-strong shadow-sm hover:shadow-md",
+    taglineClass: "text-brand-text font-bold",
+    bestForClass: "bg-brand-soft border border-brand/20 text-strong",
+    bulletColor: "text-brand",
   },
   {
     id: "resources",
@@ -40,12 +40,12 @@ const options = [
     href: toolsHref,
     image: "/assets/images/ir1-journey/browse-tool-resources.png",
     ctaStyle:
-      "bg-slate-800 hover:bg-slate-900 text-white shadow-[0_4px_12px_rgba(30,41,59,0.15)] hover:shadow-[0_6px_16px_rgba(30,41,59,0.25)]",
+      "bg-strong hover:bg-strong/90 text-surface-raised shadow-[0_4px_12px_rgba(30,41,59,0.15)] hover:shadow-[0_6px_16px_rgba(30,41,59,0.25)]",
     cardClass:
-      "border-indigo-200 bg-indigo-50/50 hover:border-indigo-400 hover:bg-indigo-50/85 text-slate-950 shadow-sm hover:shadow-md",
-    taglineClass: "text-indigo-600 font-bold",
-    bestForClass: "bg-indigo-100/50 border border-indigo-200/60 text-indigo-900",
-    bulletColor: "text-indigo-600",
+      "border-info/25 bg-info-soft/50 hover:border-info/60 hover:bg-info-soft/85 text-strong shadow-sm hover:shadow-md",
+    taglineClass: "text-info font-bold",
+    bestForClass: "bg-info-soft border border-info/20 text-strong",
+    bulletColor: "text-info",
   },
 ] as const;
 

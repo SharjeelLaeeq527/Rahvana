@@ -121,7 +121,13 @@ routes are still light, `npx tsc --noEmit` is clean, `npm run check:colors` pass
 
 ---
 
-## Phase 3: Global shell
+## Phase 3: Global shell - DONE (pending a visual check on staging)
+
+Leftover colours that are deliberate (light value kept, `dark:` variant added, or same in both
+themes): tier badge colours in `UpgradeModal` / `PageGate` / `ResultGate`; the dark `Footer`; the
+SiteHeader home-hero (transparent) state; the dark Quick Access tooltip and the image-zoom
+overlay. `components/ui/lamp.tsx` (home only) moves to Phase 7; the PDF editor's
+`SelectionHandles` stays light. The chat widget already used shadcn tokens.
 
 Convert:
 
