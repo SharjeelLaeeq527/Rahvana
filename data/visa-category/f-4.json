@@ -7275,25 +7275,32 @@
           "step_number": 14,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
-          "step_description": "Your case has been documentarily qualified, NVC has accepted your package. Record your DQ date to activate scheduling tracking and sync your dashboard.",
+          "step_description": "Your case is documentarily qualified (DQ) once NVC accepts the package for the principal sibling and all accompanying derivatives. Record your DQ date to activate tracking; note that F-4 interview scheduling still depends on your Final Action Date being current.",
           "step_type": "tool",
-          "who": "Petitioner and parent beneficiary",
+          "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "Email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 14,
           "actions": [
-            "Receive DQ confirmation email",
-            "Review the NVC documentary-completion email and verify that no document corrections remain in CEAC",
-            "Note DQ date",
-            "Begin interview preparation"
+            "Receive DQ confirmation email from NVC",
+            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show Accepted with no open FE requests",
+            "Record your DQ date below",
+            "Monitor the F-4 Final Action Date and prepare for interview"
           ],
           "tool_data": {
             "id": "step_2_10",
             "type": "dq_recording",
             "title": "Record Documentary Qualification",
-            "disclaimer": "IR-5 is an immediate-relative category and is not governed by a Visa Bulletin priority-date cutoff. Interview timing depends on documentary completion, NVC processing, and appointment capacity at the designated U.S. embassy or consulate. Rahvana tracking is informational only."
-          }
+            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. Interview scheduling depends on BOTH Documentary Qualification (all accompanying applicants accepted) AND a current F-4 Final Action Date, plus U.S. embassy capacity. Rahvana tracking is informational only.",
+            "subtitle": "Confirm all accompanying applicants show Accepted/DQ status in CEAC, then record your DQ date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
+            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents -- your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
+          },
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_9"
+          ],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_11",

@@ -430,4 +430,40 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       issues.some((c) => /all 2 accompanying applicants/i.test(c.title))
     ).toBe(true);
   });
+
+  it("prompts F4 step_2_10 checker to verify all accompanying applicants are Accepted before DQ and watch Final Action Date", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_10;
+    expect(checker).toBeDefined();
+
+    const preDq = checker!({
+      state: {
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+    expect(preDq.some((c) => /all 2 accompanying applicants/i.test(c.hint || ""))).toBe(true);
+
+    const postDq = checker!({
+      state: {
+        metadata: {
+          dqDate: "2026-12-01",
+          priorityDateCurrent: false,
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+    expect(postDq.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
+  });
 });
