@@ -8,6 +8,7 @@ import { calculateF4Cspa, type F4CspaInput, type F4CspaStatus } from "@/lib/tool
 import { formatAge, formatDate } from "@/lib/tools/cspa/ageOut";
 import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+import FieldLabel from "../../shared/FieldLabel";
 
 const MARITAL_STATUS_OPTIONS = [
   { value: "never_married", label: "Never married (unmarried)" },
@@ -100,18 +101,21 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     [md.applicants]
   );
 
-  const savedRecord = (md.cspaWatch ||
-    applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
+  const savedRecord = (md.cspaWatch || applicantsObj[applicant.id]?.cspaWatch) as
+    F4CspaWatchRecord | undefined;
 
   const defaultPriorityDate = String(
-    md.priorityDate || md.uscis_priority_date || approvalDetails?.priorityDate || md.priority_date || ""
+    md.priorityDate ||
+      md.uscis_priority_date ||
+      approvalDetails?.priorityDate ||
+      md.priority_date ||
+      ""
   );
   const defaultApprovalDate = String(md.approvalDate || approvalDetails?.approvalDate || "");
 
   const [dob, setDob] = useState(savedRecord?.input?.dateOfBirth || applicant.dateOfBirth || "");
   const [maritalStatus, setMaritalStatus] = useState<F4CspaInput["maritalStatus"]>(
-    savedRecord?.input?.maritalStatus ||
-      (applicant.isMarried ? "married" : "never_married")
+    savedRecord?.input?.maritalStatus || (applicant.isMarried ? "married" : "never_married")
   );
   const [priorityDate, setPriorityDate] = useState(
     savedRecord?.input?.priorityDate || defaultPriorityDate
@@ -142,18 +146,25 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     if (!switchedApplicant && isDirtyRef.current) {
       return;
     }
-    const rec = (md.cspaWatch ||
-      applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
+    const rec = (md.cspaWatch || applicantsObj[applicant.id]?.cspaWatch) as
+      F4CspaWatchRecord | undefined;
     setDob(rec?.input?.dateOfBirth || applicant.dateOfBirth || "");
     setMaritalStatus(
-      rec?.input?.maritalStatus ||
-        (applicant.isMarried ? "married" : "never_married")
+      rec?.input?.maritalStatus || (applicant.isMarried ? "married" : "never_married")
     );
     setPriorityDate(rec?.input?.priorityDate || defaultPriorityDate);
     setI130ApprovalDate(rec?.input?.i130ApprovalDate || defaultApprovalDate);
     setVisaAvailableDate(rec?.input?.visaAvailableDate || "");
     setSoughtToAcquireDate(rec?.input?.soughtToAcquireDate || "");
-  }, [applicant.id, applicant.dateOfBirth, applicant.isMarried, md.cspaWatch, applicantsObj, defaultPriorityDate, defaultApprovalDate]);
+  }, [
+    applicant.id,
+    applicant.dateOfBirth,
+    applicant.isMarried,
+    md.cspaWatch,
+    applicantsObj,
+    defaultPriorityDate,
+    defaultApprovalDate,
+  ]);
 
   const result = useMemo(
     () =>
@@ -210,7 +221,9 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       if (markDone && actions.setApplicantStepStatus) {
         const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
         if (!res) {
-          setErrorMsg("CSPA watch saved, but step completion could not sync yet. Please try again.");
+          setErrorMsg(
+            "CSPA watch saved, but step completion could not sync yet. Please try again."
+          );
           return;
         }
       }
@@ -221,7 +234,9 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           : `CSPA watch saved for ${applicant.fullName || "child"}.`
       );
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Could not save CSPA watch. Please try again.");
+      setErrorMsg(
+        err instanceof Error ? err.message : "Could not save CSPA watch. Please try again."
+      );
     } finally {
       setPendingAction(null);
     }
@@ -284,7 +299,9 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
               CSPA Protected Until
             </div>
             <div className="mt-1 text-[13.5px] font-bold text-white">
-              {result.effectiveAgeOutDate ? formatDate(result.effectiveAgeOutDate) : "Pending dates"}
+              {result.effectiveAgeOutDate
+                ? formatDate(result.effectiveAgeOutDate)
+                : "Pending dates"}
             </div>
             {result.soughtToAcquireDeadline && (
               <div className="mt-0.5 text-[11.5px] text-white/65">
@@ -296,11 +313,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       </div>
 
       {/* Inputs Card */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
+      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Child Date of Birth *
+          <label className="flex flex-col">
+            <span className="">
+              <FieldLabel
+                title="Child Date of Birth"
+                className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              />
             </span>
             <input
               type="date"
@@ -363,9 +383,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             />
           </label>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Visa Availability Date (Chart A Current, Optional)
+          <label className="flex min-w-0 flex-col gap-1.5">
+            <span
+              title="Visa Availability Date (Optional) (Chart A Current)"
+              className="truncate text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+            >
+              Visa Availability Date (Optional) (Chart A Current)
             </span>
             <input
               type="date"
