@@ -190,7 +190,10 @@ data keys (`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`,
 a JSON file + a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see
 below) + a `getJourneyHrefByType` route (`lib/constants/routes.ts`; the vault, My Journeys and
 the explorer's Start Journey button all link through it); the two slug maps must stay in
-sync.** A Live explorer card is buyable on `/pricing` only once its id is in that page's
+sync.** Every visa-category picker, label map and category branch (profile / complete-profile
+Visa Type, visa checker, medical booking, DQ category, Add Candidate relations, wallet cards,
+admin filter, Stripe journey type ...)
+use it as the checklist when adding a category. A Live explorer card is buyable on `/pricing` only once its id is in that page's
 `AVAILABLE_VISA_IDS` (F-4 is live but not sold yet: checkout's `journeyTypeForVisaCategory`
 has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:

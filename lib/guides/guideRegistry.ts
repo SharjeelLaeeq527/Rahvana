@@ -65,7 +65,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "Globe",
     entitlementFeature: "guide_passport",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-1 Student Visa"],
+    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-4", "F-1 Student Visa"],
     creditPayable: true,
   },
   {
@@ -81,7 +81,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "Shield",
     entitlementFeature: "guide_police",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5"],
+    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-4"],
     creditPayable: true,
   },
   {
@@ -97,7 +97,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "FileText",
     entitlementFeature: "guide_cnic",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5"],
+    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-4"],
     creditPayable: true,
   },
   {
@@ -112,7 +112,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "FileText",
     entitlementFeature: "guide_birth_cert",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5"],
+    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-4"],
     creditPayable: true,
   },
   {
@@ -127,7 +127,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "Globe",
     entitlementFeature: "guide_frc",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-5"],
+    visaCategories: ["IR-1", "CR-1", "IR-5", "F-4"],
     creditPayable: true,
   },
   {
@@ -158,7 +158,7 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     iconName: "Syringe",
     entitlementFeature: "polio_certificate",
     minJourneyTier: "premium",
-    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5"],
+    visaCategories: ["IR-1", "CR-1", "IR-2", "CR-2", "IR-5", "F-4"],
     creditPayable: true,
   },
   {
