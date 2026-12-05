@@ -80,6 +80,12 @@ export interface QuestScreenV3 {
     items: string[];
   };
   multi_pass_logic?: string;
+  /**
+   * Show this screen only when every listed earlier screen's answer is one of the listed
+   * values, e.g. { "q2s1": ["half_father"] }. Omitted = always shown. Evaluated by
+   * lib/journey/questScreens.ts; answers on hidden screens are discarded.
+   */
+  show_if?: Record<string, string[]>;
 }
 
 /**

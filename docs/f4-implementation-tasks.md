@@ -72,9 +72,9 @@ U.S. citizen petitioner (the account)
       each (section 5).
 - [ ] **Pricing: NOT DECIDED YET (blocks section 7).** F-4 is special because Chapter 2 is a wait
 
-- [x] **Family roster lives in Chapter 1 (decided Dec 2026).** The count of derivatives is asked at
-      payment; the people themselves are added in the case-level step `step_1_f4_family`
-      ("Who Is Coming With You?", `tool_data.id: "f4_family_roster"`), right after eligibility.
+- [x] **Family roster is NOT in Chapter 1 (decided Dec 2026, reversed the earlier Chapter 1 step).**
+      The derivative count is asked at payment and the people are added in Chapter 2, which already
+      has the equivalent step. `step_1_f4_family` was removed; Chapter 1 numbering is IR-2's again.
 - [x] **JSON engine fields (spec, Dec 2026).** Every step carries `applicant_scope` (`"case"` |
       `"per_applicant"`) and explicit `dependencies` / `visible_when` (empty `[]` / `{}` allowed).
       Per-applicant steps add `applicant_visible_when` with only `relation`
@@ -100,8 +100,7 @@ U.S. citizen petitioner (the account)
       - the roster therefore needs the principal's admission date and the marriage date of the
         spouse on file.
       Open: whether the roster tool should also offer an "expecting a baby" note (no sub-tasks).
-- [ ] **Free-tier preview.** Free is locked past Chapter 1 step 1, so the roster step
-      (`step_1_f4_family`, step 2) is locked for free users. Decide whether it should be open.
+- [x] **Free-tier preview:** not an issue for the roster any more (it moved to Chapter 2).
 
 ### Research tasks (answer before building the affected sections)
 
@@ -125,6 +124,18 @@ U.S. citizen petitioner (the account)
 ---
 
 ## 1. Journey data (source of truth)
+
+- [x] **Eligibility quest branching (Dec 2026).** Quest screens support `show_if`
+      (`{ "<screenId>": ["value", ...] }`, `lib/journey/questScreens.ts`); QuestRenderer skips hidden
+      screens, counts progress over visible ones, and prunes answers left on screens that no longer
+      apply before scoring and saving. F-4 q2 uses it: father questions only for `half_father`
+      (legitimation only for a birth outside marriage), step questions only for `step`, the adoption
+      question only for `adopted`, "adopted out" only for birth links. Tests:
+      `__tests__/f4/f4-eligibility-quest.test.ts`.
+- [ ] **F-4 risk signals are inert until `lib/case-strength/categories/f4.ts` exists.** No code reads
+      `risk_signals` from any JSON (it documents the rules); the live risk rules are each category's
+      `detectEligibilityRisks`. F-4 runs on GENERIC_PROFILE today, so the eligibility answers raise no
+      dashboard alerts yet (section 10).
 
 - [x] **Chapter 1 written (Dec 2026).** `data/visa-category/f-4.json` holds Chapter 1 only, built
       from IR-2's Chapter 1: the eligibility quest (`step_1_1`: petitioner, sibling relationship,
@@ -293,6 +304,17 @@ U.S. citizen petitioner (the account)
       `f4-journey`; `"F-4"` added to `VisaCategory`; `journeyConfig` seeds `f-4.json`; config-loader
       category map; vault names / labels ("Sibling"). Tests: `__tests__/f4/f4-routing.test.ts`.
       Still open below: `AddCandidateModal`, launcher modal, explorer card / nav, `routes.ts` SEO.
+- [x] **My Journeys + Sibling relation (Dec 2026):** `"Sibling"` added to `CandidateRelation`
+      (icons in `ActiveCandidateBadge` / `CandidateSwitcherTray`, `getVisaCategoryForRelation` ->
+      F-4, accepted by `candidate/create` only while `F4_ENABLED`); provisioning gives an F-4
+      purchase a `Sibling` candidate (it fell through to `Spouse`). My Journeys: F-4 card entry
+      (`hero-journey.jpg` until an F-4 cover image exists), aliases, multi-candidate branch with
+      "Sibling" labels (an `Other` relation showed as "Parent"), sort order;
+      `journeyProgressService` counts F-4 steps from `f-4.json`. The launcher modal is commented
+      out on My Journeys, so nothing to change there.
+- [ ] **Portal Wallet case list** (`app/(main)/portal-wallet/page.tsx` ~line 295) labels every
+      candidate that is not a spouse or child as an IR-5 "Parent"; F-4 siblings need their own
+      branch (journey "F-4", label "Sibling").
 
 - [ ] `lib/candidate/candidateSyncService.ts`: - `getBaseVisaCategory`: add an explicit `f4` branch. Today `"f4-journey"` falls through to
       the uppercase fallback and returns `"F4-JOURNEY"`, and a bare `"f4"` sits next to the

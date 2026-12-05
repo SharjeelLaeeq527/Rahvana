@@ -268,8 +268,8 @@
                   {
                     "id": "q2s2",
                     "label": "Born to Married Parents",
-                    "question": "If the shared parent is the father, were the father and each sibling's mother married to each other when that sibling was born?",
-                    "helper": "When the sibling link runs through the father, his marriage to each mother changes what evidence is needed. Select not applicable if the shared parent is the mother, or for a step or adoption case.",
+                    "question": "Were the father and each sibling's mother married to each other when that sibling was born?",
+                    "helper": "Because the sibling link runs through the father, his marriage to each mother changes what evidence is needed.",
                     "type": "single",
                     "options": [
                       {
@@ -283,21 +283,21 @@
                         "outcome": "next"
                       },
                       {
-                        "label": "Not applicable, the link is not through the father",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "half_father"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s2b",
                     "label": "Father's Earlier Marriages",
-                    "question": "If the siblings share a father but have different mothers, did each of the father's earlier marriages legally end before the next one began?",
+                    "question": "Did each of the father's earlier marriages legally end before the next one began?",
                     "helper": "USCIS asks for the father's marriage certificate to each mother and proof that any earlier marriage legally ended. If the father was married to both mothers at the same time, the case needs legal review before filing.",
                     "type": "single",
                     "options": [
@@ -312,21 +312,21 @@
                         "outcome": "review"
                       },
                       {
-                        "label": "Not applicable, the siblings do not share only a father",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "half_father"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s3",
                     "label": "Legitimation or Father-Child Relationship",
-                    "question": "If a sibling was born to unmarried parents, was that sibling legitimated before 18, or did a genuine father-child relationship exist while that sibling was unmarried and under 21?",
+                    "question": "Was the sibling born to unmarried parents legitimated before 18, or did a genuine father-child relationship exist while that sibling was unmarried and under 21?",
                     "helper": "Legitimation is a legal act, for example the parents marrying each other later; a marriage counts only if it happened before the sibling turned 18. If there was no legitimation, show a genuine father-child relationship: the father's active concern for the child's support, schooling, and welfare. The strongest evidence was created at the time, such as money transfer receipts or school records; affidavits from people who knew the family can also help.",
                     "type": "single",
                     "options": [
@@ -341,21 +341,25 @@
                         "outcome": "review"
                       },
                       {
-                        "label": "Not applicable, both siblings were born to married parents or the link is through the mother",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "half_father"
+                      ],
+                      "q2s2": [
+                        "no",
+                        "unsure"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s4",
                     "label": "Step-Relationship Timing",
-                    "question": "If you are step-siblings, did the marriage that created the step-relationship happen before the stepchild turned 18?",
+                    "question": "Did the marriage that created the step-relationship happen before the stepchild turned 18?",
                     "helper": "A step-relationship counts only if the parent's marriage took place before the stepchild's 18th birthday. Earlier marriages of either parent must have legally ended first.",
                     "type": "single",
                     "options": [
@@ -371,21 +375,21 @@
                         "sub": "A marriage after the stepchild turned 18 does not create a qualifying step-sibling relationship."
                       },
                       {
-                        "label": "Not applicable, this is not a step-sibling case",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "step"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s4b",
                     "label": "Step-Relationship Today",
-                    "question": "If you are step-siblings, is the marriage that created the step-relationship still in place?",
+                    "question": "Is the marriage that created the step-relationship still in place?",
                     "helper": "Step-siblings qualify while that marriage exists. If it ended by divorce, death, or legal separation, they can still qualify when a family relationship between the step-siblings continues in fact; USCIS decides this from the facts of each case.",
                     "type": "single",
                     "options": [
@@ -405,21 +409,25 @@
                         "outcome": "review"
                       },
                       {
-                        "label": "Not applicable, this is not a step-sibling case",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "step"
+                      ],
+                      "q2s4": [
+                        "yes",
+                        "unsure"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s5",
                     "label": "Adoption Rules",
-                    "question": "If a sibling was adopted, was the adoption completed before age 16, with at least 2 years of legal custody and living with the adoptive parent?",
+                    "question": "Was the adoption completed before age 16, with at least 2 years of legal custody and living with the adoptive parent?",
                     "helper": "An adoption generally counts only if it was completed before age 16 and the child lived with and was in the legal custody of the adoptive parent for at least 2 years. A narrow exception allows an adoption before 18 when a birth sibling was adopted before 16 by the same parents. A guardianship order or an informal custody affidavit is not enough. Pakistani law does not recognize adoption: a Pakistani guardianship order, or an affidavit or court paper saying a child was adopted in Pakistan, does not count for U.S. immigration.",
                     "type": "single",
                     "options": [
@@ -440,16 +448,16 @@
                         "sub": "An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship."
                       },
                       {
-                        "label": "Not applicable, no one was adopted",
-                        "value": "na",
-                        "outcome": "next"
-                      },
-                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "adopted"
+                      ]
+                    }
                   },
                   {
                     "id": "q2s6",
@@ -473,7 +481,14 @@
                         "value": "unsure",
                         "outcome": "review"
                       }
-                    ]
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "full",
+                        "half_mother",
+                        "half_father"
+                      ]
+                    }
                   }
                 ],
                 "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['no','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: overlapping marriages of the father, a birth outside marriage, a step-relationship that has ended, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
@@ -916,46 +931,8 @@
           "applicant_scope": "case"
         },
         {
-          "step_key": "step_1_f4_family",
-          "step_number": 2,
-          "step_name": "Who Is Coming With Your Sibling?",
-          "step_short_description": "Add your sibling's spouse and children",
-          "step_description": "Your brother or sister can bring their spouse and their unmarried children under 21 on the same petition, without a separate I-130. Add each person here so Rahvana can list them on Form I-130 and later give each of them their own tasks (DS-260, documents, medical). You can update this list at any time, and mark anyone who will travel after your sibling as joining later. Expecting a baby? Add the child after the birth: a child of your sibling's current marriage can still join later on this petition, even if born after your sibling moves to the U.S.",
-          "step_type": "tool",
-          "who": "Petitioner and Sibling beneficiary",
-          "where": "Rahvana",
-          "applicant_scope": "case",
-          "dependencies": [
-            "step_1_1"
-          ],
-          "visible_when": {},
-          "estimated_duration_days": 1,
-          "is_required": true,
-          "display_order": 2,
-          "actions": [
-            "Add your sibling's spouse, if any",
-            "Add each unmarried child under 21",
-            "Choose who fills in each child's forms",
-            "Mark anyone who will join later"
-          ],
-          "notes": "Only the sibling's spouse and unmarried children under 21 can come on this petition. A child of the sibling's existing marriage can join later, even if born after the sibling immigrates. A spouse the sibling marries after becoming a permanent resident, or a child from that later marriage, cannot join this petition; the sibling would need to file a new petition for them. A child who marries or turns 21 during the wait may no longer qualify; keep this list current. Married children and children 21 or older cannot be listed on this petition. Other routes may open for them later, for example once your sibling is a permanent resident or a U.S. citizen.",
-          "citations": [
-            {
-              "text": "USCIS: Bringing Siblings to Live in the United States",
-              "link": "https://www.uscis.gov/family/family-of-us-citizens/bringing-siblings-to-live-in-the-united-states-as-permanent-residents"
-            },
-            {
-              "text": "9 FAM 503.3-2(D): Priority date for a derivative spouse or child",
-              "link": "https://fam.state.gov/FAM/09FAM/09FAM050303.html"
-            }
-          ],
-          "tool_data": {
-            "id": "f4_family_roster"
-          }
-        },
-        {
           "step_key": "step_1_2",
-          "step_number": 3,
+          "step_number": 2,
           "step_name": "Gather Required Documents",
           "step_type": "docs",
           "who": "Petitioner and Sibling beneficiary",
@@ -1197,14 +1174,14 @@
               "link": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
             }
           ],
-          "display_order": 3,
+          "display_order": 2,
           "applicant_scope": "case",
           "dependencies": [],
           "visible_when": {}
         },
         {
           "step_key": "step_1_3",
-          "step_number": 4,
+          "step_number": 3,
           "step_name": "Review Filing Methods",
           "step_short_description": "Online $625 or Paper $675",
           "step_type": "filing",
@@ -1217,7 +1194,7 @@
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 4,
+          "display_order": 3,
           "filing_data": {
             "id": "filing-method-comparison",
             "title": "Decide Filing Method",
@@ -1405,7 +1382,7 @@
         },
         {
           "step_key": "step_1_4",
-          "step_number": 5,
+          "step_number": 4,
           "step_name": "Fill Form I-130",
           "step_short_description": "via Rahvana wizard",
           "step_description": "Use Rahvana's guided Autoform Filler to complete the I-130 Petition for Alien Relative, with structured step-by-step support, clear prompts, and a built-in review flow.",
@@ -1415,12 +1392,11 @@
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
           "dependencies": [
-            "step_1_3",
-            "step_1_f4_family"
+            "step_1_3"
           ],
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 5,
+          "display_order": 4,
           "actions": [
             "Complete Part 1: Relationship (select Brother/Sister and answer whether you are related by adoption)",
             "Complete Parts 2 and 3: Information about you, the petitioner",
@@ -1506,7 +1482,7 @@
         },
         {
           "step_key": "step_1_5",
-          "step_number": 6,
+          "step_number": 5,
           "step_name": "Create USCIS Account",
           "step_short_description": "myaccount.uscis.gov",
           "step_type": "tool",
@@ -1522,7 +1498,7 @@
           ],
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 6,
+          "display_order": 5,
           "tool_data": {
             "id": "uscis-account-setup",
             "title": "Create USCIS Account",
@@ -1586,7 +1562,7 @@
         },
         {
           "step_key": "step_1_6",
-          "step_number": 7,
+          "step_number": 6,
           "step_name": "Start Form I-130 on USCIS",
           "step_short_description": "Begin petition online",
           "step_type": "tool",
@@ -1603,7 +1579,7 @@
           ],
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 7,
+          "display_order": 6,
           "tool_data": {
             "id": "start-i130-uscis",
             "title": "Start Form I-130 on USCIS",
@@ -1815,7 +1791,7 @@
         },
         {
           "step_key": "step_1_7",
-          "step_number": 8,
+          "step_number": 7,
           "step_name": "Upload Forms & Evidence",
           "step_short_description": "PDF, JPG or TIF, 12 MB max",
           "step_type": "tool",
@@ -1832,7 +1808,7 @@
           },
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 8,
+          "display_order": 7,
           "tool_data": {
             "id": "uscis-upload-evidence",
             "title": "Upload Forms & Evidence",
@@ -1977,7 +1953,7 @@
         },
         {
           "step_key": "step_1_8",
-          "step_number": 9,
+          "step_number": 8,
           "step_name": "Review & Sign",
           "step_short_description": "Check every answer and file, then sign",
           "step_type": "tool",
@@ -1995,7 +1971,7 @@
           ],
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 9,
+          "display_order": 8,
           "tool_data": {
             "id": "step_1_8",
             "title": "Review & Sign",
@@ -2138,7 +2114,7 @@
         },
         {
           "step_key": "step_1_9",
-          "step_number": 10,
+          "step_number": 9,
           "step_name": "Pay Fee & Submit",
           "step_short_description": "$625 online · non-refundable",
           "step_type": "tool",
@@ -2156,7 +2132,7 @@
           ],
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 10,
+          "display_order": 9,
           "tool_data": {
             "id": "step_1_9",
             "title": "Pay Fee & Submit",
@@ -2253,7 +2229,7 @@
         },
         {
           "step_key": "step_1_10",
-          "step_number": 11,
+          "step_number": 10,
           "step_name": "Print Hard Copy of the Form",
           "step_short_description": "Paper Filing Path",
           "step_type": "action",
@@ -2262,7 +2238,7 @@
             "filingMethodConfirmed": true,
             "filingMethod": "paper"
           },
-          "display_number_override": 6,
+          "display_number_override": 5,
           "step_description": "Before mailing anything to USCIS, print the completed I-130 form from Rahvana, at normal size, and in a clear readable format.",
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
@@ -2271,7 +2247,7 @@
             "step_1_3"
           ],
           "is_required": true,
-          "display_order": 11,
+          "display_order": 10,
           "action_data": {
             "id": "paper-forms-print",
             "hero_heading": "Print your completed forms",
@@ -2387,7 +2363,7 @@
         },
         {
           "step_key": "step_1_11",
-          "step_number": 12,
+          "step_number": 11,
           "step_name": "Prepare Filing Fee",
           "step_short_description": "Payment prep for mailing",
           "step_type": "action",
@@ -2396,7 +2372,7 @@
             "filingMethodConfirmed": true,
             "filingMethod": "paper"
           },
-          "display_number_override": 7,
+          "display_number_override": 6,
           "step_description": "Get the filing fee ready before assembling the packet. This step helps you prepare the payment correctly and place it where it belongs in the mailing packet.",
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
@@ -2405,7 +2381,7 @@
             "step_1_10"
           ],
           "is_required": true,
-          "display_order": 12,
+          "display_order": 11,
           "action_data": {
             "id": "paper-payment-prep",
             "hero_heading": "Prepare the fee before mailing",
@@ -2542,7 +2518,7 @@
         },
         {
           "step_key": "step_1_12",
-          "step_number": 13,
+          "step_number": 12,
           "step_name": "Assemble Filing Packet",
           "step_short_description": "Paper Filing Path",
           "step_type": "action",
@@ -2551,7 +2527,7 @@
             "filingMethodConfirmed": true,
             "filingMethod": "paper"
           },
-          "display_number_override": 8,
+          "display_number_override": 7,
           "step_description": "Bring the paper filing together in a clean, organized order so it is easy to review before mailing. This is where the paper branch becomes its own physical packet workflow.",
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
@@ -2560,7 +2536,7 @@
             "step_1_11"
           ],
           "is_required": true,
-          "display_order": 13,
+          "display_order": 12,
           "action_data": {
             "id": "paper-packet-assembly",
             "hero_heading": "Build a clean mailing packet",
@@ -2715,7 +2691,7 @@
         },
         {
           "step_key": "step_1_13",
-          "step_number": 14,
+          "step_number": 13,
           "step_name": "Mail Packet to USCIS & Track Delivery",
           "step_short_description": "Paper Filing Path",
           "step_type": "action",
@@ -2724,7 +2700,7 @@
             "filingMethodConfirmed": true,
             "filingMethod": "paper"
           },
-          "display_number_override": 9,
+          "display_number_override": 8,
           "step_description": "Send the completed paper packet to the correct USCIS mailing location, keep the shipment trackable, and save the delivery details in Rahvana so the path back into receipt notice tracking is clear.",
           "who": "Petitioner",
           "where": "uscis.gov/i-130-addresses",
@@ -2733,7 +2709,7 @@
             "step_1_12"
           ],
           "is_required": true,
-          "display_order": 14,
+          "display_order": 13,
           "action_data": {
             "id": "paper-packet-mailing",
             "hero_heading": "Mail the packet and save delivery details",
@@ -2835,7 +2811,7 @@
         },
         {
           "step_key": "step_1_15",
-          "step_number": 11,
+          "step_number": 10,
           "step_name": "Save Your USCIS Receipt Number",
           "step_short_description": "Save the receipt number from your I-797C",
           "step_type": "tool",
@@ -2849,7 +2825,7 @@
             "step_1_13"
           ],
           "is_required": true,
-          "display_order": 15,
+          "display_order": 14,
           "tool_data": {
             "id": "step_1_15",
             "title": "Save Your USCIS Receipt Number",
@@ -3039,7 +3015,7 @@
         },
         {
           "step_key": "step_1_16",
-          "step_number": 12,
+          "step_number": 11,
           "step_name": "Monitor USCIS Case Status",
           "step_short_description": "Monitor your case status and updates",
           "step_type": "tool",
@@ -3052,7 +3028,7 @@
             "step_1_15"
           ],
           "is_required": true,
-          "display_order": 16,
+          "display_order": 15,
           "tool_data": {
             "id": "step_1_16",
             "title": "Monitor USCIS Case Status",
@@ -3281,7 +3257,7 @@
         },
         {
           "step_key": "step_1_18",
-          "step_number": 18,
+          "step_number": 17,
           "step_name": "USCIS Notice Received",
           "step_short_description": "Identify & route your USCIS notice",
           "step_type": "tool",
@@ -3296,7 +3272,7 @@
             "step_1_16"
           ],
           "is_required": false,
-          "display_order": 18,
+          "display_order": 17,
           "tool_data": {
             "id": "step_1_18",
             "title": "USCIS Notice Received",
@@ -3415,7 +3391,7 @@
         },
         {
           "step_key": "step_1_19",
-          "step_number": 20,
+          "step_number": 19,
           "step_name": "Respond to RFE",
           "step_short_description": "Request for Evidence · Prepare & submit response",
           "step_type": "guide",
@@ -3429,7 +3405,7 @@
             "step_1_18"
           ],
           "is_required": false,
-          "display_order": 20,
+          "display_order": 19,
           "step_description": "USCIS may issue a Request for Evidence (RFE) or Notice of Intent to Deny (NOID) if additional information or documents are needed. Respond fully before the stated deadline.",
           "legal_review": "pending",
           "guide_data": {
@@ -3593,7 +3569,7 @@
         },
         {
           "step_key": "step_1_20",
-          "step_number": 21,
+          "step_number": 20,
           "step_name": "Respond to RFI",
           "step_short_description": "Request for Additional Information · Prepare & submit response",
           "step_type": "guide",
@@ -3608,7 +3584,7 @@
             "step_1_18"
           ],
           "is_required": false,
-          "display_order": 21,
+          "display_order": 20,
           "guide_data": {
             "id": "step_1_20",
             "title": "Respond to USCIS RFI",
@@ -3664,7 +3640,7 @@
         },
         {
           "step_key": "step_1_21",
-          "step_number": 22,
+          "step_number": 21,
           "step_name": "Respond to RFO",
           "step_short_description": "Request for Original Document · Locate & submit original",
           "step_type": "guide",
@@ -3679,7 +3655,7 @@
             "step_1_18"
           ],
           "is_required": false,
-          "display_order": 22,
+          "display_order": 21,
           "guide_data": {
             "id": "step_1_21",
             "title": "Respond to USCIS RFO",
@@ -3735,7 +3711,7 @@
         },
         {
           "step_key": "step_1_22",
-          "step_number": 23,
+          "step_number": 22,
           "step_name": "Respond to NOID",
           "step_short_description": "Notice of Intent to Deny · Respond carefully before deadline",
           "step_type": "guide",
@@ -3750,7 +3726,7 @@
             "step_1_18"
           ],
           "is_required": false,
-          "display_order": 23,
+          "display_order": 22,
           "guide_data": {
             "id": "step_1_22",
             "title": "Respond to USCIS NOID",
@@ -3845,7 +3821,7 @@
         },
         {
           "step_key": "step_1_23",
-          "step_number": 24,
+          "step_number": 23,
           "step_name": "Await USCIS Decision After Response",
           "step_short_description": "Response submitted · awaiting USCIS decision",
           "step_type": "tool",
@@ -3864,7 +3840,7 @@
             "step_1_25"
           ],
           "is_required": false,
-          "display_order": 24,
+          "display_order": 23,
           "tool_data": {
             "id": "step_1_23",
             "type": "awaiting_decision",
@@ -3918,7 +3894,7 @@
         },
         {
           "step_key": "step_1_24",
-          "step_number": 25,
+          "step_number": 24,
           "step_name": "I-130 Denied, Review Options",
           "step_short_description": "Denial received · understand your options",
           "step_type": "guide",
@@ -3933,7 +3909,7 @@
             "step_1_23"
           ],
           "is_required": false,
-          "display_order": 25,
+          "display_order": 24,
           "guide_data": {
             "id": "step_1_24",
             "title": "I-130 Denied, Review Your Options",
@@ -4034,7 +4010,7 @@
         },
         {
           "step_key": "step_1_25",
-          "step_number": 26,
+          "step_number": 25,
           "step_name": "Respond to Other USCIS Notice",
           "step_short_description": "General notice guidance · Biometrics, interview, or appointment",
           "step_type": "guide",
@@ -4049,7 +4025,7 @@
             "step_1_18"
           ],
           "is_required": false,
-          "display_order": 26,
+          "display_order": 25,
           "guide_data": {
             "id": "step_1_25",
             "title": "Respond to Other USCIS Notice or Request",
@@ -4169,7 +4145,7 @@
         },
         {
           "step_key": "step_1_17",
-          "step_number": 19,
+          "step_number": 18,
           "step_name": "Receive Approval Notice (I-797)",
           "step_short_description": "I-130 petition approved",
           "step_description": "Your I-130 approval notice confirms that USCIS approved the petition. Save this notice and the priority date, keep the original safe, and get ready for the F-4 wait for a visa number.",
@@ -4188,7 +4164,7 @@
               "type": "purple"
             }
           ],
-          "display_order": 19,
+          "display_order": 18,
           "visible_when": {
             "uscisNoticeType": "approved"
           },

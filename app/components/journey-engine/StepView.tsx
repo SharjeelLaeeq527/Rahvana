@@ -172,6 +172,7 @@ import {
   type JourneyServiceRecord,
 } from "@/lib/journey/toolModeGuards";
 import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJourneyServiceStatus";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
 
 /**
  * Find a vault document that matches an item, considering dynamic categories.
@@ -334,9 +335,9 @@ export const StepView: React.FC<StepViewProps> = ({
   // The step summary card reflects the LIVE journey request, so deleting it in the
   // backend clears the card instead of showing ghost info.
   const journeyTypeToken = (data.journey_type || "IR1").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const toolJourneyCategory = journeyTypeToken.startsWith("IR")
-    ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyTypeToken || "IR-1";
+  // Shared resolver: "IR2" -> "IR-2" as before, and "F4" -> "F-4" (the old IR-only parsing
+  // returned "F4", which matches no category).
+  const toolJourneyCategory = getBaseVisaCategory(data.journey_type || "IR1");
   const toolJourneySlug = `${journeyTypeToken.toLowerCase()}-journey`;
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,
@@ -3365,6 +3366,7 @@ export const StepView: React.FC<StepViewProps> = ({
                   isChapter1={isChapter1}
                   isChapter2={isChapter2}
                   isChapter3={isChapter3}
+                  journeyType={data.journey_type}
                   onLaunchTool={onLaunchTool ? (key) => onLaunchTool(key) : undefined}
                 />
               </div>
