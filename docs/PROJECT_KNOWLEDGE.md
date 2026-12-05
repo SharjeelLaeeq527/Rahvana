@@ -190,9 +190,16 @@ data keys (`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`,
 a JSON file + a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see
 below) + a `getJourneyHrefByType` route (`lib/constants/routes.ts`; the vault, My Journeys and
 the explorer's Start Journey button all link through it); the two slug maps must stay in
-sync.** A Live explorer card is buyable on `/pricing` only once its id is in that page's
-`AVAILABLE_VISA_IDS` (F-4 is live but not sold yet: checkout's `journeyTypeForVisaCategory`
-has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
+sync.** **Selling a category** is one entry in `JOURNEY_SALE_CATEGORIES`
+(`lib/pricing/journeyCategories.ts`: pricing id, plan journey `IR1|IR2|IR5|F4`, `onSale` flag,
+`pricePending`, beneficiary wording) plus its plans in `app/(main)/pricing/data/pricing.ts`
+(`makeJourneyPlans(<PRICE_TABLE>)`, looked up by `findVisaCategoryPricing`). The pricing page's
+`AVAILABLE_VISA_IDS` (= `ON_SALE_VISA_IDS`), its multi-candidate cards / wording, checkout's
+`CATEGORY_NOT_AVAILABLE` gate (`isJourneyCategoryOnSale`) and Stripe's
+`journeyTypeForVisaCategory` (= `planJourneyTypeFor`) all read it; never add a
+category-specific `includes("5")` check. **F-4 is sold with PLACEHOLDER prices**
+(`F4_PLAN_PRICES`, `pricePending: true`, the page shows a "prices are not final" note) and only
+while `F4_SALES_ENABLED` (`NEXT_PUBLIC_ENABLE_F4_SALES`; off in production by default). Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the
@@ -1548,7 +1555,7 @@ Permissions-Policy, XSS) are applied globally via `next.config.mjs` `headers()`.
   secret, `RESEND_*`, `GEMINI_API_KEY`, `EASYPOST_*`, `USCIS_*` (Torch API), GA4 creds,
   `GOOGLE_SERVICE_ACCOUNT_JSON` (Sheets), `UPSTASH_REDIS_*` (optional), `ADMIN_EMAILS`,
   `SECURITY_ALERT_EMAIL`, `PORTAL_WALLET_SECRET` / profile encryption key,
-  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_IR5` /
+  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_F4_SALES` (F-4 plans on sale), `NEXT_PUBLIC_ENABLE_IR5` /
   `NEXT_PUBLIC_ENVIRONMENT` (IR-5 flag), `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`,
   `NEXT_PUBLIC_SITE_URL`, `EMAIL_FROM`, `OCR_SPACE_API_KEY`, `NEXT_PUBLIC_PROPERTY_ID` (GA4),
   `PYTHON_API_URL`, `COMPRESSION_API_URL`, `PDF_FILL_INTERNAL_TOKEN` (shared secret, set on the

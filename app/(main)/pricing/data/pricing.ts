@@ -1,7 +1,8 @@
 // ─── Pricing data — single source of truth for the /pricing page ─────────────
 // Keep in sync with lib/entitlements/config.ts (TIER_PRICES, ENTITLEMENTS, ADDON).
 
-import { IR5_ENABLED } from "@/lib/feature-flags";
+import { F4_SALES_ENABLED, IR5_ENABLED } from "@/lib/feature-flags";
+import { findJourneySaleCategory } from "@/lib/pricing/journeyCategories";
 
 export type PlanData = {
   id: string;
@@ -43,157 +44,149 @@ const makePlan = (
   bullets,
 });
 
-// ─── Default Plans (IR-1/CR-1, IR-5, F-2A, K-1, F-1) ────────────────────────
-export const defaultPlans: PlanData[] = [
-  makePlan(
-    "free",
-    "Free",
-    0,
-    0,
-    "Get Started Free",
-    false,
-    "Explore the journey structure at no cost before committing to a paid plan.",
-    [
-      "Preview of the full roadmap structure",
-      "First-phase checklist overview",
-      "Access to free public tools",
-      "No payment required to sign up",
-    ]
-  ),
-  makePlan(
-    "basic",
-    "Basic",
-    349,
-    29,
-    "Choose Basic",
-    false,
-    "The full self-guided roadmap. Every step visible with checklists and core tools. No hand-holding needed.",
-    [
-      "Full roadmap: all steps & chapters visible",
-      "Checklist engine for your case",
-      "Portal wallet (save credentials securely)",
-      "Visa Bulletin Monitor & DQ Status Check",
-      "PDF Toolkit, Snap & Sign",
-      "Basic interview prep",
-    ]
-  ),
-  makePlan(
-    "premium",
-    "Premium",
-    699,
-    58,
-    "Choose Premium",
-    true,
-    "Guided confidence. Step-by-step instructions, document vault, tracking, and most productivity tools.",
-    [
-      "Everything in Basic",
-      "Step-by-step guides in every step",
-      "Document vault: upload & auto-extract",
-      "Tracker & reminders (DQ, interview, case status)",
-      "Smart Form Filler (I-130 / I-130A)",
-      "Sponsorship Calculator",
-      "Rapid Fire interview prep",
-      "Medical appointment booking via Rahvana",
-      "Civil document guides",
-    ]
-  ),
-  makePlan(
-    "executive",
-    "Executive",
-    1099,
-    92,
-    "Choose Executive",
-    false,
-    "Full-suite support for when things get complicated. 221(g) planning, and more.",
-    [
-      "Everything in Premium",
-      "Case Strength Analyzer",
-      "221(g) Action Planner",
-      "Mock interview sessions",
-      "Expert case review: 2 sessions included",
-      "Expert consultation calls: 2 sessions included",
-      "PCC filing assistance (Sindh only)",
-      "Document translation: 2 documents included",
-    ]
-  ),
-];
+// ─── Plan prices ─────────────────────────────────────────────────────────────
+// Prices per paid tier. Every category gets the same plan copy (makeJourneyPlans), so a
+// category with its own prices is one new price table, nothing else.
+export type PaidPlanId = "basic" | "premium" | "executive";
+export type JourneyPlanPrices = Record<PaidPlanId, { annual: number; monthly: number }>;
 
-// ─── CR-2 Plans (Child of U.S. Citizen — lower price point) ──────────────────
-export const CR2Plans: PlanData[] = [
-  makePlan(
-    "free",
-    "Free",
-    0,
-    0,
-    "Get Started Free",
-    false,
-    "Explore the journey structure at no cost before committing to a paid plan.",
-    [
-      "Preview of the full roadmap structure",
-      "First-phase checklist overview",
-      "Access to free public tools",
-      "No payment required to sign up",
-    ]
-  ),
-  makePlan(
-    "basic",
-    "Basic",
-    349,
-    29,
-    "Choose Basic",
-    false,
-    "The full self-guided roadmap. Every step visible with checklists and core tools.",
-    [
-      "Full roadmap: all steps & chapters visible",
-      "Checklist engine for your case",
-      "Portal wallet (save credentials securely)",
-      "Visa Bulletin Monitor & DQ Status Check",
-      "PDF Toolkit, Snap & Sign",
-      "Basic interview prep",
-    ]
-  ),
-  makePlan(
-    "premium",
-    "Premium",
-    699,
-    58,
-    "Choose Premium",
-    true,
-    "Guided confidence. Step-by-step instructions, document vault, tracking, and most productivity tools.",
-    [
+export const DEFAULT_PLAN_PRICES: JourneyPlanPrices = {
+  basic: { annual: 349, monthly: 29 },
+  premium: { annual: 699, monthly: 58 },
+  executive: { annual: 1099, monthly: 92 },
+};
+
+// CR-2 (Child of U.S. Citizen) has its own price point (today equal to the default).
+export const CR2_PLAN_PRICES: JourneyPlanPrices = {
+  basic: { annual: 349, monthly: 29 },
+  premium: { annual: 699, monthly: 58 },
+  executive: { annual: 1099, monthly: 92 },
+};
+
+// TODO(pricing): PLACEHOLDER. F-4 (Sibling) prices are not decided yet; these copy the
+// default prices so checkout works on staging. Set the real numbers here only, then set
+// `pricePending: false` for F-4 in lib/pricing/journeyCategories.ts. Selling F-4 in
+// production also needs NEXT_PUBLIC_ENABLE_F4_SALES=true (lib/feature-flags.ts).
+export const F4_PLAN_PRICES: JourneyPlanPrices = {
+  basic: { annual: 349, monthly: 29 },
+  premium: { annual: 699, monthly: 58 },
+  executive: { annual: 1099, monthly: 92 },
+};
+
+type PlanCopyOverrides = Partial<Record<PlanData["id"], Partial<Pick<PlanData, "tagline" | "bullets" | "cta">>>>;
+
+// ─── Plan copy (shared by every category) ────────────────────────────────────
+export function makeJourneyPlans(
+  prices: JourneyPlanPrices,
+  overrides: PlanCopyOverrides = {}
+): PlanData[] {
+  const plans = [
+    makePlan(
+      "free",
+      "Free",
+      0,
+      0,
+      "Get Started Free",
+      false,
+      "Explore the journey structure at no cost before committing to a paid plan.",
+      [
+        "Preview of the full roadmap structure",
+        "First-phase checklist overview",
+        "Access to free public tools",
+        "No payment required to sign up",
+      ]
+    ),
+    makePlan(
+      "basic",
+      "Basic",
+      prices.basic.annual,
+      prices.basic.monthly,
+      "Choose Basic",
+      false,
+      "The full self-guided roadmap. Every step visible with checklists and core tools. No hand-holding needed.",
+      [
+        "Full roadmap: all steps & chapters visible",
+        "Checklist engine for your case",
+        "Portal wallet (save credentials securely)",
+        "Visa Bulletin Monitor & DQ Status Check",
+        "PDF Toolkit, Snap & Sign",
+        "Basic interview prep",
+      ]
+    ),
+    makePlan(
+      "premium",
+      "Premium",
+      prices.premium.annual,
+      prices.premium.monthly,
+      "Choose Premium",
+      true,
+      "Guided confidence. Step-by-step instructions, document vault, tracking, and most productivity tools.",
+      [
+        "Everything in Basic",
+        "Step-by-step guides in every step",
+        "Document vault: upload & auto-extract",
+        "Tracker & reminders (DQ, interview, case status)",
+        "Smart Form Filler (I-130 / I-130A)",
+        "Sponsorship Calculator",
+        "Rapid Fire interview prep",
+        "Medical appointment booking via Rahvana",
+        "Civil document guides",
+      ]
+    ),
+    makePlan(
+      "executive",
+      "Executive",
+      prices.executive.annual,
+      prices.executive.monthly,
+      "Choose Executive",
+      false,
+      "Full-suite support for when things get complicated. 221(g) planning, and more.",
+      [
+        "Everything in Premium",
+        "Case Strength Analyzer",
+        "221(g) Action Planner",
+        "Mock interview sessions",
+        "Expert case review: 2 sessions included",
+        "Expert consultation calls: 2 sessions included",
+        "PCC filing assistance (Sindh only)",
+        "Document translation: 2 documents included",
+      ]
+    ),
+  ];
+  return plans.map((plan) => ({ ...plan, ...(overrides[plan.id] ?? {}) }));
+}
+
+// ─── Default Plans (IR-1/CR-1, IR-5, F-2A, K-1, F-1) ────────────────────────
+export const defaultPlans: PlanData[] = makeJourneyPlans(DEFAULT_PLAN_PRICES);
+
+// ─── CR-2 Plans (Child of U.S. Citizen) ──────────────────────────────────────
+export const CR2Plans: PlanData[] = makeJourneyPlans(CR2_PLAN_PRICES, {
+  basic: {
+    tagline:
+      "The full self-guided roadmap. Every step visible with checklists and core tools.",
+  },
+});
+
+// ─── F-4 Plans (Sibling of U.S. Citizen) — PLACEHOLDER prices, see F4_PLAN_PRICES ──
+export const F4Plans: PlanData[] = makeJourneyPlans(F4_PLAN_PRICES, {
+  premium: {
+    bullets: [
       "Everything in Basic",
       "Step-by-step guides in every step",
       "Document vault: upload & auto-extract",
       "Tracker & reminders (DQ, interview, case status)",
-      "Smart Form Filler (I-130 / I-130A)",
+      "Smart Form Filler (I-130 / DS-260)",
       "Sponsorship Calculator",
       "Rapid Fire interview prep",
       "Medical appointment booking via Rahvana",
       "Civil document guides",
-    ]
-  ),
-  makePlan(
-    "executive",
-    "Executive",
-    1099,
-    92,
-    "Choose Executive",
-    false,
-    "Full-suite support for when things get complicated. 221(g) planning, and more.",
-    [
-      "Everything in Premium",
-      "Case Strength Analyzer",
-      "221(g) Action Planner",
-      "Mock interview sessions",
-      "Expert case review: 2 sessions included",
-      "Expert consultation calls: 2 sessions included",
-      "PCC filing assistance (Sindh only)",
-      "Document translation: 2 documents included",
-    ]
-  ),
-];
+    ],
+  },
+});
 
 // ─── Visa categories ──────────────────────────────────────────────────────────
+// Which of these are actually SOLD (selectable on /pricing, accepted by checkout) is
+// decided by lib/pricing/journeyCategories.ts (JOURNEY_SALE_CATEGORIES), not by this list.
 export const VISA_CATEGORIES: VisaCategoryData[] = [
   { id: "IR-1 / CR-1", label: "IR-1 / CR-1 · Spouse Visa", plans: defaultPlans },
   { id: "IR-2 / CR-2", label: "IR-2 / CR-2 · Child of U.S. Citizen", plans: CR2Plans },
@@ -201,10 +194,26 @@ export const VISA_CATEGORIES: VisaCategoryData[] = [
   ...(IR5_ENABLED
     ? [{ id: "IR-5", label: "IR-5 · Parent of U.S. Citizen", plans: defaultPlans }]
     : []),
+  ...(F4_SALES_ENABLED
+    ? [{ id: "F-4", label: "F-4 · Sibling of U.S. Citizen", plans: F4Plans }]
+    : []),
   { id: "F-2A", label: "F-2A · Spouse / Child of Permanent Resident", plans: defaultPlans },
   { id: "K-1 / K-2", label: "K-1 / K-2 · Fiancé Visa", plans: defaultPlans },
   { id: "F-1", label: "F-1 · Student Visa", plans: defaultPlans },
 ];
+
+/**
+ * Plans of a category, for any spelling of it ("F-4", "f4_candidate2", "CR-2" ...).
+ * Exact id first, then the category's plan journey (IR-1 / IR-2 / IR-5 / F-4). Used by
+ * checkout so a stored or legacy spelling never falls back to the default prices.
+ */
+export function findVisaCategoryPricing(visaCategory?: string | null): VisaCategoryData | undefined {
+  if (!visaCategory) return undefined;
+  const exact = VISA_CATEGORIES.find((v) => v.id === visaCategory);
+  if (exact) return exact;
+  const saleId = findJourneySaleCategory(visaCategory)?.id;
+  return saleId ? VISA_CATEGORIES.find((v) => v.id === saleId) : undefined;
+}
 
 // ─── Helper cards ─────────────────────────────────────────────────────────────
 export const HELPER_DATA = [

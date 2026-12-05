@@ -26,3 +26,15 @@ export const IR5_ENABLED =
     process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
 
 export const IR2_ENABLED = true;
+
+/**
+ * F-4 (sibling) journey plans on /pricing and in checkout. The F-4 journey itself is live;
+ * only SELLING it is gated, because its prices are still placeholders
+ * (`F4_PLAN_PRICES` in app/(main)/pricing/data/pricing.ts). Same resolution as IR-5:
+ * NEXT_PUBLIC_ENABLE_F4_SALES "true" forces on, "false" forces off, unset = on everywhere
+ * except production. Turn it on in production once the real prices are set.
+ */
+export const F4_SALES_ENABLED =
+  process.env.NEXT_PUBLIC_ENABLE_F4_SALES === "true" ||
+  (process.env.NEXT_PUBLIC_ENABLE_F4_SALES !== "false" &&
+    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
