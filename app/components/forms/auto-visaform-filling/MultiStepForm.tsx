@@ -2101,6 +2101,11 @@ export function MultiStepForm({
         isStandalone={!isJourney}
         isEmbedded={isEmbedded}
         onClose={onClose}
+        applicantLabel={
+          normalizedApplicantId
+            ? `${activeApplicantRecord?.fullName || (normalizedApplicantId === "principal" ? "Principal Applicant" : normalizedApplicantId)}${activeApplicantRecord?.relation ? ` (${activeApplicantRecord.relation})` : ""}`
+            : null
+        }
         />
       )}
 
@@ -2190,21 +2195,6 @@ export function MultiStepForm({
           <div className={`flex w-full flex-1 items-start justify-center ${shouldShowHeader ? "py-6" : "pt-2 pb-6"}`}>
 
             <div className="w-full max-w-2xl px-4 md:px-0">
-              {normalizedApplicantId && (
-                <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-[#d0e4f7] bg-[#f8fbff] px-4 py-2.5 text-xs text-[#2d4a6e]">
-                  <span>
-                    Filling for:{" "}
-                    <strong className="font-semibold text-[#0c1b33]">
-                      {activeApplicantRecord?.fullName ||
-                        (normalizedApplicantId === "principal" ? "Principal Applicant" : normalizedApplicantId)}
-                    </strong>
-                    {activeApplicantRecord?.relation ? ` (${activeApplicantRecord.relation})` : ""}
-                  </span>
-                  <span className="rounded-full bg-[#e8f1fb] px-2.5 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
-                    Separate Draft
-                  </span>
-                </div>
-              )}
               {view === "form" && currentSection && (
                 <>
                   {/* Section Intro Card */}
