@@ -185,6 +185,8 @@ export function getVisaCategoryForRelation(
       return "IR-1";
     case "Child":
       return "IR-2";
+    case "Sibling":
+      return "F-4";
     default:
       return fallbackVisa || "IR-1";
   }

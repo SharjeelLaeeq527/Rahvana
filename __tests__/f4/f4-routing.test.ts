@@ -21,6 +21,7 @@ import {
 } from "@/lib/candidate/candidateKeys";
 import { getJourneyHrefByType, ROUTES } from "@/lib/constants/routes";
 import { F4_ENABLED } from "@/lib/feature-flags";
+import { getVisaCategoryForRelation } from "@/lib/candidate/candidateSyncService";
 import {
   getFriendlyJourneyName,
   journeyTypeToVisaCategory,
@@ -84,6 +85,12 @@ describe("F-4 route", () => {
     expect(getJourneyHrefByType("IR-1")).toBe(ROUTES.JOURNEY);
     expect(getJourneyHrefByType("IR-5")).toBe(ROUTES.IR5_JOURNEY);
     expect(getJourneyHrefByType("IR-2")).toBe(ROUTES.IR2_JOURNEY);
+  });
+});
+
+describe("F-4 candidate relation", () => {
+  it("a Sibling candidate belongs to the F-4 journey", () => {
+    expect(getVisaCategoryForRelation("Sibling")).toBe("F-4");
   });
 });
 

@@ -48,6 +48,7 @@ const RELATION_ICONS: Record<CandidateRelation, React.ComponentType<{ className?
   AdoptiveParent: Heart,
   Child: Baby,
   Spouse: Heart,
+  Sibling: Users,
   Other: Users,
 };
 
