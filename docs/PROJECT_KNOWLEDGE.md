@@ -142,7 +142,11 @@ top-level `{ journey_type, journey_name, chapters[], documents }`. Each chapter 
 (petitioner/beneficiary/both), `where`, `dependencies`, `visible_when`, `actions`,
 `quest_data`, `risk_signals`, `relevant_tools`, `display_order`, `is_required`, etc.
 Filing-method branching is expressed via `visible_when.filingMethod` (plus a legacy
-`branch`), not a top-level `filingType` step field.
+`branch`), not a top-level `filingType` step field. Inside a quest (`step_type: "quest"`), a screen can
+carry `show_if` (`{ "<screenId>": [values] }`): `QuestRenderer` skips it unless every listed
+answer matches, and prunes answers left on hidden screens before scoring / saving
+(`lib/journey/questScreens.ts`). Quest `risk_signals` in the JSON are documentation only; live
+risk rules come from the category's case-strength profile.
 
 > `data/roadmap.ts` is a **legacy** old-schema artifact (top-level `stages` with
 > `id`/`name`, no `visible_when`) read only by the home/marketing components
