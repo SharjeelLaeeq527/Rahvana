@@ -48,8 +48,8 @@ const DQ_CATEGORY_OPTIONS = [
       ]
     : []),
   {
-    value: "IR-2",
-    label: "IR-2",
+    value: "F-4",
+    label: "F-4",
   },
 ];
 

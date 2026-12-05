@@ -403,7 +403,9 @@ export const StepView: React.FC<StepViewProps> = ({
   const journeyTypeToken = (data.journey_type || "IR1").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const toolJourneyCategory = journeyTypeToken.startsWith("IR")
     ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyTypeToken || "IR-1";
+    : journeyTypeToken === "F4"
+      ? "F-4"
+      : journeyTypeToken || "IR-1";
   const toolJourneySlug = `${journeyTypeToken.toLowerCase()}-journey`;
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,

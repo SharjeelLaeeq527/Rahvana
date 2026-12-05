@@ -461,7 +461,9 @@ export function EmbeddedToolContainer({
     .replace(/[^A-Z0-9]/g, "");
   const journeyCategory = journeyTypeToken.startsWith("IR")
     ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyCategoryRaw || "IR-5";
+    : journeyTypeToken === "F4"
+      ? "F-4"
+      : journeyCategoryRaw || "IR-5";
   const resolvedSlug = journeyCategoryRaw
     ? `${journeyTypeToken.toLowerCase()}-journey`
     : journeySlug || "ir5-journey";
