@@ -7,7 +7,7 @@ import { ShieldCheck, X, Shield, Lock } from "lucide-react";
 /*  Types                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export type Journey = "IR-1" | "IR-5" | "IR-2" | "CR-1" | string;
+export type Journey = "IR-1" | "IR-5" | "IR-2" | "CR-1" | "F-4" | string;
 
 export interface WalletCase {
   id: string;
