@@ -19,6 +19,7 @@ import { ChevronLeft, ChevronRight, Check, FileText, Lock } from "lucide-react";
 import { useAuth } from "@/app/context/AuthContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
+import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
 import { autoFillForm, mapFormToProfile } from "@/lib/autoFill/mapper";
 import { getFormFieldOverrides, firstProfileValue } from "@/lib/autoFill/formOverrides";
 import { useDocumentVaultStore } from "@/lib/document-vault/store";
@@ -153,6 +154,8 @@ export interface MultiStepFormProps extends ToolModeProps {
   onClose?: () => void;
   isEmbedded?: boolean;
   showHeader?: boolean;
+  applicantId?: string | null;
+  initialJourneyKey?: string | null;
 }
 
 const getLastAnsweredIndex = (fields: ConfigField[], data: Record<string, string>) => {
@@ -178,6 +181,8 @@ export function MultiStepForm({
   onClose,
   isEmbedded = false,
   showHeader,
+  applicantId = null,
+  initialJourneyKey = null,
 }: MultiStepFormProps) {
   const { isJourney, journeyContext, journeyTier } = useResolveToolMode({
     mode: propMode,
@@ -257,16 +262,29 @@ export function MultiStepForm({
     ? (activeCandidate?.visaCategory || journeyContext?.journeyCategory || "IR-5")
     : "";
   // Draft key = the journey key of the candidate in THIS journey's category (its slot),
-  // so an IR-2 child's drafts live on "ir2" / "ir2_candidate2" and never on an IR-5 key.
-  const draftJourneyKey = isJourney
-    ? (activeCandId
+  // further scoped by `applicantId` when filling per-applicant forms (e.g. F-4 DS-260).
+  const baseDraftJourneyKey = initialJourneyKey?.trim()
+    ? initialJourneyKey.trim()
+    : isJourney
+      ? activeCandId
         ? resolveCandidateJourneyKey(
             candidates,
             journeyContext?.journeyCategory || activeCategory,
             activeCandId
           )
-        : (candidateCtx.activeJourneyKey || "candidate-1"))
-    : "standalone";
+        : candidateCtx.activeJourneyKey || "candidate-1"
+      : "standalone";
+  const normalizedApplicantId = applicantId?.trim() || null;
+  const draftJourneyKey = normalizedApplicantId
+    ? `${baseDraftJourneyKey}:${normalizedApplicantId}`
+    : baseDraftJourneyKey;
+
+  const activeApplicantRecord = useMemo(() => {
+    if (!normalizedApplicantId) return null;
+    const sourceCandidate = activeCandidate ?? candidateCtx?.activeCandidate ?? null;
+    const roster = buildApplicantRoster(sourceCandidate);
+    return roster.find((a) => a.id === normalizedApplicantId) || null;
+  }, [normalizedApplicantId, activeCandidate, candidateCtx?.activeCandidate]);
   const { user, isLoading: isAuthLoading } = useAuth();
   const {
     profile: userProfile,
@@ -372,13 +390,40 @@ export function MultiStepForm({
           draftData = readDraftBackup(formCode, draftJourneyKey);
         }
 
+        // Legacy fallback: if Principal had an unscoped draft before per-applicant scoping, load it once
+        if (
+          !draftData &&
+          normalizedApplicantId === "principal" &&
+          baseDraftJourneyKey !== draftJourneyKey
+        ) {
+          if (user) {
+            try {
+              const legacyRes = await fetch(
+                `/api/visa-forms/${formCode}/progress?journey_key=${encodeURIComponent(
+                  baseDraftJourneyKey
+                )}`,
+                { signal: AbortSignal.timeout(5000) }
+              );
+              if (legacyRes.ok) {
+                const legacyJson = (await legacyRes.json()) as FormProgressResponse;
+                draftData = legacyJson.draft;
+              }
+            } catch {
+              // ignore fallback fetch error
+            }
+          }
+          if (!draftData) {
+            draftData = readDraftBackup(formCode, baseDraftJourneyKey);
+          }
+        }
+
         let inheritedPayload: Record<string, string> | null = null;
 
-        // If in JOURNEY mode, attempt to inherit data from any sibling candidate.
+        // If in JOURNEY mode (and not filling a specific F-4 applicant slot), attempt to inherit data from any sibling candidate.
         // Same-journey siblings (same visa category base) get a full clone — all fields are copied
         // and the user just corrects the candidate-distinct ones (DOB, passport, name etc.).
         // Cross-journey siblings only share petitioner/household fields.
-        if (isJourney) {
+        if (isJourney && !normalizedApplicantId) {
           const currentCandId =
             journeyContext?.candidateId || activeCandidate?.id || candidateCtx?.activeCandidateId || "candidate-1";
           const activeBase = getBaseVisaCategory(
@@ -609,6 +654,16 @@ export function MultiStepForm({
             ...config.getInitialFormData(),
             ...(inheritedPayload || {}),
           };
+          if (formCode === "ds260" && activeApplicantRecord?.fullName) {
+            const nameParts = activeApplicantRecord.fullName.trim().split(/\s+/).filter(Boolean);
+            if (nameParts.length > 0 && !initialData["S01-Q001_GivenName"]) {
+              initialData["S01-Q001_GivenName"] =
+                nameParts.length === 1 ? nameParts[0] : nameParts.slice(0, -1).join(" ");
+            }
+            if (nameParts.length > 1 && !initialData["S01-Q001_FamilyName"]) {
+              initialData["S01-Q001_FamilyName"] = nameParts[nameParts.length - 1];
+            }
+          }
           const initialSubs: Record<string, number> = {};
 
           // Journey-mode I-130: auto-seed the relationship from the visa category and
@@ -2135,6 +2190,21 @@ export function MultiStepForm({
           <div className={`flex w-full flex-1 items-start justify-center ${shouldShowHeader ? "py-6" : "pt-2 pb-6"}`}>
 
             <div className="w-full max-w-2xl px-4 md:px-0">
+              {normalizedApplicantId && (
+                <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-[#d0e4f7] bg-[#f8fbff] px-4 py-2.5 text-xs text-[#2d4a6e]">
+                  <span>
+                    Filling for:{" "}
+                    <strong className="font-semibold text-[#0c1b33]">
+                      {activeApplicantRecord?.fullName ||
+                        (normalizedApplicantId === "principal" ? "Principal Applicant" : normalizedApplicantId)}
+                    </strong>
+                    {activeApplicantRecord?.relation ? ` (${activeApplicantRecord.relation})` : ""}
+                  </span>
+                  <span className="rounded-full bg-[#e8f1fb] px-2.5 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+                    Separate Draft
+                  </span>
+                </div>
+              )}
               {view === "form" && currentSection && (
                 <>
                   {/* Section Intro Card */}

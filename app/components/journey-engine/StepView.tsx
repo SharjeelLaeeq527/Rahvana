@@ -2629,7 +2629,18 @@ export const StepView: React.FC<StepViewProps> = ({
                         onClick={() => {
                           if (!stepEntitlement.guard()) return;
                           if (tool.launch_module.href) {
-                            openToolHref(tool.launch_module.href);
+                            let targetHref = tool.launch_module.href;
+                            if (isPerApplicant && sId === "step_2_3" && selectedApplicant) {
+                              const jKey =
+                                candidateCtx?.activeJourneyKey ||
+                                (data.journey_type || "f4").toLowerCase().replace(/[^a-z0-9]/g, "") ||
+                                "f4";
+                              const sep = targetHref.includes("?") ? "&" : "?";
+                              targetHref = `${targetHref}${sep}journeyKey=${encodeURIComponent(
+                                jKey
+                              )}&applicantId=${encodeURIComponent(selectedApplicant.id)}`;
+                            }
+                            openToolHref(targetHref);
                             setIsLaunched(true);
                           }
                         }}
