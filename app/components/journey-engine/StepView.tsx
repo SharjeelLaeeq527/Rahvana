@@ -1546,8 +1546,8 @@ export const StepView: React.FC<StepViewProps> = ({
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
 
-          {/* F-4 per-applicant step: who this step is being completed for */}
-          {isPerApplicant && (
+          {/* F-4 per-applicant step: who this step is being completed for (step_2_3 embeds this in its launch module) */}
+          {isPerApplicant && !(sId === "step_2_3" && tool?.launch_module) && (
             <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">
                 {t("journeyApplicants.workingOnFor")}
@@ -1653,7 +1653,7 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* ALERT NOTE (Step 3 SPECIFIC) */}
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-[16px] py-[12px]">
-              <Zap className="h-4 w-4 text-amber-500" />
+              {/* <Zap className="h-4 w-4 text-amber-500" /> */}
               <div className="text-[13px] leading-normal text-[#8a6200]">{tool.alert_note}</div>
             </div>
           )}
@@ -2477,51 +2477,130 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   )}
 
-                  {/* Feature Cues Grid */}
-                  <div
-                    className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
-                  >
-                    {tool.launch_module.features?.map((feat: string, i: number) => (
-                      <div
-                        key={i}
-                        className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
-                        style={
-                          isChapter1
-                            ? {
-                                backgroundColor: "var(--rv-ch1-feature-bg)",
-                                borderColor: "rgba(130,132,191,0.3)",
-                              }
-                            : isChapter2
-                              ? {
-                                  backgroundColor: "var(--rv-ch2-feature-bg)",
-                                  borderColor: "rgba(82,10,80,0.28)",
-                                }
-                              : {}
-                        }
-                      >
-                        <div
-                          className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
-                            isChapter1
-                              ? "bg-[var(--rv-ch1)]"
-                              : isChapter2
-                                ? "bg-[var(--rv-ch2)]"
-                                : tool.launch_module.stripe_variant === "gold"
-                                  ? "bg-[rgba(212,168,47,0.7)]"
-                                  : tool.launch_module.stripe_variant === "green"
-                                    ? "bg-[rgba(100,220,160,0.6)]"
-                                    : isBeneficiaryTheme
-                                      ? "bg-[#20a8a8bf]"
-                                      : "bg-[var(--rv-launch-blue)]/70"
-                          }`}
-                        />
-                        <div
-                          className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
-                        >
-                          {feat}
-                        </div>
+                  {/* Compact circular applicant selector inside step_2_3 launch module */}
+                  {isPerApplicant && sId === "step_2_3" && activeApplicants.length > 0 && (
+                    <div className="mb-4 sm:mb-5">
+                      <div className="flex flex-wrap items-start gap-3 sm:gap-4">
+                        {activeApplicants.map((app) => {
+                          const appState = getApplicantStepState(
+                            state.applicantProgressByStep[sId],
+                            app.id
+                          );
+                          const isSelected = selectedApplicant?.id === app.id;
+                          const isDone = appState.status === "done";
+                          const isLater = appState.status === "joining_later";
+                          const initials = (app.fullName || app.relation || "?")
+                            .trim()
+                            .split(/\s+/)
+                            .slice(0, 2)
+                            .map((part) => part[0]?.toUpperCase() || "")
+                            .join("");
+
+                          return (
+                            <button
+                              key={app.id}
+                              type="button"
+                              onClick={() => onSelectApplicant?.(app.id)}
+                              className="group flex flex-col items-center gap-1.5 text-center focus:outline-none"
+                              title={`${app.fullName || app.relation} (${app.relation})`}
+                            >
+                              <div className="relative">
+                                <div
+                                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
+                                    isSelected
+                                      ? "border-white bg-[var(--rv-ch2)] text-white shadow-[0_0_0_3px_rgba(255,255,255,0.22)]"
+                                      : "border-[var(--rv-ch2)]/40 bg-[var(--rv-ch2-feature-bg)] text-[var(--rv-ch2-text)] group-hover:border-white/70"
+                                  }`}
+                                >
+                                  {initials}
+                                </div>
+                                {(isDone || isLater) && (
+                                  <span
+                                    className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--rv-ch2-module-bg)] text-[9px] font-bold text-white ${
+                                      isDone ? "bg-emerald-500" : "bg-amber-500"
+                                    }`}
+                                  >
+                                    {isDone ? "✓" : "…"}
+                                  </span>
+                                )}
+                              </div>
+                              <span
+                                className={`max-w-[76px] truncate text-[11px] leading-tight ${
+                                  isSelected
+                                    ? "font-bold text-white"
+                                    : "font-medium text-[var(--rv-ch2-text)]/75"
+                                }`}
+                              >
+                                {app.fullName || app.relation}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  )}
+
+                  {/* Feature Cues: compact bullet list for step_2_3 per-applicant, card grid otherwise */}
+                  {isPerApplicant && sId === "step_2_3" ? (
+                    <ul
+                      className={`flex flex-col gap-1.5 pl-1 ${tool.launch_module.button_label ? "mb-4 sm:mb-[22px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-[12.5px] leading-[1.45] text-[var(--rv-ch2-text)]/85 sm:text-[13px]"
+                        >
+                          <span className="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--rv-ch2)]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div
+                      className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <div
+                          key={i}
+                          className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
+                          style={
+                            isChapter1
+                              ? {
+                                  backgroundColor: "var(--rv-ch1-feature-bg)",
+                                  borderColor: "rgba(130,132,191,0.3)",
+                                }
+                              : isChapter2
+                                ? {
+                                    backgroundColor: "var(--rv-ch2-feature-bg)",
+                                    borderColor: "rgba(82,10,80,0.28)",
+                                  }
+                                : {}
+                          }
+                        >
+                          <div
+                            className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
+                              isChapter1
+                                ? "bg-[var(--rv-ch1)]"
+                                : isChapter2
+                                  ? "bg-[var(--rv-ch2)]"
+                                  : tool.launch_module.stripe_variant === "gold"
+                                    ? "bg-[rgba(212,168,47,0.7)]"
+                                    : tool.launch_module.stripe_variant === "green"
+                                      ? "bg-[rgba(100,220,160,0.6)]"
+                                      : isBeneficiaryTheme
+                                        ? "bg-[#20a8a8bf]"
+                                        : "bg-[var(--rv-launch-blue)]/70"
+                            }`}
+                          />
+                          <div
+                            className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
+                          >
+                            {feat}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Upload Requirements Info Block (Step 8 only) */}
                   {tool.upload_requirements && tool.upload_requirements.length > 0 && (
@@ -2592,7 +2671,9 @@ export const StepView: React.FC<StepViewProps> = ({
                         ) : (
                           <>
                             <span>
-                              {tool.launch_module.button_label || tool.launch_module.buttonText}
+                              {isPerApplicant && sId === "step_2_3" && selectedApplicant
+                                ? `${tool.launch_module.button_label || tool.launch_module.buttonText} for ${selectedApplicant.fullName || selectedApplicant.relation}`
+                                : tool.launch_module.button_label || tool.launch_module.buttonText}
                             </span>
                             <ArrowRight
                               size={18}

@@ -1532,7 +1532,7 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* ALERT NOTE (Step 3 SPECIFIC) */}
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-[16px] py-[12px]">
-              <Zap className="h-4 w-4 text-amber-500" />
+              {/* <Zap className="h-4 w-4 text-amber-500" /> */}
               <div className="text-[13px] leading-normal text-[#8a6200]">{tool.alert_note}</div>
             </div>
           )}

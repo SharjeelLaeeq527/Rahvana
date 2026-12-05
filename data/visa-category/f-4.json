@@ -1208,9 +1208,7 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": [
-            "step_1_2"
-          ],
+          "dependencies": ["step_1_2"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1466,9 +1464,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 4,
@@ -1509,9 +1505,7 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1589,9 +1583,7 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_5"
-          ],
+          "dependencies": ["step_1_5"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1813,9 +1805,7 @@
           "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_6"
-          ],
+          "dependencies": ["step_1_6"],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1947,13 +1937,7 @@
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
               "max_file_size_mb": 12,
-              "accepted_formats": [
-                "PDF",
-                "JPG",
-                "JPEG",
-                "TIF",
-                "TIFF"
-              ],
+              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
               "guidance": [
                 "Each individual file must be 12 MB or smaller (USCIS portal limit)",
                 "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
@@ -1979,9 +1963,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as submission",
-          "dependencies": [
-            "step_1_7"
-          ],
+          "dependencies": ["step_1_7"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2140,9 +2122,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": [
-            "step_1_8"
-          ],
+          "dependencies": ["step_1_8"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2329,9 +2309,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "is_required": true,
           "display_order": 10,
           "action_data": {
@@ -2462,9 +2440,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_10"
-          ],
+          "dependencies": ["step_1_10"],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2616,9 +2592,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_11"
-          ],
+          "dependencies": ["step_1_11"],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2776,9 +2750,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/mailing-addresses",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_12"
-          ],
+          "dependencies": ["step_1_12"],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2890,10 +2862,7 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "1-2 days after receipt",
-          "dependencies": [
-            "step_1_9",
-            "step_1_13"
-          ],
+          "dependencies": ["step_1_9", "step_1_13"],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3090,9 +3059,7 @@
           "who": "Petitioner",
           "where": "ceac.state.gov",
           "timeline": "Ongoing after registration",
-          "dependencies": [
-            "step_1_15"
-          ],
+          "dependencies": ["step_1_15"],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3233,19 +3200,13 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Log visits, upload new photos, and keep a clean timeline of the relationship as it continues.",
-                "buttons": [
-                  "Add note",
-                  "Mark planned"
-                ]
+                "buttons": ["Add note", "Mark planned"]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": [
-                  "Save reminder",
-                  "Open notes"
-                ]
+                "buttons": ["Save reminder", "Open notes"]
               }
             ],
             "community": [
@@ -3269,11 +3230,7 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": [
-                  "Receipt number required",
-                  "Last action shown",
-                  "Official USCIS tool"
-                ],
+                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3284,12 +3241,7 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": [
-                  "Received",
-                  "Actively reviewed",
-                  "RFE",
-                  "Approved"
-                ],
+                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3300,11 +3252,7 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": [
-                  "Prep checklist",
-                  "Coming next",
-                  "Useful right now"
-                ],
+                "pills": ["Prep checklist", "Coming next", "Useful right now"],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3315,11 +3263,7 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": [
-                  "Conditional branches",
-                  "Next step unlocks",
-                  "Action clarity"
-                ],
+                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3345,9 +3289,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": [
-            "step_1_16"
-          ],
+          "dependencies": ["step_1_16"],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3478,9 +3420,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 19,
           "guide_data": {
@@ -3657,9 +3597,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3727,9 +3665,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3797,9 +3733,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3906,13 +3840,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": [
-            "step_1_19",
-            "step_1_20",
-            "step_1_21",
-            "step_1_22",
-            "step_1_25"
-          ],
+          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3978,9 +3906,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / EOIR",
           "timeline": "Varies — deadlines apply",
-          "dependencies": [
-            "step_1_23"
-          ],
+          "dependencies": ["step_1_23"],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -4093,9 +4019,7 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -4368,10 +4292,7 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": [
-                  "Save a digital copy",
-                  "Keep the original safe"
-                ],
+                "pills": ["Save a digital copy", "Keep the original safe"],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4383,11 +4304,7 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": [
-                  "Approval date",
-                  "Receipt number",
-                  "Priority date if shown"
-                ],
+                "pills": ["Approval date", "Receipt number", "Priority date if shown"],
                 "note": "For IR-5, save the priority date as a record, but do not treat it like the main wait-list driver."
               },
               {
@@ -4401,11 +4318,7 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": [
-                  "Civil documents",
-                  "Financial prep",
-                  "Contact details"
-                ],
+                "pills": ["Civil documents", "Financial prep", "Contact details"],
                 "note": "Use live NVC timeframes for timing context instead of assuming one fixed waiting window."
               }
             ],
@@ -4433,10 +4346,7 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_16",
-            "step_1_18"
-          ]
+          "dependencies": ["step_1_16", "step_1_18"]
         }
       ]
     },
@@ -4458,9 +4368,7 @@
           "who": "Petitioner and principal sibling",
           "where": "travel.state.gov Visa Bulletin",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_1_17"
-          ],
+          "dependencies": ["step_1_17"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4521,9 +4429,7 @@
           "who": "Petitioner and principal sibling",
           "where": "Rahvana Roster / NVC Public Inquiry Form",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4600,14 +4506,9 @@
           "where": "Passport Office / NADRA / Union Council",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": null,
           "is_required": true,
@@ -4666,17 +4567,10 @@
           "where": "Rahvana F-4 CSPA Watch",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "relation": [
-              "Child"
-            ],
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "relation": ["Child"],
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {
             "has_derivative_children": true
           },
@@ -4738,9 +4632,7 @@
           "who": "Petitioner",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_f4_pd_wait"
-          ],
+          "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -4879,9 +4771,7 @@
           "who": "Petitioner",
           "where": "CEAC Portal",
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_1"
-          ],
+          "dependencies": ["step_2_1"],
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
@@ -5092,14 +4982,9 @@
           "where": "CEAC Portal",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_2"
-          ],
+          "dependencies": ["step_2_2"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -5137,11 +5022,10 @@
               "features": [
                 "Separate guided DS-260 draft per family member",
                 "Plain-language guidance for each section",
-                "Cross-form check against your I-130 baseline",
                 "Generate a PDF answer key for CEAC entry",
                 "Save each applicant's DS-260 confirmation page for medical and interview"
               ],
-              "button_label": "Launch DS-260 Autoform Filler",
+              "button_label": "Launch DS-260",
               "href": "/visa-forms/ds260/wizard",
               "note": "Opens in a new tab, return here when finished"
             },
@@ -5298,14 +5182,9 @@
           "where": "Document gathering / Vault",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
-            "status": [
-              "active",
-              "joining_later"
-            ]
+            "status": ["active", "joining_later"]
           },
-          "dependencies": [
-            "step_2_3"
-          ],
+          "dependencies": ["step_2_3"],
           "visible_when": {},
           "estimated_duration_days": 14,
           "is_required": true,
@@ -5335,18 +5214,11 @@
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
                       "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (at least 6 months validity recommended)",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5367,18 +5239,11 @@
                       "icon": "birth",
                       "title": "Applicant Birth Certificate",
                       "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5399,16 +5264,11 @@
                       "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
-                      "tags": [
-                        "pet",
-                        "govt"
-                      ],
+                      "tags": ["pet", "govt"],
                       "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
-                      "applicant_relations": [
-                        "Principal"
-                      ],
+                      "applicant_relations": ["Principal"],
                       "sections": [
                         {
                           "t": "Why It Is Required for F-4",
@@ -5425,16 +5285,11 @@
                       "icon": "marriage",
                       "title": "Nikah Nama and NADRA Marriage Registration Certificate",
                       "sub": "Official proof of valid marriage between the principal sibling beneficiary and accompanying spouse",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": true,
-                      "applicant_relations": [
-                        "Spouse"
-                      ],
+                      "applicant_relations": ["Spouse"],
                       "sections": [
                         {
                           "t": "Requirement for Derivative Spouse",
@@ -5451,18 +5306,11 @@
                       "icon": "police",
                       "title": "Police Certificate (Ages 16+ Only)",
                       "sub": "Required for applicants aged 16 or older who lived 6+ months in another country or 12+ months in nationality country",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/police-certificate",
                       "status": "not-started",
                       "required": true,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "min_age": 16,
                       "sections": [
                         {
@@ -5487,16 +5335,11 @@
                       "icon": "marriage",
                       "title": "Father's Marriage Certificates to Each Sibling's Mother",
                       "sub": "Required when siblings share only a father (half-siblings), showing father's marriages to each mother",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal"
-                      ],
+                      "applicant_relations": ["Principal"],
                       "sections": [
                         {
                           "t": "Half-Sibling Requirement (8 CFR 204.2)",
@@ -5509,18 +5352,11 @@
                       "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/divorce-certificate",
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Who Needs This",
@@ -5537,17 +5373,10 @@
                       "icon": "death",
                       "title": "Death Certificate of Former Spouse",
                       "sub": "Required if a prior marriage of this applicant ended through death of a spouse",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5560,15 +5389,10 @@
                       "icon": "legal",
                       "title": "Custody Order and Non-Accompanying Parent Consent",
                       "sub": "Court custody order or notarized written consent if a minor derivative child immigrates with one parent",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Child"
-                      ],
+                      "applicant_relations": ["Child"],
                       "sections": [
                         {
                           "t": "Minor Child Travel Consent",
@@ -5581,16 +5405,10 @@
                       "icon": "legal",
                       "title": "Stepparent Marriage or Adoption Records",
                       "sub": "Marriage before age 18 (stepchild) or final adoption before age 16 (before 18 with sibling exception) plus 2-year custody",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Child"],
                       "sections": [
                         {
                           "t": "Step-Sibling or Derivative Stepchild",
@@ -5607,17 +5425,10 @@
                       "icon": "identity",
                       "title": "Name Change or Identity Discrepancy Documents",
                       "sub": "Official proof linking differing spellings, maiden names, or dates across birth, CNIC, and passport records",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
+                      "tags": ["both", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5630,17 +5441,10 @@
                       "icon": "court",
                       "title": "Court and Prison Records",
                       "sub": "Certified records of any arrest, charge, conviction, or sentencing anywhere",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "min_age": 16,
                       "sections": [
                         {
@@ -5654,17 +5458,10 @@
                       "icon": "military",
                       "title": "Military or Service Records",
                       "sub": "Official service, discharge, or retirement records if the applicant served in armed forces",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "min_age": 16,
                       "sections": [
                         {
@@ -5678,17 +5475,10 @@
                       "icon": "translation",
                       "title": "Certified English Translations",
                       "sub": "Complete English translation and signed translator competence statement for any non-English record",
-                      "tags": [
-                        "both",
-                        "3p"
-                      ],
+                      "tags": ["both", "3p"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Translation Standard",
@@ -5701,17 +5491,10 @@
                       "icon": "missing",
                       "title": "Missing Document / Record Unavailability Evidence",
                       "sub": "Official non-availability letter plus secondary evidence when a primary civil record cannot be obtained",
-                      "tags": [
-                        "both",
-                        "3p"
-                      ],
+                      "tags": ["both", "3p"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "When Primary Records Are Unavailable",
@@ -5731,14 +5514,10 @@
                       "icon": "relationship",
                       "title": "Sibling and Family Relationship Backup Set",
                       "sub": "NADRA Family Registration Certificate (FRC), old B-Forms, and family records linking siblings and derivatives",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal"
-                      ],
+                      "applicant_relations": ["Principal"],
                       "sections": [
                         {
                           "t": "Strengthen Sibling Proof",
@@ -5751,16 +5530,10 @@
                       "icon": "translation",
                       "title": "Organized Translation Set",
                       "sub": "Each certified translation scanned directly after its matching non-English original",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Organization Tip",
@@ -5773,16 +5546,10 @@
                       "icon": "upload",
                       "title": "Upload-Ready File Copies",
                       "sub": "Clear color scans kept under CEAC's 4 MB file size limit with descriptive filenames",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "CEAC Formatting Rules",
@@ -5795,16 +5562,10 @@
                       "icon": "originals",
                       "title": "Interview Originals and Certified Copies Set",
                       "sub": "Physical originals organized in labeled folders per applicant for the U.S. Embassy Islamabad interview",
-                      "tags": [
-                        "both"
-                      ],
+                      "tags": ["both"],
                       "status": "not-started",
                       "required": false,
-                      "applicant_relations": [
-                        "Principal",
-                        "Spouse",
-                        "Child"
-                      ],
+                      "applicant_relations": ["Principal", "Spouse", "Child"],
                       "sections": [
                         {
                           "t": "Interview Preparation",
@@ -6279,9 +6040,7 @@
             }
           ],
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_4"
-          ],
+          "dependencies": ["step_2_4"],
           "visible_when": {}
         },
         {
@@ -6326,9 +6085,7 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -6337,12 +6094,8 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -6350,28 +6103,18 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864 (x2)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -6860,9 +6603,7 @@
             "disclaimer": "Rahvana provides structured guidance only. Always confirm current Form I-864 instructions and CEAC financial upload requirements before submitting."
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_5"
-          ],
+          "dependencies": ["step_2_5"],
           "visible_when": {}
         },
         {
@@ -7078,9 +6819,7 @@
             }
           ],
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_6"
-          ],
+          "dependencies": ["step_2_6"],
           "visible_when": {}
         },
         {
@@ -7145,9 +6884,7 @@
             ]
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_6"
-          ],
+          "dependencies": ["step_2_6"],
           "visible_when": {}
         },
         {
@@ -7265,9 +7002,7 @@
             "type": "awaiting_review"
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_8"
-          ],
+          "dependencies": ["step_2_8"],
           "visible_when": {}
         },
         {
@@ -7297,9 +7032,7 @@
             "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents -- your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_9"
-          ],
+          "dependencies": ["step_2_9"],
           "visible_when": {}
         },
         {
@@ -7398,9 +7131,7 @@
             "ivCategory": "family-sponsored"
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_10"
-          ],
+          "dependencies": ["step_2_10"],
           "visible_when": {}
         },
         {
@@ -7503,9 +7234,7 @@
             "type": "appointment_received"
           },
           "applicant_scope": "case",
-          "dependencies": [
-            "step_2_11"
-          ],
+          "dependencies": ["step_2_11"],
           "visible_when": {}
         }
       ]
@@ -8652,9 +8381,7 @@
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 7,
-          "dependencies": [
-            "step_3_6"
-          ],
+          "dependencies": ["step_3_6"],
           "tool_data": {
             "id": "step_3_7",
             "type": "document_checklist",
@@ -9179,10 +8906,7 @@
           "display_order": 12,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "both"]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -9293,11 +9017,7 @@
           "display_order": 13,
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "further_review",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
           },
           "actions": [
             "Monitor CEAC status weekly",
