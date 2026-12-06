@@ -31,6 +31,8 @@ export interface SnapAndSignToolProps extends ToolModeProps {
   className?: string;
 }
 
+// The two preview backgrounds stay light in both themes on purpose: they show a dark-ink
+// signature (like a document preview), so a dark backdrop would hide it.
 const CHECKERBOARD_STYLE: React.CSSProperties = {
   backgroundColor: "#ffffff",
   backgroundImage:
@@ -177,10 +179,10 @@ export default function SnapAndSignTool({
     <div className="flex h-full flex-col">
       {/* Section Kicker & Title */}
       <div className="mb-6">
-        <div className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+        <div className="text-xs font-bold tracking-wider text-tool-muted uppercase">
           Your signature
         </div>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-[#16302C] sm:text-2xl lg:text-[26px]">
+        <h2 className="mt-1 text-xl font-bold tracking-tight text-tool-ink sm:text-2xl lg:text-[26px]">
           From a photo of paper to a clean signature
         </h2>
       </div>
@@ -213,12 +215,12 @@ export default function SnapAndSignTool({
 
       {/* State 2: Processing in progress */}
       {isProcessing && (
-        <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDD9CE] bg-[#F6F4EF]/40 p-12 text-center">
+        <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-dashed border-tool-line bg-tool-paper/40 p-12 text-center">
           <Loader size="lg" />
-          <h3 className="mt-5 text-base font-semibold text-[#16302C]">
+          <h3 className="mt-5 text-base font-semibold text-tool-ink">
             Isolating signature and removing background...
           </h3>
-          <p className="mt-1.5 max-w-sm text-xs text-slate-500">
+          <p className="mt-1.5 max-w-sm text-xs text-tool-muted">
             Detecting ink strokes, removing background paper textures, and creating a transparent
             PNG.
           </p>
@@ -229,7 +231,7 @@ export default function SnapAndSignTool({
       {activeImage && originalImage && !isProcessing && (
         <>
           {showCropMode ? (
-            <div className="rounded-2xl border border-[#DDD9CE] bg-white p-4">
+            <div className="rounded-2xl border border-tool-line bg-tool-card p-4">
               <CropTool
                 currentImage={activeImage}
                 onApplyCrop={handleApplyCrop}
@@ -243,7 +245,7 @@ export default function SnapAndSignTool({
                 {/* Before: Original Photo */}
                 <figure className="m-0">
                   <div
-                    className="relative aspect-[8/3] w-full overflow-hidden rounded-xl border border-[#DDD9CE] shadow-inner sm:aspect-[16/10]"
+                    className="relative aspect-[8/3] w-full overflow-hidden rounded-xl border border-tool-line shadow-inner sm:aspect-[16/10]"
                     style={PHOTO_BEFORE_STYLE}
                   >
                     <NextImage
@@ -254,7 +256,7 @@ export default function SnapAndSignTool({
                       unoptimized
                     />
                   </div>
-                  <figcaption className="mt-2 text-center text-xs font-semibold text-slate-600">
+                  <figcaption className="mt-2 text-center text-xs font-semibold text-tool-muted">
                     Your photo
                   </figcaption>
                 </figure>
@@ -262,7 +264,7 @@ export default function SnapAndSignTool({
                 {/* After: Clean Transparent Signature */}
                 <figure className="m-0">
                   <div
-                    className="relative aspect-[8/3] w-full overflow-hidden rounded-xl border border-[#DDD9CE] shadow-inner sm:aspect-[16/10]"
+                    className="relative aspect-[8/3] w-full overflow-hidden rounded-xl border border-tool-line shadow-inner sm:aspect-[16/10]"
                     style={CHECKERBOARD_STYLE}
                   >
                     <NextImage
@@ -274,27 +276,27 @@ export default function SnapAndSignTool({
                       unoptimized
                     />
                   </div>
-                  <figcaption className="mt-2 text-center text-xs font-semibold text-[#7A5A3A]">
+                  <figcaption className="mt-2 text-center text-xs font-semibold text-[var(--tool-accent)] dark:text-tool-accent-ink">
                     Clean, no background
                   </figcaption>
                 </figure>
               </div>
 
               {/* Adjustments toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD9CE]/60 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-tool-line/60 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowCropMode(true)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#DDD9CE] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-[#F6F4EF]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-tool-line bg-tool-card px-3.5 py-2 text-xs font-semibold text-tool-ink transition-colors hover:bg-tool-paper"
                 >
-                  <Crop className="h-3.5 w-3.5 text-[#7A5A3A]" />
+                  <Crop className="h-3.5 w-3.5 text-[var(--tool-accent)] dark:text-tool-accent-ink" />
                   Adjust crop & tilt
                 </button>
 
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-slate-800"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-tool-muted transition-colors hover:text-tool-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Upload different photo
@@ -312,11 +314,11 @@ export default function SnapAndSignTool({
     <div className="flex h-full flex-col justify-between gap-6">
       {/* Verdict Header */}
       <div>
-        <div className="text-xs font-bold tracking-wider text-slate-500 uppercase">The result</div>
-        <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-[#16302C] sm:text-3xl">
+        <div className="text-xs font-bold tracking-wider text-tool-muted uppercase">The result</div>
+        <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-tool-ink sm:text-3xl">
           {processedImage ? "Ready to use" : "Awaiting signature"}
         </h3>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-tool-muted">
           {processedImage
             ? "A transparent image you can place on any PDF."
             : "Upload a photo of your signature to isolate it and remove paper background."}
@@ -326,59 +328,59 @@ export default function SnapAndSignTool({
       {/* Right Content: Tips prior to upload; Verified Specs & Compliance Note once processed */}
       {!processedImage ? (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#DDD9CE]/80 bg-white/75 p-4 shadow-2xs">
-            <div className="mb-2.5 text-xs font-bold tracking-wider text-slate-700 uppercase">
+          <div className="rounded-xl border border-tool-line/80 bg-tool-card/75 p-4 shadow-2xs">
+            <div className="mb-2.5 text-xs font-bold tracking-wider text-tool-ink uppercase">
               For best results
             </div>
-            <ul className="space-y-2.5 text-xs text-slate-600 sm:text-sm">
+            <ul className="space-y-2.5 text-xs text-tool-muted sm:text-sm">
               <li className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                 <span>
-                  <strong className="text-slate-800">White paper:</strong> Plain, unlined paper
+                  <strong className="text-tool-ink">White paper:</strong> Plain, unlined paper
                   without grids
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                 <span>
-                  <strong className="text-slate-800">Dark ink:</strong> Blue or black pen for strong
+                  <strong className="text-tool-ink">Dark ink:</strong> Blue or black pen for strong
                   contrast
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                 <span>
-                  <strong className="text-slate-800">Even lighting:</strong> Flat lighting without
+                  <strong className="text-tool-ink">Even lighting:</strong> Flat lighting without
                   shadows or glare
                 </span>
               </li>
             </ul>
           </div>
 
-          <div className="divide-y divide-[#16302C]/10 border-t border-[#16302C]/10 text-xs sm:text-sm">
+          <div className="divide-y divide-tool-ink/10 border-t border-tool-ink/10 text-xs sm:text-sm">
             <div className="flex items-baseline justify-between py-2">
-              <span className="text-slate-500">Output format</span>
-              <b className="font-semibold text-slate-700">PNG, transparent</b>
+              <span className="text-tool-muted">Output format</span>
+              <b className="font-semibold text-tool-ink">PNG, transparent</b>
             </div>
           </div>
         </div>
       ) : (
         <>
           {/* Specification Rows */}
-          <div className="divide-y divide-[#16302C]/10 border-t border-[#16302C]/10 text-sm">
+          <div className="divide-y divide-tool-ink/10 border-t border-tool-ink/10 text-sm">
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Background</span>
-              <b className="font-semibold text-emerald-700">Removed</b>
+              <span className="text-tool-muted">Background</span>
+              <b className="font-semibold text-success">Removed</b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Cropped and straightened</span>
-              <b className="font-semibold text-emerald-700">
+              <span className="text-tool-muted">Cropped and straightened</span>
+              <b className="font-semibold text-success">
                 {editedImage ? "Custom adjusted" : "Yes"}
               </b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Format</span>
-              <b className="font-semibold text-slate-800">
+              <span className="text-tool-muted">Format</span>
+              <b className="font-semibold text-tool-ink">
                 {imageDimensions
                   ? `PNG, ${imageDimensions.width} × ${imageDimensions.height} px`
                   : "PNG, transparent"}
@@ -387,8 +389,8 @@ export default function SnapAndSignTool({
           </div>
 
           {/* Note Card */}
-          {/* <div className="rounded-xl border border-[#DDD9CE]/80 bg-white/70 p-3.5 text-xs leading-relaxed text-slate-700 shadow-2xs sm:text-sm">
-            <strong className="font-bold text-amber-800">Check the form.</strong> Paper USCIS forms need
+          {/* <div className="rounded-xl border border-tool-line/80 bg-tool-card/70 p-3.5 text-xs leading-relaxed text-tool-ink shadow-2xs sm:text-sm">
+            <strong className="font-bold text-warning">Check the form.</strong> Paper USCIS forms need
             a signature in pen. Use this where a scanned or typed signature is accepted.
           </div> */}
         </>
@@ -401,7 +403,7 @@ export default function SnapAndSignTool({
             <button
               type="button"
               onClick={handleDownload}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16302C] px-5 py-3.5 text-sm font-bold text-white shadow transition-all hover:bg-[#0e1d1b] sm:text-base"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-tool-btn px-5 py-3.5 text-sm font-bold text-tool-btn-text shadow transition-all hover:bg-tool-btn-hover sm:text-base"
             >
               <Download className="h-4 w-4" />
               Download PNG
@@ -411,7 +413,7 @@ export default function SnapAndSignTool({
           <button
             type="button"
             disabled
-            className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-400 sm:text-base"
+            className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-tool-line px-5 py-3.5 text-sm font-bold text-tool-muted sm:text-base"
           >
             <Download className="h-4 w-4" />
             Download PNG
