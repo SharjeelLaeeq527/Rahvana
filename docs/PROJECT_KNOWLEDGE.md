@@ -1043,7 +1043,12 @@ into `user_profiles.profile_details`** so tools share one profile.
   carries `.tool-surface`, which adds `--tool-accent-ink` (accent safe for TEXT: accent-dark in
   light, a light mix in dark; use it instead of `var(--tool-accent-dark)` for text) and turns
   `--tool-accent-tint` into a dark wash in dark. `--tool-accent-dark` is unchanged in dark because
-  it is also a button / band background with white text. Toggle:
+  it is also a button / band background with white text. `.tool-surface` also adds
+  `--tool-accent-btn` (`bg-tool-accent-btn`, a solid accent button with white text: accent-dark in
+  light, the brighter accent in dark). A dialog portalled out of `ToolLayout` needs
+  `tool-surface` + the theme's accent variables on its content to use tool tokens (Case Status
+  history dialog). Dark-ready tools so far: DQ Status, Photo Booth, Snap & Sign, CSPA, Case
+  Status. Toggle:
   `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
   `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
   when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above

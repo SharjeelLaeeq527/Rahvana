@@ -175,9 +175,18 @@ Progress:
   text passes); brand text uses `text-brand-text`.
 - [ ] `UpgradeModal` (Phase 3 list) still has ~87 hardcoded colours; a dark route that opens it
   shows a light modal until it is converted.
-- [ ] Next on `ToolLayout`, smallest first: Snap & Sign, Interview Prep,
-  221(g) intake, CSPA, Case Status, Smart Form Filler library, Sponsorship. PDF Toolkit last
-  (its editor canvas stays light).
+- [x] Snap & Sign (`components/tools/SnapAndSignTool.tsx`, plus the info note in
+  `pdf-editor/signature/CropTool.tsx`), route `/signature-image-processing` dark-ready. The two
+  signature preview backgrounds (photo paper, transparency checkerboard) stay light on purpose:
+  they show dark ink. The crop editor panel is already a fixed dark surface in both themes.
+- [x] CSPA Age-Out Checker (`components/tools/CspaAgeCheckerTool.tsx`), route
+  `/cspa-age-checker` dark-ready. Its old scattered `dark:slate-*` pairs were replaced by tool
+  tokens; result statuses use `success` / `warning` / `danger`.
+- [x] USCIS Case Status (`app/(tools)/case-status/page.tsx`), route `/case-status` dark-ready.
+  Its history dialog renders in a portal, so `DialogContent` carries `tool-surface` plus the
+  `uscis` accent variables (`resolveToolTheme("uscis")`) to use the same tool tokens.
+- [ ] Next on `ToolLayout`, smallest first: Interview Prep, 221(g) intake, Smart Form Filler
+  library, Sponsorship. PDF Toolkit last (its editor canvas stays light).
 
 How to convert a tool on `ToolLayout`:
 - Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
@@ -186,6 +195,15 @@ How to convert a tool on `ToolLayout`:
   `text-[var(--tool-accent)] dark:text-tool-accent-ink` (or `text-tool-accent-ink` where the light
   colour was accent-dark). Never `text-[var(--tool-accent-dark)]` for new text.
 - Dark ink buttons (`bg-[#16302C] text-white`): `bg-tool-btn text-tool-btn-text hover:bg-tool-btn-hover`.
+- Solid accent-dark buttons (e.g. `bg-[#1B2B44] text-white`): `bg-tool-accent-btn text-white
+  hover:bg-tool-accent-btn/90` (accent-dark in light, the brighter accent in dark so the button
+  still shows on a dark card).
+- Status colours: `text-success` / `bg-success-soft` (also `warning`, `danger`); never
+  `emerald-*` / `amber-*` / `rose-*`.
+- A dialog or popover that portals out of `ToolLayout` loses `--tool-accent`: give its content
+  `tool-surface` and the theme's accent variables (`resolveToolTheme(key)`), or use the global
+  tokens (`text-strong`, `border-line`, `bg-primary`) as Photo Booth's history modal does.
+- Image / document previews that show dark ink (signature, scans) keep a light backdrop.
 
 - One tool per PR, starting with tools on `ToolLayout` (fix `ToolLayout` first).
 - Guides: fix the shared wizard shell first, then each guide's steps.

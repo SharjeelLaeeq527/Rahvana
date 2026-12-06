@@ -41,12 +41,18 @@ describe("isDarkReadyRoute", () => {
       "/profile",
       "/iv-tool",
       "/passport",
+      "/signature-image-processing",
+      "/cspa-age-checker",
+      "/case-status",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
     expect(isDarkReadyRoute("/settings")).toBe(true);
     expect(isDarkReadyRoute("/profile")).toBe(true);
     expect(isDarkReadyRoute("/iv-tool")).toBe(true);
+    expect(isDarkReadyRoute("/signature-image-processing")).toBe(true);
+    expect(isDarkReadyRoute("/cspa-age-checker")).toBe(true);
+    expect(isDarkReadyRoute("/case-status")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
   });
 });
