@@ -19,6 +19,9 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   // Phase 6: tools (one per PR)
   "/iv-tool",
   "/passport",
+  "/signature-image-processing",
+  "/cspa-age-checker",
+  "/case-status",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */
