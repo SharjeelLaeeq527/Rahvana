@@ -5022,11 +5022,10 @@
               "features": [
                 "Separate guided DS-260 draft per family member",
                 "Plain-language guidance for each section",
-                "Cross-form check against your I-130 baseline",
                 "Generate a PDF answer key for CEAC entry",
                 "Save each applicant's DS-260 confirmation page for medical and interview"
               ],
-              "button_label": "Launch DS-260 Autoform Filler",
+              "button_label": "Launch DS-260",
               "href": "/visa-forms/ds260/wizard",
               "note": "Opens in a new tab, return here when finished"
             },
@@ -5334,7 +5333,7 @@
                     {
                       "id": "parents-marriage",
                       "icon": "marriage",
-                      "title": "Parents' Marriage Certificate (Half-Sibling / Father Link)",
+                      "title": "Father's Marriage Certificates to Each Sibling's Mother",
                       "sub": "Required when siblings share only a father (half-siblings), showing father's marriages to each mother",
                       "tags": ["both", "govt"],
                       "external_href": "/guides/nikah-nama-guide",
@@ -5825,53 +5824,53 @@
         {
           "step_key": "step_2_5",
           "financial_requirements": {
-            "disclaimer": "Affidavit of Support thresholds are set by the annual HHS Poverty Guidelines and Form I-864 instructions. Figures below are the rule structure, not a specific year's dollar amounts.",
+            "disclaimer": "Affidavit of Support thresholds are set by the annual HHS Poverty Guidelines and Form I-864 instructions. Figures below summarize the legal rule structure rather than a single year's dollar table.",
             "minimum_income_percent": 125,
             "guidance": [
-              "For an IR-5 parent case, the sponsor generally must demonstrate income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
-              "The active-duty military 100% exception does not apply when sponsoring a parent.",
-              "Household size includes the sponsor, qualifying dependents, the parent beneficiary, certain previously sponsored immigrants, and any other persons required by Form I-864 instructions.",
-              "The petitioner must submit Form I-864 even if a joint sponsor is used.",
-              "Each additional joint sponsor submits a separate Form I-864."
+              "For an F-4 sibling case, the U.S. citizen sponsor must demonstrate household income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
+              "The 100% active-duty military exception applies only to petitions for a spouse or minor child; it does not apply to an F-4 sibling petition, and qualifying asset shortfalls use a 5x multiplier.",
+              "Household size counts the sponsor, qualifying dependents, the principal sibling beneficiary, every accompanying active spouse or unmarried child immigrating now, certain previously sponsored immigrants, and any household member whose income is included.",
+              "Derivatives marked as following to join later are excluded from household size until they apply to immigrate; if accompanying derivatives are included, Form I-864EZ cannot be used (file Form I-864).",
+              "The petitioner must submit a signed Form I-864 even when using a joint sponsor, and each joint sponsor submits a separate Form I-864."
             ],
-            "source_basis": "Form I-864 instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a."
+            "source_basis": "Form I-864 & I-864EZ instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a.2."
           },
           "step_number": 9,
           "step_name": "Affidavit of Support",
-          "step_short_description": "Determine and prepare sponsorship",
-          "step_description": "First determine the sponsorship setup using Rahvana's calculator, then the correct affidavit forms are generated for your case.",
+          "step_short_description": "Calculate income & prepare Form I-864",
+          "step_description": "Determine whether the U.S. citizen sibling meets the 125% HHS Poverty Guideline for the full household (including any accompanying spouse and children) using Rahvana's calculator, then prepare the required Form I-864 package.",
           "step_type": "tool",
-          "who": "Petitioner",
+          "who": "U.S. Citizen Petitioner (with Joint Sponsor / Household Member if needed)",
           "where": "Sponsorship Calculator",
-          "estimated_duration_days": 2,
+          "estimated_duration_days": 3,
           "is_required": true,
           "display_order": 9,
           "actions": [
-            "Check petitioner qualification",
-            "Evaluate joint sponsor need",
-            "Generate Form I-864 and any applicable I-864A or joint sponsor I-864 forms",
-            "Review supporting financials"
+            "Include the principal sibling and all accompanying active derivatives in household size",
+            "Check petitioner qualification against the 125% poverty guideline",
+            "Evaluate household member (I-864A) or joint sponsor (I-864) need if income falls short",
+            "Generate Form I-864 (not I-864EZ if derivatives accompany) and review supporting financials"
           ],
           "tool_data": {
             "id": "step_2_5",
             "type": "sponsorship_calculator",
             "title": "Complete Affidavit of Support",
-            "subtitle": "Determine and prepare the required sponsorship forms.",
+            "subtitle": "Calculate F-4 household income requirements and generate your I-864 forms.",
             "launch_module": {
               "label": "Affidavit Support Calculator",
               "title": "Determine your sponsorship setup first",
               "icon": "calculator",
               "features": [
-                "Check whether the petitioner qualifies alone",
-                "See if household member income is needed",
-                "See if joint sponsor support is needed",
-                "Generate Form I-864, I-864A, and joint sponsor forms required for the IR-5 case"
+                "Count the principal sibling plus all accompanying spouse and children",
+                "Check whether the petitioner qualifies alone at 125% FPL",
+                "See if household member (I-864A) or joint sponsor (I-864) support is needed",
+                "Generate Form I-864, I-864A, and joint sponsor forms required for your F-4 case"
               ],
               "buttonText": "Start Sponsorship Calculator"
             },
             "guide_card": {
-              "title": "Step-by-Step Affidavit of Support Guide",
-              "subtitle": "Walk through paying sponsorship fees, submitting financial documents, and uploading supporting evidence to CEAC."
+              "title": "Step-by-Step F-4 Affidavit of Support Guide",
+              "subtitle": "Walk through the $120 AOS fee, Form I-864 household sizing for siblings and derivatives, and CEAC financial uploads."
             },
             "tutorial_steps": [
               {
@@ -5885,7 +5884,7 @@
                 "ss_desc": "$120 required payment",
                 "ss_highlight": null,
                 "caption": "AOS fee is separate from the Immigrant Visa fee, both must be paid before document submission.",
-                "note": null,
+                "note": "In an F-4 sibling case, a single $120 AOS fee covers the principal sibling and accompanying derivatives processed under the same NVC case.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step5/01-pay-aos-fees.png"
@@ -5912,7 +5911,7 @@
                 "label": "Step 3 of 8, Start AOS and financial document submission",
                 "heading": "Begin the Affidavit of Support document submission",
                 "screenTitle": "Begin the Affidavit of Support document submission",
-                "instruction": "Once the AOS fee is paid, navigate to the Affidavit of Support section in CEAC. This is where you will upload the completed I-864 or I-864EZ form and all supporting financial documents for the petitioner and any joint sponsors or household members.",
+                "instruction": "Once the AOS fee is paid, navigate to the Affidavit of Support section in CEAC. This is where you will upload the completed Form I-864 (Form I-864EZ cannot be used if derivatives are accompanying) and supporting financial documents for the petitioner and any joint sponsors or household members.",
                 "url": "ceac.state.gov",
                 "ss_label": "AOS Submission",
                 "ss_headline": "Start Financial Documents",
@@ -6011,7 +6010,21 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific decisions."
+            "citations": [
+              {
+                "label": "INA 213A (Requirements for Sponsor's Affidavit of Support)",
+                "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1183a&num=0&edition=prelim"
+              },
+              {
+                "label": "8 CFR 213a.2 (Use of Affidavit of Support & Household Size)",
+                "url": "https://www.ecfr.gov/current/title-8/section-213a.2"
+              },
+              {
+                "label": "USCIS Form I-864P HHS Poverty Guidelines",
+                "url": "https://www.uscis.gov/i-864p"
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific sponsorship decisions."
           },
           "url": "/affidavit-support/i-864",
           "relevantTools": [
@@ -6025,30 +6038,33 @@
               "href": "/signature-image-processing",
               "type": "tool"
             }
-          ]
+          ],
+          "applicant_scope": "case",
+          "dependencies": ["step_2_4"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_6",
           "step_number": 10,
           "step_name": "Gather Financial Support Documents",
           "step_short_description": "Build financial evidence checklist",
-          "step_description": "Based on your sponsorship structure, Rahvana builds a personalized financial evidence checklist for each person involved.",
+          "step_description": "Based on your F-4 sponsorship setup, prepare the financial evidence checklist for the U.S. citizen petitioner and any household member or joint sponsor covering the sibling and accompanying derivatives.",
           "step_type": "tool",
-          "who": "Petitioner or joint sponsor",
+          "who": "U.S. Citizen Petitioner (with Household Member / Joint Sponsor if used)",
           "where": "Rahvana Checklist",
           "estimated_duration_days": 4,
           "is_required": true,
           "display_order": 10,
           "actions": [
-            "Review Petitioner financials",
-            "Review Joint Sponsor documents",
-            "Verify household member income",
-            "Organize for CEAC upload"
+            "Gather petitioner's Form I-864, most recent IRS tax transcript, W-2s, status, and domicile proof",
+            "Include any joint sponsor's separate Form I-864 and financial evidence if income falls short",
+            "Gather Form I-864A, relationship/residence proof, and tax records for any household member",
+            "Verify all pages and signatures, then organize files under 4 MB for CEAC upload"
           ],
           "tool_data": {
             "id": "step_2_6",
             "type": "financial_checklist",
-            "title": "Document Checklist: Financial Support",
+            "title": "F-4 Financial Support Document Checklist",
             "groups": [
               {
                 "id": "required",
@@ -6090,7 +6106,7 @@
                 "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": ["Joint Sponsor 1"],
-                "forms": "I-864 (Ã—2)",
+                "forms": "I-864 (x2)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
@@ -6110,7 +6126,7 @@
                   "id": "i864-${sp}",
                   "icon": "file-text",
                   "title": "Form I-864, ${sp}",
-                  "sub": "Completed Affidavit of Support for the IR-5 parent beneficiary",
+                  "sub": "Completed Affidavit of Support for the principal sibling and any accompanying derivatives",
                   "tags": [
                     {
                       "cls": "${tagClass}",
@@ -6133,8 +6149,8 @@
                         "body": "Ensure the household size on Part 5 matches the tax return information or is correctly adjusted. The sponsor's current individual annual income (Part 6) must align with the supporting employment letters, W-2s, and pay stubs. If the petitioner's income is $0, they must still file Form I-864 showing $0 income, and a joint sponsor will file a separate I-864."
                       },
                       {
-                        "title": "IR-5 specific rules",
-                        "body": "Form I-864EZ should NOT be used for an IR-5 parent visa case if there are multiple sponsors, joint sponsors, or if the petitioner is combining income. Stick to the standard Form I-864 to avoid administrative processing delays."
+                        "title": "F-4 specific rules",
+                        "body": "Form I-864EZ cannot be used if the principal sibling is accompanied by derivative family members (spouse or unmarried children) immigrating now or within 6 months, or if joint sponsors or household members are used. File the standard Form I-864."
                       }
                     ]
                   }
@@ -6188,7 +6204,7 @@
                     }
                   ],
                   "guide": {
-                    "intro": "The IR-5 petitioner must be a U.S. citizen. A joint sponsor may be a U.S. citizen, U.S. national, or lawful permanent resident, as permitted by the current Form I-864 rules.",
+                    "intro": "The F-4 petitioner must be a U.S. citizen aged 21 or older. Any joint sponsor must be at least 18, domiciled in the U.S., and a U.S. citizen, U.S. national, or lawful permanent resident.",
                     "sections": [
                       {
                         "title": "Accepted Citizenship Evidence",
@@ -6225,7 +6241,7 @@
                       },
                       {
                         "title": "Petitioners Residing in Pakistan",
-                        "body": "If the U.S. citizen petitioner is currently living in Pakistan, they must provide strong documentary evidence that they have taken concrete steps to re-establish U.S. domicile before or at the same time the parent enters the U.S. Acceptable evidence includes: <ul><li>A U.S. residential lease agreement or proof of U.S. home ownership.</li><li>A signed employment contract or job offer in the U.S.</li><li>Documentation showing U.S. bank accounts, voter registration, and active driver's license.</li><li>Proof of enrolling children in U.S. schools.</li></ul>"
+                        "body": "If the U.S. citizen petitioner is currently living in Pakistan, they must provide strong documentary evidence that they have taken concrete steps to re-establish U.S. domicile before or at the same time the principal sibling and accompanying family members enter the U.S. Acceptable evidence includes: <ul><li>A U.S. residential lease agreement or proof of U.S. home ownership.</li><li>A signed employment contract or job offer in the U.S.</li><li>Documentation showing U.S. bank accounts, voter registration, and active driver's license.</li><li>Proof of enrolling children in U.S. schools.</li></ul>"
                       }
                     ]
                   }
@@ -6348,15 +6364,15 @@
                     }
                   ],
                   "guide": {
-                    "intro": "Qualifying assets may be used when income alone is insufficient. For an IR-5 parent case, the net value of qualifying assets generally must equal at least five times the income shortfall.",
+                    "intro": "Qualifying assets may be used when income alone is insufficient. For an F-4 sibling case, the net value of qualifying assets generally must equal at least five times the income shortfall.",
                     "sections": [
                       {
                         "title": "Asset Valuation Requirements",
                         "body": "Provide proof of ownership, current valuation, and evidence that the asset can be converted to cash within 12 months. For real estate, submit the deed, a professional appraisal, and a mortgage statement showing current equity. For bank accounts, submit 12 months of consecutive monthly statements."
                       },
                       {
-                        "title": "Five-Times Rule for Parents",
-                        "body": "For immediate relative categories (which includes the parent of a U.S. citizen), the total net value of assets must equal at least 5 times the difference between the sponsor's income and the 125% poverty guideline line."
+                        "title": "Five-Times Rule for Siblings (Family Preference)",
+                        "body": "For family-preference categories such as F-4 sibling petitions, the net value of qualifying assets must equal at least 5 times the difference between counted household income and the 125% HHS Poverty Guideline."
                       }
                     ]
                   }
@@ -6427,7 +6443,7 @@
                     "sections": [
                       {
                         "title": "Form I-864A Contract",
-                        "body": "Form I-864A is a legally binding contract between the sponsor and the household member. The household member agrees to be jointly and severally liable for the financial support of the parent beneficiary. Ensure all pages are submitted and signed in ink."
+                        "body": "Form I-864A is a legally binding contract between the sponsor and the household member. The household member agrees to be jointly and severally liable for the financial support of the sponsored sibling and accompanying family members. Ensure all pages are submitted and signed in ink."
                       }
                     ]
                   }
@@ -6477,7 +6493,7 @@
                     "sections": [
                       {
                         "title": "Verifying Continuing Income",
-                        "body": "Provide current pay stubs and employment letters for the household member. The income must be from a lawful source and expected to continue after the parent immigrates."
+                        "body": "Provide current pay stubs and employment letters for the household member. The income must be from a lawful source and expected to continue after the sibling and accompanying family members immigrate."
                       }
                     ]
                   }
@@ -6573,25 +6589,40 @@
                   }
                 }
               ]
-            }
-          }
+            },
+            "citations": [
+              {
+                "label": "8 CFR 213a.2 (Affidavit of Support Evidence)",
+                "url": "https://www.ecfr.gov/current/title-8/section-213a.2"
+              },
+              {
+                "label": "DOS I-864 & Financial Documents Guidance",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/i-864-affidavit-faqs.html"
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Always confirm current Form I-864 instructions and CEAC financial upload requirements before submitting."
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_5"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_7",
           "joint_sponsor_requirements": {
-            "disclaimer": "A joint sponsor is only needed when the petitioner cannot meet the income requirement alone. Advisory guidance, confirm against the current Form I-864/I-864A instructions.",
+            "disclaimer": "A joint sponsor or household member is only needed when the petitioner cannot meet the 125% income requirement alone for the sibling and accompanying family. Advisory guidance only; confirm against the current Form I-864/I-864A instructions.",
             "guidance": [
               "A joint sponsor must be a U.S. citizen or LPR, at least 18, and domiciled in the United States.",
-              "The joint sponsor must independently satisfy the applicable 125% requirement for the joint sponsor's household size, including the IR-5 parent beneficiary and all other persons required by Form I-864 instructions. The petitioner's income is not combined with the joint sponsor's income.",
-              "A household member who is not the sponsor uses Form I-864A to contribute their income.",
-              "The joint sponsor submits their own federal tax returns and proof of status."
+              "The joint sponsor must independently satisfy the 125% HHS Poverty Guideline requirement for the joint sponsor's household size, including the principal F-4 sibling and all accompanying derivatives (spouse and unmarried eligible children) covered by that Form I-864. The petitioner's income is not combined with the joint sponsor's income.",
+              "If accompanying derivatives are included, one joint sponsor typically sponsors the entire family; under Form I-864 rules, a case may have at most two joint sponsors total when splitting accompanying family members.",
+              "A qualifying household member living with the petitioner (or claimed as a dependent) uses Form I-864A to combine their income with the petitioner's Form I-864.",
+              "Each joint sponsor submits their own signed Form I-864, federal tax returns/IRS transcripts, and proof of U.S. citizenship or LPR status and U.S. domicile."
             ],
             "source_basis": "Form I-864 / I-864A instructions; INA 213A, 8 CFR 213a.2."
           },
           "step_number": 11,
           "step_name": "Add Household Member or Joint Sponsor",
           "step_short_description": "Add participants in CEAC",
-          "step_description": "If the petitioner cannot qualify using their own income and qualifying assets, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
+          "step_description": "If the petitioner cannot qualify using their own income and qualifying assets for the principal sibling and accompanying derivatives, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
           "step_type": "tool",
           "who": "Petitioner or financial sponsor",
           "where": "CEAC Portal / Rahvana",
@@ -6673,7 +6704,7 @@
                   "label": "Step 4 of 6, Add household member",
                   "heading": "Add a household member to your sponsorship",
                   "screenTitle": "Add a household member to your sponsorship",
-                  "instruction": "Add an eligible household member only when their income or assets will be combined with the petitioner's sponsorship. The household member must qualify under Form I-864A rules and sign Form I-864A, making the income or assets available to support the parent beneficiary.",
+                  "instruction": "Add an eligible household member only when their income or assets will be combined with the petitioner's sponsorship. The household member must qualify under Form I-864A rules and sign Form I-864A, making their income or assets available to support the principal sibling and all accompanying derivatives.",
                   "url": "ceac.state.gov",
                   "ss_label": "Add Member",
                   "ss_headline": "Household Member Addition",
@@ -6726,7 +6757,7 @@
                   "label": "Step 4 of 6, Click on joint sponsor option",
                   "heading": "Select the joint sponsor option in CEAC",
                   "screenTitle": "Select the joint sponsor option in CEAC",
-                  "instruction": "Select the joint sponsor option when an eligible person will independently meet the sponsorship requirement. The petitioner must still submit their own Form I-864, and the joint sponsor submits a separate Form I-864 with separate supporting evidence.",
+                  "instruction": "Select the joint sponsor option when an eligible U.S. citizen or LPR will independently meet the 125% requirement for their household plus the principal sibling and accompanying derivatives they sponsor. The petitioner must still submit their own Form I-864, and the joint sponsor submits a separate Form I-864 with separate supporting evidence.",
                   "url": "ceac.state.gov",
                   "ss_label": "Joint Sponsor",
                   "ss_headline": "Add Joint Sponsor",
@@ -6775,7 +6806,7 @@
                 }
               ]
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Relationship-proof requirements may vary, confirm with your attorney or NVC guidance."
+            "disclaimer": "Rahvana provides structured guidance only and not legal advice. Household-member relationship proof and Form I-864 / I-864A eligibility depend on your family facts; confirm with NVC guidance."
           },
           "citations": [
             {
@@ -6786,16 +6817,19 @@
               "text": "USCIS Affidavit of Support Guidance",
               "link": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/affidavit-of-support"
             }
-          ]
+          ],
+          "applicant_scope": "case",
+          "dependencies": ["step_2_6"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_8",
           "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
-          "step_description": "Your final quality check before sending documents to NVC. Verify every file, every person assignment, and every document type before submitting.",
+          "step_description": "Your final quality check before sending documents to NVC. Confirm every accompanying applicant's IV fee and DS-260, verify every file is assigned to the right family member or sponsor, and submit both CEAC tabs.",
           "step_type": "tool",
-          "who": "Petitioner and parent beneficiary",
+          "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
@@ -6829,18 +6863,29 @@
               "heading": "Review every file before sending to NVC",
               "icon": "check",
               "features": [
-                "Verify every document is assigned to the correct parent beneficiary or financial sponsor",
-                "Confirm the petitioner's birth certificate is uploaded in the required IR-5 relationship slot",
-                "Check readability, completeness, and required translation pairing",
-                "Confirm all AOS and Civil Documents items are uploaded",
-                "Press Submit Documents in both CEAC document tabs",
-                "Verify that each submitted item shows the correct CEAC status"
+                "Confirm every accompanying applicant's $325 IV fee and Form DS-260 are Paid and Submitted",
+                "Verify every civil file is assigned to the right person (principal sibling or accompanying derivative)",
+                "Confirm the petitioner's and principal sibling's birth certificates (and parents' marriage/half-sibling proof if applicable) are uploaded",
+                "Verify Form I-864 (plus any I-864A or joint sponsor I-864) and IRS tax evidence cover all accompanying applicants",
+                "Check readability, complete uncropped scans, and certified English translation pairing",
+                "Press Submit Documents in both the AOS and Civil Documents tabs and confirm status changes from Uploaded to Submitted"
               ],
               "button_label": "Start Submission Guide"
             },
-            "correctionsNote": "Before you submit: even a single corrected document returns your case to NVC's full review queue â€” the clock effectively resets. Take the time to get each file right before submitting.",
-            "disclaimer": "Rahvana provides structured guidance only. Always confirm submission status directly in CEAC after submitting."
-          }
+            "correctionsNote": "Before you submit: even a single corrected or rejected document returns your entire family case to NVC's review queue -- the clock effectively resets. Double-check every accompanying applicant's files before submitting.",
+            "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
+            "checklist_items": [
+              "All accompanying applicants' $325 IV fees ($120 AOS case fee) show Paid",
+              "Every accompanying applicant's Form DS-260 is Submitted (with confirmation numbers saved)",
+              "All required files uploaded and assigned to the right family member or sponsor",
+              "Certified English translations paired in the same file/slot with non-English originals",
+              "Form I-864 and tax evidence reflect the full accompanying family size",
+              "Both CEAC AOS and Civil Documents tabs clicked Submit Documents (not left in Uploaded)"
+            ]
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_6"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_9",
@@ -6861,11 +6906,11 @@
           ],
           "tool_data": {
             "eyebrow": {
-              "chapter": "Chapter 2 Â· NVC / CEAC Processing",
-              "step": "Step 9, Awaiting NVC Document Review"
+              "chapter": "Chapter 2 - NVC / CEAC Processing",
+              "step": "Step 13, Awaiting NVC Document Review"
             },
             "title": "Awaiting NVC Document Review",
-            "description": "The required documents have been submitted. NVC is reviewing the DS-260, Affidavit of Support package, financial evidence, civil documents, and IR-5 relationship records for completeness before determining whether the case is documentarily complete.",
+            "description": "The required documents have been submitted. NVC is reviewing every accompanying applicant's Form DS-260, the Form I-864 Affidavit of Support package, financial evidence, civil documents, and F-4 sibling relationship records before determining whether the entire family case is documentarily qualified (DQ).",
             "chips": [
               {
                 "label": "NVC Review",
@@ -6886,7 +6931,7 @@
               "grid": [
                 {
                   "label": "Documents submitted",
-                  "value": "âœ“ Confirmed"
+                  "value": "Confirmed"
                 },
                 {
                   "label": "Current stage",
@@ -6894,27 +6939,27 @@
                 },
                 {
                   "label": "Next event",
-                  "value": "NVC acceptance or correction request"
+                  "value": "DQ notice or FE checklist message"
                 }
               ]
             },
             "reviewItems": {
               "title": "What NVC is reviewing",
               "items": [
-                "DS-260, immigrant visa application accuracy and completeness",
-                "Civil documents, parent's passport, parent's birth certificate, required police certificates, petitioner's birth certificate, and applicable parent-relationship or civil-status records",
-                "Financial forms, Affidavit of Support and supporting evidence",
-                "Translation pairing and document legibility across all files",
-                "Overall package consistency with DS-260 answers and other filings"
+                "Form DS-260 accuracy and completeness for the principal sibling and all accompanying derivatives",
+                "Civil documents for every accompanying applicant: valid passports, birth certificates/NADRA CRCs, police certificates (age 16+), spouse marriage certificate (if applicable), plus F-4 sibling proof (petitioner's and principal sibling's birth certificates and parents' marriage/half- or step-sibling records)",
+                "Financial forms: petitioner's Form I-864 (plus any Form I-864A or joint sponsor Form I-864), IRS transcripts, W-2s, and U.S. domicile evidence sized for the full accompanying family",
+                "Certified English translation pairing and scan legibility across all uploaded slots",
+                "Cross-form consistency between I-130 facts, names, dates of birth, and every family member's DS-260"
               ]
             },
             "whileYouWait": {
               "title": "While you wait",
               "items": [
-                "Monitor the email address registered with CEAC",
-                "Check CEAC messages periodically for any NVC correspondence",
-                "Keep organized copies of everything you uploaded",
-                "Avoid re-uploading documents unless NVC specifically requests it"
+                "Monitor the email address registered with CEAC for both petitioner and principal sibling",
+                "Check CEAC messages per applicant -- NVC can reject one derivative's civil document while accepting everyone else's",
+                "Keep organized copies of everything submitted in both AOS and Civil Documents tabs",
+                "Keep passports valid and watch INA 203(g) / CSPA messages; avoid re-uploading files unless NVC specifically asks"
               ]
             },
             "timeline": {
@@ -6945,49 +6990,57 @@
             "correctionsAlert": {
               "title": "If NVC requests corrections or additional documents",
               "items": [
-                "Read the checklist notice carefully, NVC will specify exactly what is missing or incorrect",
-                "Replace only the specific document(s) flagged, do not re-upload your entire package",
-                "Upload the corrected file under the same person and document type slot",
-                "Resubmit promptly, delay in responding extends the overall timeline"
+                "Read the FE (Further Evidence) message carefully to see which specific applicant or sponsor slot NVC flagged",
+                "Replace only the specific document(s) flagged; do not re-upload accepted documents for other family members",
+                "Upload the corrected file under the exact same person and document type slot",
+                "Resubmit promptly and click Submit Documents again so NVC places the correction in the review queue"
               ]
             },
-            "correctionsNote": "Note: Even a single corrected or replaced document returns your case to NVC's full review queue â€” the clock effectively resets. It's worth taking the time to get each correction right before resubmitting.",
+            "correctionsNote": "Note: Even a single corrected or replaced document returns your family case to NVC's review queue -- the clock effectively resets. Take the time to get each correction right before resubmitting.",
             "disclaimer": "Rahvana provides structured guidance only. NVC review timelines vary. Monitor your registered email and CEAC messages directly.",
             "id": "step_2_9",
             "type": "awaiting_review"
-          }
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_8"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_10",
           "step_number": 14,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
-          "step_description": "Your case has been documentarily qualified, NVC has accepted your package. Record your DQ date to activate scheduling tracking and sync your dashboard.",
+          "step_description": "Your case is documentarily qualified (DQ) once NVC accepts the package for the principal sibling and all accompanying derivatives. Record your DQ date to activate tracking; note that F-4 interview scheduling still depends on your Final Action Date being current.",
           "step_type": "tool",
-          "who": "Petitioner and parent beneficiary",
+          "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "Email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 14,
           "actions": [
-            "Receive DQ confirmation email",
-            "Review the NVC documentary-completion email and verify that no document corrections remain in CEAC",
-            "Note DQ date",
-            "Begin interview preparation"
+            "Receive DQ confirmation email from NVC",
+            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show Accepted with no open FE requests",
+            "Record your DQ date below",
+            "Monitor the F-4 Final Action Date and prepare for interview"
           ],
           "tool_data": {
             "id": "step_2_10",
             "type": "dq_recording",
             "title": "Record Documentary Qualification",
-            "disclaimer": "IR-5 is an immediate-relative category and is not governed by a Visa Bulletin priority-date cutoff. Interview timing depends on documentary completion, NVC processing, and appointment capacity at the designated U.S. embassy or consulate. Rahvana tracking is informational only."
-          }
+            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. Interview scheduling depends on BOTH Documentary Qualification (all accompanying applicants accepted) AND a current F-4 Final Action Date, plus U.S. embassy capacity. Rahvana tracking is informational only.",
+            "subtitle": "Confirm all accompanying applicants show Accepted/DQ status in CEAC, then record your DQ date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
+            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents -- your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_9"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_11",
           "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
-          "step_description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
+          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only when BOTH your DQ date is reached AND your Priority Date is current under Chart A (Final Action Dates).",
           "step_type": "tool",
           "who": "NVC / U.S. Embassy Islamabad",
           "where": "NVC scheduling queue",
@@ -6995,14 +7048,14 @@
           "is_required": true,
           "display_order": 15,
           "actions": [
-            "Monitor email for interview letter",
-            "Ensure passport stays valid",
-            "Keep civil documents organized",
-            "Review interview preparation checklist"
+            "Confirm your F-4 Priority Date is current on Chart A (Final Action Dates)",
+            "Track U.S. Embassy Islamabad Family-Sponsored Preference scheduling month",
+            "Ensure every accompanying family member's passport remains valid",
+            "Watch email/CEAC for the Interview Letter listing all accompanying applicants"
           ],
           "tool_data": {
             "title": "Waiting for Interview Scheduling",
-            "description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
+            "description": "Your F-4 family case is documentarily qualified (DQ). Interview scheduling requires both a current F-4 Final Action Date (Chart A) on the monthly Visa Bulletin and an available Family-Sponsored Preference appointment at your post.",
             "chips": [
               {
                 "label": "DQ Received",
@@ -7024,15 +7077,15 @@
               "Islamabad": {
                 "official": "Check the Department of State IV Scheduling Status Tool",
                 "trend": "Updated monthly",
-                "detail": "IR-5 is an Immediate Relative immigrant visa category. Select 'Immediate Relative' and 'Islamabad' in the official IV Scheduling Status Tool to view the current scheduling status. Interview timing depends on documentary completion, NVC processing, and appointment capacity provided by U.S. Embassy Islamabad."
+                "detail": "F-4 is a Family-Sponsored Preference immigrant visa category. Select 'Family-Sponsored Preference' and 'Islamabad' in the official IV Scheduling Status Tool to view current post scheduling progress. In addition to post DQ capacity, your F-4 Priority Date must be current under Chart A (Final Action Dates) before NVC issues your interview letter."
               }
             },
             "whileYouWait": [
-              "Watch your registered email for the interview letter",
-              "Ensure your passport stays valid beyond the expected interview window",
-              "Keep civil documents organized and ready for quick access",
-              "Begin reviewing the interview preparation checklist (next chapter)",
-              "Check back on Rahvana dashboard for any scheduling movement updates"
+              "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
+              "Ensure passports for the principal sibling and all accompanying derivatives remain valid beyond the expected travel window",
+              "Verify CSPA sought-to-acquire requirements were satisfied within 1 year of Chart A visa availability for any aging-out children",
+              "Keep all civil originals organized (wait until Chapter 3 / after the Interview Letter arrives before taking fresh PCCs and medical exams)",
+              "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
             "milestones": [
               {
@@ -7065,40 +7118,44 @@
               }
             ],
             "howItWorks": [
-              "NVC can schedule the IR-5 interview only after the case is documentarily complete.",
-              "U.S. Embassy Islamabad provides NVC with available immigrant visa appointment dates.",
-              "NVC generally fills available appointments in case-completion order, subject to operational priorities and post capacity.",
-              "IR-5 is an immediate-relative category and does not wait for a Visa Bulletin priority-date cutoff.",
-              "Use the Department of State IV Scheduling Status Tool and official NVC communications for current scheduling information.",
-              "When an appointment is scheduled, NVC sends the appointment notice to the registered email addresses."
+              "NVC can schedule an F-4 interview only after all accompanying applicants are documentarily qualified (DQ) AND the F-4 Final Action Date (Chart A) is current.",
+              "U.S. Embassy Islamabad provides NVC with monthly appointment capacity for Family-Sponsored Preference visas.",
+              "Once a case's Priority Date is current on Chart A, NVC generally assigns open Family-Sponsored Preference appointments in DQ-date order.",
+              "Check both the monthly Visa Bulletin (F4, Chart A) and the State Department IV Scheduling Status Tool ('Family-Sponsored Preference', 'Islamabad').",
+              "If any child is approaching age 21, verify CSPA protection and keep every accompanying applicant's passport and NADRA civil records valid.",
+              "When an appointment is set, NVC emails the Interview Letter listing the principal sibling and accompanying derivatives scheduled together."
             ],
-            "disclaimer": "Official scheduling status is sourced from the U.S. State Department. Rahvana estimates are trend projections only and carry no guarantee of accuracy. Always verify at travel.state.gov.",
+            "disclaimer": "Official scheduling status is sourced from the U.S. State Department. F-4 interviews also depend on monthly Visa Bulletin Chart A Final Action Date cutoffs. Always verify at travel.state.gov.",
             "id": "step_2_11",
-            "type": "interview_scheduling"
-          }
+            "type": "interview_scheduling",
+            "ivCategory": "family-sponsored"
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_10"],
+          "visible_when": {}
         },
         {
           "step_key": "step_2_12",
           "step_number": 16,
           "step_name": "Interview Appointment Received",
           "step_short_description": "Interview appointment received",
-          "step_description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
+          "step_description": "Your consular interview has been scheduled. Verify which family members appear on the NVC Interview Letter, record your appointment details, and unlock Chapter 3 (Medical + Interview).",
           "step_type": "tool",
-          "who": "Parent beneficiary",
+          "who": "Principal sibling and accompanying derivatives",
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 16,
           "actions": [
-            "Receive interview appointment",
-            "Note date and time",
-            "Schedule the medical examination promptly with an embassy-approved panel physician",
-            "Gather original documents",
-            "Make travel arrangements if needed"
+            "Receive NVC Interview Letter and verify all accompanying applicants listed",
+            "Note interview date, time, and U.S. Embassy Islamabad location",
+            "Schedule medical examinations promptly for each interviewing applicant with an approved panel physician",
+            "Gather original civil and F-4 relationship documents",
+            "Contact NVC/embassy immediately if an accompanying derivative was omitted or is following to join"
           ],
           "tool_data": {
             "title": "Interview Appointment Received",
-            "description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
+            "description": "Your consular interview has been scheduled. Confirm that the principal sibling and every accompanying derivative appear on the Interview Letter, then record your appointment details to unlock Chapter 3.",
             "chips": [
               {
                 "label": "Major Milestone",
@@ -7139,7 +7196,7 @@
               "button": "Save Appointment & Unlock Preparation"
             },
             "savedView": {
-              "title": "âœ“ Interview Appointment Saved",
+              "title": "Interview Appointment Saved",
               "button": "Edit"
             },
             "dashboardUpdate": {
@@ -7158,7 +7215,7 @@
                 {
                   "num": "2",
                   "label": "Original Documents",
-                  "sub": "Gather the parent's original or certified civil records, the petitioner's original or certified birth certificate, and all other interview documents required for the IR-5 case"
+                  "sub": "Gather original or certified civil records for every interviewing applicant, the petitioner's original or certified birth certificate, and all required F-4 relationship and financial documents"
                 },
                 {
                   "num": "3",
@@ -7175,7 +7232,10 @@
             "disclaimer": "Rahvana provides structured guidance only. Always confirm interview details directly from your appointment letter. Contact the embassy or NVC for any discrepancies.",
             "id": "step_2_12",
             "type": "appointment_received"
-          }
+          },
+          "applicant_scope": "case",
+          "dependencies": ["step_2_11"],
+          "visible_when": {}
         }
       ]
     },
