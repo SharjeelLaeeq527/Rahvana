@@ -866,6 +866,10 @@ There are **two distinct reminder engines** (do not conflate):
 - `lib/notifications/UnifiedReminderEngine.ts` — schedules reminders on step completion
   (`scheduleForStep`) and metadata change (`scheduleForMetadata`), driven by
   `reminderRegistry.ts` (`REMINDER_REGISTRY`, `getRemindersForStep`, `getCeacGroups`, ...).
+  Triggers and suppressions are mostly metadata keys (`submissionDate`, `receiptNum`, `approvalDate`,
+  `nvcCaseNum`, ...) set by the StepViews' `milestoneMetaMap`, so a category whose step keys differ
+  must get the right map (engine StepView: IR-2 and F-4 share one). `suppressWhen` can be
+  `{ type: "any", conditions: [...] }`.
 - `lib/reminders/ReminderEngine.ts` — auto-generates in-app reminders (IR-1/CR-1/IR-5)
   derived from case-strength `computeDocumentStage`/`alert-gating` via
   `generateReminders(journeyId)`.

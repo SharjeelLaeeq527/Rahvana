@@ -35,6 +35,7 @@ export type SuppressCondition =
   | { type: "metadata_key_exists"; metadataKey: string } // stop when metadata key is set
   | { type: "metadata_key_value"; metadataKey: string; value: string } // stop when key = value
   | { type: "ceac_status_beyond"; groups: string[] } // stop when CEAC advances
+  | { type: "any"; conditions: SuppressCondition[] } // stop when ANY of these holds
   | { type: "never" }; // never auto-cancel
 
 /** What event starts this reminder chain */
@@ -167,14 +168,23 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
     kind: "WAITING",
     origin: "journey",
     trigger: { type: "metadata_key_exists", metadataKey: "receiptNum" },
-    // Suppress when NVC Case Number exists = USCIS approved + NVC phase started
-    suppressWhen: { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+    // Stop once the I-130 is approved (approvalDate, set by the approval step) or the NVC phase
+    // has started (nvcCaseNum). Approval matters for F-4: NVC only opens the case when the
+    // priority date is near current, often 10+ years later, so waiting for nvcCaseNum alone sent
+    // this every month for years after approval.
+    suppressWhen: {
+      type: "any",
+      conditions: [
+        { type: "metadata_key_exists", metadataKey: "approvalDate" },
+        { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+      ],
+    },
     delayDays: 30,
     recurring: { intervalDays: 30 },
     priority: "normal",
     channels: ["push"],
     title: "Check your USCIS case status",
-    body: "Log into your USCIS online account and check your I-130 case status. Cases typically take 6-24 months. Update your journey when you receive a Notice of Approval.",
+    body: "Log into your USCIS online account and check your I-130 case status. Processing time depends on the category; sibling petitions can take years. Update your journey when you receive a Notice of Approval.",
     actionLabel: "Open USCIS Portal",
     actionUrl: "https://my.uscis.gov/", // External URL — always the same
   },

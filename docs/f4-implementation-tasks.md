@@ -453,6 +453,12 @@ applicantId` (`visa_forms_draft.journey_key` is free text, so no migration); ben
       certificates, the I-130, and each DS-260; parents' names must match on both siblings'
       documents.
 - [ ] `lib/questionnaire/f4-questionnaire.ts` + register in `lib/questionnaire/index.ts`.
+- [x] **Reminders, Chapter 1 (Dec 2026):** engine StepView treats F-4 as the no-I-130A layout with
+      IR-2's milestone map (it used IR-1's keys, so the USCIS-account card, file pre-check,
+      pre-submission snapshot and `submissionDate` / `uscisAccountCreated` fired on the wrong steps);
+      `c1_case_status_check` stops at I-130 approval OR the NVC number (new `any` suppress condition),
+      all categories, and no longer says "6-24 months"; `ReminderEngine` has an `f-4` document
+      config; fixed "[object Object]" in the missing-documents reminder body (all categories).
 - [ ] Reminders (`lib/notifications/reminderRegistry.ts`, `lib/reminders/ReminderEngine.ts`):
       monthly priority-date check; 203(g) one-year window; per-child CSPA age watch; passport
       expiry per applicant during the wait; police certificate and medical validity; tax-year
