@@ -352,6 +352,12 @@ U.S. citizen petitioner (the account)
 
 ## 7. Entitlements, pricing and Stripe
 
+- [ ] **No F-4 journey row (and so no My Journeys card) until F-4 can be bought.**
+      `journeys/initialize` creates rows only for paid journeys; a free visit gets an in-memory
+      journey and an empty free row is deleted. To test on staging before checkout works, insert a
+      paid row by hand in the Supabase SQL editor (`journey_type 'f4'`, `subscription_tier
+      'premium'`), then open `/visa-category/f4-journey` once to seed the steps.
+
 > Blocked on the pricing decision (section 0). The Stripe and pricing bug fixes below can be done
 > right away.
 
@@ -411,6 +417,15 @@ applicantId` (`visa_forms_draft.journey_key` is free text, so no migration); ben
 - [ ] No new USCIS form is needed for F-4 (I-130, DS-260, I-864, I-864A already exist).
 
 ## 10. Case strength, evidence, reminders, tools, guides, services
+
+- [x] **Sponsorship calculator (Dec 2026)**, rules moved to `lib/tools/sponsorship/affidavitOfSupport.ts`:
+      the applicant's spouse can be counted again for non-IR-1 cases; "Brother or sister (F-4)"
+      relationship + F-4 auto-detect; I-864EZ blocked when more than one person immigrates; joint
+      sponsors tested on their own (at most two); asset multiplier fixed (parents were 3x, now 5x).
+      The last two also change IR-1 / IR-2 / IR-5 results.
+- [ ] Sponsorship, still open: prefill spouse / children from the family roster (Chapter 2); split
+      the family between two joint sponsors; separate I-864 for anyone coming more than 6 months
+      after the principal; an F-4 note that the calculation is only a rough guide until NVC.
 
 - [ ] `lib/case-strength/categories/f4.ts`: `CaseStrengthProfile` (`COMMON_STEP_CHECKERS` + F-4
       overrides, `stepRefs`, `baselineFields`, `caseScore: { model: "weighted" }`).
