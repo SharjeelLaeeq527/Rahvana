@@ -27,31 +27,34 @@ interface Scene {
   illustration: string;
 }
 
+// Theme-aware colours (CSS variables from app/globals.css), used in inline styles.
+// deepTeal is a FILL (same teal in both themes, white text on it); tealText is for TEXT.
 const colors = {
-  deepTeal: "#0d7377",
-  softAqua: "#afdbdb",
-  mutedLavender: "#cdadcc",
-  dustyRose: "#db8090",
-  sageGrey: "#89a4a0",
-  white: "#ffffff",
-  lightBg: "#f8fbfc",
+  deepTeal: "var(--rahvana-primary)",
+  tealText: "var(--brand-text)",
+  softAqua: "color-mix(in srgb, var(--rahvana-primary) 35%, white)",
+  mutedLavender: "var(--rv-purple)",
+  dustyRose: "var(--rv-rose)",
+  sageGrey: "var(--text-subtle)",
+  white: "var(--surface-raised)",
+  lightBg: "var(--surface-sunken)",
 };
 
 const badgeConfig = {
   Basic: {
-    bg: "bg-[#e4f4f2]",
-    border: "border-[#98d0ca]",
-    text: "text-[#0f4040]",
+    bg: "bg-brand-soft",
+    border: "border-primary/30",
+    text: "text-brand-text",
   },
   Premium: {
-    bg: "bg-[#f2f4ff]",
-    border: "border-[#d8ddff]",
-    text: "text-[#24327f]",
+    bg: "bg-info-soft",
+    border: "border-info/25",
+    text: "text-info",
   },
   Executive: {
-    bg: "bg-[#fdf4d8]",
-    border: "border-[#e4cc88]",
-    text: "text-[#5a3808]",
+    bg: "bg-warning-soft",
+    border: "border-warning/25",
+    text: "text-warning",
   },
 };
 
@@ -59,7 +62,7 @@ const interviewModes = {
   prep: {
     label: "Prep Mode",
     icon: BookOpen,
-    color: "#0d7377",
+    color: "var(--brand-text)",
     plans: ["Basic"],
     features: [
       "Full Interview Question Bank",
@@ -74,7 +77,7 @@ const interviewModes = {
   rapid: {
     label: "Rapid Fire",
     icon: Zap,
-    color: "#6b5b7b",
+    color: "var(--rv-purple)",
     plans: ["Premium", "Executive"],
     features: [
       "Rapid Fire Mode",
@@ -90,7 +93,7 @@ const interviewModes = {
   mock: {
     label: "Mock Interview",
     icon: Mic,
-    color: "#9e4a5a",
+    color: "var(--rv-rose)",
     plans: ["Executive"],
     features: [
       "Mock Interview Mode (full simulation)",
@@ -161,7 +164,7 @@ const scenes221g: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -173,7 +176,7 @@ const scenes221g: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -200,7 +203,7 @@ const scenes221g: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-3 sm:p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-3 sm:p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full shrink-0"
@@ -208,7 +211,7 @@ const scenes221g: Scene[] = [
               />
               <span
                 className="text-[13.5px] sm:text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -219,7 +222,7 @@ const scenes221g: Scene[] = [
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-dashed bg-white p-3.5 sm:p-5 shadow-sm"
+          className="rounded-2xl border border-dashed bg-surface-raised p-3.5 sm:p-5 shadow-sm"
           style={{ borderColor: colors.dustyRose }}
         >
           <h4
@@ -296,7 +299,7 @@ const scenesPassport: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -308,7 +311,7 @@ const scenesPassport: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -335,7 +338,7 @@ const scenesPassport: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -343,7 +346,7 @@ const scenesPassport: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -354,7 +357,7 @@ const scenesPassport: Scene[] = [
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-dashed bg-white p-5 shadow-sm"
+          className="rounded-2xl border border-dashed bg-surface-raised p-5 shadow-sm"
           style={{ borderColor: colors.dustyRose }}
         >
           <h4
@@ -432,7 +435,7 @@ const scenesCnic: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -444,7 +447,7 @@ const scenesCnic: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -471,7 +474,7 @@ const scenesCnic: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -479,7 +482,7 @@ const scenesCnic: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -549,7 +552,7 @@ const scenesFrc: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -561,7 +564,7 @@ const scenesFrc: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -588,7 +591,7 @@ const scenesFrc: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -596,7 +599,7 @@ const scenesFrc: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug whitespace-pre-wrap"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -661,7 +664,7 @@ const scenesPoliceVerification: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -673,7 +676,7 @@ const scenesPoliceVerification: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -700,7 +703,7 @@ const scenesPoliceVerification: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -708,7 +711,7 @@ const scenesPoliceVerification: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -773,7 +776,7 @@ const scenesMarriageRegistration: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -785,7 +788,7 @@ const scenesMarriageRegistration: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -812,7 +815,7 @@ const scenesMarriageRegistration: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -820,7 +823,7 @@ const scenesMarriageRegistration: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -884,7 +887,7 @@ const scenesBirthCertificate: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -896,7 +899,7 @@ const scenesBirthCertificate: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -923,7 +926,7 @@ const scenesBirthCertificate: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -931,7 +934,7 @@ const scenesBirthCertificate: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -995,7 +998,7 @@ const scenesPolioVaccination: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -1007,7 +1010,7 @@ const scenesPolioVaccination: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -1034,7 +1037,7 @@ const scenesPolioVaccination: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -1042,7 +1045,7 @@ const scenesPolioVaccination: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -1080,7 +1083,7 @@ const scenesInterviewPrep: Scene[] = [
               delay: 0.3 + i * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+            className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
           >
             <div
               className="h-2.5 w-2.5 rounded-full"
@@ -1089,7 +1092,7 @@ const scenesInterviewPrep: Scene[] = [
 
             <span
               className="text-[15px] font-semibold leading-snug"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {item}
             </span>
@@ -1123,7 +1126,7 @@ const scenesInterviewPrep: Scene[] = [
               delay: 0.3 + i * 0.12,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex items-center gap-3 rounded-xl border border-[#db8090]/20 bg-white p-4 shadow-sm"
+            className="flex items-center gap-3 rounded-xl border border-[var(--rv-rose)]/30 bg-surface-raised p-4 shadow-sm"
           >
             <div
               className="h-2.5 w-2.5 rounded-full"
@@ -1132,7 +1135,7 @@ const scenesInterviewPrep: Scene[] = [
 
             <span
               className="text-[15px] font-semibold leading-snug"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {item}
             </span>
@@ -1179,7 +1182,7 @@ const scenesInterviewPrep: Scene[] = [
               ease: [0.22, 1, 0.36, 1],
             }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -1192,7 +1195,7 @@ const scenesInterviewPrep: Scene[] = [
 
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -1253,7 +1256,7 @@ const scenesStepParent: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -1265,7 +1268,7 @@ const scenesStepParent: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -1292,7 +1295,7 @@ const scenesStepParent: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -1300,7 +1303,7 @@ const scenesStepParent: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -1362,7 +1365,7 @@ const scenesAdoption: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -1374,7 +1377,7 @@ const scenesAdoption: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -1401,7 +1404,7 @@ const scenesAdoption: Scene[] = [
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               key={i}
-              className="flex items-center gap-3 rounded-xl border border-[#cdadcc]/30 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
             >
               <div
                 className="h-2.5 w-2.5 rounded-full"
@@ -1409,7 +1412,7 @@ const scenesAdoption: Scene[] = [
               />
               <span
                 className="text-[15px] font-semibold leading-snug"
-                style={{ color: colors.deepTeal }}
+                style={{ color: colors.tealText }}
               >
                 {item}
               </span>
@@ -1477,7 +1480,7 @@ const scenesChildCitizenship: Scene[] = [
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             key={i}
-            className="flex items-start gap-4 rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
           >
             <div
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
@@ -1489,7 +1492,7 @@ const scenesChildCitizenship: Scene[] = [
             </div>
             <p
               className="text-base font-semibold leading-snug md:text-[17px]"
-              style={{ color: colors.deepTeal }}
+              style={{ color: colors.tealText }}
             >
               {text}
             </p>
@@ -1779,7 +1782,7 @@ export function NarrativeModal({
       ].join(" ")}
       style={{
         background:
-          "radial-gradient(circle at 50% 25%, rgba(255,255,255,0.92) 0%, rgba(248,251,252,0.9) 42%, rgba(13,115,119,0.16) 100%)",
+          "radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--surface-raised) 92%, transparent) 0%, color-mix(in srgb, var(--surface) 90%, transparent) 42%, color-mix(in srgb, var(--rahvana-primary) 16%, transparent) 100%)",
         scrollbarWidth: "none",
         // Stop catching clicks the moment the modal is closed, even while it fades out.
         pointerEvents: isOpen ? "auto" : "none",
@@ -1830,13 +1833,13 @@ export function NarrativeModal({
         }
         transition={{ duration: compactModalMotion.duration, ease: [0.16, 1, 0.3, 1] }}
         className={[
-          "relative flex w-full max-w-4xl min-h-0 flex-col overflow-hidden border border-[#cfe3e3] bg-[linear-gradient(180deg,#ffffff_0%,#fcffff_100%)] shadow-[0_32px_80px_-34px_rgba(13,115,119,0.35)] ring-1 ring-white/90 antialiased",
+          "relative flex w-full max-w-4xl min-h-0 flex-col overflow-hidden border border-line bg-surface-raised shadow-[0_32px_80px_-34px_rgba(13,115,119,0.35)] ring-1 ring-line antialiased",
           isCompactView
             ? "w-full max-w-[95vw] h-[88dvh] max-h-[88dvh] rounded-2xl"
             : "max-h-[calc(100svh-3rem)] rounded-[1.5rem] sm:rounded-[2rem]",
         ].join(" ")}
       >
-        <div className="absolute left-0 right-0 top-0 z-20 h-1 bg-[#f0f7f7]">
+        <div className="absolute left-0 right-0 top-0 z-20 h-1 bg-brand-soft">
           <motion.div
             className="h-full origin-left"
             style={{ backgroundColor: colors.deepTeal }}
@@ -1850,13 +1853,13 @@ export function NarrativeModal({
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/75 sm:rounded-[2rem]" />
+        <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-line/60 sm:rounded-[2rem]" />
 
         <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-2 sm:right-5 sm:top-5 sm:gap-3">
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100/80 transition-all duration-200 hover:bg-slate-200/80 hover:opacity-90 sm:h-9 sm:w-9"
-            style={{ color: colors.deepTeal }}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-sunken/80 transition-all duration-200 hover:bg-line/80 hover:opacity-90 sm:h-9 sm:w-9"
+            style={{ color: colors.tealText }}
             type="button"
             aria-label="Close modal"
           >
@@ -1865,12 +1868,12 @@ export function NarrativeModal({
         </div>
 
         {showDontShowAgain && (
-          <label className="absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-[#dbe8e8] bg-white/95 px-3 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-slate-600 shadow-sm sm:flex">
+          <label className="absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-line bg-surface-raised/95 px-3 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-subtle shadow-sm sm:flex">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => onDontShowAgainChange(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-slate-300 text-[#0d7377]"
+              className="h-3.5 w-3.5 rounded border-line-strong text-brand-text"
             />
             Don&apos;t show again
           </label>
@@ -1880,7 +1883,7 @@ export function NarrativeModal({
           ref={sceneScrollRef}
           onWheel={handleCompactWheel}
           className={[
-            "relative flex flex-col min-h-0 flex-1 overflow-x-hidden overscroll-contain bg-gradient-to-b from-white via-[#fbfefe] to-[#f3faf9] w-full",
+            "relative flex flex-col min-h-0 flex-1 overflow-x-hidden overscroll-contain bg-gradient-to-b from-surface-raised via-surface-raised to-brand-soft/40 w-full",
             isCompactView
               ? "overflow-y-auto px-4 pt-10 pb-4"
               : "items-center justify-center overflow-y-auto px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 md:px-12 md:py-10",
@@ -1888,10 +1891,10 @@ export function NarrativeModal({
           style={{ scrollbarWidth: "none" }}
         >
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white/95 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-surface-raised/95 to-transparent"
             style={{ height: isGuideVariant ? "1.5rem" : "2.5rem" }}
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-raised/95 to-transparent" />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -1968,7 +1971,7 @@ export function NarrativeModal({
                       ? "text-lg sm:text-xl mb-2"
                       : "text-2xl sm:text-3xl md:text-[2.2rem] mb-3",
                   ].join(" ")}
-                  style={{ color: colors.deepTeal }}
+                  style={{ color: colors.tealText }}
                 >
                   {scene.titleLines ? (
                     <span className="block text-center whitespace-normal md:text-left">
@@ -2009,7 +2012,7 @@ export function NarrativeModal({
           </AnimatePresence>
         </div>
 
-        <div className="relative z-20 shrink-0 border-t border-[#d5e7e7] bg-white/97 px-4 py-2.5 sm:px-6 sm:py-3.5 shadow-[0_-8px_24px_-18px_rgba(13,115,119,0.32)]">
+        <div className="relative z-20 shrink-0 border-t border-line bg-surface-raised/97 px-4 py-2.5 sm:px-6 sm:py-3.5 shadow-[0_-8px_24px_-18px_rgba(13,115,119,0.32)]">
           <img
             src="/assets/images/mascot.png"
             alt="Rahvana bird mascot"
@@ -2024,8 +2027,8 @@ export function NarrativeModal({
               <button
                 onClick={handlePrev}
                 disabled={currentScene === 0}
-                className="flex items-center gap-1 rounded-xl px-2 py-1 text-[12px] font-semibold tracking-[0.01em] leading-none transition-all duration-300 hover:bg-[#f3f9f9] disabled:cursor-not-allowed disabled:opacity-30 sm:px-3 sm:py-2 sm:text-[16px]"
-                style={{ color: colors.deepTeal }}
+                className="flex items-center gap-1 rounded-xl px-2 py-1 text-[12px] font-semibold tracking-[0.01em] leading-none transition-all duration-300 hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-30 sm:px-3 sm:py-2 sm:text-[16px]"
+                style={{ color: colors.tealText }}
                 type="button"
               >
                 <ChevronLeft className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
@@ -2044,7 +2047,7 @@ export function NarrativeModal({
                   className="relative h-1.5 overflow-hidden rounded-full transition-all duration-500"
                   style={{
                     width: index === currentScene ? "1.2rem" : "0.38rem",
-                    backgroundColor: "#edf4f4",
+                    backgroundColor: "var(--line)",
                   }}
                   type="button"
                 >
@@ -2064,7 +2067,7 @@ export function NarrativeModal({
                 onClick={handleNext}
                 className="group flex h-9 min-w-[96px] sm:min-w-[158px] items-center justify-center gap-1.5 rounded-2xl px-3 sm:px-6 text-[13px] sm:text-[18px] font-black leading-none tracking-[0.01em] text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 sm:h-11"
                 style={{
-                  background: `linear-gradient(135deg, ${colors.deepTeal}, #129c9e)`,
+                  background: `linear-gradient(135deg, ${colors.deepTeal}, var(--rahvana-primary-light))`,
                   boxShadow: "0 12px 28px -10px rgba(13, 115, 119, 0.42)",
                 }}
                 type="button"
@@ -2077,12 +2080,12 @@ export function NarrativeModal({
             </div>
           </div>
 
-          <label className="mt-1 flex items-center justify-end gap-1.5 text-[10px] font-semibold tracking-[0.01em] text-slate-600 sm:hidden">
+          <label className="mt-1 flex items-center justify-end gap-1.5 text-[10px] font-semibold tracking-[0.01em] text-subtle sm:hidden">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => onDontShowAgainChange(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-slate-300 text-[#0d7377]"
+              className="h-3.5 w-3.5 rounded border-line-strong text-brand-text"
             />
             Don&apos;t show again
           </label>
@@ -2135,7 +2138,7 @@ function SceneIllustration({
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="absolute inset-0 rounded-full blur-[70px]"
             style={{
-              background: `radial-gradient(circle, ${colors.softAqua}40 0%, ${colors.mutedLavender}20 50%, transparent 100%)`,
+              background: `radial-gradient(circle, color-mix(in srgb, ${colors.softAqua} 25%, transparent) 0%, color-mix(in srgb, ${colors.mutedLavender} 13%, transparent) 50%, transparent 100%)`,
             }}
           />
         )}
@@ -2181,17 +2184,17 @@ function SimpleSceneIllustration({
         isNeedsScene ? "max-w-[220px] md:max-w-[310px]" : "max-w-[240px] md:max-w-md",
       ].join(" ")}
     >
-      <div className="absolute inset-0 rounded-full bg-[#eaf6f5]" />
+      <div className="absolute inset-0 rounded-full bg-brand-soft" />
       <div
         className={
           compactMode
-            ? "relative z-10 flex h-20 w-20 items-center justify-center rounded-3xl border border-[#d4eaea] bg-white shadow-sm"
-            : "relative z-10 flex h-28 w-28 items-center justify-center rounded-3xl border border-[#d4eaea] bg-white shadow-sm md:h-36 md:w-36"
+            ? "relative z-10 flex h-20 w-20 items-center justify-center rounded-3xl border border-line bg-surface-raised shadow-sm"
+            : "relative z-10 flex h-28 w-28 items-center justify-center rounded-3xl border border-line bg-surface-raised shadow-sm md:h-36 md:w-36"
         }
       >
         <Icon
           className={
-            compactMode ? "h-9 w-9 text-[#0d7377]" : "h-12 w-12 text-[#0d7377] md:h-16 md:w-16"
+            compactMode ? "h-9 w-9 text-brand-text" : "h-12 w-12 text-brand-text md:h-16 md:w-16"
           }
         />
       </div>
@@ -2223,13 +2226,13 @@ function ModeCarousel() {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-2xl border border-[#afdbdb]/30 bg-white p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+      className="rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
     >
       {/* header */}
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Icon className="h-4 w-4" style={{ color: mode.color }} />
-          <h4 className="font-bold" style={{ color: colors.deepTeal }}>
+          <h4 className="font-bold" style={{ color: colors.tealText }}>
             {mode.label}
           </h4>
         </div>
@@ -2272,8 +2275,8 @@ function WelcomeScene({ compactMode = false }: { compactMode?: boolean }) {
         transition={{ type: "spring", damping: 20 }}
         className={
           compactMode
-            ? "relative z-10 flex h-28 w-28 items-center justify-center rounded-3xl border border-[#afdbdb]/40 bg-white shadow-[0_20px_50px_-15px_rgba(13,115,119,0.2)]"
-            : "relative z-10 flex h-52 w-52 items-center justify-center rounded-3xl border border-[#afdbdb]/40 bg-white shadow-[0_20px_50px_-15px_rgba(13,115,119,0.2)]"
+            ? "relative z-10 flex h-28 w-28 items-center justify-center rounded-3xl border border-primary/20 bg-surface-raised shadow-[0_20px_50px_-15px_rgba(13,115,119,0.2)]"
+            : "relative z-10 flex h-52 w-52 items-center justify-center rounded-3xl border border-primary/20 bg-surface-raised shadow-[0_20px_50px_-15px_rgba(13,115,119,0.2)]"
         }
       >
         <motion.div
@@ -2282,7 +2285,7 @@ function WelcomeScene({ compactMode = false }: { compactMode?: boolean }) {
         >
           <BookOpen
             className={compactMode ? "h-12 w-12" : "h-24 w-24"}
-            style={{ color: colors.deepTeal }}
+            style={{ color: colors.tealText }}
           />
         </motion.div>
       </motion.div>
@@ -2295,7 +2298,7 @@ function WelcomeScene({ compactMode = false }: { compactMode?: boolean }) {
           transition={{ duration: 18 + i * 4, repeat: Infinity, ease: "linear", delay: i * 2 }}
         >
           <motion.div
-            className="absolute left-1/2 top-6 flex h-20 w-14 flex-col items-center justify-center rounded-2xl border border-[#afdbdb]/30 bg-white shadow-xl"
+            className="absolute left-1/2 top-6 flex h-20 w-14 flex-col items-center justify-center rounded-2xl border border-primary/20 bg-surface-raised shadow-xl"
             animate={{ rotate: -360 }}
             transition={{ duration: 18 + i * 4, repeat: Infinity, ease: "linear", delay: i * 2 }}
           >
@@ -2332,21 +2335,21 @@ function DocumentScene({
       <motion.div
         animate={{ y: [0, -8, 0], rotate: [-8, -4, -8] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-6 top-6 z-0 h-60 w-44 rounded-2xl border border-[#cdadcc]/40 bg-white p-6 shadow-lg"
+        className="absolute left-6 top-6 z-0 h-60 w-44 rounded-2xl border border-[var(--rv-purple)]/25 bg-surface-raised p-6 shadow-lg"
       />
       <motion.div
         animate={{ y: [0, 8, 0], rotate: [8, 12, 8] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-6 right-6 z-0 h-60 w-44 rounded-2xl border border-[#afdbdb]/50 bg-white p-6 shadow-lg"
+        className="absolute bottom-6 right-6 z-0 h-60 w-44 rounded-2xl border border-primary/20 bg-surface-raised p-6 shadow-lg"
       />
 
       <motion.div
         animate={{ y: [0, -12, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 flex h-auto w-60 flex-col items-center justify-center rounded-2xl border border-[#db8090]/50 bg-white px-8 py-6 shadow-[0_30px_60px_-15px_rgba(219,128,144,0.25)]"
+        className="relative z-10 flex h-auto w-60 flex-col items-center justify-center rounded-2xl border border-[var(--rv-rose)]/30 bg-surface-raised px-8 py-6 shadow-[0_30px_60px_-15px_rgba(219,128,144,0.25)]"
       >
         <div className="absolute left-0 top-0 h-full w-full overflow-hidden rounded-2xl">
-          <div className="absolute -left-1/2 -top-1/2 h-full w-full rotate-45 bg-gradient-to-br from-[#f8fbfc]/80 to-transparent" />
+          <div className="absolute -left-1/2 -top-1/2 h-full w-full rotate-45 bg-gradient-to-br from-surface-sunken/80 to-transparent" />
         </div>
 
         <motion.div
@@ -2361,19 +2364,19 @@ function DocumentScene({
         <div className="w-full space-y-5">
           <div
             className="h-2.5 w-full rounded-full"
-            style={{ backgroundColor: `${colors.sageGrey}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${colors.sageGrey} 31%, transparent)` }}
           />
           <div
             className="h-2.5 w-5/6 rounded-full"
-            style={{ backgroundColor: `${colors.sageGrey}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${colors.sageGrey} 31%, transparent)` }}
           />
           <div
             className="h-2.5 w-4/6 rounded-full"
-            style={{ backgroundColor: `${colors.sageGrey}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${colors.sageGrey} 31%, transparent)` }}
           />
           <div
             className="h-2.5 w-full rounded-full"
-            style={{ backgroundColor: `${colors.sageGrey}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${colors.sageGrey} 31%, transparent)` }}
           />
         </div>
       </motion.div>
@@ -2391,8 +2394,8 @@ function WarningScene({ compactMode = false }: { compactMode?: boolean }) {
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         className={
           compactMode
-            ? "z-20 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#db8090]/20 bg-white shadow-md"
-            : "z-20 flex h-52 w-52 items-center justify-center rounded-full border-2 border-[#db8090]/20 bg-white shadow-[0_20px_70px_-10px_rgba(219,128,144,0.35)]"
+            ? "z-20 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[var(--rv-rose)]/30 bg-surface-raised shadow-md"
+            : "z-20 flex h-52 w-52 items-center justify-center rounded-full border-2 border-[var(--rv-rose)]/30 bg-surface-raised shadow-[0_20px_70px_-10px_rgba(219,128,144,0.35)]"
         }
       >
         <AlertTriangle
@@ -2417,8 +2420,8 @@ function WarningScene({ compactMode = false }: { compactMode?: boolean }) {
               transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }}
               className={
                 compactMode
-                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-[#db8090]/30 bg-white shadow-md"
-                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-[#db8090]/30 bg-white shadow-xl"
+                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--rv-rose)]/30 bg-surface-raised shadow-md"
+                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-[var(--rv-rose)]/30 bg-surface-raised shadow-xl"
               }
             >
               <X className={compactMode ? "h-5 w-5" : "h-8 w-8"} style={{ color: colors.dustyRose }} />
@@ -2442,10 +2445,10 @@ function ChecklistScene({ compactMode = false }: { compactMode?: boolean }) {
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", damping: 25 }}
-        className="relative z-20 w-72 rounded-[2rem] border border-[#afdbdb]/50 bg-white p-8 shadow-[0_30px_70px_-15px_rgba(13,115,119,0.15)]"
+        className="relative z-20 w-72 rounded-[2rem] border border-primary/20 bg-surface-raised p-8 shadow-[0_30px_70px_-15px_rgba(13,115,119,0.15)]"
       >
-        <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-5">
-          <CheckCircle className="h-10 w-10" style={{ color: colors.deepTeal }} />
+        <div className="mb-8 flex items-center gap-4 border-b border-line pb-5">
+          <CheckCircle className="h-10 w-10" style={{ color: colors.tealText }} />
           <div className="h-4 w-32 rounded-full" style={{ backgroundColor: colors.softAqua }} />
         </div>
 
@@ -2488,11 +2491,11 @@ function ChecklistScene({ compactMode = false }: { compactMode?: boolean }) {
               <div className="flex-1 space-y-2.5">
                 <div
                   className="h-2.5 w-full rounded-full"
-                  style={{ backgroundColor: `${colors.mutedLavender}80` }}
+                  style={{ backgroundColor: `color-mix(in srgb, ${colors.mutedLavender} 50%, transparent)` }}
                 />
                 <div
                   className="h-2.5 w-2/3 rounded-full"
-                  style={{ backgroundColor: `${colors.mutedLavender}40` }}
+                  style={{ backgroundColor: `color-mix(in srgb, ${colors.mutedLavender} 25%, transparent)` }}
                 />
               </div>
             </motion.div>
@@ -2530,17 +2533,17 @@ function OutputScene({
         initial={{ scale: 0.8, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         transition={{ type: "spring", damping: 20 }}
-        className="relative z-20 flex h-96 w-72 flex-col items-center rounded-[2rem] border border-[#afdbdb]/50 bg-white p-8 text-center shadow-[0_40px_80px_-20px_rgba(13,115,119,0.25)]"
+        className="relative z-20 flex h-96 w-72 flex-col items-center rounded-[2rem] border border-primary/20 bg-surface-raised p-8 text-center shadow-[0_40px_80px_-20px_rgba(13,115,119,0.25)]"
       >
         <motion.div
           animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.05, 1] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="mb-8 flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-[#f0f7f7] shadow-inner"
+          className="mb-8 flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-brand-soft shadow-inner"
         >
           {isGuideMode ? (
-            <CheckCircle className="h-10 w-10" style={{ color: colors.deepTeal }} />
+            <CheckCircle className="h-10 w-10" style={{ color: colors.tealText }} />
           ) : (
-            <Sparkles className="h-10 w-10" style={{ color: colors.deepTeal }} />
+            <Sparkles className="h-10 w-10" style={{ color: colors.tealText }} />
           )}
         </motion.div>
 
@@ -2555,7 +2558,7 @@ function OutputScene({
               />
               <div
                 className="h-2.5 flex-1 rounded-full"
-                style={{ backgroundColor: `${colors.mutedLavender}30` }}
+                style={{ backgroundColor: `color-mix(in srgb, ${colors.mutedLavender} 19%, transparent)` }}
               />
             </div>
           ))}
@@ -2563,7 +2566,7 @@ function OutputScene({
 
         <motion.div
           className="mt-auto w-full rounded-xl py-4 text-sm font-black tracking-widest text-white shadow-md"
-          style={{ background: `linear-gradient(135deg, ${colors.deepTeal}, #129c9e)` }}
+          style={{ background: `linear-gradient(135deg, ${colors.deepTeal}, var(--rahvana-primary-light))` }}
           animate={{ opacity: [0.9, 1, 0.9] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         >
@@ -2584,14 +2587,14 @@ function WizardScene({ compactMode = false }: { compactMode?: boolean }) {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className={
           compactMode
-            ? "relative z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 bg-white shadow-md"
-            : "relative z-20 flex h-36 w-36 items-center justify-center rounded-full border-4 bg-white shadow-[0_20px_50px_-10px_rgba(13,115,119,0.3)]"
+            ? "relative z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 bg-surface-raised shadow-md"
+            : "relative z-20 flex h-36 w-36 items-center justify-center rounded-full border-4 bg-surface-raised shadow-[0_20px_50px_-10px_rgba(13,115,119,0.3)]"
         }
         style={{ borderColor: colors.deepTeal }}
       >
         <Layers
           className={compactMode ? "h-8 w-8" : "h-14 w-14"}
-          style={{ color: colors.deepTeal }}
+          style={{ color: colors.tealText }}
         />
       </motion.div>
 
@@ -2635,8 +2638,8 @@ function WizardScene({ compactMode = false }: { compactMode?: boolean }) {
               transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
               className={
                 compactMode
-                  ? "flex h-9 w-9 items-center justify-center rounded-full border-2 bg-white text-base font-black shadow-md"
-                  : "flex h-14 w-14 items-center justify-center rounded-full border-2 bg-white text-2xl font-black shadow-xl"
+                  ? "flex h-9 w-9 items-center justify-center rounded-full border-2 bg-surface-raised text-base font-black shadow-md"
+                  : "flex h-14 w-14 items-center justify-center rounded-full border-2 bg-surface-raised text-2xl font-black shadow-xl"
               }
               style={{ borderColor: colors.softAqua, color: colors.deepTeal }}
             >
@@ -2664,8 +2667,8 @@ function PreparationScene({ compactMode = false }: { compactMode?: boolean }) {
       <motion.div
         className={
           compactMode
-            ? "absolute z-20 flex h-26 w-26 items-center justify-center rounded-2xl border-2 bg-white shadow-[0_12px_30px_-10px_rgba(205,173,204,0.35)]"
-            : "absolute z-20 flex h-44 w-44 items-center justify-center rounded-[2rem] border-2 bg-white shadow-[0_20px_60px_-15px_rgba(205,173,204,0.4)]"
+            ? "absolute z-20 flex h-26 w-26 items-center justify-center rounded-2xl border-2 bg-surface-raised shadow-[0_12px_30px_-10px_rgba(205,173,204,0.35)]"
+            : "absolute z-20 flex h-44 w-44 items-center justify-center rounded-[2rem] border-2 bg-surface-raised shadow-[0_20px_60px_-15px_rgba(205,173,204,0.4)]"
         }
         style={{ borderColor: colors.mutedLavender }}
         animate={{ scale: [1, 1.05, 1], rotate: [0, 3, -3, 0] }}
@@ -2696,8 +2699,8 @@ function PreparationScene({ compactMode = false }: { compactMode?: boolean }) {
               transition={{ duration: 4 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
               className={
                 compactMode
-                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-gray-100 bg-white shadow-md"
-                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-gray-100 bg-white shadow-xl"
+                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface-raised shadow-md"
+                  : "flex h-16 w-16 items-center justify-center rounded-[1.25rem] border border-line bg-surface-raised shadow-xl"
               }
               style={{ color: item.color }}
             >
