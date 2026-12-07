@@ -1,5 +1,7 @@
 // Document Vault Type Definitions
 
+import type { ApplicantRelation } from "@/types/applicant";
+
 export type VisaCategory =
   | "IR-1" // Immediate Relative - Spouse of U.S. Citizen
   | "CR-1" // Conditional Resident - Spouse of U.S. Citizen (married < 2 years)
@@ -160,6 +162,11 @@ export interface DocumentDefinition {
   // lib/document-vault/candidate-sharing.ts; this optional flag overrides that default in
   // either direction (config-driven, so the UI never hardcodes document names).
   shareableAcrossCandidates?: boolean;
+
+  // F-4 per-applicant scoping metadata (optional; omitted means inferred by role/category)
+  applicantScope?: "case" | "per_applicant";
+  applicantRelations?: ApplicantRelation[];
+  minAge?: number;
 }
 
 export interface DocumentWizardStep {
@@ -208,6 +215,7 @@ export interface UploadedDocument {
   status: DocumentStatus;
   notes?: string;
   journeyId?: string | null;
+  applicantId?: string | null;
 }
 
 export interface DocumentVaultConfig {

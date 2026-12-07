@@ -94,6 +94,10 @@ import { useInitDocumentVault } from "@/lib/document-vault/useInitDocumentVault"
 import { DocumentUploadModal } from "@/app/components/document-vault/DocumentUploadModal";
 import { MultipleDocumentUploadModal } from "@/app/components/document-vault/MultipleDocumentUploadModal";
 import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
+import {
+  doesUploadedDocMatchApplicant,
+  isVaultDefinitionCaseShared,
+} from "@/lib/document-vault/personalization-engine";
 import { useAuth } from "@/app/context/AuthContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { usePortalWallet } from "./hooks/usePortalWallet";
@@ -199,13 +203,22 @@ import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJour
  * (e.g. "passport-petitioner" for "U.S. passport") or a dynamic slot ID.
  * This function checks all those possibilities so the status badge shows "Uploaded".
  */
-function findVaultDocForItem<T extends { documentDefId: string }>(
+function findVaultDocForItem<T extends { documentDefId: string; applicantId?: string | null }>(
   itemTitle: string,
   mappedId: string,
-  uploadedDocs: T[]
+  uploadedDocs: T[],
+  applicantId?: string | null
 ): T | undefined {
+  const matchesApplicant = (d: T, defId: string) => {
+    if (!applicantId) return true;
+    const def = ALL_DOCUMENTS.find((x) => x.id === defId);
+    return doesUploadedDocMatchApplicant(d as any, def, applicantId);
+  };
+
   // 1. Direct exact match
-  const direct = uploadedDocs.find((d) => d.documentDefId === mappedId);
+  const direct = uploadedDocs.find(
+    (d) => d.documentDefId === mappedId && matchesApplicant(d, mappedId)
+  );
   if (direct) return direct;
 
   // 2. Check if the mapped ID is a dynamic-category parent
@@ -219,7 +232,9 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
     for (const opt of parentDef.suggestions) {
       const subId = mapDocumentNameToId(opt);
       if (subId !== mappedId && subId !== "misc-document") {
-        const m = uploadedDocs.find((d) => d.documentDefId === subId);
+        const m = uploadedDocs.find(
+          (d) => d.documentDefId === subId && matchesApplicant(d, subId)
+        );
         if (m) return m;
       }
     }
@@ -227,7 +242,11 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
 
   // 4. Check dynamic slot IDs – return any doc under this parent's category
   if (parentCategory) {
-    const m = uploadedDocs.find((d) => d.documentDefId.startsWith(`dynamic-${parentCategory}-`));
+    const m = uploadedDocs.find(
+      (d) =>
+        d.documentDefId.startsWith(`dynamic-${parentCategory}-`) &&
+        matchesApplicant(d, d.documentDefId)
+    );
     if (m) return m;
   }
 
@@ -444,6 +463,7 @@ export const StepView: React.FC<StepViewProps> = ({
     uploadModalOpen,
     closeUploadModal,
     selectedDocumentDefId,
+    uploadApplicantId,
     reloadDocuments,
     uploadedDocuments,
     isReloadingDocs,
@@ -2192,7 +2212,12 @@ export const StepView: React.FC<StepViewProps> = ({
               const preparedRequiredCount = requiredGroupItems.filter((item: any) => {
                 if (civilDocsStatus[item.id] === "reviewed") return true;
                 return Boolean(
-                  findVaultDocForItem(item.title, mapDocumentNameToId(item.title), uploadedDocuments)
+                  findVaultDocForItem(
+                    item.title,
+                    mapDocumentNameToId(item.title),
+                    uploadedDocuments,
+                    isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                  )
                 );
               }).length;
 
@@ -2219,7 +2244,12 @@ export const StepView: React.FC<StepViewProps> = ({
                     isReloadingDocs={isReloadingDocs}
                     getVaultId={(item) => mapDocumentNameToId(item.title)}
                     findVaultDoc={(item, docs) =>
-                      findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
+                      findVaultDocForItem(
+                        item.title,
+                        mapDocumentNameToId(item.title),
+                        docs,
+                        isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                      )
                     }
                     showTags={true}
                     onItemClick={(item) => {
@@ -2237,7 +2267,8 @@ export const StepView: React.FC<StepViewProps> = ({
                         onUpload: () => {
                           if (!stepEntitlement.guard()) return;
                           const defId = mapDocumentNameToId(item.title);
-                          if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
+                          const matchedDef = ALL_DOCUMENTS.find((d) => d.id === defId);
+                          if (!matchedDef) {
                             console.warn(
                               "[upload] Unknown documentDefId:",
                               defId,
@@ -2246,9 +2277,15 @@ export const StepView: React.FC<StepViewProps> = ({
                             );
                             return;
                           }
+                          const targetApplicantId =
+                            isF4CivilDocsPerApplicant &&
+                            selectedApplicant &&
+                            !isVaultDefinitionCaseShared(matchedDef)
+                              ? selectedApplicant.id
+                              : null;
                           setActiveUploadId(item.id);
                           setActiveUploadType("doc");
-                          openUploadModal(defId);
+                          openUploadModal(defId, undefined, targetApplicantId);
                         },
                       });
                     }}
@@ -6008,6 +6045,7 @@ export const StepView: React.FC<StepViewProps> = ({
           onClose={closeUploadModal}
           documentDef={getEffectiveDocDef(selectedDocumentDefId)!}
           activeJourneyId={state.backendId || data.journey_type || null}
+          applicantId={uploadApplicantId}
           onUploadComplete={async () => {
             await reloadDocuments();
 

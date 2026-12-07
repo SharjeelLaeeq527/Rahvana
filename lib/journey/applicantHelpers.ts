@@ -14,6 +14,12 @@ export const APPLICANT_STEP_STATUSES: ReadonlyArray<ApplicantStepStatus> = [
   "joining_later",
 ];
 
+export function isF4JourneyType(journeyType?: string | null): boolean {
+  if (!journeyType) return false;
+  const normalized = journeyType.toLowerCase().trim();
+  return normalized === "f4" || normalized === "f-4" || normalized.startsWith("f4_");
+}
+
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/;
 
 /**

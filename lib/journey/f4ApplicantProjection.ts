@@ -6,18 +6,15 @@ import {
   buildApplicantRoster,
   calculateUtcAge,
 } from "@/app/components/journey-engine/journeyHelpers";
+import { isF4JourneyType } from "@/lib/journey/applicantHelpers";
+
+export { isF4JourneyType };
 
 export interface F4VisibilityProjection {
   has_derivative_spouse: boolean;
   has_derivative_children: boolean;
   derivative_count: number;
   has_applicant_age_16_plus: boolean;
-}
-
-export function isF4JourneyType(journeyType?: string | null): boolean {
-  if (!journeyType) return false;
-  const normalized = journeyType.toLowerCase().trim();
-  return normalized === "f4" || normalized === "f-4" || normalized.startsWith("f4_");
 }
 
 /**

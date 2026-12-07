@@ -10,7 +10,11 @@ import {
   DYNAMIC_CATEGORIES,
   CATEGORY_SUGGESTIONS,
   getDocumentsByCategory,
+  doesUploadedDocMatchApplicant,
+  filterVaultDefinitionsForApplicant,
 } from "@/lib/document-vault/personalization-engine";
+import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { buildApplicantRoster, isF4JourneyType } from "@/lib/journey/applicantHelpers";
 import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
 import type { UploadedDocument, ScenarioFlags } from "@/lib/document-vault/types";
 import { DocumentCard } from "@/app/components/document-vault/DocumentCard";
@@ -96,6 +100,8 @@ export default function DocumentVaultPage() {
     uploadedDocuments,
     requiredDocuments,
     selectedDocumentDefId,
+    selectedApplicantId,
+    setSelectedApplicantId,
     wizardOpen,
     uploadModalOpen,
     initialize,
@@ -421,6 +427,51 @@ export default function DocumentVaultPage() {
     () => vaultJourneyCards.find((c) => c.journeyId === activeJourneyId) ?? null,
     [vaultJourneyCards, activeJourneyId]
   );
+
+  const isF4Vault = useMemo(
+    () => isF4JourneyType(activeJourney?.journey_type),
+    [activeJourney?.journey_type]
+  );
+
+  const f4Applicants = useMemo(() => {
+    if (!isF4Vault || !activeJourney?.journey_type) return [];
+    const ownerCandidate =
+      (activeCard?.candidateId
+        ? candidates.find((c) => c.id === activeCard.candidateId)
+        : undefined) ?? findCandidateForJourneyKey(candidates, activeJourney.journey_type);
+    return buildApplicantRoster(ownerCandidate);
+  }, [isF4Vault, activeJourney?.journey_type, activeCard?.candidateId, candidates]);
+
+  const activeApplicantObj = useMemo(() => {
+    if (!isF4Vault || !selectedApplicantId) return null;
+    return f4Applicants.find((a) => a.id === selectedApplicantId) ?? null;
+  }, [isF4Vault, selectedApplicantId, f4Applicants]);
+
+  const applicantLabels = useMemo(() => {
+    const labels: Record<string, string> = {};
+    for (const app of f4Applicants) {
+      labels[app.id] = `${app.fullName || app.relation} (${app.relation})`;
+    }
+    return labels;
+  }, [f4Applicants]);
+
+  useEffect(() => {
+    if (!isF4Vault) {
+      if (selectedApplicantId) setSelectedApplicantId(null);
+      return;
+    }
+    if (selectedApplicantId && !f4Applicants.some((a) => a.id === selectedApplicantId)) {
+      setSelectedApplicantId(null);
+    }
+  }, [isF4Vault, selectedApplicantId, f4Applicants, setSelectedApplicantId]);
+
+  const scopedUploadedDocuments = useMemo(() => {
+    if (!isF4Vault || !selectedApplicantId) return uploadedDocuments;
+    return uploadedDocuments.filter((ud) => {
+      const def = ALL_DOCUMENTS.find((d) => d.id === ud.documentDefId);
+      return doesUploadedDocMatchApplicant(ud, def, selectedApplicantId);
+    });
+  }, [isF4Vault, selectedApplicantId, uploadedDocuments]);
   const activeCardCandidate = useMemo(
     () =>
       activeCard?.candidateId
@@ -439,34 +490,41 @@ export default function DocumentVaultPage() {
   // Filter documents based on search query
   const filteredDocumentsByCategory = useMemo(() => {
     if (!config) return {};
-    const baseDocs = getDocumentsByCategory(config, true, uploadedDocuments);
-    if (!searchQuery.trim()) return baseDocs;
-
-    const query = searchQuery.toLowerCase();
+    const baseDocs = getDocumentsByCategory(config, true, scopedUploadedDocuments);
+    const query = searchQuery.trim().toLowerCase();
     const filtered: Record<string, typeof ALL_DOCUMENTS> = {};
 
     Object.entries(baseDocs).forEach(([category, docs]) => {
-      const filteredDocs = docs.filter(
-        (doc) =>
-          doc.name.toLowerCase().includes(query) || doc.description?.toLowerCase().includes(query)
-      );
+      const applicantScopedDocs = activeApplicantObj
+        ? filterVaultDefinitionsForApplicant(docs, activeApplicantObj)
+        : docs;
+      const filteredDocs = query
+        ? applicantScopedDocs.filter(
+            (doc) =>
+              doc.name.toLowerCase().includes(query) ||
+              doc.description?.toLowerCase().includes(query)
+          )
+        : applicantScopedDocs;
       if (filteredDocs.length > 0) {
         filtered[category] = filteredDocs;
       }
     });
 
     return filtered;
-  }, [config, searchQuery, uploadedDocuments]);
+  }, [config, searchQuery, scopedUploadedDocuments, activeApplicantObj]);
 
   // Calculate stats - must be before any conditional returns
   const stats = useMemo(() => {
+    const activeRequired = activeApplicantObj
+      ? filterVaultDefinitionsForApplicant(requiredDocuments, activeApplicantObj)
+      : requiredDocuments;
     // Only count mandatory documents for progress percentage
-    const mandatoryDocs = requiredDocuments.filter((doc) => doc.required);
+    const mandatoryDocs = activeRequired.filter((doc) => doc.required);
     const total = mandatoryDocs.length;
 
     // Uploaded count should include 'NEEDS_ATTENTION' (as they are still valid)
     const uploaded = mandatoryDocs.filter((rd) =>
-      uploadedDocuments.some(
+      scopedUploadedDocuments.some(
         (ud) =>
           ud.documentDefId === rd.id &&
           (ud.status === "UPLOADED" || ud.status === "NEEDS_ATTENTION")
@@ -475,12 +533,12 @@ export default function DocumentVaultPage() {
 
     // A document is missing only if no version exists at all
     const missing = mandatoryDocs.filter(
-      (rd) => !uploadedDocuments.some((ud) => ud.documentDefId === rd.id)
+      (rd) => !scopedUploadedDocuments.some((ud) => ud.documentDefId === rd.id)
     ).length;
 
-    const expiring = uploadedDocuments.filter((d) => d.status === "NEEDS_ATTENTION").length;
+    const expiring = scopedUploadedDocuments.filter((d) => d.status === "NEEDS_ATTENTION").length;
 
-    const expired = uploadedDocuments.filter((d) => d.status === "EXPIRED").length;
+    const expired = scopedUploadedDocuments.filter((d) => d.status === "EXPIRED").length;
 
     return {
       total,
@@ -490,10 +548,10 @@ export default function DocumentVaultPage() {
       expired,
       percentComplete: total > 0 ? Math.round((uploaded / total) * 100) : 0,
     };
-  }, [uploadedDocuments, requiredDocuments]);
+  }, [scopedUploadedDocuments, requiredDocuments, activeApplicantObj]);
   const documentsByCategory = useMemo(() => {
-    return config ? getDocumentsByCategory(config, true, uploadedDocuments) : {};
-  }, [config, uploadedDocuments]);
+    return config ? getDocumentsByCategory(config, true, scopedUploadedDocuments) : {};
+  }, [config, scopedUploadedDocuments]);
 
   // Get documents for special filters (required/optional)
   const getFilteredDocumentsForSpecialFilter = useMemo(() => {
@@ -1773,6 +1831,45 @@ export default function DocumentVaultPage() {
 
                 {/* Right Side: Document Management Tabs */}
                 <div className="lg:col-span-9">
+                  {isF4Vault && f4Applicants.length > 0 && (
+                    <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[20px] border border-[#E2E5E8] bg-white p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)]">
+                      <span className="px-2 text-[11px] font-bold tracking-wider text-[#526360] uppercase">
+                        Family Member:
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedApplicantId(null)}
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                          selectedApplicantId === null
+                            ? "bg-[#0A4F49] text-white shadow-xs"
+                            : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
+                        }`}
+                      >
+                        All Family ({uploadedDocuments.length})
+                      </button>
+                      {f4Applicants.map((app) => {
+                        const count = uploadedDocuments.filter((ud) => {
+                          const def = ALL_DOCUMENTS.find((d) => d.id === ud.documentDefId);
+                          return doesUploadedDocMatchApplicant(ud, def, app.id);
+                        }).length;
+                        const active = selectedApplicantId === app.id;
+                        return (
+                          <button
+                            key={app.id}
+                            type="button"
+                            onClick={() => setSelectedApplicantId(app.id)}
+                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                              active
+                                ? "bg-[#0A4F49] text-white shadow-xs"
+                                : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
+                            }`}
+                          >
+                            {app.fullName || app.relation} ({app.relation}) • {count}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                   <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
                     <div className="mb-6 flex flex-col justify-between gap-3 rounded-[24px] border border-[#E2E5E8] bg-white p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)] xl:mb-8 xl:flex-row xl:items-center">
                       <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
@@ -2066,7 +2163,7 @@ export default function DocumentVaultPage() {
                                       {viewMode === "grid" ? (
                                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                           {docs.map((doc) => {
-                                            const docUploads = uploadedDocuments.filter(
+                                            const docUploads = scopedUploadedDocuments.filter(
                                               (ud) => ud.documentDefId === doc.id
                                             );
                                             const uploadedDoc =
@@ -2077,13 +2174,18 @@ export default function DocumentVaultPage() {
                                                       new Date(a.uploadedAt).getTime()
                                                   )[0]
                                                 : undefined;
+                                            const cardApplicantLabel =
+                                              !selectedApplicantId && uploadedDoc?.applicantId
+                                                ? applicantLabels[uploadedDoc.applicantId] || null
+                                                : null;
                                             return (
                                               <DocumentCard
                                                 key={doc.id}
                                                 documentDef={doc}
                                                 uploadedDoc={uploadedDoc}
+                                                applicantLabel={cardApplicantLabel}
                                                 onUpload={(replaceId) =>
-                                                  openUploadModal(doc.id, replaceId)
+                                                  openUploadModal(doc.id, replaceId, selectedApplicantId)
                                                 }
                                                 onPreview={
                                                   uploadedDoc
@@ -2123,8 +2225,11 @@ export default function DocumentVaultPage() {
                                       ) : (
                                         <DocumentTableView
                                           documents={docs}
-                                          uploadedDocuments={uploadedDocuments}
-                                          onUpload={openUploadModal}
+                                          uploadedDocuments={scopedUploadedDocuments}
+                                          applicantLabels={selectedApplicantId ? undefined : applicantLabels}
+                                          onUpload={(docId, replaceId) =>
+                                            openUploadModal(docId, replaceId, selectedApplicantId)
+                                          }
                                           onPreview={handlePreview}
                                           onDownload={handleDownload}
                                           onDelete={handleDelete}
@@ -2176,6 +2281,7 @@ export default function DocumentVaultPage() {
               documentDef={selectedDoc}
               userJourneys={userJourneys}
               activeJourneyId={activeJourneyId}
+              applicantId={selectedApplicantId}
               onUploadComplete={async () => {
                 // Reload documents in the store instantly — no full re-init needed
                 await reloadDocuments(activeJourneyId || undefined);
