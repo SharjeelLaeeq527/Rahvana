@@ -1282,7 +1282,7 @@ export function SiteHeader({
                           aria-hidden="true"
                         />
                         {unreadCount > 0 && (
-                          <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-red-500 text-[9px] font-medium text-white">
+                          <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-destructive text-[9px] font-medium text-white">
                             {unreadCount > 9 ? "9+" : unreadCount}
                           </span>
                         )}
@@ -1343,8 +1343,8 @@ export function SiteHeader({
                                         className={`flex items-start gap-3 px-4 py-3 transition-colors ${
                                           !isRead
                                             ? n.priority === "critical" || n.priority === "high"
-                                              ? "bg-orange-50 hover:bg-orange-100/60"
-                                              : "bg-[#f0f7ff] hover:bg-[#e8f2fb]"
+                                              ? "bg-warning-soft hover:bg-warning-soft/70"
+                                              : "bg-info-soft hover:bg-info-soft/70"
                                             : "hover:bg-muted/30 bg-surface-raised"
                                         }`}
                                       >
@@ -1352,14 +1352,14 @@ export function SiteHeader({
                                         <div className="mt-1.5 h-1.5 w-1.5 shrink-0">
                                           {!isRead && (
                                             <div
-                                              className={`h-1.5 w-1.5 rounded-full ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-400" : "bg-brand"}`}
+                                              className={`h-1.5 w-1.5 rounded-full ${n.priority === "critical" ? "bg-danger" : n.priority === "high" ? "bg-warning" : "bg-brand"}`}
                                             />
                                           )}
                                         </div>
                                         <div className="min-w-0 flex-1">
                                           {(n.candidate_role || n.candidate_name) && (
-                                            <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-teal-500/20 bg-teal-500/10 px-2 py-0.5 text-[9px] font-bold tracking-wider text-teal-700 uppercase dark:text-teal-300">
-                                              <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                                            <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-bold tracking-wider text-brand-text uppercase">
+                                              <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                                               {n.candidate_name &&
                                               n.candidate_name !== n.candidate_role
                                                 ? `${n.candidate_role || "Beneficiary"}: ${n.candidate_name}`
@@ -1413,7 +1413,7 @@ export function SiteHeader({
                                         </div>
                                         <button
                                           onClick={() => dismissNotif(n.id)}
-                                          className="text-muted-foreground mt-0.5 shrink-0 text-[10px] hover:text-red-400"
+                                          className="text-muted-foreground mt-0.5 shrink-0 text-[10px] hover:text-danger"
                                         >
                                           ✕
                                         </button>
@@ -1446,7 +1446,7 @@ export function SiteHeader({
                           <div className="border-border bg-muted/20 flex items-center justify-between border-t px-4 py-3">
                             {notifList.length > 0 && (
                               <button
-                                className="text-muted-foreground text-xs font-medium transition-colors hover:text-red-400"
+                                className="text-muted-foreground text-xs font-medium transition-colors hover:text-danger"
                                 onClick={() => notifList.forEach((n: any) => dismissNotif(n.id))}
                               >
                                 Delete all
@@ -1671,7 +1671,7 @@ export function SiteHeader({
                         </Link>
                         {quickAccessItems.length > 0 && (
                           <button
-                            className="text-muted-foreground text-xs font-medium transition-colors hover:text-red-400"
+                            className="text-muted-foreground text-xs font-medium transition-colors hover:text-danger"
                             onClick={async () => {
                               for (const item of quickAccessItems) {
                                 await removeQuickAccessItem(item.id);
