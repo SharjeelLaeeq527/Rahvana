@@ -1344,9 +1344,17 @@ wallet_topup`), never `journey_plan`, which `reconcileUserPlan` reads for tier s
   threshold logic for the Sponsorship (Affidavit of Support) Calculator. State-aware across
   the **three** I-864P jurisdictions (`contiguous` = 48 states + DC + territories, `AK`, `HI`;
   only Alaska/Hawaii differ). `resolveJurisdiction(state)` maps a state code/name (fallback
-  `contiguous`); `getSponsorshipThreshold(size, level, jurisdiction)`. The three duplicated
-  `SponsorshipCalculatorTool.tsx` copies (`components/tools/`, `journey-engine/components/`,
-  `journey-spouse/components/`) import from here. Sponsor state comes from
+  `contiguous`); `getSponsorshipThreshold(size, level, jurisdiction)`. There is ONE calculator,
+  `components/tools/SponsorshipCalculatorTool.tsx`; the `journey-engine/components/` and
+  `journey-spouse/components/` files of the same name are re-exports.
+- `lib/tools/sponsorship/affidavitOfSupport.ts` - the **I-864 eligibility rules** the calculator
+  uses (`getSponsorshipResult`, `calculateSponsorshipHouseholdSize`, re-exported by the component),
+  per the I-864 / I-864EZ instructions (edition 08/24/26): household size counts every intending
+  immigrant (principal + spouse + children on the affidavit); I-864A household members combine with
+  the petitioner but a **joint sponsor never does** (each of at most two is tested alone against
+  their own household + the immigrants); assets 3x only for a U.S. citizen sponsoring a spouse or a
+  child 18+, else 5x (parents included); I-864EZ only when one person immigrates on the petition.
+  Tests: `__tests__/tools/sponsorship-affidavit-rules.test.ts`. Sponsor state comes from
   `profile.sponsor.address.state`: the journey `StepView`s pass it in (`lockState` = shown
   read-only), while the standalone `/affidavit-support-calculator` page requires a selector.
 - `lib/tools/cspa/ageOut.ts` - **CSPA age-out checker** rules for a child of a U.S. citizen
