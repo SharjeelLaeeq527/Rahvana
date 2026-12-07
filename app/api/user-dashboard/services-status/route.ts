@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
     // embedded service views). Default → standalone only (My Resources), i.e. journey rows hidden.
     const scope = searchParams.get("scope");
     const journeySlug = searchParams.get("journeySlug");
+    const applicantId = searchParams.get("applicantId");
 
     // 1. Authenticate user session
     const authClient = await createClient();
@@ -114,16 +115,19 @@ export async function GET(req: NextRequest) {
 
     // Origin split: journey-scoped rows vs standalone rows. Legacy rows without a
     // source are treated as standalone so My Resources keeps showing them.
-
     if (scope === "journey") {
       sindhPccRequests = sindhPccRequests.filter(
         (item: any) =>
-          item.source === "journey" && (!journeySlug || item.journey_slug === journeySlug)
+          item.source === "journey" &&
+          (!journeySlug || item.journey_slug === journeySlug) &&
+          (!applicantId || item.applicant_id === applicantId)
       );
 
       medicalAppointments = medicalAppointments.filter(
         (item: any) =>
-          item.source === "journey" && (!journeySlug || item.journey_slug === journeySlug)
+          item.source === "journey" &&
+          (!journeySlug || item.journey_slug === journeySlug) &&
+          (!applicantId || item.applicant_id === applicantId)
       );
 
       consultationBookings = consultationBookings.filter(
