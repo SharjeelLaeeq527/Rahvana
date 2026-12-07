@@ -650,6 +650,18 @@ export default function DocumentVaultPage() {
     setExpandedCategories(new Set());
   }, []);
 
+  const handleAddDynamicSlot = useCallback(
+    (category: string) => {
+      addDynamicSlot(category);
+      setExpandedCategories((prev) => {
+        const next = new Set(prev);
+        next.add(category);
+        return next;
+      });
+    },
+    [addDynamicSlot]
+  );
+
   const selectedDoc = useMemo(() => {
     if (!selectedDocumentDefId) return undefined;
 
@@ -2030,9 +2042,10 @@ export default function DocumentVaultPage() {
                                 </Tooltip>
                               )}
                             <Button
+                              type="button"
                               size="sm"
                               variant="ghost"
-                              onClick={() => addDynamicSlot(activeTab)}
+                              onClick={() => handleAddDynamicSlot(activeTab)}
                               className="text-primary hover:bg-primary/10 h-8 gap-1 px-2 font-bold"
                             >
                               <Plus className="h-4 w-4" />
@@ -2114,9 +2127,16 @@ export default function DocumentVaultPage() {
                                   className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all dark:border-slate-800 dark:bg-slate-900"
                                 >
                                   {/* Category Accordion Header */}
-                                  <button
-                                    type="button"
+                                  <div
+                                    role="button"
+                                    tabIndex={0}
                                     onClick={() => handleToggleCategory(category)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        handleToggleCategory(category);
+                                      }
+                                    }}
                                     className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left transition hover:bg-slate-50/80 sm:px-6 sm:py-4.5 dark:hover:bg-slate-800/60"
                                     aria-expanded={isExpanded}
                                   >
@@ -2155,8 +2175,10 @@ export default function DocumentVaultPage() {
                                               <Tooltip>
                                                 <TooltipTrigger asChild>
                                                   <Button
+                                                    type="button"
                                                     variant="ghost"
                                                     size="sm"
+                                                    onClick={(e) => e.stopPropagation()}
                                                     className="hover:text-primary h-7 w-7 p-0 text-slate-400"
                                                   >
                                                     <Info className="h-3.5 w-3.5" />
@@ -2180,9 +2202,13 @@ export default function DocumentVaultPage() {
                                               </Tooltip>
                                             )}
                                           <Button
+                                            type="button"
                                             size="sm"
                                             variant="ghost"
-                                            onClick={() => addDynamicSlot(category)}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              handleAddDynamicSlot(category);
+                                            }}
                                             className="text-primary hover:bg-primary/10 h-7 gap-1 px-2 text-[11px] font-bold"
                                           >
                                             <Plus className="h-3.5 w-3.5" />
@@ -2191,7 +2217,7 @@ export default function DocumentVaultPage() {
                                         </div>
                                       )}
                                     </div>
-                                  </button>
+                                  </div>
 
                                   {/* Collapsible List of Documents */}
                                   {isExpanded && (
