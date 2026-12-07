@@ -292,7 +292,13 @@ U.S. citizen petitioner (the account)
 - [ ] **Confirm before launch:** the current portal name (USTravelDocs vs usvisascheduling.com was
       reported) and the rules above, on the Islamabad IV supplement (official pages blocked
       automated access).
-- [ ] `PortalWalletManager.tsx` (`NvcFeeModal`): pass the F-4 applicants explicitly. Today it falls
+- [x] `NvcFeeModal` (both `PortalWalletManager.tsx` copies): with no `applicants` passed it now
+      shows only the journey's own (active) candidate, not every candidate on the account (which
+      mixed in other siblings / the other parent / the IR-1 spouse).
+- [ ] `NvcFeeModal`, still open: list the F-4 family (principal + spouse + children) from the
+      Chapter 2 roster, and store the immigrant visa fee PER PERSON. Today the applicant picker is
+      cosmetic: the IV fee is one field per journey whoever is selected.
+- [ ] Original note: `PortalWalletManager.tsx` (`NvcFeeModal`): pass the F-4 applicants explicitly. Today it falls
       back to `candidateCtx.candidates`, which for F-4 would list the other SIBLINGS as if they were
       family members on this case.
 
@@ -312,9 +318,15 @@ U.S. citizen petitioner (the account)
       "Sibling" labels (an `Other` relation showed as "Parent"), sort order;
       `journeyProgressService` counts F-4 steps from `f-4.json`. The launcher modal is commented
       out on My Journeys, so nothing to change there.
-- [ ] **Portal Wallet case list** (`app/(main)/portal-wallet/page.tsx` ~line 295) labels every
-      candidate that is not a spouse or child as an IR-5 "Parent"; F-4 siblings need their own
-      branch (journey "F-4", label "Sibling").
+- [x] **Portal Wallet case list (Dec 2026):** F-4 journeys and Sibling candidates get their own
+      branch (journey "F-4", label "Sibling"; they showed as IR-2 "Child" / IR-5 "Parent"). Names come
+      from the candidate who owns the journey key (`findCandidateForJourneyKey`), not "any candidate
+      of the category". The credential key (`candidateId`, derived from the journey key) is unchanged
+      so saved credentials keep showing; switching the app's active candidate now uses the owning
+      roster candidate (`rosterCandidateId`). Applies to IR-2 / IR-5 too.
+- [x] **AddCandidateModal:** "Brother or Sister (F-4 Sibling)" option while `F4_ENABLED`, default when
+      opened from an F-4 journey.
+- [ ] Stripe / pricing for F-4 (section 7) is owned by another developer.
 
 - [ ] `lib/candidate/candidateSyncService.ts`: - `getBaseVisaCategory`: add an explicit `f4` branch. Today `"f4-journey"` falls through to
       the uppercase fallback and returns `"F4-JOURNEY"`, and a bare `"f4"` sits next to the

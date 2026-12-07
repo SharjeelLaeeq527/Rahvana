@@ -794,7 +794,8 @@ IR-5 candidate showed the tray for IR-1 users. The header bar also shows a small
 **active-candidate badge** (same 2+ gate) so the active beneficiary is visible without opening
 the tray; clicking it opens the tray.
 `AddCandidateModal` is **category-agnostic** (Phase 4): it offers every relation - Mother /
-Father / Stepparent / Adoptive Parent (IR-5), Child (IR-2), and **Spouse (IR-1)** - deriving
+Father / Stepparent / Adoptive Parent (IR-5), Child (IR-2), **Spouse (IR-1)**, and Sibling (F-4, only while
+`F4_ENABLED`) - deriving
 the visa category via `getVisaCategoryForRelation`. The only cardinality rule is USCIS's "one
 spouse at a time": a second Spouse is blocked (Spouse hidden once one exists, and
 `CandidateContext.addCandidate` throws) but this never blocks displaying/switching the one
