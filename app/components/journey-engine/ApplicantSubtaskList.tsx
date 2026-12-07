@@ -1,11 +1,13 @@
 "use client";
 
 import React from "react";
-import { Check, Clock, Circle, AlertTriangle } from "lucide-react";
+import { Check, Clock, AlertTriangle } from "lucide-react";
 import { useLanguage } from "@/app/context/LanguageContext";
 import type { ApplicantStepState, JourneyApplicant } from "@/types/applicant";
 import type { RoadmapStepV3 } from "./types";
 import {
+  getApplicantAvatarPalette,
+  getApplicantInitials,
   getApplicantsForStep,
   getApplicantsMissingDobForStep,
   getApplicantStepState,
@@ -50,13 +52,15 @@ export function ApplicantSubtaskList({
       </div>
 
       <ul className="flex flex-col gap-1.5">
-        {people.map((person) => {
+        {people.map((person, index) => {
           const state = getApplicantStepState(progress, person.id);
           const joiningLater =
             person.status === "joining_later" || state.status === "joining_later";
           const isDone = !joiningLater && state.status === "done";
           const isSelected = selectedApplicantId === person.id;
           const relationLabel = t(`journeyApplicants.relation.${person.relation}`);
+          const palette = getApplicantAvatarPalette(index);
+          const initials = getApplicantInitials(person.fullName, person.relation);
 
           return (
             <li key={person.id}>
@@ -70,21 +74,20 @@ export function ApplicantSubtaskList({
                 }`}
                 aria-pressed={isSelected}
               >
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                    isDone
-                      ? "bg-emerald-600 text-white"
-                      : joiningLater
-                        ? "bg-amber-100 text-amber-700"
-                        : "border border-slate-300 text-slate-400"
-                  }`}
-                >
-                  {isDone ? (
-                    <Check size={14} />
-                  ) : joiningLater ? (
-                    <Clock size={13} />
-                  ) : (
-                    <Circle size={10} />
+                <span className="relative flex shrink-0">
+                  <span
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-extrabold tracking-tight ${palette.light}`}
+                  >
+                    {initials}
+                  </span>
+                  {(isDone || joiningLater) && (
+                    <span
+                      className={`absolute -right-0.5 -bottom-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white text-white ${
+                        isDone ? "bg-emerald-600" : "bg-amber-500"
+                      }`}
+                    >
+                      {isDone ? <Check size={9} strokeWidth={3} /> : <Clock size={9} />}
+                    </span>
                   )}
                 </span>
                 <span className="min-w-0 flex-1">

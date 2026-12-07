@@ -9,7 +9,12 @@ import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
 import { E, msg } from "@/lib/errors";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { getStepApplicantRules } from "@/lib/journey/applicantScope";
-import { getApplicantStepState, getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
+import {
+  getApplicantAvatarPalette,
+  getApplicantInitials,
+  getApplicantStepState,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
 import { FamilyRosterTool } from "./components/FamilyRosterTool";
@@ -2520,7 +2525,7 @@ export const StepView: React.FC<StepViewProps> = ({
                   {isPerApplicant && sId === "step_2_3" && activeApplicants.length > 0 && (
                     <div className="mb-4 sm:mb-5">
                       <div className="flex flex-wrap items-start gap-3 sm:gap-4">
-                        {activeApplicants.map((app) => {
+                        {activeApplicants.map((app, index) => {
                           const appState = getApplicantStepState(
                             state.applicantProgressByStep[sId],
                             app.id
@@ -2528,12 +2533,8 @@ export const StepView: React.FC<StepViewProps> = ({
                           const isSelected = selectedApplicant?.id === app.id;
                           const isDone = appState.status === "done";
                           const isLater = appState.status === "joining_later";
-                          const initials = (app.fullName || app.relation || "?")
-                            .trim()
-                            .split(/\s+/)
-                            .slice(0, 2)
-                            .map((part) => part[0]?.toUpperCase() || "")
-                            .join("");
+                          const palette = getApplicantAvatarPalette(index);
+                          const initials = getApplicantInitials(app.fullName, app.relation);
 
                           return (
                             <button
@@ -2547,8 +2548,8 @@ export const StepView: React.FC<StepViewProps> = ({
                                 <div
                                   className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
                                     isSelected
-                                      ? "border-white bg-[var(--rv-ch2)] text-white shadow-[0_0_0_3px_rgba(255,255,255,0.22)]"
-                                      : "border-[var(--rv-ch2)]/40 bg-[var(--rv-ch2-feature-bg)] text-[var(--rv-ch2-text)] group-hover:border-white/70"
+                                      ? `scale-105 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.28)] ${palette.solid}`
+                                      : `${palette.light} opacity-90 group-hover:opacity-100`
                                   }`}
                                 >
                                   {initials}
