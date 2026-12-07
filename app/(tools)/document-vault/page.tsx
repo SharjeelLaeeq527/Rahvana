@@ -1832,42 +1832,78 @@ export default function DocumentVaultPage() {
                 {/* Right Side: Document Management Tabs */}
                 <div className="lg:col-span-9">
                   {isF4Vault && f4Applicants.length > 0 && (
-                    <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[20px] border border-[#E2E5E8] bg-white p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)]">
-                      <span className="px-2 text-[11px] font-bold tracking-wider text-[#526360] uppercase">
-                        Family Member:
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedApplicantId(null)}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                          selectedApplicantId === null
-                            ? "bg-[#0A4F49] text-white shadow-xs"
-                            : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
-                        }`}
-                      >
-                        All Family ({uploadedDocuments.length})
-                      </button>
-                      {f4Applicants.map((app) => {
-                        const count = uploadedDocuments.filter((ud) => {
-                          const def = ALL_DOCUMENTS.find((d) => d.id === ud.documentDefId);
-                          return doesUploadedDocMatchApplicant(ud, def, app.id);
-                        }).length;
-                        const active = selectedApplicantId === app.id;
-                        return (
-                          <button
-                            key={app.id}
-                            type="button"
-                            onClick={() => setSelectedApplicantId(app.id)}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                              active
-                                ? "bg-[#0A4F49] text-white shadow-xs"
-                                : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
-                            }`}
-                          >
-                            {app.fullName || app.relation} ({app.relation}) • {count}
-                          </button>
+                    <div className="mb-4 flex items-center justify-between gap-2 rounded-[20px] border border-[#E2E5E8] bg-white p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)]">
+                      <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
+                        <span className="shrink-0 px-2 text-[11px] font-bold tracking-wider whitespace-nowrap text-[#526360] uppercase">
+                          Family Member:
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedApplicantId(null)}
+                          className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
+                            selectedApplicantId === null
+                              ? "bg-[#0A4F49] text-white shadow-xs"
+                              : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
+                          }`}
+                        >
+                          All Family ({uploadedDocuments.length})
+                        </button>
+                        {f4Applicants.slice(0, 3).map((app) => {
+                          const count = uploadedDocuments.filter((ud) => {
+                            const def = ALL_DOCUMENTS.find((d) => d.id === ud.documentDefId);
+                            return doesUploadedDocMatchApplicant(ud, def, app.id);
+                          }).length;
+                          const active = selectedApplicantId === app.id;
+                          return (
+                            <button
+                              key={app.id}
+                              type="button"
+                              onClick={() => setSelectedApplicantId(app.id)}
+                              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
+                                active
+                                  ? "bg-[#0A4F49] text-white shadow-xs"
+                                  : "bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
+                              }`}
+                            >
+                              {app.fullName || app.relation} ({app.relation}) • {count}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {f4Applicants.length > 3 && (() => {
+                        const moreApplicants = f4Applicants.slice(3);
+                        const isMoreSelected = moreApplicants.some(
+                          (app) => app.id === selectedApplicantId
                         );
-                      })}
+                        return (
+                          <div className="shrink-0">
+                            <CustomDropdown
+                              value={isMoreSelected ? selectedApplicantId || "" : ""}
+                              onChange={(value) => setSelectedApplicantId(value)}
+                              placeholder={`${t("documentVaultPage.page.more")} (+${moreApplicants.length})`}
+                              className="w-auto min-w-[140px]"
+                              triggerClassName={`h-8 min-h-8 rounded-full border px-3.5 text-xs font-semibold shadow-none transition-all ${
+                                isMoreSelected
+                                  ? "border-[#0A4F49] bg-[#0A4F49] text-white hover:bg-[#083F3A]"
+                                  : "border-transparent bg-[#F4F7F6] text-[#526360] hover:bg-[#E7EEEC]"
+                              }`}
+                              maxLabelWidth="180px"
+                              options={moreApplicants.map((app) => {
+                                const count = uploadedDocuments.filter((ud) => {
+                                  const def = ALL_DOCUMENTS.find(
+                                    (d) => d.id === ud.documentDefId
+                                  );
+                                  return doesUploadedDocMatchApplicant(ud, def, app.id);
+                                }).length;
+                                return {
+                                  value: app.id,
+                                  label: `${app.fullName || app.relation} (${app.relation}) • ${count}`,
+                                };
+                              })}
+                            />
+                          </div>
+                        );
+                      })()}
                     </div>
                   )}
                   <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
