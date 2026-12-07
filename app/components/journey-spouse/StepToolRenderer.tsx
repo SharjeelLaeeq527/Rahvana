@@ -125,6 +125,7 @@ export const DqRecordingTool: React.FC<StepToolRendererProps> = ({ dqState, acti
     ...(IR2_ENABLED ? [{ value: "IR-2", label: "IR-2" }] : []),
     // IR-5 is hidden on production (see lib/feature-flags) until it launches.
     ...(IR5_ENABLED ? [{ value: "IR-5", label: "IR-5" }] : []),
+    { value: "F-4", label: "F-4" },
   ];
 
   const postOptions = [

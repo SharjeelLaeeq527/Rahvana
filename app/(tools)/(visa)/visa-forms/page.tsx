@@ -64,7 +64,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "I-130",
     name: "Petition for Alien Relative",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "AOS"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "AOS"],
     stage: "USCIS Filing",
     category: ["Family-based"],
     keywords: ["petition", "spouse", "parent", "child", "sibling", "family"],
@@ -160,7 +160,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "I-864",
     name: "Affidavit of Support Under Section 213A of the INA",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "K1", "AOS"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "K1", "AOS"],
     stage: "Interview Prep",
     category: ["Financial"],
     keywords: ["affidavit", "support", "sponsor", "income", "financial"],
@@ -175,7 +175,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "I-864A",
     name: "Contract Between Sponsor and Household Member",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "K1", "AOS"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "K1", "AOS"],
     stage: "Interview Prep",
     category: ["Financial"],
     keywords: ["joint sponsor", "household member", "income", "supplement"],
@@ -393,7 +393,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "DS-260",
     name: "Immigrant Visa and Alien Registration Application",
     agency: "DOS",
-    journeys: ["IR1-CR1", "IR5", "IR2"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4"],
     stage: "NVC/CEAC",
     category: ["Consular"],
     keywords: ["immigrant visa", "application", "consular", "online"],
@@ -574,7 +574,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "G-1450",
     name: "Authorization for Credit Card Transactions",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "K1", "AOS", "Naturalization"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "K1", "AOS", "Naturalization"],
     stage: "USCIS Filing",
     category: ["Financial"],
     keywords: ["credit card", "payment", "fee", "filing fee", "authorization", "debit card", "pay"],
@@ -588,7 +588,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "G-1650",
     name: "Authorization for ACH Transactions",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "K1", "AOS", "Naturalization"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "K1", "AOS", "Naturalization"],
     stage: "USCIS Filing",
     category: ["Financial"],
     keywords: [
@@ -611,7 +611,7 @@ const VISA_FORMS: VisaForm[] = [
     code: "G-1651",
     name: "Exemption for Paper Fee Payment",
     agency: "USCIS",
-    journeys: ["IR1-CR1", "IR5", "IR2", "K1", "AOS", "Naturalization"],
+    journeys: ["IR1-CR1", "IR5", "IR2", "F4", "K1", "AOS", "Naturalization"],
     stage: "USCIS Filing",
     category: ["Financial"],
     keywords: [
@@ -717,6 +717,9 @@ export default function VisaFormSelector({
     if (!isJourney) return "IR1-CR1";
     const cat = (journeyContext?.journeyCategory || "").toUpperCase();
     if (cat.includes("IR-5") || cat.includes("IR5")) return "IR5";
+    if (cat.includes("IR-2") || cat.includes("IR2") || cat.includes("CR-2") || cat.includes("CR2"))
+      return "IR2";
+    if (cat.includes("F-4") || cat.includes("F4")) return "F4";
     if (cat.includes("IR-1") || cat.includes("CR-1") || cat.includes("IR1") || cat.includes("CR1"))
       return "IR1-CR1";
     return "IR1-CR1";
@@ -1099,6 +1102,7 @@ export default function VisaFormSelector({
                             ...(IR5_ENABLED ? [{ id: "IR5", label: "IR-5 (Parent)" }] : []),
                             // IR-2 is hidden on production (see lib/feature-flags) until it launches.
                             ...(IR2_ENABLED ? [{ id: "IR2", label: "IR-2 (Child)" }] : []),
+                            { id: "F4", label: "F-4 (Sibling)" },
                             // { id: "K1", label: "K-1 (Fiancé)" },
                             // { id: "AOS", label: "Adjustment of Status" },
                             // { id: "Naturalization", label: "Naturalization" },

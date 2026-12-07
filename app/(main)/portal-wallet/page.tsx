@@ -179,7 +179,11 @@ const PortalWallet: React.FC = () => {
     userJourneys.forEach((j, index) => {
       const jType = j.journey_type || "";
       const baseCategory = getBaseVisaCategory(jType);
-      const isMulti = baseCategory === "IR-5" || baseCategory === "IR-2" || baseCategory === "CR-2";
+      const isMulti =
+        baseCategory === "IR-5" ||
+        baseCategory === "IR-2" ||
+        baseCategory === "CR-2" ||
+        baseCategory === "F-4";
 
       if (baseCategory === "IR-1" || baseCategory === "CR-1") {
         const caseId = "ir1";
@@ -215,8 +219,9 @@ const PortalWallet: React.FC = () => {
           );
 
           const isParent = baseCategory === "IR-5";
-          const journey: Journey = isParent ? "IR-5" : "IR-2";
-          let journeyLabel = isParent ? "Parent" : "Child";
+          const isSibling = baseCategory === "F-4";
+          const journey: Journey = isParent ? "IR-5" : isSibling ? "F-4" : "IR-2";
+          let journeyLabel = isParent ? "Parent" : isSibling ? "Sibling" : "Child";
           if (cand?.relation && cand.relation !== "Other") {
             journeyLabel = cand.relation === "AdoptiveParent" ? "Adoptive Parent" : cand.relation;
           }
@@ -236,7 +241,9 @@ const PortalWallet: React.FC = () => {
                 : cand.relation
               : isParent
                 ? "Parent"
-                : "Child";
+                : isSibling
+                  ? "Sibling"
+                  : "Child";
 
           cases.push({
             id: caseId,
@@ -299,7 +306,13 @@ const PortalWallet: React.FC = () => {
         c.visaCategory?.toUpperCase().includes("IR-2") ||
         c.visaCategory?.toUpperCase().includes("CR-2");
 
-      const journey: Journey = isChild && !isParent ? "IR-2" : "IR-5";
+      const isSibling =
+        c.relation === "Sibling" || c.visaCategory?.toUpperCase().includes("F-4");
+      const journey: Journey = isSibling
+        ? "F-4"
+        : isChild && !isParent
+          ? "IR-2"
+          : "IR-5";
       const caseId = `cand_${c.id}`;
 
       // Check if already covered by a journey card with matching journey and candidateId
@@ -309,7 +322,13 @@ const PortalWallet: React.FC = () => {
 
       if (!alreadyCovered && !seenCaseIds.has(caseId)) {
         seenCaseIds.add(caseId);
-        let journeyLabel = isParent ? "Parent" : isChild ? "Child" : c.relation || "Beneficiary";
+        let journeyLabel = isSibling
+          ? "Sibling"
+          : isParent
+            ? "Parent"
+            : isChild
+              ? "Child"
+              : c.relation || "Beneficiary";
         const name = c.label || c.customName || c.fullName || `Candidate ${index + 1}`;
         const role =
           c.fullName && c.fullName.trim() && c.fullName !== c.relation
@@ -341,13 +360,14 @@ const PortalWallet: React.FC = () => {
       });
     }
 
-    // 4. Sort deterministically: IR-1 first, then IR-5, then IR-2
+    // 4. Sort deterministically: IR-1 first, then IR-5, then IR-2, then F-4
     const ORDER: Record<string, number> = {
       "IR-1": 1,
       "CR-1": 1,
       "IR-5": 2,
       "IR-2": 3,
       "CR-2": 3,
+      "F-4": 4,
     };
     cases.sort((a, b) => {
       const orderA = ORDER[a.journey] ?? 10;

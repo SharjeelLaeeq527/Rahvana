@@ -511,7 +511,8 @@ export default function SponsorshipCalculatorTool({
         }
         return prev;
       });
-    } else if (category === "F-4" || category === "F4") {
+    } else if (category === "F-4") {
+      // A sibling is a family-preference relative: the existing "other" path.
       setData((prev) => {
         if (!prev.beneficiaryRelationship) {
           return {
@@ -1314,7 +1315,7 @@ export default function SponsorshipCalculatorTool({
                         { id: "spouse", label: "Spouse", sub: "IR-1 / CR-1" },
                         { id: "child", label: "Child", sub: "IR-2 / CR-2" },
                         { id: "parent", label: "Parent", sub: "IR-5" },
-                        { id: "other", label: "Other Relative", sub: "Family Preference" },
+                        { id: "other", label: "Other Relative", sub: "F-4 Sibling, other preference" },
                       ].map((item) => {
                         const isSelected = data.beneficiaryRelationship === item.id;
                         return (

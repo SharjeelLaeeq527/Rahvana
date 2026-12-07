@@ -467,7 +467,7 @@ export function MultiStepForm({
           }
 
           // Cross-journey fallbacks (e.g. IR-1 <-> IR-5 share petitioner fields)
-          const crossCategoryBases = ["ir5", "ir1", "ir2"].filter((b) => b !== normBase);
+          const crossCategoryBases = ["ir5", "ir1", "ir2", "f4"].filter((b) => b !== normBase);
           crossCategoryBases.forEach((cBase) => {
             fallbackCandidates.push({ key: cBase, name: "Other Journey", sameJourney: false });
             fallbackCandidates.push({ key: `${cBase}_candidate2`, name: "Other Journey Candidate", sameJourney: false });

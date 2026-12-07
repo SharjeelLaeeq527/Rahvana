@@ -13,6 +13,7 @@ import { requireActiveSession } from "@/lib/security/session-guard";
 
 interface PoliceVerificationData {
   user_id?: string;
+  applicant_id?: string | null;
   full_name: string;
   father_name: string;
   email: string;
@@ -88,6 +89,12 @@ export async function POST(req: NextRequest) {
     );
 
     const body = await req.json();
+
+    const bodyWithApplicantId = {
+      ...body,
+      applicantId: body.applicantId || body.applicant_id,
+    };
+
     const requestId = generateRequestId();
 
     // Payment is decided here, never by the client (see book-appointment).
@@ -103,6 +110,42 @@ export async function POST(req: NextRequest) {
         return Response.json({ error: access.error }, { status: access.status });
       }
       journeyPlan = access;
+    }
+
+    // F-4 specific: Validate applicant belongs to the journey
+    if (isJourneyRequest && journeyPlan?.journeyType === "F4") {
+      const applicantId = bodyWithApplicantId.applicantId;
+
+      if (!applicantId) {
+        return Response.json(
+          { error: "Applicant ID is required for F-4 PCC filings." },
+          { status: 400 }
+        );
+      }
+
+      // Fetch journey metadata
+      const { data: journey, error: journeyError } = await supabase
+        .from("journeys")
+        .select("metadata")
+        .eq("id", journeyPlan.journeyId)
+        .eq("user_id", user.id)
+        .single();
+
+      if (journeyError || !journey) {
+        return Response.json({ error: "Journey not found." }, { status: 404 });
+      }
+
+      // Validate applicant against journey roster
+      const applicants = journey.metadata?.applicants || [];
+
+      const applicantExists = applicants.some((a: { id: string }) => a.id === applicantId);
+
+      if (!applicantExists && applicantId !== "principal") {
+        return Response.json(
+          { error: "Applicant not found in this F-4 journey." },
+          { status: 400 }
+        );
+      }
     }
 
     const verificationData: PoliceVerificationData = {
@@ -158,6 +201,9 @@ export async function POST(req: NextRequest) {
       // Origin tagging: 'journey' rows are hidden from standalone My Resources.
       source: isJourneyRequest ? "journey" : "standalone",
       journey_slug: isJourneyRequest ? body.journey_slug || null : null,
+      // F-4 only: Store selected applicant ID
+      applicant_id:
+        journeyPlan?.journeyType === "F4" ? bodyWithApplicantId.applicantId || null : null,
       awaiting_payment: !isJourneyRequest,
       payment_status: isJourneyRequest ? "paid" : "pending",
     };
@@ -182,7 +228,10 @@ export async function POST(req: NextRequest) {
           .delete()
           .eq("id", data.id)
           .eq("user_id", user.id);
-        return Response.json({ error: refused.error, code: refused.code }, { status: refused.status });
+        return Response.json(
+          { error: refused.error, code: refused.code },
+          { status: refused.status }
+        );
       }
     }
     // Notify admins of the new PCC request only if not awaiting payment (e.g. journey mode)

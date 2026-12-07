@@ -126,6 +126,7 @@ export function AddCandidateModal({
     { value: "Stepparent", label: "Stepparent", visaBadge: "IR-5 Parent", icon: Users },
     { value: "AdoptiveParent", label: "Adoptive Parent", visaBadge: "IR-5 Parent", icon: Heart },
     { value: "Child", label: "Child", visaBadge: "IR-2 Child", icon: Baby },
+    { value: "Sibling", label: "Sibling", visaBadge: "F-4 Sibling", icon: Users },
     { value: "Spouse", label: "Spouse", visaBadge: "IR-1 Spouse", icon: Heart },
   ];
 

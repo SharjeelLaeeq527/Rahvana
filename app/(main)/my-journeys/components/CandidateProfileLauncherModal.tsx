@@ -55,6 +55,7 @@ const formatCandidateRelation = (rel?: string): string => {
     Stepparent: "Step-Parent",
     AdoptiveParent: "Adoptive Parent",
     Child: "Child",
+    Sibling: "Sibling",
     Spouse: "Spouse",
     Other: "Other",
   };
