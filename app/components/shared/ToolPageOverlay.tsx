@@ -329,6 +329,11 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
 
   // Specific Form Wizard (e.g. /visa-forms/i130/wizard, /visa-forms/g1450/wizard, etc.)
   if (detectedFormCode) {
+    const queryStr = toolHref.includes("?") ? toolHref.split("?")[1] : "";
+    const hrefParams = new URLSearchParams(queryStr);
+    const hrefApplicantId = hrefParams.get("applicantId") || undefined;
+    const hrefJourneyKey = hrefParams.get("journeyKey") || undefined;
+
     return (
       <div
         className="fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f8fafc] font-sans animate-in fade-in duration-200"
@@ -356,6 +361,8 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
                 onClose={onClose}
                 isEmbedded={true}
                 mode="journey"
+                applicantId={hrefApplicantId}
+                initialJourneyKey={hrefJourneyKey}
                 journeyTier={(extraProps?.journeyTier as string) || effectivePlan.tier}
                 journeyContext={{
                   journeySlug: (extraProps?.journeyContext as any)?.journeySlug || "journey",

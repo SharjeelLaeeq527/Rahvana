@@ -1532,7 +1532,7 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* ALERT NOTE (Step 3 SPECIFIC) */}
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-[16px] py-[12px]">
-              <Zap className="h-4 w-4 text-amber-500" />
+              {/* <Zap className="h-4 w-4 text-amber-500" /> */}
               <div className="text-[13px] leading-normal text-[#8a6200]">{tool.alert_note}</div>
             </div>
           )}
@@ -1543,7 +1543,7 @@ export const StepView: React.FC<StepViewProps> = ({
               <div className="mt-[1px] shrink-0 text-[15px] text-[#15744f]">✓</div>
               <div className="flex-1">
                 <div className="mb-[2px] text-[13px] font-semibold text-[#15744f]">
-                  {tool.launch_module?.return_note?.title || "Tool launched in a new tab"}
+                  {tool.launch_module?.return_note?.title}
                 </div>
                 <div className="text-[12px] leading-normal text-[#3a4f63]">
                   {tool.launch_module?.return_note?.body || "Complete the process and return here."}

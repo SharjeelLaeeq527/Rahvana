@@ -9,7 +9,12 @@ import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
 import { E, msg } from "@/lib/errors";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { getStepApplicantRules } from "@/lib/journey/applicantScope";
-import { getApplicantStepState, getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
+import {
+  getApplicantAvatarPalette,
+  getApplicantInitials,
+  getApplicantStepState,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
 import { FamilyRosterTool } from "./components/FamilyRosterTool";
@@ -94,6 +99,10 @@ import { useInitDocumentVault } from "@/lib/document-vault/useInitDocumentVault"
 import { DocumentUploadModal } from "@/app/components/document-vault/DocumentUploadModal";
 import { MultipleDocumentUploadModal } from "@/app/components/document-vault/MultipleDocumentUploadModal";
 import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
+import {
+  doesUploadedDocMatchApplicant,
+  isVaultDefinitionCaseShared,
+} from "@/lib/document-vault/personalization-engine";
 import { useAuth } from "@/app/context/AuthContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { usePortalWallet } from "./hooks/usePortalWallet";
@@ -199,13 +208,22 @@ import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJour
  * (e.g. "passport-petitioner" for "U.S. passport") or a dynamic slot ID.
  * This function checks all those possibilities so the status badge shows "Uploaded".
  */
-function findVaultDocForItem<T extends { documentDefId: string }>(
+function findVaultDocForItem<T extends { documentDefId: string; applicantId?: string | null }>(
   itemTitle: string,
   mappedId: string,
-  uploadedDocs: T[]
+  uploadedDocs: T[],
+  applicantId?: string | null
 ): T | undefined {
+  const matchesApplicant = (d: T, defId: string) => {
+    if (!applicantId) return true;
+    const def = ALL_DOCUMENTS.find((x) => x.id === defId);
+    return doesUploadedDocMatchApplicant(d as any, def, applicantId);
+  };
+
   // 1. Direct exact match
-  const direct = uploadedDocs.find((d) => d.documentDefId === mappedId);
+  const direct = uploadedDocs.find(
+    (d) => d.documentDefId === mappedId && matchesApplicant(d, mappedId)
+  );
   if (direct) return direct;
 
   // 2. Check if the mapped ID is a dynamic-category parent
@@ -219,7 +237,9 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
     for (const opt of parentDef.suggestions) {
       const subId = mapDocumentNameToId(opt);
       if (subId !== mappedId && subId !== "misc-document") {
-        const m = uploadedDocs.find((d) => d.documentDefId === subId);
+        const m = uploadedDocs.find(
+          (d) => d.documentDefId === subId && matchesApplicant(d, subId)
+        );
         if (m) return m;
       }
     }
@@ -227,7 +247,11 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
 
   // 4. Check dynamic slot IDs – return any doc under this parent's category
   if (parentCategory) {
-    const m = uploadedDocs.find((d) => d.documentDefId.startsWith(`dynamic-${parentCategory}-`));
+    const m = uploadedDocs.find(
+      (d) =>
+        d.documentDefId.startsWith(`dynamic-${parentCategory}-`) &&
+        matchesApplicant(d, d.documentDefId)
+    );
     if (m) return m;
   }
 
@@ -446,6 +470,7 @@ export const StepView: React.FC<StepViewProps> = ({
     uploadModalOpen,
     closeUploadModal,
     selectedDocumentDefId,
+    uploadApplicantId,
     reloadDocuments,
     uploadedDocuments,
     isReloadingDocs,
@@ -921,7 +946,7 @@ export const StepView: React.FC<StepViewProps> = ({
   // Step 2.10 DQ Recording States
   const [dqSaved, setDqSaved] = useState(state.metadata.dqSaved === true);
   const [dqDate, setDqDate] = useState((state.metadata.dqDate as string) || "");
-  const [dqCategory, setDqCategory] = useState("IR-1");
+  const [dqCategory, setDqCategory] = useState((state.metadata.dqCategory as string) || "");
   const [dqPost, setDqPost] = useState((state.metadata.dqPost as string) || "");
   const [dqCountry, setDqCountry] = useState((state.metadata.dqCountry as string) || "Pakistan");
 
@@ -1548,8 +1573,8 @@ export const StepView: React.FC<StepViewProps> = ({
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
 
-          {/* F-4 per-applicant step: who this step is being completed for */}
-          {isPerApplicant && (
+          {/* F-4 per-applicant step: who this step is being completed for (step_2_3 embeds this in its launch module) */}
+          {isPerApplicant && !(sId === "step_2_3" && tool?.launch_module) && (
             <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">
                 {t("journeyApplicants.workingOnFor")}
@@ -1560,6 +1585,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 progress={state.applicantProgressByStep[sId]}
                 selectedApplicantId={selectedApplicant?.id ?? null}
                 onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                variant="circles"
               />
               {selectedApplicant && actions.setApplicantStepStatus && (
                 <button
@@ -1655,7 +1681,7 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* ALERT NOTE (Step 3 SPECIFIC) */}
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-[16px] py-[12px]">
-              <Zap className="h-4 w-4 text-amber-500" />
+              {/* <Zap className="h-4 w-4 text-amber-500" /> */}
               <div className="text-[13px] leading-normal text-[#8a6200]">{tool.alert_note}</div>
             </div>
           )}
@@ -1666,7 +1692,7 @@ export const StepView: React.FC<StepViewProps> = ({
               <div className="mt-[1px] shrink-0 text-[15px] text-[#15744f]">✓</div>
               <div className="flex-1">
                 <div className="mb-[2px] text-[13px] font-semibold text-[#15744f]">
-                  {tool.launch_module?.return_note?.title || "Tool launched in a new tab"}
+                  {tool.launch_module?.return_note?.title}
                 </div>
                 <div className="text-[12px] leading-normal text-[#3a4f63]">
                   {tool.launch_module?.return_note?.body || "Complete the process and return here."}
@@ -2194,7 +2220,12 @@ export const StepView: React.FC<StepViewProps> = ({
               const preparedRequiredCount = requiredGroupItems.filter((item: any) => {
                 if (civilDocsStatus[item.id] === "reviewed") return true;
                 return Boolean(
-                  findVaultDocForItem(item.title, mapDocumentNameToId(item.title), uploadedDocuments)
+                  findVaultDocForItem(
+                    item.title,
+                    mapDocumentNameToId(item.title),
+                    uploadedDocuments,
+                    isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                  )
                 );
               }).length;
 
@@ -2221,7 +2252,12 @@ export const StepView: React.FC<StepViewProps> = ({
                     isReloadingDocs={isReloadingDocs}
                     getVaultId={(item) => mapDocumentNameToId(item.title)}
                     findVaultDoc={(item, docs) =>
-                      findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
+                      findVaultDocForItem(
+                        item.title,
+                        mapDocumentNameToId(item.title),
+                        docs,
+                        isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                      )
                     }
                     showTags={true}
                     onItemClick={(item) => {
@@ -2239,7 +2275,8 @@ export const StepView: React.FC<StepViewProps> = ({
                         onUpload: () => {
                           if (!stepEntitlement.guard()) return;
                           const defId = mapDocumentNameToId(item.title);
-                          if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
+                          const matchedDef = ALL_DOCUMENTS.find((d) => d.id === defId);
+                          if (!matchedDef) {
                             console.warn(
                               "[upload] Unknown documentDefId:",
                               defId,
@@ -2248,9 +2285,15 @@ export const StepView: React.FC<StepViewProps> = ({
                             );
                             return;
                           }
+                          const targetApplicantId =
+                            isF4CivilDocsPerApplicant &&
+                            selectedApplicant &&
+                            !isVaultDefinitionCaseShared(matchedDef)
+                              ? selectedApplicant.id
+                              : null;
                           setActiveUploadId(item.id);
                           setActiveUploadType("doc");
-                          openUploadModal(defId);
+                          openUploadModal(defId, undefined, targetApplicantId);
                         },
                       });
                     }}
@@ -2479,51 +2522,126 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   )}
 
-                  {/* Feature Cues Grid */}
-                  <div
-                    className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
-                  >
-                    {tool.launch_module.features?.map((feat: string, i: number) => (
-                      <div
-                        key={i}
-                        className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
-                        style={
-                          isChapter1
-                            ? {
-                                backgroundColor: "var(--rv-ch1-feature-bg)",
-                                borderColor: "rgba(130,132,191,0.3)",
-                              }
-                            : isChapter2
-                              ? {
-                                  backgroundColor: "var(--rv-ch2-feature-bg)",
-                                  borderColor: "rgba(82,10,80,0.28)",
-                                }
-                              : {}
-                        }
-                      >
-                        <div
-                          className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
-                            isChapter1
-                              ? "bg-[var(--rv-ch1)]"
-                              : isChapter2
-                                ? "bg-[var(--rv-ch2)]"
-                                : tool.launch_module.stripe_variant === "gold"
-                                  ? "bg-[rgba(212,168,47,0.7)]"
-                                  : tool.launch_module.stripe_variant === "green"
-                                    ? "bg-[rgba(100,220,160,0.6)]"
-                                    : isBeneficiaryTheme
-                                      ? "bg-[#20a8a8bf]"
-                                      : "bg-[var(--rv-launch-blue)]/70"
-                          }`}
-                        />
-                        <div
-                          className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
-                        >
-                          {feat}
-                        </div>
+                  {/* Compact circular applicant selector inside step_2_3 launch module */}
+                  {isPerApplicant && sId === "step_2_3" && activeApplicants.length > 0 && (
+                    <div className="mb-4 sm:mb-5">
+                      <div className="flex flex-wrap items-start gap-3 sm:gap-4">
+                        {activeApplicants.map((app, index) => {
+                          const appState = getApplicantStepState(
+                            state.applicantProgressByStep[sId],
+                            app.id
+                          );
+                          const isSelected = selectedApplicant?.id === app.id;
+                          const isDone = appState.status === "done";
+                          const isLater = appState.status === "joining_later";
+                          const palette = getApplicantAvatarPalette(index);
+                          const initials = getApplicantInitials(app.fullName, app.relation);
+
+                          return (
+                            <button
+                              key={app.id}
+                              type="button"
+                              onClick={() => onSelectApplicant?.(app.id)}
+                              className="group flex flex-col items-center gap-1.5 text-center focus:outline-none"
+                              title={`${app.fullName || app.relation} (${app.relation})`}
+                            >
+                              <div className="relative">
+                                <div
+                                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
+                                    isSelected
+                                      ? `scale-105 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.28)] ${palette.solid}`
+                                      : `${palette.light} opacity-90 group-hover:opacity-100`
+                                  }`}
+                                >
+                                  {initials}
+                                </div>
+                                {(isDone || isLater) && (
+                                  <span
+                                    className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--rv-ch2-module-bg)] text-[9px] font-bold text-white ${
+                                      isDone ? "bg-emerald-500" : "bg-amber-500"
+                                    }`}
+                                  >
+                                    {isDone ? "✓" : "…"}
+                                  </span>
+                                )}
+                              </div>
+                              <span
+                                className={`max-w-[76px] truncate text-[11px] leading-tight ${
+                                  isSelected
+                                    ? "font-bold text-white"
+                                    : "font-medium text-[var(--rv-ch2-text)]/75"
+                                }`}
+                              >
+                                {app.fullName || app.relation}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  )}
+
+                  {/* Feature Cues: compact bullet list for step_2_3 per-applicant, card grid otherwise */}
+                  {isPerApplicant && sId === "step_2_3" ? (
+                    <ul
+                      className={`flex flex-col gap-1.5 pl-1 ${tool.launch_module.button_label ? "mb-4 sm:mb-[22px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-[12.5px] leading-[1.45] text-[var(--rv-ch2-text)]/85 sm:text-[13px]"
+                        >
+                          <span className="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--rv-ch2)]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div
+                      className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <div
+                          key={i}
+                          className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
+                          style={
+                            isChapter1
+                              ? {
+                                  backgroundColor: "var(--rv-ch1-feature-bg)",
+                                  borderColor: "rgba(130,132,191,0.3)",
+                                }
+                              : isChapter2
+                                ? {
+                                    backgroundColor: "var(--rv-ch2-feature-bg)",
+                                    borderColor: "rgba(82,10,80,0.28)",
+                                  }
+                                : {}
+                          }
+                        >
+                          <div
+                            className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
+                              isChapter1
+                                ? "bg-[var(--rv-ch1)]"
+                                : isChapter2
+                                  ? "bg-[var(--rv-ch2)]"
+                                  : tool.launch_module.stripe_variant === "gold"
+                                    ? "bg-[rgba(212,168,47,0.7)]"
+                                    : tool.launch_module.stripe_variant === "green"
+                                      ? "bg-[rgba(100,220,160,0.6)]"
+                                      : isBeneficiaryTheme
+                                        ? "bg-[#20a8a8bf]"
+                                        : "bg-[var(--rv-launch-blue)]/70"
+                            }`}
+                          />
+                          <div
+                            className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
+                          >
+                            {feat}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Upload Requirements Info Block (Step 8 only) */}
                   {tool.upload_requirements && tool.upload_requirements.length > 0 && (
@@ -2552,7 +2670,18 @@ export const StepView: React.FC<StepViewProps> = ({
                         onClick={() => {
                           if (!stepEntitlement.guard()) return;
                           if (tool.launch_module.href) {
-                            openToolHref(tool.launch_module.href);
+                            let targetHref = tool.launch_module.href;
+                            if (isPerApplicant && sId === "step_2_3" && selectedApplicant) {
+                              const jKey =
+                                candidateCtx?.activeJourneyKey ||
+                                (data.journey_type || "f4").toLowerCase().replace(/[^a-z0-9]/g, "") ||
+                                "f4";
+                              const sep = targetHref.includes("?") ? "&" : "?";
+                              targetHref = `${targetHref}${sep}journeyKey=${encodeURIComponent(
+                                jKey
+                              )}&applicantId=${encodeURIComponent(selectedApplicant.id)}`;
+                            }
+                            openToolHref(targetHref);
                             setIsLaunched(true);
                           }
                         }}
@@ -2594,7 +2723,9 @@ export const StepView: React.FC<StepViewProps> = ({
                         ) : (
                           <>
                             <span>
-                              {tool.launch_module.button_label || tool.launch_module.buttonText}
+                              {isPerApplicant && sId === "step_2_3" && selectedApplicant
+                                ? `${tool.launch_module.button_label || tool.launch_module.buttonText} for ${selectedApplicant.fullName || selectedApplicant.relation}`
+                                : tool.launch_module.button_label || tool.launch_module.buttonText}
                             </span>
                             <ArrowRight
                               size={18}
@@ -5918,6 +6049,7 @@ export const StepView: React.FC<StepViewProps> = ({
           onClose={closeUploadModal}
           documentDef={getEffectiveDocDef(selectedDocumentDefId)!}
           activeJourneyId={state.backendId || data.journey_type || null}
+          applicantId={uploadApplicantId}
           onUploadComplete={async () => {
             await reloadDocuments();
 

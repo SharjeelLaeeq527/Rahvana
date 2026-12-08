@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Calendar, CheckCircle2, Clock, ExternalLink, Info, AlertTriangle } from "lucide-react";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { F4BulletinEvaluation, F4ChargeabilityArea } from "@/lib/visa-checker/f4Bulletin";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 
 interface PriorityDateWaitToolProps {
   tool: {
@@ -232,25 +233,25 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
         </div>
 
         <div className="mt-4">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="f4-pd-chargeability"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+            >
               Country of Birth (Chargeability Area)
-            </span>
-            <select
+            </label>
+            <CustomDropdown
+              id="f4-pd-chargeability"
               value={chargeabilityArea}
-              onChange={(e) => {
-                setChargeabilityArea(e.target.value as F4ChargeabilityArea);
+              onChange={(val) => {
+                setChargeabilityArea(val as F4ChargeabilityArea);
                 setSavedBanner(false);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
-            >
-              {CHARGEABILITY_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={CHARGEABILITY_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
         </div>
 
         <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] p-3">

@@ -2,7 +2,7 @@
 
 import { JOURNEY_VIEW_TOP } from "@/app/components/journey-engine/viewSpacing";
 import React, { useMemo, useState } from "react";
-import { ChevronRight, AlertTriangle, Lock } from "lucide-react";
+import { ChevronRight, ChevronDown, AlertTriangle, Lock, Users } from "lucide-react";
 import { RoadmapDataV3 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import { getActiveStepsForStage, getStageProgress } from "./journeyHelpers";
@@ -10,6 +10,11 @@ import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { getStepLockStatus, getModalFeatureForTier } from "@/lib/entitlements/hardLockRules";
 import { isPerApplicantStep } from "@/lib/journey/applicantScope";
+import {
+  getApplicantsForStep,
+  getApplicantsMissingDobForStep,
+  getStepApplicantProgress,
+} from "@/lib/journey/applicantHelpers";
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
 import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
 // import Image from "next/image";
@@ -28,6 +33,20 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   // F-4: principal + derivatives of the active sibling (empty for other categories)
   const activeApplicants = useActiveApplicantsSafe();
   const [upgradeModalFeature, setUpgradeModalFeature] = useState<string | null>(null);
+  const [expandedApplicantStepIds, setExpandedApplicantStepIds] = useState<Set<string>>(new Set());
+
+  const toggleApplicantAccordion = (e: React.MouseEvent, stepId: string) => {
+    e.stopPropagation();
+    setExpandedApplicantStepIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(stepId)) {
+        next.delete(stepId);
+      } else {
+        next.add(stepId);
+      }
+      return next;
+    });
+  };
 
   const chapters = data.chapters;
   const chapter = chapters[chapterIdx];
@@ -359,18 +378,53 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   </div>
                 )}
 
-                {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
-                {isPerApplicantStep(step) && !isStepLocked && (
-                  <ApplicantSubtaskList
-                    step={step}
-                    applicants={activeApplicants}
-                    progress={state.applicantProgressByStep[sId]}
-                    compact
-                    onSelectApplicant={(applicantId) =>
-                      onSelectStep(chapterIdx, fullStepIdx, applicantId)
-                    }
-                  />
-                )}
+                {/* F-4 per-applicant collapsible sub-tasks */}
+                {isPerApplicantStep(step) &&
+                  !isStepLocked &&
+                  activeApplicants.length > 0 &&
+                  (getApplicantsForStep(step, activeApplicants).length > 0 ||
+                    getApplicantsMissingDobForStep(step, activeApplicants).length > 0) &&
+                  (() => {
+                    const summary = getStepApplicantProgress(
+                      step,
+                      { applicants: state.applicantProgressByStep[sId] },
+                      activeApplicants
+                    );
+                    const isSubtasksExpanded = expandedApplicantStepIds.has(sId);
+                    return (
+                      <div className="mt-2" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={(e) => toggleApplicantAccordion(e, sId)}
+                          aria-expanded={isSubtasksExpanded}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100"
+                        >
+                          <Users className="h-3 w-3 text-[#0A4F49]" />
+                          <span>
+                            {summary.done}/{summary.counted} Applicants
+                          </span>
+                          <ChevronDown
+                            className={`h-3 w-3 text-slate-500 transition-transform duration-200 ${
+                              isSubtasksExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {isSubtasksExpanded && (
+                          <div className="mt-2 rounded-xl border border-slate-100 bg-white p-2">
+                            <ApplicantSubtaskList
+                              step={step}
+                              applicants={activeApplicants}
+                              progress={state.applicantProgressByStep[sId]}
+                              compact
+                              onSelectApplicant={(applicantId) =>
+                                onSelectStep(chapterIdx, fullStepIdx, applicantId)
+                              }
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
               </div>
             );
           })}
@@ -467,6 +521,21 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
               iconText = textColor;
             }
 
+            const hasApplicantSubtasks =
+              isPerApplicantStep(step) &&
+              !isStepLocked &&
+              activeApplicants.length > 0 &&
+              (getApplicantsForStep(step, activeApplicants).length > 0 ||
+                getApplicantsMissingDobForStep(step, activeApplicants).length > 0);
+            const isSubtasksExpanded = hasApplicantSubtasks && expandedApplicantStepIds.has(sId);
+            const applicantSummary = hasApplicantSubtasks
+              ? getStepApplicantProgress(
+                  step,
+                  { applicants: state.applicantProgressByStep[sId] },
+                  activeApplicants
+                )
+              : null;
+
             return (
               <div
                 key={sId}
@@ -478,31 +547,85 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   }
                   onSelectStep(chapterIdx, fullStepIdx);
                 }}
-                className={`group animate-in fade-in slide-in-from-right-2 flex cursor-pointer items-center gap-5 rounded-[13px] border-[1.5px] px-5 py-3.5 transition-all duration-500 ${borderColor} ${bgColor} relative ${
+                className={`group animate-in fade-in slide-in-from-right-2 flex cursor-pointer flex-col rounded-[13px] border-[1.5px] px-5 py-3.5 transition-all duration-500 ${borderColor} ${bgColor} relative ${
                   isCompleted
                     ? "shadow-[0_8px_32px_rgba(36,42,66,0.18),0_3px_16px_rgba(44,62,80,0.13)]"
                     : "shadow-[0_4px_20px_rgba(36,42,66,0.13),0_2px_8px_rgba(44,62,80,0.10)] hover:shadow-[0_8px_32px_rgba(36,42,66,0.18),0_3px_16px_rgba(44,62,80,0.13)]"
                 } active:scale-[0.98] ${!isStepLocked && isCurrent ? (isChapter3 ? "before:bg-[#051738]" : isChapter2 ? "before:bg-[#520a50]" : "before:bg-[#8284bf]") + ' before:content-[" "] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full' : ""} `}
                 style={{ animationDelay: `${idx * 40}ms` }}
               >
-                <div className="relative flex shrink-0 items-center">
-                  <div
-                    className={`flex items-center justify-center rounded-full border-2 text-[10px] font-bold tracking-[0.04em] transition-all ${iconBg} ${iconBorder} ${iconText} h-7 w-7 shadow-[0_1.5px_6px_rgba(36,42,66,0.10)]`}
-                  >
-                    {isCompleted ? "✓" : idx + 1}
+                <div className="flex w-full items-center gap-5">
+                  <div className="relative flex shrink-0 items-center">
+                    <div
+                      className={`flex items-center justify-center rounded-full border-2 text-[10px] font-bold tracking-[0.04em] transition-all ${iconBg} ${iconBorder} ${iconText} h-7 w-7 shadow-[0_1.5px_6px_rgba(36,42,66,0.10)]`}
+                    >
+                      {isCompleted ? "✓" : idx + 1}
+                    </div>
                   </div>
+                  <div className="min-w-0 flex-1">
+                    <div className={`text-[14px] leading-[1.3] font-semibold ${textColor}`}>
+                      {step.step_name || (step as any).name}
+                    </div>
+                    <div
+                      className={`mt-0.25 text-[11.5px] font-semibold ${isStepLocked ? "text-[#a8b5c0]" : isCompleted ? "text-white" : "text-[#23232b]"}`}
+                    >
+                      {step.step_short_description || ""}
+                    </div>
+                  </div>
+                  {hasApplicantSubtasks && applicantSummary && (
+                    <button
+                      type="button"
+                      onClick={(e) => toggleApplicantAccordion(e, sId)}
+                      aria-expanded={isSubtasksExpanded}
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                        isCompleted
+                          ? "border-white/30 bg-white/15 text-white hover:bg-white/25"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      }`}
+                    >
+                      <Users className="h-3 w-3" />
+                      <span>
+                        {applicantSummary.done}/{applicantSummary.counted}
+                      </span>
+                      <ChevronDown
+                        className={`h-3 w-3 transition-transform duration-200 ${
+                          isSubtasksExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  )}
+                  {isStepLocked ? (
+                    <div
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.03em] ${
+                        accessTier === "basic"
+                          ? "border-[#7ecfc6] bg-[#e7f7f5] text-[#166b62]"
+                          : accessTier === "premium"
+                            ? "border-[#c5b9ff] bg-[#f0ebff] text-[#4b3587]"
+                            : "border-[#d8b95d] bg-[#fff4cf] text-[#7a560f]"
+                      }`}
+                    >
+                      <Lock size={10} strokeWidth={2.5} />
+                      <span>{accessTierLabel}</span>
+                    </div>
+                  ) : (
+                    <ChevronRight
+                      className="shrink-0 text-[#b3a6b3] opacity-30"
+                      size={14}
+                      strokeWidth={3}
+                    />
+                  )}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className={`text-[14px] leading-[1.3] font-semibold ${textColor}`}>
-                    {step.step_name || (step as any).name}
-                  </div>
+
+                {/* Collapsible F-4 per-applicant sub-tasks */}
+                {isSubtasksExpanded && (
                   <div
-                    className={`mt-0.25 text-[11.5px] font-semibold ${isStepLocked ? "text-[#a8b5c0]" : isCompleted ? "text-white" : "text-[#23232b]"}`}
+                    className={`mt-3 border-t pt-2.5 pl-12 ${
+                      isCompleted
+                        ? "rounded-xl border-white/20 bg-white p-3 text-slate-900"
+                        : "border-slate-100"
+                    }`}
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    {step.step_short_description || ""}
-                  </div>
-                  {/* F-4 per-applicant sub-tasks (tapping a person opens that person) */}
-                  {isPerApplicantStep(step) && !isStepLocked && (
                     <ApplicantSubtaskList
                       step={step}
                       applicants={activeApplicants}
@@ -512,27 +635,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                         onSelectStep(chapterIdx, fullStepIdx, applicantId)
                       }
                     />
-                  )}
-                </div>
-                {isStepLocked ? (
-                  <div
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.03em] ${
-                      accessTier === "basic"
-                        ? "border-[#7ecfc6] bg-[#e7f7f5] text-[#166b62]"
-                        : accessTier === "premium"
-                          ? "border-[#c5b9ff] bg-[#f0ebff] text-[#4b3587]"
-                          : "border-[#d8b95d] bg-[#fff4cf] text-[#7a560f]"
-                    }`}
-                  >
-                    <Lock size={10} strokeWidth={2.5} />
-                    <span>{accessTierLabel}</span>
                   </div>
-                ) : (
-                  <ChevronRight
-                    className="shrink-0 text-[#b3a6b3] opacity-30"
-                    size={14}
-                    strokeWidth={3}
-                  />
                 )}
               </div>
             );

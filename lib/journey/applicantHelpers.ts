@@ -14,6 +14,12 @@ export const APPLICANT_STEP_STATUSES: ReadonlyArray<ApplicantStepStatus> = [
   "joining_later",
 ];
 
+export function isF4JourneyType(journeyType?: string | null): boolean {
+  if (!journeyType) return false;
+  const normalized = journeyType.toLowerCase().trim();
+  return normalized === "f4" || normalized === "f-4" || normalized.startsWith("f4_");
+}
+
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/;
 
 /**
@@ -206,4 +212,62 @@ export function getNextTodoApplicantForStep(
     if (candidate && recipients.some((r) => r.id === candidate.id)) return candidate;
   }
   return null;
+}
+
+export interface ApplicantAvatarPalette {
+  /** Soft pastel classes for light card backgrounds */
+  light: string;
+  /** Rich solid fill + white text for dark/tinted module backgrounds */
+  solid: string;
+}
+
+const APPLICANT_AVATAR_PALETTES: ApplicantAvatarPalette[] = [
+  {
+    light: "border-teal-300 bg-teal-100 text-teal-800",
+    solid: "bg-teal-600 text-white",
+  },
+  {
+    light: "border-indigo-300 bg-indigo-100 text-indigo-800",
+    solid: "bg-indigo-600 text-white",
+  },
+  {
+    light: "border-rose-300 bg-rose-100 text-rose-800",
+    solid: "bg-rose-600 text-white",
+  },
+  {
+    light: "border-amber-300 bg-amber-100 text-amber-800",
+    solid: "bg-amber-600 text-white",
+  },
+  {
+    light: "border-violet-300 bg-violet-100 text-violet-800",
+    solid: "bg-violet-600 text-white",
+  },
+  {
+    light: "border-sky-300 bg-sky-100 text-sky-800",
+    solid: "bg-sky-600 text-white",
+  },
+  {
+    light: "border-emerald-300 bg-emerald-100 text-emerald-800",
+    solid: "bg-emerald-600 text-white",
+  },
+  {
+    light: "border-fuchsia-300 bg-fuchsia-100 text-fuchsia-800",
+    solid: "bg-fuchsia-600 text-white",
+  },
+];
+
+export function getApplicantAvatarPalette(index: number): ApplicantAvatarPalette {
+  return APPLICANT_AVATAR_PALETTES[Math.abs(index) % APPLICANT_AVATAR_PALETTES.length];
+}
+
+export function getApplicantInitials(
+  fullName?: string | null,
+  relation?: string | null
+): string {
+  return (fullName || relation || "?")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
 }

@@ -41,6 +41,7 @@ import { Input } from "@/components/ui/input";
 interface DocumentCardProps {
   documentDef: DocumentDefinition;
   uploadedDoc?: UploadedDocument;
+  applicantLabel?: string | null;
   onUpload: (replaceId?: string) => void;
   onDownload?: () => void;
   onDelete?: () => void;
@@ -54,6 +55,7 @@ interface DocumentCardProps {
 export function DocumentCard({
   documentDef,
   uploadedDoc,
+  applicantLabel,
   onUpload,
   onDownload,
   onDelete,
@@ -205,11 +207,16 @@ export function DocumentCard({
                     </Button>
                   </div>
                 ) : (
-                  <h3 className="flex items-center gap-1 text-[15px] leading-snug font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  <h3 className="flex flex-wrap items-center gap-1.5 text-[15px] leading-snug font-extrabold tracking-tight text-slate-900 dark:text-white">
                     {t(`documentVaultPage.documents.${documentDef.id}.name`) !==
                     `documentVaultPage.documents.${documentDef.id}.name`
                       ? t(`documentVaultPage.documents.${documentDef.id}.name`)
                       : documentDef.name}
+                    {applicantLabel && (
+                      <span className="inline-flex items-center rounded-full border border-[#d0e4f7] bg-[#f8fbff] px-2 py-0.5 text-[10.5px] font-semibold text-[#2d4a6e]">
+                        {applicantLabel}
+                      </span>
+                    )}
                     {documentDef.id.startsWith("dynamic-") && (
                       <div className="inline-flex items-center gap-0.5">
                         <Button

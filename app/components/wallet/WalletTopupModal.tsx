@@ -193,7 +193,7 @@ export function WalletTopupModal({ balance, initialAmount, returnUrl, onClose }:
             onClick={handlePay}
             disabled={amount === null || submitting}
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0d7377] px-4 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#0a5c5f] disabled:cursor-not-allowed disabled:opacity-50"
-          >
+         >
             {submitting ? (
               <>
                 <Loader2 size={16} className="animate-spin" />
