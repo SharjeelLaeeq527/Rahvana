@@ -239,6 +239,12 @@ has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
   inheritance, not tier-gated. _Standalone mode:_ draft key `"standalone"`, no candidate data,
   gated by `plan.canUse("smart_form_filler")`; `api/visa-forms/[formCode]/progress` never falls
   back to the legacy `global` draft for standalone.
+  Journey I-130: the relationship is set from the category and its card is skipped, except F-4,
+  which keeps the card visible because item 1.a ("related through adoption?") is pre-selected
+  from the eligibility quest (`lib/forms/i130JourneyPrefill.ts`, passed by
+  `EmbeddedToolContainer` as `journeyPrefill`; fills empty fields only, the user can change it).
+  Known gap: IR-5 / IR-2 still skip the card, so its "born in wedlock / stepchild / adopted"
+  follow-up is never asked in a journey.
 
 **Journey toolbox (app groups).** `types/app-groups.ts` + `lib/constants/journey-app-groups.ts`
 define `JOURNEY_APP_GROUPS`: **Tools** (221g planner, interview prep, sponsorship calculator,
