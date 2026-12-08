@@ -2768,6 +2768,10 @@ export default function MedicalAppointmentTool({
                   journey_category: journeyContext?.journeyCategory || null,
                 }
               : { source: "standalone" }),
+            // F-4 specific: pass applicant ID for per-applicant request tracking
+            ...(isJourney && journeyContext?.journeyCategory === "F-4"
+              ? { applicantId: subject?.id || "principal" }
+              : {}),
             // Exclude file objects from the initial request
             scannedPassport: undefined,
             kOneLetter: undefined,
