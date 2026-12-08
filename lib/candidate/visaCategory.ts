@@ -27,6 +27,8 @@ export function getBaseVisaCategory(journeyTypeOrVisa?: string | null): VisaCate
   if (normalized.startsWith("ir2")) return "IR-2";
   if (normalized.startsWith("cr1")) return "CR-1";
   if (normalized.startsWith("cr2")) return "CR-2";
+  // "f4", "f-4", "F4" and the "f4-journey" slug (the generic fallback below would turn the
+  // slug into "F4-JOURNEY").
   if (normalized.startsWith("f4")) return "F-4";
   if (normalized === "f1") return "F-1 Student Visa";
 

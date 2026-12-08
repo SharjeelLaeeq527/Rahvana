@@ -14,7 +14,7 @@ export type CandidateRelation =
   | "AdoptiveParent"
   | "Child"
   | "Spouse"
-  | "Sibling"
+  | "Sibling" // F-4: brother or sister of the U.S. citizen petitioner
   | "Other";
 
 export type CandidateTier = "free" | "basic" | "premium" | "executive";

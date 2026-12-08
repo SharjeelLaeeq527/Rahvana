@@ -200,6 +200,7 @@ import {
   type JourneyServiceRecord,
 } from "@/lib/journey/toolModeGuards";
 import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJourneyServiceStatus";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
 
 /**
  * Find a vault document that matches an item, considering dynamic categories.
@@ -237,9 +238,7 @@ function findVaultDocForItem<T extends { documentDefId: string; applicantId?: st
     for (const opt of parentDef.suggestions) {
       const subId = mapDocumentNameToId(opt);
       if (subId !== mappedId && subId !== "misc-document") {
-        const m = uploadedDocs.find(
-          (d) => d.documentDefId === subId && matchesApplicant(d, subId)
-        );
+        const m = uploadedDocs.find((d) => d.documentDefId === subId && matchesApplicant(d, subId));
         if (m) return m;
       }
     }
@@ -359,9 +358,7 @@ export const StepView: React.FC<StepViewProps> = ({
   const ctxApplicants = useActiveApplicantsSafe();
   const activeApplicants = useMemo(
     () =>
-      ctxApplicants.length > 0
-        ? ctxApplicants
-        : resolveApplicantsList(null, rawState.metadata),
+      ctxApplicants.length > 0 ? ctxApplicants : resolveApplicantsList(null, rawState.metadata),
     [ctxApplicants, rawState.metadata]
   );
   const rawChapters = data.chapters || (data as any).stages;
@@ -425,11 +422,15 @@ export const StepView: React.FC<StepViewProps> = ({
   // The step summary card reflects the LIVE journey request, so deleting it in the
   // backend clears the card instead of showing ghost info.
   const journeyTypeToken = (data.journey_type || "IR1").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const toolJourneyCategory = journeyTypeToken.startsWith("IR")
-    ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyTypeToken === "F4"
-      ? "F-4"
-      : journeyTypeToken || "IR-1";
+  // Shared resolver: "IR2" -> "IR-2" as before, and "F4" -> "F-4" (the old IR-only parsing
+  // returned "F4", which matches no category).
+  const toolJourneyCategory = getBaseVisaCategory(data.journey_type || "IR1");
+  // const toolJourneyCategory = journeyTypeToken.startsWith("IR")
+  //   ? `IR-${journeyTypeToken.slice(2)}`
+  //   : journeyTypeToken === "F4"
+  //     ? "F-4"
+  //     : journeyTypeToken || "IR-1";
+
   const toolJourneySlug = `${journeyTypeToken.toLowerCase()}-journey`;
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,
@@ -2201,7 +2202,10 @@ export const StepView: React.FC<StepViewProps> = ({
             (() => {
               const rawGroups = tool.doc_list.groups || [];
               const isF4CivilDocsPerApplicant =
-                normJourneyType === "F4" && sId === "step_2_4" && isPerApplicant && !!selectedApplicant;
+                normJourneyType === "F4" &&
+                sId === "step_2_4" &&
+                isPerApplicant &&
+                !!selectedApplicant;
               const personalizedGroups =
                 isF4CivilDocsPerApplicant && selectedApplicant
                   ? filterCivilDocGroupsForApplicant(rawGroups, selectedApplicant)
@@ -2674,7 +2678,9 @@ export const StepView: React.FC<StepViewProps> = ({
                             if (isPerApplicant && sId === "step_2_3" && selectedApplicant) {
                               const jKey =
                                 candidateCtx?.activeJourneyKey ||
-                                (data.journey_type || "f4").toLowerCase().replace(/[^a-z0-9]/g, "") ||
+                                (data.journey_type || "f4")
+                                  .toLowerCase()
+                                  .replace(/[^a-z0-9]/g, "") ||
                                 "f4";
                               const sep = targetHref.includes("?") ? "&" : "?";
                               targetHref = `${targetHref}${sep}journeyKey=${encodeURIComponent(
@@ -2825,7 +2831,8 @@ export const StepView: React.FC<StepViewProps> = ({
           {sId === "step_2_3" &&
             (() => {
               const prof = profile as Record<string, any> | null;
-              const isF4PerApplicant = normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
+              const isF4PerApplicant =
+                normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
               const isDerivativeApplicant =
                 isF4PerApplicant && selectedApplicant?.relation !== "Principal";
 
@@ -3765,6 +3772,7 @@ export const StepView: React.FC<StepViewProps> = ({
                   isChapter1={isChapter1}
                   isChapter2={isChapter2}
                   isChapter3={isChapter3}
+                  journeyType={data.journey_type}
                   onLaunchTool={onLaunchTool ? (key) => onLaunchTool(key) : undefined}
                 />
               </div>

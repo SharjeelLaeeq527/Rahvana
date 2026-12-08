@@ -21,7 +21,11 @@ import { useCandidate } from "@/app/context/CandidateContext";
 import { usePlan } from "@/app/context/PlanContext";
 import { PageGate } from "@/app/components/entitlements/PageGate";
 import { useUserProfile } from "@/app/context/UserProfileContext";
-import { canonicalJourneyKey, getJourneyKeyForCandidate } from "@/lib/candidate/candidateKeys";
+import {
+  canonicalJourneyKey,
+  findCandidateForJourneyKey,
+  getJourneyKeyForCandidate,
+} from "@/lib/candidate/candidateKeys";
 import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 
 type PortalType = "USCIS" | "NVC" | "COURIER";
@@ -211,17 +215,19 @@ const PortalWallet: React.FC = () => {
         if (!seenCaseIds.has(caseId)) {
           seenCaseIds.add(caseId);
 
-          // Look up matching candidate in profile/candidates
-          const cand = candidates.find(
-            (c) =>
-              c.id === candidateId ||
-              (c.visaCategory && getBaseVisaCategory(c.visaCategory) === baseCategory)
-          );
+          // The roster candidate who owns this journey key (category slot), never just "any
+          // candidate of the same category", which gave a second sibling / child the first one's
+          // name. The legacy id match is kept only as a fallback.
+          const cand =
+            findCandidateForJourneyKey(candidates, jType) ||
+            candidates.find((c) => c.id === candidateId) ||
+            undefined;
 
           const isParent = baseCategory === "IR-5";
           const isSibling = baseCategory === "F-4";
           const journey: Journey = isParent ? "IR-5" : isSibling ? "F-4" : "IR-2";
-          let journeyLabel = isParent ? "Parent" : isSibling ? "Sibling" : "Child";
+          const genericLabel = isParent ? "Parent" : isSibling ? "Sibling" : "Child";
+          let journeyLabel = genericLabel;
           if (cand?.relation && cand.relation !== "Other") {
             journeyLabel = cand.relation === "AdoptiveParent" ? "Adoptive Parent" : cand.relation;
           }
@@ -239,11 +245,7 @@ const PortalWallet: React.FC = () => {
               ? cand.relation === "AdoptiveParent"
                 ? "Adoptive Parent"
                 : cand.relation
-              : isParent
-                ? "Parent"
-                : isSibling
-                  ? "Sibling"
-                  : "Child";
+              : genericLabel;
 
           cases.push({
             id: caseId,
@@ -252,6 +254,7 @@ const PortalWallet: React.FC = () => {
             name,
             role,
             candidateId,
+            rosterCandidateId: cand?.id,
             journeyDbId: j.id,
             journeyType: jType,
           });
@@ -322,7 +325,7 @@ const PortalWallet: React.FC = () => {
 
       if (!alreadyCovered && !seenCaseIds.has(caseId)) {
         seenCaseIds.add(caseId);
-        let journeyLabel = isSibling
+        const journeyLabel = isSibling
           ? "Sibling"
           : isParent
             ? "Parent"
@@ -1032,8 +1035,11 @@ const PortalWallet: React.FC = () => {
         onSelect={(id) => {
           setSelectedCaseId(id);
           const match = walletCases.find((c) => c.id === id);
-          if (setActiveCandidateId && match?.candidateId && match.candidateId !== "ir1") {
-            setActiveCandidateId(match.candidateId);
+          // Switch the app to the candidate who owns this journey. The credential key
+          // (candidateId) is derived from the journey key and can name someone else.
+          const switchTo = match?.rosterCandidateId || match?.candidateId;
+          if (setActiveCandidateId && switchTo && switchTo !== "ir1") {
+            setActiveCandidateId(switchTo);
           }
         }}
         portalStatus={loading ? null : portalStatus}
