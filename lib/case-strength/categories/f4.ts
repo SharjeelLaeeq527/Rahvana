@@ -419,6 +419,271 @@ const step_2_4: StepChecker = ({ state, uploadedDocuments, eligibilityAnswers, s
   return checks;
 };
 
+const step_2_5: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_5
+    ? [...COMMON_STEP_CHECKERS.step_2_5(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const result = md.sponsorshipResult as
+    | { householdSize?: number; isEligible?: boolean }
+    | undefined;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const minExpectedHousehold = 1 + Math.max(1, activeImmigrants);
+
+  if (result && typeof result.householdSize === "number" && result.householdSize < minExpectedHousehold) {
+    checks.push({
+      level: "warning",
+      title: `Household size (${result.householdSize}) may omit accompanying F-4 family members`,
+      hint: `Count the petitioner plus ${activeImmigrants} active accompanying intending immigrant(s) (minimum household size ${minExpectedHousehold}). Derivatives joining later are excluded until they immigrate.`,
+    });
+  } else if (!result && activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Count all ${activeImmigrants} accompanying applicants in Form I-864`,
+      hint: "Form I-864EZ cannot be used when the sibling is accompanied by a spouse or children; use Form I-864 and include them in Part 5 household size.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_6: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_6
+    ? [...COMMON_STEP_CHECKERS.step_2_6(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const selectedScenario = typeof md.selectedScenario === "string" ? md.selectedScenario : "";
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on Form I-864`,
+      hint:
+        selectedScenario === "pet-only"
+          ? "With accompanying derivatives, file standard Form I-864 (not Form I-864EZ) and attach clear IRS transcripts, W-2s, and U.S. domicile evidence for the petitioner."
+          : "Ensure the petitioner and any joint sponsor or household member file complete Form I-864 / I-864A evidence covering the principal sibling and all active derivatives.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_7: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_7
+    ? [...COMMON_STEP_CHECKERS.step_2_7(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const result = md.sponsorshipResult as { isEligible?: boolean } | undefined;
+  const jsCount = Number(md.jsCount ?? 0);
+  const hhCount = Number(md.hhCount ?? 0);
+
+  if (activeImmigrants > 1 && result && result.isEligible === false && jsCount === 0 && hhCount === 0) {
+    checks.push({
+      level: "info",
+      title: `Cover all ${activeImmigrants} accompanying applicants with your sponsor setup`,
+      hint: `Larger F-4 households raise the 125% guideline. A joint sponsor must qualify for their own household plus all ${activeImmigrants} accompanying applicants on a separate Form I-864, or a household member must combine income via Form I-864A.`,
+    });
+  } else if (activeImmigrants > 1 && (jsCount > 0 || hhCount > 0)) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on joint/household forms`,
+      hint: `Verify every joint sponsor's Form I-864 (or household member's Form I-864A) reflects the principal sibling and ${activeImmigrants - 1} active derivative(s); follow-to-join derivatives are excluded until they immigrate.`,
+    });
+  }
+
+  return checks;
+};
+
+const step_2_8: StepChecker = (ctx) => {
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const baseChecks = COMMON_STEP_CHECKERS.step_2_8 ? COMMON_STEP_CHECKERS.step_2_8(ctx) : [];
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  );
+  const progressByStep = ctx.state?.applicantProgressByStep || {};
+  const ds260Progress = progressByStep.step_2_3 || {};
+  const civilProgress = progressByStep.step_2_4 || {};
+  const done = (key: string) => Boolean(ctx.state?.completedSteps?.has?.(key));
+
+  const missingDs260Names = activeImmigrants
+    .filter((a) => ds260Progress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+  const missingCivilNames = activeImmigrants
+    .filter((a) => civilProgress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+
+  const checks: StepCheck[] = [];
+  for (const c of baseChecks) {
+    // Replace generic Step 3 / Step 4 incomplete messages with F-4 per-applicant specifics when known
+    if (c.title === "DS-260 not finished yet" && activeImmigrants.length > 0 && !done("step_2_3")) {
+      const pendingLabel =
+        missingDs260Names.length > 0 ? `: ${missingDs260Names.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `DS-260 not finished for all accompanying applicants`,
+        hint: `Complete and submit Form DS-260 in Chapter 2 Step 7 before final NVC submission${pendingLabel}.`,
+      });
+      continue;
+    }
+    if (
+      c.title === "Civil documents not all prepared" &&
+      activeImmigrants.length > 0 &&
+      !done("step_2_4")
+    ) {
+      const pendingLabel =
+        missingCivilNames.length > 0 ? `: ${missingCivilNames.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `Civil documents not finished for all accompanying applicants`,
+        hint: `Complete and upload required civil documents in Chapter 2 Step 8 before submitting${pendingLabel}.`,
+      });
+      continue;
+    }
+    checks.push(c);
+  }
+
+  // Catch cases where step completion flag was set or partial per-applicant tracking shows gaps
+  if (done("step_2_3") && Object.keys(ds260Progress).length > 0 && missingDs260Names.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `DS-260 still pending for ${missingDs260Names.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has submitted Form DS-260 before pressing Submit Documents in CEAC.",
+    });
+  }
+  if (done("step_2_4") && Object.keys(civilProgress).length > 0 && missingCivilNames.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `Civil documents still pending for ${missingCivilNames.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has all required civil records uploaded and assigned before submitting.",
+    });
+  }
+
+  if (activeImmigrants.length > 1) {
+    checks.push({
+      level: "info",
+      title: `Verify CEAC shows Submitted for all ${activeImmigrants.length} accompanying applicants`,
+      hint: "Press Submit Documents in both the AOS and Civil Documents tabs so files do not stay stuck in Uploaded status.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_9: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.submissionSaved) {
+    checks.push({
+      level: "info",
+      title: "Confirm CEAC submission status in Chapter 2 Step 12",
+      hint: "Record your submission date once both the AOS and Civil Documents tabs show Submitted in CEAC.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Monitor CEAC review messages for all ${activeImmigrants} accompanying applicants`,
+      hint: "NVC can accept documents for some family members while flagging one derivative's civil document. Check each person's CEAC slot so no FE notice is missed.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_10: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.dqDate) {
+    checks.push({
+      level: "info",
+      title: "Record your DQ date once every accompanying applicant is Accepted",
+      hint:
+        activeImmigrants > 1
+          ? `Confirm all ${activeImmigrants} accompanying applicants and Form I-864 show Accepted in CEAC, then save your DQ date.`
+          : "Confirm all submitted civil documents and Form I-864 show Accepted in CEAC, then save your DQ date.",
+    });
+  } else if (!md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Watch the F-4 Final Action Date after DQ",
+      hint: "Documentary Qualification completes NVC review, but F-4 interviews are scheduled only after your priority date is current on Chart A (Final Action Dates).",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_11: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.dqDate) {
+    checks.push({
+      level: "info",
+      title: "Record your DQ date in Step 2.10",
+      hint: "Saving your DQ date lets you compare your family case against U.S. Embassy Islamabad's Family-Sponsored Preference scheduling queue.",
+    });
+  }
+
+  if (!md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Both DQ status and a current F-4 Final Action Date are required",
+      hint: "For F-4 sibling cases, NVC schedules interviews only after your priority date is current on Chart A (Final Action Dates) and an Islamabad Family-Sponsored Preference slot opens.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Keep passports valid for all ${activeImmigrants} accompanying applicants`,
+      hint: "Ensure every accompanying applicant holds a passport valid at least 6 months beyond anticipated travel while waiting in the interview queue.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_12: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_12
+    ? [...COMMON_STEP_CHECKERS.step_2_12(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Confirm all ${activeImmigrants} accompanying applicants are listed on the Interview Letter`,
+      hint: "Verify the principal sibling and every active derivative appear on the NVC appointment notice. Contact the embassy or NVC immediately if any accompanying family member was omitted.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -440,6 +705,14 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_2,
   step_2_3,
   step_2_4,
+  step_2_5,
+  step_2_6,
+  step_2_7,
+  step_2_8,
+  step_2_9,
+  step_2_10,
+  step_2_11,
+  step_2_12,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

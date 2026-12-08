@@ -3,6 +3,7 @@
  * Centralized definition of all routes used in the application.
  */
 import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
+import { F4_ENABLED } from "@/lib/feature-flags";
 
 export const ROUTES = {
   HOME: "/",
@@ -33,7 +34,8 @@ export function getJourneyHrefByType(journeyType?: string | null): string {
   // CR-2 shares the IR-2 journey (docs/ir2-implementation-plan.md, decision D1).
   if (base === "IR-2" || base === "CR-2") return ROUTES.IR2_JOURNEY;
   if (base === "IR-1" || base === "CR-1") return ROUTES.JOURNEY;
-  if (base === "F-4") return ROUTES.F4_JOURNEY;
+  // F-4 is flag-gated: with the flag off it stays unrouted ("" below), like any unknown category.
+  if (base === "F-4" && F4_ENABLED) return ROUTES.F4_JOURNEY;
   // A recognized-but-unrouted or genuinely UNKNOWN category (e.g. a student visa): do NOT
   // silently claim the IR-1 route (that would mislabel other categories - decision 5, explicit
   // unknown). Return "" so navigators, which guard on a falsy href, do not push a wrong route.

@@ -7,6 +7,14 @@ import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import { calculateF4Cspa, type F4CspaInput, type F4CspaStatus } from "@/lib/tools/cspa/f4Cspa";
 import { formatAge, formatDate } from "@/lib/tools/cspa/ageOut";
 import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+import FieldLabel from "../../shared/FieldLabel";
+
+const MARITAL_STATUS_OPTIONS = [
+  { value: "never_married", label: "Never married (unmarried)" },
+  { value: "married", label: "Married (ineligible as derivative)" },
+  { value: "previously_married", label: "Previously married (divorced/widowed)" },
+];
 
 export interface F4CspaWatchRecord {
   input: F4CspaInput;
@@ -93,18 +101,21 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     [md.applicants]
   );
 
-  const savedRecord = (md.cspaWatch ||
-    applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
+  const savedRecord = (md.cspaWatch || applicantsObj[applicant.id]?.cspaWatch) as
+    F4CspaWatchRecord | undefined;
 
   const defaultPriorityDate = String(
-    md.priorityDate || md.uscis_priority_date || approvalDetails?.priorityDate || md.priority_date || ""
+    md.priorityDate ||
+      md.uscis_priority_date ||
+      approvalDetails?.priorityDate ||
+      md.priority_date ||
+      ""
   );
   const defaultApprovalDate = String(md.approvalDate || approvalDetails?.approvalDate || "");
 
   const [dob, setDob] = useState(savedRecord?.input?.dateOfBirth || applicant.dateOfBirth || "");
   const [maritalStatus, setMaritalStatus] = useState<F4CspaInput["maritalStatus"]>(
-    savedRecord?.input?.maritalStatus ||
-      (applicant.isMarried ? "married" : "never_married")
+    savedRecord?.input?.maritalStatus || (applicant.isMarried ? "married" : "never_married")
   );
   const [priorityDate, setPriorityDate] = useState(
     savedRecord?.input?.priorityDate || defaultPriorityDate
@@ -118,23 +129,42 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
   const [soughtToAcquireDate, setSoughtToAcquireDate] = useState(
     savedRecord?.input?.soughtToAcquireDate || ""
   );
-  const [saving, setSaving] = useState(false);
+  const [pendingAction, setPendingAction] = useState<"save" | "complete" | null>(null);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const prevApplicantIdRef = React.useRef<string>(applicant.id);
+  const isDirtyRef = React.useRef<boolean>(false);
 
   useEffect(() => {
-    const rec = (md.cspaWatch ||
-      applicantsObj[applicant.id]?.cspaWatch) as F4CspaWatchRecord | undefined;
+    const switchedApplicant = prevApplicantIdRef.current !== applicant.id;
+    if (switchedApplicant) {
+      prevApplicantIdRef.current = applicant.id;
+      isDirtyRef.current = false;
+      setSavedMsg(null);
+      setErrorMsg(null);
+    }
+    if (!switchedApplicant && isDirtyRef.current) {
+      return;
+    }
+    const rec = (md.cspaWatch || applicantsObj[applicant.id]?.cspaWatch) as
+      F4CspaWatchRecord | undefined;
     setDob(rec?.input?.dateOfBirth || applicant.dateOfBirth || "");
     setMaritalStatus(
-      rec?.input?.maritalStatus ||
-        (applicant.isMarried ? "married" : "never_married")
+      rec?.input?.maritalStatus || (applicant.isMarried ? "married" : "never_married")
     );
     setPriorityDate(rec?.input?.priorityDate || defaultPriorityDate);
     setI130ApprovalDate(rec?.input?.i130ApprovalDate || defaultApprovalDate);
     setVisaAvailableDate(rec?.input?.visaAvailableDate || "");
     setSoughtToAcquireDate(rec?.input?.soughtToAcquireDate || "");
-    setSavedMsg(null);
-  }, [applicant.id, applicant.dateOfBirth, applicant.isMarried, md.cspaWatch, applicantsObj, defaultPriorityDate, defaultApprovalDate]);
+  }, [
+    applicant.id,
+    applicant.dateOfBirth,
+    applicant.isMarried,
+    md.cspaWatch,
+    applicantsObj,
+    defaultPriorityDate,
+    defaultApprovalDate,
+  ]);
 
   const result = useMemo(
     () =>
@@ -165,8 +195,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
 
   const handleSave = async (markDone: boolean) => {
     if (guard && !guard()) return;
-    setSaving(true);
+    setPendingAction(markDone ? "complete" : "save");
     setSavedMsg(null);
+    setErrorMsg(null);
+    isDirtyRef.current = true;
     try {
       const record: F4CspaWatchRecord = {
         input: {
@@ -184,9 +216,16 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       };
 
       await actions.updateMetadata({ cspaWatch: record });
+      isDirtyRef.current = false;
 
       if (markDone && actions.setApplicantStepStatus) {
-        await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
+        if (!res) {
+          setErrorMsg(
+            "CSPA watch saved, but step completion could not sync yet. Please try again."
+          );
+          return;
+        }
       }
 
       setSavedMsg(
@@ -194,8 +233,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           ? `CSPA watch saved and marked complete for ${applicant.fullName || "child"}.`
           : `CSPA watch saved for ${applicant.fullName || "child"}.`
       );
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Could not save CSPA watch. Please try again."
+      );
     } finally {
-      setSaving(false);
+      setPendingAction(null);
     }
   };
 
@@ -256,7 +299,9 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
               CSPA Protected Until
             </div>
             <div className="mt-1 text-[13.5px] font-bold text-white">
-              {result.effectiveAgeOutDate ? formatDate(result.effectiveAgeOutDate) : "Pending dates"}
+              {result.effectiveAgeOutDate
+                ? formatDate(result.effectiveAgeOutDate)
+                : "Pending dates"}
             </div>
             {result.soughtToAcquireDeadline && (
               <div className="mt-0.5 text-[11.5px] text-white/65">
@@ -268,34 +313,45 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       </div>
 
       {/* Inputs Card */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
+      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Child Date of Birth *
-            </span>
+          <div className="flex flex-col gap-1.5">
+            <FieldLabel
+              htmlFor="f4-cspa-dob"
+              title="Child Date of Birth"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+            />
             <input
+              id="f4-cspa-dob"
               type="date"
               value={dob}
-              onChange={(e) => setDob(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setDob(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Child Marital Status
-            </span>
-            <select
-              value={maritalStatus}
-              onChange={(e) => setMaritalStatus(e.target.value as F4CspaInput["maritalStatus"])}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="f4-cspa-marital-status"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             >
-              <option value="never_married">Never married (unmarried)</option>
-              <option value="married">Married (ineligible as derivative)</option>
-              <option value="previously_married">Previously married (divorced/widowed)</option>
-            </select>
-          </label>
+              Child Marital Status
+            </label>
+            <CustomDropdown
+              id="f4-cspa-marital-status"
+              value={maritalStatus || "never_married"}
+              onChange={(val) => {
+                isDirtyRef.current = true;
+                setMaritalStatus(val as F4CspaInput["maritalStatus"]);
+              }}
+              options={MARITAL_STATUS_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
           <label className="flex flex-col gap-1.5">
             <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
@@ -304,7 +360,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={priorityDate}
-              onChange={(e) => setPriorityDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setPriorityDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -316,19 +375,28 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={i130ApprovalDate}
-              onChange={(e) => setI130ApprovalDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setI130ApprovalDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Visa Availability Date (Chart A Current, Optional)
+          <label className="flex min-w-0 flex-col gap-1.5">
+            <span
+              title="Visa Availability Date (Optional) (Chart A Current)"
+              className="truncate text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+            >
+              Visa Availability Date (Optional) (Chart A Current)
             </span>
             <input
               type="date"
               value={visaAvailableDate}
-              onChange={(e) => setVisaAvailableDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setVisaAvailableDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -340,7 +408,10 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             <input
               type="date"
               value={soughtToAcquireDate}
-              onChange={(e) => setSoughtToAcquireDate(e.target.value)}
+              onChange={(e) => {
+                isDirtyRef.current = true;
+                setSoughtToAcquireDate(e.target.value);
+              }}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
           </label>
@@ -377,18 +448,20 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           <button
             type="button"
             onClick={() => handleSave(false)}
-            disabled={saving}
-            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb]"
+            disabled={pendingAction !== null}
+            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
           >
-            Save Check
+            {pendingAction === "save" ? "Saving..." : "Save Check"}
           </button>
           <button
             type="button"
             onClick={() => handleSave(true)}
-            disabled={saving || !dob}
+            disabled={pendingAction !== null || !dob}
             className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-4 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
           >
-            {saving ? "Saving..." : `Mark ${applicant.fullName || "Child"} Checked`}
+            {pendingAction === "complete"
+              ? "Saving..."
+              : `Mark ${applicant.fullName || "Child"} Checked`}
           </button>
           {nextChild && onSelectApplicant && (
             <button
@@ -401,6 +474,13 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             </button>
           )}
         </div>
+
+        {errorMsg && (
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+            <AlertTriangle size={16} className="shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
         {savedMsg && (
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">

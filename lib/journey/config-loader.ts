@@ -420,7 +420,7 @@ export class ConfigLoader {
       "CR-2": "CR-2",
       F4: "F-4",
       "F-4": "F-4",
-    };    
+    };
 
     return mapping[journeyType] || journeyType;
   }

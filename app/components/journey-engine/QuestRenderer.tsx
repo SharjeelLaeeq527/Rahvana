@@ -9,6 +9,13 @@ import { EligibilityRiskBanner } from "./components/EligibilityRiskBanner";
 import { FloatingSidePanel } from "./components/FloatingSidePanel";
 import { CompanionToolCard } from "./components/CompanionToolCard";
 import { E, msg } from "@/lib/errors";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
+import {
+  nextVisibleQuestScreen,
+  previousVisibleQuestScreen,
+  pruneHiddenQuestAnswers,
+  visibleQuestScreenIndexes,
+} from "@/lib/journey/questScreens";
 
 interface QuestRendererProps {
   quest: QuestSuiteV3;
@@ -93,9 +100,11 @@ export function QuestRenderer({
   }, [questResults, actions]);
 
   const handleStartQuest = (id: string) => {
+    const quest = suite.quests.find((q) => q.id === id);
+    const saved = suiteAnswers[id] || {};
     setActiveQuestId(id);
-    setCurrentScreenIdx(0);
-    setTempAnswers(suiteAnswers[id] || {});
+    setCurrentScreenIdx(quest ? (visibleQuestScreenIndexes(quest.screens, saved)[0] ?? 0) : 0);
+    setTempAnswers(saved);
     setShowHint(false);
     setView("quest");
   };
@@ -139,8 +148,10 @@ export function QuestRenderer({
       }
     }
 
-    if (currentScreenIdx < activeQuest.screens.length - 1) {
-      setCurrentScreenIdx(currentScreenIdx + 1);
+    // Screens with `show_if` are skipped when they do not apply to the answers so far.
+    const next = nextVisibleQuestScreen(activeQuest.screens, tempAnswers, currentScreenIdx);
+    if (next !== null) {
+      setCurrentScreenIdx(next);
       setShowHint(false);
     } else {
       handleFinishQuest();
@@ -149,13 +160,23 @@ export function QuestRenderer({
 
   const handleFinishQuest = () => {
     if (!activeQuest) return;
-    const finalAnswers = { ...suiteAnswers, [activeQuest.id]: tempAnswers };
+    // Drop answers left on screens that no longer apply (e.g. the user went back and changed
+    // the relationship type), so they cannot decide the result or be saved.
+    const questAnswers = pruneHiddenQuestAnswers(activeQuest.screens, tempAnswers) as Record<
+      string,
+      string | string[]
+    >;
+    const finalAnswers = { ...suiteAnswers, [activeQuest.id]: questAnswers };
     setSuiteAnswers(finalAnswers);
+    setTempAnswers(questAnswers);
     actions.updateAnswers({ [suite.id]: finalAnswers });
     // Persist answers to backend so risk flags survive page refresh
     const updates: Record<string, unknown> = { [metaAnswersKey]: finalAnswers };
+    // IR-2 / CR-2 only: their q2s2 is the child's age band. Other categories use q2s2 for
+    // something else (IR-5 petitioner age, F-4 birth to married parents) and must not write it.
+    const base = getBaseVisaCategory(journeyType);
     const ageBand = (finalAnswers as any)?.q2?.q2s2;
-    if (ageBand && typeof ageBand === "string") {
+    if ((base === "IR-2" || base === "CR-2") && ageBand && typeof ageBand === "string") {
       updates.childAgeBand = ageBand;
     }
     actions.updateMetadata(updates);
@@ -164,7 +185,7 @@ export function QuestRenderer({
     const allAnswers = {
       ...(suiteAnswers["q2"] || {}),
       ...(suiteAnswers["q1"] || {}),
-      ...tempAnswers,
+      ...questAnswers,
     };
 
     const result = evaluateLogic(logic, allAnswers);
@@ -554,8 +575,19 @@ export function QuestRenderer({
   // ─── QUEST VIEW ────────────────────────────────────────────────────────────
   if (view === "quest" && activeQuest) {
     const screen = activeQuest.screens[currentScreenIdx];
-    const progressIdx = currentScreenIdx + 1;
-    const progressPct = (progressIdx / activeQuest.screens.length) * 100;
+    // Progress counts only the screens that apply to the answers so far.
+    const visibleIdxs = visibleQuestScreenIndexes(activeQuest.screens, tempAnswers);
+    const visiblePos = visibleIdxs.indexOf(currentScreenIdx);
+    const progressTotal = Math.max(visibleIdxs.length, 1);
+    const progressIdx = visiblePos >= 0 ? visiblePos + 1 : currentScreenIdx + 1;
+    const progressPct = Math.min(100, (progressIdx / progressTotal) * 100);
+    const isLastScreen =
+      nextVisibleQuestScreen(activeQuest.screens, tempAnswers, currentScreenIdx) === null;
+    const prevScreenIdx = previousVisibleQuestScreen(
+      activeQuest.screens,
+      tempAnswers,
+      currentScreenIdx
+    );
     const isAnswered =
       tempAnswers[screen.id] &&
       (Array.isArray(tempAnswers[screen.id])
@@ -623,7 +655,7 @@ export function QuestRenderer({
           <span
             className={`min-w-[36px] shrink-0 text-right text-[12px] font-semibold whitespace-nowrap tabular-nums ${accentColor.label}`}
           >
-            {progressIdx} / {activeQuest.screens.length}
+            {progressIdx} / {progressTotal}
           </span>
         </div>
 
@@ -821,15 +853,15 @@ export function QuestRenderer({
                 onClick={handleNext}
                 className={`group flex w-full items-center justify-center gap-2 rounded-lg py-3 text-[15px] font-bold shadow-lg transition-all disabled:cursor-not-allowed disabled:opacity-30 sm:py-3.5 sm:text-[16px] ${accentColor.btn}`}
               >
-                {currentScreenIdx === activeQuest.screens.length - 1 ? "Get Results" : "Continue"}
+                {isLastScreen ? "Get Results" : "Continue"}
                 <ChevronRight
                   size={18}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </button>
-              {currentScreenIdx > 0 && (
+              {prevScreenIdx !== null && (
                 <button
-                  onClick={() => setCurrentScreenIdx(currentScreenIdx - 1)}
+                  onClick={() => setCurrentScreenIdx(prevScreenIdx)}
                   className={`w-full py-3 text-[13px] font-medium transition-all sm:text-[14px] ${accentColor.label} opacity-70 hover:opacity-100`}
                 >
                   ← Previous

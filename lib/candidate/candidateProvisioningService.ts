@@ -100,11 +100,16 @@ export async function provisionCandidateJourneysAndVaults({
     const dbStorage = new DocumentDatabaseStorage(supabase);
 
     // ── 0. Roster + existing rows ─────────────────────────────────────────────
-    const { data: profileRow } = await supabase
+    const { data: profileRow, error } = await supabase
       .from("user_profiles")
       .select("profile_details")
       .eq("id", userId)
       .maybeSingle();
+      if (error) throw error;
+
+if (!profileRow) {
+  throw new Error("User profile not found");
+}
 
     const profileDetails = (profileRow?.profile_details || {}) as Record<string, unknown>;
     let roster: CandidateProfile[] = Array.isArray(profileDetails.candidates)
@@ -138,10 +143,16 @@ export async function provisionCandidateJourneysAndVaults({
 
       const existing = rowForKey(key);
       if (existing) {
-        await supabase.from("journeys").update(payload).eq("id", existing.id);
-        existing.subscription_tier = tier;
-        return existing.id;
-      }
+  const { error } = await supabase
+    .from("journeys")
+    .update(payload)
+    .eq("id", existing.id);
+
+  if (error) throw error;
+
+  existing.subscription_tier = tier;
+  return existing.id;
+}
 
       let journeyId: string | undefined;
       try {
@@ -156,7 +167,7 @@ export async function provisionCandidateJourneysAndVaults({
       }
 
       if (!journeyId) {
-        const { data: inserted } = await supabase
+        const { data: inserted, error } = await supabase
           .from("journeys")
           .insert({
             user_id: userId,
@@ -169,6 +180,7 @@ export async function provisionCandidateJourneysAndVaults({
           })
           .select("id")
           .single();
+        if (error) throw error;
         journeyId = inserted?.id;
       } else {
         await supabase.from("journeys").update(payload).eq("id", journeyId);

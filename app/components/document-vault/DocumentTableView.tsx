@@ -59,6 +59,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 interface DocumentTableViewProps {
   documents: DocumentDefinition[];
   uploadedDocuments: UploadedDocument[];
+  applicantLabels?: Record<string, string>;
   onUpload: (docId: string, replaceId?: string) => void;
   onDownload: (docId: string) => void;
   onDelete: (docId: string) => void;
@@ -72,6 +73,7 @@ interface DocumentTableViewProps {
 export function DocumentTableView({
   documents,
   uploadedDocuments,
+  applicantLabels,
   onUpload,
   onDownload,
   onDelete,
@@ -274,6 +276,11 @@ export function DocumentTableView({
                                     <p className="text-sm font-medium">{docName}</p>
                                   </TooltipContent>
                                 </Tooltip>
+                                {latestDoc?.applicantId && applicantLabels?.[latestDoc.applicantId] && (
+                                  <span className="inline-flex items-center rounded-full border border-[#d0e4f7] bg-[#f8fbff] px-2 py-0.5 text-[10.5px] font-semibold text-[#2d4a6e]">
+                                    {applicantLabels[latestDoc.applicantId]}
+                                  </span>
+                                )}
                                  {doc.id.startsWith("dynamic-") && (
                                   <div className="inline-flex items-center gap-0.5">
                                     <Button

@@ -1,6 +1,7 @@
 "use client";
 
-import { use } from "react";
+import { Suspense, use } from "react";
+import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const MultiStepForm = dynamic(
@@ -25,6 +26,21 @@ type Props = {
   params: Promise<{ formCode: string }>;
 };
 
+function FormWizardContent({ normalizedCode }: { normalizedCode: string }) {
+  const searchParams = useSearchParams();
+  const applicantId = searchParams.get("applicantId");
+  const initialJourneyKey = searchParams.get("journeyKey");
+
+  return (
+    <MultiStepForm
+      formCode={normalizedCode}
+      mode="standalone"
+      applicantId={applicantId}
+      initialJourneyKey={initialJourneyKey}
+    />
+  );
+}
+
 export default function FormWizardPage({ params }: Props) {
   const resolvedParams = use(params);
   const { formCode } = resolvedParams;
@@ -32,7 +48,15 @@ export default function FormWizardPage({ params }: Props) {
 
   return (
     <main className="min-h-screen">
-      <MultiStepForm formCode={normalizedCode} mode="standalone" />
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+            <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#0d7377] border-t-transparent" />
+          </div>
+        }
+      >
+        <FormWizardContent normalizedCode={normalizedCode} />
+      </Suspense>
     </main>
   );
 }

@@ -32,6 +32,8 @@ const UNIVERSAL_VISAS: VisaCategory[] = [...FAMILY_VISAS, ...ALL_STUDENT_VISAS];
 const CIVIL_DOCS: DocumentDefinition[] = [
   {
     id: "birth-cert-beneficiary",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "BIRTH_CERT",
     name: "Birth Certificate",
     description: "Official birth certificate with English translation",
@@ -78,6 +80,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "nikah-nama",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Spouse"],
     key: "NIKAH_NAMA",
     name: "Nikah Nama (Marriage Certificate)",
     description: "Original Nikah Nama with English translation",
@@ -120,6 +124,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "passport-beneficiary",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "PASSPORT",
     name: "Beneficiary Passport Biographic Page",
     description: "Scan of the biographical page of your current passport",
@@ -158,6 +164,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "nadra-mrc",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Spouse"],
     key: "NADRA_MRC",
     name: "Marriage Certificate / Marriage Registration Record",
     description: "Official civil proof of the marriage, Nikah Nama and NADRA MRC",
@@ -174,6 +182,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "cnic-beneficiary",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "CNIC",
     name: "CNIC (Computerized National Identity Card)",
     description: "Copy of Pakistani CNIC (both sides)",
@@ -201,6 +211,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "divorce-decree-beneficiary",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse"],
     key: "DIVORCE_DECREE",
     name: "Prior Marriage Termination Documents",
     description: "Official divorce decree or death certificate with translation",
@@ -236,6 +248,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "name-change-proof",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "NAME_CHANGE",
     name: "Name Change Documents",
     description: "Legal proof of any name change used in the case",
@@ -252,6 +266,8 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "death-cert-prior-spouse",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse"],
     key: "DEATH_CERT_SPOUSE",
     name: "Death Certificate of Former Spouse",
     description: "Required if a prior marriage ended because of the death of a spouse.",
@@ -300,6 +316,7 @@ const CIVIL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "receipt-notice-uscis",
+    applicantScope: "case",
     key: "RECEIPT_NOTICE",
     name: "USCIS Receipt Notice (I-797C)",
     description: "Receipt notice issued by USCIS confirming a petition was received",
@@ -958,6 +975,9 @@ const RELATIONSHIP_DOCS: DocumentDefinition[] = [
 const POLICE_DOCS: DocumentDefinition[] = [
   {
     id: "police-certificate-pakistan",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
+    minAge: 16,
     key: "POLICE_CERT_PK",
     name: "Police Certificate",
     description: "Pakistan Police Character Certificate (PCC) for the beneficiary",
@@ -1037,6 +1057,9 @@ const POLICE_DOCS: DocumentDefinition[] = [
   },
   {
     id: "military-records",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
+    minAge: 16,
     key: "MILITARY_RECORDS",
     name: "Military Service Records",
     description: "Military service records if applicable",
@@ -1192,6 +1215,8 @@ const MEDICAL_DOCS: DocumentDefinition[] = [
 const PHOTO_DOCS: DocumentDefinition[] = [
   {
     id: "passport-photos",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "PASSPORT_PHOTOS",
     name: "Passport-Style Photos",
     description: "U.S. visa-compliant passport photos (2x2 inches)",
@@ -1301,6 +1326,8 @@ const TRANSLATION_DOCS: DocumentDefinition[] = [
 const SPECIFIC_TRANSLATION_DOCS: DocumentDefinition[] = [
   {
     id: "nikah-nama-translation",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Spouse"],
     key: "NIKAH_NAMA_TRANSLATION",
     name: "Translated Nikah Nama",
     description: "Certified English translation of the Nikah Nama",
@@ -1318,6 +1345,8 @@ const SPECIFIC_TRANSLATION_DOCS: DocumentDefinition[] = [
   },
   {
     id: "nadra-mrc-translation",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Spouse"],
     key: "NADRA_MRC_TRANSLATION",
     name: "Translated NADRA MRC",
     description: "Certified English translation of the NADRA Marriage Certificate",
@@ -1335,6 +1364,8 @@ const SPECIFIC_TRANSLATION_DOCS: DocumentDefinition[] = [
   },
   {
     id: "birth-cert-translation",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "BIRTH_CERT_TRANSLATION",
     name: "Translated Birth Certificate",
     description: "Certified English translation of the beneficiary's birth certificate",
@@ -1352,6 +1383,8 @@ const SPECIFIC_TRANSLATION_DOCS: DocumentDefinition[] = [
   },
   {
     id: "divorce-decree-translation",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse"],
     key: "DIVORCE_DECREE_TRANSLATION",
     name: "Translated Divorce Decree",
     description: "Certified English translation of the prior marriage termination documents",
@@ -1377,6 +1410,7 @@ const SPECIFIC_TRANSLATION_DOCS: DocumentDefinition[] = [
 const MISC_DOCS: DocumentDefinition[] = [
   {
     id: "passport-petitioner",
+    applicantScope: "case",
     key: "PASSPORT_PETITIONER",
     name: "U.S. Passport (Petitioner)",
     description: "Scan of the biographical page of the petitioner's U.S. passport",
@@ -1392,6 +1426,7 @@ const MISC_DOCS: DocumentDefinition[] = [
   },
   {
     id: "citizenship-proof-petitioner",
+    applicantScope: "case",
     key: "CITIZENSHIP_PROOF",
     name: "Proof of U.S. Citizenship",
     description:
@@ -1441,6 +1476,7 @@ const MISC_DOCS: DocumentDefinition[] = [
   },
   {
     id: "i797-approval-notice",
+    applicantScope: "case",
     key: "I797_APPROVAL_NOTICE",
     name: "Notice of Approval (I-797)",
     description: "The official approval notice received from USCIS",
@@ -1532,6 +1568,7 @@ const MISC_DOCS: DocumentDefinition[] = [
   },
   {
     id: "i-130-approval",
+    applicantScope: "case",
     key: "I130_APPROVAL",
     name: "Form I-130 Approval Notice",
     description: "USCIS approval notice for Form I-130",
@@ -1546,6 +1583,7 @@ const MISC_DOCS: DocumentDefinition[] = [
   },
   {
     id: "nvc-fee-receipts",
+    applicantScope: "case",
     key: "NVC_FEE_RECEIPTS",
     name: "NVC Fee Payment Receipts",
     description: "Proof of payment for NVC processing fees",
@@ -2504,6 +2542,8 @@ const LEGAL_DOCS: DocumentDefinition[] = [
   },
   {
     id: "name-change-docs",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "NAME_CHANGE",
     name: "Name Change Documents",
     description: "Legal name change documents (if applicable)",
@@ -3000,6 +3040,7 @@ const OTHER_DOCS: DocumentDefinition[] = [
 const PARENT_DOCS: DocumentDefinition[] = [
   {
     id: "birth-cert-petitioner",
+    applicantScope: "case",
     key: "PETITIONER_BIRTH_CERT",
     name: "Petitioner's Birth Certificate",
     description:
@@ -3063,6 +3104,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
   },
   {
     id: "parents-marriage-cert",
+    applicantScope: "case",
     key: "PARENTS_MARRIAGE_CERT",
     name: "Parents' Marriage Certificate",
     description:
@@ -3101,6 +3143,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
   },
   {
     id: "stepparent-marriage-cert",
+    applicantScope: "case",
     key: "STEPPARENT_MARRIAGE_CERT",
     name: "Marriage Certificate Creating the Step-Relationship",
     description:
@@ -3118,6 +3161,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
   },
   {
     id: "stepparent-prior-marriages",
+    applicantScope: "case",
     key: "STEPPARENT_PRIOR_MARRIAGES",
     name: "Termination of Prior Marriages for Step-Relationship",
     description:
@@ -3135,6 +3179,7 @@ const PARENT_DOCS: DocumentDefinition[] = [
   },
   {
     id: "adoption-decree",
+    applicantScope: "case",
     key: "ADOPTION_DECREE",
     name: "Final Adoption Decree",
     description: "Official decree establishing the legal adoption of the petitioner.",
@@ -3225,6 +3270,8 @@ const PARENT_DOCS: DocumentDefinition[] = [
 const CHILD_DOCS: DocumentDefinition[] = [
   {
     id: "nadra-crc",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Principal","Spouse","Child"],
     key: "CHILD_NADRA_CRC",
     name: "NADRA Children Registration Certificate (B-Form)",
     description:
@@ -3354,6 +3401,8 @@ const CHILD_DOCS: DocumentDefinition[] = [
   },
   {
     id: "child-custody-order-consent",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Child"],
     key: "CHILD_CUSTODY_ORDER_CONSENT",
     name: "Custody Order and Non-Accompanying Parent Consent",
     description:
@@ -3371,6 +3420,8 @@ const CHILD_DOCS: DocumentDefinition[] = [
   },
   {
     id: "child-marital-status-attestation",
+    applicantScope: "per_applicant",
+    applicantRelations: ["Child"],
     key: "CHILD_MARITAL_STATUS_ATTESTATION",
     name: "Proof of the Child's Unmarried Status",
     description:
@@ -3429,6 +3480,7 @@ const CHILD_DOCS: DocumentDefinition[] = [
 const SIBLING_DOCS: DocumentDefinition[] = [
   {
     id: "sibling-family-registration-cert",
+    applicantScope: "case",
     key: "SIBLING_FRC",
     name: "Family Registration Certificate (FRC) Showing Both Siblings",
     description:
@@ -3445,6 +3497,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-parents-marriage-cert",
+    applicantScope: "case",
     key: "SIBLING_PARENTS_MARRIAGE_CERT",
     name: "Siblings' Parents' Marriage Certificate",
     description:
@@ -3464,6 +3517,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-father-marriage-certs",
+    applicantScope: "case",
     key: "SIBLING_FATHER_MARRIAGE_CERTS",
     name: "Father's Marriage Certificates to Each Sibling's Mother",
     description:
@@ -3483,6 +3537,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-parent-prior-marriage-terminations",
+    applicantScope: "case",
     key: "SIBLING_PARENT_PRIOR_MARRIAGE_TERMINATIONS",
     name: "Termination of the Siblings' Parents' Prior Marriages",
     description:
@@ -3502,6 +3557,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-legitimation-evidence",
+    applicantScope: "case",
     key: "SIBLING_LEGITIMATION_EVIDENCE",
     name: "Sibling Legitimation or Bona Fide Father-Child Relationship Evidence",
     description:
@@ -3520,6 +3576,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-step-marriage-cert",
+    applicantScope: "case",
     key: "SIBLING_STEP_MARRIAGE_CERT",
     name: "Marriage Certificate Creating the Stepsibling Relationship",
     description:
@@ -3539,6 +3596,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-adoption-decree",
+    applicantScope: "case",
     key: "SIBLING_ADOPTION_DECREE",
     name: "Adopted Sibling's Final Adoption Decree",
     description:
@@ -3557,6 +3615,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-adoption-custody-residence",
+    applicantScope: "case",
     key: "SIBLING_ADOPTION_CUSTODY_RESIDENCE",
     name: "Adopted Sibling's Legal Custody and 2-Year Joint Residence Evidence",
     description:
@@ -3575,6 +3634,7 @@ const SIBLING_DOCS: DocumentDefinition[] = [
   },
   {
     id: "sibling-secondary-relationship-evidence",
+    applicantScope: "case",
     key: "SIBLING_SECONDARY_RELATIONSHIP_EVIDENCE",
     name: "Secondary Evidence of the Sibling Relationship",
     description:

@@ -7,7 +7,7 @@ import { ShieldCheck, X, Shield, Lock } from "lucide-react";
 /*  Types                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export type Journey = "IR-1" | "IR-5" | "IR-2" | "CR-1" | string;
+export type Journey = "IR-1" | "IR-5" | "IR-2" | "CR-1" | "F-4" | string;
 
 export interface WalletCase {
   id: string;
@@ -18,7 +18,14 @@ export interface WalletCase {
   name: string;
   /** "Mother", "Father", or the candidate's real name */
   role?: string;
+  /**
+   * Key the saved credentials are stored under (portal_wallet_credentials.candidate_id). For
+   * multi-candidate journeys it is derived from the journey key; do not change how it is built,
+   * or credentials saved under it stop showing.
+   */
   candidateId?: string;
+  /** The roster candidate who owns this journey, used to switch the app-wide active candidate. */
+  rosterCandidateId?: string;
   journeyDbId?: string;
   journeyType?: string;
 }

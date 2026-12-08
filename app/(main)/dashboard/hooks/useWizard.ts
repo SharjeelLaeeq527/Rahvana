@@ -782,6 +782,7 @@ export function useWizard(options: UseWizardOptions = {}) {
         });
         const json = await res.json().catch(() => null);
         if (!res.ok || !json?.success) {
+          console.error("[useWizard] updateApplicantData failed:", res.status, json);
           setState((prev) => ({
             ...prev,
             metadata: { ...prev.metadata, applicants: prevApplicants },

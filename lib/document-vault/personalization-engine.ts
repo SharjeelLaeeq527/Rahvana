@@ -10,6 +10,8 @@ import {
   DocumentRole,
 } from "./types";
 import { ALL_DOCUMENTS } from "./document-definitions";
+import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
+import type { JourneyApplicant } from "@/types/applicant";
 
 export const DYNAMIC_CATEGORIES = [
   "PROPERTY",
@@ -765,7 +767,7 @@ export function getVisaCategoryDisplayName(category: VisaCategory, t?: Translate
     "IR-2": "IR-2: Immediate Relative - Unmarried Child under 21",
     "CR-2": "CR-2: Conditional Resident - Unmarried Child under 21",
     "IR-5": "IR-5: Immediate Relative - Parent of U.S. Citizen",
-    "F-4": "F-4: Family Fourth Preference - Sibling of U.S. Citizen",
+    "F-4": "F-4: Family Fourth Preference - Brother or Sister of U.S. Citizen",
     // F1: "F1: Unmarried Sons/Daughters of U.S. Citizens",
     "F-1 Student Visa": "F-1 Student Visa",
     "Australia Student Visa (Subclass 500)": "Australia Student Visa (Subclass 500)",
@@ -836,4 +838,73 @@ export function getDocumentRequirementReason(
   }
 
   return reasons;
+}
+
+/**
+ * Returns true when a DocumentDefinition is shared at the F-4 case level
+ * (petitioner, financial/sponsor, or shared sibling relationship records)
+ * rather than belonging to an individual applicant.
+ */
+export function isVaultDefinitionCaseShared(doc: DocumentDefinition): boolean {
+  if (doc.applicantScope === "case") return true;
+  if (doc.applicantScope === "per_applicant") return false;
+  if (doc.category === "FINANCIAL") return true;
+  if (Array.isArray(doc.roles) && doc.roles.length > 0 && doc.roles.every((r) => r !== "BENEFICIARY")) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Filters Document Vault definitions for a selected F-4 applicant based on
+ * relation and age (e.g. Nikah Nama for Spouse, Police Certificate at 16+).
+ */
+export function filterVaultDefinitionsForApplicant(
+  definitions: DocumentDefinition[],
+  applicant: JourneyApplicant | null | undefined,
+  options?: { includeCaseShared?: boolean; now?: Date }
+): DocumentDefinition[] {
+  if (!applicant) return definitions;
+  const includeCaseShared = options?.includeCaseShared ?? true;
+  const now = options?.now ?? new Date();
+
+  return definitions.filter((doc) => {
+    const caseShared = isVaultDefinitionCaseShared(doc);
+    if (caseShared) return includeCaseShared;
+
+    if (
+      Array.isArray(doc.applicantRelations) &&
+      doc.applicantRelations.length > 0 &&
+      !doc.applicantRelations.includes(applicant.relation)
+    ) {
+      return false;
+    }
+
+    if (typeof doc.minAge === "number") {
+      const age = calculateUtcAge(applicant.dateOfBirth, now);
+      if (age !== null && age < doc.minAge) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+}
+
+/**
+ * Matches an UploadedDocument against an active applicant filter (or "all" when null).
+ * Legacy rows with null applicantId match case-shared docs and the Principal applicant.
+ */
+export function doesUploadedDocMatchApplicant(
+  doc: UploadedDocument,
+  def: DocumentDefinition | undefined,
+  applicantId: string | null | undefined
+): boolean {
+  if (!applicantId) return true;
+  if (def && isVaultDefinitionCaseShared(def)) {
+    return !doc.applicantId || doc.applicantId === "principal";
+  }
+  if (doc.applicantId === applicantId) return true;
+  if (applicantId === "principal" && !doc.applicantId) return true;
+  return false;
 }

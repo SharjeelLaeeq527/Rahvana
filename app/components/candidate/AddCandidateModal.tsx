@@ -24,7 +24,7 @@ import { useCandidate } from "@/app/context/CandidateContext";
 import type { CandidateRelation } from "@/types/candidate";
 import { getVisaCategoryForRelation, getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 import { getJourneyHrefByType } from "@/lib/constants/routes";
-import { IR2_ENABLED } from "@/lib/feature-flags";
+import { F4_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
 
 interface AddCandidateModalProps {
   isOpen: boolean;
@@ -50,8 +50,14 @@ export function AddCandidateModal({
   const hasMother = candidates.some((c) => c.relation === "Mother");
   const hasFather = candidates.some((c) => c.relation === "Father");
 
-  // Smart default relation: fill the missing parent first, else Mother.
-  const defaultRelation: CandidateRelation = hasMother && !hasFather ? "Father" : "Mother";
+  // Smart default relation: a sibling when opened from an F-4 journey; otherwise fill the
+  // missing parent first, else Mother.
+  const openedFromF4 = F4_ENABLED && getBaseVisaCategory(visaCategory) === "F-4";
+  const defaultRelation: CandidateRelation = openedFromF4
+    ? "Sibling"
+    : hasMother && !hasFather
+      ? "Father"
+      : "Mother";
 
   const [relation, setRelation] = useState<CandidateRelation>(defaultRelation);
   const [fullName, setFullName] = useState("");
@@ -126,7 +132,9 @@ export function AddCandidateModal({
     { value: "Stepparent", label: "Stepparent", visaBadge: "IR-5 Parent", icon: Users },
     { value: "AdoptiveParent", label: "Adoptive Parent", visaBadge: "IR-5 Parent", icon: Heart },
     { value: "Child", label: "Child", visaBadge: "IR-2 Child", icon: Baby },
+    { value: "Sibling", label: "Sibling", visaBadge: "F-4 Sibling", icon: Users },
     { value: "Spouse", label: "Spouse", visaBadge: "IR-1 Spouse", icon: Heart },
+    { value: "Sibling", label: "Brother or Sister", visaBadge: "F-4 Sibling", icon: Users },
   ];
 
   // Category-agnostic: offer every relation (the exact visa category is derived from the
@@ -134,8 +142,12 @@ export function AddCandidateModal({
   // permits only one spouse at a time - so Spouse is dropped once one already exists.
   // Child (IR-2) is offered only while IR-2 is switched on (lib/feature-flags); otherwise it would
   // create a candidate whose journey route redirects away.
+  // Sibling (F-4) likewise only while F-4 is switched on; the server refuses it otherwise.
   const relationOptions = allRelationOptions.filter(
-    (o) => !(o.value === "Spouse" && hasSpouse) && !(o.value === "Child" && !IR2_ENABLED)
+    (o) =>
+      !(o.value === "Spouse" && hasSpouse) &&
+      !(o.value === "Child" && !IR2_ENABLED) &&
+      !(o.value === "Sibling" && !F4_ENABLED)
   );
 
   const modal = (

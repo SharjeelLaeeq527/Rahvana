@@ -114,14 +114,17 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
             Final Review Checklist
           </div>
           <div className="flex flex-col gap-[8px]">
-            {[
-              "All required files uploaded to CEAC",
-              "Correct person selected for each document",
-              "Correct document type assigned to each file",
-              "Certified English translations paired with originals",
-              "No cropped, blurry, or unreadable scans",
-              "Comments added only where genuinely needed",
-            ].map((item, i) => (
+            {(Array.isArray(tool?.checklist_items) && tool.checklist_items.length > 0
+              ? (tool.checklist_items as string[])
+              : [
+                  "All required files uploaded to CEAC",
+                  "Correct person selected for each document",
+                  "Correct document type assigned to each file",
+                  "Certified English translations paired with originals",
+                  "No cropped, blurry, or unreadable scans",
+                  "Comments added only where genuinely needed",
+                ]
+            ).map((item, i) => (
               <div
                 key={i}
                 onClick={() => handleToggleSubmissionCheck(i)}
@@ -185,7 +188,15 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
       <div className="flex items-start gap-[10px] bg-[#fff8ed] border border-[#f5d78e] rounded-[12px] p-[13px_15px] mb-[18px]">
         <AlertTriangle size={15} className="text-[#a06000] shrink-0 mt-[1px]" />
         <p className="text-[12px] text-[#7a5200] leading-[1.65]">
-          <span className="font-semibold">Before you submit:</span> even a single corrected document returns your case to NVC&apos;s full review queue — the clock effectively resets. Take the time to get each file right before submitting.
+          {typeof tool?.correctionsNote === "string" && tool.correctionsNote.trim() ? (
+            tool.correctionsNote
+          ) : (
+            <>
+              <span className="font-semibold">Before you submit:</span> even a single corrected
+              document returns your case to NVC&apos;s full review queue — the clock effectively
+              resets. Take the time to get each file right before submitting.
+            </>
+          )}
         </p>
       </div>
 

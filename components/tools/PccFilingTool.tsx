@@ -699,6 +699,10 @@ function PoliceApplyContent({
                 journey_category: journeyContext?.journeyCategory || null,
               }
             : { source: "standalone" }),
+          // F-4 specific: pass applicant ID for per-applicant request tracking
+          ...(isJourney && journeyContext?.journeyCategory === "F-4"
+            ? { applicantId: subject?.id || "principal" }
+            : {}),
         };
 
         const response = await fetch("/api/police-verification/apply", {

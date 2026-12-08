@@ -410,7 +410,7 @@ export function EmbeddedToolContainer({
   onSwitchTool,
 }: EmbeddedToolContainerProps) {
   const { journeySlug, candidateId } = useJourneyEnvironment();
-  const { activeCandidate, activeJourneyKey } = useCandidate();
+  const { activeCandidate, activeJourneyKey, activeApplicants } = useCandidate();
   const { profile } = useUserProfile();
 
   const resolvedState = state as
@@ -461,7 +461,9 @@ export function EmbeddedToolContainer({
     .replace(/[^A-Z0-9]/g, "");
   const journeyCategory = journeyTypeToken.startsWith("IR")
     ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyCategoryRaw || "IR-5";
+    : journeyTypeToken === "F4"
+      ? "F-4"
+      : journeyCategoryRaw || "IR-5";
   const resolvedSlug = journeyCategoryRaw
     ? `${journeyTypeToken.toLowerCase()}-journey`
     : journeySlug || "ir5-journey";
@@ -581,6 +583,26 @@ export function EmbeddedToolContainer({
           (profile as { sponsor?: { address?: { state?: string } } } | null)?.sponsor?.address
             ?.state ||
           "";
+        const savedRaw = (draft?.data || savedResult?.raw || {}) as Record<string, unknown>;
+        const activeF4Derivatives =
+          journeyTypeToken === "F4"
+            ? (activeApplicants || []).filter(
+                (a) => !a.removed && a.status === "active" && a.relation !== "Principal"
+              )
+            : [];
+        const f4Prefill =
+          journeyTypeToken === "F4"
+            ? {
+                currentSponsoredApplicant:
+                  savedRaw.currentSponsoredApplicant ?? true,
+                currentSponsoredSpouse:
+                  savedRaw.currentSponsoredSpouse ??
+                  activeF4Derivatives.some((a) => a.relation === "Spouse"),
+                currentSponsoredChildren:
+                  savedRaw.currentSponsoredChildren ??
+                  activeF4Derivatives.filter((a) => a.relation === "Child").length,
+              }
+            : {};
         return (
           <SponsorshipCalculatorLayout>
             <SponsorshipCalculatorTool
@@ -591,7 +613,8 @@ export function EmbeddedToolContainer({
               journeyContext={journeyContext}
               journeyTier={effectiveJourneyTier}
               initialData={{
-                ...(draft?.data || savedResult?.raw || {}),
+                ...f4Prefill,
+                ...savedRaw,
                 state: sponsorState,
               }}
               initialStep={draft?.stepIdx ?? (savedResult ? 10 : 0)}

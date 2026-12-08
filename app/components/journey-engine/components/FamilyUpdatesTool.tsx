@@ -18,6 +18,14 @@ import {
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
 import type { JourneyApplicant, JourneyApplicantStatus } from "@/types/applicant";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
+import FieldLabel from "../../shared/FieldLabel";
+
+const RELATION_OPTIONS = [
+  { value: "Spouse", label: "Spouse" },
+  { value: "Child", label: "Unmarried Child" },
+];
 
 interface FamilyUpdatesToolProps {
   tool: {
@@ -39,6 +47,23 @@ const REMOVAL_REASONS = [
   "Deceased",
   "Added in error",
 ];
+
+function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeInput[] {
+  return items
+    .filter(
+      (d): d is JourneyApplicant & { relation: "Spouse" | "Child" } => d.relation !== "Principal"
+    )
+    .map((d) => ({
+      id: d.id,
+      relation: d.relation,
+      fullName: d.fullName,
+      dateOfBirth: d.dateOfBirth,
+      formsFilledBy: d.formsFilledBy,
+      status: d.status,
+      isMarried: d.isMarried,
+      notes: d.statusReason,
+    }));
+}
 
 export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   tool,
@@ -86,14 +111,38 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const visibleDerivatives = derivatives.filter((d) => d.status !== "removed");
   const removedDerivatives = derivatives.filter((d) => d.status === "removed");
   const flags = deriveDerivativeCaseFlags(derivatives);
-  const todayMax = new Date().toISOString().split("T")[0];
+  const now = new Date();
+  const todayMax = now.toISOString().split("T")[0];
+  // Strictly under 21 years old: earliest allowed DOB is 21 years ago + 1 UTC day.
+  const childDobMin = new Date(
+    Date.UTC(now.getUTCFullYear() - 21, now.getUTCMonth(), now.getUTCDate() + 1)
+  )
+    .toISOString()
+    .split("T")[0];
 
   const handleAddDerivative = () => {
     setErrorMsg(null);
     setSavedBanner(false);
 
+    if (newRelation === "Child") {
+      const trimmedDob = newDob.trim();
+      if (!trimmedDob) {
+        setErrorMsg("Date of birth is required when adding an unmarried child.");
+        return;
+      }
+      const childAge = calculateUtcAge(trimmedDob);
+      if (childAge === null || trimmedDob > todayMax) {
+        setErrorMsg("Please enter a valid date of birth that is not in the future.");
+        return;
+      }
+      if (childAge >= 21) {
+        setErrorMsg("Derivative child must be under 21 years old.");
+        return;
+      }
+    }
+
     const candidateList: DerivativeInput[] = [
-      ...derivatives,
+      ...toDerivativeInputs(derivatives),
       {
         relation: newRelation,
         fullName: newName,
@@ -138,8 +187,10 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const handleRestore = (id: string) => {
     setErrorMsg(null);
     setSavedBanner(false);
-    const nextList: DerivativeInput[] = derivatives.map((d) =>
-      d.id === id ? { ...d, status: "active" as const } : d
+    const nextList: DerivativeInput[] = toDerivativeInputs(
+      derivatives.map((d) =>
+        d.id === id ? { ...d, status: "active" as const, removed: false } : d
+      )
     );
     const check = validateAndNormalizeDerivatives(nextList);
     if (!check.valid) {
@@ -157,7 +208,8 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
     setSavedBanner(false);
 
     try {
-      const check = validateAndNormalizeDerivatives(derivatives);
+      const normalizedInputs = toDerivativeInputs(derivatives);
+      const check = validateAndNormalizeDerivatives(normalizedInputs);
       if (!check.valid) {
         setErrorMsg(check.errors[0] || "Please fix derivative entries before saving.");
         return;
@@ -171,12 +223,12 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       if (candidateCtx?.saveDerivatives && candidateCtx?.activeCandidate?.id) {
         const result = await candidateCtx.saveDerivatives(
           candidateCtx.activeCandidate.id,
-          check.derivatives,
-          state.journeyId || null
+          toDerivativeInputs(check.derivatives),
+          state.backendId || null
         );
-        finalDerivatives = result.derivatives;
-        finalFlags = result.flags;
-        finalWarnings = result.warnings;
+        finalDerivatives = result.derivatives || check.derivatives;
+        finalFlags = result.flags || check.flags;
+        finalWarnings = result.warnings || check.warnings;
         savedViaServerRoute = true;
       }
 
@@ -189,7 +241,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         f4FamilyUpdates: {
           contactConfirmed,
           updatedAt: new Date().toISOString(),
-          derivativeCount: finalFlags.derivative_count,
+          derivativeCount: finalFlags?.derivative_count ?? check.flags.derivative_count,
         },
       });
       if (savedViaServerRoute && actions.refreshProgress) {
@@ -224,8 +276,9 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           <span>People Covered on {principalName}&apos;s F-4 Case</span>
         </div>
         <p className="mb-4 text-[13px] leading-[1.6] text-white/70">
-          Keep your sibling&apos;s spouse and unmarried children under 21 accurate during the multi-year
-          priority-date wait so DS-260, NVC fees, civil documents, and CSPA checks stay in sync.
+          Keep your sibling&apos;s spouse and unmarried children under 21 accurate during the
+          multi-year priority-date wait so DS-260, NVC fees, civil documents, and CSPA checks stay
+          in sync.
         </p>
 
         <div className="grid grid-cols-3 gap-3">
@@ -253,15 +306,13 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       </div>
 
       {/* Add Family Member Form */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
+      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         <div className="mb-4 flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb]">
             <UserCheck size={17} className="text-[#2f6fd4]" />
           </div>
           <div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33]">
-              Add Spouse or Unmarried Child
-            </h3>
+            <h3 className="text-[14px] font-bold text-[#0c1b33]">Add Spouse or Unmarried Child</h3>
             <p className="text-[12px] text-[#6b8097]">
               Unlike F-1 or F-2B, an F-4 sibling may marry and include a spouse and children.
             </p>
@@ -269,45 +320,76 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-          <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Relation
-            </span>
-            <select
-              value={newRelation}
-              onChange={(e) => setNewRelation(e.target.value as "Spouse" | "Child")}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="f4-new-relation"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
             >
-              <option value="Spouse">Spouse</option>
-              <option value="Child">Unmarried Child</option>
-            </select>
-          </label>
+              Relation
+            </label>
+            <CustomDropdown
+              id="f4-new-relation"
+              value={newRelation}
+              onChange={(val) => {
+                const nextRelation = val as "Spouse" | "Child";
+                setNewRelation(nextRelation);
+                setErrorMsg(null);
+                if (
+                  nextRelation === "Child" &&
+                  newDob &&
+                  (newDob < childDobMin || newDob > todayMax)
+                ) {
+                  setNewDob("");
+                }
+              }}
+              options={RELATION_OPTIONS}
+              maxLabelWidth="max-w-full"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+            />
+          </div>
 
-          <label className="flex flex-col gap-1 sm:col-span-2">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Full Name *
-            </span>
+          <div className="flex flex-col gap-1 sm:col-span-2">
+            <FieldLabel
+              htmlFor="f4-new-name"
+              title="Full Name"
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+            />
             <input
+              id="f4-new-name"
               type="text"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="e.g. Sara Ahmed"
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
-              Date of Birth
-            </span>
+          <div className="flex flex-col gap-1">
+            <FieldLabel
+              htmlFor="f4-new-dob"
+              title="Date of Birth"
+              required={newRelation === "Child"}
+              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+            />
             <input
+              id="f4-new-dob"
               type="date"
               value={newDob}
+              required={newRelation === "Child"}
+              min={newRelation === "Child" ? childDobMin : undefined}
               max={todayMax}
               onChange={(e) => setNewDob(e.target.value)}
               className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
             />
-          </label>
+            {newRelation === "Child" && (
+              <span
+                title="Must be under 21 years old"
+                className="truncate text-[11px] text-[#6b8097]"
+              >
+                Must be under 21 years old
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
