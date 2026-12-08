@@ -56,10 +56,10 @@ interface StatusUI {
 
 const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
   "Administrative Processing": {
-    accent: "#FCD34D",
+    accent: "rgb(252, 211, 77)",
     accentSoft: "rgba(252,211,77,0.14)",
     chipBg: "rgba(252,211,77,0.18)",
-    chipColor: "#FEF3C7",
+    chipColor: "rgb(254, 243, 199)",
     heading: "Administrative Processing",
     trackerLabel: "AP Status Tracker",
     counterLabel: (d) => `${d} Day${d !== 1 ? "s" : ""} In AP`,
@@ -67,10 +67,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: Clock,
   },
   "In Transit": {
-    accent: "#38BDF8",
+    accent: "rgb(56, 189, 248)",
     accentSoft: "rgba(56,189,248,0.14)",
     chipBg: "rgba(56,189,248,0.18)",
-    chipColor: "#CFF0FF",
+    chipColor: "rgb(207, 240, 255)",
     heading: "Case In Transit",
     trackerLabel: "CEAC Status Tracker",
     counterLabel: (d) =>
@@ -79,10 +79,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: Clock,
   },
   Ready: {
-    accent: "#38BDF8",
+    accent: "rgb(56, 189, 248)",
     accentSoft: "rgba(56,189,248,0.14)",
     chipBg: "rgba(56,189,248,0.18)",
-    chipColor: "#CFF0FF",
+    chipColor: "rgb(207, 240, 255)",
     heading: "Ready, Case at Embassy",
     trackerLabel: "CEAC Status Tracker",
     counterLabel: (d) =>
@@ -91,10 +91,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: Shield,
   },
   Pending: {
-    accent: "#F59E0B",
+    accent: "rgb(245, 158, 11)",
     accentSoft: "rgba(245,158,11,0.14)",
     chipBg: "rgba(245,158,11,0.18)",
-    chipColor: "#FCE3B0",
+    chipColor: "rgb(252, 227, 176)",
     heading: "Pending, Awaiting Processing",
     trackerLabel: "CEAC Status Tracker",
     counterLabel: (d) =>
@@ -103,10 +103,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: Clock,
   },
   "Not Available": {
-    accent: "#F59E0B",
+    accent: "rgb(245, 158, 11)",
     accentSoft: "rgba(245,158,11,0.14)",
     chipBg: "rgba(245,158,11,0.18)",
-    chipColor: "#FCE3B0",
+    chipColor: "rgb(252, 227, 176)",
     heading: "Status Not Available",
     trackerLabel: "CEAC Status Tracker",
     counterLabel: (d) =>
@@ -115,10 +115,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: AlertTriangle,
   },
   Issued: {
-    accent: "#22C55E",
+    accent: "rgb(34, 197, 94)",
     accentSoft: "rgba(34,197,94,0.14)",
     chipBg: "rgba(34,197,94,0.18)",
-    chipColor: "#C5F2D6",
+    chipColor: "rgb(197, 242, 214)",
     heading: "Visa Issued, Congratulations",
     trackerLabel: "Visa Status",
     counterLabel: (d) => (d === 0 ? "Issued Today" : `Issued ${d} Day${d !== 1 ? "s" : ""} Ago`),
@@ -126,10 +126,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: CheckCircle2,
   },
   Approved: {
-    accent: "#22C55E",
+    accent: "rgb(34, 197, 94)",
     accentSoft: "rgba(34,197,94,0.14)",
     chipBg: "rgba(34,197,94,0.18)",
-    chipColor: "#C5F2D6",
+    chipColor: "rgb(197, 242, 214)",
     heading: "Visa Approved",
     trackerLabel: "Visa Status",
     counterLabel: (d) => `Approved ${d} Day${d !== 1 ? "s" : ""} Ago`,
@@ -137,10 +137,10 @@ const CEAC_STATUS_UI: Record<StatusKey, StatusUI> = {
     icon: CheckCircle2,
   },
   Refused: {
-    accent: "#EF4444",
+    accent: "rgb(239, 68, 68)",
     accentSoft: "rgba(239,68,68,0.14)",
     chipBg: "rgba(239,68,68,0.18)",
-    chipColor: "#FBD3D3",
+    chipColor: "rgb(251, 211, 211)",
     heading: "Refused, Review Your Written Notice",
     trackerLabel: "Refusal & 221(g) Tracker",
     counterLabel: (d) => `${d} Day${d !== 1 ? "s" : ""} Since Refusal`,
@@ -179,7 +179,7 @@ export default function APTrackingTool({ state, defaultExpanded = false }: APTra
       <div
         className="relative overflow-hidden rounded-3xl p-6 flex items-center justify-between"
         style={{
-          background: "linear-gradient(180deg, #0d7377 0%, #09585b 100%)",
+          background: "linear-gradient(180deg, rgb(13, 115, 119) 0%, rgb(9, 88, 91) 100%)",
           boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
         }}
       >
@@ -323,7 +323,7 @@ export default function APTrackingTool({ state, defaultExpanded = false }: APTra
     <div
       className="relative overflow-hidden rounded-3xl"
       style={{
-        background: "linear-gradient(180deg, #0d7377 0%, #09585b 100%)",
+        background: "linear-gradient(180deg, rgb(13, 115, 119) 0%, rgb(9, 88, 91) 100%)",
         boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
       }}
     >
@@ -377,12 +377,12 @@ export default function APTrackingTool({ state, defaultExpanded = false }: APTra
       uppercase
       tracking-[0.18em]
       text-white/80
-      bg-white/[0.08]
+      bg-zinc-50/[0.08]
       border border-white/[0.12]
       backdrop-blur-md
       shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]
       transition-all duration-300
-      hover:bg-white/[0.12]
+      hover:bg-zinc-50/[0.12]
       hover:border-white/[0.20]
       hover:text-white
       whitespace-nowrap
@@ -455,7 +455,7 @@ export default function APTrackingTool({ state, defaultExpanded = false }: APTra
                 const dotColor = m.current
                   ? statusUI.accent
                   : m.done
-                    ? "#ffffff"
+                    ? "rgb(255, 255, 255)"
                     : "rgba(255,255,255,0.3)";
                 return (
                   <li key={i} className="relative pl-6 pb-4 last:pb-0">
@@ -620,7 +620,7 @@ export default function APTrackingTool({ state, defaultExpanded = false }: APTra
             onClick={() =>
               window.open("https://ceac.state.gov/CEACStatTracker/Status.aspx", "_blank")
             }
-            className="w-full mt-2 py-4 rounded-2xl flex items-center justify-center gap-3 text-[13px] font-black text-white transition-all hover:bg-white/15"
+            className="w-full mt-2 py-4 rounded-2xl flex items-center justify-center gap-3 text-[13px] font-black text-white transition-all hover:bg-zinc-50/15"
             style={{
               background: "rgba(255,255,255,0.08)",
               border: "1px solid rgba(255,255,255,0.12)",
