@@ -1,4 +1,4 @@
-export type ProfileCaseType = "IR1" | "IR5" | "IR2" | "K1" | "CR1" | "OTHER" | string;
+export type ProfileCaseType = "IR1" | "IR5" | "IR2" | "F4" | "K1" | "CR1" | "OTHER" | string;
 export type ProfileCaseStatus = "current" | "previous" | "future" | "active" | "past" | "planned";
 export type ProfileCaseRole = "petitioner" | "beneficiary" | "sponsor" | "joint" | string;
 export type ProfileSectionRelevance = "universal" | ProfileCaseType[];
@@ -12,8 +12,10 @@ export interface ProfileCaseContext {
 
 export interface ProfileSectionContext {
   hasAnyCase: boolean;
+  hasF4: boolean;
   hasIr1: boolean;
   hasIr5: boolean;
+  hasIr2: boolean;
   cases: ProfileCaseContext[];
   activeCaseTypes?: ProfileCaseType[];
   hasSponsorData: boolean;
@@ -69,7 +71,7 @@ export const profileSectionDefinitions: ProfileSectionDefinition[] = [
     id: "sponsor",
     title: "Sponsor",
     description: "The petitioner filing on your behalf, their details, not yours.",
-    relevance: ["IR1", "CR1", "IR5", "IR2"],
+    relevance: ["IR1", "CR1", "IR5", "IR2", "F4"],
     visibleWhen: (ctx) =>
       ctx.hasSponsorData || ctx.hasAnyCase || getActiveCaseTypes(ctx).length > 0,
   },
@@ -120,7 +122,7 @@ export const profileSectionDefinitions: ProfileSectionDefinition[] = [
     id: "affidavit",
     title: "Affidavit Support",
     description: "The sponsor's financial details for the Affidavit of Support.",
-    relevance: ["IR1", "CR1", "IR5", "IR2"],
+    relevance: ["IR1", "CR1", "IR5", "IR2", "F4"],
     visibleWhen: (ctx) =>
       ctx.hasAnyCase || getActiveCaseTypes(ctx).length > 0 || ctx.hasSponsorData,
   },
@@ -128,14 +130,14 @@ export const profileSectionDefinitions: ProfileSectionDefinition[] = [
     id: "visaContext",
     title: "Case Details",
     description: "Background details for your case.",
-    relevance: ["IR1", "CR1", "IR5", "IR2"],
+    relevance: ["IR1", "CR1", "IR5", "IR2", "F4"],
     visibleWhen: (ctx) => ctx.hasAnyCase || getActiveCaseTypes(ctx).length > 0,
   },
   {
     id: "visaEligibility",
     title: "Eligibility Details",
     description: "The eligibility details behind your case.",
-    relevance: ["IR1", "CR1", "IR5", "IR2"],
+    relevance: ["IR1", "CR1", "IR5", "IR2", "F4"],
     visibleWhen: (ctx) => ctx.hasAnyCase || getActiveCaseTypes(ctx).length > 0,
   },
 ];

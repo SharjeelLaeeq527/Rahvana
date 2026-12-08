@@ -365,6 +365,7 @@ const VISA_CATEGORIES = [
   // IR-5 is hidden on production (see lib/feature-flags) until it launches.
   ...(IR5_ENABLED ? [{ value: "IR-5", label: "IR-5 (Immediate Relative Parent)" }] : []),
   ...(IR2_ENABLED ? [{ value: "IR-2", label: "IR-2 (Immediate Relative - Child)" }] : []),
+  { value: "F-4", label: "F-4 (Family 4th Preference - Sibling)" },
   // { value: "IR-5", label: "IR-5 (Immediate Relative - Parent)" },
   // { value: "CR-1", label: "CR-1 (Conditional Resident - Spouse)" },
   // { value: "F-1", label: "F-1 (Family 1st Preference)" },

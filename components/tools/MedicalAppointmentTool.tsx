@@ -465,6 +465,7 @@ const BasicInfoStep = ({
                     ...(IR5_ENABLED ? [{ value: "IR-5", label: "IR-5 Parent Visa" }] : []),
                     // IR-2 is hidden on production (see lib/feature-flags) until it launches.
                     ...(IR2_ENABLED ? [{ value: "IR-2", label: "IR-2 Child Visa" }] : []),
+                    { value: "F-4", label: "F-4 Sibling Visa" },
                   ]}
                   placeholder={t("bookAppointment.basicInfoStep.selectVisaType")}
                   className="w-full [&_button]:w-full [&_button]:min-w-0"
@@ -2767,6 +2768,10 @@ export default function MedicalAppointmentTool({
                   journey_category: journeyContext?.journeyCategory || null,
                 }
               : { source: "standalone" }),
+            // F-4 specific: pass applicant ID for per-applicant request tracking
+            ...(isJourney && journeyContext?.journeyCategory === "F-4"
+              ? { applicantId: subject?.id || "principal" }
+              : {}),
             // Exclude file objects from the initial request
             scannedPassport: undefined,
             kOneLetter: undefined,

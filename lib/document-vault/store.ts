@@ -41,6 +41,8 @@ interface DocumentVaultStore {
   isDeletingIds: string[];
   selectedDocumentDefId: string | null;
   replaceDocumentId: string | null;
+  selectedApplicantId: string | null;
+  uploadApplicantId: string | null;
   wizardOpen: boolean;
   uploadModalOpen: boolean;
   notificationCenterOpen: boolean;
@@ -65,9 +67,14 @@ interface DocumentVaultStore {
 
   // UI actions
   setSelectedDocument: (documentDefId: string | null) => void;
+  setSelectedApplicantId: (applicantId: string | null) => void;
   openWizard: (documentDefId: string) => void;
   closeWizard: () => void;
-  openUploadModal: (documentDefId: string, replaceDocumentId?: string) => void;
+  openUploadModal: (
+    documentDefId: string,
+    replaceDocumentId?: string,
+    applicantId?: string | null
+  ) => void;
   closeUploadModal: () => void;
   toggleNotificationCenter: () => void;
 
@@ -125,6 +132,8 @@ const initialState = {
   isDeletingIds: [],
   selectedDocumentDefId: null,
   replaceDocumentId: null,
+  selectedApplicantId: null,
+  uploadApplicantId: null,
   wizardOpen: false,
   uploadModalOpen: false,
   notificationCenterOpen: false,
@@ -590,6 +599,10 @@ export const useDocumentVaultStore = create<DocumentVaultStore>()((set, get) => 
     set({ selectedDocumentDefId: documentDefId });
   },
 
+  setSelectedApplicantId: (applicantId: string | null) => {
+    set({ selectedApplicantId: applicantId });
+  },
+
   openWizard: (documentDefId: string) => {
     set({
       selectedDocumentDefId: documentDefId,
@@ -603,10 +616,15 @@ export const useDocumentVaultStore = create<DocumentVaultStore>()((set, get) => 
     });
   },
 
-  openUploadModal: (documentDefId: string, replaceDocumentId?: string) => {
+  openUploadModal: (
+    documentDefId: string,
+    replaceDocumentId?: string,
+    applicantId?: string | null
+  ) => {
     set({
       selectedDocumentDefId: documentDefId,
       replaceDocumentId: replaceDocumentId || null,
+      uploadApplicantId: applicantId ?? null,
       uploadModalOpen: true,
     });
   },
@@ -615,6 +633,7 @@ export const useDocumentVaultStore = create<DocumentVaultStore>()((set, get) => 
     set({
       uploadModalOpen: false,
       replaceDocumentId: null,
+      uploadApplicantId: null,
     });
   },
 

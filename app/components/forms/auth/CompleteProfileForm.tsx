@@ -886,6 +886,7 @@ export default function CompleteProfileForm() {
                 ...(IR2_ENABLED
                   ? [{ value: "IR-2", label: "IR-2 - Unmarried Child of US Citizen" }]
                   : []),
+                { value: "F-4", label: "F-4 - Sibling of US Citizen" },
                 { value: "F-1", label: "F-1 - Student Visa" },
                 { value: "H-1B", label: "H-1B - Specialty Occupation" },
                 { value: "B1/B2", label: "B1/B2 - Visitor Visa" },

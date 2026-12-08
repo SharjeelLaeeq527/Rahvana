@@ -53,6 +53,43 @@ export async function POST(req: NextRequest) {
       }
       journeyPlan = access;
     }
+
+    // F-4 specific: Validate applicant belongs to the journey
+    if (isJourneyBooking && journeyPlan && journeyPlan.journeyType === "F4") {
+      const applicantId = formData.applicantId || formData.applicant_id;
+
+      if (!applicantId) {
+        return Response.json(
+          { error: "Applicant ID is required for F-4 medical appointments." },
+          { status: 400 }
+        );
+      }
+
+      // Fetch journey metadata
+      const { data: journey, error: journeyError } = await supabase
+        .from("journeys")
+        .select("metadata")
+        .eq("id", journeyPlan.journeyId)
+        .eq("user_id", currentUserId)
+        .single();
+
+      if (journeyError || !journey) {
+        return Response.json({ error: "Journey not found." }, { status: 404 });
+      }
+
+      // Validate applicant against journey roster
+      const applicants = journey.metadata?.applicants || [];
+
+      const applicantExists = applicants.some((a: { id: string }) => a.id === applicantId);
+
+      if (!applicantExists && applicantId !== "principal") {
+        return Response.json(
+          { error: "Applicant not found in this F-4 journey." },
+          { status: 400 }
+        );
+      }
+    }
+
     console.log("Received form data:", {
       location: formData.location,
       numberOfApplicants: formData.numberOfApplicants,
@@ -140,6 +177,7 @@ export async function POST(req: NextRequest) {
       admin_notes?: string;
       user_id?: string | null;
       candidate_id?: string | null;
+      applicant_id?: string | null;
       candidate_role?: string | null;
       candidate_name?: string | null;
       source?: string | null;
@@ -197,6 +235,11 @@ export async function POST(req: NextRequest) {
         ? `[Candidate: ${formData.candidate_id}] ${formData.candidate_name || ""}`.trim()
         : "",
       candidate_id: formData.candidateId || formData.candidate_id || null,
+      // F-4 only: Store the selected applicant ID
+      applicant_id:
+        journeyPlan?.journeyType === "F4"
+          ? formData.applicantId || formData.applicant_id || null
+          : null,
       candidate_role: formData.candidateRole || formData.candidate_role || null,
       candidate_name: formData.candidateName || formData.candidate_name || null,
       // Origin tagging: 'journey' rows are hidden from standalone My Resources.
@@ -242,8 +285,15 @@ export async function POST(req: NextRequest) {
     if (journeyPlan) {
       const refused = await spendJourneyServiceUse(currentUserId, "medical_booking", journeyPlan);
       if (refused) {
-        await supabase.from("appointments").delete().eq("id", appointment.id).eq("user_id", currentUserId);
-        return Response.json({ error: refused.error, code: refused.code }, { status: refused.status });
+        await supabase
+          .from("appointments")
+          .delete()
+          .eq("id", appointment.id)
+          .eq("user_id", currentUserId);
+        return Response.json(
+          { error: refused.error, code: refused.code },
+          { status: refused.status }
+        );
       }
     }
 

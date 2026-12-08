@@ -37,3 +37,12 @@ export const DARK_MODE_ENABLED =
   process.env.NEXT_PUBLIC_ENABLE_DARK_MODE === "true" ||
   (process.env.NEXT_PUBLIC_ENABLE_DARK_MODE !== "false" &&
     process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
+
+ /* F-4 (sibling visa) follows the IR-5 rules above with its own variable,
+ * NEXT_PUBLIC_ENABLE_F4: shown everywhere except production until launch.
+ * Only Chapter 1 of data/visa-category/f-4.json is F-4 content so far.
+ */
+export const F4_ENABLED =
+  process.env.NEXT_PUBLIC_ENABLE_F4 === "true" ||
+  (process.env.NEXT_PUBLIC_ENABLE_F4 !== "false" &&
+    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
