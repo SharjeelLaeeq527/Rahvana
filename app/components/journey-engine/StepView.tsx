@@ -435,6 +435,8 @@ export const StepView: React.FC<StepViewProps> = ({
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,
     candidateId: (state as any)?.candidateId || "candidate-1",
+    // F-4: Medical / PCC lock per applicant, so one person's request never blocks another.
+    applicantId: isPerApplicant ? (selectedApplicant?.id ?? null) : undefined,
     medicalMetadata: (state.metadata?.medicalBooking as JourneyServiceRecord) ?? null,
     pccMetadata: (state.metadata?.pccFiling as JourneyServiceRecord) ?? null,
     updateMetadata: actions?.updateMetadata,

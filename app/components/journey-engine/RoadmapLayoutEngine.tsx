@@ -439,6 +439,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
             state={state}
             actions={actions}
             journeyTier={state.subscriptionTier}
+            selectedApplicantId={selectedApplicantId}
           />
         ) : (
           <>
