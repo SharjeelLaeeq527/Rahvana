@@ -9,6 +9,7 @@ import {
   type JourneyServiceAccess,
 } from "@/lib/journey/journeyServiceAccess";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { resolveF4ServiceApplicant } from "@/lib/journey/f4ServiceApplicant";
 
 export async function POST(req: NextRequest) {
   console.log("=== Starting appointment submission ===");
@@ -54,40 +55,22 @@ export async function POST(req: NextRequest) {
       journeyPlan = access;
     }
 
-    // F-4 specific: Validate applicant belongs to the journey
-    if (isJourneyBooking && journeyPlan && journeyPlan.journeyType === "F4") {
-      const applicantId = formData.applicantId || formData.applicant_id;
-
-      if (!applicantId) {
-        return Response.json(
-          { error: "Applicant ID is required for F-4 medical appointments." },
-          { status: 400 }
-        );
+    // F-4: each request belongs to one applicant (principal or a derivative). The
+    // journey row's type is "f4" / "f4_candidateN", so the check goes through
+    // isF4JourneyType, never a literal "F4".
+    let f4ApplicantId: string | null = null;
+    if (isJourneyBooking && journeyPlan) {
+      const applicant = await resolveF4ServiceApplicant(
+        supabase,
+        currentUserId,
+        journeyPlan.journeyType,
+        formData.applicantId || formData.applicant_id,
+        formData.candidateId || formData.candidate_id || null
+      );
+      if (!applicant.ok) {
+        return Response.json({ error: applicant.error }, { status: applicant.status });
       }
-
-      // Fetch journey metadata
-      const { data: journey, error: journeyError } = await supabase
-        .from("journeys")
-        .select("metadata")
-        .eq("id", journeyPlan.journeyId)
-        .eq("user_id", currentUserId)
-        .single();
-
-      if (journeyError || !journey) {
-        return Response.json({ error: "Journey not found." }, { status: 404 });
-      }
-
-      // Validate applicant against journey roster
-      const applicants = journey.metadata?.applicants || [];
-
-      const applicantExists = applicants.some((a: { id: string }) => a.id === applicantId);
-
-      if (!applicantExists && applicantId !== "principal") {
-        return Response.json(
-          { error: "Applicant not found in this F-4 journey." },
-          { status: 400 }
-        );
-      }
+      f4ApplicantId = applicant.applicantId;
     }
 
     console.log("Received form data:", {
@@ -236,10 +219,7 @@ export async function POST(req: NextRequest) {
         : "",
       candidate_id: formData.candidateId || formData.candidate_id || null,
       // F-4 only: Store the selected applicant ID
-      applicant_id:
-        journeyPlan?.journeyType === "F4"
-          ? formData.applicantId || formData.applicant_id || null
-          : null,
+      applicant_id: f4ApplicantId,
       candidate_role: formData.candidateRole || formData.candidate_role || null,
       candidate_name: formData.candidateName || formData.candidate_name || null,
       // Origin tagging: 'journey' rows are hidden from standalone My Resources.
