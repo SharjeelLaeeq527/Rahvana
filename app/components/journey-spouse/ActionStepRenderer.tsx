@@ -736,19 +736,19 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           white-space: nowrap;
         }
         .asr-chip--default {
-          background: hsl(var(--primary) / 0.1);
-          border-color: hsl(var(--primary) / 0.3);
-          color: hsl(var(--primary));
+          background: var(--rv-ch3-chip-bg);
+          border-color: var(--rv-ch3-chip-border);
+          color: var(--rv-ch3-chip-text);
         }
         .asr-chip--ch1 {
-          background: hsl(var(--primary) / 0.1);
-          border-color: hsl(var(--primary) / 0.3);
-          color: hsl(var(--primary));
+          background: var(--rv-ch1-chip-bg);
+          border-color: var(--rv-ch1-chip-border);
+          color: var(--rv-ch1-chip-text);
         }
         .asr-chip--ch2 {
-          background: rgba(168, 85, 247, 0.12);
-          border-color: rgba(168, 85, 247, 0.3);
-          color: rgb(168, 85, 247);
+          background: var(--rv-ch2-chip-bg);
+          border-color: var(--rv-ch2-chip-border);
+          color: var(--rv-ch2-chip-text);
         }
  
         /* ── Hero Section ── */
@@ -1337,11 +1337,12 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {actionData.chips.map((chip, idx) => (
               <span
                 key={idx}
-                className={`rounded-full border px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase ${
-                  isChapter1 || isChapter2
-                    ? "bg-purple-500/10 border-purple-500/30 text-purple-700 dark:text-purple-400"
-                    : "bg-primary/10 border-primary/30 text-primary"
-                }`}
+                className="rounded-full border px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase"
+                style={{
+                  backgroundColor: isChapter1 ? "var(--rv-ch1-chip-bg)" : isChapter2 ? "var(--rv-ch2-chip-bg)" : "var(--rv-ch3-chip-bg)",
+                  borderColor: isChapter1 ? "var(--rv-ch1-chip-border)" : isChapter2 ? "var(--rv-ch2-chip-border)" : "var(--rv-ch3-chip-border)",
+                  color: isChapter1 ? "var(--rv-ch1-chip-text)" : isChapter2 ? "var(--rv-ch2-chip-text)" : "var(--rv-ch3-chip-text)",
+                }}
               >
                 {chip.label}
               </span>
