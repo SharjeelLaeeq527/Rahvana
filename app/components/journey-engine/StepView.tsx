@@ -1585,6 +1585,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 progress={state.applicantProgressByStep[sId]}
                 selectedApplicantId={selectedApplicant?.id ?? null}
                 onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                variant="circles"
               />
               {selectedApplicant && actions.setApplicantStepStatus && (
                 <button

@@ -22,11 +22,13 @@ interface ApplicantSubtaskListProps {
   onSelectApplicant?: (applicantId: string) => void;
   /** Chapter list: compact summary rows. Step view: full rows. */
   compact?: boolean;
+  /** "list" (default) renders full rows; "circles" renders compact profile avatars. */
+  variant?: "list" | "circles";
 }
 
 /**
  * F-4 per-applicant sub-tasks of one parent step: "done of counted" plus one row
- * per matching person. Rows are 44px touch targets and wrap at 390px.
+ * (or circular profile avatar) per matching person.
  */
 export function ApplicantSubtaskList({
   step,
@@ -35,6 +37,7 @@ export function ApplicantSubtaskList({
   selectedApplicantId,
   onSelectApplicant,
   compact = false,
+  variant = "list",
 }: ApplicantSubtaskListProps) {
   const { t } = useLanguage();
   const people = getApplicantsForStep(step, applicants);
@@ -47,11 +50,67 @@ export function ApplicantSubtaskList({
 
   return (
     <div className="mt-2 w-full" onClick={(e) => e.stopPropagation()}>
-      <div className="mb-1.5 text-[11px] font-bold text-slate-500">
+      <div className="mb-2 text-[11px] font-bold text-slate-500">
         {t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
       </div>
 
-      <ul className="flex flex-col gap-1.5">
+      {variant === "circles" ? (
+        <div className="flex flex-wrap items-start gap-3.5 sm:gap-4">
+          {people.map((person, index) => {
+            const state = getApplicantStepState(progress, person.id);
+            const joiningLater =
+              person.status === "joining_later" || state.status === "joining_later";
+            const isDone = !joiningLater && state.status === "done";
+            const isSelected = selectedApplicantId === person.id;
+            const relationLabel = t(`journeyApplicants.relation.${person.relation}`);
+            const palette = getApplicantAvatarPalette(index);
+            const initials = getApplicantInitials(person.fullName, person.relation);
+
+            return (
+              <button
+                key={person.id}
+                type="button"
+                onClick={() => onSelectApplicant?.(person.id)}
+                className="group flex flex-col items-center gap-1 text-center focus:outline-none"
+                aria-pressed={isSelected}
+                title={`${person.fullName || relationLabel} (${relationLabel})`}
+              >
+                <div className="relative">
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
+                      isSelected
+                        ? `scale-105 border-white shadow-[0_0_0_2.5px_#0A4F49] ${palette.solid}`
+                        : `${palette.light} opacity-90 group-hover:opacity-100`
+                    }`}
+                  >
+                    {initials}
+                  </div>
+                  {(isDone || joiningLater) && (
+                    <span
+                      className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-white text-white ${
+                        isDone ? "bg-emerald-600" : "bg-amber-500"
+                      }`}
+                    >
+                      {isDone ? <Check size={9} strokeWidth={3} /> : <Clock size={9} />}
+                    </span>
+                  )}
+                </div>
+                <span
+                  className={`max-w-[76px] truncate text-[11px] leading-tight font-semibold ${
+                    isSelected ? "font-bold text-slate-900" : "text-slate-700"
+                  }`}
+                >
+                  {person.fullName || relationLabel}
+                </span>
+                <span className="max-w-[76px] truncate text-[9.5px] leading-none text-slate-500">
+                  {relationLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <ul className="flex flex-col gap-1.5">
         {people.map((person, index) => {
           const state = getApplicantStepState(progress, person.id);
           const joiningLater =
@@ -127,7 +186,8 @@ export function ApplicantSubtaskList({
             </li>
           );
         })}
-      </ul>
+        </ul>
+      )}
 
       {missingDob.map((person) => (
         <p
