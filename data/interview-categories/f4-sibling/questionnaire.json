@@ -1,0 +1,302 @@
+{
+  "categorySlug": "f4-sibling",
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-03",
+  "sections": [
+    {
+      "id": "applicant_information",
+      "title": "Applicant Information",
+      "description": "Basic details about the sibling applying for the F-4 visa.",
+      "order": 1,
+      "ui": {
+        "icon": "User",
+        "theme": "teal"
+      },
+      "questions": [
+        {
+          "key": "applicant_age_range",
+          "label": "What is the applicant's current age?",
+          "type": "select",
+          "required": true,
+          "helpText": "Age helps set questions about work, family and plans in the United States.",
+          "options": [
+            "21-35",
+            "36-50",
+            "51-65",
+            "Over 65"
+          ]
+        },
+        {
+          "key": "employment_status",
+          "label": "What is the applicant's current work situation?",
+          "type": "select",
+          "required": true,
+          "helpText": "Officers often ask about current work and how the applicant supports themselves.",
+          "options": [
+            "Employed",
+            "Self-employed / Business Owner",
+            "Not Working / Homemaker",
+            "Student",
+            "Retired"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sibling_relationship",
+      "title": "Sibling Relationship",
+      "description": "How the applicant and the U.S. citizen petitioner are brother or sister.",
+      "order": 2,
+      "ui": {
+        "icon": "Users",
+        "theme": "rose"
+      },
+      "questions": [
+        {
+          "key": "sibling_relationship_type",
+          "label": "How are the applicant and the petitioner related?",
+          "type": "select",
+          "required": true,
+          "helpText": "An F-4 sibling must share at least one parent with the petitioner, by birth, step-relationship or adoption.",
+          "options": [
+            "Full Siblings (Same Mother and Father)",
+            "Half Siblings (Same Mother Only)",
+            "Half Siblings (Same Father Only)",
+            "Stepsiblings (Through a Parent's Marriage)",
+            "Adopted Sibling",
+            "Other / Not Sure"
+          ]
+        },
+        {
+          "key": "parents_married_at_birth",
+          "label": "Were the shared father and the mother(s) married when the applicant and the petitioner were born?",
+          "type": "select",
+          "required": true,
+          "helpText": "When the relationship runs through the father, a birth outside marriage needs extra proof of the father-child relationship.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ],
+          "dependsOn": {
+            "key": "sibling_relationship_type",
+            "valueIn": [
+              "Full Siblings (Same Mother and Father)",
+              "Half Siblings (Same Father Only)"
+            ]
+          }
+        },
+        {
+          "key": "communication_frequency",
+          "label": "How often does the applicant talk with the petitioner?",
+          "type": "select",
+          "required": true,
+          "helpText": "Regular contact helps the applicant answer questions about the petitioner's life with confidence.",
+          "options": [
+            "Daily",
+            "Weekly",
+            "Monthly",
+            "Occasionally",
+            "Rarely",
+            "No Contact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family_derivatives",
+      "title": "Spouse and Children",
+      "description": "The applicant's own family, who may immigrate as derivatives on the same petition.",
+      "order": 3,
+      "ui": {
+        "icon": "Heart",
+        "theme": "amber"
+      },
+      "questions": [
+        {
+          "key": "applicant_marital_status",
+          "label": "What is the applicant's marital status?",
+          "type": "select",
+          "required": true,
+          "helpText": "A spouse can immigrate with the applicant as a derivative beneficiary.",
+          "options": [
+            "Never Married",
+            "Married",
+            "Divorced",
+            "Widowed"
+          ]
+        },
+        {
+          "key": "spouse_immigrating",
+          "label": "Will the applicant's spouse immigrate on the same case?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ],
+          "dependsOn": {
+            "key": "applicant_marital_status",
+            "value": "Married"
+          }
+        },
+        {
+          "key": "has_children",
+          "label": "Does the applicant have any children?",
+          "type": "select",
+          "required": true,
+          "helpText": "Unmarried children under 21 can immigrate with the applicant as derivatives.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "key": "child_aged_out",
+          "label": "Since the petition was filed, has any child turned 21 or married?",
+          "type": "select",
+          "required": true,
+          "helpText": "A child who turned 21 or married may no longer qualify as a derivative. The CSPA age calculation can sometimes protect them.",
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ],
+          "dependsOn": {
+            "key": "has_children",
+            "value": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "petition_and_sponsorship",
+      "title": "Petition and Sponsorship",
+      "description": "The petition timeline and who supports the case financially.",
+      "order": 4,
+      "ui": {
+        "icon": "DollarSign",
+        "theme": "sage"
+      },
+      "questions": [
+        {
+          "key": "petition_filed_years_ago",
+          "label": "About how long ago was the I-130 petition filed?",
+          "type": "select",
+          "required": true,
+          "helpText": "F-4 cases often wait many years for the priority date to become current.",
+          "options": [
+            "Less than 5 years",
+            "5-10 years",
+            "10-15 years",
+            "More than 15 years",
+            "Not Sure"
+          ]
+        },
+        {
+          "key": "life_changes_since_filing",
+          "label": "What has changed in the applicant's life since the petition was filed?",
+          "type": "select",
+          "required": true,
+          "helpText": "Officers check that family details today match the forms and civil documents.",
+          "options": [
+            "No Major Changes",
+            "Married After Filing",
+            "Had Children After Filing",
+            "Divorced or Widowed After Filing",
+            "Several Changes"
+          ]
+        },
+        {
+          "key": "financial_sponsor",
+          "label": "Who is the financial sponsor (Form I-864) for this case?",
+          "type": "select",
+          "required": true,
+          "helpText": "The petitioner must file an I-864. A joint sponsor is added when the petitioner's income is not enough.",
+          "options": [
+            "Petitioner Alone",
+            "Petitioner With a Joint Sponsor",
+            "Joint Sponsor Only",
+            "Not Sure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel_immigration_background",
+      "title": "Travel and Immigration Background",
+      "description": "Prior U.S. travel, visa refusals and immigration problems relevant to the interview.",
+      "order": 5,
+      "ui": {
+        "icon": "Globe",
+        "theme": "purple"
+      },
+      "questions": [
+        {
+          "key": "us_travel_history",
+          "label": "Has the applicant ever travelled to the United States?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Never",
+            "Yes, for a visit",
+            "Yes, previously lived in the U.S.",
+            "Currently in the U.S."
+          ]
+        },
+        {
+          "key": "previous_visa_refusal",
+          "label": "Has the applicant ever been refused a U.S. visa?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ]
+        },
+        {
+          "key": "refused_visa_type",
+          "label": "What type of U.S. visa was refused?",
+          "type": "select",
+          "required": true,
+          "helpText": "Only asked when a previous U.S. visa refusal is reported.",
+          "options": [
+            "Visitor / Tourist",
+            "Student",
+            "Immigrant",
+            "Work",
+            "Other / Not Sure"
+          ],
+          "dependsOn": {
+            "key": "previous_visa_refusal",
+            "value": "Yes"
+          }
+        },
+        {
+          "key": "immigration_violation",
+          "label": "Has the applicant ever overstayed a visa or broken the conditions of a U.S. visa?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ]
+        },
+        {
+          "key": "deportation_removal_history",
+          "label": "Has the applicant ever been deported, removed, or ordered to leave the United States?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No",
+            "Not Sure"
+          ]
+        }
+      ]
+    }
+  ]
+}

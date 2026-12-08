@@ -37,6 +37,7 @@ function resolveJourneyData(visaJourney: string): any | null {
   if (!visaJourney) return null;
   const norm = String(visaJourney).toLowerCase().replace(/[^a-z0-9]/g, "");
   if (norm.startsWith("ir5")) return ir5Data;
+  if (norm.startsWith("f4")) return f4Data;
   // CR-2 shares the IR-2 journey (decision D1).
   if (norm.startsWith("ir2") || norm.startsWith("cr2")) return ir2Data;
   if (norm.startsWith("ir1") || norm.startsWith("cr1")) return ir1Data;

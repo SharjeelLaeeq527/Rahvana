@@ -21,6 +21,7 @@ import {
   Wrench,
   Info,
 } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { Loader } from "@/components/ui/spinner";
 import Pagination from "@/components/ui/pagination";
 import {
@@ -432,9 +433,7 @@ export default function WalletTransactionsPage() {
 
             <div className="flex items-center">
               <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white px-5 py-3 shadow-xl shadow-black/10">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8f6f3] text-[#0a4f49]">
-                  <Coins size={18} />
-                </div>
+                <RahvanaCoin size={36} />
                 <div>
                   <p className="text-[13px] font-bold text-[#0a1128]">Universal 1:1 Parity</p>
                   <p className="text-[11px] text-slate-500">

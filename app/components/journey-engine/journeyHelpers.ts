@@ -1,5 +1,7 @@
 import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
-import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import type { ApplicantRelation, JourneyApplicant } from "@/types/applicant";
+import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
 
 /**
  * Get the display number for a step.
@@ -323,4 +325,84 @@ export function getQuestProgress(step: any, state: any) {
     percentage: Math.round((totalAnswered / totalRequired) * 100),
     isComplete,
   };
+}
+
+// ── F-4 applicant helpers (pure; implemented in lib so API routes can import them) ──
+export {
+  PRINCIPAL_APPLICANT_ID,
+  calculateUtcAge,
+  buildApplicantRoster,
+  applicantMatchesRule,
+  getApplicantsForStep,
+  getApplicantsMissingDobForStep,
+  getApplicantStepState,
+  getStepApplicantProgress,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
+export type { StepApplicantProgress } from "@/lib/journey/applicantHelpers";
+export { getStepApplicantRules, isPerApplicantStep } from "@/lib/journey/applicantScope";
+
+/**
+ * Filters a `doc_list` group array for an F-4 applicant by optional
+ * `applicant_relations` and `min_age` item constraints using UTC calendar age.
+ */
+export function filterCivilDocGroupsForApplicant<
+  TItem extends {
+    applicant_relations?: ApplicantRelation[];
+    min_age?: number;
+  },
+  TGroup extends {
+    items: TItem[];
+  },
+>(groups: TGroup[], applicant: JourneyApplicant | null | undefined): TGroup[] {
+  if (!applicant) return groups;
+  const age = calculateUtcAge(applicant.dateOfBirth);
+  return groups
+    .map((group) => ({
+      ...group,
+      items: (group.items || []).filter((item) => {
+        if (
+          item.applicant_relations &&
+          item.applicant_relations.length > 0 &&
+          !item.applicant_relations.includes(applicant.relation)
+        ) {
+          return false;
+        }
+        if (typeof item.min_age === "number" && age !== null && age < item.min_age) {
+          return false;
+        }
+        return true;
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
+/**
+ * Resolves the active applicant roster, preferring CandidateContext `activeApplicants`
+ * and falling back to `metadata.f4Derivatives` with a synthesized Principal entry.
+ */
+export function resolveApplicantsList(
+  candidateApplicants?: JourneyApplicant[] | null,
+  metadata?: { f4Derivatives?: JourneyApplicant[] } | null
+): JourneyApplicant[] {
+  if (candidateApplicants && candidateApplicants.length > 0) {
+    const hasDerivativesInCtx = candidateApplicants.some((a) => a.id !== "principal");
+    if (hasDerivativesInCtx || !metadata?.f4Derivatives?.length) {
+      return candidateApplicants;
+    }
+    return [candidateApplicants[0], ...metadata.f4Derivatives];
+  }
+  const fallbackDerivatives = Array.isArray(metadata?.f4Derivatives)
+    ? metadata!.f4Derivatives
+    : [];
+  return [
+    {
+      id: "principal",
+      relation: "Principal",
+      fullName: "Principal Sibling",
+      status: "active",
+      removed: false,
+    },
+    ...fallbackDerivatives,
+  ];
 }

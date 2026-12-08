@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { X, Check, Zap, Coins, Loader2, BookOpen, Mic } from "lucide-react";
+import { X, Check, Zap, Loader2, BookOpen, Mic } from "lucide-react";
+import RahvanaCoin from "@/components/wallet/RahvanaCoin";
 import { usePlan } from "@/app/context/PlanContext";
 import { useAuth } from "@/app/context/AuthContext";
 import { FEATURE_TO_SALES_SLUG, getDetailsHref } from "@/lib/entitlements/resourceLinks";
@@ -747,7 +748,7 @@ export function UpgradeModal({
                   onClick={onClose}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-neutral-700 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-neutral-600 active:bg-neutral-800"
                 >
-                  <Coins size={14} strokeWidth={2.5} />
+                  <RahvanaCoin size={17} />
                   {standalone.isService ? "Book with credits" : `Open ${addon.name}`}
                 </Link>
               </div>

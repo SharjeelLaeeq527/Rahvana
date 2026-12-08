@@ -25,6 +25,7 @@ import {
   CaseData,
   CaseDataInput,
 } from "./types";
+import { ApplicantScope, ApplicantVisibleWhen } from "@/types/applicant";
 
 // Raw JSON structure from visa-category data files
 interface RawJourneyJSON {
@@ -63,6 +64,10 @@ interface RawStep {
   logic?: string;
   dependencies?: string[];
   visible_when?: Record<string, unknown>;
+  /** F-4: "case" (default) or "per_applicant". */
+  applicant_scope?: ApplicantScope;
+  /** F-4: which applicants receive a sub-task on a per_applicant step. */
+  applicant_visible_when?: ApplicantVisibleWhen;
   estimated_duration_days?: number;
   is_required?: boolean;
   display_order: number;
@@ -205,6 +210,11 @@ export class ConfigLoader {
         possible_outcomes: step.possibleOutcomes,
         next_trigger: step.nextTrigger,
         branch: step.branch,
+        // F-4 applicant scope (absent on IR-1/IR-2/IR-5 -> treated as "case")
+        ...(step.applicant_scope && { applicant_scope: step.applicant_scope }),
+        ...(step.applicant_visible_when && {
+          applicant_visible_when: step.applicant_visible_when,
+        }),
       };
 
       return {

@@ -13,7 +13,7 @@ import type { VisaCategory } from "@/lib/document-vault/types";
 export const UNKNOWN_VISA_CATEGORY = "UNKNOWN" as VisaCategory;
 
 /**
- * Extracts base visa category ("IR-5", "IR-1", "IR-2", "CR-1", etc.)
+ * Extracts base visa category ("IR-5", "IR-1", "IR-2", "CR-1", "F-4" etc.)
  * from any raw journey type, candidate key, or compound string.
  * Returns UNKNOWN_VISA_CATEGORY when the input is empty/null or cleans to nothing - it does
  * NOT default to IR-5 (decision 5, explicit unknown).

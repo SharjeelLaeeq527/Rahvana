@@ -4,6 +4,7 @@ import { encrypt, decrypt } from "@/lib/encryption";
 import { createClient } from "@/lib/supabase/server";
 import { syncCaseDataToProfile } from "@/lib/autoFill/journeyProfileBridge";
 import type { MasterProfile } from "@/types/profile";
+import { SERVER_OWNED_CASE_DATA_KEYS } from "@/lib/journey/applicantDataKeys";
 
 // SECURE SERVER-SIDE BRIDGE: Mirrors roadmap case_data changes back to standard user_profile fields
 async function syncJourneyMetadataToUserProfile(
@@ -92,6 +93,20 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    const requestedKeys: string[] = body.batch && Array.isArray(body.operations)
+    ? body.operations.map((op: any) => String(op?.data_key ?? ""))
+    : [String(body.data_key ?? "")];
+  const blocked = requestedKeys.filter((k) => SERVER_OWNED_CASE_DATA_KEYS.has(k));
+  if (blocked.length > 0) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: `These keys are managed by the server: ${blocked.join(", ")}`,
+      },
+      { status: 400 }
+    );
+  }
 
     // Batch operation
     if (body.batch && body.operations) {

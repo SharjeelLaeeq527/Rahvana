@@ -766,7 +766,12 @@ export async function updateStepDB(stepId: string, updates: StepUpdate): Promise
       ...(updates.started_at && { started_at: updates.started_at }),
       ...(updates.completed_at && { completed_at: updates.completed_at }),
       ...(updates.due_date && { due_date: updates.due_date }),
-      ...(updates.metadata !== undefined && { metadata: updates.metadata }),
+      ...(updates.metadata !== undefined && {
+        metadata: {
+          ...((existing.metadata as Record<string, unknown> | null) || {}),
+          ...(updates.metadata || {}),
+        },
+      }),
       updated_at: new Date().toISOString(),
     })
     .eq("id", stepId)

@@ -1,0 +1,1470 @@
+{
+  "categorySlug": "f4-sibling",
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-03",
+  "description": "F-4 sibling of a U.S. citizen immigrant visa interview question bank - generic model answers only, relationship and derivative conditional selection",
+  "questions": [
+    {
+      "id": "applicant-name-dob",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 1,
+      "question": "What is your full name and date of birth?",
+      "sampleAnswer": "My name is Kamran Ali, and I was born on June 4, 1985.",
+      "guidance": "Give your name and date of birth exactly as they appear on your passport and birth certificate.",
+      "tooltip": "The officer confirms your identity against your passport and civil documents.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State your full name and date of birth",
+      "minLength": 15,
+      "maxLength": 300,
+      "variations": [
+        "Please tell me your complete name and your date of birth.",
+        "What name and birth date are on your passport?",
+        "Can you state your full legal name and when you were born?"
+      ]
+    },
+    {
+      "id": "who-petitioned",
+      "category": "Applicant & Petitioner Relationship",
+      "tier": "free",
+      "priority": "high",
+      "mockInterviewOrder": 2,
+      "question": "Who filed the petition for you, and how are you related to them?",
+      "sampleAnswer": "My older brother, Imran Ali, filed the petition for me. He is a U.S. citizen, and we have the same mother and father.",
+      "guidance": "Name the petitioner and state the relationship clearly: brother or sister, and which parents you share.",
+      "tooltip": "The whole F-4 case rests on a real sibling relationship with a U.S. citizen.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Name your sibling and explain how you are related",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Who is your petitioner?",
+        "Who sponsored you for this visa, and what is your relationship?",
+        "Tell me who filed your I-130 and how you are related to that person."
+      ]
+    },
+    {
+      "id": "petitioner-name-dob",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 3,
+      "question": "What is your sibling's full name and date of birth?",
+      "sampleAnswer": "His name is Imran Ali, and he was born on February 18, 1979, in Lahore.",
+      "guidance": "Know the petitioner's full name, date of birth and place of birth as written on the petition.",
+      "tooltip": "A sibling should know these basic facts. Wrong dates raise doubts about the relationship.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State your sibling's full name and date of birth",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "When and where was your brother or sister born?",
+        "Tell me your petitioner's full name and birth date.",
+        "What is the full name of the sibling who sponsored you?"
+      ]
+    },
+    {
+      "id": "petitioner-citizenship",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 4,
+      "question": "How and when did your sibling become a U.S. citizen?",
+      "sampleAnswer": "He moved to the United States in 2001 on an employment visa, got his green card in 2004, and became a citizen in 2009.",
+      "guidance": "Give the year and the way your sibling became a citizen: birth, naturalization or through parents.",
+      "tooltip": "Only a U.S. citizen age 21 or older can file an F-4 petition, so the officer may check this.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain how your sibling became a U.S. citizen",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Is your sibling a U.S. citizen? Since when?",
+        "How did your brother or sister get U.S. citizenship?",
+        "When did your sibling naturalize?"
+      ]
+    },
+    {
+      "id": "petitioner-residence-work",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 5,
+      "question": "Where does your sibling live in the United States, and what work do they do?",
+      "sampleAnswer": "He lives in Houston, Texas, with his wife and two children. He works as an IT project manager at a hospital.",
+      "guidance": "Give the city and state, who they live with, and their job. Keep it short and accurate.",
+      "tooltip": "Knowing your sibling's current life shows a real, ongoing family relationship.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe where your sibling lives and what they do",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Which city does your petitioner live in?",
+        "What does your sibling do for a living?",
+        "Tell me about your sibling's life in America."
+      ]
+    },
+    {
+      "id": "petitioner-family",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "low",
+      "mockInterviewOrder": 6,
+      "question": "Is your sibling married? Tell me about their family.",
+      "sampleAnswer": "Yes, he is married to Sana. They have two children, a son aged 14 and a daughter aged 10.",
+      "guidance": "Name your sibling's spouse and children and give approximate ages.",
+      "tooltip": "Officers use simple family questions to test how well you know the petitioner.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe your sibling's spouse and children",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Does your brother or sister have children?",
+        "Who is your sibling married to?",
+        "Tell me about your petitioner's household."
+      ]
+    },
+    {
+      "id": "last-contact-petitioner",
+      "category": "Applicant & Petitioner Relationship",
+      "tier": "free",
+      "priority": "high",
+      "mockInterviewOrder": 7,
+      "question": "When did you last speak with your sibling, and how often are you in touch?",
+      "sampleAnswer": "I spoke with him two days ago on a video call. We talk every week, usually on Sundays.",
+      "guidance": "Give a recent, specific example and a realistic pattern of contact.",
+      "tooltip": "Ongoing contact supports a genuine family relationship.",
+      "conditions": {
+        "requireIntake": [
+          "communication_frequency"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe your last conversation and how often you talk",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How often do you talk to your brother or sister?",
+        "When was your last conversation with the petitioner?",
+        "How do you keep in touch with your sibling?"
+      ]
+    },
+    {
+      "id": "last-met-in-person",
+      "category": "Applicant & Petitioner Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 8,
+      "question": "When did you last see your sibling in person?",
+      "sampleAnswer": "He visited Lahore in December 2024 for our cousin's wedding and stayed with us for three weeks.",
+      "guidance": "Give the date and the occasion. If you have not met for years, say so and explain why.",
+      "tooltip": "The officer may compare your answer with travel records and the petitioner's statements.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe when and where you last met",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "When did you last meet your sibling?",
+        "Has your sibling visited you recently?",
+        "When were you last together in person?"
+      ]
+    },
+    {
+      "id": "parents-names",
+      "category": "Common Parents & Family Background",
+      "tier": "free",
+      "priority": "high",
+      "mockInterviewOrder": 9,
+      "question": "What are your parents' full names?",
+      "sampleAnswer": "My father is Muhammad Ali and my mother is Rehana Begum.",
+      "guidance": "Use the names exactly as they appear on your birth certificate and the petitioner's birth certificate.",
+      "tooltip": "Matching parent names on both birth certificates is the main proof of an F-4 relationship.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State both parents' full names",
+      "minLength": 15,
+      "maxLength": 300,
+      "variations": [
+        "Who are your mother and father?",
+        "Please give me the names of your parents.",
+        "What are your father's and mother's names as on your birth certificate?"
+      ]
+    },
+    {
+      "id": "parents-alive-where",
+      "category": "Common Parents & Family Background",
+      "priority": "medium",
+      "mockInterviewOrder": 10,
+      "question": "Are your parents alive? Where do they live?",
+      "sampleAnswer": "My mother is alive and lives with me in Lahore. My father passed away in 2018.",
+      "guidance": "Be accurate about each parent. If a parent has died, know the year.",
+      "tooltip": "This checks family facts and whether parents have separate immigration cases.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain where your parents are now",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Are both of your parents living?",
+        "Where do your parents live now?",
+        "Tell me about your parents' current situation."
+      ]
+    },
+    {
+      "id": "siblings-in-order",
+      "category": "Common Parents & Family Background",
+      "priority": "high",
+      "mockInterviewOrder": 11,
+      "question": "How many brothers and sisters do you have? Please name them from oldest to youngest.",
+      "sampleAnswer": "We are four siblings. Imran is the oldest, then my sister Nadia, then me, and my younger brother Faisal.",
+      "guidance": "List every sibling, including half siblings, in birth order. Match the list on your DS-260.",
+      "tooltip": "Officers often check that the siblings listed on your forms match your answer.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "List your siblings from oldest to youngest",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How many siblings do you have in total?",
+        "Name all your brothers and sisters.",
+        "Where do you come in the birth order of your family?"
+      ]
+    },
+    {
+      "id": "grew-up-together",
+      "category": "Common Parents & Family Background",
+      "priority": "high",
+      "mockInterviewOrder": 12,
+      "question": "Where did you and your sibling grow up? Did you live in the same house?",
+      "sampleAnswer": "We both grew up in our family home in Model Town, Lahore, and lived together until he left for the U.S. in 2001.",
+      "guidance": "Describe the home and the years you lived together. Be honest if you lived apart.",
+      "tooltip": "Shared upbringing is strong supporting evidence of the sibling relationship.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe where you grew up and whether you lived together",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did you and the petitioner live together as children?",
+        "Where was your family home when you were young?",
+        "Until when did you live in the same house as your sibling?"
+      ]
+    },
+    {
+      "id": "petitioner-birthplace",
+      "category": "Common Parents & Family Background",
+      "priority": "medium",
+      "mockInterviewOrder": 13,
+      "question": "Where was your sibling born, and which hospital or city?",
+      "sampleAnswer": "He was born in Lahore at Mayo Hospital in 1979.",
+      "guidance": "Give the city and, if you know it, the hospital. Keep it consistent with the birth certificate.",
+      "tooltip": "Birth details are compared with the petitioner's birth certificate.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State where your sibling was born",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Which city was your brother or sister born in?",
+        "Do you know where the petitioner was born?",
+        "Tell me the place of birth of your sibling."
+      ]
+    },
+    {
+      "id": "childhood-memory",
+      "category": "Common Parents & Family Background",
+      "priority": "low",
+      "mockInterviewOrder": 14,
+      "question": "Tell me something you remember about growing up with your sibling.",
+      "sampleAnswer": "He helped me with mathematics homework every evening and took me to school on his bicycle.",
+      "guidance": "Share one short, true memory in your own words. Do not memorise a script.",
+      "tooltip": "Personal details make a genuine relationship easy to see.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Share a childhood memory with your sibling",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What was your relationship with your sibling like as children?",
+        "Describe a family memory you share with the petitioner.",
+        "What did you do together growing up?"
+      ]
+    },
+    {
+      "id": "name-differences",
+      "category": "Common Parents & Family Background",
+      "priority": "medium",
+      "mockInterviewOrder": 15,
+      "question": "Are there any differences in how your names or your parents' names are spelled on your documents?",
+      "sampleAnswer": "Yes. My father's name is written as Muhammad Ali on my birth certificate and Mohammad Ali on my brother's. It is the same person, and we submitted an affidavit explaining it.",
+      "guidance": "If spellings differ, say so openly and explain what document you provided.",
+      "tooltip": "Name differences are common. A clear explanation avoids a 221(g) request for more proof.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain any name or spelling differences",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Why is your father's name spelled differently on these documents?",
+        "Do all your documents show the same names?",
+        "Has anyone in your family changed their name?"
+      ]
+    },
+    {
+      "id": "shared-parent",
+      "category": "Half Sibling Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 16,
+      "question": "Which parent do you and the petitioner share?",
+      "sampleAnswer": "We have the same father, Muhammad Ali. My mother is Rehana Begum and his mother is Shahida Begum.",
+      "guidance": "Name the shared parent clearly and name each of your other parents.",
+      "tooltip": "Half siblings qualify for F-4 only through a shared parent, so this is the key fact.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": [
+            "Half Siblings (Same Mother Only)",
+            "Half Siblings (Same Father Only)"
+          ]
+        }
+      },
+      "inputPlaceholder": "Name the parent you share with your sibling",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Are you full or half siblings?",
+        "Who is your common parent?",
+        "Do you and the petitioner have the same mother and father?"
+      ]
+    },
+    {
+      "id": "shared-parent-marriages",
+      "category": "Half Sibling Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 17,
+      "question": "Tell me about your shared parent's marriages. When did each marriage start and end?",
+      "sampleAnswer": "My father first married Shahida Begum in 1976. That marriage ended in divorce in 1982. He married my mother in 1983.",
+      "guidance": "Give the dates of each marriage and how it ended. Match the marriage and divorce papers you submitted.",
+      "tooltip": "Marriage and divorce records show how both siblings are children of the same parent.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": [
+            "Half Siblings (Same Mother Only)",
+            "Half Siblings (Same Father Only)"
+          ]
+        }
+      },
+      "inputPlaceholder": "Explain your shared parent's marriages and dates",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How many times was your father or mother married?",
+        "When did your parent's first marriage end?",
+        "Explain the marriages that produced you and your sibling."
+      ]
+    },
+    {
+      "id": "half-sibling-household",
+      "category": "Half Sibling Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 18,
+      "question": "Did you and your half sibling ever live in the same household?",
+      "sampleAnswer": "Yes. After the divorce, my brother lived with our father, so we grew up in the same house from when I was born until he moved abroad.",
+      "guidance": "Describe when you lived together and when you did not. Honesty matters more than a perfect story.",
+      "tooltip": "Officers look for a real family connection, not only paperwork.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": [
+            "Half Siblings (Same Mother Only)",
+            "Half Siblings (Same Father Only)"
+          ]
+        }
+      },
+      "inputPlaceholder": "Describe whether you lived together",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did you grow up with your half brother or sister?",
+        "Where did your half sibling live as a child?",
+        "How much time did you spend together growing up?"
+      ]
+    },
+    {
+      "id": "father-legitimation",
+      "category": "Half Sibling Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 19,
+      "question": "Your parents were not married when one of you was born. How was your father's relationship to that child recognised?",
+      "sampleAnswer": "My brother was born before my parents married. My father is named on his birth certificate, he raised him, and our parents married in 1981, which made him legitimate under local law.",
+      "guidance": "Explain legitimation (usually parents' later marriage) or how the father acknowledged and supported the child.",
+      "tooltip": "When the link is through the father and a child was born outside marriage, legitimation or a bona fide father-child relationship must be shown.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type",
+          "parents_married_at_birth"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "parents_married_at_birth",
+            "operator": "in",
+            "values": [
+              "No",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain how your father's relationship was established",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Were your parents married when you were born?",
+        "How did your father acknowledge your sibling?",
+        "Is your father named on both birth certificates?"
+      ]
+    },
+    {
+      "id": "step-marriage-date",
+      "category": "Step or Adopted Sibling Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 20,
+      "question": "When did your parent marry the petitioner's parent, and how old were you both then?",
+      "sampleAnswer": "My mother married his father in March 1995. I was 10 and he was 12, so we were both under 18.",
+      "guidance": "Give the marriage date and both ages. For a step relationship, the marriage must have taken place before either of you turned 18.",
+      "tooltip": "Step-siblings qualify only if the parents' marriage created the relationship before each sibling turned 18.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": "Stepsiblings (Through a Parent's Marriage)"
+        }
+      },
+      "inputPlaceholder": "State the marriage date and your ages",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How did you become step-siblings?",
+        "When did your parents marry each other?",
+        "How old were you when your parent married your sibling's parent?"
+      ]
+    },
+    {
+      "id": "step-household",
+      "category": "Step or Adopted Sibling Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 21,
+      "question": "Did you live together as one family after your parents married?",
+      "sampleAnswer": "Yes. After the marriage we all lived in my stepfather's house in Rawalpindi until my stepbrother left for the U.S. in 2003.",
+      "guidance": "Describe the shared home and years together. Mention if the marriage later ended.",
+      "tooltip": "A lived family relationship supports a step-sibling case.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": "Stepsiblings (Through a Parent's Marriage)"
+        }
+      },
+      "inputPlaceholder": "Describe your family life after the marriage",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did you grow up with your stepbrother or stepsister?",
+        "Where did your blended family live?",
+        "Is your parent still married to the petitioner's parent?"
+      ]
+    },
+    {
+      "id": "adoption-details",
+      "category": "Step or Adopted Sibling Relationship",
+      "priority": "high",
+      "mockInterviewOrder": 22,
+      "question": "Who was adopted, by whom, and at what age?",
+      "sampleAnswer": "I was adopted by my aunt and uncle, the petitioner's parents, in 1992 when I was 6. The adoption was finalised in court in Karachi.",
+      "guidance": "Give the adoption date, the age at adoption, and where it was finalised. Adoption must generally be before age 16.",
+      "tooltip": "An adoption-based sibling relationship needs a legal adoption that meets U.S. rules.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": "Adopted Sibling"
+        }
+      },
+      "inputPlaceholder": "Explain the adoption",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How did you become siblings through adoption?",
+        "How old were you when you were adopted?",
+        "Where and when was the adoption completed?"
+      ]
+    },
+    {
+      "id": "adoption-household",
+      "category": "Step or Adopted Sibling Relationship",
+      "priority": "medium",
+      "mockInterviewOrder": 23,
+      "question": "Did you live with the adoptive family after the adoption? For how long?",
+      "sampleAnswer": "Yes. I lived with them from 1992 until I married in 2010, so I grew up with my brother.",
+      "guidance": "Describe custody and residence with the adoptive parents. Two years of custody and residence is usually required.",
+      "tooltip": "Officers check that the adoption created a real family relationship.",
+      "conditions": {
+        "requireIntake": [
+          "sibling_relationship_type"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "sibling_relationship_type": "Adopted Sibling"
+        }
+      },
+      "inputPlaceholder": "Describe your time with the adoptive family",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Who raised you after the adoption?",
+        "How long did you live with your adoptive parents?",
+        "Did you grow up in the same house as the petitioner?"
+      ]
+    },
+    {
+      "id": "spouse-name",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 24,
+      "question": "What is your spouse's full name and date of birth?",
+      "sampleAnswer": "My wife's name is Ayesha Kamran. She was born on September 9, 1988.",
+      "guidance": "Use the names and dates exactly as on your marriage certificate and your spouse's passport.",
+      "tooltip": "Your spouse's details must match the DS-260 forms filed for the family.",
+      "conditions": {
+        "requireIntake": [
+          "applicant_marital_status"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "applicant_marital_status": "Married"
+        }
+      },
+      "inputPlaceholder": "State your spouse's full name and date of birth",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Who is your husband or wife?",
+        "Tell me your spouse's name and birth date.",
+        "What is the full name of your spouse?"
+      ]
+    },
+    {
+      "id": "marriage-date-place",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 25,
+      "question": "When and where did you get married?",
+      "sampleAnswer": "We married on November 12, 2012, in Lahore. The nikah was registered with the local union council.",
+      "guidance": "Give the exact date and city, and match your marriage certificate.",
+      "tooltip": "A derivative spouse qualifies through a real, legally registered marriage.",
+      "conditions": {
+        "requireIntake": [
+          "applicant_marital_status"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "applicant_marital_status": "Married"
+        }
+      },
+      "inputPlaceholder": "State your marriage date and place",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What is your wedding date?",
+        "Where was your marriage registered?",
+        "How long have you been married?"
+      ]
+    },
+    {
+      "id": "spouse-immigrating",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "medium",
+      "mockInterviewOrder": 26,
+      "question": "Is your spouse immigrating with you? What does your spouse do now?",
+      "sampleAnswer": "Yes, my wife is on the same case. She is a school teacher and plans to look for teaching work after we settle.",
+      "guidance": "Say whether your spouse is coming now or later and briefly describe their work.",
+      "tooltip": "Derivative family members are interviewed together, and their answers should agree.",
+      "conditions": {
+        "requireIntake": [
+          "applicant_marital_status",
+          "spouse_immigrating"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "applicant_marital_status": "Married"
+        }
+      },
+      "inputPlaceholder": "Explain your spouse's plans",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Will your spouse travel with you?",
+        "What work does your husband or wife do?",
+        "Is your spouse included in this case?"
+      ]
+    },
+    {
+      "id": "prior-marriage",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 27,
+      "question": "You were married before. How and when did that marriage end?",
+      "sampleAnswer": "My first marriage ended in divorce in 2009. I have the divorce certificate from the Arbitration Council.",
+      "guidance": "Give the date and how it ended (divorce or death) and name the document you submitted.",
+      "tooltip": "Prior marriages must be legally ended so that any current marriage is valid.",
+      "conditions": {
+        "requireIntake": [
+          "applicant_marital_status"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "applicant_marital_status",
+            "operator": "in",
+            "values": [
+              "Divorced",
+              "Widowed"
+            ]
+          },
+          {
+            "field": "life_changes_since_filing",
+            "operator": "in",
+            "values": [
+              "Divorced or Widowed After Filing",
+              "Several Changes"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain how your previous marriage ended",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Have you been married before?",
+        "How did your earlier marriage end?",
+        "Do you have proof that your previous marriage ended?"
+      ]
+    },
+    {
+      "id": "children-names-ages",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 28,
+      "question": "How many children do you have? Please give their names and ages.",
+      "sampleAnswer": "I have two children: my son Hamza is 11 and my daughter Zara is 7.",
+      "guidance": "List every child, including any not immigrating, and match the DS-260.",
+      "tooltip": "All children must be listed even if they are not immigrating.",
+      "conditions": {
+        "requireIntake": [
+          "has_children"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "has_children": "Yes"
+        }
+      },
+      "inputPlaceholder": "List your children and their ages",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Tell me about your children.",
+        "What are your children's names and dates of birth?",
+        "Do you have any children? How old are they?"
+      ]
+    },
+    {
+      "id": "children-immigrating",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 29,
+      "question": "Which of your children will immigrate with you, and are they all unmarried and under 21?",
+      "sampleAnswer": "Both children are coming with us. They are unmarried and under 21, and they live with us in Lahore.",
+      "guidance": "Only unmarried children under 21 qualify as derivatives. Say clearly who is coming.",
+      "tooltip": "Officers confirm each derivative child still qualifies on the interview date.",
+      "conditions": {
+        "requireIntake": [
+          "has_children"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "has_children": "Yes"
+        }
+      },
+      "inputPlaceholder": "Explain which children are immigrating",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Are all your children coming to the United States?",
+        "Are any of your children married?",
+        "Which children are included in this case?"
+      ]
+    },
+    {
+      "id": "child-aged-out",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "high",
+      "mockInterviewOrder": 30,
+      "question": "One of your children turned 21 or married after the petition was filed. What is happening with their case?",
+      "sampleAnswer": "My eldest son turned 21 last year. We were told his CSPA age is under 21 because the petition was pending for several years, so he is still included.",
+      "guidance": "Explain honestly. Know whether the CSPA age calculation protects the child or whether they are no longer eligible.",
+      "tooltip": "A child who aged out or married can lose derivative status, so the officer will ask directly.",
+      "conditions": {
+        "requireIntake": [
+          "child_aged_out"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "child_aged_out",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain your child's situation",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Is any of your children now over 21?",
+        "Did any of your children marry after the petition was filed?",
+        "Why is this child still listed on your case?"
+      ]
+    },
+    {
+      "id": "children-born-after-filing",
+      "category": "Spouse & Children (Derivatives)",
+      "priority": "medium",
+      "mockInterviewOrder": 31,
+      "question": "Were any of your children born after the petition was filed?",
+      "sampleAnswer": "Yes, my daughter was born in 2019, after the petition in 2011. We added her to the case at the National Visa Center.",
+      "guidance": "Say which children were born after filing and confirm they were added to the case.",
+      "tooltip": "Children born or married into the family after filing can still be derivatives if properly added.",
+      "conditions": {
+        "requireIntake": [
+          "has_children",
+          "life_changes_since_filing"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "requireIntakeValues": {
+          "has_children": "Yes"
+        },
+        "anyOf": [
+          {
+            "field": "life_changes_since_filing",
+            "operator": "in",
+            "values": [
+              "Had Children After Filing",
+              "Several Changes"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain children born after filing",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did your family grow after the petition was filed?",
+        "When was your youngest child born?",
+        "How did you add your new child to the case?"
+      ]
+    },
+    {
+      "id": "when-petition-filed",
+      "category": "Petition History & Priority Date",
+      "tier": "free",
+      "priority": "high",
+      "mockInterviewOrder": 32,
+      "question": "When did your sibling file the petition for you?",
+      "sampleAnswer": "My brother filed the I-130 in April 2011. Our priority date became current this year.",
+      "guidance": "Know the year (ideally the month) of filing and that you waited for the priority date.",
+      "tooltip": "F-4 waits are long. Knowing your case history shows you understand your own petition.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State when the petition was filed",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "When was your I-130 filed?",
+        "What is your priority date?",
+        "How long have you been waiting for this visa?"
+      ]
+    },
+    {
+      "id": "why-sibling-petitioned",
+      "category": "Petition History & Priority Date",
+      "priority": "medium",
+      "mockInterviewOrder": 33,
+      "question": "Why did your sibling decide to sponsor you?",
+      "sampleAnswer": "After our father died, my brother wanted the family to be together. He has a stable life in Houston and wanted us nearby.",
+      "guidance": "Give a short, genuine reason in your own words.",
+      "tooltip": "This helps the officer understand the family purpose of the petition.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain why your sibling sponsored you",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What made your brother or sister file for you?",
+        "Why does your sibling want you in the U.S.?",
+        "Whose idea was it to file this petition?"
+      ]
+    },
+    {
+      "id": "changes-since-filing",
+      "category": "Petition History & Priority Date",
+      "priority": "high",
+      "mockInterviewOrder": 34,
+      "question": "What has changed in your life since the petition was filed?",
+      "sampleAnswer": "When the petition was filed I was single. I married in 2012 and we have two children, all added to the case.",
+      "guidance": "List major changes (marriage, children, divorce, new job) and make sure each one is on your forms.",
+      "tooltip": "Family facts today must match your DS-260 and civil documents.",
+      "conditions": {
+        "requireIntake": [
+          "life_changes_since_filing"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe changes since the petition was filed",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Has your family situation changed since filing?",
+        "Were you married when the petition was filed?",
+        "What is different in your life now compared with when your sibling applied?"
+      ]
+    },
+    {
+      "id": "still-want-to-immigrate",
+      "category": "Petition History & Priority Date",
+      "priority": "medium",
+      "mockInterviewOrder": 35,
+      "question": "The petition was filed many years ago. Why do you still want to immigrate now?",
+      "sampleAnswer": "We have been waiting for this day for years. My brother and my mother are close to us, and we want our children to grow up near family.",
+      "guidance": "Show that the family reason still exists and that you have planned for the move.",
+      "tooltip": "After a long wait, the officer may check that plans are real and current.",
+      "conditions": {
+        "requireIntake": [
+          "petition_filed_years_ago"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "petition_filed_years_ago",
+            "operator": "in",
+            "values": [
+              "10-15 years",
+              "More than 15 years"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain why you still want to immigrate",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "After waiting so long, are you still planning to move?",
+        "Why move now, after so many years?",
+        "Has your reason for immigrating changed during the wait?"
+      ]
+    },
+    {
+      "id": "documents-preparation",
+      "category": "Petition History & Priority Date",
+      "priority": "low",
+      "mockInterviewOrder": 36,
+      "question": "Who helped you prepare your forms and documents?",
+      "sampleAnswer": "My brother and I prepared the forms together. He filed the I-864, and I gathered our civil documents and police certificates.",
+      "guidance": "Answer honestly. Know what is in your forms even if someone helped you.",
+      "tooltip": "Officers expect you to know the contents of the forms signed in your name.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain who helped with your documents",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did an agent or lawyer prepare your application?",
+        "Who filled in your DS-260?",
+        "Did you review your forms before submitting them?"
+      ]
+    },
+    {
+      "id": "education",
+      "category": "Education, Work & Personal Background",
+      "priority": "medium",
+      "mockInterviewOrder": 37,
+      "question": "What is your highest level of education?",
+      "sampleAnswer": "I have a bachelor's degree in commerce from the University of the Punjab, completed in 2007.",
+      "guidance": "Give the degree, institution and year. Match your DS-260.",
+      "tooltip": "Education details are compared with your DS-260.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "State your highest education",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How far did you study?",
+        "Where did you go to college?",
+        "What qualifications do you have?"
+      ]
+    },
+    {
+      "id": "current-job",
+      "category": "Education, Work & Personal Background",
+      "priority": "medium",
+      "mockInterviewOrder": 38,
+      "question": "What do you do for a living, and how long have you done it?",
+      "sampleAnswer": "I am an accountant at a textile company in Lahore and have worked there for eight years.",
+      "guidance": "Name your employer or business, your role and how long you have worked there.",
+      "tooltip": "Work history helps the officer understand your background and plans.",
+      "conditions": {
+        "requireIntake": [
+          "employment_status"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "employment_status",
+            "operator": "in",
+            "values": [
+              "Employed",
+              "Self-employed / Business Owner"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Describe your current work",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Where do you work?",
+        "What is your job?",
+        "Tell me about your business."
+      ]
+    },
+    {
+      "id": "support-without-work",
+      "category": "Education, Work & Personal Background",
+      "priority": "medium",
+      "mockInterviewOrder": 39,
+      "question": "You are not working right now. How do you support yourself?",
+      "sampleAnswer": "I am a homemaker. My husband works and supports the family, and we also have rental income from a small shop.",
+      "guidance": "Explain your household income clearly and honestly.",
+      "tooltip": "The officer may want to understand how the household is supported before and after the move.",
+      "conditions": {
+        "requireIntake": [
+          "employment_status"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "employment_status",
+            "operator": "in",
+            "values": [
+              "Not Working / Homemaker",
+              "Retired",
+              "Student"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain how you support yourself",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Who supports you financially at the moment?",
+        "Why are you not working now?",
+        "What is your source of income?"
+      ]
+    },
+    {
+      "id": "english-ability",
+      "category": "Education, Work & Personal Background",
+      "priority": "low",
+      "mockInterviewOrder": 40,
+      "question": "How well do you speak English? How will you manage in the U.S.?",
+      "sampleAnswer": "I can speak basic English for daily use, and I plan to take English classes in Houston. My brother will help us settle in.",
+      "guidance": "Answer honestly. You can ask for an interpreter if you need one.",
+      "tooltip": "This is a general settlement question, not an English test.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe your English and how you will manage",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Do you speak English?",
+        "Will language be a problem for you in the U.S.?",
+        "Would you like an interpreter for this interview?"
+      ]
+    },
+    {
+      "id": "us-travel",
+      "category": "Travel & Immigration History",
+      "priority": "medium",
+      "mockInterviewOrder": 41,
+      "question": "Have you ever travelled to the United States?",
+      "sampleAnswer": "Yes, I visited my brother in Houston for one month in 2016 on a B-2 visitor visa and returned on time.",
+      "guidance": "Give dates, the visa type and how long you stayed. If you never travelled, say so simply.",
+      "tooltip": "Past travel is checked against entry and exit records.",
+      "conditions": {
+        "requireIntake": [
+          "us_travel_history"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe any travel to the United States",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Have you been to America before?",
+        "Have you visited your sibling in the U.S.?",
+        "Do you hold or have you held any U.S. visa?"
+      ]
+    },
+    {
+      "id": "prior-us-visits-detail",
+      "category": "Travel & Immigration History",
+      "priority": "high",
+      "mockInterviewOrder": 42,
+      "question": "Tell me about your previous time in the United States: when, on what visa, and for how long.",
+      "sampleAnswer": "I visited twice on a B-2 visa, in 2016 for one month and in 2019 for six weeks. Both times I left before my permitted stay ended.",
+      "guidance": "Be exact about dates and status. Never guess; say if you need to check your passport.",
+      "tooltip": "Inconsistent travel answers are a common cause of delays.",
+      "conditions": {
+        "requireIntake": [
+          "us_travel_history"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "us_travel_history",
+            "operator": "in",
+            "values": [
+              "Yes, for a visit",
+              "Yes, previously lived in the U.S.",
+              "Currently in the U.S."
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Describe your previous U.S. visits",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "How many times have you been to the U.S.?",
+        "Did you ever stay longer than allowed?",
+        "What did you do during your visits to the U.S.?"
+      ]
+    },
+    {
+      "id": "visa-refusal-details",
+      "category": "Travel & Immigration History",
+      "priority": "high",
+      "mockInterviewOrder": 43,
+      "question": "You were refused a U.S. visa before. Which visa, when, and what reason were you given?",
+      "sampleAnswer": "I was refused a visitor visa in 2014 under section 214(b) because I could not show strong ties at the time. Nothing was hidden in that application.",
+      "guidance": "Give the visa type, the year and the reason stated on the refusal letter. Do not contradict earlier applications.",
+      "tooltip": "The officer can see your earlier applications and the refusal reason.",
+      "conditions": {
+        "requireIntake": [
+          "previous_visa_refusal"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "previous_visa_refusal",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain your previous visa refusal",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Have you ever been denied a U.S. visa?",
+        "Why was your earlier visa refused?",
+        "What has changed since your visa refusal?"
+      ]
+    },
+    {
+      "id": "immigration-violation-details",
+      "category": "Travel & Immigration History",
+      "priority": "high",
+      "mockInterviewOrder": 44,
+      "question": "Have you ever overstayed, worked without permission, or been removed from the United States?",
+      "sampleAnswer": "No, I have never overstayed or worked in the U.S., and I have never been removed or refused entry.",
+      "guidance": "Answer truthfully. If something happened, give the dates and facts and mention any waiver or legal advice.",
+      "tooltip": "Status violations and removals can make an applicant inadmissible, so honesty is essential.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "immigration_violation",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          },
+          {
+            "field": "deportation_removal_history",
+            "operator": "in",
+            "values": [
+              "Yes",
+              "Not Sure"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Explain your immigration history",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Did you ever stay in the U.S. longer than permitted?",
+        "Have you ever been deported or refused entry?",
+        "Have you ever broken the conditions of a U.S. visa?"
+      ]
+    },
+    {
+      "id": "arrests-criminal",
+      "category": "Travel & Immigration History",
+      "priority": "medium",
+      "mockInterviewOrder": 45,
+      "question": "Have you ever been arrested, charged or convicted of any crime in any country?",
+      "sampleAnswer": "No, I have never been arrested or charged with any crime. My police certificate is attached to the case.",
+      "guidance": "Answer truthfully and match your police certificates. Disclose anything, even if it was minor or dismissed.",
+      "tooltip": "Criminal history is checked through police certificates and security databases.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Answer about any arrests or convictions",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Do you have any criminal record?",
+        "Have you ever been in trouble with the police?",
+        "Were you ever convicted of an offence?"
+      ]
+    },
+    {
+      "id": "why-immigrate",
+      "category": "Financial Support & Relocation Plans",
+      "tier": "free",
+      "priority": "high",
+      "mockInterviewOrder": 46,
+      "question": "Why do you want to move to the United States?",
+      "sampleAnswer": "My brother and our mother's family are there, and we want to be together. My children will also have good education opportunities.",
+      "guidance": "Give a simple, honest family reason. Avoid sounding as if the visa is only for work.",
+      "tooltip": "The F-4 visa is a family visa, so a family reason fits the purpose.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain why you want to immigrate",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What is your reason for immigrating?",
+        "Why do you want to live in America?",
+        "What will you gain by moving to the U.S.?"
+      ]
+    },
+    {
+      "id": "where-will-live",
+      "category": "Financial Support & Relocation Plans",
+      "priority": "high",
+      "mockInterviewOrder": 47,
+      "question": "Where will you live in the United States, and with whom?",
+      "sampleAnswer": "We will stay with my brother in Houston for the first few months, then rent our own apartment nearby.",
+      "guidance": "Give the city and the address or the person you will stay with, matching your DS-260.",
+      "tooltip": "Your intended U.S. address is part of your immigrant visa record.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe where you will live",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What is your U.S. address?",
+        "Who will you stay with after you arrive?",
+        "Which city are you moving to?"
+      ]
+    },
+    {
+      "id": "financial-sponsor",
+      "category": "Financial Support & Relocation Plans",
+      "priority": "high",
+      "mockInterviewOrder": 48,
+      "question": "Who is supporting your case financially?",
+      "sampleAnswer": "My brother filed the I-864 Affidavit of Support. His income is enough for my family of four.",
+      "guidance": "Name the sponsor and say whether a joint sponsor is involved. Know the general basis of support.",
+      "tooltip": "Every F-4 case needs an Affidavit of Support so the family does not rely on public benefits.",
+      "conditions": {
+        "requireIntake": [
+          "financial_sponsor"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain who is supporting you financially",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Who filed the Affidavit of Support for you?",
+        "Who is your financial sponsor?",
+        "How will you support yourself when you arrive?"
+      ]
+    },
+    {
+      "id": "joint-sponsor",
+      "category": "Financial Support & Relocation Plans",
+      "priority": "high",
+      "mockInterviewOrder": 49,
+      "question": "Who is your joint sponsor, and how do you know them?",
+      "sampleAnswer": "My cousin Adeel Khan in Chicago is our joint sponsor because my brother's income alone was not enough. He is a U.S. citizen and an engineer.",
+      "guidance": "Name the joint sponsor, their relation to you and why a joint sponsor was needed.",
+      "tooltip": "A joint sponsor takes on the same legal support obligation, so the officer may ask about them.",
+      "conditions": {
+        "requireIntake": [
+          "financial_sponsor"
+        ],
+        "requireCaseTypes": [
+          "sibling"
+        ],
+        "anyOf": [
+          {
+            "field": "financial_sponsor",
+            "operator": "in",
+            "values": [
+              "Petitioner With a Joint Sponsor",
+              "Joint Sponsor Only"
+            ]
+          }
+        ]
+      },
+      "inputPlaceholder": "Describe your joint sponsor",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "Why do you have a joint sponsor?",
+        "What is your relationship with your joint sponsor?",
+        "Does your joint sponsor know you are relying on them?"
+      ]
+    },
+    {
+      "id": "work-plans",
+      "category": "Financial Support & Relocation Plans",
+      "priority": "medium",
+      "mockInterviewOrder": 50,
+      "question": "What do you plan to do for work in the United States?",
+      "sampleAnswer": "I plan to look for an accounting job. I have started checking which certifications I may need in Texas.",
+      "guidance": "Give a realistic plan based on your skills. It is fine to say you will start with any suitable job.",
+      "tooltip": "Realistic plans show you have thought about settling in.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Describe your work plans",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What job will you look for in America?",
+        "How will you earn a living in the U.S.?",
+        "Do you have a job offer in the United States?"
+      ]
+    },
+    {
+      "id": "home-country-affairs",
+      "category": "Financial Support & Relocation Plans",
+      "priority": "low",
+      "mockInterviewOrder": 51,
+      "question": "What will happen to your home, job and property here after you move?",
+      "sampleAnswer": "I will resign from my job a month before travelling. Our house will be rented out, and my uncle will manage it.",
+      "guidance": "Show that you have planned the move. There is no need to sell everything.",
+      "tooltip": "This is a planning question, not a test of ties to your home country.",
+      "conditions": {
+        "requireIntake": [],
+        "requireCaseTypes": [
+          "sibling"
+        ]
+      },
+      "inputPlaceholder": "Explain your plans for your home and work here",
+      "minLength": 15,
+      "maxLength": 400,
+      "variations": [
+        "What will you do with your house?",
+        "Will you keep your job when you move?",
+        "Who will look after your property after you leave?"
+      ]
+    }
+  ]
+}

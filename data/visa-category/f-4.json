@@ -2,7 +2,7 @@
   "journey_type": "F4",
   "journey_name": "F-4 Sibling Visa Journey",
   "journey_description": "Step-by-step roadmap for U.S. citizens petitioning for a brother or sister (with their spouse and unmarried children under 21) to immigrate via consular processing.",
-  "total_estimated_months": "Varies",
+  "total_estimated_months": 180,
   "content_review": {
     "status": "pending_legal_review",
     "reviewer": null,
@@ -1033,7 +1033,7 @@
             },
             {
               "id": "doc_adoption_decree",
-              "name": "Final Adoption Decree",
+              "name": "Adopted Sibling's Final Adoption Decree",
               "subtitle": "Court decree of a full adoption completed before age 16 (or 18 under the sibling exception). A guardianship order is not an adoption decree.",
               "tag": "both",
               "guideUrl": "/guides",
@@ -4373,46 +4373,340 @@
     {
       "chapter_key": "chapter_2",
       "chapter_number": 2,
-      "chapter_name": "Chapter 2: NVC / CEAC Processing",
-      "chapter_description": "Pay NVC fees, complete DS-260, submit civil documents, and receive your interview appointment.",
-      "estimated_duration_months": "2 - 3",
+      "chapter_name": "Chapter 2: Priority Date Wait & NVC Processing",
+      "chapter_description": "Track your F-4 priority date on the Visa Bulletin, keep family details and documents current during the wait, then pay NVC fees, complete DS-260, and submit civil and financial documents for each applicant.",
+      "estimated_duration_months": "180 - 220",
       "display_order": 2,
       "steps": [
         {
-          "step_key": "step_2_1",
+          "step_key": "step_2_f4_pd_wait",
           "step_number": 1,
-          "step_name": "Access CEAC Case",
-          "step_short_description": "Secure case details & sign in",
-          "step_description": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
+          "step_name": "Waiting for Your Priority Date",
+          "step_short_description": "Track F-4 Visa Bulletin cutoffs",
+          "step_description": "F-4 sibling petitions are numerically capped, so your case enters a multi-year wait after I-130 filing. Track the monthly U.S. Visa Bulletin (F4 category) until your Priority Date reaches the Dates for Filing or Final Action cutoff.",
           "step_type": "tool",
-          "who": "Petitioner",
-          "where": "NVC Welcome Letter / ceac.state.gov",
-          "dependencies": [],
+          "who": "Petitioner and principal sibling",
+          "where": "travel.state.gov Visa Bulletin",
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_1_17"
+          ],
           "visible_when": {},
-          "estimated_duration_days": 1,
+          "estimated_duration_days": null,
           "is_required": true,
           "display_order": 1,
           "actions": [
-            "Find NVC Case Number (ISL...)",
-            "Find Invoice ID Number",
-            "Sign in to CEAC portal",
-            "Save credentials to Portal Wallet"
+            "Confirm your I-130 Priority Date from your I-797C or I-797 notice",
+            "Compare your date against F4 Dates for Filing (Chart B) and Final Action Dates (Chart A)",
+            "Monitor the Visa Bulletin monthly under All Chargeability Areas (for Pakistan)",
+            "Mark when NVC notifies you that your priority date is open for filing"
+          ],
+          "citations": [
+            {
+              "text": "U.S. Department of State Visa Bulletin",
+              "link": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
+            },
+            {
+              "text": "USCIS Visa Availability and Priority Dates",
+              "link": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-and-priority-dates"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_pd_wait",
+            "type": "priority_date_wait",
+            "eyebrow": "F-4 Visa Bulletin Monitor",
+            "title": "Waiting for Your Priority Date",
+            "subtitle": "Compare your I-130 Priority Date against the monthly F-4 Visa Bulletin to know when NVC will open your case.",
+            "chips": [
+              {
+                "label": "F-4 Preference Wait",
+                "type": "waiting"
+              },
+              {
+                "label": "All Chargeability (Pakistan)",
+                "type": "track"
+              },
+              {
+                "label": "Case-Wide Step",
+                "type": "role"
+              }
+            ],
+            "notes_list": [
+              "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
+              "Applicants born in Pakistan fall under the 'All Chargeability Areas Those Listed' column for the F4 category.",
+              "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
+              "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
+              "Once NVC notifies you that a visa is available, INA 203(g) requires you to take action at least once within 1 year or your registration may be terminated."
+            ],
+            "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
+          }
+        },
+        {
+          "step_key": "step_2_f4_family_updates",
+          "step_number": 2,
+          "step_name": "Keep Family Details Current During the Wait",
+          "step_short_description": "Update spouse, children & contact info",
+          "step_description": "During the multi-year F-4 wait, family circumstances can change. Keep your sibling's derivative spouse and unmarried children roster accurate and keep addresses/emails current with USCIS and NVC so you never miss your Welcome Letter.",
+          "step_type": "tool",
+          "who": "Petitioner and principal sibling",
+          "where": "Rahvana Roster / NVC Public Inquiry Form",
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": null,
+          "is_required": true,
+          "display_order": 2,
+          "actions": [
+            "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
+            "Mark any derivative child who married as removed (marriage permanently disqualifies a derivative child)",
+            "Mark any family member planning to follow later as Joining Later",
+            "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
+          ],
+          "citations": [
+            {
+              "text": "DOS National Visa Center Contact & Public Inquiry Form",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/national-visa-center/nvc-contact-information.html"
+            },
+            {
+              "text": "USCIS Green Card for Family Preference Immigrants",
+              "link": "https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-family-preference-immigrants"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_family_updates",
+            "type": "f4_family_updates",
+            "eyebrow": "F-4 Wait-Period Roster",
+            "title": "Keep Family Details Current During the Wait",
+            "subtitle": "Manage your sibling's accompanying spouse and unmarried children, and track life events to report to USCIS or NVC.",
+            "chips": [
+              {
+                "label": "Derivative Roster",
+                "type": "tool"
+              },
+              {
+                "label": "Multi-Year Wait",
+                "type": "waiting"
+              },
+              {
+                "label": "Case-Wide Step",
+                "type": "role"
+              }
+            ],
+            "life_events": [
+              {
+                "title": "Principal sibling marries or divorces",
+                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A new spouse can be added as a derivative once the case reaches NVC.",
+                "severity": "info"
+              },
+              {
+                "title": "New child born during the wait",
+                "detail": "Unmarried biological or qualifying adopted children born after I-130 filing can be added as derivatives before visa issuance.",
+                "severity": "info"
+              },
+              {
+                "title": "Derivative child marries",
+                "detail": "If a derivative child marries before immigrating, they are permanently disqualified from F-4 derivative status. Remove them from the active roster.",
+                "severity": "warning"
+              },
+              {
+                "title": "Address, email, or death of petitioner/principal",
+                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner or principal passes away during the wait, seek qualified legal advice regarding INA 204(l) or humanitarian reinstatement.",
+                "severity": "warning"
+              }
+            ],
+            "disclaimer": "Rahvana tracks your family roster for guidance and form preparation. Official family additions or life-event updates must still be reported directly to USCIS or NVC."
+          }
+        },
+        {
+          "step_key": "step_2_f4_wait_docs",
+          "step_number": 3,
+          "step_name": "Keep Passports & Civil Records Valid",
+          "step_short_description": "Verify each person's passport & NADRA records",
+          "step_description": "During the multi-year priority-date wait, keep every family member's passport, CNIC/B-Form, and birth records valid and identically spelled. Hold off on obtaining police certificates or medical exams until NVC opens your case.",
+          "step_type": "tool",
+          "who": "Each applicant (with petitioner support)",
+          "where": "Passport Office / NADRA / Union Council",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": null,
+          "is_required": true,
+          "display_order": 3,
+          "actions": [
+            "Check passport validity for each accompanying applicant (renew before NVC opens if expiring)",
+            "Verify NADRA CNIC or CRC (B-Form) and Union Council birth certificate spellings match passport",
+            "Do NOT obtain Police Certificates or a Panel Physician Medical Exam during the multi-year wait"
+          ],
+          "citations": [
+            {
+              "text": "DOS U.S. Visa Reciprocity Schedule - Pakistan",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
+            },
+            {
+              "text": "DOS NVC Civil Documents Guidance",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_wait_docs",
+            "type": "f4_wait_docs",
+            "eyebrow": "Wait-Period Record Check",
+            "title": "Keep Passports & Civil Records Valid",
+            "subtitle": "Track passport expiry and NADRA spelling consistency for each person on your F-4 case.",
+            "chips": [
+              {
+                "label": "Per-Applicant Step",
+                "type": "role"
+              },
+              {
+                "label": "Passports & NADRA",
+                "type": "tool"
+              },
+              {
+                "label": "Multi-Year Wait",
+                "type": "waiting"
+              }
+            ],
+            "guidelines": [
+              "Immigrant visa issuance requires a passport valid for at least 6 months beyond intended U.S. entry.",
+              "Check that given names, surnames, parents' names, and dates of birth match across passports, CNICs, B-Forms (CRC), and birth certificates.",
+              "Wait until NVC opens your case to request Pakistan Police Character Certificates, and wait for your Interview Letter before booking a Panel Physician medical exam."
+            ],
+            "disclaimer": "Rahvana provides educational document readiness guidance. Always confirm country-specific civil document requirements on the State Department Reciprocity Schedule."
+          }
+        },
+        {
+          "step_key": "step_2_f4_cspa_watch",
+          "step_number": 4,
+          "step_name": "Child Age Watch (CSPA)",
+          "step_short_description": "Monitor derivative children under 21",
+          "step_description": "Unlike immediate relatives, an F-4 child's age does not freeze when the I-130 is filed. Track each derivative child's CSPA age using I-130 pending time, the Final Action Date cutoff, and the 1-year sought-to-acquire rule.",
+          "step_type": "tool",
+          "who": "Petitioner and sibling parent",
+          "where": "Rahvana F-4 CSPA Watch",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "relation": [
+              "Child"
+            ],
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
+          "visible_when": {
+            "has_derivative_children": true
+          },
+          "estimated_duration_days": null,
+          "is_required": true,
+          "display_order": 4,
+          "actions": [
+            "Record each derivative child's date of birth and confirm unmarried status",
+            "Enter the I-130 Priority Date and Approval Date to calculate I-130 pending time credit",
+            "Track the CSPA protected-until date during the Visa Bulletin wait",
+            "Submit DS-260 or pay the IV fee within 1 year once the Final Action Date becomes current"
+          ],
+          "citations": [
+            {
+              "text": "USCIS Policy Manual Vol. 7, Part A, Ch. 7 - CSPA",
+              "link": "https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-7"
+            },
+            {
+              "text": "USCIS Child Status Protection Act (CSPA)",
+              "link": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa"
+            }
+          ],
+          "tool_data": {
+            "id": "step_2_f4_cspa_watch",
+            "type": "f4_cspa_watch",
+            "eyebrow": "F-4 Derivative Child Age Watch (CSPA)",
+            "title": "Child Age Watch (CSPA)",
+            "subtitle": "Calculate each child's CSPA pending-time credit and 1-year sought-to-acquire deadline.",
+            "chips": [
+              {
+                "label": "Children Only",
+                "type": "role"
+              },
+              {
+                "label": "INA 203(h) Formula",
+                "type": "tool"
+              },
+              {
+                "label": "1-Year Rule",
+                "type": "waiting"
+              }
+            ],
+            "rules_list": [
+              "F-4 CSPA Age = (Child's biological age when visa becomes available under Chart A) minus (I-130 pending time between Filing/Priority Date and Approval Date).",
+              "Visa availability date for consular processing is the later of the first day of the Visa Bulletin month in which Final Action Date becomes current or the I-130 Approval Date.",
+              "The child must remain unmarried until admitted to the U.S. as a permanent resident; marriage permanently disqualifies a derivative child.",
+              "Once a visa becomes available, the child must seek to acquire LPR status within 1 year (e.g., submit DS-260 or pay IV fee) or CSPA protection is lost."
+            ],
+            "disclaimer": "Rahvana calculates F-4 CSPA projections from the dates you enter for educational guidance only. Complex age-out, retrogression, or prior-marriage questions should be reviewed by a qualified U.S. immigration attorney."
+          }
+        },
+        {
+          "step_key": "step_2_1",
+          "step_number": 5,
+          "step_name": "Access CEAC Case",
+          "step_short_description": "Secure case details & sign in",
+          "step_description": "Once your F-4 priority date opens for filing, NVC sends a Welcome Letter with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
+          "step_type": "tool",
+          "who": "Petitioner",
+          "where": "NVC Welcome Letter / ceac.state.gov",
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_f4_pd_wait"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 5,
+          "actions": [
+            "Find NVC Case Number (ISL...) in your Welcome Letter",
+            "Find Invoice ID Number in the same letter",
+            "Sign in to CEAC and confirm petitioner/beneficiary email",
+            "Save CEAC credentials to your Rahvana Portal Wallet"
+          ],
+          "citations": [
+            {
+              "text": "DOS NVC Processing & CEAC Login",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing.html"
+            },
+            {
+              "text": "INA 203(g) - 1-Year Termination Rule (9 FAM 504.13)",
+              "link": "https://fam.state.gov/fam/09FAM/09FAM050413.html"
+            }
           ],
           "tool_data": {
             "id": "step_2_1",
             "title": "Access CEAC Case",
-            "subtitle": "Your NVC Welcome Letter contains the case number and invoice ID needed to access CEAC, the online portal where NVC processing continues.",
+            "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
+            "alert_note": "INA 203(g) 1-Year Rule: Once NVC notifies you that your case is open / a visa is available, take action in CEAC or contact NVC at least once within 12 months so the petition is not terminated.",
             "chips": [
               {
                 "label": "Petitioner",
                 "type": "role"
               },
               {
-                "label": "NVC / CEAC",
+                "label": "Case-Wide Step",
                 "type": "tool"
               },
               {
-                "label": "Welcome Letter",
+                "label": "NVC / CEAC",
                 "type": "uscis"
               }
             ],
@@ -4422,10 +4716,10 @@
               "eyebrow": "Official NVC / CEAC Portal",
               "heading": "Open your CEAC case access page",
               "features": [
-                "Find your NVC Case Number in the Welcome Letter",
-                "Find your Invoice ID Number in the same letter",
-                "Use both to sign in to CEAC",
-                "First-time login begins your NVC processing"
+                "One NVC Case Number covers principal sibling + derivatives",
+                "Find your Invoice ID Number in the Welcome Letter",
+                "Confirm address details in CEAC (if prompted)",
+                "Take action within 1 year under INA 203(g)"
               ],
               "button_label": "Open CEAC Portal",
               "href": "https://ceac.state.gov/IV/Login.aspx",
@@ -4436,12 +4730,12 @@
                 "label": "Step 1 of 5, Find your NVC Welcome Letter",
                 "heading": "Find your NVC Welcome Letter",
                 "screenTitle": "Find your NVC Welcome Letter",
-                "instruction": "After USCIS approves your I-130 petition, your case is transferred to the National Visa Center (NVC). The NVC sends a Welcome Letter or email to the petitioner's address, this communication contains the two key details you need to access CEAC.",
+                "instruction": "After your I-130 is approved and your F-4 priority date reaches the Dates for Filing window, the National Visa Center (NVC) sends a Welcome Letter or email to the petitioner. One Welcome Letter covers the principal sibling and all eligible derivative family members on the case.",
                 "url": "NVC Welcome Communication",
                 "ss_label": "NVC Welcome Communication",
                 "ss_headline": "Notice of NVC Receipt",
-                "ss_desc": "Check both physical mail and email. The letter may arrive weeks after I-130 approval. The subject line typically references your NVC Case Number.",
-                "note": "Check both physical mail and email. The letter may arrive weeks after I-130 approval. The subject line typically references your NVC Case Number.",
+                "ss_desc": "Check both physical mail and email (including spam folders). Keep your email updated with NVC so you do not miss this notice.",
+                "note": "Check both physical mail and email. The subject line typically references your NVC Case Number.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step1/01-nvc-welcome-letter.png"
@@ -4451,7 +4745,7 @@
                 "label": "Step 2 of 5, Locate your NVC Case Number",
                 "heading": "Locate your NVC Case Number",
                 "screenTitle": "Locate your NVC Case Number",
-                "instruction": "The NVC Case Number appears clearly in the Welcome Letter or email. For IR-1 spouse cases from Pakistan, it typically follows a format like <strong>ISL2026XXXXXX</strong>, beginning with your consulate code, followed by the year and case digits.",
+                "instruction": "The NVC Case Number appears clearly in the Welcome Letter or email. For F-4 sibling cases from Pakistan, it typically follows a format like <strong>ISL2026XXXXXX</strong>, beginning with your consulate code, followed by the year and case digits.",
                 "url": "NVC Case Number Location",
                 "ss_label": "NVC Case Number Location",
                 "ss_headline": "Notice of NVC Receipt",
@@ -4478,7 +4772,7 @@
               {
                 "label": "Step 4 of 5, Enter your details into CEAC",
                 "heading": "Enter your case details into CEAC",
-                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case for the first time. This creates your CEAC session and allows you to begin the immigrant visa application process.",
+                "instruction": "Go to the CEAC portal and enter your NVC Case Number and Invoice ID Number to access your case. If CEAC prompts you to confirm your Choice of Address or contact details, complete that confirmation and verify whether your listed derivatives appear on the case summary.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Portal Login",
                 "ss_headline": "Immigrant Visa Case, CEAC Login",
@@ -4490,8 +4784,8 @@
               },
               {
                 "label": "Step 5 of 5, Return and save your details",
-                "heading": "Return here and save your CEAC details",
-                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. This keeps them secure and easy to retrieve throughout your NVC processing.",
+                "heading": "Return here and save your details",
+                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. Remember INA 203(g): stay active at least once every 12 months so NVC does not terminate your case.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Save to Portal Wallet",
                 "ss_headline": "CEAC accessed successfully",
@@ -4507,41 +4801,59 @@
         },
         {
           "step_key": "step_2_2",
-          "step_number": 2,
+          "step_number": 6,
           "step_name": "Pay NVC Fees",
           "step_short_description": "AOS & IV fee payment",
-          "step_description": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
+          "step_description": "Pay the Affidavit of Support fee once for the case and the Immigrant Visa fee for each accompanying applicant in CEAC before DS-260 and document submission unlock.",
           "step_type": "tool",
           "who": "Petitioner",
           "where": "CEAC Portal",
-          "dependencies": [],
+          "applicant_scope": "case",
+          "dependencies": [
+            "step_2_1"
+          ],
           "visible_when": {},
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 2,
+          "display_order": 6,
           "actions": [
             "Log into CEAC portal",
-            "Open fee payment area",
-            "Pay Affidavit of Support fee ($120)",
-            "Pay Immigrant Visa fee ($325)",
-            "Save payment status"
+            "Open the fee payment area and review invoices",
+            "Pay the Affidavit of Support (AOS) fee ($120 once per case)",
+            "Pay the Immigrant Visa (IV) fee ($325 for each accompanying applicant; joining-later derivatives pay later)",
+            "Save payment status in Rahvana Portal Wallet"
+          ],
+          "citations": [
+            {
+              "text": "DOS NVC Step 3: Pay Fees",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-3-pay-fees.html"
+            },
+            {
+              "text": "DOS Fees for Visa Services",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
+            },
+            {
+              "text": "Department of State - NVC Fee Payment FAQs",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-3-pay-fees/nvc-fee-payment-faqs.html"
+            }
           ],
           "tool_data": {
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
-            "subtitle": "NVC fee payment must be completed in CEAC before document submission and later processing can continue.",
+            "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
+            "alert_note": "CSPA Tip: For derivative children near 21, paying the IV fee (or submitting DS-260) within 1 year of Final Action visa availability helps satisfy the CSPA sought-to-acquire rule.",
             "chips": [
               {
                 "label": "Petitioner",
                 "type": "role"
               },
               {
-                "label": "CEAC Portal",
-                "type": "tool"
+                "label": "AOS $120 Once + IV $325 Each",
+                "type": "pay"
               },
               {
-                "label": "Fee Payment",
-                "type": "uscis"
+                "label": "CEAC Portal",
+                "type": "tool"
               }
             ],
             "launch_module": {
@@ -4550,10 +4862,10 @@
               "eyebrow": "Official NVC / CEAC Portal",
               "heading": "Open CEAC to pay your required fees",
               "features": [
-                "Sign in with your CEAC case details",
-                "Open the fee payment area",
-                "Review the available fee invoices",
-                "Return here after payment is submitted"
+                "Affidavit of Support fee ($120) is paid once per F-4 case",
+                "Immigrant Visa fee ($325) is paid per accompanying person",
+                "Joining-later derivatives do not pay until they apply",
+                "Return here to record each person's payment status"
               ],
               "button_label": "Open CEAC Portal",
               "href": "https://ceac.state.gov/IV/Login.aspx",
@@ -4561,12 +4873,12 @@
             },
             "guide_card": {
               "title": "Step-by-Step Payment Guide",
-              "subtitle": "Shows how to log into CEAC, open the fee section, and submit payment step by step."
+              "subtitle": "Shows how to log into CEAC, verify invoices for your sibling and derivatives, and submit payment."
             },
             "wallet_card": {
               "type": "nvc_fee",
               "title": "Save Fee Payment Status",
-              "subtitle": "Record your NVC fee payment progress in Rahvana's Portal Wallet."
+              "subtitle": "Track the case AOS fee and each accompanying applicant's IV fee in Rahvana."
             },
             "tutorial_steps": [
               {
@@ -4602,7 +4914,7 @@
                 "label": "Step 3 of 6, Fee payment area",
                 "heading": "Go to the fee payment section",
                 "screenTitle": "Go to the fee payment section",
-                "instruction": "After entering CEAC, navigate to the payment or invoices area. This is where NVC fee invoices are listed and where you can initiate payment.",
+                "instruction": "After entering CEAC, navigate to the payment or invoices area. This is where the AOS invoice and each accompanying applicant's IV invoice are listed.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Dashboard",
                 "ss_headline": "Fee Payment",
@@ -4614,14 +4926,14 @@
               },
               {
                 "label": "Step 4 of 6, Review fee invoices",
-                "heading": "Review the required fee invoices",
-                "screenTitle": "Review the required fee invoices",
-                "instruction": "CEAC will display the required fee invoices for your case. Review both the Affidavit of Support fee and the Immigrant Visa fee before proceeding.",
+                "heading": "Review the AOS and per-applicant IV invoices",
+                "screenTitle": "Review the AOS and per-applicant IV invoices",
+                "instruction": "Confirm the $120 Affidavit of Support fee (charged once for the petition) and the $325 Immigrant Visa fee for the principal sibling and each accompanying derivative. If a qualifying spouse or unmarried child is missing from CEAC, contact NVC via the Public Inquiry Form before paying.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Invoices",
                 "ss_headline": "Review Fees",
-                "ss_desc": "Affidavit of Support Fee / Immigrant Visa Fee",
-                "note": "Confirm the exact amounts shown in your CEAC portal before paying. Do not rely on third-party estimates.",
+                "ss_desc": "AOS ($120 Case) + IV ($325 per Accompanying Applicant)",
+                "note": "Confirm the exact amounts shown in CEAC. Derivatives joining later should not be paid for until they are ready to apply.",
                 "media": {
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c2_step2/04-payment-method.mp4"
@@ -4629,14 +4941,14 @@
               },
               {
                 "label": "Step 5 of 6, Submit payment",
-                "heading": "Follow the payment prompts carefully",
-                "screenTitle": "Follow the payment prompts carefully",
-                "instruction": "Proceed through the CEAC payment flow. Complete the payment method selection and confirm the transaction according to the portal prompts.",
+                "heading": "Submit payment from a U.S. bank account",
+                "screenTitle": "Submit payment from a U.S. bank account",
+                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; payments typically take 2 to 3 business days to clear from 'In Process' to 'Paid'.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
                 "ss_desc": "Submit Payment",
-                "note": "Do not close the browser tab during payment processing. Wait for the confirmation screen.",
+                "note": "Do not close the browser tab during payment processing. DS-260 unlocks only after status shows Paid.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/05-payment-confirmation.png"
@@ -4644,28 +4956,22 @@
               },
               {
                 "label": "Step 6 of 6, Return and save",
-                "heading": "Return here and save your payment record",
-                "instruction": "Once payment is submitted, return to this Rahvana step and save the fee status in the Portal Wallet for reference throughout your NVC processing.",
+                "heading": "Return here and save each applicant's fee status",
+                "instruction": "Once payment is submitted, return to this Rahvana step and record both the shared AOS fee and each accompanying applicant's IV fee status.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Payment Submitted",
                 "ss_headline": "Return to Rahvana",
-                "ss_desc": "Use the credential vault to save your fee payment status."
+                "ss_desc": "Use the fee modal to record status per applicant."
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nFee availability and status must be confirmed in CEAC. Saved data is local/session-based."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nFee amounts and payment status must be confirmed directly in CEAC (travel.state.gov)."
           }
         },
         {
           "step_key": "step_2_3",
           "consistency_requirements": {
-            "disclaimer": "Advisory consistency framework. The DS-260 must repeat the same facts filed on the I-130; form-to-form divergence is a leading cause of NVC delays and interview RFEs. Not an official adjudication rubric.",
+            "disclaimer": "Advisory consistency framework. Each applicant's DS-260 must repeat the same facts filed on the I-130; form-to-form divergence is a leading cause of NVC delays and interview RFEs. Not an official adjudication rubric.",
             "match_fields": [
-              {
-                "id": "marriage_date",
-                "label": "Marriage date",
-                "baseline_source": "I-130 baseline captured at step_1_4",
-                "severity_on_mismatch": "critical"
-              },
               {
                 "id": "petitioner_dob",
                 "label": "Petitioner date of birth",
@@ -4674,7 +4980,7 @@
               },
               {
                 "id": "beneficiary_dob",
-                "label": "Beneficiary date of birth",
+                "label": "Principal sibling date of birth",
                 "baseline_source": "I-130 baseline captured at step_1_4",
                 "severity_on_mismatch": "critical"
               }
@@ -4682,55 +4988,66 @@
             "mandatory_disclosures": [
               {
                 "id": "prior_marriage",
-                "trigger": "Any prior marriage declared at eligibility (q3.q3s1)",
-                "requirement": "List every prior marriage and how it ended; must match the I-130 and termination documents.",
+                "trigger": "Any prior marriage declared at eligibility",
+                "requirement": "List every prior marriage and how it ended for the principal sibling or spouse; must match civil termination documents.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(6)(C), material misrepresentation"
               },
               {
                 "id": "prior_visa_refusal",
-                "trigger": "Prior U.S. visa refusal or application declared (q5.q5s1)",
-                "requirement": "Declare every prior U.S. visa refusal or application. Omission risks a misrepresentation finding.",
+                "trigger": "Prior U.S. visa refusal or application declared",
+                "requirement": "Declare every prior U.S. visa refusal or application for each applicant. Omission risks a misrepresentation finding.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(6)(C), 8 USC 1182(a)(6)(C)"
               },
               {
                 "id": "criminal_record",
-                "trigger": "Arrest, charge, or court/police record declared (q5.q5s2)",
+                "trigger": "Arrest, charge, or court/police record declared",
                 "requirement": "Declare any arrest or charge and bring certified court and police records to the interview.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(2), 8 USC 1182(a)(2) criminal grounds"
               },
               {
                 "id": "prior_overstay",
-                "trigger": "Prior U.S. overstay / unlawful presence declared (q5.q5s4)",
-                "requirement": "Declare any unlawful presence; a provisional waiver (I-601A) may be needed before the interview.",
+                "trigger": "Prior U.S. overstay / unlawful presence declared",
+                "requirement": "Declare any unlawful presence; a provisional waiver (I-601A) or inadmissibility waiver may be needed before the interview.",
                 "source_basis": "9 FAM 504.4; INA 212(a)(9)(B), 8 USC 1182(a)(9)(B) unlawful presence bars"
               }
             ],
             "source_basis": "U.S. Department of State 9 FAM 504.4 (DS-260 adjudication); INA 212(a)(6)(C)."
           },
-          "step_number": 3,
+          "step_number": 7,
           "step_name": "Complete Form DS-260",
-          "step_short_description": "Immigrant visa application",
-          "step_description": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
+          "step_short_description": "Immigrant visa application for each applicant",
+          "step_description": "Every person immigrating on this F-4 petition files their own DS-260 in CEAC once their IV fee shows Paid. Prepare answers with the Autoform Filler for each applicant, submit in CEAC, and save the confirmation number.",
           "step_type": "tool",
-          "who": "Parent beneficiary",
+          "who": "Each applicant (parents/petitioner may assist minor children)",
           "where": "CEAC Portal",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
+          "dependencies": [
+            "step_2_2"
+          ],
+          "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 3,
+          "display_order": 7,
           "actions": [
-            "Launch DS-260 Autoform Filler",
-            "Complete guided sections",
-            "Review and generate PDF",
-            "Enter answers in CEAC",
-            "Submit DS-260 and save confirmation"
+            "Launch DS-260 Autoform Filler for the selected applicant",
+            "Complete guided sections with consistent names, DOBs, and shared parents' details",
+            "Review and generate PDF answer key",
+            "Enter and certify answers in CEAC (disclose preparer/parent assistance for minors)",
+            "Submit DS-260 and save each applicant's confirmation number"
           ],
           "tool_data": {
             "id": "step_2_3",
             "title": "Complete Form DS-260",
-            "subtitle": "Use Rahvana's guided Autoform Filler to prepare your answers first, then use the generated PDF as an answer key when completing the DS-260 inside CEAC, or fill the form directly in the portal.",
+            "subtitle": "Every accompanying applicant (principal sibling, spouse, and each unmarried child) must submit a separate Form DS-260 in CEAC.",
             "chips": [
               {
-                "label": "Beneficiary",
+                "label": "Per-Applicant Step",
                 "role": "role"
               },
               {
@@ -4742,17 +5059,17 @@
                 "uscis": "uscis"
               }
             ],
-            "alert_note": "The DS-260 becomes available in CEAC only after NVC fee payment has been successfully processed.",
+            "alert_note": "Each applicant's DS-260 unlocks in CEAC only after their $325 IV fee posts as Paid. For derivative children under CSPA, submitting DS-260 within 1 year of Final Action visa availability satisfies the sought-to-acquire rule.",
             "launch_module": {
               "icon": "file",
-              "eyebrow": "Autoform Filler · DS-260",
-              "heading": "Complete DS-260 in simpler guided language",
+              "eyebrow": "Autoform Filler - DS-260",
+              "heading": "Prepare DS-260 answers for each applicant",
               "features": [
-                "Easier question flow than the portal",
+                "Separate guided DS-260 draft per family member",
                 "Plain-language guidance for each section",
-                "Built-in review before finalizing",
+                "Cross-form check against your I-130 baseline",
                 "Generate a PDF answer key for CEAC entry",
-                "Save your DS-260 confirmation page for your medical exam and consular interview."
+                "Save each applicant's DS-260 confirmation page for medical and interview"
               ],
               "button_label": "Launch DS-260 Autoform Filler",
               "href": "/visa-forms/ds260/wizard",
@@ -4760,19 +5077,19 @@
             },
             "support_cards": [
               {
-                "label": "Two ways to complete",
+                "label": "F-4 family DS-260 rules",
                 "items": [
-                  "Option 1: Fill in Rahvana first, then use the generated PDF as your CEAC answer key",
-                  "Option 2: Fill the DS-260 directly in CEAC"
+                  "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
+                  "Parents or the petitioner may complete and electronically sign for children under 14 or unable to sign, and must list who assisted",
+                  "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
               {
-                "label": "Good to know",
+                "label": "Consistency across the family",
                 "items": [
-                  "DS-260 is completed by the immigrant visa applicant",
-                  "You can review answers before submitting",
-                  "Keep answers consistent across immigration forms",
-                  "Submit only after a careful final review"
+                  "Keep shared parents' full names, spellings, and dates of birth identical across the I-130 and every family member's DS-260",
+                  "Check passport spellings, prior addresses, and prior U.S. travel/visa history before certifying",
+                  "Submit only after a careful final review - corrections after submission require contacting NVC or requesting reopening"
                 ]
               }
             ],
@@ -4782,7 +5099,7 @@
                 "type": "tutorial",
                 "icon": "tutorial",
                 "title": "Step-by-Step CEAC DS-260 Guide",
-                "subtitle": "Shows how to access, start, continue, review, sign, and submit the DS-260 in CEAC.",
+                "subtitle": "Shows how to access, start, continue, review, sign, and submit DS-260 for each applicant in CEAC.",
                 "cta_label": "View guide"
               },
               {
@@ -4790,7 +5107,7 @@
                 "type": "external",
                 "icon": "portal",
                 "title": "Open DS-260 in CEAC",
-                "subtitle": "Prefer to fill directly? Open the official CEAC portal and complete the DS-260 there.",
+                "subtitle": "Prefer to fill directly? Open the official CEAC portal and complete each applicant's DS-260 there.",
                 "cta_label": "Open CEAC",
                 "href": "https://ceac.state.gov/IV/Login.aspx"
               }
@@ -4800,37 +5117,37 @@
                 "label": "Step 1 of 7, Sign in to CEAC",
                 "heading": "Sign in to CEAC",
                 "screenTitle": "Sign in to CEAC",
-                "instruction": "Enter CEAC using your NVC Case Number and Invoice ID from the Welcome Letter. Your fees must be fully processed before DS-260 is available.",
+                "instruction": "Enter CEAC using your NVC Case Number and Invoice ID from the Welcome Letter. Each applicant's IV fee must show Paid before their DS-260 is available.",
                 "ss_label": "CEAC Login",
                 "ss_headline": "Immigrant Visa Case, Sign In",
-                "ss_desc": "NVC Case Number: ISL2026XXXXXX, Invoice ID: ••••••••••••••••",
+                "ss_desc": "NVC Case Number: ISL2026XXXXXX, Invoice ID confirmed",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/01-case-into-ceac.png"
                 }
               },
               {
-                "label": "Step 2 of 7, Open the DS-260 section",
-                "heading": "Open the DS-260 section",
-                "screenTitle": "Open the DS-260 section",
-                "instruction": "Once fee payment is processed, DS-260 becomes available inside your CEAC case. Navigate to the DS-260 area and select Start or Resume.",
+                "label": "Step 2 of 7, Select the applicant's DS-260",
+                "heading": "Open the DS-260 for each applicant",
+                "screenTitle": "Open the DS-260 for each applicant",
+                "instruction": "Inside your CEAC case summary, each accompanying family member has their own IV Application row. Select Start or Resume next to the person whose DS-260 you are completing.",
                 "ss_label": "CEAC Case",
                 "ss_headline": "DS-260 Immigrant Visa Application",
-                "ss_desc": "Available after NVC fee processing is confirmed.",
-                "note": "If DS-260 is not yet available, confirm both NVC fees are paid.",
+                "ss_desc": "Available per applicant after IV fee processing is confirmed.",
+                "note": "If DS-260 is not yet available for an applicant, confirm their $325 IV fee status is Paid.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/02-fee-process-completed.png"
                 }
               },
               {
-                "label": "Step 3 of 7, Start your DS-260",
-                "heading": "Start your DS-260",
-                "screenTitle": "Start your DS-260",
-                "instruction": "Click Start or Resume to begin. The form is divided into multiple sections. Use your Rahvana-generated PDF as a reference while completing each section.",
+                "label": "Step 3 of 7, Start DS-260",
+                "heading": "Start the applicant's DS-260",
+                "screenTitle": "Start the applicant's DS-260",
+                "instruction": "Click Start or Resume to begin. Use your Rahvana-generated PDF answer key while completing each section for this applicant.",
                 "ss_label": "DS-260 Form",
                 "ss_headline": "Begin Application",
-                "ss_desc": "Work through the form section by section using your prepared answers.",
+                "ss_desc": "Work through the form section by section using prepared answers.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/03-start-DS-260.png"
@@ -4840,21 +5157,21 @@
                 "label": "Step 4 of 7, Complete section by section",
                 "heading": "Complete section by section",
                 "screenTitle": "Complete section by section",
-                "instruction": "Move through each DS-260 section in sequence. Enter your information carefully. Keep answers consistent with other immigration forms in your case.",
+                "instruction": "Move through each DS-260 section in sequence. Ensure names, dates of birth, parents' names, and prior U.S. visa/travel history match the I-130 and civil documents.",
                 "ss_label": "Form Progress",
                 "ss_headline": "Section-by-Section",
-                "ss_desc": "Personal info → Travel history → Work/education → Security questions → Review",
-                "note": "Answers must be consistent with your I-130 and other submitted forms.",
+                "ss_desc": "Personal info -> Family -> Travel history -> Work/education -> Security -> Review",
+                "note": "Answers must be consistent across the I-130 and every family member's DS-260.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/04-sec-by-sec.png"
                 }
               },
               {
-                "label": "Step 5 of 7, Review your answers carefully",
-                "heading": "Review your answers carefully",
-                "screenTitle": "Review your answers carefully",
-                "instruction": "Use the review stage to check for errors or missing information before certifying. This is your last opportunity to make edits.",
+                "label": "Step 5 of 7, Review answers carefully",
+                "heading": "Review answers carefully",
+                "screenTitle": "Review answers carefully",
+                "instruction": "Use the review stage to check every section for typos or missing dates before signing. This is your last opportunity to edit before submission.",
                 "ss_label": "Review",
                 "ss_headline": "Review All Answers",
                 "ss_desc": "Check each section before proceeding to final certification.",
@@ -4867,21 +5184,21 @@
                 "label": "Step 6 of 7, Sign and submit the DS-260",
                 "heading": "Sign and submit the DS-260",
                 "screenTitle": "Sign and submit the DS-260",
-                "instruction": "The final step requires certification. Read carefully before submitting, changes after submission are not straightforward.",
+                "instruction": "Certify accuracy and electronically sign. If a parent or petitioner helped a minor child complete the form, disclose the preparer/assistant in the signature section.",
                 "ss_label": "Certification",
                 "ss_headline": "Sign and Submit",
-                "ss_desc": "Certify accuracy of your application before final submission.",
-                "note": "Submission is final. Contact the NVC if corrections are needed after submitting.",
+                "ss_desc": "Certify accuracy before final submission.",
+                "note": "Submission is final. Contact NVC via Public Inquiry if corrections are needed after submitting.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step3/06-sign-and-submit.png"
                 }
               },
               {
-                "label": "Step 7 of 7, Save your confirmation page",
-                "heading": "Save your confirmation page",
-                "screenTitle": "Save your confirmation page",
-                "instruction": "After submission, CEAC displays a confirmation page. Save or print this for your records as proof that DS-260 has been received.",
+                "label": "Step 7 of 7, Save confirmation page",
+                "heading": "Save each applicant's confirmation page",
+                "screenTitle": "Save each applicant's confirmation page",
+                "instruction": "After submission, CEAC displays a confirmation page with a barcode and confirmation number. Save or print it for every applicant (needed for medical exam and interview) and record the confirmation number in Rahvana.",
                 "ss_label": "Certification",
                 "ss_headline": "DS-260 Submitted",
                 "ss_desc": "Application Received",
@@ -4891,7 +5208,7 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview all answers carefully. DS-260 availability depends on NVC fee processing."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview all answers carefully. DS-260 availability depends on NVC IV fee processing."
           },
           "citations": [
             {
@@ -4902,29 +5219,40 @@
         },
         {
           "step_key": "step_2_4",
-          "step_number": 4,
+          "step_number": 8,
           "step_name": "Prepare Civil Documents",
-          "step_short_description": "Gather required parent records",
-          "step_description": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
+          "step_short_description": "Gather sibling, spouse, and child civil records",
+          "step_description": "Prepare and scan required civil documents for the principal sibling beneficiary and each accompanying spouse or unmarried child under 21, including birth and marriage records proving common parentage with the U.S. citizen petitioner.",
           "step_type": "tool",
-          "who": "Parent beneficiary, with petitioner support",
-          "where": "Document gathering",
-          "estimated_duration_days": 10,
+          "who": "Each immigrating applicant (with petitioner birth and parent records)",
+          "where": "Document gathering / Vault",
+          "applicant_scope": "per_applicant",
+          "applicant_visible_when": {
+            "status": [
+              "active",
+              "joining_later"
+            ]
+          },
+          "dependencies": [
+            "step_2_3"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 14,
           "is_required": true,
-          "display_order": 4,
+          "display_order": 8,
           "actions": [
-            "Scan each document in color as a separate file",
+            "Review the required civil documents for each accompanying family member",
+            "Scan each document in color as a separate PDF or JPEG file",
             "Include every page and any stamped or written reverse side",
-            "Prepare certified English translations where required",
-            "Verify all names, dates, seals, and relationship details",
-            "Keep each file at or below the current CEAC size limit",
-            "Name files clearly and retain originals for the interview"
+            "Attach certified English translations with translator certifications where needed",
+            "Keep each file at or below the 4 MB CEAC upload limit",
+            "Keep original civil records organized per applicant for the consular interview"
           ],
           "tool_data": {
-            "id": "step_2_4",
+            "id": "civil-documents-prep",
             "type": "doc_list",
-            "title": "Prepare Civil Documents",
-            "subtitle": "Review and prepare the civil documents needed for the IR-5 parent beneficiary's NVC / CEAC upload and later consular interview readiness.",
+            "title": "F-4 Civil Documents Checklist",
+            "subtitle": "Prepare scanned copies and certified translations per applicant for CEAC submission",
             "doc_list": {
               "groups": [
                 {
@@ -4935,8 +5263,8 @@
                     {
                       "id": "passport",
                       "icon": "passport",
-                      "title": "Parent Beneficiary Passport Biographic Page",
-                      "sub": "Current passport page showing the parent's photo, name, date of birth, and passport details",
+                      "title": "Beneficiary Passport Biographic Page",
+                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (at least 6 months validity recommended)",
                       "tags": [
                         "bene",
                         "govt"
@@ -4944,99 +5272,136 @@
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
                           "t": "Requirement",
-                          "c": "<p>Upload a clear color scan of the biographic page from the parent beneficiary's current passport. The passport information should match the DS-260 and the civil records submitted to NVC.</p>"
+                          "c": "<p>Upload a clear color scan of the biographic page from this applicant's current passport. Name spelling, date of birth, and place of birth should match the applicant's DS-260 and civil records.</p>"
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>The parent will need an unexpired passport for the immigrant visa interview and travel. If the passport will expire soon, consider renewing it before the interview stage.</p>"
+                          "c": "<p>Each immigrating family member needs an unexpired passport valid for at least 6 months beyond intended U.S. entry at the time of interview and visa issuance.</p>"
                         },
                         {
                           "t": "Consistency",
-                          "c": "<div class=\"note-box\"><p>Check the spelling of the parent's name, date of birth, place of birth, and passport number before uploading. Explain and document any discrepancy.</p></div>"
+                          "c": "<div class=\"note-box\"><p>Double-check passport numbers and name spellings against the submitted DS-260 before uploading civil records.</p></div>"
                         }
                       ]
                     },
                     {
-                      "id": "parent-birth",
+                      "id": "applicant-birth",
                       "icon": "birth",
-                      "title": "Parent Beneficiary Birth Certificate",
-                      "sub": "The parent's official civil birth record",
+                      "title": "Applicant Birth Certificate",
+                      "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
                       "tags": [
                         "bene",
                         "govt"
                       ],
-                      "external_href": "/guides/birth-certificate-guide",
+                      "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "What to provide",
-                          "c": "<p>Provide the birth certificate issued by the competent civil authority. For Pakistan, this may be issued through a Union Council, Cantonment Board, Municipal Corporation, CDA where applicable, or another authority recognized in the Department of State reciprocity schedule.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Every immigrant visa applicant (the principal sibling, accompanying spouse, and each unmarried derivative child) must upload their own official birth certificate issued by the Union Council, Municipality, or NADRA civil authority.</p>"
                         },
                         {
-                          "t": "Pakistan alternatives",
-                          "c": "<p>If the standard birth registration certificate is unavailable, follow the Pakistan reciprocity instructions regarding accepted alternate or secondary records. Do not substitute an informal family document without explaining why the primary record is unavailable.</p>"
+                          "t": "F-4 Sibling Proof",
+                          "c": "<p>For the principal sibling beneficiary, the birth certificate must list at least one parent in common with the U.S. citizen petitioner's birth certificate.</p>"
                         },
                         {
-                          "t": "Consistency",
-                          "c": "<div class=\"note-box\"><p>The parent's name, date of birth, place of birth, and parents' names should be consistent with the passport, DS-260, and the petitioner's relationship evidence.</p></div>"
+                          "t": "Delayed Registration or Secondary Proof",
+                          "c": "<div class=\"note-box\"><p>If the birth was registered late or a primary civil record is unavailable, consult the Pakistan reciprocity schedule at travel.state.gov and gather official unavailability letters plus early school, hospital, or NADRA Family Registration Certificate (FRC) records.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "petitioner-birth",
-                      "icon": "relationship",
+                      "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
-                      "sub": "Core IR-5 relationship record identifying the parent beneficiary",
+                      "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
                       "tags": [
                         "pet",
                         "govt"
                       ],
-                      "external_href": "/guides/birth-certificate-guide",
+                      "external_href": "/guides/birth-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "Why this is required",
-                          "c": "<p>For an IR-5 parent case, the petitioner's birth certificate is the central record showing the qualifying parent-child relationship. NVC instructions specifically identify the petitioner's original or certified birth certificate for IR-5 cases.</p>"
+                          "t": "Why It Is Required for F-4",
+                          "c": "<p>Even though NVC focuses on beneficiary civil records, F-4 sibling eligibility requires proving that the U.S. citizen petitioner and the principal sibling beneficiary share at least one common parent.</p>"
                         },
                         {
-                          "t": "What to verify",
-                          "c": "<p>Confirm that the parent beneficiary is correctly named and that names, dates, and spellings are consistent with the approved I-130 petition and the parent's current identity documents.</p>"
+                          "t": "Consistency Check",
+                          "c": "<div class=\"note-box\"><p>Confirm the shared parent's name spelling matches between the petitioner's birth certificate and the principal sibling's birth certificate. Explain any variations with official name-change or identity records.</p></div>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "spouse-marriage",
+                      "icon": "marriage",
+                      "title": "Nikah Nama and NADRA Marriage Registration Certificate",
+                      "sub": "Official proof of valid marriage between the principal sibling beneficiary and accompanying spouse",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "external_href": "/guides/nikah-nama-guide",
+                      "status": "not-started",
+                      "required": true,
+                      "applicant_relations": [
+                        "Spouse"
+                      ],
+                      "sections": [
+                        {
+                          "t": "Requirement for Derivative Spouse",
+                          "c": "<p>An accompanying spouse qualifies for an F-4 derivative visa based on a legally valid marriage to the principal sibling beneficiary existing before the principal's admission or adjustment.</p>"
                         },
                         {
-                          "t": "Interview readiness",
-                          "c": "<div class=\"info-box\"><p>Keep the original or a certified copy ready for the consular interview, even if a scan is uploaded to CEAC.</p></div>"
+                          "t": "Pakistan Documents",
+                          "c": "<div class=\"note-box\"><p>In Pakistan, include both the original signed Urdu Nikah Nama (with certified English translation) and the computer-printed NADRA Marriage Registration Certificate (MRC).</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "police",
                       "icon": "police",
-                      "title": "Police Certificate",
-                      "sub": "Pakistan Character Certificate and any other required police certificates for the parent",
+                      "title": "Police Certificate (Ages 16+ Only)",
+                      "sub": "Required for applicants aged 16 or older who lived 6+ months in another country or 12+ months in nationality country",
                       "tags": [
                         "bene",
                         "govt"
                       ],
-                      "external_href": "/guides/police-verification-guide",
+                      "external_href": "/guides/police-certificate",
                       "status": "not-started",
                       "required": true,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "Who needs this",
-                          "c": "<p>The parent beneficiary generally needs police certificates under the Department of State's age and residence rules, including certificates from Pakistan and other countries where required.</p>"
+                          "t": "Age 16+ Rule (9 FAM 504.4-4)",
+                          "c": "<p>Police certificates are required only for applicants aged 16 and older: for countries of nationality or current residence if lived there 6 months or more since turning 16 (and 12 months or more for any other country since age 16).</p>"
                         },
                         {
-                          "t": "Pakistan document",
-                          "c": "<p>For Pakistan, the relevant record is commonly called a Police Character Certificate or Character Certificate. Obtain it from the competent police authority according to the current Pakistan reciprocity instructions.</p>"
-                        },
-                        {
-                          "t": "Validity",
-                          "c": "<div class=\"note-box\"><p>Police-certificate validity rules can affect interview readiness. If the certificate becomes too old or the applicant continues residing in the issuing country, an updated certificate may be required.</p></div>"
+                          "t": "Pakistan Reciprocity Note",
+                          "c": "<div class=\"note-box\"><p>Check the U.S. Department of State Pakistan Reciprocity Schedule before uploading. While Pakistani Police Character Certificates are commonly obtained locally, follow current NVC and U.S. Embassy Islamabad guidance for Pakistan-based residence periods versus third-country residence periods.</p></div>"
                         }
                       ]
                     }
@@ -5048,169 +5413,145 @@
                   "badge": "cond",
                   "items": [
                     {
-                      "id": "parent-marriage",
+                      "id": "parents-marriage",
                       "icon": "marriage",
-                      "title": "Parent Beneficiary Marriage Certificate",
-                      "sub": "Official civil proof of the parent's current or relevant marriage",
+                      "title": "Father's Marriage Certificates to Each Sibling's Mother",
+                      "sub": "Required when siblings share only a father (half-siblings), showing father's marriages to each mother",
                       "tags": [
-                        "bene",
+                        "both",
                         "govt"
                       ],
                       "external_href": "/guides/nikah-nama-guide",
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Prepare the parent's marriage record when CEAC requests it based on the parent's marital history, or when the marriage is relevant to the approved parent-child relationship.</p>"
-                        },
-                        {
-                          "t": "Pakistan-specific",
-                          "c": "<p>For a Muslim marriage registered in Pakistan, retain the Nikah Nama and the official Marriage Registration Certificate issued through the competent local authority.</p>"
-                        },
-                        {
-                          "t": "Relationship relevance",
-                          "c": "<div class=\"note-box\"><p>In some petitions for a father or stepparent, the marriage record is also part of the evidence establishing the qualifying relationship. Ensure it matches what was submitted to USCIS.</p></div>"
+                          "t": "Half-Sibling Requirement (8 CFR 204.2)",
+                          "c": "<p>If the U.S. citizen petitioner and principal beneficiary share the same father but have different mothers, provide marriage certificates (and any prior marriage terminations) showing the father's legal marriages to both mothers or legitimation under applicable law before age 18.</p>"
                         }
                       ]
                     },
                     {
                       "id": "prior-marriage",
-                      "icon": "prior-marriage",
+                      "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
-                      "sub": "Required if the parent beneficiary had a prior marriage that legally ended",
+                      "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
                       "tags": [
                         "bene",
                         "govt"
                       ],
+                      "external_href": "/guides/divorce-certificate",
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Accepted documents",
-                          "c": "<ul><li>Final divorce decree or divorce registration certificate</li><li>Annulment order</li><li>Death certificate of the former spouse</li></ul>"
+                          "t": "Who Needs This",
+                          "c": "<p>Required if this applicant was previously married. For a derivative spouse, prior marriages of both the principal sibling and the spouse must be shown as legally terminated before their current marriage. For a derivative child, any prior marriage must be terminated so they legally qualify as unmarried.</p>"
                         },
                         {
-                          "t": "Pakistan-specific",
-                          "c": "<p>For a Pakistani Muslim divorce, provide the final record issued after completion of the legally required process. A notice of talaq alone may not establish that the divorce became legally effective.</p>"
-                        },
-                        {
-                          "t": "Consistency",
-                          "c": "<p>The marital-history dates must match the DS-260 and any records previously submitted to USCIS.</p>"
+                          "t": "Pakistan Requirement",
+                          "c": "<div class=\"note-box\"><p>Include the Union Council Divorce Registration / Effectiveness Certificate alongside any Family Court decree or Talaq documentation.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "death-cert",
-                      "icon": "death-cert",
+                      "icon": "death",
                       "title": "Death Certificate of Former Spouse",
-                      "sub": "Only if the parent's prior marriage ended by death",
+                      "sub": "Required if a prior marriage of this applicant ended through death of a spouse",
                       "tags": [
                         "bene",
                         "govt"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide a civil death certificate when the parent beneficiary reports that a prior spouse died.</p>"
-                        },
-                        {
-                          "t": "Translation",
-                          "c": "<p>Include a complete English translation where required by NVC or the interviewing post.</p>"
+                          "t": "Requirement",
+                          "c": "<p>If any prior marriage ended due to the death of a former spouse, upload the official civil death certificate issued by the Union Council, Cantonment Board, or NADRA with a certified English translation if not in English.</p>"
                         }
                       ]
                     },
                     {
-                      "id": "father-relationship",
-                      "icon": "relationship",
-                      "title": "Father-Child Relationship Evidence",
-                      "sub": "Additional proof for certain biological-father cases",
+                      "id": "child-custody",
+                      "icon": "legal",
+                      "title": "Custody Order and Non-Accompanying Parent Consent",
+                      "sub": "Court custody order or notarized written consent if a minor derivative child immigrates with one parent",
+                      "tags": [
+                        "bene",
+                        "govt"
+                      ],
+                      "status": "not-started",
+                      "required": false,
+                      "applicant_relations": [
+                        "Child"
+                      ],
+                      "sections": [
+                        {
+                          "t": "Minor Child Travel Consent",
+                          "c": "<p>When an unmarried minor derivative child is immigrating with only one parent (for example, after divorce or separation), the consular officer may verify sole legal custody or written, notarized consent from the non-accompanying parent.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "stepchild-adoption",
+                      "icon": "legal",
+                      "title": "Stepparent Marriage or Adoption Records",
+                      "sub": "Marriage before age 18 (stepchild) or final adoption before age 16 (before 18 with sibling exception) plus 2-year custody",
                       "tags": [
                         "both",
                         "govt"
                       ],
                       "status": "not-started",
                       "required": false,
-                      "sections": [
-                        {
-                          "t": "When needed",
-                          "c": "<p>This may be relevant when the parent beneficiary is the petitioner's biological father and the petitioner's parents were not legally married at the petitioner's birth or the relationship required legitimation or bona fide relationship evidence.</p>"
-                        },
-                        {
-                          "t": "Examples",
-                          "c": "<ul><li>Parents' marriage or legitimation records</li><li>Financial-support records</li><li>School or medical records showing the father's involvement</li><li>Correspondence, photographs, and co-residence evidence</li></ul>"
-                        },
-                        {
-                          "t": "Interview readiness",
-                          "c": "<div class=\"info-box\"><p>Even if USCIS approved the I-130, keep the original relationship evidence available for the consular interview.</p></div>"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "stepparent-records",
-                      "icon": "marriage",
-                      "title": "Stepparent Relationship Records",
-                      "sub": "Marriage and prior-marriage records establishing a qualifying step-relationship",
-                      "tags": [
-                        "both",
-                        "govt"
+                      "applicant_relations": [
+                        "Principal",
+                        "Child"
                       ],
-                      "status": "not-started",
-                      "required": false,
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>For an IR-5 stepparent case, retain the marriage certificate showing that the marriage creating the step-relationship occurred before the petitioner turned 18.</p>"
+                          "t": "Step-Sibling or Derivative Stepchild",
+                          "c": "<p>To qualify as a stepchild or step-sibling under U.S. immigration law, the marriage creating the step-relationship must have occurred before the child turned 18.</p>"
                         },
                         {
-                          "t": "Additional records",
-                          "c": "<p>Include proof that any earlier marriages of the biological parent or stepparent legally ended before the qualifying marriage.</p>"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "adoption-records",
-                      "icon": "adoption",
-                      "title": "Adoption, Legal Custody, and Joint Residence Records",
-                      "sub": "Required in a qualifying adoptive-parent case",
-                      "tags": [
-                        "both",
-                        "govt"
-                      ],
-                      "status": "not-started",
-                      "required": false,
-                      "sections": [
-                        {
-                          "t": "What to include",
-                          "c": "<ul><li>Final adoption decree</li><li>Legal custody orders</li><li>Evidence of the required joint residence</li><li>Any supporting civil records used in the approved I-130 petition</li></ul>"
-                        },
-                        {
-                          "t": "Pakistan warning",
-                          "c": "<div class=\"note-box\"><p>Pakistan generally recognizes guardianship rather than adoption in the same sense used by U.S. immigration law. A guardianship order alone may not establish a qualifying adoptive-parent relationship.</p></div>"
+                          "t": "Adoption Note (Pakistan)",
+                          "c": "<div class=\"note-box\"><p>Under INA 101(b)(1)(E), a qualifying adoption generally requires a full and final adoption before age 16 (or before age 18 for a natural sibling) plus 2 years of legal custody and joint residence. Guardianship under Pakistan's Guardians and Wards Act alone is not equivalent to full adoption; seek qualified legal advice if relying on adoption or guardianship.</p></div>"
                         }
                       ]
                     },
                     {
                       "id": "namechange",
-                      "icon": "name-change",
+                      "icon": "identity",
                       "title": "Name Change or Identity Discrepancy Documents",
-                      "sub": "Legal or supporting proof for different names, spellings, dates, or identities",
+                      "sub": "Official proof linking differing spellings, maiden names, or dates across birth, CNIC, and passport records",
                       "tags": [
                         "both",
                         "govt"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide documentation if the parent or petitioner's name differs across the passport, birth records, marriage records, I-130 petition, or DS-260.</p>"
-                        },
-                        {
-                          "t": "Examples",
-                          "c": "<ul><li>Court-issued name-change order</li><li>Marriage certificate showing a surname change</li><li>Corrected civil record</li><li>Old passports, CNIC/NICOP, FRC, or other identity-linking records</li></ul>"
+                          "t": "Requirement",
+                          "c": "<p>Provide court orders, gazette notifications, marriage records, or NADRA correction records for any name change or spelling variation between the applicant's birth certificate, CNIC, passport, and DS-260.</p>"
                         }
                       ]
                     },
@@ -5218,21 +5559,23 @@
                       "id": "court-prison",
                       "icon": "court",
                       "title": "Court and Prison Records",
-                      "sub": "Required if the parent was arrested, charged, convicted, or imprisoned",
+                      "sub": "Certified records of any arrest, charge, conviction, or sentencing anywhere",
                       "tags": [
                         "bene",
                         "govt"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide certified records for every relevant arrest, charge, conviction, sentence, or court disposition, even where the case was later dismissed or expunged, subject to the applicable instructions.</p>"
-                        },
-                        {
-                          "t": "Pakistan-specific",
-                          "c": "<p>Follow the Pakistan reciprocity schedule regarding the availability and correct issuing authority for court and prison records.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Applicants who have ever been arrested, charged, or convicted must upload certified court and prison disposition records, even if charges were dismissed, expunged, or occurred long ago.</p>"
                         }
                       ]
                     },
@@ -5240,77 +5583,69 @@
                       "id": "military",
                       "icon": "military",
                       "title": "Military or Service Records",
-                      "sub": "Required if the parent served in the military or armed forces",
+                      "sub": "Official service, discharge, or retirement records if the applicant served in armed forces",
                       "tags": [
                         "bene",
                         "govt"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
+                      "min_age": 16,
                       "sections": [
                         {
-                          "t": "When needed",
-                          "c": "<p>Provide the available military, discharge, retirement, or service-separation record when the parent reports military service.</p>"
-                        },
-                        {
-                          "t": "Availability",
-                          "c": "<p>Use the Pakistan reciprocity schedule to determine which military records are available and acceptable.</p>"
+                          "t": "Requirement",
+                          "c": "<p>Upload certified military discharge or service records if this applicant served in the armed forces of any country.</p>"
                         }
                       ]
                     },
                     {
                       "id": "translations",
-                      "icon": "translations",
+                      "icon": "translation",
                       "title": "Certified English Translations",
-                      "sub": "Required for documents that must be translated under NVC or post instructions",
+                      "sub": "Complete English translation and signed translator competence statement for any non-English record",
                       "tags": [
                         "both",
                         "3p"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Requirement",
-                          "c": "<p>Prepare a complete English translation for each document that requires translation under NVC or U.S. Embassy Islamabad instructions.</p>"
-                        },
-                        {
-                          "t": "What certified means",
-                          "c": "<p>The translator should certify that the translation is complete and accurate and that the translator is competent to translate from the source language into English.</p>"
-                        },
-                        {
-                          "t": "Upload pairing",
-                          "c": "<p>Keep the original and translation clearly paired. Follow CEAC's current upload instructions for combining or separately uploading the files.</p>"
-                        },
-                        {
-                          "t": "Watch out for",
-                          "c": "<div class=\"note-box\"><p>Do not submit a summary or partial translation. Translate all text, stamps, handwritten entries, and annotations that form part of the record.</p></div>"
+                          "t": "Translation Standard",
+                          "c": "<p>Every document not in English (such as an Urdu Nikah Nama or Urdu birth record) must include a full word-for-word English translation accompanied by a signed statement from the translator certifying accuracy and competence to translate.</p>"
                         }
                       ]
                     },
                     {
                       "id": "missing",
-                      "icon": "help",
+                      "icon": "missing",
                       "title": "Missing Document / Record Unavailability Evidence",
-                      "sub": "When a required civil record genuinely cannot be obtained",
+                      "sub": "Official non-availability letter plus secondary evidence when a primary civil record cannot be obtained",
                       "tags": [
                         "both",
                         "3p"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "What to provide",
-                          "c": "<ul><li>Evidence or a statement from the issuing authority regarding unavailability, where obtainable</li><li>Credible secondary evidence supporting the missing fact</li><li>A concise explanation identifying the missing record and efforts made to obtain it</li></ul>"
-                        },
-                        {
-                          "t": "Pakistan examples",
-                          "c": "<p>Depending on the missing fact and the reciprocity guidance, secondary evidence may include FRC, CRC/B-Form, school records, medical records, vaccination records, older identity documents, or affidavits.</p>"
-                        },
-                        {
-                          "t": "Caution",
-                          "c": "<div class=\"note-box\"><p>Do not select 'not available' merely because the document is inconvenient to obtain. NVC may reject the submission if the reciprocity schedule shows that the record is available.</p></div>"
+                          "t": "When Primary Records Are Unavailable",
+                          "c": "<p>Follow travel.state.gov reciprocity rules: obtain a written statement of unavailability from the issuing civil authority and pair it with secondary records such as school certificates, hospital records, census entries, or NADRA Family Registration Certificates.</p>"
                         }
                       ]
                     }
@@ -5323,85 +5658,87 @@
                   "items": [
                     {
                       "id": "relationship-backup",
-                      "icon": "folder",
-                      "title": "IR-5 Relationship Evidence Backup Set",
-                      "sub": "Originals and supporting evidence proving the qualifying parent-child relationship",
+                      "icon": "relationship",
+                      "title": "Sibling and Family Relationship Backup Set",
+                      "sub": "NADRA Family Registration Certificate (FRC), old B-Forms, and family records linking siblings and derivatives",
                       "tags": [
                         "both"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal"
+                      ],
                       "sections": [
                         {
-                          "t": "Why keep this ready",
-                          "c": "<p>The petitioner's birth certificate is essential, but relationship-specific cases may require additional evidence at interview. Keep the evidence used for the approved I-130 organized and available.</p>"
-                        },
-                        {
-                          "t": "What to include",
-                          "c": "<ul><li>Petitioner's birth certificate</li><li>Parents' marriage or legitimation records</li><li>Father-child relationship evidence, where applicable</li><li>Stepparent marriage and prior-marriage records</li><li>Adoption, custody, and joint-residence records</li><li>Name-discrepancy evidence</li></ul>"
+                          "t": "Strengthen Sibling Proof",
+                          "c": "<p>Keep NADRA Family Registration Certificates (FRC), B-Forms, old school leaving certificates, and parent CNICs ready as supporting secondary evidence in case a consular officer asks additional questions about common parentage.</p>"
                         }
                       ]
                     },
                     {
                       "id": "transet",
-                      "icon": "folder",
+                      "icon": "translation",
                       "title": "Organized Translation Set",
-                      "sub": "Each required translation clearly paired with its source document",
+                      "sub": "Each certified translation scanned directly after its matching non-English original",
                       "tags": [
                         "both"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Suggested organization",
-                          "c": "<ul><li>Use clear file names identifying the person and document</li><li>Keep the source document and translation together or clearly cross-referenced</li><li>Retain the translator's certification page</li></ul>"
+                          "t": "Organization Tip",
+                          "c": "<p>Pair every Urdu or non-English civil record with its certified English translation and translator certificate in one PDF per document item so NVC reviewers can verify both side by side.</p>"
                         }
                       ]
                     },
                     {
                       "id": "upload-copies",
-                      "icon": "save",
+                      "icon": "upload",
                       "title": "Upload-Ready File Copies",
-                      "sub": "Clear, color, properly formatted scans prepared for CEAC",
+                      "sub": "Clear color scans kept under CEAC's 4 MB file size limit with descriptive filenames",
                       "tags": [
                         "both"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Current standards",
-                          "c": "<p>Each CEAC file must be no larger than 4 MB. Scan in color, include all pages, and include the reverse side when it contains stamps, seals, handwriting, or other information.</p>"
-                        },
-                        {
-                          "t": "File safety",
-                          "c": "<p>Do not use password-protected, zipped, or editable/modifiable files. PDF is generally preferable for multi-page records, with JPG or JPEG used where appropriate.</p>"
-                        },
-                        {
-                          "t": "File naming",
-                          "c": "<ul><li>Parent_Passport_Bio.pdf</li><li>Parent_Birth_Certificate.pdf</li><li>Petitioner_Birth_Certificate.pdf</li><li>Pakistan_Police_Certificate.pdf</li></ul>"
+                          "t": "CEAC Formatting Rules",
+                          "c": "<p>Scan all pages right-side up in color (PDF or JPG/JPEG) and keep every file at or under 4 MB without making small seals or signatures blurry.</p>"
                         }
                       ]
                     },
                     {
                       "id": "interview-originals",
-                      "icon": "briefcase",
+                      "icon": "originals",
                       "title": "Interview Originals and Certified Copies Set",
-                      "sub": "Original or certified civil records corresponding to the CEAC uploads",
+                      "sub": "Physical originals organized in labeled folders per applicant for the U.S. Embassy Islamabad interview",
                       "tags": [
                         "both"
                       ],
                       "status": "not-started",
                       "required": false,
+                      "applicant_relations": [
+                        "Principal",
+                        "Spouse",
+                        "Child"
+                      ],
                       "sections": [
                         {
-                          "t": "Why this matters",
-                          "c": "<p>The parent beneficiary must bring original or certified copies of the civil documents uploaded to CEAC to the immigrant visa interview.</p>"
-                        },
-                        {
-                          "t": "Best practice",
-                          "c": "<p>Keep the interview set separate from the everyday document folder and do not surrender irreplaceable originals except when the consular officer specifically requests them.</p>"
+                          "t": "Interview Preparation",
+                          "c": "<p>Every civil document uploaded to CEAC must be brought in original or certified copy form to the visa interview, organized cleanly for each immigrating family member.</p>"
                         }
                       ]
                     }
@@ -5410,22 +5747,22 @@
               ]
             },
             "guide_card": {
-              "title": "Step-by-Step IR-5 Civil Document Preparation Guide",
-              "subtitle": "Walk through reviewing, scanning, translating, uploading, correcting, and preserving the parent's civil documents for CEAC and interview."
+              "title": "Step-by-Step F-4 Civil Document Preparation Guide",
+              "subtitle": "Walk through reviewing, scanning, translating, uploading, and organizing civil documents for the sibling and accompanying family members."
             },
             "tutorial_steps": [
               {
                 "label": "Step 1 of 13, Sign in to CEAC",
                 "heading": "Sign in to CEAC",
                 "screenTitle": "Sign in to CEAC",
-                "instruction": "Enter CEAC using the NVC Case Number and Invoice ID from the Welcome Letter. Confirm that the required fees show as paid and that the parent beneficiary's DS-260 has been completed before preparing the civil document submission.",
+                "instruction": "Enter CEAC using the F-4 case's NVC Case Number and Invoice ID from the Welcome Letter. Confirm that required AOS and IV fees show as Paid and that each immigrating applicant's DS-260 has been submitted before finalizing civil uploads.",
                 "url": "ceac.state.gov",
                 "ss_label": "CEAC Login",
                 "ss_headline": "Access Your Case",
                 "ss_desc": "Sign in with Case Number and Invoice ID",
                 "ss_highlight": null,
-                "caption": "Login credentials are found in your NVC Welcome Letter.",
-                "note": "If both parents are immigrating, use the correct NVC Case Number and Invoice ID for this parent. Each parent has a separate case.",
+                "caption": "Use the same shared NVC Case Number for the principal sibling and derivatives.",
+                "note": "In an F-4 petition, the principal sibling, spouse, and qualifying unmarried children under 21 are listed under the same NVC case number.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/01-case-into-ceac.png"
@@ -5435,30 +5772,30 @@
                 "label": "Step 2 of 13, Confirm IV and AOS fees are paid",
                 "heading": "Confirm all fees are paid",
                 "screenTitle": "Confirm all fees are paid",
-                "instruction": "Before document submission begins, verify in CEAC that both the Affidavit of Support fee ($120) and the Immigrant Visa fee ($325) have been successfully processed.",
+                "instruction": "Before uploading civil documents, verify in CEAC that the single Affidavit of Support fee ($120) and the Immigrant Visa fee ($325) for each accompanying family member show as Paid.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Status",
                 "ss_headline": "NVC Fees Paid",
-                "ss_desc": "AOS + IV fees required before document upload",
+                "ss_desc": "$120 AOS once + $325 IV per accompanying applicant",
                 "ss_highlight": null,
-                "caption": "If a payment was recently submitted, allow CEAC time to process it. Contact NVC only if the payment remains unresolved or CEAC displays an error.",
-                "note": "The $325 immigrant visa fee is required separately for each parent beneficiary. The AOS fee may cover qualifying related cases processed together, depending on the CEAC case setup.",
+                "caption": "If a payment was recently submitted, allow CEAC time to clear before uploading.",
+                "note": "If a spouse or child is following to join later, their civil documents are uploaded when they proceed with their own IV fee and DS-260.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/02-submit-iv-fees.png"
                 }
               },
               {
-                "label": "Step 3 of 13, Start civil document upload",
-                "heading": "Navigate to the civil documents section",
-                "screenTitle": "Navigate to the civil documents section",
-                "instruction": "In CEAC, locate and open the parent beneficiary's civil documents upload area. This is where you will attach the parent's passport biographic page, birth certificate, police certificates, the petitioner's birth certificate, and any case-specific relationship or civil records requested by CEAC.",
+                "label": "Step 3 of 13, Open each applicant's civil documents section",
+                "heading": "Navigate to Civil Documents for each applicant",
+                "screenTitle": "Navigate to Civil Documents for each applicant",
+                "instruction": "In CEAC, open the Civil Documents tab for each accompanying family member (principal sibling, spouse, and each derivative child). Review the specific list CEAC generates for that person based on age, marital status, and DS-260 answers.",
                 "url": "ceac.state.gov",
                 "ss_label": "Document Upload",
-                "ss_headline": "Civil Documents Section",
-                "ss_desc": "Begin document submission",
+                "ss_headline": "Per-Applicant Civil Documents",
+                "ss_desc": "Begin document submission per person",
                 "ss_highlight": null,
-                "caption": "Review the document list generated for this parent beneficiary before uploading. CEAC creates the list based on the case and DS-260 information.",
+                "caption": "Each accompanying applicant has their own civil document slot list in CEAC.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5469,13 +5806,13 @@
                 "label": "Step 4 of 13, Upload documents to CEAC",
                 "heading": "Upload each document individually",
                 "screenTitle": "Upload each document individually",
-                "instruction": "Select and upload each civil document under the correct CEAC document category. Each file must be no larger than 4 MB. For a document requiring translation, include the complete source document, complete certified English translation, and translator certification in the file arrangement accepted by the applicable CEAC upload category.",
+                "instruction": "Select and upload each civil document under the matching CEAC category. Each file must be no larger than 4 MB. Combine the source civil record and its certified English translation with translator statement in one complete file.",
                 "url": "ceac.state.gov",
                 "ss_label": "File Upload",
                 "ss_headline": "Select Files to Upload",
                 "ss_desc": "PDF, JPG, or JPEG files, maximum 4 MB each",
                 "ss_highlight": null,
-                "caption": "Upload multi-page records as one complete file in the correct page order whenever possible.",
+                "caption": "Upload multi-page civil documents together in order.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5486,98 +5823,98 @@
                 "label": "Step 5 of 13, Upload documents one by one",
                 "heading": "Process each upload sequentially",
                 "screenTitle": "Process each upload sequentially",
-                "instruction": "Continue uploading each remaining document under its matching CEAC category. After each upload, confirm that the correct file name and upload status appear before moving to the next document.",
+                "instruction": "Continue uploading each remaining civil document for the principal sibling and every accompanying derivative. Confirm the filename and document category match the applicant whose slot you selected.",
                 "url": "ceac.state.gov",
-                "ss_label": "Sequential Upload",
-                "ss_headline": "Upload Queue",
-                "ss_desc": "One document at a time, wait for confirmation",
+                "ss_label": "File Selection",
+                "ss_headline": "Verify Applicant & Category",
+                "ss_desc": "Confirm filename and applicant before proceeding",
                 "ss_highlight": null,
-                "caption": "Review each category carefully so a document is not uploaded under the wrong heading.",
-                "note": "Do not close or refresh the browser while a file is actively uploading.",
+                "caption": "Use descriptive filenames with the applicant's name so files never get mixed.",
+                "note": null,
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/05-upload-1-by-1.png"
                 }
               },
               {
-                "label": "Step 6 of 13, Upload all required documents",
-                "heading": "Complete the full civil document set",
-                "screenTitle": "Complete the full civil document set",
-                "instruction": "Upload every document listed as required for the parent beneficiary in CEAC. The core IR-5 set commonly includes the parent's passport biographic page, the parent's birth certificate, required police certificates, and the petitioner's birth certificate establishing the parent-child relationship. Add marriage, divorce, name-change, court, military, father-child, stepparent, adoption, and translation records when applicable.",
+                "label": "Step 6 of 13, Track uploaded status",
+                "heading": "Confirm the file appears as Uploaded",
+                "screenTitle": "Confirm the file appears as Uploaded",
+                "instruction": "Verify that the newly attached file appears with the status 'Uploaded' for the right applicant before moving to the next item.",
                 "url": "ceac.state.gov",
-                "ss_label": "Complete Set",
-                "ss_headline": "All Documents Uploaded",
-                "ss_desc": "Required documents checklist completed",
+                "ss_label": "Upload Confirmation",
+                "ss_headline": "Document Uploaded",
+                "ss_desc": "File ready for submission in CEAC",
                 "ss_highlight": null,
-                "caption": "Use Rahvana's IR-5 civil document checklist together with the case-specific CEAC document list.",
+                "caption": "'Uploaded' means attached locally in CEAC; you must still click Submit.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-all-req-doc.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-status.png"
                 }
               },
               {
-                "label": "Step 7 of 13, Document unavailable? Use comments",
-                "heading": "Report missing or unavailable documents",
-                "screenTitle": "Report missing or unavailable documents",
-                "instruction": "If a required record is genuinely unavailable under the issuing country's civil-document rules, use the applicable CEAC unavailable option or comments area. Explain the reason briefly and identify any official unavailability evidence and substitute records submitted.",
+                "label": "Step 7 of 13, Submit documents to NVC",
+                "heading": "Submit uploaded civil documents",
+                "screenTitle": "Submit uploaded civil documents",
+                "instruction": "When all required civil documents are attached for an applicant, click the Submit Documents button in CEAC so NVC receives them for review.",
                 "url": "ceac.state.gov",
-                "ss_label": "Comments Section",
-                "ss_headline": "Explain Missing Documents",
-                "ss_desc": "Use comments to document unavailability",
+                "ss_label": "Final Submission",
+                "ss_headline": "Submit Documents",
+                "ss_desc": "Send civil package to NVC",
                 "ss_highlight": null,
-                "caption": "Check the Department of State reciprocity schedule before marking a document unavailable.",
+                "caption": "Review every file before clicking Submit.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/07-documnet-unavailable.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/07-click-submit.png"
                 }
               },
               {
-                "label": "Step 8 of 13, Write comments for missing documents",
-                "heading": "Document your explanation in comments",
-                "screenTitle": "Document your explanation in comments",
-                "instruction": "In the comment section, write a clear explanation for any document that is unavailable. Include the document name, reason for unavailability, and any substitute documents submitted. Keep the explanation brief and professional.",
+                "label": "Step 8 of 13, Documents submitted",
+                "heading": "Status changes to Submitted",
+                "screenTitle": "Status changes to Submitted",
+                "instruction": "After submission, CEAC marks the documents as 'Submitted,' meaning they are queued for NVC document review.",
                 "url": "ceac.state.gov",
-                "ss_label": "Comment Entry",
-                "ss_headline": "Explain Availability Issues",
-                "ss_desc": "Provide context for missing documents",
+                "ss_label": "NVC Review",
+                "ss_headline": "Submitted for Review",
+                "ss_desc": "Queued with NVC",
                 "ss_highlight": null,
-                "caption": "Example: 'The issuing authority confirmed that no birth record is available. Uploaded the authority's unavailability statement together with school, vaccination, and family registration records as secondary evidence.'",
+                "caption": "Save screenshots of your Submitted screen for your records.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/08-in-comment-section-write-the-reason.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/08-submitted-status.png"
                 }
               },
               {
-                "label": "Step 9 of 13, Document rejected? Review and correct",
-                "heading": "Review rejection reasons and correct issues",
-                "screenTitle": "Review rejection reasons and correct issues",
-                "instruction": "If NVC marks a document as Rejected or Invalid Doc, review the Response Note or document instructions in CEAC. Correct the specific problem, such as the wrong document type, missing pages, poor legibility, an outdated record, an incomplete translation, or an incorrect upload category.",
+                "label": "Step 9 of 13, Review any NVC feedback",
+                "heading": "Check CEAC messages if NVC rejects a file",
+                "screenTitle": "Check CEAC messages if NVC rejects a file",
+                "instruction": "If NVC marks a document as 'Rejected' or 'Invalid' (for example, an illegible Nikah Nama scan or a missing back side), read the NVC message inside CEAC carefully.",
                 "url": "ceac.state.gov",
-                "ss_label": "Rejection Notice",
-                "ss_headline": "Document Rejected",
-                "ss_desc": "Review rejection reason and resubmit corrected file",
+                "ss_label": "Feedback Review",
+                "ss_headline": "Correction Requested",
+                "ss_desc": "Check NVC note for exact fix",
                 "ss_highlight": null,
-                "caption": "Follow the specific NVC Response Note rather than assuming the problem is only file size or image quality.",
+                "caption": "NVC feedback explains why a document could not be accepted.",
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/09-if-civil-doc-rejected.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/09-see-rejection.png"
                 }
               },
               {
-                "label": "Step 10 of 13, Re-upload rejected documents",
-                "heading": "Upload the corrected document",
-                "screenTitle": "Upload the corrected document",
-                "instruction": "After correcting the issue identified by NVC, upload the replacement document under the correct category and submit it again. If the file exceeds 4 MB, compress it without making the text unreadable. If the scan is unclear, rescan it in color at sufficient quality for all text, stamps, seals, and handwriting to remain legible.",
+                "label": "Step 10 of 13, Resubmit corrected document",
+                "heading": "Upload replacement document",
+                "screenTitle": "Upload replacement document",
+                "instruction": "After fixing the scan, missing translation, or file size issue, upload the replacement under the right applicant and category and submit again.",
                 "url": "ceac.state.gov",
                 "ss_label": "Resubmission",
                 "ss_headline": "Upload Corrected File",
-                "ss_desc": "Resubmit corrected document",
+                "ss_desc": "Resubmit corrected file under 4 MB",
                 "ss_highlight": null,
-                "caption": "Use Rahvana's Document Vault compression tool if file size is the issue.",
+                "caption": "Use Rahvana's Document Vault compression if file size exceeded 4 MB.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5588,13 +5925,13 @@
                 "label": "Step 11 of 13, Document accepted",
                 "heading": "Confirmation that document was accepted",
                 "screenTitle": "Confirmation that document was accepted",
-                "instruction": "When NVC accepts a document, CEAC will display the status as 'Accepted.' This means NVC found no correction necessary for that document at the time of review. Continue resolving all remaining document and financial-document requirements.",
+                "instruction": "When NVC accepts a document, CEAC shows the status as 'Accepted.' Continue resolving any remaining financial or derivative civil documents.",
                 "url": "ceac.state.gov",
                 "ss_label": "Acceptance",
                 "ss_headline": "Document Accepted",
-                "ss_desc": "File is now in case record",
+                "ss_desc": "Accepted into case record",
                 "ss_highlight": null,
-                "caption": "An Accepted status applies to that document; documentary completion requires the entire case package to be complete.",
+                "caption": "Entire family case becomes documentarily complete only after all required items are accepted.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5602,16 +5939,16 @@
                 }
               },
               {
-                "label": "Step 12 of 13, Check submission status",
-                "heading": "Verify your overall submission status",
-                "screenTitle": "Verify your overall submission status",
-                "instruction": "After uploading and submitting the civil documents, verify that each required item shows the appropriate CEAC status. 'Uploaded' means the file has not yet been submitted to NVC; 'Submitted' means it is awaiting NVC review; 'Accepted' means NVC reviewed it and did not request a correction.",
+                "label": "Step 12 of 13, Verify all applicants' statuses",
+                "heading": "Verify overall submission status",
+                "screenTitle": "Verify overall submission status",
+                "instruction": "Confirm every accompanying family member shows 'Submitted' or 'Accepted' across all required civil slots and no file remains stuck in 'Uploaded.'",
                 "url": "ceac.state.gov",
                 "ss_label": "Status Check",
-                "ss_headline": "Submission Status",
-                "ss_desc": "Confirm documents are Submitted or Accepted",
+                "ss_headline": "All Applicants Checked",
+                "ss_desc": "Confirm Submitted or Accepted for every person",
                 "ss_highlight": null,
-                "caption": "Do not stop at 'Uploaded.' Uploaded files must also be submitted for NVC review.",
+                "caption": "Do not leave any derivative slot in 'Uploaded' status.",
                 "note": null,
                 "media": {
                   "type": "img",
@@ -5620,23 +5957,37 @@
               },
               {
                 "label": "Step 13 of 13, Case ready for NVC review",
-                "heading": "Your case is ready for NVC processing",
-                "screenTitle": "Your case is ready for NVC processing",
-                "instruction": "Once the required fees, Affidavit of Support package, financial evidence, DS-260, and civil documents have all been submitted, NVC can review the complete case. If all requirements are satisfied, NVC will notify the parties that the case is documentarily complete and will hold it for interview scheduling based on U.S. Embassy or Consulate appointment availability.",
+                "heading": "Your F-4 case is ready for NVC review",
+                "screenTitle": "Your F-4 case is ready for NVC review",
+                "instruction": "Once fees, Form I-864 financial package, all DS-260s, and civil documents for every accompanying family member are submitted, NVC reviews the file. When satisfied, NVC issues Documentary Qualification (DQ) and places the case in the interview queue subject to priority date currency and U.S. Embassy Islamabad capacity.",
                 "url": "ceac.state.gov",
                 "ss_label": "Ready for Review",
                 "ss_headline": "Case Pending NVC Review",
-                "ss_desc": "Awaiting Documentary Qualification determination",
+                "ss_desc": "Awaiting Documentary Qualification",
                 "ss_highlight": null,
-                "caption": "Check the official NVC Timeframes page for the current document-review date. Review times change and should not be shown as a fixed 4-8 week estimate.",
-                "note": "Documentary completion does not mean the interview is immediately scheduled. Scheduling depends on post capacity and appointment availability.",
+                "caption": "Check the official NVC Timeframes page for current review dates.",
+                "note": "An F-4 interview is scheduled only when both Documentary Qualification is complete AND the Final Action Date is current.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/13-case-ready.png"
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured educational guidance only. This is not legal advice or an official NVC determination. CEAC generates case-specific document requirements, and applicants should verify current instructions at travel.state.gov, the Pakistan reciprocity schedule, and the U.S. Embassy Islamabad page before submission."
+            "citations": [
+              {
+                "label": "9 FAM 504.4 (Immigrant Visa Civil Documents)",
+                "url": "https://fam.state.gov/fam/09FAM/09FAM050404.html"
+              },
+              {
+                "label": "8 CFR 204.2 (Sibling Relationship Evidence)",
+                "url": "https://www.ecfr.gov/current/title-8/section-204.2"
+              },
+              {
+                "label": "DOS Pakistan Reciprocity and Civil Documents",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
+              }
+            ],
+            "disclaimer": "Rahvana provides structured educational guidance only and not legal advice. CEAC generates applicant-specific document requirements; always verify instructions at travel.state.gov, the Pakistan reciprocity schedule, and the U.S. Embassy Islamabad page before submission."
           }
         },
         {
@@ -5653,7 +6004,7 @@
             ],
             "source_basis": "Form I-864 instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a."
           },
-          "step_number": 5,
+          "step_number": 9,
           "step_name": "Affidavit of Support",
           "step_short_description": "Determine and prepare sponsorship",
           "step_description": "First determine the sponsorship setup using Rahvana's calculator, then the correct affidavit forms are generated for your case.",
@@ -5662,7 +6013,7 @@
           "where": "Sponsorship Calculator",
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 5,
+          "display_order": 9,
           "actions": [
             "Check petitioner qualification",
             "Evaluate joint sponsor need",
@@ -5846,7 +6197,7 @@
         },
         {
           "step_key": "step_2_6",
-          "step_number": 6,
+          "step_number": 10,
           "step_name": "Gather Financial Support Documents",
           "step_short_description": "Build financial evidence checklist",
           "step_description": "Based on your sponsorship structure, Rahvana builds a personalized financial evidence checklist for each person involved.",
@@ -5855,7 +6206,7 @@
           "where": "Rahvana Checklist",
           "estimated_duration_days": 4,
           "is_required": true,
-          "display_order": 6,
+          "display_order": 10,
           "actions": [
             "Review Petitioner financials",
             "Review Joint Sponsor documents",
@@ -6421,7 +6772,7 @@
             ],
             "source_basis": "Form I-864 / I-864A instructions; INA 213A, 8 CFR 213a.2."
           },
-          "step_number": 7,
+          "step_number": 11,
           "step_name": "Add Household Member or Joint Sponsor",
           "step_short_description": "Add participants in CEAC",
           "step_description": "If the petitioner cannot qualify using their own income and qualifying assets, add any eligible household member or joint sponsor and prepare the correct Form I-864A or separate Form I-864 package.",
@@ -6430,7 +6781,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 2,
           "is_required": false,
-          "display_order": 7,
+          "display_order": 11,
           "actions": [
             "Login to CEAC portal",
             "Add Joint Sponsor / Household Member",
@@ -6623,7 +6974,7 @@
         },
         {
           "step_key": "step_2_8",
-          "step_number": 8,
+          "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
           "step_description": "Your final quality check before sending documents to NVC. Verify every file, every person assignment, and every document type before submitting.",
@@ -6632,7 +6983,7 @@
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 8,
+          "display_order": 12,
           "actions": [
             "Verify file assignments",
             "Confirm doc types",
@@ -6677,7 +7028,7 @@
         },
         {
           "step_key": "step_2_9",
-          "step_number": 9,
+          "step_number": 13,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
           "step_type": "tool",
@@ -6685,7 +7036,7 @@
           "where": "NVC Review",
           "estimated_duration_days": 60,
           "is_required": true,
-          "display_order": 9,
+          "display_order": 13,
           "actions": [
             "Monitor CEAC status weekly",
             "Check email for updates",
@@ -6792,7 +7143,7 @@
         },
         {
           "step_key": "step_2_10",
-          "step_number": 10,
+          "step_number": 14,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
           "step_description": "Your case has been documentarily qualified, NVC has accepted your package. Record your DQ date to activate scheduling tracking and sync your dashboard.",
@@ -6801,7 +7152,7 @@
           "where": "Email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 10,
+          "display_order": 14,
           "actions": [
             "Receive DQ confirmation email",
             "Review the NVC documentary-completion email and verify that no document corrections remain in CEAC",
@@ -6817,7 +7168,7 @@
         },
         {
           "step_key": "step_2_11",
-          "step_number": 11,
+          "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
           "step_description": "Your case is documentarily qualified and in the queue for interview scheduling at your post. This step tracks your position and monitors scheduling progress.",
@@ -6826,7 +7177,7 @@
           "where": "NVC scheduling queue",
           "estimated_duration_days": null,
           "is_required": true,
-          "display_order": 11,
+          "display_order": 15,
           "actions": [
             "Monitor email for interview letter",
             "Ensure passport stays valid",
@@ -6912,7 +7263,7 @@
         },
         {
           "step_key": "step_2_12",
-          "step_number": 12,
+          "step_number": 16,
           "step_name": "Interview Appointment Received",
           "step_short_description": "Interview appointment received",
           "step_description": "Your consular interview has been scheduled. Record your appointment details to update your dashboard and unlock interview preparation.",
@@ -6921,7 +7272,7 @@
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 12,
+          "display_order": 16,
           "actions": [
             "Receive interview appointment",
             "Note date and time",
@@ -9246,7 +9597,7 @@
       ]
     },
     "doc_adoption_decree": {
-      "title": "Final Adoption Decree",
+      "title": "Adopted Sibling's Final Adoption Decree",
       "sub": "When an adoption counts for a sibling petition",
       "sourceType": "internal",
       "sections": [

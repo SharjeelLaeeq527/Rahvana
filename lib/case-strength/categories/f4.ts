@@ -1,0 +1,467 @@
+/**
+ * F-4 (Sibling of U.S. Citizen) case-strength profile.
+ *
+ * Baseline profile registered in Phase 0 so the category contract validates `f-4.json`
+ * from the start. Step-specific F-4 Chapter 2 checkers (priority date wait, CSPA watch,
+ * per-applicant fees/DS-260/civil docs, and NVC submission gate) are layered onto
+ * `F4_STEP_CHECKERS` as each step is implemented.
+ */
+
+import {
+  COMMON_STEP_CHECKERS,
+  COMMON_LOOK_AHEAD,
+  type StepCheck,
+  type StepChecker,
+} from "../step-checkers";
+import type { StepRefs } from "../eligibility-quest-detector";
+import { DEFAULT_DOCUMENT_ESCALATION } from "../alert-gating";
+import { compareFields, type CrossFormField } from "../consistency";
+import { analyzeCivilDocs, type CivilDocGroup } from "../civil-docs";
+import { COMMON_PHASE2_QUESTIONS, runCommonPhase2Checks } from "../consistency-intelligence";
+import {
+  filterCivilDocGroupsForApplicant,
+  resolveApplicantsList,
+} from "@/app/components/journey-engine/journeyHelpers";
+import type { ApplicantRelation } from "@/types/applicant";
+import { IR5_EVIDENCE_REQUIREMENTS } from "@/lib/journey/evidence-gap/engine";
+import { IR5_EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap/types";
+import { validateAndNormalizeDerivatives, type DerivativeInput } from "@/lib/candidate/derivatives";
+import type { F4CspaWatchRecord } from "@/app/components/journey-engine/components/CspaWatchTool";
+import type { RiskFlag } from "../types";
+import type { CaseStrengthProfile, RelationshipStrengthSignal } from "./types";
+
+/** Sibling relationship signal (scoring driven by sibling civil documents, not marriage). */
+export const siblingRelationshipSignal: RelationshipStrengthSignal = () => ({
+  scoreDelta: 0,
+  positiveSignals: [],
+  riskFlags: [],
+});
+
+export const F4_BASELINE_FIELDS: CrossFormField[] = [
+  { field: "petitionerDateOfBirth", label: "Petitioner (U.S. citizen sibling) date of birth" },
+  { field: "beneficiaryDateOfBirth", label: "Principal sibling date of birth" },
+];
+
+export const F4_STEP_REFS: StepRefs = {
+  documents: "Chapter 1 Step 2, Gather Required Documents",
+  mainForm: "Chapter 1 Step 4, Fill Form I-130",
+  reviewSubmit: "Chapter 1 Step 9, Review & Submit",
+};
+
+export function detectF4EligibilityRisks(): RiskFlag[] {
+  return [];
+}
+
+const step_2_f4_pd_wait: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const approvalDetails =
+    md.approvalDetails && typeof md.approvalDetails === "object"
+      ? (md.approvalDetails as Record<string, unknown>)
+      : undefined;
+  const pd =
+    md.priorityDate ||
+    md.uscis_priority_date ||
+    approvalDetails?.priorityDate ||
+    md.priority_date;
+
+  if (!pd) {
+    checks.push({
+      level: "warning",
+      title: "Record your I-130 priority date",
+      hint: "Enter the Priority Date from your I-797C Receipt Notice or I-797 Approval Notice so Rahvana can compare it against the monthly F-4 Visa Bulletin.",
+    });
+    return checks;
+  }
+
+  if (md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Priority date is open for NVC action (1-year INA 203(g) rule)",
+      hint: "Once NVC notifies you that a visa is available, pay fees, submit DS-260, or contact NVC within 1 year so your petition is not terminated under INA 203(g).",
+    });
+  } else {
+    checks.push({
+      level: "info",
+      title: `Tracking F-4 priority date ${String(pd)}`,
+      hint: "F-4 cases for Pakistan follow All Chargeability Areas on the monthly Visa Bulletin. Keep family details and passports updated while you wait.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_f4_family_updates: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const rawDerivatives = Array.isArray(md.f4Derivatives)
+    ? (md.f4Derivatives as DerivativeInput[])
+    : [];
+
+  if (rawDerivatives.length > 0) {
+    const check = validateAndNormalizeDerivatives(rawDerivatives);
+    for (const err of check.errors) {
+      checks.push({
+        level: "critical",
+        title: "Derivative eligibility issue",
+        hint: err,
+      });
+    }
+    for (const warn of check.warnings) {
+      checks.push({
+        level: "warning",
+        title: "Child turned 21 - check CSPA protection",
+        hint: warn,
+      });
+    }
+  }
+
+  const updates =
+    md.f4FamilyUpdates && typeof md.f4FamilyUpdates === "object"
+      ? (md.f4FamilyUpdates as Record<string, unknown>)
+      : undefined;
+
+  if (!updates?.contactConfirmed) {
+    checks.push({
+      level: "info",
+      title: "Confirm family roster and contact details",
+      hint: "Keep your sibling's spouse, unmarried children, and mailing/email addresses current with USCIS and NVC during the wait so your Welcome Letter is not missed.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_f4_wait_docs: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<
+          string,
+          {
+            waitDocsStatus?: { passportStatus?: string; passportExpiryDate?: string };
+            waitDocs?: { passportStatus?: string; passportExpiryDate?: string };
+          }
+        >)
+      : {};
+
+  let anyRecorded = false;
+  for (const [appId, entry] of Object.entries(applicantsMeta)) {
+    const wd = entry?.waitDocsStatus || entry?.waitDocs;
+    if (!wd) continue;
+    anyRecorded = true;
+    if (wd.passportStatus === "expired") {
+      checks.push({
+        level: "critical",
+        title: `Expired passport recorded (${appId === "principal" ? "Principal" : "Derivative"})`,
+        hint: "Renew this applicant's passport before NVC opens the case; an unexpired passport is required for DS-260 and visa issuance.",
+      });
+    } else if (wd.passportStatus === "expiring_soon") {
+      checks.push({
+        level: "warning",
+        title: `Passport expiring soon (${appId === "principal" ? "Principal" : "Derivative"})`,
+        hint: "Plan passport renewal early so at least 6 months of validity remains when NVC schedules your interview.",
+      });
+    } else if (wd.passportExpiryDate && /^\d{4}-\d{2}-\d{2}$/.test(wd.passportExpiryDate)) {
+      const expiryMs = Date.parse(`${wd.passportExpiryDate}T00:00:00Z`);
+      const sixMonthsMs = Date.now() + 180 * 24 * 60 * 60 * 1000;
+      if (!Number.isNaN(expiryMs) && expiryMs < Date.now()) {
+        checks.push({
+          level: "critical",
+          title: `Passport expired (${wd.passportExpiryDate})`,
+          hint: "Renew this passport so your NVC and interview records are not delayed.",
+        });
+      } else if (!Number.isNaN(expiryMs) && expiryMs < sixMonthsMs) {
+        checks.push({
+          level: "warning",
+          title: `Passport expires within 6 months (${wd.passportExpiryDate})`,
+          hint: "Renew this passport soon to satisfy the 6-month travel validity requirement.",
+        });
+      }
+    }
+  }
+
+  if (!anyRecorded) {
+    checks.push({
+      level: "info",
+      title: "Record passport and NADRA status for each applicant",
+      hint: "Save passport expiry dates and verify birth certificate spellings now, but wait until NVC opens before obtaining police certificates or medical exams.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<string, { cspaWatch?: F4CspaWatchRecord }>)
+      : {};
+
+  let anyCheck = false;
+  for (const [, entry] of Object.entries(applicantsMeta)) {
+    const rec = entry?.cspaWatch;
+    if (!rec) continue;
+    anyCheck = true;
+
+    if (rec.status === "not_a_child") {
+      checks.push({
+        level: "critical",
+        title: "Derivative child married (disqualified)",
+        hint: "A married child cannot immigrate as an F-4 derivative. Update the family roster.",
+      });
+    } else if (rec.status === "aged_out") {
+      checks.push({
+        level: "critical",
+        title: "Derivative child aged out under F-4 CSPA",
+        hint: "CSPA age has passed 21. Consult a qualified U.S. immigration attorney about options.",
+      });
+    } else if (rec.status === "at_risk" || rec.status === "needs_review") {
+      checks.push({
+        level: "warning",
+        title: "Child CSPA watch requires attention",
+        hint: rec.soughtToAcquireDeadline
+          ? `Seek to acquire (submit DS-260 or pay IV fee) before ${rec.soughtToAcquireDeadline} to preserve CSPA protection.`
+          : `Monitor Final Action cutoff closely before ${rec.effectiveAgeOutDate || "the child's 21st birthday"}.`,
+      });
+    }
+  }
+
+  if (!anyCheck && (md.has_derivative_children || md.hasDerivativeChildren)) {
+    checks.push({
+      level: "info",
+      title: "Run CSPA age watch for each derivative child",
+      hint: "Enter each child's date of birth along with your I-130 Priority Date and Approval Date to monitor their CSPA protected-until date.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_1: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  if (!md.nvcCaseNum) {
+    checks.push({
+      level: "info",
+      title: "Save your NVC Case Number and watch the 1-year INA 203(g) rule",
+      hint: "One NVC Case Number covers your sibling and all accompanying derivatives. Once NVC notifies you that a visa is available, contact NVC or act in CEAC within 1 year to avoid termination.",
+    });
+  }
+  return checks;
+};
+
+const step_2_2: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const fee =
+    md.nvcFeeStatus && typeof md.nvcFeeStatus === "object"
+      ? (md.nvcFeeStatus as {
+          aos?: string;
+          iv?: string;
+          ivByApplicant?: Record<string, string>;
+        })
+      : undefined;
+
+  if (!fee) {
+    checks.push({
+      level: "info",
+      title: "Record AOS ($120 case) and IV ($325 per accompanying person) fees",
+      hint: "DS-260 and CEAC document upload unlock only after NVC fee payments post as Paid.",
+    });
+    return checks;
+  }
+
+  const aosStatus = (fee.aos || "").toLowerCase();
+  if (aosStatus && aosStatus !== "paid") {
+    checks.push({
+      level: "info",
+      title: `Affidavit of Support fee status: ${fee.aos}`,
+      hint: "Wait for the $120 AOS fee to clear in CEAC so you can submit the financial sponsorship package.",
+    });
+  }
+
+  if (fee.ivByApplicant && Object.keys(fee.ivByApplicant).length > 0) {
+    const unpaid = Object.values(fee.ivByApplicant).filter(
+      (v) => String(v || "").toLowerCase() !== "paid"
+    );
+    if (unpaid.length > 0) {
+      checks.push({
+        level: "info",
+        title: `${unpaid.length} accompanying applicant IV fee(s) not yet Paid`,
+        hint: "Each accompanying applicant needs a Paid $325 Immigrant Visa fee in CEAC before their DS-260 unlocks. Paying promptly also helps satisfy the 1-year CSPA sought-to-acquire rule.",
+      });
+    }
+  } else if (fee.iv && fee.iv.toLowerCase() !== "paid") {
+    checks.push({
+      level: "info",
+      title: `Immigrant Visa fee status: ${fee.iv}`,
+      hint: "The $325 Immigrant Visa fee is required per accompanying applicant before DS-260 unlocks.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_3: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state.metadata || {}) as Record<string, unknown>;
+  const i130 = md.consistencyBaseline as Record<string, unknown> | undefined;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<
+          string,
+          {
+            ds260Baseline?: Record<string, unknown>;
+            ds260Confirmation?: { confirmationNumber?: string };
+          }
+        >)
+      : {};
+  const principalDs260 =
+    applicantsMeta.principal?.ds260Baseline ||
+    (md.ds260Baseline as Record<string, unknown> | undefined);
+
+  if (!i130?.petitionerDateOfBirth && !i130?.beneficiaryDateOfBirth) {
+    checks.push({
+      level: "info",
+      title: "Match I-130 dates and parents' names on every DS-260",
+      hint: "Keep the petitioner's, principal sibling's, and shared parents' names and dates of birth identical across the I-130 and every family member's DS-260.",
+    });
+  } else if (principalDs260?.capturedAt) {
+    const mismatches = compareFields(i130, principalDs260, F4_BASELINE_FIELDS);
+    for (const m of mismatches) {
+      checks.push({
+        level: "critical",
+        title: `DS-260 does not match I-130: ${m.label}`,
+        hint: `I-130 says ${m.aValue}, DS-260 says ${m.bValue}. Correct one so both forms agree before submitting (9 FAM 504.4).`,
+      });
+    }
+  }
+
+  const confirmedCount = Object.values(applicantsMeta).filter(
+    (entry) => Boolean(entry?.ds260Confirmation?.confirmationNumber)
+  ).length;
+  if (confirmedCount === 0) {
+    checks.push({
+      level: "info",
+      title: "Save each applicant's DS-260 confirmation number",
+      hint: "Every accompanying family member submits their own DS-260 in CEAC once their $325 IV fee shows Paid.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_4: StepChecker = ({ state, uploadedDocuments, eligibilityAnswers, step }) => {
+  type F4CivilDocGroup = CivilDocGroup & {
+    items: Array<
+      NonNullable<CivilDocGroup["items"]>[number] & {
+        applicant_relations?: ApplicantRelation[];
+        min_age?: number;
+      }
+    >;
+  };
+
+  const groups = (
+    step as unknown as { tool_data?: { doc_list?: { groups?: F4CivilDocGroup[] } } }
+  )?.tool_data?.doc_list?.groups;
+  if (!groups || groups.length === 0) return [];
+
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const applicantsMeta =
+    md.applicants && typeof md.applicants === "object"
+      ? (md.applicants as Record<string, Record<string, unknown>>)
+      : {};
+  const fallbackCivil = md.civilDocsStatus as Record<string, string> | undefined;
+
+  const activeApplicants = resolveApplicantsList(undefined, md).filter(
+    (app) => app.status === "active"
+  );
+  const targetApplicants =
+    activeApplicants.length > 0
+      ? activeApplicants
+      : resolveApplicantsList(undefined, md).slice(0, 1);
+
+  const multiPerson = targetApplicants.length > 1;
+  const checks: StepCheck[] = [];
+  const seenInfoDocIds = new Set<string>();
+
+  for (const app of targetApplicants) {
+    const appCivilStatus =
+      (applicantsMeta[app.id]?.civilDocsStatus as Record<string, string> | undefined) ??
+      (app.relation === "Principal" ? fallbackCivil : undefined);
+    const filteredGroups = filterCivilDocGroupsForApplicant(groups, app);
+    const issues = analyzeCivilDocs(filteredGroups, {
+      civilDocsStatus: appCivilStatus,
+      uploadedDocuments,
+      eligibilityAnswers,
+    });
+
+    const label = app.fullName || app.relation;
+    for (const issue of issues) {
+      if (issue.level === "info") {
+        if (seenInfoDocIds.has(issue.docId)) continue;
+        seenInfoDocIds.add(issue.docId);
+      }
+      checks.push({
+        level: issue.level,
+        title:
+          multiPerson && issue.level !== "info" ? `[${label}] ${issue.title}` : issue.title,
+        hint: issue.hint,
+        resolved: issue.resolved,
+      });
+    }
+  }
+
+  return checks;
+};
+
+// `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
+const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
+const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
+  Object.entries(COMMON_STEP_CHECKERS).filter(([key]) => !IR1_KEYS_WITH_OTHER_MEANING.has(key))
+);
+
+export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
+  ...COMMON_FOR_F4,
+  step_1_5: COMMON_STEP_CHECKERS.step_1_6,
+  step_1_7: COMMON_STEP_CHECKERS.step_1_8,
+  step_1_11: COMMON_STEP_CHECKERS.step_1_12,
+  step_1_12: COMMON_STEP_CHECKERS.step_1_13,
+  step_1_13: COMMON_STEP_CHECKERS.step_1_14,
+  step_2_f4_pd_wait,
+  step_2_f4_family_updates,
+  step_2_f4_wait_docs,
+  step_2_f4_cspa_watch,
+  step_2_1,
+  step_2_2,
+  step_2_3,
+  step_2_4,
+};
+
+export const F4_PROFILE: CaseStrengthProfile = {
+  id: "f-4",
+  label: "F-4, Sibling of U.S. Citizen",
+  journeyTypes: ["F4", "F-4", "f-4"],
+  stepCheckers: F4_STEP_CHECKERS,
+  stepRefs: F4_STEP_REFS,
+  baselineFields: F4_BASELINE_FIELDS,
+  detectEligibilityRisks: detectF4EligibilityRisks,
+  consistency: {
+    phase2Questions: COMMON_PHASE2_QUESTIONS,
+    runPhase2Checks: runCommonPhase2Checks,
+  },
+  evidence: {
+    requirements: IR5_EVIDENCE_REQUIREMENTS,
+    questionnaire: IR5_EVIDENCE_QUESTIONNAIRE,
+  },
+  strengthSignals: {
+    relationship: siblingRelationshipSignal,
+  },
+  caseScore: { model: "weighted" },
+  documentEscalation: DEFAULT_DOCUMENT_ESCALATION,
+  lookAhead: COMMON_LOOK_AHEAD,
+};

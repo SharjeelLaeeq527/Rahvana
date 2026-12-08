@@ -4,7 +4,9 @@
 // Supports IR-5 (Mother & Father) and IR-2 (N Children)
 // ============================================================================
 
+import { JourneyApplicant } from "./applicant";
 import type { PersonName } from "./profile";
+import type { JourneyApplicant } from "./applicant";
 
 export type CandidateRelation =
   | "Mother"
@@ -45,6 +47,9 @@ export interface CandidateProfile {
 
   /** Candidate Date of Birth (ISO YYYY-MM-DD) */
   dateOfBirth?: string;
+
+  // Optional array of derivatives (e.g. children) associated with this candidate
+  derivatives?: JourneyApplicant[];
 
   /** Candidate Place of Birth */
   placeOfBirth?: {
@@ -115,6 +120,9 @@ export interface CandidateProfile {
 
   /** Optional custom journey cover image */
   journeyImage?: string;
+
+  /** Derivative applicants (spouse / unmarried children under 21) for F-4 sibling cases */
+  derivatives?: JourneyApplicant[];
 }
 
 export interface CandidateSyncConfig {

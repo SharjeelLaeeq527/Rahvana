@@ -4793,8 +4793,8 @@
               {
                 "label": "Step 6 of 6, Return and save",
                 "heading": "Return here and save your payment record",
-                "instruction": "Once payment is submitted in CEAC, return to this Rahvana step and record your payment status in the Portal Wallet. When CEAC marks the fees as 'PAID', your next step (DS-260) will be ready.",
-                "url": "Save to Portal Wallet",
+                "instruction": "Once payment is submitted in CEAC, return to this Rahvana step and record your payment status. When CEAC marks the fees as 'PAID', your next step (DS-260) will be ready.",
+                "url": "Save to Payment Details",
                 "ss_label": "Payment Submitted",
                 "ss_headline": "Return to Rahvana",
                 "ss_desc": "Use the credential vault to save your fee payment status."

@@ -1,3 +1,9 @@
+import type {
+  ApplicantScope,
+  ApplicantStepState,
+  ApplicantVisibleWhen,
+} from "@/types/applicant";
+
 // Complete type definitions for the Journey Roadmap module
 export interface Journey {
   id: string;
@@ -74,6 +80,14 @@ export interface Step {
 
   created_at: string; // ISO timestamp
   updated_at: string; // ISO timestamp
+}
+
+/** Keys this feature reads/writes inside `steps.metadata` (JSONB). */
+export interface ApplicantStepMetadata {
+  applicant_scope?: ApplicantScope;
+  applicant_visible_when?: ApplicantVisibleWhen;
+  /** Per-person sub-task state, keyed by applicant id ("principal" | "drv-<uuid>"). */
+  applicants?: Record<string, ApplicantStepState>;
 }
 
 export interface CaseData {

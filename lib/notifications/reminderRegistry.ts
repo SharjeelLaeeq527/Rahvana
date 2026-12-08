@@ -194,6 +194,25 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
   // ══════════════════════════════════════════════════════════
 
   {
+    id: "c2_f4_bulletin_check",
+    group: "c2_f4_pd_wait",
+    chapter: 2,
+    kind: "WAITING",
+    origin: "journey",
+    // Triggered only by F-4 PriorityDateWaitTool metadata so non-F4 journeys never receive it
+    trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
+    suppressWhen: { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+    delayDays: 30,
+    recurring: { intervalDays: 30 },
+    priority: "normal",
+    channels: ["push"],
+    title: "Check this month's F-4 Visa Bulletin",
+    body: "The U.S. Department of State publishes updated F-4 Dates for Filing and Final Action Dates each month. Check whether your sibling's priority date has advanced.",
+    actionLabel: "Open Visa Bulletin",
+    actionUrl: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+  },
+
+  {
     id: "c2_nvc_fee_check",
     group: "c2_nvc_fee",
     chapter: 2,
