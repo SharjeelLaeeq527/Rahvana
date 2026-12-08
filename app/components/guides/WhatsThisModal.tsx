@@ -96,6 +96,8 @@ interface FeatureCardProps {
   Icon: React.ElementType;
 }
 
+// Dark mode: this modal is a fixed deep-teal band in both themes (like the tool header band),
+// so its white-on-teal colours are intentional and stay the same in light and dark.
 function FeatureCard({ title, subtitle, variant = "teal", Icon }: FeatureCardProps) {
   const { isUrdu } = useLanguage();
   const styles: Record<string, Record<string, string>> = {
