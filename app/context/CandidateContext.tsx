@@ -209,7 +209,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       // Old baked-in default names: the relation itself ("Mother"/"Father"/"Spouse") or a
       // numbered relation ("Child 1", "Child 2", ...). A real name the user typed (e.g.
       // "Fatima Bibi") will not match, so it is preserved.
-      const DEFAULT_NAME_RE = /^(mother|father|child|spouse|stepparent|adoptive ?parent)\s*\d*$/i;
+      const DEFAULT_NAME_RE = /^(mother|father|child|spouse|sibling|stepparent|adoptive ?parent)\s*\d*$/i;
       const normalized = profile.candidates.map((c) => {
         let next = c;
         if (next.isPreview) next = { ...next, isPreview: false };

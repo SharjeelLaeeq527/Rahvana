@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { isCategoryPrimary } from "@/lib/candidate/candidateKeys";
 import { ShieldCheck, X, User } from "lucide-react";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -223,17 +222,24 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
 
   const effectiveApplicants: SubprofileApplicant[] = useMemo(() => {
     if (applicants && applicants.length > 0) return applicants;
-    if (candidateCtx?.candidates && candidateCtx.candidates.length > 0) {
-      return candidateCtx.candidates.map((c) => ({
-        id: c.id,
-        name: c.fullName || c.label,
-        relationship: c.relation,
-        // Principal = first candidate of its own visa category (not the account's first).
-        isPrincipal: isCategoryPrimary(c),
-      }));
+    // Without an explicit list, show only this journey's own candidate (the journey page keeps
+    // the active candidate in sync with it). Listing every candidate on the account mixed in
+    // other cases: another sibling (F-4), the other parent (IR-5), or the IR-1 spouse. The
+    // people on this case (spouse / children of an F-4 sibling) come from the Chapter 2 family
+    // roster once it exists. Note: the IV fee is still stored once per journey, not per person.
+    const own = candidateCtx?.activeCandidate;
+    if (own) {
+      return [
+        {
+          id: own.id,
+          name: own.fullName || own.label,
+          relationship: own.relation,
+          isPrincipal: true,
+        },
+      ];
     }
     return [];
-  }, [applicants, candidateCtx?.candidates]);
+  }, [applicants, candidateCtx?.activeCandidate]);
 
   const [localData, setLocalData] = useState(data);
   const [selectedApplicantId, setSelectedApplicantId] = useState<string>(

@@ -40,6 +40,7 @@ import { UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/visaCategory";
 import { journeyService } from "@/lib/journey/service";
 import { hasJourneyConfig, journeyConfigPathFor } from "@/lib/journey/journeyConfig";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { F4_ENABLED } from "@/lib/feature-flags";
 
 const RELATIONS: ReadonlySet<CandidateRelation> = new Set([
   "Mother",

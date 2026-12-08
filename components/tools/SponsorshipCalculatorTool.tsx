@@ -37,11 +37,13 @@ import {
   getJurisdictionLabel,
 } from "@/lib/tools/sponsorship/povertyGuidelines";
 
+import {
+  calculateSponsorshipHouseholdSize,
+  getSponsorshipResult,
+  MAX_JOINT_SPONSORS,
+} from "@/lib/tools/sponsorship/affidavitOfSupport";
+
 // --- CONSTANTS ---
-const I864_URL = "https://www.uscis.gov/sites/default/files/document/forms/i-864.pdf";
-const I864EZ_URL = "https://www.uscis.gov/sites/default/files/document/forms/i-864ez.pdf";
-const I864A_URL = "https://www.uscis.gov/sites/default/files/document/forms/i-864a.pdf";
-const I864W_URL = "https://www.uscis.gov/sites/default/files/document/forms/i-864w.pdf";
 const I864P_URL = "https://www.uscis.gov/i-864p";
 
 // --- COLOR PALETTE ---
@@ -58,190 +60,9 @@ const COLORS = {
 // aware. Re-exported here for any existing consumers of these names.
 export { POVERTY_GUIDELINES, getSponsorshipThreshold };
 
-export const calculateSponsorshipHouseholdSize = (d: any): number => {
-  const sponsoringOwnSpouse = d.isMarried && d.relationshipToApplicant?.toLowerCase() === "spouse";
-
-  return (
-    1 + // Sponsor
-    (d.isMarried && !sponsoringOwnSpouse ? 1 : 0) +
-    (d.numberOfChildren || 0) +
-    (d.taxDependents || 0) +
-    (d.previousSponsoredCount || 0) +
-    (d.currentSponsoredApplicant ? 1 : 0) +
-    (d.currentSponsoredSpouse ? 1 : 0) +
-    (d.currentSponsoredChildren || 0)
-  );
-};
-
-export const getSponsorshipResult = (d: any) => {
-  // Child Citizenship Act of 2000 (INA Section 320) Exemption Check
-  const isChildIna320Exempt =
-    Boolean(d.isChildCitizenshipActExempt) ||
-    (d.beneficiaryRelationship === "child" &&
-      d.sponsorStatus === "citizen" &&
-      d.childAgeBand === "under_18" &&
-      d.childRelationshipType !== "stepchild" &&
-      d.childLivesInUSCitizenCustody === true);
-
-  if (isChildIna320Exempt) {
-    return {
-      isEligible: true,
-      isExempt: true,
-      isChildCitizenshipActExempt: true,
-      exemptionReason: "Child Citizenship Act of 2000 (INA Section 320)",
-      feeExempt: true,
-      householdSize: 1,
-      requiredIncome: 0,
-      totalIncome: d.currentAnnualIncome || 0,
-      primaryIncome: d.currentAnnualIncome || 0,
-      hmIncome: 0,
-      jsIncome: 0,
-      assetIncome: 0,
-      shortfall: 0,
-      state: d.state || "",
-      jurisdiction: resolveJurisdiction(d.state),
-      forms: [
-        {
-          id: "i864w",
-          name: "Form I-864W",
-          sub: "Request for Exemption for Intending Immigrant (Child Citizenship Act — INA Section 320)",
-          url: I864W_URL,
-        },
-      ],
-      raw: d,
-    };
-  }
-
-  // Self-petition Check
-  if (d.isVAWA || d.isWidow || d.isSpecialImmigrant) {
-    return {
-      isEligible: true,
-      isSelfPetition: true,
-      householdSize: 1,
-      requiredIncome: 0,
-      totalIncome: d.currentAnnualIncome || 0,
-      primaryIncome: d.currentAnnualIncome || 0,
-      hmIncome: 0,
-      jsIncome: 0,
-      assetIncome: 0,
-      shortfall: 0,
-      state: d.state || "",
-      jurisdiction: resolveJurisdiction(d.state),
-      forms: [
-        {
-          id: "i864w",
-          name: "Form I-864W",
-          sub: "Request for Exemption for Intending Immigrant",
-          url: I864W_URL,
-        },
-      ],
-      raw: d,
-    };
-  }
-
-  const householdSize = calculateSponsorshipHouseholdSize(d);
-  const jurisdiction = resolveJurisdiction(d.state);
-  const relLower = d.relationshipToApplicant?.toLowerCase();
-  const isSpouseOrChildPetition =
-    d.beneficiaryRelationship === "spouse" ||
-    d.beneficiaryRelationship === "child" ||
-    relLower === "spouse" ||
-    relLower === "child" ||
-    (!d.beneficiaryRelationship && !relLower);
-  const povertyLevel =
-    d.isMilitary && d.currentSponsoredApplicant && isSpouseOrChildPetition ? 100 : 125;
-  const requiredIncome = getSponsorshipThreshold(householdSize, povertyLevel, jurisdiction);
-
-  // Primary Income Logic (AGI Fallback)
-  const primaryIncome = d.currentAnnualIncome > 0 ? d.currentAnnualIncome : d.agi || 0;
-
-  const hmIncome = (d.householdMembers || []).reduce(
-    (sum: number, m: any) => sum + (m.annualIncome || 0),
-    0
-  );
-  const jsIncome = (d.jointSponsors || []).reduce(
-    (sum: number, s: any) => sum + (s.annualIncome || 0),
-    0
-  );
-
-  // Assets Logic
-  const assetMultiplier =
-    d.relationshipToApplicant?.toLowerCase() === "spouse" ||
-    d.relationshipToApplicant?.toLowerCase() === "parent" ||
-    d.beneficiaryRelationship === "child" ||
-    d.relationshipToApplicant?.toLowerCase() === "child"
-      ? 3
-      : 5;
-  const usableAssets = (d.assetValue || 0) / assetMultiplier;
-
-  const totalIncome = primaryIncome + hmIncome + jsIncome + usableAssets;
-  const isEligible = totalIncome >= requiredIncome;
-
-  const forms: any[] = [];
-  if (d.sponsorDeceased) {
-    forms.push({
-      id: "i864",
-      name: "Form I-864 \u2014 Substitute Sponsor",
-      sub: "Required when original petitioner is deceased",
-      url: I864_URL,
-    });
-  } else if (
-    !hmIncome &&
-    !jsIncome &&
-    (d.assetValue || 0) === 0 &&
-    primaryIncome >= requiredIncome
-  ) {
-    forms.push({
-      id: "i864ez",
-      name: "Form I-864EZ \u2014 Petitioner",
-      sub: "Simplified affidavit \u2014 petitioner qualifies alone with wage/salary income",
-      url: I864EZ_URL,
-    });
-  } else {
-    forms.push({
-      id: "i864",
-      name: "Form I-864 \u2014 Petitioner",
-      sub: "Full affidavit of support for the petitioner",
-      url: I864_URL,
-    });
-  }
-
-  (d.householdMembers || []).forEach((m: any, i: number) => {
-    forms.push({
-      id: "i864a",
-      name: `Form I-864A \u2014 Household Member (${m.relationship || i + 1})`,
-      sub: "Contract between sponsor and household member",
-      url: I864A_URL,
-    });
-  });
-
-  if (jsIncome > 0) {
-    (d.jointSponsors || []).forEach((s: any, i: number) => {
-      forms.push({
-        id: "i864",
-        name: `Form I-864 \u2014 Joint Sponsor (${s.name || i + 1})`,
-        sub: "Required for additional financial support",
-        url: I864_URL,
-      });
-    });
-  }
-
-  return {
-    isEligible,
-    householdSize,
-    requiredIncome,
-    totalIncome,
-    primaryIncome,
-    hmIncome,
-    jsIncome,
-    assetIncome: usableAssets,
-    shortfall: Math.max(0, requiredIncome - totalIncome),
-    state: d.state || "",
-    jurisdiction,
-    forms,
-    raw: d,
-  };
-};
+// The I-864 rules live in lib/tools/sponsorship/affidavitOfSupport.ts. Re-exported here so
+// older imports of these names from the component keep working.
+export { calculateSponsorshipHouseholdSize, getSponsorshipResult };
 
 export const STANDALONE_SPONSORSHIP_STORAGE_KEY = "standalone_sponsorship_calc";
 export const STANDALONE_SPONSORSHIP_DRAFT_KEY = "standalone_sponsorship_calc_draft";
@@ -271,14 +92,21 @@ export interface SponsorshipFormData {
   agi: number;
   currentAnnualIncome: number;
   householdMembers: Array<{ id: string; relationship: string; annualIncome: number }>;
-  jointSponsors: Array<{ id: string; name: string; relationship: string; annualIncome: number }>;
+  jointSponsors: Array<{
+    id: string;
+    name: string;
+    relationship: string;
+    annualIncome: number;
+    /** People in the joint sponsor's own household, them included, not counting the immigrants. */
+    ownHouseholdSize?: number;
+  }>;
   assetValue: number;
   sponsorDeceased: boolean;
   isVAWA: boolean;
   isWidow: boolean;
   isSpecialImmigrant: boolean;
   // Child & INA 320 specific fields
-  beneficiaryRelationship?: "spouse" | "child" | "parent" | "other" | "";
+  beneficiaryRelationship?: "spouse" | "child" | "parent" | "sibling" | "other" | "";
   childAgeBand?: "under_18" | "18_20" | "";
   childRelationshipType?: "biological" | "adopted" | "stepchild" | "";
   childLivesInUSCitizenCustody?: boolean | null;
@@ -512,13 +340,12 @@ export default function SponsorshipCalculatorTool({
         return prev;
       });
     } else if (category === "F-4") {
-      // A sibling is a family-preference relative: the existing "other" path.
       setData((prev) => {
         if (!prev.beneficiaryRelationship) {
           return {
             ...prev,
-            beneficiaryRelationship: "other",
-            relationshipToApplicant: "other",
+            beneficiaryRelationship: "sibling",
+            relationshipToApplicant: "sibling",
           };
         }
         return prev;
@@ -699,11 +526,13 @@ export default function SponsorshipCalculatorTool({
   };
 
   const addJointSponsor = () => {
+    // Form I-864 Instructions: "There may be no more than two joint sponsors."
+    if (data.jointSponsors.length >= MAX_JOINT_SPONSORS) return;
     setData({
       ...data,
       jointSponsors: [
         ...data.jointSponsors,
-        { id: generateId(), name: "", relationship: "", annualIncome: 0 },
+        { id: generateId(), name: "", relationship: "", annualIncome: 0, ownHouseholdSize: 1 },
       ],
     });
   };
@@ -1112,12 +941,13 @@ export default function SponsorshipCalculatorTool({
                         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                         <div>
                           <p className="text-xs font-bold text-amber-950">
-                            Immediate Relative Petitions Require U.S. Citizenship
+                            These Petitions Require U.S. Citizenship
                           </p>
                           <p className="mt-1 text-[12px] leading-relaxed text-amber-900">
                             Only U.S. citizens can petition for Immediate Relative immigrant visas
-                            (IR-1 spouse, IR-2 child, or IR-5 parent). Lawful Permanent Residents
-                            (Green Card holders) cannot file an Immediate Relative petition.
+                            (IR-1 spouse, IR-2 child, or IR-5 parent) or for a brother or sister
+                            (F-4). Lawful Permanent Residents (Green Card holders) cannot file these
+                            petitions.
                           </p>
                           <p className="mt-1.5 text-[12px] leading-relaxed text-amber-800">
                             Green Card holders must file under Family Preference categories (such as{" "}
@@ -1310,12 +1140,13 @@ export default function SponsorshipCalculatorTool({
                       )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                       {[
                         { id: "spouse", label: "Spouse", sub: "IR-1 / CR-1" },
                         { id: "child", label: "Child", sub: "IR-2 / CR-2" },
                         { id: "parent", label: "Parent", sub: "IR-5" },
-                        { id: "other", label: "Other Relative", sub: "F-4 Sibling, other preference" },
+                        { id: "sibling", label: "Brother or Sister", sub: "F-4" },
+                        { id: "other", label: "Other Relative", sub: "Family Preference" },
                       ].map((item) => {
                         const isSelected = data.beneficiaryRelationship === item.id;
                         return (
@@ -1531,6 +1362,10 @@ export default function SponsorshipCalculatorTool({
                       >
                         Your Children
                       </label>
+                      <p className="-mt-1 mb-3 text-[12px] leading-relaxed text-slate-500">
+                        Unmarried children under 21, even if they do not live with you or you do
+                        not have custody.
+                      </p>
                       <div className="flex items-center gap-4">
                         <button
                           onClick={() =>
@@ -1570,6 +1405,10 @@ export default function SponsorshipCalculatorTool({
                       >
                         Other Tax Dependents
                       </label>
+                      <p className="-mt-1 mb-3 text-[12px] leading-relaxed text-slate-500">
+                        Anyone else you claimed as a dependent on your last federal tax return, for
+                        example a parent or an adult child. Do not count your children again here.
+                      </p>
                       <div className="flex items-center gap-4">
                         <button
                           onClick={() =>
@@ -1749,7 +1588,39 @@ export default function SponsorshipCalculatorTool({
                         </p>
                       </div>
                     </div>
-                    {/* Applicant's Spouse option removed for IR-1 category — the main applicant is the spouse. */}
+                    {/* The applicant's spouse is a separate intending immigrant only when the
+                        applicant is not themself the spouse (IR-1). For F-4 and other family
+                        preference cases the spouse immigrates on the same petition and counts. */}
+                    {data.beneficiaryRelationship !== "spouse" &&
+                      data.relationshipToApplicant?.toLowerCase() !== "spouse" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setData({ ...data, currentSponsoredSpouse: !data.currentSponsoredSpouse })
+                          }
+                          aria-pressed={data.currentSponsoredSpouse}
+                          className={`flex w-full items-center gap-4 rounded-xl border-2 p-4 text-left transition-all ${data.currentSponsoredSpouse ? "" : "border-slate-200 bg-white hover:bg-slate-50"}`}
+                          style={
+                            data.currentSponsoredSpouse
+                              ? {
+                                  backgroundColor: `${COLORS.primary}10`,
+                                  borderColor: `${COLORS.primary}30`,
+                                }
+                              : undefined
+                          }
+                        >
+                          <Heart
+                            className="h-6 w-6"
+                            style={{ color: data.currentSponsoredSpouse ? COLORS.primary : "#94a3b8" }}
+                          />
+                          <div className="text-left">
+                            <p className="font-semibold text-slate-900">Applicant&apos;s Spouse</p>
+                            <p className="text-xs text-slate-500">
+                              Immigrating with the applicant, or within 6 months.
+                            </p>
+                          </div>
+                        </button>
+                      )}
                     <div className="rounded-xl border-2 border-slate-200 bg-white p-4">
                       <p className="mb-2 font-semibold text-slate-900">Applicant's Children</p>
                       <div className="flex items-center gap-4">
@@ -1927,9 +1798,11 @@ export default function SponsorshipCalculatorTool({
                         {(result.requiredIncome ?? 0).toLocaleString()}
                       </div>
                       <p className="text-[13px] font-medium text-slate-600">
-                        {result.isEligible
-                          ? "Based on your income and household size, you qualify as the sole sponsor."
-                          : `You are $${(result.shortfall ?? 0).toLocaleString()} below the threshold.`}
+                        {result.petitionerQualifies
+                          ? "Based on your income and household size, you meet the requirement."
+                          : result.qualifiesVia === "joint_sponsor"
+                            ? `You are $${(result.shortfall ?? 0).toLocaleString()} below the threshold, but a joint sponsor meets the requirement on their own income.`
+                            : `You are $${(result.shortfall ?? 0).toLocaleString()} below the threshold.`}
                       </p>
                     </div>
 
@@ -2117,19 +1990,24 @@ export default function SponsorshipCalculatorTool({
                           </div>
                           <button
                             onClick={addJointSponsor}
+                            disabled={data.jointSponsors.length >= MAX_JOINT_SPONSORS}
                             style={{ backgroundColor: COLORS.joint }}
-                            className="rounded-lg p-1.5 px-4 text-xs font-bold text-white shadow-xs transition-all hover:opacity-90 active:scale-95"
+                            className="rounded-lg p-1.5 px-4 text-xs font-bold text-white shadow-xs transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             + Add
                           </button>
                         </div>
+                        <p className="px-4 pt-3 text-[12px] leading-relaxed text-slate-500">
+                          A joint sponsor must meet the requirement on their own income. It is not
+                          added to yours. At most two joint sponsors.
+                        </p>
                         <div className="space-y-3 p-4">
                           {data.jointSponsors.length === 0 ? (
                             <p className="py-2 text-center text-xs font-medium text-slate-400 italic">
                               No joint sponsors added
                             </p>
                           ) : (
-                            data.jointSponsors.map((s: any) => (
+                            data.jointSponsors.map((s: any, sIdx: number) => (
                               <div
                                 key={s.id}
                                 className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
@@ -2162,6 +2040,34 @@ export default function SponsorshipCalculatorTool({
                                     <Trash2 size={18} />
                                   </button>
                                 </div>
+                                <label className="mt-2 flex items-center justify-between gap-3 text-[12px] text-slate-600">
+                                  <span>People in their own household, including them</span>
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    value={s.ownHouseholdSize || 1}
+                                    onChange={(e) =>
+                                      updateJointSponsor(s.id, {
+                                        ownHouseholdSize: Math.max(1, parseInt(e.target.value) || 1),
+                                      })
+                                    }
+                                    className="w-20 rounded-lg border-2 border-slate-100 p-2 text-center text-sm font-bold text-slate-900"
+                                  />
+                                </label>
+                                {(() => {
+                                  const js = result?.jointSponsorResults?.[sIdx];
+                                  if (!js || js.income <= 0) return null;
+                                  return (
+                                    <p
+                                      className="mt-2 text-[12px] font-semibold"
+                                      style={{ color: js.qualifies ? COLORS.primary : COLORS.danger }}
+                                    >
+                                      {js.qualifies
+                                        ? `Qualifies alone (needs $${js.requiredIncome.toLocaleString()} for a household of ${js.householdSize})`
+                                        : `Needs $${js.requiredIncome.toLocaleString()} on their own for a household of ${js.householdSize}`}
+                                    </p>
+                                  );
+                                })()}
                               </div>
                             ))
                           )}
