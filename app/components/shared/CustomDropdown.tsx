@@ -206,7 +206,10 @@ export const CustomDropdown = ({
             )}
             <ChevronDown
               aria-hidden
-              className={cn("h-4 w-4 shrink-0 opacity-50 transition-transform", open && "rotate-180")}
+              className={cn(
+                "h-4 w-4 shrink-0 opacity-50 transition-transform",
+                open && "rotate-180"
+              )}
             />
           </button>
         </PopoverTrigger>
@@ -266,7 +269,9 @@ export const CustomDropdown = ({
                     onClick={() => pick(option)}
                     className={cn(
                       "w-full min-w-0 cursor-pointer rounded-md px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors select-none",
-                      (index === active || checked) && !option.disabled && "bg-[#EAF5F0] text-[#2E5450]",
+                      (index === active || checked) &&
+                        !option.disabled &&
+                        "bg-[#EAF5F0] text-[#2E5450]",
                       option.disabled &&
                         "cursor-not-allowed text-slate-500 opacity-60 hover:bg-amber-50/50 dark:hover:bg-amber-950/20"
                     )}

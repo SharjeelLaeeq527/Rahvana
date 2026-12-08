@@ -13,9 +13,13 @@ export class DocumentDatabaseStorage {
   constructor(private supabase: SupabaseClient) {}
 
   /**
-   * Gets all documents for a user, optionally filtered by journey ID
+   * Gets all documents for a user, optionally filtered by journey ID and/or applicant ID
    */
-  async getAllDocuments(userId: string, journeyId?: string): Promise<UploadedDocument[]> {
+  async getAllDocuments(
+    userId: string,
+    journeyId?: string,
+    applicantId?: string
+  ): Promise<UploadedDocument[]> {
     let query = this.supabase
       .from("documents")
       .select("*")
@@ -24,8 +28,24 @@ export class DocumentDatabaseStorage {
     if (journeyId) {
       query = query.eq("journey_id", journeyId);
     }
+    if (applicantId) {
+      query = query.eq("applicant_id", applicantId);
+    }
 
-    const { data, error } = await query.order("uploaded_at", { ascending: false });
+    let { data, error } = await query.order("uploaded_at", { ascending: false });
+
+    if (error && applicantId && error.message?.includes("applicant_id")) {
+      let fallbackQuery = this.supabase.from("documents").select("*").eq("user_id", userId);
+      if (journeyId) fallbackQuery = fallbackQuery.eq("journey_id", journeyId);
+      const retry = await fallbackQuery.order("uploaded_at", { ascending: false });
+      data = retry.data;
+      error = retry.error;
+      if (!error) {
+        return (data || [])
+          .map((row) => this.mapDatabaseToDocument(row))
+          .filter((doc) => doc.applicantId === applicantId);
+      }
+    }
 
     if (error) {
       console.error("Error fetching documents:", error);
@@ -37,7 +57,7 @@ export class DocumentDatabaseStorage {
 
   /**
    * Saves document metadata to database
-   * Handles case where compressed columns may not exist yet
+   * Handles case where optional compressed or applicant_id columns may not exist yet
    */
   async saveDocument(document: UploadedDocument): Promise<UploadedDocument> {
     const dbDocument = this.mapDocumentToDatabase(document);
@@ -49,23 +69,32 @@ export class DocumentDatabaseStorage {
       .select()
       .single();
 
-    // If error mentions unknown column, retry without compressed columns
-    if (error && error.message && error.message.includes("compressed")) {
-      console.warn("Compressed columns not in database, saving without them...");
-      const {
-        has_compressed_version: _hasCompressed,
-        compressed_filename: _compressedFilename,
-        compressed_file_size: _compressedFileSize,
-        compressed_storage_path: _compressedStoragePath,
-        ...basicDoc
-      } = dbDocument;
-      // Suppress unused variable warnings - these are intentionally destructured out
-      void _hasCompressed;
-      void _compressedFilename;
-      void _compressedFileSize;
-      void _compressedStoragePath;
+    // If error mentions unknown compressed or applicant_id column, strip missing fields and retry
+    if (
+      error &&
+      error.message &&
+      (error.message.includes("compressed") || error.message.includes("applicant_id"))
+    ) {
+      console.warn("Optional document columns missing in DB, retrying with compatible fields...");
+      const retryDoc: Record<string, unknown> = { ...dbDocument };
+      if (error.message.includes("compressed")) {
+        delete retryDoc.has_compressed_version;
+        delete retryDoc.compressed_filename;
+        delete retryDoc.compressed_file_size;
+        delete retryDoc.compressed_storage_path;
+      }
+      if (error.message.includes("applicant_id")) {
+        delete retryDoc.applicant_id;
+        // Preserve applicantId inside notes until migration 20261205_add_applicant_id_to_documents.sql is applied
+        if (document.applicantId) {
+          const cleanNotes = (document.notes || "").replace(/\n?\[applicantId:[^\]]+\]/g, "").trim();
+          retryDoc.notes = cleanNotes
+            ? `${cleanNotes}\n[applicantId:${document.applicantId}]`
+            : `[applicantId:${document.applicantId}]`;
+        }
+      }
 
-      const retryResult = await this.supabase.from("documents").upsert(basicDoc).select().single();
+      const retryResult = await this.supabase.from("documents").upsert(retryDoc).select().single();
 
       data = retryResult.data;
       error = retryResult.error;
@@ -124,12 +153,13 @@ export class DocumentDatabaseStorage {
    * Gets documents by definition ID
    */
   /**
-   * Gets documents by definition ID, optionally filtered by journey ID
+   * Gets documents by definition ID, optionally filtered by journey ID and applicant ID
    */
   async getDocumentsByDefId(
     documentDefId: string,
     userId: string,
-    journeyId?: string
+    journeyId?: string,
+    applicantId?: string
   ): Promise<UploadedDocument[]> {
     let query = this.supabase
       .from("documents")
@@ -140,8 +170,28 @@ export class DocumentDatabaseStorage {
     if (journeyId) {
       query = query.eq("journey_id", journeyId);
     }
+    if (applicantId) {
+      query = query.eq("applicant_id", applicantId);
+    }
 
-    const { data, error } = await query.order("version", { ascending: true });
+    let { data, error } = await query.order("version", { ascending: true });
+
+    if (error && applicantId && error.message?.includes("applicant_id")) {
+      let fallbackQuery = this.supabase
+        .from("documents")
+        .select("*")
+        .eq("user_id", userId)
+        .eq("document_def_id", documentDefId);
+      if (journeyId) fallbackQuery = fallbackQuery.eq("journey_id", journeyId);
+      const retry = await fallbackQuery.order("version", { ascending: true });
+      data = retry.data;
+      error = retry.error;
+      if (!error) {
+        return (data || [])
+          .map((row) => this.mapDatabaseToDocument(row))
+          .filter((doc) => doc.applicantId === applicantId);
+      }
+    }
 
     if (error) {
       console.error("Error fetching documents by def ID:", error);
@@ -369,6 +419,14 @@ export class DocumentDatabaseStorage {
    * Maps database row to UploadedDocument
    */
   private mapDatabaseToDocument(data: Record<string, unknown>): UploadedDocument {
+    const rawNotes = typeof data.notes === "string" ? data.notes : undefined;
+    const noteApplicantMatch = rawNotes?.match(/\[applicantId:([^\]]+)\]/);
+    const cleanedNotes = rawNotes
+      ? rawNotes.replace(/\n?\[applicantId:[^\]]+\]/g, "").trim() || undefined
+      : undefined;
+    const resolvedApplicantId =
+      (data.applicant_id as string | null | undefined) ?? noteApplicantMatch?.[1] ?? null;
+
     return {
       id: data.id as string,
       userId: data.user_id as string,
@@ -391,8 +449,9 @@ export class DocumentDatabaseStorage {
       isExpired: data.is_expired as boolean,
       isRead: data.is_read as boolean,
       status: data.status as UploadedDocument["status"],
-      notes: data.notes as string | undefined,
+      notes: cleanedNotes,
       journeyId: data.journey_id as string | null | undefined,
+      applicantId: resolvedApplicantId,
     };
   }
 
@@ -420,6 +479,7 @@ export class DocumentDatabaseStorage {
       status: document.status,
       notes: document.notes,
       journey_id: document.journeyId,
+      applicant_id: document.applicantId ?? null,
     };
 
     // Add compressed file info if available (columns may not exist in DB yet)

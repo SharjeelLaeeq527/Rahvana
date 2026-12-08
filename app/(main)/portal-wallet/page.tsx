@@ -362,13 +362,14 @@ const PortalWallet: React.FC = () => {
       });
     }
 
-    // 4. Sort deterministically: IR-1 first, then IR-5, then IR-2
+    // 4. Sort deterministically: IR-1 first, then IR-5, then IR-2, then F-4
     const ORDER: Record<string, number> = {
       "IR-1": 1,
       "CR-1": 1,
       "IR-5": 2,
       "IR-2": 3,
       "CR-2": 3,
+      "F-4": 4,
     };
     cases.sort((a, b) => {
       const orderA = ORDER[a.journey] ?? 10;

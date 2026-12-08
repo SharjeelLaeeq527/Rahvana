@@ -2096,6 +2096,7 @@ export default function ProfilePage() {
                           ...(IR2_ENABLED
                             ? [{ value: "IR-2", label: t("profile.fields.visaType.options.ir2") }]
                             : []),
+                          { value: "F-4", label: t("profile.fields.visaType.options.f4") },
                           { value: "F-1", label: t("profile.fields.visaType.options.f1") },
                           { value: "H-1B", label: t("profile.fields.visaType.options.h1b") },
                           { value: "B1/B2", label: t("profile.fields.visaType.options.b1b2") },

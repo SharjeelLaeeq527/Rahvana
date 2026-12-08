@@ -252,4 +252,274 @@ describe("F-4 per-applicant step progress and WaitDocs case strength", () => {
       }
     }
   });
+
+  it("warns in F4 step_2_5 checker when sponsorship householdSize undercounts accompanying derivatives", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_5;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+            {
+              id: "drv-child",
+              relation: "Child",
+              fullName: "Ali",
+              status: "active",
+              removed: false,
+            },
+          ],
+          sponsorshipResult: {
+            householdSize: 2,
+            isEligible: true,
+          },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => c.level === "warning" && /may omit accompanying F-4 family members/i.test(c.title))
+    ).toBe(true);
+  });
+
+  it("reminds F4 step_2_6 checker to file standard Form I-864 when derivatives accompany", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_6;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          selectedScenario: "pet-only",
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some(
+        (c) => /accompanying F-4 applicants/i.test(c.title) && /Form I-864EZ/i.test(c.hint || "")
+      )
+    ).toBe(true);
+  });
+
+  it("reminds F4 step_2_7 checker to cover all accompanying applicants when adding a joint sponsor or household member", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_7;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          jsCount: 1,
+          hhCount: 0,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+            {
+              id: "drv-child",
+              relation: "Child",
+              fullName: "Ali",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /Include all 3 accompanying F-4 applicants/i.test(c.title))
+    ).toBe(true);
+  });
+
+  it("gates F4 step_2_8 checker on per-applicant DS-260 and Civil Docs completion", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_8;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        completedSteps: new Set<string>(),
+        applicantProgressByStep: {
+          step_2_3: {
+            principal: { status: "done" },
+            "drv-spouse": { status: "todo" },
+          },
+          step_2_4: {
+            principal: { status: "done" },
+            "drv-spouse": { status: "done" },
+          },
+        },
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+          sponsorshipResult: { isEligible: false },
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some(
+        (c) =>
+          c.level === "warning" &&
+          /DS-260 not finished/i.test(c.title) &&
+          /Sara/.test(c.hint || "")
+      )
+    ).toBe(true);
+    expect(issues.some((c) => c.level === "critical")).toBe(true);
+    expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
+  });
+
+  it("reminds F4 step_2_9 checker to monitor per-applicant CEAC review messages", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_9;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          submissionSaved: true,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /all 2 accompanying applicants/i.test(c.title))
+    ).toBe(true);
+  });
+
+  it("prompts F4 step_2_10 checker to verify all accompanying applicants are Accepted before DQ and watch Final Action Date", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_10;
+    expect(checker).toBeDefined();
+
+    const preDq = checker!({
+      state: {
+        metadata: {
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+    expect(preDq.some((c) => /all 2 accompanying applicants/i.test(c.hint || ""))).toBe(true);
+
+    const postDq = checker!({
+      state: {
+        metadata: {
+          dqDate: "2026-12-01",
+          priorityDateCurrent: false,
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+    expect(postDq.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
+  });
+
+  it("reminds F4 step_2_11 checker about Chart A Final Action Date and passport validity for accompanying applicants", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_11;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          dqDate: "2026-12-01",
+          priorityDateCurrent: false,
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(issues.some((c) => /Final Action Date/i.test(c.title))).toBe(true);
+    expect(issues.some((c) => /all 2 accompanying applicants/i.test(c.title))).toBe(true);
+  });
+
+  it("reminds F4 step_2_12 checker to verify all accompanying applicants appear on the Interview Letter", () => {
+    const checker = F4_PROFILE.stepCheckers.step_2_12;
+    expect(checker).toBeDefined();
+
+    const issues = checker!({
+      state: {
+        metadata: {
+          interviewDate: "2027-01-15",
+          f4Derivatives: [
+            {
+              id: "drv-spouse",
+              relation: "Spouse",
+              fullName: "Sara",
+              status: "active",
+              removed: false,
+            },
+          ],
+        },
+      } as unknown as WizardState,
+      uploadedDocuments: [],
+      eligibilityAnswers: {},
+    });
+
+    expect(
+      issues.some((c) => /all 2 accompanying applicants are listed on the Interview Letter/i.test(c.title))
+    ).toBe(true);
+  });
 });

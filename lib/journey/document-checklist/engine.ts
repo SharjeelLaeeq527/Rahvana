@@ -167,6 +167,7 @@ export class DocumentChecklistEngine {
     const isIr1 = baseVisa === "IR-1";
     const isIr2 = baseVisa === "IR-2" || baseVisa === "CR-2";
     const isIr5 = baseVisa === "IR-5";
+    const isF4 = baseVisa === "F-4";
 
     // CEAC / NVC & Interview Documents
     const ceacDocuments: ChecklistDocumentDefinition[] = [
@@ -558,6 +559,106 @@ export class DocumentChecklistEngine {
         category: "ceac_required",
         tags: ["pet", "govt"],
       });
+    }
+
+    // Journey-specific documents for F-4
+    if (isF4) {
+      ceacDocuments.push(
+        // CEAC-required F-4 specific documents
+        {
+          document_key: "birth-cert-petitioner",
+          title: "U.S. Citizen Petitioner's Birth Certificate",
+          subtitle:
+            "Original or certified copy of the petitioner's birth certificate, showing both parents' names",
+          icon: "FileText",
+          is_required: true,
+          is_expirable: false,
+          source_steps: ["step_1_2", "step_2_4"],
+          category: "ceac_required",
+          tags: ["pet", "govt"],
+        },
+        {
+          document_key: "sibling-parents-marriage-cert",
+          title: "Siblings' Parents' Marriage Certificate",
+          subtitle:
+            "Marriage certificate (Nikah Nama / NADRA MRC) of the parents both siblings share, establishing full-sibling relationship",
+          icon: "Heart",
+          is_required: false,
+          is_expirable: false,
+          source_steps: ["step_1_2", "step_2_4"],
+          category: "ceac_required",
+          visible_when: { f4_sibling_relationship: "full_siblings" },
+          tags: ["bene", "pet", "govt"],
+        },
+        {
+          document_key: "sibling-father-marriage-certs",
+          title: "Father's Marriage Certificates to Each Sibling's Mother",
+          subtitle:
+            "Marriage certificates of the common father to the petitioner's mother and to the beneficiary's mother (paternal half-siblings)",
+          icon: "Heart",
+          is_required: false,
+          is_expirable: false,
+          source_steps: ["step_1_2", "step_2_4"],
+          category: "ceac_required",
+          visible_when: { f4_sibling_relationship: "paternal_half" },
+          tags: ["bene", "pet", "govt"],
+        },
+        {
+          document_key: "sibling-parent-prior-marriage-terminations",
+          title: "Prior Marriage Termination Certificates",
+          subtitle:
+            "Divorce decrees, annulments or death certificates ending any earlier marriage of a parent in the sibling relationship",
+          icon: "FileText",
+          is_required: false,
+          is_expirable: false,
+          source_steps: ["step_2_4", "step_3_6"],
+          category: "ceac_required",
+          visible_when: { f4_parent_prior_marriages: true },
+          tags: ["bene", "pet", "govt"],
+        },
+        {
+          document_key: "children-birth-certs",
+          title: "Derivative Children's Birth Certificates",
+          subtitle:
+            "Birth certificates for all dependent children under 21, with English translations if needed",
+          icon: "FileText",
+          is_required: false,
+          is_expirable: false,
+          source_steps: ["step_1_2", "step_2_4"],
+          category: "ceac_required",
+          visible_when: { f4_has_derivative_children: true },
+          tags: ["bene", "govt"],
+        },
+        {
+          document_key: "f4-beneficiary-marriage-cert",
+          title: "Principal Applicant's Marriage Certificate",
+          subtitle:
+            "Marriage certificate (Nikah Nama / NADRA MRC) of the sibling beneficiary and the derivative spouse",
+          icon: "Heart",
+          is_required: false,
+          is_expirable: false,
+          source_steps: ["step_1_2", "step_2_4"],
+          category: "ceac_required",
+          visible_when: { f4_derivative_spouse: true },
+          tags: ["bene", "govt"],
+        }
+      );
+
+      postAppointmentDocuments.push(
+        // Post-appointment F-4 specific documents
+        {
+          document_key: "sibling-adoption-decree",
+          title: "Adoption and Custody Records",
+          subtitle: "Final adoption decree and legal custody/residence evidence for adopted siblings",
+          icon: "FileText",
+          is_required: false,
+          is_expirable: false,
+          source_steps: [],
+          category: "post_appointment",
+          visible_when: { f4_sibling_relationship: "adopted" },
+          tags: ["bene"],
+        }
+      );
     }
 
     return [...ceacDocuments, ...postAppointmentDocuments];

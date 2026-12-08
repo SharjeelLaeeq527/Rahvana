@@ -27,6 +27,7 @@ import { useAuth } from "@/app/context/AuthContext";
 import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
 import type { JourneyApplicant } from "@/types/applicant";
 import {
+  deriveDerivativeCaseFlags,
   type DerivativeCaseFlags,
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
@@ -153,11 +154,6 @@ interface CandidateContextType {
    * Otherwise returns candidate's assigned tier or user's account tier.
    */
   activeCandidateTier: CandidateTier;
-
-  /**
-   * Principal + derivative applicants for the active candidate (used by F-4 per-applicant steps).
-   */
-  activeApplicants: JourneyApplicant[];
 
   /**
    * Persists F-4 derivatives for a candidate through the server-owned route.
@@ -586,10 +582,20 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       applyServerRoster(roster, activeCandidateId);
       const savedCandidate = roster.find((c) => c.id === candidateId);
 
+      const savedDerivatives = savedCandidate?.derivatives || [];
+      const fallbackFlags = deriveDerivativeCaseFlags(
+        savedDerivatives,
+        new Date(),
+        savedCandidate?.dateOfBirth
+      );
+
       return {
-        flags: data.flags as DerivativeCaseFlags,
+        flags:
+          data.flags && typeof data.flags === "object"
+            ? (data.flags as DerivativeCaseFlags)
+            : fallbackFlags,
         warnings: Array.isArray(data.warnings) ? (data.warnings as string[]) : [],
-        derivatives: savedCandidate?.derivatives || [],
+        derivatives: savedDerivatives,
       };
     },
     [user?.id, applyServerRoster, activeCandidateId, showToast]
@@ -661,7 +667,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     }),
     [
@@ -678,7 +683,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     ]
   );

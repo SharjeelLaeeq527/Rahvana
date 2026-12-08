@@ -6,6 +6,11 @@ import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
 import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 
 interface DqRecordingToolProps {
+  tool?: {
+    subtitle?: string;
+    note?: string;
+    disclaimer?: string;
+  };
   dqState: {
     dqSaved: boolean;
     setDqSaved: (value: boolean) => void;
@@ -29,15 +34,15 @@ const DQ_CATEGORY_OPTIONS = [
     value: "IR-1",
     label: "IR-1",
   },
-  // IR-2 is hidden on production (see lib/feature-flags) until it launches.
-  ...(IR2_ENABLED
-    ? [
-        {
+  {
+          value: "F-4",
+          label: "F-4",
+        },
+  
+  {
           value: "IR-2",
           label: "IR-2",
         },
-      ]
-    : []),
   // IR-5 is hidden on production (see lib/feature-flags) until it launches.
   ...(IR5_ENABLED
     ? [
@@ -47,26 +52,30 @@ const DQ_CATEGORY_OPTIONS = [
         },
       ]
     : []),
-  {
-    value: "IR-2",
-    label: "IR-2",
-  },
 ];
 
-export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ dqState, actions, guard }) => {
+function normalizeCategory(category?: string | null): string {
+  if (!category) return "";
+  const compact = category.trim().toUpperCase().replace(/\s+/g, "");
+  if (compact === "F4" || compact === "F-4") return "F-4";
+  return category.trim();
+}
+
+export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ tool, dqState, actions, guard }) => {
   const { dqSaved, setDqSaved, dqDate, setDqDate, dqCategory, setDqCategory, dqCountry } = dqState;
   const { journeyCategory } = useJourneyEnvironment();
 
   const [isSaving, setIsSaving] = React.useState(false);
 
-  // Automatically default to the current journey's visa category (e.g. "IR-2", "IR-5", "IR-1")
-  const effectiveCategory = dqCategory || journeyCategory || "IR-1";
+  // Automatically default to the current journey's visa category (e.g. "F-4", "IR-2", "IR-5", "IR-1")
+  const normalizedJourneyCategory = normalizeCategory(journeyCategory);
+  const effectiveCategory = normalizeCategory(dqCategory) || normalizedJourneyCategory || "IR-1";
 
   React.useEffect(() => {
-    if (!dqCategory && journeyCategory) {
-      setDqCategory(journeyCategory);
+    if (!dqCategory && normalizedJourneyCategory) {
+      setDqCategory(normalizedJourneyCategory);
     }
-  }, [dqCategory, journeyCategory, setDqCategory]);
+  }, [dqCategory, normalizedJourneyCategory, setDqCategory]);
 
   const handleSave = async () => {
     if (guard && !guard()) return;
@@ -117,9 +126,17 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ dqState, actio
         </div>
 
         <div className="text-[13px] leading-[1.55] text-white/55">
-          This is a significant milestone. Your case is now documentarily complete.
+          {tool?.subtitle ||
+            "This is a significant milestone. Your case is now documentarily complete."}
         </div>
       </div>
+
+      {(tool?.note || effectiveCategory === "F-4") && (
+        <div className="mb-[14px] rounded-[12px] border border-[#f0d98a] bg-[#fef8e8] p-3.5 text-[12.5px] leading-[1.55] text-[#8a6200]">
+          {tool?.note ||
+            "For F-4 cases, verify that every active accompanying applicant shows Accepted/DQ status in CEAC. Interview scheduling still requires your F-4 Final Action Date (Chart A) to be current."}
+        </div>
+      )}
 
       {!dqSaved ? (
         <div className="mb-[14px] rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-[22px_24px]">
