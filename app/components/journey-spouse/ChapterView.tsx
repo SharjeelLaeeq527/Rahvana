@@ -66,7 +66,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const chSolidBg = isChapter3
     ? "bg-primary"
     : isChapter2
-      ? "bg-[var(--rv-ch2)] dark:bg-purple-600"
+      ? "bg-[var(--rv-ch2)] dark:bg-purple-800"
       : "bg-[var(--rv-ch1)]";
   const chBarBefore = isChapter3
     ? 'before:bg-primary before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
@@ -78,6 +78,11 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
     : isChapter2
       ? "border-[var(--rv-ch2-accent)]"
       : "border-[var(--rv-ch1-accent)]";
+  const chTitleText = isChapter3
+    ? "text-primary"
+    : isChapter2
+      ? "text-[var(--rv-ch2-accent)]"
+      : "text-[var(--rv-ch1-accent)]";
   const chRing = isChapter3
     ? "ring-primary/15"
     : isChapter2
@@ -88,6 +93,11 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
     : isChapter2
       ? "border-[var(--rv-ch2-chip-border)] bg-[var(--rv-ch2-chip-bg)] text-[var(--rv-ch2-chip-text)]"
       : "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]";
+  const chSoftBorder = isChapter3
+    ? "border-primary/25"
+    : isChapter2
+      ? "border-[var(--rv-ch2-chip-border)]"
+      : "border-[var(--rv-ch1-chip-border)]";
 
   // Determine if a step is selected (for substep background)
   const isChapter1Step =
@@ -158,11 +168,9 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
         >
           <div
             className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-[13px] py-[4px] text-[11px] font-bold tracking-[0.07em] uppercase ${
-              isDone
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                : isInProgress
-                  ? chBadgeCls
-                  : "border-border bg-muted text-muted-foreground"
+              isDone || isInProgress
+                ? chBadgeCls
+                : "border-border bg-muted text-muted-foreground"
             }`}
           >
             {isDone ? "✓ Completed" : isInProgress ? "In Progress" : "Not Started"}
@@ -294,7 +302,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                 <div
                   className={`absolute top-0.5 -left-[37px] z-10 flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-extrabold shadow-xs transition-all ${
                     isCompleted
-                      ? "bg-emerald-600 text-white"
+                      ? `${chapterBg} text-white`
                       : isCurrent
                         ? `${chapterBg} scale-105 text-white ring-4 ${chRing}`
                         : isStepLocked
@@ -340,7 +348,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     {isCompleted && (
                       <div className="mt-1.5 flex items-center">
                         <span
-                          className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-bold"
+                          className={`inline-flex items-center gap-1 rounded-md border ${chBadgeCls} px-2 py-0.5 text-[10px] font-bold`}
                         >
                           Completed
                         </span>
@@ -394,6 +402,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             let borderColor = "border-border";
             let bgColor = "bg-card";
             let textColor = "text-foreground";
+            let descColor = "text-muted-foreground";
             let iconBg = "bg-muted";
             let iconBorder = "border-border";
             let iconText = "text-muted-foreground";
@@ -402,30 +411,34 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
               borderColor = "border-border";
               bgColor = "bg-muted/30";
               textColor = "text-muted-foreground/60";
+              descColor = "text-muted-foreground/60";
               iconBg = "bg-muted";
               iconBorder = "border-border";
               iconText = "text-muted-foreground/40";
             } else if (isCompleted) {
-              borderColor = "border-emerald-500/30";
-              bgColor = "bg-emerald-500/5";
-              textColor = "text-foreground";
-              iconBg = "bg-emerald-600";
-              iconBorder = "border-emerald-600";
+              borderColor = chBorder;
+              bgColor = chSolidBg;
+              textColor = "text-white";
+              descColor = "text-white/80";
+              iconBg = "bg-zinc-50/20";
+              iconBorder = "border-zinc-50/50";
               iconText = "text-white";
             } else if (isCurrent) {
               borderColor = chBorder;
               bgColor = `bg-card shadow-md ring-2 ${chRing}`;
-              textColor = "text-foreground";
-              iconBg = chSolidBg;
+              textColor = chTitleText;
+              descColor = "text-muted-foreground";
+              iconBg = "bg-card border-2";
               iconBorder = chBorder;
-              iconText = "text-white";
+              iconText = chTitleText;
             } else {
-              borderColor = "border-border";
-              bgColor = "bg-card hover:border-border/80 hover:bg-muted/20";
-              textColor = "text-foreground";
-              iconBg = "bg-muted";
-              iconBorder = "border-border";
-              iconText = "text-muted-foreground";
+              borderColor = chSoftBorder;
+              bgColor = "bg-card hover:bg-muted/20";
+              textColor = chTitleText;
+              descColor = "text-muted-foreground";
+              iconBg = "bg-card border-2";
+              iconBorder = chSoftBorder;
+              iconText = chTitleText;
             }
 
             return (
@@ -457,9 +470,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   <div className={`text-[14px] leading-[1.3] font-semibold ${textColor}`}>
                     {step.step_name || (step as any).name}
                   </div>
-                  <div
-                    className={`mt-0.25 text-[11.5px] font-semibold ${isStepLocked ? "text-muted-foreground/60" : "text-muted-foreground"}`}
-                  >
+                  <div className={`mt-0.25 text-[11.5px] font-semibold ${descColor}`}>
                     {step.step_short_description || ""}
                   </div>
                 </div>
@@ -478,7 +489,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   </div>
                 ) : (
                   <ChevronRight
-                    className="shrink-0 text-muted-foreground/40"
+                    className={`shrink-0 ${isCompleted ? "text-white/70" : "text-muted-foreground/40"}`}
                     size={14}
                     strokeWidth={3}
                   />
