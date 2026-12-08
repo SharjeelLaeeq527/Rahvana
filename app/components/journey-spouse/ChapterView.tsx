@@ -63,6 +63,32 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const isChapter2 = chapterIdx === 1;
   const isChapter3 = chapterIdx === 2;
 
+  const chSolidBg = isChapter3
+    ? "bg-primary"
+    : isChapter2
+      ? "bg-[var(--rv-ch2)] dark:bg-purple-600"
+      : "bg-[var(--rv-ch1)]";
+  const chBarBefore = isChapter3
+    ? 'before:bg-primary before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
+    : isChapter2
+      ? 'before:bg-[var(--rv-ch2-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
+      : 'before:bg-[var(--rv-ch1-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full';
+  const chBorder = isChapter3
+    ? "border-primary"
+    : isChapter2
+      ? "border-[var(--rv-ch2-accent)]"
+      : "border-[var(--rv-ch1-accent)]";
+  const chRing = isChapter3
+    ? "ring-primary/15"
+    : isChapter2
+      ? "ring-purple-500/15"
+      : "ring-indigo-500/15";
+  const chBadgeCls = isChapter3
+    ? "border-primary/30 bg-primary/10 text-primary"
+    : isChapter2
+      ? "border-[var(--rv-ch2-chip-border)] bg-[var(--rv-ch2-chip-bg)] text-[var(--rv-ch2-chip-text)]"
+      : "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]";
+
   // Determine if a step is selected (for substep background)
   const isChapter1Step =
     isChapter1 && typeof state.currentStep === "number" && state.currentStep >= 0;
@@ -135,7 +161,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
               isDone
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : isInProgress
-                  ? "border-primary/30 bg-primary/10 text-primary"
+                  ? chBadgeCls
                   : "border-border bg-muted text-muted-foreground"
             }`}
           >
@@ -151,7 +177,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
           <div className="flex items-center gap-2.5">
             <div className="h-[7px] flex-1 overflow-hidden rounded-[13px] bg-muted">
               <div
-                className="h-full rounded-[13px] bg-primary transition-all duration-500"
+                className={`h-full rounded-[13px] ${chSolidBg} transition-all duration-500`}
                 style={{
                   width: `${prog.pct}%`,
                 }}
@@ -248,26 +274,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             const accessTierLabel =
               accessTier === "basic" ? "Basic" : accessTier === "premium" ? "Premium" : "Executive";
 
-            const chapterBg = isChapter3
-              ? "bg-primary"
-              : isChapter2
-                ? "bg-purple-600"
-                : "bg-indigo-600";
-            const chapterText = isChapter3
-              ? "text-primary"
-              : isChapter2
-                ? "text-purple-600 dark:text-purple-400"
-                : "text-indigo-600 dark:text-indigo-400";
-            const chapterBorder = isChapter3
-              ? "border-primary"
-              : isChapter2
-                ? "border-purple-500/40"
-                : "border-indigo-500/40";
-            const chapterSoftBg = isChapter3
-              ? "bg-primary/10 text-primary border-primary/20"
-              : isChapter2
-                ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
-                : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20";
+            const chapterBg = chSolidBg;
+            const chapterBorder = chBorder;
 
             return (
               <div
@@ -288,7 +296,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     isCompleted
                       ? "bg-emerald-600 text-white"
                       : isCurrent
-                        ? `${chapterBg} scale-105 text-white ring-4 ring-primary/20`
+                        ? `${chapterBg} scale-105 text-white ring-4 ${chRing}`
                         : isStepLocked
                           ? "border border-border bg-muted text-muted-foreground/60"
                           : "border-2 border-border bg-card text-muted-foreground"
@@ -405,12 +413,12 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
               iconBorder = "border-emerald-600";
               iconText = "text-white";
             } else if (isCurrent) {
-              borderColor = "border-primary";
-              bgColor = "bg-card shadow-md ring-2 ring-primary/10";
+              borderColor = chBorder;
+              bgColor = `bg-card shadow-md ring-2 ${chRing}`;
               textColor = "text-foreground";
-              iconBg = "bg-primary";
-              iconBorder = "border-primary";
-              iconText = "text-primary-foreground";
+              iconBg = chSolidBg;
+              iconBorder = chBorder;
+              iconText = "text-white";
             } else {
               borderColor = "border-border";
               bgColor = "bg-card hover:border-border/80 hover:bg-muted/20";
@@ -434,9 +442,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   onSelectStep(chapterIdx, fullStepIdx);
                 }}
                 className={`group animate-in fade-in slide-in-from-right-2 flex cursor-pointer items-center gap-5 rounded-[13px] border px-5 py-3.5 transition-all duration-300 ${borderColor} ${bgColor} relative shadow-sm hover:shadow-md active:scale-[0.98] ${
-                  !isStepLocked && isCurrent
-                    ? 'before:bg-primary before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
-                    : ""
+                  !isStepLocked && isCurrent ? chBarBefore : ""
                 }`}
                 style={{ animationDelay: `${idx * 40}ms` }}
               >

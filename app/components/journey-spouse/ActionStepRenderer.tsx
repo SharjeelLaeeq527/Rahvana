@@ -1710,7 +1710,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       marginTop: "10px",
                       fontSize: "12.5px",
                       fontWeight: 600,
-                      color: "var(--rv-ch1-dark)",
+                      color: "var(--rv-ch1-accent)",
                       cursor: "pointer",
                       display: "flex",
                       alignItems: "center",
