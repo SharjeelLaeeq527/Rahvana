@@ -84,6 +84,7 @@ interface PoliceVerificationRequest {
   utility_bill_url?: string;
   police_letter_url?: string;
   judgment_copy_url?: string;
+  applicant_id?: string; // F-4: identifies which applicant submitted this request
 }
 
 type VerificationStatus = "pending" | "in_progress" | "completed" | "cancelled";
@@ -396,6 +397,7 @@ export default function PoliceVerificationTable() {
                     <TableHead>User Name</TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Request ID</TableHead>
+                    <TableHead>Applicant ID</TableHead> {/* F-4: Show which applicant */}
                     <TableHead>Submitted Date</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Actions</TableHead>
@@ -404,7 +406,7 @@ export default function PoliceVerificationTable() {
                 <TableBody>
                   {currentRequests.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center py-8 text-gray-500">
+                      <TableCell colSpan={7} className="text-center py-8 text-gray-500">
                         No records found.
                       </TableCell>
                     </TableRow>
@@ -414,6 +416,15 @@ export default function PoliceVerificationTable() {
                         <TableCell className="font-medium">{pv.full_name}</TableCell>
                         <TableCell>{pv.email}</TableCell>
                         <TableCell className="font-mono text-sm">{pv.request_id}</TableCell>
+                        <TableCell className="text-xs text-gray-600">
+                          {pv.applicant_id ? (
+                            <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded font-mono">
+                              {pv.applicant_id}
+                            </span>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
+                        </TableCell>
                         <TableCell>{formatDate(pv.created_at)}</TableCell>
                         <TableCell>
                           <Badge
