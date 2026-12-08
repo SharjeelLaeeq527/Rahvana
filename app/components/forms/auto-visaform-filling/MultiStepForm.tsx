@@ -2341,6 +2341,9 @@ export function MultiStepForm({
                           progressiveSubQuestionIndices={progressiveSubQuestionIndices}
                           formCode={formCode}
                           activeCandidate={activeCandidate}
+                          // The journey's own category decides which relationship the I-130 card offers
+                          // (F-4: only Brother or Sister). The candidate's category can be stale.
+                          journeyCategory={isJourney ? journeyContext?.journeyCategory ?? null : null}
                         />
 
                         {/* Navigation Buttons */}
