@@ -234,9 +234,11 @@ html {
 }
 /* Chapter 1 Step Background Utility */
 
-@custom-variant dark (&:is(.dark *));
+/* dark: applies inside .dark, except inside a .theme-light island (e.g. the PDF editor). */
+@custom-variant dark (&:is(.dark *):not(:where(.theme-light, .theme-light *)));
 
-:root {
+:root,
+.theme-light {
   /* --background: oklch(1 0 0); */
   --background: #f8fafc;
   --foreground: oklch(0.145 0 0);
@@ -502,7 +504,8 @@ html {
   }
 }
 
-:root {
+:root,
+.theme-light {
   color-scheme: light;
 }
 
@@ -606,7 +609,8 @@ html {
      Use it instead of var(--tool-accent-dark) for text.
    - --tool-accent-dark stays as is in dark: it is a button / band background with white text.
    - --tool-accent-tint becomes a dark wash in dark (!important beats the inline value). */
-:root {
+:root,
+.theme-light {
   --tool-paper: #f6f4ef;
   --tool-card: #ffffff;
   --tool-card-sunken: #fafaf8;

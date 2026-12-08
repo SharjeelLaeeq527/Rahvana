@@ -70,10 +70,10 @@ interface CombinedIntakeFormProps extends ToolModeProps {
 // ── Step 1 form styling: one height and border for every control ──
 // Input builds its classes with a template string (no class merging), so overrides use "!".
 const INPUT_BASE =
-  "h-11! rounded-lg! border-slate-200! bg-white! text-sm! shadow-none focus:ring-primary/20!";
+  "h-11! rounded-lg! border-line! bg-surface-raised! text-sm! shadow-none focus:ring-primary/20!";
 const INPUT_CLASS = `${INPUT_BASE} px-3!`;
 const DROPDOWN_TRIGGER =
-  "h-11 min-h-11 rounded-lg border-slate-200 bg-white text-sm font-normal text-slate-900 shadow-none hover:border-slate-300";
+  "h-11 min-h-11 rounded-lg border-line bg-surface-raised text-sm font-normal text-strong shadow-none hover:border-line-strong";
 
 /** One labelled group of fields: title and helper on the left, fields on the right (stacks on mobile). */
 function CaseSection({
@@ -88,8 +88,8 @@ function CaseSection({
   return (
     <section className="grid gap-x-10 gap-y-4 py-6 md:grid-cols-[200px_minmax(0,1fr)]">
       <div>
-        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-        <p className="mt-1 text-[13px] leading-relaxed text-slate-500">{description}</p>
+        <h3 className="text-sm font-semibold text-strong">{title}</h3>
+        <p className="mt-1 text-[13px] leading-relaxed text-subtle">{description}</p>
       </div>
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">{children}</div>
     </section>
@@ -1492,26 +1492,26 @@ export default function CombinedIntakeForm({
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
                     active
-                      ? "bg-primary text-white"
+                      ? "bg-primary text-primary-foreground"
                       : done
                         ? "bg-primary/15 text-primary"
-                        : "bg-slate-100 text-slate-500"
+                        : "bg-surface-sunken text-subtle"
                   }`}
                 >
                   {done ? <Check className="h-3.5 w-3.5" /> : step.id}
                 </span>
                 <span
-                  className={`text-sm ${active ? "font-semibold text-slate-900" : "hidden text-slate-500 lg:inline"}`}
+                  className={`text-sm ${active ? "font-semibold text-strong" : "hidden text-subtle lg:inline"}`}
                 >
                   {step.label}
                 </span>
               </span>
-              {idx < STEPS.length - 1 && <span className="h-px w-5 bg-slate-200 sm:w-8" />}
+              {idx < STEPS.length - 1 && <span className="h-px w-5 bg-line sm:w-8" />}
             </li>
           );
         })}
       </ol>
-      <span className="shrink-0 text-xs text-slate-500">
+      <span className="shrink-0 text-xs text-subtle">
         Step {currentStep} of {STEPS.length}
       </span>
     </div>
@@ -1525,9 +1525,9 @@ export default function CombinedIntakeForm({
             <div
               className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-all duration-300 sm:h-10 sm:w-10 sm:text-sm ${
                 currentStep === step.id
-                  ? "bg-primary ring-primary/20 scale-110 text-white shadow-md ring-4"
+                  ? "bg-primary ring-primary/20 scale-110 text-primary-foreground shadow-md ring-4"
                   : currentStep > step.id
-                    ? "bg-teal-600 text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground"
               }`}
             >
@@ -1560,7 +1560,7 @@ export default function CombinedIntakeForm({
           {idx < STEPS.length - 1 && (
             <div
               className={`mx-1 mb-5 h-0.5 flex-1 rounded transition-colors duration-300 sm:mx-2 ${
-                currentStep > step.id ? "bg-teal-600/50" : "bg-border"
+                currentStep > step.id ? "bg-primary/50" : "bg-border"
               }`}
             />
           )}
@@ -1642,36 +1642,36 @@ export default function CombinedIntakeForm({
       switch (provider) {
         case "Beneficiary":
           return (
-            <span className="inline-flex items-center rounded border border-indigo-200 bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+            <span className="inline-flex items-center rounded border border-indigo-200 dark:border-indigo-800 bg-indigo-100 dark:bg-indigo-950/40 px-2 py-0.5 text-xs font-medium text-indigo-800 dark:text-indigo-300">
               Beneficiary
             </span>
           );
         case "Petitioner":
           return (
-            <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+            <span className="inline-flex items-center rounded border border-success/20 bg-success-soft px-2 py-0.5 text-xs font-medium text-success">
               Petitioner
             </span>
           );
         case "Petitioner & Beneficiary":
           return (
             <div className="flex flex-col items-start gap-1">
-              <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+              <span className="inline-flex items-center rounded border border-success/20 bg-success-soft px-2 py-0.5 text-xs font-medium text-success">
                 Petitioner
               </span>
-              <span className="inline-flex items-center rounded border border-indigo-200 bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+              <span className="inline-flex items-center rounded border border-indigo-200 dark:border-indigo-800 bg-indigo-100 dark:bg-indigo-950/40 px-2 py-0.5 text-xs font-medium text-indigo-800 dark:text-indigo-300">
                 Beneficiary
               </span>
             </div>
           );
         case "Household Member":
           return (
-            <span className="inline-flex items-center rounded border border-purple-200 bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800">
+            <span className="inline-flex items-center rounded border border-purple-200 dark:border-purple-800 bg-purple-100 dark:bg-purple-950/40 px-2 py-0.5 text-xs font-medium text-purple-800 dark:text-purple-300">
               Household Member
             </span>
           );
         case "Joint Sponsor":
           return (
-            <span className="inline-flex items-center rounded border border-amber-200 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+            <span className="inline-flex items-center rounded border border-warning/25 bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">
               Joint Sponsor
             </span>
           );
@@ -1683,7 +1683,7 @@ export default function CombinedIntakeForm({
     return (
       <div className="space-y-6">
         <div className="border-b pb-4 text-center">
-          <div className="mb-2 inline-block rounded-full bg-teal-100 p-1 px-3 text-xs font-bold tracking-wide text-teal-800 uppercase">
+          <div className="mb-2 inline-block rounded-full bg-teal-100 dark:bg-brand-soft p-1 px-3 text-xs font-bold tracking-wide text-brand-text uppercase">
             Almost there!
           </div>
           <h2 className="text-foreground text-2xl font-bold">Review & Generate</h2>
@@ -1744,19 +1744,19 @@ export default function CombinedIntakeForm({
             ) : (
               <div className="space-y-4">
                 <div className="bg-muted/20 border-border flex flex-wrap items-center gap-2 rounded-lg border p-3 text-sm">
-                  <span className="flex items-center gap-1 font-semibold text-slate-700">
-                    <Info className="h-4 w-4 text-slate-500" /> Legend:
+                  <span className="flex items-center gap-1 font-semibold text-default">
+                    <Info className="h-4 w-4 text-subtle" /> Legend:
                   </span>
-                  <span className="inline-flex items-center rounded border border-indigo-200 bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800">
+                  <span className="inline-flex items-center rounded border border-indigo-200 dark:border-indigo-800 bg-indigo-100 dark:bg-indigo-950/40 px-2 py-0.5 text-xs font-medium text-indigo-800 dark:text-indigo-300">
                     Beneficiary
                   </span>
-                  <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+                  <span className="inline-flex items-center rounded border border-success/20 bg-success-soft px-2 py-0.5 text-xs font-medium text-success">
                     Petitioner
                   </span>
-                  <span className="inline-flex items-center rounded border border-amber-200 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                  <span className="inline-flex items-center rounded border border-warning/25 bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">
                     Joint Sponsor
                   </span>
-                  <span className="inline-flex items-center rounded border border-purple-200 bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800">
+                  <span className="inline-flex items-center rounded border border-purple-200 dark:border-purple-800 bg-purple-100 dark:bg-purple-950/40 px-2 py-0.5 text-xs font-medium text-purple-800 dark:text-purple-300">
                     Household Member
                   </span>
                 </div>
@@ -1802,7 +1802,7 @@ export default function CombinedIntakeForm({
           {smartModeEnabled && smartClassification && smartClassification.length > 0 && (
             <section className="space-y-4">
               <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs text-emerald-700">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-success-soft text-xs text-success">
                   S
                 </span>
                 Smart Insights
@@ -1810,13 +1810,13 @@ export default function CombinedIntakeForm({
               {smartClassification.map((classification, cIdx) => (
                 <div
                   key={cIdx}
-                  className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-4"
+                  className="rounded-lg border border-success/20 bg-success-soft/60 p-4"
                 >
-                  <p className="text-sm text-emerald-900">
+                  <p className="text-sm text-success">
                     <span className="font-semibold">Scenario:</span> {classification.description}
                   </p>
 
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-emerald-900">
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-success">
                     {classification.nextSteps.map((step: string, idx: number) => (
                       <li key={`${idx}-${step}`}>{step}</li>
                     ))}
@@ -1833,7 +1833,7 @@ export default function CombinedIntakeForm({
           </Button>
           <Button
             onClick={handleGenerate}
-            className="ml-auto bg-teal-600 shadow-lg shadow-teal-900/10 hover:bg-teal-700"
+            className="ml-auto bg-primary shadow-lg shadow-teal-900/10 hover:bg-brand-hover"
             disabled={selectedCount === 0 && !selected221gItems.admin_processing}
           >
             Generate Action Plan & Documents
@@ -2303,39 +2303,39 @@ footer.querySelector(".footer-page").textContent = String(p);
         // ── Custom Diagrams
         // if (line === "%%DIAGRAM_PROCESS%%") {
         //   nodes.push(
-        //     <div key={i} className="my-8 py-6 px-4 bg-slate-50 border border-slate-200 rounded-xl">
-        //       <h4 className="text-center font-bold text-slate-800 mb-6">Visa Processing Timeline</h4>
+        //     <div key={i} className="my-8 py-6 px-4 bg-surface border border-line rounded-xl">
+        //       <h4 className="text-center font-bold text-strong mb-6">Visa Processing Timeline</h4>
         //       <div className="flex flex-col md:flex-row items-center justify-between text-sm relative z-0">
-        //         <div className="hidden md:block absolute top-1/2 left-8 right-8 h-0.5 bg-teal-200 -z-10 -translate-y-1/2"></div>
+        //         <div className="hidden md:block absolute top-1/2 left-8 right-8 h-0.5 bg-teal-200 dark:bg-brand/25 -z-10 -translate-y-1/2"></div>
 
-        //         <div className="flex flex-col items-center bg-slate-50 z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
-        //           <div className="w-10 h-10 rounded-full bg-teal-100 border-2 border-teal-500 text-teal-700 flex items-center justify-center font-bold mb-3 shadow-sm">1</div>
-        //           <span className="text-slate-800 font-semibold text-center leading-tight">Submit<br/>Documents</span>
-        //           <span className="text-xs text-slate-500 mt-1">Via Courier</span>
+        //         <div className="flex flex-col items-center bg-surface z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
+        //           <div className="w-10 h-10 rounded-full bg-teal-100 dark:bg-brand-soft border-2 border-teal-500 dark:border-brand text-brand-text flex items-center justify-center font-bold mb-3 shadow-sm">1</div>
+        //           <span className="text-strong font-semibold text-center leading-tight">Submit<br/>Documents</span>
+        //           <span className="text-xs text-subtle mt-1">Via Courier</span>
         //         </div>
 
-        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 mb-6"></div>
+        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 dark:bg-brand/25 mb-6"></div>
 
-        //         <div className="flex flex-col items-center bg-slate-50 z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
-        //           <div className="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-500 text-amber-700 flex items-center justify-center font-bold mb-3 shadow-sm">2</div>
-        //           <span className="text-slate-800 font-semibold text-center leading-tight">Under<br/>Review</span>
-        //           <span className="text-xs text-slate-500 mt-1">CEAC: Refused / AP</span>
+        //         <div className="flex flex-col items-center bg-surface z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
+        //           <div className="w-10 h-10 rounded-full bg-warning-soft border-2 border-warning text-warning flex items-center justify-center font-bold mb-3 shadow-sm">2</div>
+        //           <span className="text-strong font-semibold text-center leading-tight">Under<br/>Review</span>
+        //           <span className="text-xs text-subtle mt-1">CEAC: Refused / AP</span>
         //         </div>
 
-        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 mb-6"></div>
+        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 dark:bg-brand/25 mb-6"></div>
 
-        //         <div className="flex flex-col items-center bg-slate-50 z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
-        //           <div className="w-10 h-10 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-700 flex items-center justify-center font-bold mb-3 shadow-sm">3</div>
-        //           <span className="text-slate-800 font-semibold text-center leading-tight">Visa<br/>Approved</span>
-        //           <span className="text-xs text-slate-500 mt-1">CEAC: Issued</span>
+        //         <div className="flex flex-col items-center bg-surface z-10 px-2 w-full md:w-1/4 mb-6 md:mb-0">
+        //           <div className="w-10 h-10 rounded-full bg-success-soft border-2 border-success text-success flex items-center justify-center font-bold mb-3 shadow-sm">3</div>
+        //           <span className="text-strong font-semibold text-center leading-tight">Visa<br/>Approved</span>
+        //           <span className="text-xs text-subtle mt-1">CEAC: Issued</span>
         //         </div>
 
-        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 mb-6"></div>
+        //         <div className="md:hidden w-0.5 h-6 bg-teal-200 dark:bg-brand/25 mb-6"></div>
 
-        //         <div className="flex flex-col items-center bg-slate-50 z-10 px-2 w-full md:w-1/4">
-        //           <div className="w-10 h-10 rounded-full bg-blue-100 border-2 border-blue-500 text-blue-700 flex items-center justify-center font-bold mb-3 shadow-sm">4</div>
-        //           <span className="text-slate-800 font-semibold text-center leading-tight">Passport<br/>Returned</span>
-        //           <span className="text-xs text-slate-500 mt-1">Pickup/Delivery</span>
+        //         <div className="flex flex-col items-center bg-surface z-10 px-2 w-full md:w-1/4">
+        //           <div className="w-10 h-10 rounded-full bg-info-soft border-2 border-info text-info flex items-center justify-center font-bold mb-3 shadow-sm">4</div>
+        //           <span className="text-strong font-semibold text-center leading-tight">Passport<br/>Returned</span>
+        //           <span className="text-xs text-subtle mt-1">Pickup/Delivery</span>
         //         </div>
         //       </div>
         //     </div>
@@ -2349,7 +2349,7 @@ footer.querySelector(".footer-page").textContent = String(p);
           nodes.push(
             <h1
               key={i}
-              className="mt-6 mb-4 border-b border-slate-200 pb-2 text-2xl font-bold text-slate-900"
+              className="mt-6 mb-4 border-b border-line pb-2 text-2xl font-bold text-strong"
             >
               {line.substring(2)}
             </h1>
@@ -2359,7 +2359,7 @@ footer.querySelector(".footer-page").textContent = String(p);
         }
         if (line.startsWith("## ")) {
           nodes.push(
-            <h2 key={i} className="mt-6 mb-3 text-xl font-bold text-teal-700">
+            <h2 key={i} className="mt-6 mb-3 text-xl font-bold text-brand-text">
               {line.substring(3)}
             </h2>
           );
@@ -2368,7 +2368,7 @@ footer.querySelector(".footer-page").textContent = String(p);
         }
         if (line.startsWith("### ")) {
           nodes.push(
-            <h3 key={i} className="mt-4 mb-2 text-base font-bold text-slate-800">
+            <h3 key={i} className="mt-4 mb-2 text-base font-bold text-strong">
               {line.substring(4)}
             </h3>
           );
@@ -2399,27 +2399,27 @@ footer.querySelector(".footer-page").textContent = String(p);
             j++;
           }
           nodes.push(
-            <div key={i} className="my-4 overflow-hidden rounded-lg border border-slate-200">
+            <div key={i} className="my-4 overflow-hidden rounded-lg border border-line">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50">
+                <thead className="bg-surface">
                   <tr>
                     {headerCells.map((c, k) => (
                       <th
                         key={k}
-                        className="border-r border-slate-200 px-4 py-3 font-semibold text-slate-700 last:border-r-0"
+                        className="border-r border-line px-4 py-3 font-semibold text-default last:border-r-0"
                       >
                         {renderInlineBold(c)}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line/60">
                   {rows.map((row, ri) => (
-                    <tr key={ri} className="hover:bg-slate-50">
+                    <tr key={ri} className="hover:bg-surface">
                       {row.map((c, k) => (
                         <td
                           key={k}
-                          className="border-r border-slate-100 px-4 py-2.5 text-slate-600 last:border-r-0"
+                          className="border-r border-line/60 px-4 py-2.5 text-subtle last:border-r-0"
                         >
                           {renderInlineBold(c)}
                         </td>
@@ -2449,10 +2449,10 @@ footer.querySelector(".footer-page").textContent = String(p);
                   type="checkbox"
                   checked={!!checkedItems[idx]}
                   onChange={() => toggleCheck(idx)}
-                  className="h-4 w-4 cursor-pointer rounded accent-teal-600"
+                  className="h-4 w-4 cursor-pointer rounded accent-[var(--primary)]"
                 />
                 <span
-                  className={`text-sm leading-snug transition-colors ${checkedItems[idx] ? "text-slate-400 line-through" : "text-slate-700"}`}
+                  className={`text-sm leading-snug transition-colors ${checkedItems[idx] ? "text-faint line-through" : "text-default"}`}
                 >
                   {label}
                 </span>
@@ -2461,8 +2461,8 @@ footer.querySelector(".footer-page").textContent = String(p);
           } else {
             nodes.push(
               <div key={i} className="mb-2 flex items-start gap-2">
-                <span className="mt-0.5 text-slate-400">&#9744;</span>
-                <span className="text-sm leading-snug text-slate-700">{label}</span>
+                <span className="mt-0.5 text-faint">&#9744;</span>
+                <span className="text-sm leading-snug text-default">{label}</span>
               </div>
             );
           }
@@ -2474,7 +2474,7 @@ footer.querySelector(".footer-page").textContent = String(p);
         if (line.startsWith("* ") || line.startsWith("- ")) {
           const txt = line.substring(2).trim();
           nodes.push(
-            <li key={i} className="mb-1.5 ml-5 list-disc text-sm text-slate-700">
+            <li key={i} className="mb-1.5 ml-5 list-disc text-sm text-default">
               {renderInlineBold(txt)}
             </li>
           );
@@ -2488,7 +2488,7 @@ footer.querySelector(".footer-page").textContent = String(p);
           nodes.push(
             <li
               key={i}
-              className="mb-1.5 ml-5 text-sm text-slate-700"
+              className="mb-1.5 ml-5 text-sm text-default"
               style={{ listStyleType: "decimal" }}
             >
               {renderInlineBold(txt)}
@@ -2501,7 +2501,7 @@ footer.querySelector(".footer-page").textContent = String(p);
         // ── Full-line bold (**text**)
         if (line.match(/^\*\*(.*?)\*\*$/)) {
           nodes.push(
-            <p key={i} className="mt-3 mb-1 text-sm font-bold text-slate-900">
+            <p key={i} className="mt-3 mb-1 text-sm font-bold text-strong">
               {line.replace(/\*\*/g, "")}
             </p>
           );
@@ -2518,7 +2518,7 @@ footer.querySelector(".footer-page").textContent = String(p);
 
         // ── Default paragraph (with inline bold handling)
         nodes.push(
-          <p key={i} className="mb-1.5 text-sm leading-relaxed text-slate-700">
+          <p key={i} className="mb-1.5 text-sm leading-relaxed text-default">
             {renderInlineBold(line)}
           </p>
         );
@@ -2539,7 +2539,7 @@ footer.querySelector(".footer-page").textContent = String(p);
             if (!p) return null;
             if (p.startsWith("**") && p.endsWith("**")) {
               return (
-                <strong key={j} className="font-semibold text-slate-900">
+                <strong key={j} className="font-semibold text-strong">
                   {p.slice(2, -2)}
                 </strong>
               );
@@ -2548,7 +2548,7 @@ footer.querySelector(".footer-page").textContent = String(p);
               return (
                 <span
                   key={j}
-                  className="mx-0.5 inline-flex items-center rounded border border-indigo-200 bg-indigo-100 px-1.5 py-0.5 text-[11px] font-medium text-indigo-800"
+                  className="mx-0.5 inline-flex items-center rounded border border-indigo-200 dark:border-indigo-800 bg-indigo-100 dark:bg-indigo-950/40 px-1.5 py-0.5 text-[11px] font-medium text-indigo-800 dark:text-indigo-300"
                 >
                   Beneficiary
                 </span>
@@ -2558,7 +2558,7 @@ footer.querySelector(".footer-page").textContent = String(p);
               return (
                 <span
                   key={j}
-                  className="mx-0.5 inline-flex items-center rounded border border-emerald-200 bg-emerald-100 px-1.5 py-0.5 text-[11px] font-medium text-emerald-800"
+                  className="mx-0.5 inline-flex items-center rounded border border-success/20 bg-success-soft px-1.5 py-0.5 text-[11px] font-medium text-success"
                 >
                   Petitioner
                 </span>
@@ -2567,10 +2567,10 @@ footer.querySelector(".footer-page").textContent = String(p);
             if (p === "Petitioner & Beneficiary") {
               return (
                 <span key={j} className="mx-0.5 inline-flex items-center gap-1">
-                  <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-100 px-1.5 py-0.5 text-[11px] font-medium text-emerald-800">
+                  <span className="inline-flex items-center rounded border border-success/20 bg-success-soft px-1.5 py-0.5 text-[11px] font-medium text-success">
                     Petitioner
                   </span>
-                  <span className="inline-flex items-center rounded border border-indigo-200 bg-indigo-100 px-1.5 py-0.5 text-[11px] font-medium text-indigo-800">
+                  <span className="inline-flex items-center rounded border border-indigo-200 dark:border-indigo-800 bg-indigo-100 dark:bg-indigo-950/40 px-1.5 py-0.5 text-[11px] font-medium text-indigo-800 dark:text-indigo-300">
                     Beneficiary
                   </span>
                 </span>
@@ -2580,7 +2580,7 @@ footer.querySelector(".footer-page").textContent = String(p);
               return (
                 <span
                   key={j}
-                  className="mx-0.5 inline-flex items-center rounded border border-purple-200 bg-purple-100 px-1.5 py-0.5 text-[11px] font-medium text-purple-800"
+                  className="mx-0.5 inline-flex items-center rounded border border-purple-200 dark:border-purple-800 bg-purple-100 dark:bg-purple-950/40 px-1.5 py-0.5 text-[11px] font-medium text-purple-800 dark:text-purple-300"
                 >
                   Household Member
                 </span>
@@ -2590,7 +2590,7 @@ footer.querySelector(".footer-page").textContent = String(p);
               return (
                 <span
                   key={j}
-                  className="mx-0.5 inline-flex items-center rounded border border-amber-200 bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800"
+                  className="mx-0.5 inline-flex items-center rounded border border-warning/25 bg-warning-soft px-1.5 py-0.5 text-[11px] font-medium text-warning"
                 >
                   Joint Sponsor
                 </span>
@@ -2622,30 +2622,30 @@ footer.querySelector(".footer-page").textContent = String(p);
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-100 via-slate-50 to-teal-100/80 p-5 md:p-6">
-          <h2 className="text-2xl font-bold text-slate-900">Your 221(g) Response Package</h2>
-          <p className="mt-1 text-sm text-slate-600">
+        <div className="rounded-2xl border border-line bg-gradient-to-r from-surface-sunken via-surface to-teal-100/80 dark:to-brand-soft p-5 md:p-6">
+          <h2 className="text-2xl font-bold text-strong">Your 221(g) Response Package</h2>
+          <p className="mt-1 text-sm text-subtle">
             Review each document, copy or print instantly, and finalize your response packet.
           </p>
         </div>
 
         <Tabs defaultValue="actionPlan" className="w-full">
-          <TabsList className="mb-5 grid h-auto w-full grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 sm:grid-cols-2">
+          <TabsList className="mb-5 grid h-auto w-full grid-cols-1 gap-2 rounded-xl border border-line bg-surface p-2 sm:grid-cols-2">
             <TabsTrigger
               value="actionPlan"
-              className="rounded-lg py-2.5 text-slate-700 data-[state=active]:bg-white data-[state=active]:text-teal-700 data-[state=active]:shadow-sm"
+              className="rounded-lg py-2.5 text-default data-[state=active]:bg-surface-raised data-[state=active]:text-brand-text data-[state=active]:shadow-sm"
             >
               Action Plan
             </TabsTrigger>
             <TabsTrigger
               value="checklist"
-              className="rounded-lg py-2.5 text-slate-700 data-[state=active]:bg-white data-[state=active]:text-teal-700 data-[state=active]:shadow-sm"
+              className="rounded-lg py-2.5 text-default data-[state=active]:bg-surface-raised data-[state=active]:text-brand-text data-[state=active]:shadow-sm"
             >
               Packet Checklist
             </TabsTrigger>
             {/* <TabsTrigger
               value="coverLetter"
-              className="rounded-lg py-2.5 text-slate-700 data-[state=active]:bg-white data-[state=active]:text-teal-700 data-[state=active]:shadow-sm"
+              className="rounded-lg py-2.5 text-default data-[state=active]:bg-surface-raised data-[state=active]:text-brand-text data-[state=active]:shadow-sm"
             >
               Cover Letter
             </TabsTrigger> */}
@@ -2657,14 +2657,14 @@ footer.querySelector(".footer-page").textContent = String(p);
 
             return (
               <TabsContent key={key} value={key} className="mt-0">
-                <div className="mb-4 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mb-4 flex flex-col gap-3 rounded-xl border border-line bg-surface-raised p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-3">
-                    <div className="rounded-lg border border-teal-200 bg-teal-50 p-2 text-teal-700">
+                    <div className="rounded-lg border border-teal-200 dark:border-brand/30 bg-brand-soft p-2 text-brand-text">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold text-slate-900">{config.title}</h3>
-                      <p className="text-xs text-slate-600">{config.subtitle}</p>
+                      <h3 className="text-base font-semibold text-strong">{config.title}</h3>
+                      <p className="text-xs text-subtle">{config.subtitle}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -2680,13 +2680,13 @@ footer.querySelector(".footer-page").textContent = String(p);
                       variant="outline"
                       size="sm"
                       onClick={() => handleDownloadPDF(outputs[key], config.title)}
-                      className="border-teal-200 text-teal-700 hover:bg-teal-50"
+                      className="border-teal-200 dark:border-brand/30 text-brand-text hover:bg-brand-soft"
                     >
                       <FileText className="mr-2 h-3.5 w-3.5" />
                       Download as PDF
                     </Button>
                     <Button
-                      className="bg-teal-600 text-white hover:bg-teal-700"
+                      className="bg-primary text-primary-foreground hover:bg-brand-hover"
                       size="sm"
                       onClick={() => handleDownloadWord(outputs[key], config.title)}
                     >
@@ -2696,7 +2696,7 @@ footer.querySelector(".footer-page").textContent = String(p);
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm shadow-sm md:p-8">
+                <div className="rounded-xl border border-line bg-surface-raised p-6 text-sm shadow-sm md:p-8">
                   {renderMarkdown(outputs[key], key === "checklist")}
                 </div>
               </TabsContent>
@@ -2704,7 +2704,7 @@ footer.querySelector(".footer-page").textContent = String(p);
           })}
         </Tabs>
 
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 italic">
+        <div className="rounded-xl border border-warning/25 bg-warning-soft p-4 text-sm text-warning italic">
           <strong>Important:</strong> These documents are generated from your inputs. Always follow
           your embassy&apos;s 221(g) letter if instructions differ.
         </div>
@@ -2716,7 +2716,7 @@ footer.querySelector(".footer-page").textContent = String(p);
           <Button
             variant="outline"
             onClick={() => setShowResetModal(true)}
-            className="border-red-300 text-red-600 transition-colors hover:border-red-400 hover:bg-red-50 hover:text-red-700"
+            className="border-danger/40 text-danger transition-colors hover:border-danger/50 hover:bg-danger-soft hover:text-danger"
           >
             Start Over
           </Button>
@@ -2737,7 +2737,7 @@ footer.querySelector(".footer-page").textContent = String(p);
             type="button"
             variant="outline"
             onClick={() => setShowResetModal(true)}
-            className="border-slate-300 text-slate-600 hover:text-red-600 hover:border-red-300 hover:bg-red-50 text-xs"
+            className="border-line-strong text-subtle hover:text-danger hover:border-danger/40 hover:bg-danger-soft text-xs"
             title="Clear and reset 221(g) planner"
           >
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
@@ -2747,7 +2747,7 @@ footer.querySelector(".footer-page").textContent = String(p);
             type="button"
             variant="outline"
             onClick={() => setShowWelcome(true)}
-            className="border-slate-300 text-slate-700 hover:bg-slate-100 text-xs"
+            className="border-line-strong text-default hover:bg-surface-sunken text-xs"
           >
             <CircleHelp className="mr-1.5 h-3.5 w-3.5" />
             What&apos;s this?
@@ -2757,7 +2757,7 @@ footer.querySelector(".footer-page").textContent = String(p);
       <div
         className={
           bare
-            ? "border-t border-slate-100 pt-6"
+            ? "border-t border-line/60 pt-6"
             : "bg-card border-border overflow-hidden rounded-2xl border shadow-2xl"
         }
       >
@@ -2772,7 +2772,7 @@ footer.querySelector(".footer-page").textContent = String(p);
                 </p>
               </div>
 
-              <div className="mt-6 divide-y divide-slate-100 border-t border-slate-100">
+              <div className="mt-6 divide-y divide-line/60 border-t border-line/60">
                 <CaseSection
                   title="Visa and interview"
                   description="From your interview appointment and the 221(g) letter."
@@ -2951,11 +2951,11 @@ footer.querySelector(".footer-page").textContent = String(p);
                       id="caseNumber"
                       value={formData.caseNumber}
                       onChange={(e) => handleField("caseNumber", e.target.value.toUpperCase())}
-                      className={`${INPUT_CLASS} ${caseNumberError ? "border-red-500! focus-visible:ring-red-400" : ""}`}
+                      className={`${INPUT_CLASS} ${caseNumberError ? "border-red-500! focus-visible:ring-danger/60" : ""}`}
                       placeholder="e.g. ISL2024123456"
                     />
                     {caseNumberError && (
-                      <p className="mt-1.5 text-xs text-red-600">{caseNumberError}</p>
+                      <p className="mt-1.5 text-xs text-danger">{caseNumberError}</p>
                     )}
                   </div>
                   <div>
@@ -2996,16 +2996,16 @@ footer.querySelector(".footer-page").textContent = String(p);
                           .split("T")[0]
                       }
                       onChange={(e) => handleDobChange(e.target.value)}
-                      className={`${INPUT_CLASS} ${dobError ? "border-red-500! focus-visible:ring-red-400" : ""}`}
+                      className={`${INPUT_CLASS} ${dobError ? "border-red-500! focus-visible:ring-danger/60" : ""}`}
                     />
-                    {dobError && <p className="mt-1.5 text-xs text-red-600">{dobError}</p>}
+                    {dobError && <p className="mt-1.5 text-xs text-danger">{dobError}</p>}
                   </div>
                 </CaseSection>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col-reverse gap-3 border-t border-line/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-muted-foreground text-xs">
-                  <span className="text-red-500">*</span> Required
+                  <span className="text-danger">*</span> Required
                 </p>
                 <Button
                   onClick={goNext}

@@ -179,11 +179,30 @@ Progress:
   `app/components/wallet/CreditLaunchModal.tsx` (every priced tool opens it), route `/passport`
   dark-ready. Brand buttons there use `bg-rahvana-primary` (same `#0d7377` in both themes, white
   text passes); brand text uses `text-brand-text`.
-- [ ] `UpgradeModal` (Phase 3 list) still has ~87 hardcoded colours; a dark route that opens it
-  shows a light modal until it is converted.
-- [ ] Next on `ToolLayout`, smallest first: Snap & Sign, Interview Prep,
-  221(g) intake, CSPA, Case Status, Smart Form Filler library, Sponsorship. PDF Toolkit last
-  (its editor canvas stays light).
+- [x] `UpgradeModal`: done in Phase 3 (tier colours kept with `dark:` variants).
+- [x] Interview Prep (all of `/interview-prep`), 221(g) Planner (`/221g-action-planner`; the
+  exported Word / print document stays light), PDF Toolkit (`/pdf-processing`; the PDF editor
+  stays light through `.theme-light`), Smart Form library (`=/visa-forms`, page only) and the
+  Sponsorship calculator (`=/affidavit-support-calculator`, page only).
+- [x] `MultiStepForm` (form wizard, `app/components/forms/auto-visaform-filling/*`) and the shared
+  `MobileBottomSheet`: `/visa-forms` is now a prefix entry (library + wizard).
+- [x] `/affidavit-support-calculator/guide`: the entry is now a prefix (calculator + guide).
+- Owned by another developer: Snap & Sign, CSPA, Case Status.
+
+Tools on this pass use `light-dark()` in a few inline styles (Interview Prep category cards,
+Sponsorship accent text): it needs Chrome 123+, Safari 17.5+, Firefox 120+ and relies on the
+`color-scheme` set per theme. Older browsers drop the whole declaration (the colour falls back to
+the inherited text colour), so check those spots if older browsers matter.
+
+**Light islands (`.theme-light`).** Put `theme-light` on an element that must stay light on a
+dark route (paper-like UI: the PDF editor overlay and its portalled dialogs / menus). It re-applies
+the light tokens to that subtree and switches off every `dark:` variant inside it. A portalled
+child (shadcn Dialog / DropdownMenu content) leaves the island, so give its content element
+`theme-light` too.
+
+**Route entries.** `lib/theme/darkReadyRoutes.ts` takes a prefix (`"/interview-prep"` = the page
+and everything under it) or an exact path (`"=/visa-forms"` = that page only). Use the exact form
+when a page is done but a page under it is not.
 
 How to convert a tool on `ToolLayout`:
 - Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,

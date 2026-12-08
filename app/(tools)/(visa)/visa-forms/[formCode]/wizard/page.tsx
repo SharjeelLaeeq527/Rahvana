@@ -11,10 +11,10 @@ const MultiStepForm = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#0d7377] border-t-transparent" />
-          <p className="text-sm font-medium text-slate-600">Loading form wizard...</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent" />
+          <p className="text-sm font-medium text-subtle">Loading form wizard...</p>
         </div>
       </div>
     ),

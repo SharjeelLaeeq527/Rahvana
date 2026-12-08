@@ -1030,8 +1030,12 @@ into `user_profiles.profile_details`** so tools share one profile.
   `attribute="class"`, default `light`, storage key `rahvana-theme`) wraps everything in
   `app/layout.tsx`. A route renders dark only when `DARK_MODE_ENABLED` (`lib/feature-flags.ts`,
   env `NEXT_PUBLIC_ENABLE_DARK_MODE`, off on production by default) AND it is listed in
-  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`); every other route is `forcedTheme`
-  light, and `/admin` never goes dark. Colours come from tokens in `app/globals.css` (`:root`
+  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`; an entry is a prefix, or an exact path
+  when it starts with `=`, e.g. `=/visa-forms`); every other route is `forcedTheme` light, and
+  `/admin` never goes dark. **Light islands:** an element with `.theme-light` re-applies the light
+  tokens to its subtree and turns off `dark:` variants inside it (the custom `dark` variant
+  excludes `.theme-light`); the PDF editor overlay and its portalled dialogs / menus use it, so
+  paper-like UI stays light on a dark route. Colours come from tokens in `app/globals.css` (`:root`
   light, `.dark` dark) exposed as classes `bg-surface` / `-raised` / `-sunken`, `text-strong` /
   `-default` / `-subtle` / `-faint`, `border-line`, `text-brand-text`, `bg-brand-soft`,
   `bg-success-soft text-success` (also warning / danger / info), `bg-overlay`; the shadcn

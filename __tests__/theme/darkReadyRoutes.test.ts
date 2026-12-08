@@ -24,6 +24,13 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/admin/users", ["/"])).toBe(false);
   });
 
+  it("matches an '=' entry on that exact path only", () => {
+    const exact = ["=/visa-forms"];
+    expect(isDarkReadyRoute("/visa-forms", exact)).toBe(true);
+    expect(isDarkReadyRoute("/visa-forms/i-130/wizard", exact)).toBe(false);
+    expect(isDarkReadyRoute("/visa-forms-x", exact)).toBe(false);
+  });
+
   it("is false for an empty path", () => {
     expect(isDarkReadyRoute(null, ready)).toBe(false);
     expect(isDarkReadyRoute("", ready)).toBe(false);
@@ -41,12 +48,21 @@ describe("isDarkReadyRoute", () => {
       "/profile",
       "/iv-tool",
       "/passport",
+      "/interview-prep",
+      "/221g-action-planner",
+      "/pdf-processing",
+      "/visa-forms",
+      "/affidavit-support-calculator",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
     expect(isDarkReadyRoute("/settings")).toBe(true);
     expect(isDarkReadyRoute("/profile")).toBe(true);
     expect(isDarkReadyRoute("/iv-tool")).toBe(true);
+    expect(isDarkReadyRoute("/interview-prep/my-sessions")).toBe(true);
+    expect(isDarkReadyRoute("/visa-forms")).toBe(true);
+    expect(isDarkReadyRoute("/visa-forms/i-130/wizard")).toBe(true);
+    expect(isDarkReadyRoute("/affidavit-support-calculator/guide")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
   });
 });

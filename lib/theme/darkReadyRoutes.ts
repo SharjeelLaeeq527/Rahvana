@@ -1,11 +1,14 @@
 /**
  * Routes that have been converted to colour tokens and may render in dark mode.
  * Every other route is forced to light, whatever the user picked, so nobody lands
- * on a half-converted screen. Add a prefix only after that whole route is done
+ * on a half-converted screen. Add an entry only after that whole route is done
  * (docs/dark-mode-implementation-plan.md).
  *
- * A prefix matches the route itself and everything under it: "/login" matches
- * "/login" and "/login/x", not "/login-help". Use "/" alone for the home page only.
+ * Two kinds of entry:
+ *   "/login"        prefix: the route and everything under it ("/login", "/login/x"),
+ *                   not "/login-help". "/" alone means the home page only.
+ *   "=/visa-forms"  exact: that one path only, not its sub-routes. Use it when a
+ *                   page is converted but a page under it is not yet.
  */
 export const DARK_READY_PREFIXES: readonly string[] = [
   "/login",
@@ -19,14 +22,20 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   // Phase 6: tools (one per PR)
   "/iv-tool",
   "/passport",
+  "/interview-prep",
+  "/221g-action-planner",
+  "/pdf-processing",
+  "/visa-forms",
+  "/affidavit-support-calculator",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */
 export const NEVER_DARK_PREFIXES: readonly string[] = ["/admin"];
 
-function matchesPrefix(pathname: string, prefix: string): boolean {
-  if (prefix === "/") return pathname === "/";
-  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+function matchesPrefix(pathname: string, entry: string): boolean {
+  if (entry.startsWith("=")) return pathname === entry.slice(1);
+  if (entry === "/") return pathname === "/";
+  return pathname === entry || pathname.startsWith(`${entry}/`);
 }
 
 export function isDarkReadyRoute(
