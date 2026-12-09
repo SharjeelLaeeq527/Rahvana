@@ -223,40 +223,39 @@
                   {
                     "id": "q2s1",
                     "label": "Relationship Type",
-                    "question": "How are the petitioner and the beneficiary related?",
+                    "question": "Which relationship best describes the petitioner and the beneficiary?",
                     "helper": "Brothers and sisters qualify when both were once the child of at least one common parent. Half-siblings, step-siblings, and adopted siblings can qualify, each with its own rules. Cousins, in-laws, and other relatives do not qualify.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Same mother and same father",
+                        "label": "Full siblings, the same mother and the same father",
                         "value": "full",
                         "outcome": "next"
                       },
                       {
-                        "label": "Same mother, different fathers",
+                        "label": "Half siblings, the same mother and different fathers",
                         "value": "half_mother",
                         "outcome": "next"
                       },
                       {
-                        "label": "Same father, different mothers",
+                        "label": "Half siblings, the same father and different mothers",
                         "value": "half_father",
                         "outcome": "next"
                       },
                       {
-                        "label": "Step-siblings (one sibling's parent married the other's parent)",
+                        "label": "Step-siblings, related through a parent's marriage",
                         "value": "step",
                         "outcome": "next"
                       },
                       {
-                        "label": "One or both of us were adopted",
+                        "label": "Adopted siblings, one or both siblings were adopted",
                         "value": "adopted",
                         "outcome": "next"
                       },
                       {
-                        "label": "Another relationship (cousin, brother-in-law, sister-in-law, or similar)",
+                        "label": "Cousin, in-law, or another relative who is not a brother or sister",
                         "value": "not_sibling",
-                        "outcome": "stop",
-                        "sub": "Only a brother or sister who shares a parent can be sponsored in this category."
+                        "outcome": "stop"
                       },
                       {
                         "label": "Not sure",
@@ -267,49 +266,20 @@
                   },
                   {
                     "id": "q2s2",
-                    "label": "Born to Married Parents",
-                    "question": "Were the father and each sibling's mother married to each other when that sibling was born?",
+                    "label": "Born Within the Father's Marriage",
+                    "question": "Was the father legally married to each sibling's mother when that sibling was born?",
                     "helper": "Because the sibling link runs through the father, his marriage to each mother changes what evidence is needed.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, both siblings were born to married parents",
+                        "label": "Yes, both siblings were born within the father's marriage",
                         "value": "yes",
                         "outcome": "next"
                       },
                       {
-                        "label": "No, at least one sibling was born to unmarried parents",
+                        "label": "No, at least one sibling was born outside the father's marriage",
                         "value": "no",
                         "outcome": "next"
-                      },
-                      {
-                        "label": "Not sure",
-                        "value": "unsure",
-                        "outcome": "review"
-                      }
-                    ],
-                    "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "q2s2b",
-                    "label": "Father's Earlier Marriages",
-                    "question": "Did each of the father's earlier marriages legally end before the next one began?",
-                    "helper": "USCIS asks for the father's marriage certificate to each mother and proof that any earlier marriage legally ended. If the father was married to both mothers at the same time, the case needs legal review before filing.",
-                    "type": "single",
-                    "options": [
-                      {
-                        "label": "Yes, each earlier marriage legally ended before the next one",
-                        "value": "yes",
-                        "outcome": "next"
-                      },
-                      {
-                        "label": "No, he was married to both mothers at the same time",
-                        "value": "no",
-                        "outcome": "review"
                       },
                       {
                         "label": "Not sure",
@@ -326,17 +296,22 @@
                   {
                     "id": "q2s3",
                     "label": "Legitimation or Father-Child Relationship",
-                    "question": "Was the sibling born to unmarried parents legitimated before 18, or did a genuine father-child relationship exist while that sibling was unmarried and under 21?",
+                    "question": "For the sibling born outside the father's marriage, was the sibling legitimated before age 18, or did a genuine father-child relationship exist before the sibling turned 21 or married, whichever occurred first?",
                     "helper": "Legitimation is a legal act, for example the parents marrying each other later; a marriage counts only if it happened before the sibling turned 18. If there was no legitimation, show a genuine father-child relationship: the father's active concern for the child's support, schooling, and welfare. The strongest evidence was created at the time, such as money transfer receipts or school records; affidavits from people who knew the family can also help.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, one of these applies",
-                        "value": "yes",
+                        "label": "Yes, the sibling was legitimated before age 18",
+                        "value": "legitimated",
                         "outcome": "next"
                       },
                       {
-                        "label": "No, neither applies",
+                        "label": "Yes, a genuine father-child relationship existed during that period",
+                        "value": "bona_fide",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, neither requirement is met",
                         "value": "no",
                         "outcome": "review"
                       },
@@ -357,22 +332,50 @@
                     }
                   },
                   {
-                    "id": "q2s4",
-                    "label": "Step-Relationship Timing",
-                    "question": "Did the marriage that created the step-relationship happen before the stepchild turned 18?",
-                    "helper": "A step-relationship counts only if the parent's marriage took place before the stepchild's 18th birthday. Earlier marriages of either parent must have legally ended first.",
+                    "id": "q2s2b",
+                    "label": "Overlapping Marriages",
+                    "question": "Was the father married to both mothers at the same time?",
+                    "helper": "USCIS asks for the father's marriage certificate to each mother and proof that any earlier marriage legally ended. If the father was married to both mothers at the same time, the case needs legal review before filing.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, the marriage happened before the stepchild turned 18",
+                        "label": "No, each earlier marriage legally ended before the next marriage began",
+                        "value": "sequential",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Yes, the father was married to both mothers at the same time",
+                        "value": "overlapping",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "half_father"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "q2s4",
+                    "label": "Step-Relationship Formation",
+                    "question": "Did the marriage that created the step-relationship take place before the stepchild sibling turned 18?",
+                    "helper": "The stepchild sibling is the one who became the child of the other sibling's parent through this marriage. The step-relationship counts only if the marriage took place before that sibling's 18th birthday. If both siblings became stepchildren through the marriage, at least one of them must have been under 18. Any earlier marriage of either parent must have legally ended first.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, the marriage took place before the stepchild sibling turned 18",
                         "value": "yes",
                         "outcome": "next"
                       },
                       {
-                        "label": "No, the marriage happened on or after the stepchild's 18th birthday",
+                        "label": "No, the marriage took place on or after the stepchild sibling's 18th birthday",
                         "value": "no",
-                        "outcome": "stop",
-                        "sub": "A marriage after the stepchild turned 18 does not create a qualifying step-sibling relationship."
+                        "outcome": "stop"
                       },
                       {
                         "label": "Not sure",
@@ -388,23 +391,23 @@
                   },
                   {
                     "id": "q2s4b",
-                    "label": "Step-Relationship Today",
-                    "question": "Is the marriage that created the step-relationship still in place?",
+                    "label": "Step-Relationship Continuity",
+                    "question": "Is the marriage that created the step-relationship still legally valid?",
                     "helper": "Step-siblings qualify while that marriage exists. If it ended by divorce, death, or legal separation, they can still qualify when a family relationship between the step-siblings continues in fact; USCIS decides this from the facts of each case.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, the marriage is still in place",
+                        "label": "Yes, the marriage remains valid",
                         "value": "intact",
                         "outcome": "next"
                       },
                       {
-                        "label": "It ended, but we still have a family relationship",
+                        "label": "No, the marriage ended, but the step-siblings maintain a family relationship",
                         "value": "ended_continuing",
                         "outcome": "caution"
                       },
                       {
-                        "label": "It ended and we no longer have a family relationship",
+                        "label": "No, the marriage ended and the family relationship has not continued",
                         "value": "ended_no_relationship",
                         "outcome": "review"
                       },
@@ -426,26 +429,78 @@
                   },
                   {
                     "id": "q2s5",
-                    "label": "Adoption Rules",
-                    "question": "Was the adoption completed before age 16, with at least 2 years of legal custody and living with the adoptive parent?",
-                    "helper": "An adoption generally counts only if it was completed before age 16 and the child lived with and was in the legal custody of the adoptive parent for at least 2 years. A narrow exception allows an adoption before 18 when a birth sibling was adopted before 16 by the same parents. A guardianship order or an informal custody affidavit is not enough. Pakistani law does not recognize adoption: a Pakistani guardianship order, or an affidavit or court paper saying a child was adopted in Pakistan, does not count for U.S. immigration.",
+                    "label": "Adoption Timing",
+                    "question": "Was each adoption completed before the adopted sibling turned 16, or before 18 under the qualifying sibling exception?",
+                    "helper": "An adoption generally counts only if it was completed before age 16. Under a narrow exception, an adoption before 18 also counts when a birth sibling was adopted before 16 by the same adoptive parents. A guardianship order is not an adoption.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, these requirements are met",
+                        "label": "Yes, each adoption met the applicable age rule",
                         "value": "yes",
                         "outcome": "next"
                       },
                       {
-                        "label": "Adopted at 16 or 17 by the same parents who adopted a birth sibling before 16",
-                        "value": "sibling_exception",
-                        "outcome": "review"
+                        "label": "No, an adoption occurred after the applicable age limit",
+                        "value": "no",
+                        "outcome": "stop"
                       },
                       {
-                        "label": "No, the adoption does not meet these rules",
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "adopted"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "q2s5b",
+                    "label": "Adoptive Custody and Residence",
+                    "question": "Did each adopted sibling have at least two years of legal custody and two years of joint residence with the adoptive parent?",
+                    "helper": "Both two-year periods are required. They can be completed before or after the adoption was finalized.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, both two-year requirements are satisfied",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, one or both requirements are not satisfied",
                         "value": "no",
-                        "outcome": "stop",
-                        "sub": "An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship."
+                        "outcome": "stop"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": [
+                        "adopted"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "q2s5c",
+                    "label": "Common Parent",
+                    "question": "Are the petitioner and the beneficiary both children of the same parent, by birth or by adoption?",
+                    "helper": "Adopted siblings qualify only when both were, at some point, the child of the same parent. For example, both were adopted by the same parent, or one sibling was adopted by the other sibling's birth parent.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, both siblings are children of the same parent",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, the siblings do not share a parent",
+                        "value": "no",
+                        "outcome": "stop"
                       },
                       {
                         "label": "Not sure",
@@ -461,18 +516,18 @@
                   },
                   {
                     "id": "q2s6",
-                    "label": "Adopted Out of the Family",
-                    "question": "Was the petitioner or the beneficiary adopted by another family, outside the shared parent?",
+                    "label": "Adoption Outside the Family",
+                    "question": "Was the petitioner or the beneficiary ever adopted by someone other than the shared parent?",
                     "helper": "After an adoption, the birth parent no longer counts as that person's parent under U.S. immigration law. If either sibling was adopted away from the shared parent, the sibling link through that parent generally no longer counts.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "No",
+                        "label": "No, neither sibling was adopted away from the shared parent",
                         "value": "no",
                         "outcome": "pass"
                       },
                       {
-                        "label": "Yes",
+                        "label": "Yes, one of the siblings was adopted by another person or family",
                         "value": "yes",
                         "outcome": "review"
                       },
@@ -491,7 +546,7 @@
                     }
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['no','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: overlapping marriages of the father, a birth outside marriage, a step-relationship that has ended, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no' || answers['q2s5b'] === 'no' || answers['q2s5c'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, residence, or common-parent rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['overlapping','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || [answers['q2s5'], answers['q2s5b'], answers['q2s5c']].includes('unsure') || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: a birth outside the father's marriage, overlapping marriages of the father, a step-relationship that has ended, an adoption, or an adoption outside the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that the family relationship between the step-siblings continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -515,7 +570,7 @@
                         "value": "beneficiary_birth"
                       },
                       {
-                        "label": "Father's marriage certificate to each mother (Nikah Nama / MRC)",
+                        "label": "Parents' marriage certificates (Nikah Nama / MRC)",
                         "value": "parents_marriage"
                       },
                       {
@@ -733,18 +788,18 @@
                   },
                   {
                     "id": "q4s5",
-                    "label": "The F-4 Wait",
-                    "question": "F-4 has a long wait for a visa number after the I-130 is approved, currently well over a decade for Pakistan. Is the family planning for this wait?",
+                    "label": "Visa Bulletin Wait",
+                    "question": "Is the family prepared for a multi-year wait for an F-4 visa number after the I-130 is approved?",
                     "helper": "The wait depends on the priority date (the date USCIS receives the I-130) and the monthly Visa Bulletin. During the wait, family changes matter: a child of the beneficiary who turns 21 or marries may no longer be able to come along. Save the priority date from the receipt notice and compare it with the F4 dates in each month's Visa Bulletin.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, we understand the wait",
+                        "label": "Yes, the family understands the wait and will keep records current",
                         "value": "yes",
                         "outcome": "pass"
                       },
                       {
-                        "label": "We did not know about the wait",
+                        "label": "No, the family expected the visa to be available sooner",
                         "value": "no",
                         "outcome": "caution"
                       },
@@ -756,7 +811,7 @@
                     ]
                   }
                 ],
-                "result_logic": "(function() { if (['q4s1','q4s2','q4s3'].some(function(k){ return answers[k] === 'yes' || answers[k] === 'unsure'; })) return { state: \"review\", title: \"One or more possible visa ineligibility issues were flagged\", body: \"The beneficiary's immigration, criminal, or U.S. presence history needs individual review. These answers do not automatically mean the beneficiary is ineligible, but this should not be treated as a routine case.\" }; if (['no','unsure'].includes(answers['q4s4']) || ['no','unsure'].includes(answers['q4s5'])) return { state: \"caution\", title: \"Core eligibility may exist, planning is needed\", body: \"No disqualification was identified, but separate petitions for each sibling or the long F-4 wait need attention before filing.\" }; return { state: \"pass\", title: \"No major F-4 eligibility or planning issue identified\", body: \"No visa ineligibility concern was flagged, and the family is planning for the F-4 wait. Continue to gather the documents for Form I-130.\" }; })()"
+                "result_logic": "(function() { if (['q4s1','q4s2','q4s3'].some(function(k){ return answers[k] === 'yes' || answers[k] === 'unsure'; })) return { state: \"review\", title: \"One or more possible visa ineligibility issues were flagged\", body: \"The beneficiary's immigration, criminal, or U.S. presence history needs individual review. These answers do not automatically mean the beneficiary is ineligible, but this should not be treated as a routine case.\" }; if (['no','unsure'].includes(answers['q4s4']) || ['no','unsure'].includes(answers['q4s5'])) return { state: \"caution\", title: \"Core eligibility may exist, planning is needed\", body: \"No disqualification was identified, but separate petitions for each sibling or the long F-4 wait need attention before filing.\" }; return { state: \"pass\", title: \"No major F-4 eligibility or planning issue identified\", body: \"No visa ineligibility concern was flagged, and the family is prepared for the F-4 wait. Continue to gather the documents for Form I-130.\" }; })()"
               }
             ]
           },
