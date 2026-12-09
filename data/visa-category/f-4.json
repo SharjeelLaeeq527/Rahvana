@@ -1198,7 +1198,7 @@
           "filing_data": {
             "id": "filing-method-comparison",
             "title": "Decide Filing Method",
-            "subtitle": "Choose how to file Form I-130 with USCIS. Both methods are accepted; select the one that works best for you. Before you file, check that the form is complete, signed, and paid correctly: a rejected petition gets no receipt date, and for F-4 that means losing your place in line.",
+            "subtitle": "Choose how to file Form I-130 with USCIS. Both methods are accepted; select the one that works best for you. Before filing, check that the form is complete, properly signed, and accompanied by the correct fee. If USCIS rejects the petition, it is not considered properly filed and does not retain a filing date. For an F-4 petition, the priority date is generally the date USCIS properly receives the filing, so a rejected petition that is later resubmitted does not preserve the original filing date.",
             "methods": [
               {
                 "id": "online",
@@ -1222,11 +1222,11 @@
                 "price": "$675",
                 "subtitle": "mail the petition packet to USCIS",
                 "features": [
-                  "Submit printed forms and document copies",
-                  "Pay electronically by card or ACH using the required payment form",
-                  "Receive Form I-797 receipt notice after acceptance",
-                  "Same eligibility and adjudication standards as online filing"
-                ],
+    "Submit printed forms and supporting document copies.",
+    "Pay by credit, debit, or prepaid card using Form G-1450, or by ACH debit from a U.S. bank account using Form G-1650.",
+    "Receive Form I-797C receipt notice after USCIS accepts the filing.",
+    "Same eligibility and adjudication standards as online filing."
+  ],
                 "icon": "Mail",
                 "color": "violet"
               }
@@ -1289,18 +1289,18 @@
                       "signal": "neutral"
                     }
                   ]
-                },
-                {
-                  "id": "doc-upload",
-                  "question": "Are the required documents available in digital form for upload?",
-                  "helper": "Online filing requires uploading scanned or photographed copies. Paper filing uses physical copies sent by mail.",
-                  "hint": {
-                    "items": [
-                      "PDF, JPG, or PNG are accepted, a phone camera usually works fine",
-                      "Documents must be clear and fully legible",
-                      "A flatbed scanner gives better results for dense documents like a Nikah Nama"
-                    ]
-                  },
+                },        
+{
+  "id": "doc-upload",
+  "question": "Are the required documents available in digital form for upload?",
+  "helper": "Online filing requires uploading scanned or photographed copies. Paper filing uses physical copies sent by mail.",
+  "hint": {
+    "items": [
+      "USCIS generally accepts PDF, JPG, and JPEG files. Some forms may also accept TIFF files.",
+      "Files must be clear and fully legible and generally cannot exceed 12 MB per file.",
+      "A flatbed scanner can help produce clearer scans of dense documents, such as a Nikah Nama."
+    ]
+  },
                   "options": [
                     {
                       "label": "Yes, documents are ready or easy to scan",
@@ -1343,27 +1343,28 @@
                 }
               ]
             },
-            "processing_time_context": {
-              "disclaimer": "Receipt notice timing only. Overall I-130 adjudication time varies significantly by service center. Always check current USCIS processing times at uscis.gov/processing-times.",
-              "online": {
-                "receipt_notice_timing": "Digital receipt typically same-day; mailed I-797C usually arrives within 2-3 weeks",
-                "operational_notes": [
-                  "Immediate digital confirmation of submission",
-                  "Real-time form validation in USCIS portal",
-                  "RFE responses can be filed through the same portal",
-                  "No mail transit risk"
-                ]
-              },
-              "paper": {
-                "receipt_notice_timing": "Add ~5-7 days mail transit each way; I-797C typically received 3-4 weeks after USCIS receives the packet",
-                "operational_notes": [
-                  "No USCIS online account required",
-                  "Physical packet can be reviewed before sealing",
-                  "Trackable shipping recommended for delivery proof"
-                ]
-              },
-              "source_basis": "USCIS processing times, uscis.gov/processing-times. Operational notes from USCIS published guidance."
-            }
+            "processing_time_context": {            
+{
+  "disclaimer": "Receipt notice timing only. Overall I-130 adjudication time varies significantly. Always check current USCIS processing times at https://egov.uscis.gov/processing-times/ for the applicable form category and office.",
+  "online": {
+    "receipt_notice_timing": "After successful submission and payment, USCIS provides a receipt notice in the petitioner's online account. USCIS states that receipt numbers may take up to 3 days for some forms; do not rely on a guaranteed same-day receipt.",
+    "operational_notes": [
+      "Online submission provides confirmation that the petition was submitted.",
+      "USCIS provides case updates and notices through the online account.",
+      "RFE responses and additional evidence can be submitted through the online account when the applicable upload option is available.",
+      "No physical mailing of the initial petition packet is required."
+    ]
+  },
+  "paper": {
+    "receipt_notice_timing": "After USCIS receives and accepts the paper filing, it issues a Form I-797C receipt notice. USCIS does not guarantee a fixed receipt-notice delivery timeframe.",
+    "operational_notes": [
+      "A USCIS online account is not required to submit a paper filing.",
+      "The petitioner can review the physical packet before mailing it.",
+      "Trackable shipping is recommended to retain proof of delivery."
+    ]
+  },
+  "source_basis": "USCIS Online Filing Options, USCIS Lockbox Filing Information, and USCIS Processing Times."
+}
           },
           "tool_data": {
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific decisions."
