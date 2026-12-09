@@ -2134,7 +2134,7 @@
             "filingMethodConfirmed": true,
             "filingMethod": "online"
           },
-          "step_description": "After you sign, the portal moves to payment. Pay the filing fee, submit the petition, and save the USCIS receipt notice when it is issued.",
+          "step_description": "After reviewing and signing, pay the Form I-130 filing fee through Pay.gov. Complete the payment and submission process, then save your USCIS receipt notice when it becomes available.",
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as review",
@@ -2147,7 +2147,7 @@
           "tool_data": {
             "id": "step_1_9",
             "title": "Pay Fee & Submit",
-            "subtitle": "After you sign, the portal moves to payment. Pay the filing fee, submit the petition, and save the USCIS receipt notice when it is issued.",
+            "subtitle": "Pay the Form I-130 filing fee through Pay.gov, complete submission, and save your USCIS receipt notice when it becomes available.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -2169,21 +2169,21 @@
               "eyebrow": "USCIS Portal · Payment Phase",
               "heading": "Pay the filing fee and submit the I-130",
               "features": [
-                "Payment comes after your review and signature",
-                "Pay by credit card, debit card or U.S. bank account (ACH)",
-                "Submit the petition once payment goes through",
-                "Save the receipt notice when USCIS issues it"
-              ]
+  "Payment follows the review and signature stage",
+  "Pay by credit card, debit card, prepaid card, or U.S. bank account",
+  "Complete the payment and submission process",
+  "Save your receipt notice when USCIS issues it"
+]
             },
             "fee_block": {
               "label": "Current online fee",
               "amount": "$625",
               "note": "Form I-130 · online filing",
               "details": [
-                "Confirm the exact amount shown in your portal",
+                "Confirm the exact amount shown in your USCIS account",
                 "Fees are confirmed non-refundable once submitted",
-                "Credit, debit, or ACH bank transfer accepted",
-                "A rejected filing gets no receipt date; for F-4 that means losing your place in line, so check every field before you pay"
+                "Online payment supports credit, debit, prepaid cards, and U.S. bank account withdrawals",
+                "A rejected petition does not retain its original filing date; a properly resubmitted petition receives a new filing date"
               ]
             },
             "guide_card": {
@@ -2208,7 +2208,7 @@
               {
                 "label": "Step 2 of 3, Enter payment details",
                 "heading": "Enter your payment method",
-                "instruction": "USCIS accepts credit cards, debit cards, and ACH bank transfers for online filings. Personal checks and money orders are not accepted for online submissions. Enter your payment details in the USCIS payment interface.",
+                "instruction": "USCIS directs online filers to Pay.gov to complete payment. You can pay using a credit card, debit card, prepaid card, or withdrawal from a U.S. bank account. Enter your payment details on the secure Pay.gov website.",
                 "url": "pay.gov",
                 "screenTitle": "USCIS Payment",
                 "screenDesc": "Choose Payment Method",
@@ -2217,12 +2217,12 @@
                   "src": "/assets/images/ir1-journey/c1_step9(online)/step4of5.png"
                 },
                 "caption": "USCIS uses Pay.gov for online fee collection. Your payment information is handled by that secure federal payment system.",
-                "note": "Do not close the browser tab during payment processing. Wait for the confirmation screen."
+                "note": "Make sure you are on the official pay.gov website before entering payment information. Wait for the payment process to finish and follow the instructions to return to USCIS."
               },
               {
                 "label": "Step 3 of 3, Receive your receipt notice",
                 "heading": "Submit the petition and save your receipt",
-                "instruction": "After the payment goes through, submit the petition. USCIS then issues a receipt notice (Form I-797C) with your receipt number, usually in your online account. Download and save it, it is your proof of filing and your case tracking number.",
+                "instruction": "After payment, USCIS processes your submission. For guided online filings, most receipt notices are available immediately in your USCIS account, although some may take up to 3 days. For PDF-upload filings, USCIS may take up to 30 days to accept the petition. Once accepted, save your receipt notice and receipt number.",
                 "url": "my.uscis.gov",
                 "screenTitle": "USCIS Payment",
                 "screenDesc": "Confirm Payment Amount",
@@ -2230,11 +2230,11 @@
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c1_step9(online)/step5of5.jpg"
                 },
-                "caption": "The receipt number lets you track your I-130 case status. It also begins the official USCIS processing clock.",
-                "note": null
+                "caption": "Your receipt number lets you track your Form I-130 case. For F-4 petitions, the priority date is based on the date USCIS properly files the petition. Keep your receipt notice for your records.",
+                "note": "For some PDF-upload filings, USCIS sends the receipt notice by mail rather than making it available in your online account. Check your USCIS account and mail for updates."
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nAlways verify the current fee at uscis.gov/g-1055 before paying, fees are subject to change."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nAlways verify the current fee at uscis.gov/g-1055 before paying, USCIS fees are subject to change."
           },
           "applicant_scope": "case"
         },
