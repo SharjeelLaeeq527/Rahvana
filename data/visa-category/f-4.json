@@ -1530,9 +1530,9 @@
               "eyebrow": "Official USCIS Â· myUSCIS Portal",
               "heading": "Create your secure USCIS online account",
               "features": [
-                "Free account at myaccount.uscis.gov",
-                "Required before online I-130 filing",
-                "Two-step verification for security",
+                "Free USCIS online account at myaccount.uscis.gov",
+                "Required for online Form I-130 filing",
+                "Two-step verification for account security",
                 "Choose \"applicant, petitioner, or requestor\""
               ],
               "button_label": "Create USCIS Account",
