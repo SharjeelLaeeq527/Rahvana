@@ -238,9 +238,7 @@ function findVaultDocForItem<T extends { documentDefId: string; applicantId?: st
     for (const opt of parentDef.suggestions) {
       const subId = mapDocumentNameToId(opt);
       if (subId !== mappedId && subId !== "misc-document") {
-        const m = uploadedDocs.find(
-          (d) => d.documentDefId === subId && matchesApplicant(d, subId)
-        );
+        const m = uploadedDocs.find((d) => d.documentDefId === subId && matchesApplicant(d, subId));
         if (m) return m;
       }
     }
@@ -360,9 +358,7 @@ export const StepView: React.FC<StepViewProps> = ({
   const ctxApplicants = useActiveApplicantsSafe();
   const activeApplicants = useMemo(
     () =>
-      ctxApplicants.length > 0
-        ? ctxApplicants
-        : resolveApplicantsList(null, rawState.metadata),
+      ctxApplicants.length > 0 ? ctxApplicants : resolveApplicantsList(null, rawState.metadata),
     [ctxApplicants, rawState.metadata]
   );
   const rawChapters = data.chapters || (data as any).stages;
@@ -2203,7 +2199,10 @@ export const StepView: React.FC<StepViewProps> = ({
             (() => {
               const rawGroups = tool.doc_list.groups || [];
               const isF4CivilDocsPerApplicant =
-                normJourneyType === "F4" && sId === "step_2_4" && isPerApplicant && !!selectedApplicant;
+                normJourneyType === "F4" &&
+                sId === "step_2_4" &&
+                isPerApplicant &&
+                !!selectedApplicant;
               const personalizedGroups =
                 isF4CivilDocsPerApplicant && selectedApplicant
                   ? filterCivilDocGroupsForApplicant(rawGroups, selectedApplicant)
@@ -2676,7 +2675,9 @@ export const StepView: React.FC<StepViewProps> = ({
                             if (isPerApplicant && sId === "step_2_3" && selectedApplicant) {
                               const jKey =
                                 candidateCtx?.activeJourneyKey ||
-                                (data.journey_type || "f4").toLowerCase().replace(/[^a-z0-9]/g, "") ||
+                                (data.journey_type || "f4")
+                                  .toLowerCase()
+                                  .replace(/[^a-z0-9]/g, "") ||
                                 "f4";
                               const sep = targetHref.includes("?") ? "&" : "?";
                               targetHref = `${targetHref}${sep}journeyKey=${encodeURIComponent(
@@ -2827,7 +2828,8 @@ export const StepView: React.FC<StepViewProps> = ({
           {sId === "step_2_3" &&
             (() => {
               const prof = profile as Record<string, any> | null;
-              const isF4PerApplicant = normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
+              const isF4PerApplicant =
+                normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
               const isDerivativeApplicant =
                 isF4PerApplicant && selectedApplicant?.relation !== "Principal";
 
