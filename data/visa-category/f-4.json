@@ -1801,10 +1801,10 @@
           "step_key": "step_1_7",
           "step_number": 7,
           "step_name": "Upload Forms & Evidence",
-          "step_short_description": "PDF, JPG or TIF, 12 MB max",
+          "step_short_description": "PDF, JPG, JPEG; 12 MB max",
           "step_type": "tool",
           "branch": "online",
-          "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
+          "step_description": "Upload your supporting documents through the USCIS online portal. Review each file for accuracy and readability before submitting your Form I-130.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
           "dependencies": [
@@ -1847,11 +1847,11 @@
               ]
             },
             "upload_requirements": [
-              "Accepted formats: PDF, JPG, JPEG, TIF or TIFF",
-              "Maximum file size: 12 MB per file",
-              "Files must not be encrypted or password-protected",
-              "Foreign-language documents require a certified English translation uploaded alongside the original"
-            ],
+  "Accepted formats: PDF, JPG, and JPEG; TIF or TIFF for some forms.",
+  "Maximum file size: 12 MB per file.",
+  "Files must not be encrypted or password-protected.",
+  "Foreign-language documents require the original, a full English translation, and the translator's certification."
+],
             "guide_card": {
               "title": "View Step-by-Step Upload Guide",
               "subtitle": "A focused walkthrough showing how to locate and complete the evidence upload section inside the USCIS portal."
@@ -1879,7 +1879,7 @@
               {
                 "label": "Step 2 of 4, Upload Documents",
                 "heading": "Attach your supporting evidence",
-                "instruction": "Upload each document individually using the upload interface. Attach the proof of U.S. citizenship, both siblings' birth certificates, and any other relationship evidence your case needs (the father's marriage records, step-relationship or adoption records, name-change records), plus certified translations.",
+                "instruction": "Upload your supporting evidence, including proof of U.S. citizenship, both siblings' birth certificates, and any additional relationship documents required for your case, such as parents' marriage records, adoption records, or step-relationship evidence.",,
                 "url": "my.uscis.gov",
                 "screenTitle": "Document Upload",
                 "screenDesc": "Attach all supporting files",
@@ -1897,7 +1897,7 @@
                     "label": "Upload"
                   }
                 ],
-                "note": "USCIS accepts PDF, JPG, JPEG, TIF and TIFF files up to 12 MB each. If a document is in a foreign language, upload the original AND the certified English translation as separate files."
+                "note": "Each file must be 12 MB or smaller. For foreign-language documents, upload the original, full English translation, and translator's certification. Keep each file clear and readable."
               },
               {
                 "label": "Step 3 of 4, Review Each File",
@@ -1916,7 +1916,7 @@
                     "label": "Preview Files"
                   }
                 ],
-                "note": "A blurry, rotated, or incomplete scan can lead to a Request for Evidence (RFE). Verify each file is fully legible before continuing."
+                "note": "Check that every document is complete, correctly oriented, and readable. Unclear or incomplete evidence may delay processing or lead to a Request for Evidence (RFE)."
               },
               {
                 "label": "Step 4 of 4, All Documents Attached",
@@ -1935,27 +1935,28 @@
                     "label": "Continue to Review"
                   }
                 ],
-                "note": "Adding documents after submission requires a separate request to USCIS. Double-check your uploads at this stage."
+                "note": "Review all required uploads before submitting. You may upload additional unsolicited evidence while your case is pending, if the option is available. Use the separate RFE response option when USCIS requests specific documents."
               }
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
-              "max_file_size_mb": 12,
-              "accepted_formats": [
-                "PDF",
-                "JPG",
-                "JPEG",
-                "TIF",
-                "TIFF"
-              ],
-              "guidance": [
-                "Each individual file must be 12 MB or smaller (USCIS portal limit)",
-                "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
-                "All non-English documents require a certified English translation uploaded alongside",
-                "Combine multi-page documents into a single PDF per category where appropriate"
-              ],
-              "source_basis": "USCIS online filing portal, file requirements published at myaccount.uscis.gov"
-            }
+  "max_file_size_mb": 12,
+  "accepted_formats": [
+    "PDF",
+    "JPG",
+    "JPEG",
+    "TIF",
+    "TIFF"
+  ],
+  "guidance": [
+    "Each individual file must be 12 MB or smaller.",
+    "Use clear, complete, and readable scans or photographs.",
+    "Do not upload encrypted or password-protected files.",
+    "For foreign-language documents, include the original, full English translation, and translator's certification.",
+    "Combine multi-page documents into a single PDF where practical, keeping within the file-size limit."
+  ],
+  "source_basis": "USCIS Online Filing Options and USCIS guidance on evidence uploads."
+}
           },
           "applicant_scope": "case"
         },
