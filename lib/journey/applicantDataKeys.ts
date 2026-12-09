@@ -18,6 +18,7 @@ export const APPLICANT_SCOPED_KEYS: ReadonlySet<string> = new Set([
   "civilDocsStatus",
   "med_date",
   "medicalBooking",
+  "pccFiling",
   "medicalStatus",
   "pcc_received",
   "pccStatus",

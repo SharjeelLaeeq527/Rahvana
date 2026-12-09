@@ -448,6 +448,13 @@ autoCompleteStepKey)` passes `autoCompleteStepKey` to `EmbeddedToolContainer`, s
   `PCC_LOCK_MONTHS = 4` after receipt (`pccRenewalDate`), a deliberate 2-month margin inside the
   real `PCC_VALIDITY_MONTHS = 6` (`pccExpiryDate`); Consultation (`isConsultationRequestLocked`)
   compares the full slot timestamp and never locks on cancelled/rejected sessions.
+  **F-4: Medical and PCC lock per applicant**, not per journey. The client sends the picked
+  person (`principal` / `drv-<uuid>`, toolbox launches = `principal`) as `applicantId`;
+  `book-appointment` and `police-verification/apply` check it against the candidate's roster
+  (`lib/journey/f4ServiceApplicant.ts`; the journey row's type is `f4` / `f4_candidateN`, so
+  use `isF4JourneyType`, never `=== "F4"`) and store it in `applicant_id`; `services-status`
+  filters by it (an F-4 row with no `applicant_id` counts as the principal's), and
+  `medicalBooking` / `pccFiling` are applicant-scoped case_data keys.
 - **Origin tagging:** journey launches write `source: "journey"` + `journey_slug` + `candidate_id`
   on the row (`app/api/consultation/route.ts` forwards them for consultations), which is how
   `services-status` separates journey requests from standalone / My Resources ones.
