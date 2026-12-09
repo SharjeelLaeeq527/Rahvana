@@ -43,7 +43,7 @@ export function StandaloneAccessGate({
   // Wait until the plan and wallet checks finish before deciding what to show.
   if (access.status === "checking") {
     return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#fafcff]">
+      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-surface">
         <Loader size="lg" text="Loading..." subText="" />
       </div>
     );
