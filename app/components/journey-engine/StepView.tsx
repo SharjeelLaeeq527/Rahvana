@@ -709,7 +709,11 @@ export const StepView: React.FC<StepViewProps> = ({
       // Shared Chapter 2 & 3 milestones (step numbers align across IR1 and IR5)
       step_2_10: { key: "dqDate", value: () => new Date().toISOString().slice(0, 10) },
       step_3_1: { key: "med_date", value: () => new Date().toISOString().slice(0, 10) }, // Medical exam date (if manually entered)
-      step_3_7: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
+      // Fallback only: the step_2_12 "Interview Appointment Received" tool saves the real
+      // interviewDate. In the engine JSONs (IR-5 / IR-2 / F-4) step_3_7 is "Review Document
+      // Readiness", which is weeks before the interview, so the fallback sits on step_3_9
+      // ("Attend Visa Interview"), where today really is the interview date.
+      step_3_9: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
       step_2_1: {
         key: "nvcCaseNum",
         value: () => "NVC2026-" + Math.floor(Math.random() * 1000000),

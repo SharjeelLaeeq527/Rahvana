@@ -201,7 +201,14 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
     origin: "journey",
     // Triggered only by F-4 PriorityDateWaitTool metadata so non-F4 journeys never receive it
     trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
-    suppressWhen: { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+    // Stops once the wait is over: the user finished the wait step or NVC opened the case.
+    suppressWhen: {
+      type: "any",
+      conditions: [
+        { type: "step_completed", stepKey: "step_2_f4_pd_wait" },
+        { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+      ],
+    },
     delayDays: 30,
     recurring: { intervalDays: 30 },
     priority: "normal",
@@ -214,11 +221,17 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
 
   {
     id: "c2_f4_ina203g_1yr_warning",
-    group: "c2_f4_pd_wait",
+    // Own group: the wait-period group is cancelled when the wait ends, which is exactly
+    // when this warning starts to matter.
+    group: "c2_f4_ina203g",
     chapter: 2,
     kind: "WAITING",
     origin: "journey",
-    trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
+    // The 203(g) year runs from NVC's visa-availability notice, not from the start of the
+    // wait. The user finishes the F-4-only wait step when their priority date is current,
+    // which is when NVC opens the case. Starting on the wait tool's save sent a monthly push
+    // for the whole (often 15+ year) wait.
+    trigger: { type: "step_completed", stepKey: "step_2_f4_pd_wait" },
     suppressWhen: { type: "metadata_key_exists", metadataKey: "dqSaved" },
     delayDays: 300,
     recurring: { intervalDays: 30 },

@@ -912,7 +912,12 @@ There are **two distinct reminder engines** (do not conflate):
   Triggers and suppressions are mostly metadata keys (`submissionDate`, `receiptNum`, `approvalDate`,
   `nvcCaseNum`, ...) set by the StepViews' `milestoneMetaMap`, so a category whose step keys differ
   must get the right map (engine StepView: IR-2 and F-4 share one). `suppressWhen` can be
-  `{ type: "any", conditions: [...] }`.
+  `{ type: "any", conditions: [...] }`. The registry has no per-category filter, so a
+  category-only reminder must trigger on a key only that category writes (F-4: the
+  `f4PriorityDateWait` metadata, or completing `step_2_f4_pd_wait`, which starts the INA 203(g)
+  one-year warning). In the engine StepView, `interviewDate` is saved by the step_2_12 tool;
+  the milestone-map fallback is step_3_9 "Attend Visa Interview" (step_3_7 is "Review Document
+  Readiness" in IR-5 / IR-2 / F-4).
 - `lib/reminders/ReminderEngine.ts` — auto-generates in-app reminders (IR-1/CR-1/IR-5)
   derived from case-strength `computeDocumentStage`/`alert-gating` via
   `generateReminders(journeyId)`.

@@ -63,3 +63,34 @@ it("every registry suppress condition evaluates on an empty journey", () => {
     expect(() => engine._isSuppressed(def.suppressWhen, state({}))).not.toThrow();
   }
 });
+
+describe("F-4 wait-period reminders", () => {
+  const def = (id: string) => {
+    const d = REMINDER_REGISTRY.find((r) => r.id === id);
+    if (!d) throw new Error(`missing reminder ${id}`);
+    return d;
+  };
+  const withSteps = (keys: string[], metadata: Record<string, unknown> = {}): JourneyStateLike => ({
+    completedStepKeys: new Set(keys),
+    metadata,
+    ceacStatus: null,
+  });
+
+  it("starts the INA 203(g) warning when the wait ends, not when the wait tool is saved", () => {
+    expect(def("c2_f4_ina203g_1yr_warning").trigger).toEqual({
+      type: "step_completed",
+      stepKey: "step_2_f4_pd_wait",
+    });
+  });
+
+  it("keeps the 203(g) warning out of the wait-period group that is cancelled when the wait ends", () => {
+    expect(def("c2_f4_ina203g_1yr_warning").group).not.toBe(def("c2_f4_bulletin_check").group);
+  });
+
+  it("stops the monthly bulletin check once the wait step is done or NVC opened the case", () => {
+    const s = def("c2_f4_bulletin_check").suppressWhen;
+    expect(engine._isSuppressed(s, withSteps([]))).toBe(false);
+    expect(engine._isSuppressed(s, withSteps(["step_2_f4_pd_wait"]))).toBe(true);
+    expect(engine._isSuppressed(s, withSteps([], { nvcCaseNum: "ISL2026000001" }))).toBe(true);
+  });
+});
