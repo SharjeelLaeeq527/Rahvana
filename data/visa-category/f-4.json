@@ -1971,9 +1971,9 @@
             "filingMethodConfirmed": true,
             "filingMethod": "online"
           },
-          "step_description": "Before you pay, open the filing summary in the USCIS portal, correct any errors, check that every evidence file is attached, and sign electronically with your full legal name.",
+          "step_description": "Before submitting, review the filing summary, correct any errors, confirm that your supporting evidence is attached, and provide the required signature. You will then proceed to payment to submit your petition.",
           "who": "Petitioner",
-          "where": "my.uscis.gov",
+          "where": "myaccount.uscis.gov",
           "timeline": "Same session as payment",
           "dependencies": [
             "step_1_7"
@@ -1984,7 +1984,7 @@
           "tool_data": {
             "id": "step_1_8",
             "title": "Review & Sign",
-            "subtitle": "Before you pay, open the filing summary in the USCIS portal, correct any errors, check that every evidence file is attached, and sign electronically with your full legal name.",
+            "subtitle": "Review your filing summary, check your evidence, and sign before proceeding to payment and submission.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -2009,14 +2009,16 @@
                 "Review the full filing summary in the portal",
                 "Correct any errors before you sign",
                 "Check that every evidence file is attached",
-                "Sign by entering your full legal name"
+                "Sign by entering your full legal name",
+                "Proceed to payment to submit your petition"
               ]
             },
             "review_checklist": [
-              "All form fields completed and accurate",
-              "All required evidence documents attached and verified",
-              "USCIS account email is actively monitored, receipts and notices will arrive there"
-            ],
+  "All form fields completed and accurate",
+  "All required evidence documents attached and verified",
+  "USCIS account email and contact details are correct",
+  "You can access your USCIS account to check receipts and notices"
+],
             "guide_card": {
               "title": "View Step-by-Step Review Guide",
               "subtitle": "Walk through the USCIS portal review: open the summary, check your evidence, and sign."
@@ -2025,7 +2027,7 @@
               {
                 "label": "Step 1 of 4, Review Your Petition",
                 "heading": "Open the filing review",
-                "instruction": "Sign in to your USCIS account, open your I-130 draft, and navigate to the <strong>review step</strong>. The portal will display a full summary of everything you have entered.",
+                "instruction": "Sign in to your USCIS account, open your Form I-130 filing, and proceed to the review stage. Review the information and documents displayed before continuing.",
                 "url": "myaccount.uscis.gov",
                 "screenTitle": "Filing Review",
                 "screenDesc": "Watch the review process",
@@ -2048,7 +2050,7 @@
                 "label": "Step 2 of 4, Open the Review Summary",
                 "heading": "Examine the complete filing summary",
                 "instruction": "Watch as the portal displays your complete filing summary. Review each section carefully to ensure <strong>all information is accurate and complete</strong>.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "Review Summary",
                 "screenDesc": "See your complete application",
                 "media": {
@@ -2070,7 +2072,7 @@
                 "label": "Step 3 of 4, Confirm Your Attached Evidence",
                 "heading": "Verify all supporting documents",
                 "instruction": "Within the review, verify that each piece of supporting evidence is correctly attached. Check that file names match the documents they represent and that nothing is missing.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "Evidence Confirmation",
                 "screenDesc": "Review attached documents",
                 "media": {
@@ -2086,36 +2088,36 @@
                 "note": "A missing or incorrect attachment is harder to fix after submission, verify each file at this stage."
               },
               {
-                "label": "Step 4 of 4, Enter Your Full Legal Name",
-                "heading": "Digitally sign your petition",
-                "instruction": "After completing the review, USCIS will prompt you to <strong>digitally sign</strong>. Enter your full legal name, first, middle (if applicable), and last, exactly as it appears in official documents.",
-                "url": "my.uscis.gov",
-                "screenTitle": "Electronic Signature",
-                "screenDesc": "Sign with your full legal name",
-                "media": {
-                  "type": "img",
-                  "src": "/assets/images/ir1-journey/c1_step10/04-enter-full-legal-name.png"
-                },
-                "fields": [
-                  {
-                    "type": "field",
-                    "placeholder": "First Name"
-                  },
-                  {
-                    "type": "field",
-                    "placeholder": "Middle Name (optional)"
-                  },
-                  {
-                    "type": "field",
-                    "placeholder": "Last Name"
-                  },
-                  {
-                    "type": "btn",
-                    "label": "Sign"
-                  }
-                ],
-                "note": "Once you sign and proceed to payment, going back to edit requires contacting USCIS. Be certain before continuing."
-              }
+  "label": "Step 4 of 4, Enter Your Full Legal Name",
+  "heading": "Digitally sign your petition",
+  "instruction": "Follow the USCIS instructions to digitally sign your petition. Enter your full legal name (first, middle, and last names) in the space provided.",
+  "url": "myaccount.uscis.gov",
+  "screenTitle": "Electronic Signature",
+  "screenDesc": "Sign with your full legal name",
+  "media": {
+    "type": "img",
+    "src": "/assets/images/ir1-journey/c1_step10/04-enter-full-legal-name.png"
+  },
+  "fields": [
+    {
+      "type": "field",
+      "placeholder": "First Name"
+    },
+    {
+      "type": "field",
+      "placeholder": "Middle Name (optional)"
+    },
+    {
+      "type": "field",
+      "placeholder": "Last Name"
+    },
+    {
+      "type": "btn",
+      "label": "Sign"
+    }
+  ],
+  "note": "Review everything carefully before submitting. Once USCIS receives your submitted petition, you cannot edit the filing through the online submission process."
+}
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview your filing carefully before signing. Fixing an error after submission is much harder."
           },
