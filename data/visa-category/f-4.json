@@ -1614,7 +1614,7 @@
                 "Sign in at myaccount.uscis.gov",
                 "Click \"File a Form Online\" on the dashboard",
                 "Select Form I-130 and begin the draft",
-                "Progress saves automatically as you go"
+                "You can save your draft and return to it; USCIS generally keeps drafts for 30 days after your last activity."
               ],
               "button_label": "Go to USCIS Portal",
               "button_launched_label": "Portal Opened",
@@ -1634,7 +1634,7 @@
               {
                 "label": "Step 1 of 8, Sign in to USCIS",
                 "heading": "Sign in to your USCIS account",
-                "instruction": "Go to <strong>myaccount.uscis.gov</strong> and sign in with the email address and password you set up when creating the account. Complete the two-step verification prompt.",
+                "instruction": "Go to <strong>myaccount.uscis.gov</strong> and sign in using the email address and password registered with your USCIS account. Enter the one-time verification code sent through your selected method.",
                 "url": "myaccount.uscis.gov",
                 "screenTitle": "USCIS Account Sign-In",
                 "screenDesc": "Enter your email and password",
@@ -1657,13 +1657,13 @@
                     "label": "Sign In"
                   }
                 ],
-                "note": "Two-step verification is required on every login, have your phone or authenticator app ready."
+                "note": "USCIS requires two-step verification each time you sign in. Keep access to your selected email, phone, or authentication app."
               },
               {
                 "label": "Step 2 of 8, Go to myUSCIS",
                 "heading": "Navigate to myUSCIS",
                 "instruction": "After signing in, you will be directed to the <strong>myUSCIS portal homepage</strong>. This is your central hub for filing forms, checking case status, and managing your USCIS cases.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "USCIS Portal",
                 "screenDesc": "MyUSCIS account access",
                 "media": {
@@ -1682,7 +1682,7 @@
                 "label": "Step 3 of 8, MyUSCIS Account Homepage",
                 "heading": "View your account homepage",
                 "instruction": "Your myUSCIS account homepage displays your <strong>filed cases, notices, and filing options</strong>. This is where you will manage all your online USCIS applications.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "MyUSCIS Dashboard",
                 "screenDesc": "Your account home and filing hub",
                 "media": {
@@ -1701,7 +1701,7 @@
                 "label": "Step 4 of 8, File a Form Online",
                 "heading": "Click 'File a Form Online'",
                 "instruction": "From your account homepage, locate and click the <strong>\"File a Form Online\"</strong> button. This is the starting point for all online form submissions.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "File a Form Online",
                 "screenDesc": "Start a new online application",
                 "media": {
@@ -1720,7 +1720,7 @@
                 "label": "Step 5 of 8, Select Form I-130",
                 "heading": "Find and select Form I-130",
                 "instruction": "After clicking \"File a Form Online,\" you will see a list of available forms. Locate <strong>Form I-130, Petition for Alien Relative</strong> and select it to begin.",
-                "url": "my.uscis.gov/file-online",
+                "url": "myaccount.uscis.gov/file-online",
                 "screenTitle": "Select Form",
                 "screenDesc": "Choose Form I-130",
                 "media": {
@@ -1736,29 +1736,29 @@
                 "note": null
               },
               {
-                "label": "Step 6 of 8, Review Filing Methods",
-                "heading": "Confirm your filing method",
-                "instruction": "USCIS may ask you to confirm your filing preference: <strong>guided online workflow</strong> or <strong>PDF upload method</strong>. Choose the guided online workflow for step-by-step assistance.",
-                "url": "my.uscis.gov",
-                "screenTitle": "Filing Methods",
-                "screenDesc": "Select guided online or PDF upload",
-                "media": {
-                  "type": "img",
-                  "src": "/assets/images/ir1-journey/c1_step7/06-filing-methods.png"
-                },
-                "fields": [
-                  {
-                    "type": "btn",
-                    "label": "Continue"
-                  }
-                ],
-                "note": null
-              },
+  "label": "Step 6 of 8, Choose Your Filing Method",
+  "heading": "Choose how to complete Form I-130",
+  "instruction": "USCIS offers two online filing options: <strong>Fill Out Form Fields Online</strong> for a guided workflow, or <strong>Upload a Filled-Out PDF Form</strong> to submit a completed PDF. Choose the method that matches how you prepared your petition.",
+  "url": "myaccount.uscis.gov",
+  "screenTitle": "Choose Filing Method",
+  "screenDesc": "Select guided form completion or PDF upload",
+  "media": {
+    "type": "img",
+    "src": "/assets/images/ir1-journey/c1_step7/06-filing-methods.png"
+  },
+  "fields": [
+    {
+      "type": "btn",
+      "label": "Continue"
+    }
+  ],
+  "note": "Form I-130 is currently available through both online filing options."
+},
               {
                 "label": "Step 7 of 8, Begin the I-130 Form",
                 "heading": "Start filling out Form I-130",
                 "instruction": "The USCIS portal will walk you through the form <strong>section by section</strong>. Enter your information carefully, progress saves automatically as you go.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "Form I-130",
                 "screenDesc": "Begin the application form",
                 "media": {
@@ -1771,13 +1771,13 @@
                     "label": "Start Form"
                   }
                 ],
-                "note": "You can save your progress and return later to continue, the system will remember where you left off."
+                "note": "You can save your draft and return later. USCIS generally keeps drafts for 30 days after your last activity."
               },
               {
                 "label": "Step 8 of 8, Fill Required Fields",
                 "heading": "Complete all required sections",
                 "instruction": "Fill in all required fields carefully and accurately. <strong>Your answers must match your official documents</strong>. Check twice before moving to the next section.",
-                "url": "my.uscis.gov",
+                "url": "myaccount.uscis.gov",
                 "screenTitle": "Fill Form Sections",
                 "screenDesc": "Enter all required information",
                 "media": {
