@@ -107,12 +107,21 @@ export function DocCaseStrengthMeter({
   const allClean = !hasIssues && !hasExtras;
 
   // Header tone
-  const headerColor =
+  const headerStyle =
     missingRequired.length > 0 || consistencyIssues.length > 0
-      ? "#dc2626"
+      ? {
+          boxClass: "border-destructive/30 bg-destructive/10 text-destructive",
+          textClass: "text-destructive",
+        }
       : hasExtras
-        ? "#d97706"
-        : "#059669";
+        ? {
+            boxClass: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            textClass: "text-amber-700 dark:text-amber-300",
+          }
+        : {
+            boxClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+            textClass: "text-emerald-700 dark:text-emerald-300",
+          };
 
   const headerLabel =
     missingRequired.length > 0
@@ -133,47 +142,49 @@ export function DocCaseStrengthMeter({
           : CheckCircle2;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
       {/* Compact header */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50/60 transition-colors"
-        style={{ background: open ? "white" : "#fafbfc" }}
+        className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-muted/50 transition-colors ${
+          open ? "bg-card" : "bg-muted/30"
+        }`}
       >
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: `${headerColor}15`, border: `1.5px solid ${headerColor}33` }}
+          className={`w-10 h-10 rounded-xl border-[1.5px] flex items-center justify-center shrink-0 ${headerStyle.boxClass}`}
         >
-          <HeaderIcon size={18} color={headerColor} />
+          <HeaderIcon size={18} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400">
+          <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
             {contextLabel}
           </div>
-          <div className="text-[13.5px] font-extrabold text-slate-900 mt-0.5 truncate">
+          <div className="text-[13.5px] font-extrabold text-foreground mt-0.5 truncate">
             {stepName || "Your Documents"}
           </div>
-          <div className="text-[11px] font-semibold mt-0.5" style={{ color: headerColor }}>
+          <div className={`text-[11px] font-semibold mt-0.5 ${headerStyle.textClass}`}>
             {headerLabel}
           </div>
         </div>
         <ChevronDown
           size={15}
-          className="text-slate-400 shrink-0 transition-transform duration-200"
+          className="text-muted-foreground shrink-0 transition-transform duration-200"
           style={{ transform: open ? "rotate(180deg)" : "rotate(0)" }}
         />
       </button>
 
       {/* Expanded body */}
       {open && (
-        <div className="border-t border-slate-100 p-3 flex flex-col gap-3 bg-[#fafbfc]">
+        <div className="border-t border-border p-3 flex flex-col gap-3 bg-muted/30">
           {/* All clean state — only when no missing AND no extras */}
           {allClean && (
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-              <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
               <div>
-                <div className="text-[12.5px] font-bold text-emerald-900">All documents ready!</div>
-                <div className="text-[11px] text-emerald-700">
+                <div className="text-[12.5px] font-bold text-emerald-900 dark:text-emerald-200">
+                  All documents ready!
+                </div>
+                <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
                   Your case looks complete for this step.
                 </div>
               </div>
@@ -182,21 +193,21 @@ export function DocCaseStrengthMeter({
 
           {/* 🔴 Missing required */}
           {missingRequired.length > 0 && (
-            <div className="rounded-xl border border-red-200 bg-red-50 overflow-hidden">
-              <div className="px-3 py-2 bg-red-100/60 border-b border-red-200 flex items-center gap-2">
-                <AlertTriangle size={13} className="text-red-600" />
-                <span className="text-[11.5px] font-bold text-red-800">These are missing</span>
+            <div className="rounded-xl border border-destructive/30 bg-destructive/10 overflow-hidden">
+              <div className="px-3 py-2 bg-destructive/15 border-b border-destructive/20 flex items-center gap-2">
+                <AlertTriangle size={13} className="text-destructive" />
+                <span className="text-[11.5px] font-bold text-destructive">These are missing</span>
               </div>
               <ul className="p-3 flex flex-col gap-2">
                 {missingRequired.map((m) => (
                   <li key={m.id} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-[12px] font-semibold text-slate-900 leading-snug">
+                      <div className="text-[12px] font-semibold text-foreground leading-snug">
                         {m.name}
                       </div>
                       {m.subtitle && (
-                        <div className="text-[10.5px] text-slate-600 leading-snug mt-0.5">
+                        <div className="text-[10.5px] text-muted-foreground leading-snug mt-0.5">
                           {m.subtitle}
                         </div>
                       )}
@@ -239,11 +250,11 @@ export function DocCaseStrengthMeter({
                   <li key={c.id} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-[12px] font-semibold text-slate-900 leading-snug">
+                      <div className="text-[12px] font-semibold text-foreground leading-snug">
                         {c.label}
                       </div>
                       {c.hint && (
-                        <div className="text-[10.5px] text-amber-800 leading-snug mt-0.5">
+                        <div className="text-[10.5px] text-amber-800 dark:text-amber-300 leading-snug mt-0.5">
                           {c.hint}
                         </div>
                       )}
@@ -256,23 +267,23 @@ export function DocCaseStrengthMeter({
 
           {/* ⭐ Helpful additions */}
           {hasExtras && (
-            <div className="rounded-xl border border-blue-200 bg-blue-50 overflow-hidden">
-              <div className="px-3 py-2 bg-blue-100/60 border-b border-blue-200 flex items-center gap-2">
-                <Star size={13} className="text-blue-600" />
-                <span className="text-[11.5px] font-bold text-blue-800">
+            <div className="rounded-xl border border-primary/20 bg-primary/10 overflow-hidden">
+              <div className="px-3 py-2 bg-primary/15 border-b border-primary/20 flex items-center gap-2">
+                <Star size={13} className="text-primary" />
+                <span className="text-[11.5px] font-bold text-primary">
                   Add these to make your case stronger
                 </span>
               </div>
               <ul className="p-3 flex flex-col gap-2">
                 {helpfulExtras.slice(0, 5).map((d) => (
                   <li key={d.id} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-[12px] font-semibold text-slate-900 leading-snug">
+                      <div className="text-[12px] font-semibold text-foreground leading-snug">
                         {d.name}
                       </div>
                       {d.subtitle && (
-                        <div className="text-[10.5px] text-slate-600 leading-snug mt-0.5">
+                        <div className="text-[10.5px] text-muted-foreground leading-snug mt-0.5">
                           {d.subtitle}
                         </div>
                       )}
@@ -281,14 +292,14 @@ export function DocCaseStrengthMeter({
                           <button
                             type="button"
                             onClick={() => onOpenGuide(d.guideUrl!)}
-                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 hover:underline cursor-pointer text-left"
+                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-primary hover:underline cursor-pointer text-left"
                           >
                             Learn more <ExternalLink size={9} />
                           </button>
                         ) : (
                           <Link
                             href={d.guideUrl}
-                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 hover:underline"
+                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-primary hover:underline"
                           >
                             Learn more <ExternalLink size={9} />
                           </Link>
@@ -298,7 +309,7 @@ export function DocCaseStrengthMeter({
                   </li>
                 ))}
                 {helpfulExtras.length > 5 && (
-                  <li className="text-[10.5px] text-blue-700 font-semibold pl-3.5">
+                  <li className="text-[10.5px] text-primary font-semibold pl-3.5">
                     +{helpfulExtras.length - 5} more in the checklist below
                   </li>
                 )}
@@ -306,7 +317,7 @@ export function DocCaseStrengthMeter({
             </div>
           )}
 
-          <p className="text-[9.5px] text-slate-400 text-center italic px-2">
+          <p className="text-[9.5px] text-muted-foreground text-center italic px-2">
             Not legal advice, just a friendly check based on what you&apos;ve filled in.
           </p>
         </div>
