@@ -1397,15 +1397,20 @@
           ],
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 4,
-          "actions": [
-            "Complete Part 1: Relationship (select Brother/Sister and answer whether you are related by adoption)",
-            "Complete Parts 2 and 3: Information about you, the petitioner",
-            "Complete Part 4: Information about your sibling, including their spouse and children",
-            "Complete the remaining parts (statement, contact details, and signature)",
-            "Review all information",
-            "Upload supporting documents"
-          ],
+          "display_order": 4,         
+[
+  "Complete Part 1: Relationship. Select Brother/Sister and answer the questions about adoption.",
+  "Complete Part 2: Petitioner Information, including personal details, parents, address history, marital history, and employment.",
+  "Complete Part 3: Petitioner Biographic Information.",
+  "Complete Part 4: Beneficiary Information, including personal details, address and employment history, marital history, and information about their spouse and children.",
+  "In Part 4, select the appropriate option for immigrant visa processing abroad (Question 62). Select only one of Questions 61 or 62.",
+  "Complete Part 5: Other Information, including details of any previous petitions, if applicable.",
+  "Complete Part 6: Petitioner's Statement, Contact Information, Declaration, and Signature.",
+  "Complete Part 7 if an interpreter helped and Part 8 if someone else prepared the petition.",
+  "Use Part 9 if additional space is needed to answer any question.",
+  "Review the completed form for accuracy and completeness.",
+  "Upload supporting documents when filing online, or prepare document copies for paper filing."
+],
           "output": "Completed I-130 form",
           "official_source": "https://www.uscis.gov/i-130",
           "relevant_tools": [
@@ -1454,18 +1459,20 @@
               "href": "/visa-forms/i130/wizard",
               "note": "Opens in a new browser tab, you can return to the roadmap anytime"
             },
-            "support_cards": [
-              {
-                "label": "Have these ready",
-                "items": [
-                  "Petitioner's U.S. citizenship proof",
-                  "Petitioner's birth certificate and the beneficiary's birth certificate showing a shared parent",
-                  "Beneficiary's passport or NADRA CNIC details",
-                  "Father's marriage records, step-relationship records, or adoption records, if applicable",
-                  "Addresses and employment history for the periods requested on Form I-130",
-                  "Names and dates of birth of the beneficiary's spouse and children (listed on Form I-130)"
-                ]
-              },
+            "support_cards": [             
+{
+  "label": "Have these ready",
+  "items": [
+    "Petitioner's proof of U.S. citizenship.",
+    "Petitioner's and beneficiary's birth certificates showing at least one common parent.",
+    "If the siblings share a father but have different mothers: marriage certificates showing the father's marriages to each mother, and evidence that any prior marriages were legally terminated.",
+    "If the claimed sibling relationship involves adoption or a stepparent: relevant adoption or family relationship records, subject to USCIS eligibility and evidence requirements.",
+    "Beneficiary's identifying information, including passport details if available.",
+    "Petitioner's address and employment history for the last five years.",
+    "Beneficiary's current address, employment, marital history, and other information requested on Form I-130.",
+    "Names, dates of birth, and relationships of the beneficiary's spouse and children."
+  ]
+},
               {
                 "label": "Good to know",
                 "items": [
