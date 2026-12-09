@@ -58,7 +58,7 @@ function getCurrentStage(
     return {
       stage: "Journey Complete",
       status: "Visa Issued",
-      statusColor: "#afdbdb",
+      statusColor: "rgb(175, 219, 219)",
     };
   }
 
@@ -67,7 +67,7 @@ function getCurrentStage(
     return {
       stage: "Post-Interview",
       status: "Visa Approved",
-      statusColor: "#afdbdb",
+      statusColor: "rgb(175, 219, 219)",
       upcomingEvent: "Awaiting visa issuance",
     };
   }
@@ -77,7 +77,7 @@ function getCurrentStage(
     return {
       stage: "Post-Interview",
       status: "221(g) Administrative Processing",
-      statusColor: "#cdadcc",
+      statusColor: "rgb(205, 173, 204)",
       upcomingEvent: "Respond to 221(g) requirements",
     };
   }
@@ -87,7 +87,7 @@ function getCurrentStage(
     return {
       stage: "Medical & Interview",
       status: "Interview Scheduled",
-      statusColor: "#0d7377",
+      statusColor: "rgb(13, 115, 119)",
       upcomingEvent: `Interview, ${interviewDate}${tracking.interview_time ? ` at ${tracking.interview_time}` : ""}`,
       upcomingDate: interviewDate,
     };
@@ -98,7 +98,7 @@ function getCurrentStage(
     return {
       stage: "Documentarily Qualified",
       status: "Awaiting Interview Scheduling",
-      statusColor: "#0d7377",
+      statusColor: "rgb(13, 115, 119)",
       upcomingEvent: "Interview date pending embassy scheduling",
     };
   }
@@ -109,7 +109,7 @@ function getCurrentStage(
       stage: "NVC Document Processing",
       status:
         tracking.dq_status === "qualified" ? "Documentarily Qualified" : "Documents Under Review",
-      statusColor: tracking.dq_status === "qualified" ? "#0d7377" : "#89a4a0",
+      statusColor: tracking.dq_status === "qualified" ? "rgb(13, 115, 119)" : "rgb(137, 164, 160)",
     };
   }
 
@@ -117,7 +117,7 @@ function getCurrentStage(
   return {
     stage: "Petition Preparation",
     status: "Gathering Documents",
-    statusColor: "#89a4a0",
+    statusColor: "rgb(137, 164, 160)",
   };
 }
 
@@ -137,33 +137,28 @@ export function CaseStatusHero({
   return (
     <section className="relative rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(13,115,119,0.12),0_4px_16px_rgba(0,0,0,0.06)]">
       {/* Background — brand teal gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0d7377] via-[#095c5f] to-[#063e40]" />
-      <div className="absolute top-0 right-0 w-80 h-80 bg-white/6 rounded-full -translate-y-1/3 translate-x-1/4 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#afdbdb]/8 rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[rgb(13,115,119)] via-[rgb(9,92,95)] to-[rgb(6,62,64)]" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-zinc-50/10 rounded-full -translate-y-1/3 translate-x-1/4 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-48 h-48 bg-[rgb(175,219,219)]/10 rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl pointer-events-none" />
 
       {/* Top accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#afdbdb] via-[#0d7377] to-transparent opacity-60" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[rgb(175,219,219)] via-[rgb(13,115,119)] to-transparent opacity-60" />
 
       <div className="relative z-10 p-6 md:p-8">
         {/* Top row: eyebrow + stage chip */}
         <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-50/40">
               Current Stage
             </span>
             <span
-              className="text-[10px] font-bold uppercase tracking-[0.1em] px-3 py-1 rounded-full border"
-              style={{
-                background: `${statusColor}20`,
-                borderColor: `${statusColor}60`,
-                color: statusColor,
-              }}
+              className="text-[10px] font-bold uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-zinc-50/25 bg-zinc-50/10 text-zinc-50/90"
             >
               {stage}
             </span>
           </div>
           {isLocked && (
-            <span className="text-[9px] font-bold uppercase tracking-widest text-white/30 flex items-center gap-1">
+            <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-50/30 flex items-center gap-1">
               <ShieldCheck size={12} /> Read-Only
             </span>
           )}
@@ -173,13 +168,13 @@ export function CaseStatusHero({
         <div className="flex flex-col gap-5">
           {/* Top: Status + upcoming event */}
           <div>
-            <h1 className="text-white/95 text-2xl md:text-[28px] font-black leading-tight mb-2">
+            <h1 className="text-zinc-50/95 text-2xl md:text-[28px] font-black leading-tight mb-2">
               {status}
             </h1>
 
             {upcomingEvent && (
-              <div className="flex items-center gap-2 text-white/50 text-sm mt-3">
-                <Calendar size={14} className="shrink-0 text-white/30" />
+              <div className="flex items-center gap-2 text-zinc-50/60 text-sm mt-3">
+                <Calendar size={14} className="shrink-0 text-zinc-50/40" />
                 <span>{upcomingEvent}</span>
               </div>
             )}
@@ -187,18 +182,18 @@ export function CaseStatusHero({
             {/* Quick meta row */}
             <div className="flex items-center gap-4 mt-4 flex-wrap">
               {meta.filingMethod && (
-                <div className="text-[11px] text-white/30">
-                  Filing: <span className="text-white/60 font-semibold">{meta.filingMethod}</span>
+                <div className="text-[11px] text-zinc-50/40">
+                  Filing: <span className="text-zinc-50/75 font-semibold">{meta.filingMethod}</span>
                 </div>
               )}
               {meta.receiptNum && (
-                <div className="text-[11px] text-white/30">
-                  Receipt: <span className="text-white/60 font-semibold">{meta.receiptNum}</span>
+                <div className="text-[11px] text-zinc-50/40">
+                  Receipt: <span className="text-zinc-50/75 font-semibold">{meta.receiptNum}</span>
                 </div>
               )}
               {meta.nvcCaseNum && (
-                <div className="text-[11px] text-white/30">
-                  NVC: <span className="text-white/60 font-semibold">{meta.nvcCaseNum}</span>
+                <div className="text-[11px] text-zinc-50/40">
+                  NVC: <span className="text-zinc-50/75 font-semibold">{meta.nvcCaseNum}</span>
                 </div>
               )}
             </div>
@@ -206,23 +201,23 @@ export function CaseStatusHero({
 
           {/* Bottom row: Next action CTA */}
           {nextActionData && !isLocked && (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-zinc-50/10">
               <div className="flex-1 min-w-0 w-full sm:w-auto">
-                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/35 mb-1">
+                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-50/40 mb-1">
                   Next Action
                 </div>
-                <div className="text-[16px] font-bold text-white/90 leading-snug">
+                <div className="text-[16px] font-bold text-zinc-50/95 leading-snug">
                   {nextActionData.step.step_name}
                 </div>
                 {nextActionData.step.step_description && (
-                  <p className="text-[12px] text-white/45 leading-relaxed mt-1 max-w-md">
+                  <p className="text-[12px] text-zinc-50/55 leading-relaxed mt-1 max-w-md">
                     {nextActionData.step.step_description}
                   </p>
                 )}
               </div>
               <button
                 onClick={onContinue}
-                className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-white hover:bg-white/90 text-[#0d7377] rounded-xl font-bold text-[14px] shadow-lg shadow-black/10 transition-all active:scale-95 group w-full sm:w-auto"
+                className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-zinc-50 hover:bg-zinc-50/90 text-[rgb(13,115,119)] rounded-xl font-bold text-[14px] shadow-lg shadow-black/10 transition-all active:scale-95 group w-full sm:w-auto"
               >
                 Continue Journey
                 <ArrowRight
@@ -234,9 +229,9 @@ export function CaseStatusHero({
             </div>
           )}
           {isLocked && (
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/15 rounded-xl w-fit">
-              <AlertTriangle size={14} className="text-[#cdadcc]" />
-              <span className="text-[11px] font-semibold text-white/50">
+            <div className="flex items-center gap-2 px-4 py-2 bg-zinc-50/10 border border-zinc-50/15 rounded-xl w-fit">
+              <AlertTriangle size={14} className="text-[rgb(205,173,204)]" />
+              <span className="text-[11px] font-semibold text-zinc-50/60">
                 Journey in read-only mode
               </span>
             </div>
