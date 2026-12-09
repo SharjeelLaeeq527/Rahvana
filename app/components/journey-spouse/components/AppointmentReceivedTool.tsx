@@ -72,22 +72,22 @@ export const AppointmentReceivedTool: React.FC<AppointmentReceivedToolProps> = (
 
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380">
-      <div className="relative bg-[#1a0a18] rounded-[16px] p-[26px_28px] mb-[18px] overflow-hidden shadow-xl">
+      <div className="relative bg-[rgb(26,10,24)] rounded-[16px] p-[26px_28px] mb-[18px] overflow-hidden shadow-xl">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-amber-400 to-transparent opacity-80" />
-        <div className="text-[10px] font-bold tracking-widest uppercase text-white/40 mb-[7px]">
+        <div className="text-[10px] font-bold tracking-widest uppercase text-zinc-50/40 mb-[7px]">
           {data.heroBanner.eyebrow}
         </div>
-        <div className="text-[22px] text-white/95 leading-[1.2] mb-[8px]">
+        <div className="text-[22px] text-zinc-50/95 leading-[1.2] mb-[8px]">
           {data.heroBanner.title}
         </div>
-        <div className="text-[13px] text-white/55">{data.heroBanner.sub}</div>
+        <div className="text-[13px] text-zinc-50/55">{data.heroBanner.sub}</div>
       </div>
 
       {!interviewSaved ? (
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[22px_24px] mb-[14px] shadow-sm">
+        <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[22px_24px] mb-[14px] shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] mb-[16px]">
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold text-slate-500 uppercase">
+              <label className="text-[11px] font-bold text-muted-foreground uppercase">
                 Interview Date
               </label>
               <input
@@ -98,7 +98,7 @@ export const AppointmentReceivedTool: React.FC<AppointmentReceivedToolProps> = (
                   setInterviewDate(e.target.value);
                   setErrors((prev) => ({ ...prev, interviewDate: "" }));
                 }}
-                className={`p-2.5 border rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.interviewDate ? "border-red-500 bg-red-50/30" : ""}`}
+                className={`p-2.5 border border-border bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.interviewDate ? "border-red-500 bg-red-500/10" : ""}`}
               />
               {errors.interviewDate && (
                 <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -108,9 +108,9 @@ export const AppointmentReceivedTool: React.FC<AppointmentReceivedToolProps> = (
             </div>
             <div className="flex flex-col gap-1">
               <div className="flex justify-between items-center">
-                <label className="text-[11px] font-bold text-slate-500 uppercase">Location</label>
+                <label className="text-[11px] font-bold text-muted-foreground uppercase">Location</label>
                 <span
-                  className={`text-[9px] font-medium ${consulateLocation.length >= 50 ? "text-red-500" : "text-slate-400"}`}
+                  className={`text-[9px] font-medium ${consulateLocation.length >= 50 ? "text-red-500" : "text-muted-foreground"}`}
                 >
                   {consulateLocation.length}/50
                 </span>
@@ -125,7 +125,7 @@ export const AppointmentReceivedTool: React.FC<AppointmentReceivedToolProps> = (
                   setConsulateLocation(val);
                   setErrors((prev) => ({ ...prev, consulateLocation: "" }));
                 }}
-                className={`p-2.5 border rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.consulateLocation ? "border-red-500 bg-red-50/30" : ""}`}
+                className={`p-2.5 border border-border bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.consulateLocation ? "border-red-500 bg-red-500/10" : ""}`}
               />
               {errors.consulateLocation && (
                 <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -164,12 +164,12 @@ export const AppointmentReceivedTool: React.FC<AppointmentReceivedToolProps> = (
           </button>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 flex justify-between items-center shadow-sm">
+        <div className="bg-emerald-500/10 border border-emerald-500/30 p-5 rounded-2xl mb-4 flex justify-between items-center shadow-sm">
           <div>
-            <div className="text-[10px] uppercase font-black text-emerald-800 mb-1">
+            <div className="text-[10px] uppercase font-black text-emerald-700 dark:text-emerald-300 mb-1">
               ✓ Interview Scheduled
             </div>
-            <div className="text-sm font-bold text-emerald-900">
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
               {interviewDate} · {consulateLocation}
             </div>
           </div>
