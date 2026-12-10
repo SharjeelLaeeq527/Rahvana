@@ -289,9 +289,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ]
+                      "q2s1": ["half_father"]
                     }
                   },
                   {
@@ -318,9 +316,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ]
+                      "q2s1": ["half_father"]
                     }
                   },
                   {
@@ -347,13 +343,8 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ],
-                      "q2s2": [
-                        "no",
-                        "unsure"
-                      ]
+                      "q2s1": ["half_father"],
+                      "q2s2": ["no", "unsure"]
                     }
                   },
                   {
@@ -381,9 +372,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "step"
-                      ]
+                      "q2s1": ["step"]
                     }
                   },
                   {
@@ -415,13 +404,8 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "step"
-                      ],
-                      "q2s4": [
-                        "yes",
-                        "unsure"
-                      ]
+                      "q2s1": ["step"],
+                      "q2s4": ["yes", "unsure"]
                     }
                   },
                   {
@@ -454,9 +438,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "adopted"
-                      ]
+                      "q2s1": ["adopted"]
                     }
                   },
                   {
@@ -483,11 +465,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "full",
-                        "half_mother",
-                        "half_father"
-                      ]
+                      "q2s1": ["full", "half_mother", "half_father"]
                     }
                   }
                 ],
@@ -1188,9 +1166,7 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": [
-            "step_1_2"
-          ],
+          "dependencies": ["step_1_2"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1222,11 +1198,11 @@
                 "price": "$675",
                 "subtitle": "mail the petition packet to USCIS",
                 "features": [
-    "Submit printed forms and supporting document copies.",
-    "Pay by credit, debit, or prepaid card using Form G-1450, or by ACH debit from a U.S. bank account using Form G-1650.",
-    "Receive Form I-797C receipt notice after USCIS accepts the filing.",
-    "Same eligibility and adjudication standards as online filing."
-  ],
+                  "Submit printed forms and supporting document copies.",
+                  "Pay by credit, debit, or prepaid card using Form G-1450, or by ACH debit from a U.S. bank account using Form G-1650.",
+                  "Receive Form I-797C receipt notice after USCIS accepts the filing.",
+                  "Same eligibility and adjudication standards as online filing."
+                ],
                 "icon": "Mail",
                 "color": "violet"
               }
@@ -1289,18 +1265,18 @@
                       "signal": "neutral"
                     }
                   ]
-                },        
-{
-  "id": "doc-upload",
-  "question": "Are the required documents available in digital form for upload?",
-  "helper": "Online filing requires uploading scanned or photographed copies. Paper filing uses physical copies sent by mail.",
-  "hint": {
-    "items": [
-      "USCIS generally accepts PDF, JPG, and JPEG files. Some forms may also accept TIFF files.",
-      "Files must be clear and fully legible and generally cannot exceed 12 MB per file.",
-      "A flatbed scanner can help produce clearer scans of dense documents, such as a Nikah Nama."
-    ]
-  },
+                },
+                {
+                  "id": "doc-upload",
+                  "question": "Are the required documents available in digital form for upload?",
+                  "helper": "Online filing requires uploading scanned or photographed copies. Paper filing uses physical copies sent by mail.",
+                  "hint": {
+                    "items": [
+                      "USCIS generally accepts PDF, JPG, and JPEG files. Some forms may also accept TIFF files.",
+                      "Files must be clear and fully legible and generally cannot exceed 12 MB per file.",
+                      "A flatbed scanner can help produce clearer scans of dense documents, such as a Nikah Nama."
+                    ]
+                  },
                   "options": [
                     {
                       "label": "Yes, documents are ready or easy to scan",
@@ -1343,28 +1319,27 @@
                 }
               ]
             },
-            "processing_time_context": {            
-{
-  "disclaimer": "Receipt notice timing only. Overall I-130 adjudication time varies significantly. Always check current USCIS processing times at https://egov.uscis.gov/processing-times/ for the applicable form category and office.",
-  "online": {
-    "receipt_notice_timing": "After successful submission and payment, USCIS provides a receipt notice in the petitioner's online account. USCIS states that receipt numbers may take up to 3 days for some forms; do not rely on a guaranteed same-day receipt.",
-    "operational_notes": [
-      "Online submission provides confirmation that the petition was submitted.",
-      "USCIS provides case updates and notices through the online account.",
-      "RFE responses and additional evidence can be submitted through the online account when the applicable upload option is available.",
-      "No physical mailing of the initial petition packet is required."
-    ]
-  },
-  "paper": {
-    "receipt_notice_timing": "After USCIS receives and accepts the paper filing, it issues a Form I-797C receipt notice. USCIS does not guarantee a fixed receipt-notice delivery timeframe.",
-    "operational_notes": [
-      "A USCIS online account is not required to submit a paper filing.",
-      "The petitioner can review the physical packet before mailing it.",
-      "Trackable shipping is recommended to retain proof of delivery."
-    ]
-  },
-  "source_basis": "USCIS Online Filing Options, USCIS Lockbox Filing Information, and USCIS Processing Times."
-}
+            "processing_time_context": {
+              "disclaimer": "Receipt notice timing only. Overall I-130 adjudication time varies significantly. Always check current USCIS processing times at https://egov.uscis.gov/processing-times/ for the applicable form category and office.",
+              "online": {
+                "receipt_notice_timing": "After successful submission and payment, USCIS provides a receipt notice in the petitioner's online account. USCIS states that receipt numbers may take up to 3 days for some forms; do not rely on a guaranteed same-day receipt.",
+                "operational_notes": [
+                  "Online submission provides confirmation that the petition was submitted.",
+                  "USCIS provides case updates and notices through the online account.",
+                  "RFE responses and additional evidence can be submitted through the online account when the applicable upload option is available.",
+                  "No physical mailing of the initial petition packet is required."
+                ]
+              },
+              "paper": {
+                "receipt_notice_timing": "After USCIS receives and accepts the paper filing, it issues a Form I-797C receipt notice. USCIS does not guarantee a fixed receipt-notice delivery timeframe.",
+                "operational_notes": [
+                  "A USCIS online account is not required to submit a paper filing.",
+                  "The petitioner can review the physical packet before mailing it.",
+                  "Trackable shipping is recommended to retain proof of delivery."
+                ]
+              },
+              "source_basis": "USCIS Online Filing Options, USCIS Lockbox Filing Information, and USCIS Processing Times."
+            }
           },
           "tool_data": {
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific decisions."
@@ -1392,25 +1367,23 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 2,
           "is_required": true,
-          "display_order": 4,         
-[
-  "Complete Part 1: Relationship. Select Brother/Sister and answer the questions about adoption.",
-  "Complete Part 2: Petitioner Information, including personal details, parents, address history, marital history, and employment.",
-  "Complete Part 3: Petitioner Biographic Information.",
-  "Complete Part 4: Beneficiary Information, including personal details, address and employment history, marital history, and information about their spouse and children.",
-  "In Part 4, select the appropriate option for immigrant visa processing abroad (Question 62). Select only one of Questions 61 or 62.",
-  "Complete Part 5: Other Information, including details of any previous petitions, if applicable.",
-  "Complete Part 6: Petitioner's Statement, Contact Information, Declaration, and Signature.",
-  "Complete Part 7 if an interpreter helped and Part 8 if someone else prepared the petition.",
-  "Use Part 9 if additional space is needed to answer any question.",
-  "Review the completed form for accuracy and completeness.",
-  "Upload supporting documents when filing online, or prepare document copies for paper filing."
-],
+          "display_order": 4,
+          "actions": [
+            "Complete Part 1: Relationship. Select Brother/Sister and answer the questions about adoption.",
+            "Complete Part 2: Petitioner Information, including personal details, parents, address history, marital history, and employment.",
+            "Complete Part 3: Petitioner Biographic Information.",
+            "Complete Part 4: Beneficiary Information, including personal details, address and employment history, marital history, and information about their spouse and children.",
+            "In Part 4, select the appropriate option for immigrant visa processing abroad (Question 62). Select only one of Questions 61 or 62.",
+            "Complete Part 5: Other Information, including details of any previous petitions, if applicable.",
+            "Complete Part 6: Petitioner's Statement, Contact Information, Declaration, and Signature.",
+            "Complete Part 7 if an interpreter helped and Part 8 if someone else prepared the petition.",
+            "Use Part 9 if additional space is needed to answer any question.",
+            "Review the completed form for accuracy and completeness.",
+            "Upload supporting documents when filing online, or prepare document copies for paper filing."
+          ],
           "output": "Completed I-130 form",
           "official_source": "https://www.uscis.gov/i-130",
           "relevant_tools": [
@@ -1459,20 +1432,20 @@
               "href": "/visa-forms/i130/wizard",
               "note": "Opens in a new browser tab, you can return to the roadmap anytime"
             },
-            "support_cards": [             
-{
-  "label": "Have these ready",
-  "items": [
-    "Petitioner's proof of U.S. citizenship.",
-    "Petitioner's and beneficiary's birth certificates showing at least one common parent.",
-    "If the siblings share a father but have different mothers: marriage certificates showing the father's marriages to each mother, and evidence that any prior marriages were legally terminated.",
-    "If the claimed sibling relationship involves adoption or a stepparent: relevant adoption or family relationship records, subject to USCIS eligibility and evidence requirements.",
-    "Beneficiary's identifying information, including passport details if available.",
-    "Petitioner's address and employment history for the last five years.",
-    "Beneficiary's current address, employment, marital history, and other information requested on Form I-130.",
-    "Names, dates of birth, and relationships of the beneficiary's spouse and children."
-  ]
-},
+            "support_cards": [
+              {
+                "label": "Have these ready",
+                "items": [
+                  "Petitioner's proof of U.S. citizenship.",
+                  "Petitioner's and beneficiary's birth certificates showing at least one common parent.",
+                  "If the siblings share a father but have different mothers: marriage certificates showing the father's marriages to each mother, and evidence that any prior marriages were legally terminated.",
+                  "If the claimed sibling relationship involves adoption or a stepparent: relevant adoption or family relationship records, subject to USCIS eligibility and evidence requirements.",
+                  "Beneficiary's identifying information, including passport details if available.",
+                  "Petitioner's address and employment history for the last five years.",
+                  "Beneficiary's current address, employment, marital history, and other information requested on Form I-130.",
+                  "Names, dates of birth, and relationships of the beneficiary's spouse and children."
+                ]
+              },
               {
                 "label": "Good to know",
                 "items": [
@@ -1501,9 +1474,7 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1582,9 +1553,7 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_5"
-          ],
+          "dependencies": ["step_1_5"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1736,24 +1705,24 @@
                 "note": null
               },
               {
-  "label": "Step 6 of 8, Choose Your Filing Method",
-  "heading": "Choose how to complete Form I-130",
-  "instruction": "USCIS offers two online filing options: <strong>Fill Out Form Fields Online</strong> for a guided workflow, or <strong>Upload a Filled-Out PDF Form</strong> to submit a completed PDF. Choose the method that matches how you prepared your petition.",
-  "url": "myaccount.uscis.gov",
-  "screenTitle": "Choose Filing Method",
-  "screenDesc": "Select guided form completion or PDF upload",
-  "media": {
-    "type": "img",
-    "src": "/assets/images/ir1-journey/c1_step7/06-filing-methods.png"
-  },
-  "fields": [
-    {
-      "type": "btn",
-      "label": "Continue"
-    }
-  ],
-  "note": "Form I-130 is currently available through both online filing options."
-},
+                "label": "Step 6 of 8, Choose Your Filing Method",
+                "heading": "Choose how to complete Form I-130",
+                "instruction": "USCIS offers two online filing options: <strong>Fill Out Form Fields Online</strong> for a guided workflow, or <strong>Upload a Filled-Out PDF Form</strong> to submit a completed PDF. Choose the method that matches how you prepared your petition.",
+                "url": "myaccount.uscis.gov",
+                "screenTitle": "Choose Filing Method",
+                "screenDesc": "Select guided form completion or PDF upload",
+                "media": {
+                  "type": "img",
+                  "src": "/assets/images/ir1-journey/c1_step7/06-filing-methods.png"
+                },
+                "fields": [
+                  {
+                    "type": "btn",
+                    "label": "Continue"
+                  }
+                ],
+                "note": "Form I-130 is currently available through both online filing options."
+              },
               {
                 "label": "Step 7 of 8, Begin the I-130 Form",
                 "heading": "Start filling out Form I-130",
@@ -1807,9 +1776,7 @@
           "step_description": "Upload your supporting documents through the USCIS online portal. Review each file for accuracy and readability before submitting your Form I-130.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_6"
-          ],
+          "dependencies": ["step_1_6"],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1847,11 +1814,11 @@
               ]
             },
             "upload_requirements": [
-  "Accepted formats: PDF, JPG, and JPEG; TIF or TIFF for some forms.",
-  "Maximum file size: 12 MB per file.",
-  "Files must not be encrypted or password-protected.",
-  "Foreign-language documents require the original, a full English translation, and the translator's certification."
-],
+              "Accepted formats: PDF, JPG, and JPEG; TIF or TIFF for some forms.",
+              "Maximum file size: 12 MB per file.",
+              "Files must not be encrypted or password-protected.",
+              "Foreign-language documents require the original, a full English translation, and the translator's certification."
+            ],
             "guide_card": {
               "title": "View Step-by-Step Upload Guide",
               "subtitle": "A focused walkthrough showing how to locate and complete the evidence upload section inside the USCIS portal."
@@ -1879,7 +1846,7 @@
               {
                 "label": "Step 2 of 4, Upload Documents",
                 "heading": "Attach your supporting evidence",
-                "instruction": "Upload your supporting evidence, including proof of U.S. citizenship, both siblings' birth certificates, and any additional relationship documents required for your case, such as parents' marriage records, adoption records, or step-relationship evidence.",,
+                "instruction": "Upload your supporting evidence, including proof of U.S. citizenship, both siblings' birth certificates, and any additional relationship documents required for your case, such as parents' marriage records, adoption records, or step-relationship evidence.",
                 "url": "my.uscis.gov",
                 "screenTitle": "Document Upload",
                 "screenDesc": "Attach all supporting files",
@@ -1940,23 +1907,17 @@
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
-  "max_file_size_mb": 12,
-  "accepted_formats": [
-    "PDF",
-    "JPG",
-    "JPEG",
-    "TIF",
-    "TIFF"
-  ],
-  "guidance": [
-    "Each individual file must be 12 MB or smaller.",
-    "Use clear, complete, and readable scans or photographs.",
-    "Do not upload encrypted or password-protected files.",
-    "For foreign-language documents, include the original, full English translation, and translator's certification.",
-    "Combine multi-page documents into a single PDF where practical, keeping within the file-size limit."
-  ],
-  "source_basis": "USCIS Online Filing Options and USCIS guidance on evidence uploads."
-}
+              "max_file_size_mb": 12,
+              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
+              "guidance": [
+                "Each individual file must be 12 MB or smaller.",
+                "Use clear, complete, and readable scans or photographs.",
+                "Do not upload encrypted or password-protected files.",
+                "For foreign-language documents, include the original, full English translation, and translator's certification.",
+                "Combine multi-page documents into a single PDF where practical, keeping within the file-size limit."
+              ],
+              "source_basis": "USCIS Online Filing Options and USCIS guidance on evidence uploads."
+            }
           },
           "applicant_scope": "case"
         },
@@ -1975,9 +1936,7 @@
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": [
-            "step_1_7"
-          ],
+          "dependencies": ["step_1_7"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2014,11 +1973,11 @@
               ]
             },
             "review_checklist": [
-  "All form fields completed and accurate",
-  "All required evidence documents attached and verified",
-  "USCIS account email and contact details are correct",
-  "You can access your USCIS account to check receipts and notices"
-],
+              "All form fields completed and accurate",
+              "All required evidence documents attached and verified",
+              "USCIS account email and contact details are correct",
+              "You can access your USCIS account to check receipts and notices"
+            ],
             "guide_card": {
               "title": "View Step-by-Step Review Guide",
               "subtitle": "Walk through the USCIS portal review: open the summary, check your evidence, and sign."
@@ -2088,36 +2047,36 @@
                 "note": "A missing or incorrect attachment is harder to fix after submission, verify each file at this stage."
               },
               {
-  "label": "Step 4 of 4, Enter Your Full Legal Name",
-  "heading": "Digitally sign your petition",
-  "instruction": "Follow the USCIS instructions to digitally sign your petition. Enter your full legal name (first, middle, and last names) in the space provided.",
-  "url": "myaccount.uscis.gov",
-  "screenTitle": "Electronic Signature",
-  "screenDesc": "Sign with your full legal name",
-  "media": {
-    "type": "img",
-    "src": "/assets/images/ir1-journey/c1_step10/04-enter-full-legal-name.png"
-  },
-  "fields": [
-    {
-      "type": "field",
-      "placeholder": "First Name"
-    },
-    {
-      "type": "field",
-      "placeholder": "Middle Name (optional)"
-    },
-    {
-      "type": "field",
-      "placeholder": "Last Name"
-    },
-    {
-      "type": "btn",
-      "label": "Sign"
-    }
-  ],
-  "note": "Review everything carefully before submitting. Once USCIS receives your submitted petition, you cannot edit the filing through the online submission process."
-}
+                "label": "Step 4 of 4, Enter Your Full Legal Name",
+                "heading": "Digitally sign your petition",
+                "instruction": "Follow the USCIS instructions to digitally sign your petition. Enter your full legal name (first, middle, and last names) in the space provided.",
+                "url": "myaccount.uscis.gov",
+                "screenTitle": "Electronic Signature",
+                "screenDesc": "Sign with your full legal name",
+                "media": {
+                  "type": "img",
+                  "src": "/assets/images/ir1-journey/c1_step10/04-enter-full-legal-name.png"
+                },
+                "fields": [
+                  {
+                    "type": "field",
+                    "placeholder": "First Name"
+                  },
+                  {
+                    "type": "field",
+                    "placeholder": "Middle Name (optional)"
+                  },
+                  {
+                    "type": "field",
+                    "placeholder": "Last Name"
+                  },
+                  {
+                    "type": "btn",
+                    "label": "Sign"
+                  }
+                ],
+                "note": "Review everything carefully before submitting. Once USCIS receives your submitted petition, you cannot edit the filing through the online submission process."
+              }
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nReview your filing carefully before signing. Fixing an error after submission is much harder."
           },
@@ -2138,9 +2097,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as review",
-          "dependencies": [
-            "step_1_8"
-          ],
+          "dependencies": ["step_1_8"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2169,11 +2126,11 @@
               "eyebrow": "USCIS Portal · Payment Phase",
               "heading": "Pay the filing fee and submit the I-130",
               "features": [
-  "Payment follows the review and signature stage",
-  "Pay by credit card, debit card, prepaid card, or U.S. bank account",
-  "Complete the payment and submission process",
-  "Save your receipt notice when USCIS issues it"
-]
+                "Payment follows the review and signature stage",
+                "Pay by credit card, debit card, prepaid card, or U.S. bank account",
+                "Complete the payment and submission process",
+                "Save your receipt notice when USCIS issues it"
+              ]
             },
             "fee_block": {
               "label": "Current online fee",
@@ -2250,23 +2207,22 @@
             "filingMethod": "paper"
           },
           "display_number_override": 5,
-          "step_description": "Before mailing anything to USCIS, print the completed I-130 form from Rahvana, at normal size, and in a clear readable format.",
+          "step_description": "Before mailing your petition to USCIS, download and print the completed Form I-130 generated through Rahvana's Autoform Filler. Print every page single-sided on US Letter-size paper (8.5 × 11 inches), and make sure the form is complete and readable.",
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "is_required": true,
           "display_order": 10,
           "action_data": {
             "id": "paper-forms-print",
-            "hero_heading": "Print your completed forms",
-            "hero_description": "Use the completed forms generated through Rahvana's Autoform Filler. Print the final versions only, keep every page in order, and make sure nothing is cut off or scaled incorrectly.",
+            "hero_heading": "Print your completed Form I130",
+            "hero_description": "Use the completed Form I-130 generated through Rahvana's Autoform Filler. Print every page single-sided on US Letter-size paper, keep the pages in order, and make sure the edition date and page numbers are visible.",
             "badge": "Paper-only step",
             "action_tips": [
-              "Print full pages at standard size without shrinking or cropping.",
-              "Use the final completed versions of both forms before moving to payment and packet assembly."
+              "Print every page single-sided on US Letter-size paper (8.5 × 11 inches).",
+              "Use the same current Form I-130 edition for every page, with page numbers and edition date visible.",
+              "Check that all pages are complete, clear, and readable before assembling your filing packet."
             ],
             "guide_button_label": "View guide",
             "second_card_title": "Mark this step done",
@@ -2295,12 +2251,16 @@
             "action_items_title": "Before you continue",
             "action_items": [
               {
-                "title": "Print form",
-                "description": "Make sure you print the completed I-130 form so the packet is ready for assembly."
+                "title": "Print Form I-130",
+                "description": "Print the complete Form I-130 generated through Rahvana, including all pages, even if some pages contain no answers."
               },
               {
                 "title": "Check page quality",
-                "description": "Every page should be sharp, legible, and complete. If a page looks faint or clipped, reprint it."
+                "description": "Make sure every page is clear, complete, correctly oriented, and not cut off or faded."
+              },
+              {
+                "title": "Check print settings",
+                "description": "Use single-sided US Letter-size paper (8.5 × 11 inches) and keep the edition date and page numbers visible."
               }
             ],
             "guide_steps": [
@@ -2310,7 +2270,7 @@
                 "text": "In USCIS Petition Filing, navigate to the <strong>Print Hard Copy of the Form</strong> step, and click on <strong>Print I-130</strong> button.",
                 "url": "uscis-petition",
                 "visual": "<img src=\"/assets/images/ir5-journey/c1_step10/1-click-button.png\" alt=\"Navigate to print forms\" style=\"width:100%; \" />",
-                "note": "If you have not added this document in the Document Vault yet, you will get an error. First upload the document there, then try again."
+                "note": "Rahvana requires the completed Form I-130 to be available in your Document Vault before you can use the print option. Upload it there first if it is missing."
               },
               {
                 "label": "Print guide Â· Step 2",
@@ -2329,12 +2289,12 @@
                 "note": "Make sure you have a compatible printer connected and selected."
               },
               {
-                "label": "Print guide Â· Step 4",
+                "label": "Print guide · Step 4",
                 "title": "Set paper size and orientation",
-                "text": "Select the correct paper size: Use <strong>US Letter size (8.5\" Ã— 11\") only </strong>Do not use A4 paper, even if printing from Pakistan or overseas. Match your printer settings to the document orientation and select \"Actual Size.\"",
+                "text": "Select <strong>US Letter size (8.5 × 11 inches)</strong> and print on one side of each page. Adjust the scale and margins as needed to ensure the form's page numbers and edition date remain visible.",
                 "url": "paper-setup",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step11/4-select-paper-size.png\" alt=\"Set paper size\" style=\"width:100%; \" />",
-                "note": "USCIS strictly mandates Letter size for scanning and processing. A4 paper is not accepted and may result in your application being rejected or delayed."
+                "note": "USCIS requires standard US Letter-size pages printed single-sided. Do not use A4 paper for your paper filing."
               },
               {
                 "label": "Print guide Â· Step 5",
@@ -2347,7 +2307,7 @@
               {
                 "label": "Download guide Â· Step 1",
                 "title": "Navigate to the Print Hard Copy step",
-                "text": "In USCIS Petition Filing, navigate to the <strong>Print Hard Copy of Form</strong> step, and click on <strong>Print I-130</strong> button.",
+                "text": "In USCIS Petition Filing, navigate to the <strong>Print Hard Copy of the Form</strong> step, and click the <strong>Print I-130</strong> button.",
                 "url": "uscis-petition",
                 "visual": "<img src=\"/assets/images/ir5-journey/c1_step10/1-click-button.png\" alt=\"Navigate to download forms\" style=\"width:100%; \" />",
                 "note": "If you have not added this document in the Document Vault yet, you will get an error. First upload the document there, then try again."
@@ -2388,9 +2348,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_10"
-          ],
+          "dependencies": ["step_1_10"],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2456,15 +2414,11 @@
                 },
                 {
                   "value": "ACH with Form G-1650",
-                  "label": "ACH with Form G-1650"
+                  "label": "U.S. bank account with Form G-1650"
                 },
                 {
-                  "value": "Fee Exemption with Form G-1651",
-                  "label": "Paper payment with a Form G-1651 exemption"
-                },
-                {
-                  "value": "Other verified method",
-                  "label": "Other verified method"
+                  "value": "Paper payment with Form G-1651",
+                  "label": "Paper payment with G-1651 exemption"
                 }
               ]
             },
@@ -2543,9 +2497,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_11"
-          ],
+          "dependencies": ["step_1_11"],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2666,15 +2618,15 @@
                 },
                 {
                   "id": "legitimation",
-                  "label": "Legitimation records",
+                  "label": "Evidence that the parents married before the child turned 18, or records showing the child was legally legitimated before turning 18",
                   "position": "supporting section",
-                  "required_when": "the link is through the father and a sibling was born to unmarried parents (legitimation)"
+                  "required_when": "the siblings share a father and either sibling was born to unmarried parents"
                 },
                 {
                   "id": "adoption",
-                  "label": "Adoption decree and 2-year custody and residence evidence",
+                  "label": "Adoption decree and evidence of at least 2 years of legal custody and residence with the adoptive parent(s)",
                   "position": "supporting section",
-                  "required_when": "a sibling was adopted"
+                  "required_when": "the sibling relationship is based on adoption"
                 },
                 {
                   "id": "step_marriage",
@@ -2684,9 +2636,9 @@
                 },
                 {
                   "id": "father_child_evidence",
-                  "label": "Evidence of a genuine father-child relationship (support, contact, recognition, living together)",
+                  "label": "Evidence of a genuine father-child relationship, such as financial support, living together, correspondence, or continued parental involvement",
                   "position": "supporting section",
-                  "required_when": "the link is through the father, a sibling was born to unmarried parents, and was not legitimated"
+                  "required_when": "the siblings share a father, either sibling was born to unmarried parents, and that sibling was not legitimated before turning 18"
                 },
                 {
                   "id": "translations",
@@ -2716,9 +2668,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130-addresses",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_12"
-          ],
+          "dependencies": ["step_1_12"],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2743,7 +2693,7 @@
             "mailing_card": {
               "title": "Save mailing details",
               "subtitle": "Store carrier and tracking number so paper filing path can rejoin receipt tracking.",
-              "carrier_placeholder": "Carrier (USPS, UPS, FedEx)",
+              "carrier_placeholder": "Carrier (DHL, FedEx, UPS, or USPS)",
               "tracking_placeholder": "Tracking number"
             },
             "chips": [
@@ -2768,7 +2718,11 @@
               },
               {
                 "title": "Delivery confirmation",
-                "description": "Once the shipment shows delivered, keep that proof. After that, the flow merges back into the same receipt-notice steps as online filing."
+                "description": "When the carrier marks the shipment as delivered, save the delivery proof. Delivery does not mean USCIS has accepted the petition. USCIS must review the package before issuing a receipt notice or returning a rejected filing."
+              },
+              {
+                "title": "Copy of the submitted packet",
+                "description": "Keep a complete copy of everything mailed to USCIS, including Form I-130, supporting evidence, payment documents, and the courier receipt."
               }
             ],
             "guide_steps": [
@@ -2782,17 +2736,17 @@
               {
                 "label": "Mailing guide Â· Step 2",
                 "title": "Confirm the current USCIS filing address",
-                "text": "Before mailing, open the official USCIS page Direct Filing Addresses for Form I-130 and pick the address that matches your situation: the petitioner lives inside the United States, or the petitioner lives outside the United States.",
+                "text": "Open the official USCIS Direct Filing Addresses for Form I-130 page. Because this is an F-4 sibling petition, use the address for a petitioner who lives outside the United States. Choose the address that matches your delivery service: the USPS P.O. Box for USPS, or the street address for FedEx, UPS, or DHL.",
                 "url": "uscis.gov/i-130-addresses",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step1.jpg\" alt=\"Confirm USCIS filing address\" style=\"width:100%;\" />",
-                "note": "Do not mail to an old address saved from a previous screenshot or conversation."
+                "note": "USCIS changed its Form I-130 filing locations on December 1, 2026. Always recheck the official address immediately before mailing. The limited embassy-filing exception for certain immediate-relative petitions does not apply to an F-4 sibling petition."
               },
               {
                 "label": "Mailing guide Â· Step 3",
                 "title": "Choose a trackable mailing service",
-                "text": "Select a mailing carrier and shipping service that includes tracking and delivery confirmation before sending the packet to USCIS.",
+                "text": "Choose USPS, FedEx, DHL, or UPS and select a service that provides a tracking number. Make sure you use the USCIS address intended for that specific delivery service.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step5.jpg\" alt=\"Choose a trackable mailing service\" style=\"width:100%;\" />",
-                "note": "Tracking and delivery confirmation help prove the packet was successfully delivered to USCIS. Keep the receipt, you may need it later."
+                "note": "Keep the courier receipt and tracking number. If using FedEx, do not select its Adult Signature Required option; USCIS lockboxes cannot accept those deliveries."
               },
               {
                 "label": "Mailing guide Â· Step 4",
@@ -2805,10 +2759,10 @@
               {
                 "label": "Mailing guide Â· Step 5",
                 "title": "Watch for delivery, then wait for the USCIS receipt notice",
-                "text": "Once the carrier shows delivered, keep the proof and then watch for USCIS acceptance and the receipt notice.",
+                "text": "After the carrier confirms delivery, keep the delivery record and watch for USCIS to process the filing. If accepted, USCIS will issue a receipt notice. If the package is rejected, USCIS will return it with information about the rejection.",
                 "url": "rahvana.com/visa-category/f4-journey",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step3.jpg\" alt=\"Watch for delivery and receipt notice\" style=\"width:100%;\" />",
-                "note": "After delivery, the paper path rejoins the same receipt-notice and case-tracking flow used in the online branch."
+                "note": "Keep checking for the USCIS receipt notice after delivery. If you have not received a receipt after 30 business days of processing, you can contact USCIS Lockbox Support."
               }
             ]
           },
@@ -2831,10 +2785,7 @@
           "who": "Petitioner",
           "where": "egov.uscis.gov / my.uscis.gov",
           "timeline": "When the receipt notice arrives",
-          "dependencies": [
-            "step_1_9",
-            "step_1_13"
-          ],
+          "dependencies": ["step_1_9", "step_1_13"],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3035,9 +2986,7 @@
           "who": "Petitioner",
           "where": "egov.uscis.gov",
           "timeline": "Ongoing while the I-130 is pending",
-          "dependencies": [
-            "step_1_15"
-          ],
+          "dependencies": ["step_1_15"],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3178,19 +3127,13 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Note any new record that supports your relationship, for example a corrected civil document or a new FRC.",
-                "buttons": [
-                  "Add note",
-                  "Mark planned"
-                ]
+                "buttons": ["Add note", "Mark planned"]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": [
-                  "Save reminder",
-                  "Open notes"
-                ]
+                "buttons": ["Save reminder", "Open notes"]
               }
             ],
             "tutorial_steps": [
@@ -3202,11 +3145,7 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": [
-                  "Receipt number required",
-                  "Last action shown",
-                  "Official USCIS tool"
-                ],
+                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3217,12 +3156,7 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": [
-                  "Received",
-                  "Actively reviewed",
-                  "RFE",
-                  "Approved"
-                ],
+                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3233,11 +3167,7 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": [
-                  "Prep checklist",
-                  "Coming next",
-                  "Useful right now"
-                ],
+                "pills": ["Prep checklist", "Coming next", "Useful right now"],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3248,11 +3178,7 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": [
-                  "Conditional branches",
-                  "Next step unlocks",
-                  "Action clarity"
-                ],
+                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3279,9 +3205,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": [
-            "step_1_16"
-          ],
+          "dependencies": ["step_1_16"],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3412,9 +3336,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 19,
           "step_description": "USCIS may issue a Request for Evidence (RFE) or Notice of Intent to Deny (NOID) if additional information or documents are needed. Respond fully before the stated deadline.",
@@ -3591,9 +3513,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3662,9 +3582,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3733,9 +3651,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3843,13 +3759,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": [
-            "step_1_19",
-            "step_1_20",
-            "step_1_21",
-            "step_1_22",
-            "step_1_25"
-          ],
+          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3916,9 +3826,7 @@
           "who": "Petitioner",
           "where": "Denial notice / USCIS (Form I-290B or EOIR-29)",
           "timeline": "Varies, deadlines apply",
-          "dependencies": [
-            "step_1_23"
-          ],
+          "dependencies": ["step_1_23"],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -4032,9 +3940,7 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -4181,10 +4087,7 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_16",
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_16", "step_1_18"],
           "tool_data": {
             "eyebrow": {
               "chapter": "Chapter 1 Â· USCIS Petition Filing",
@@ -4332,10 +4235,7 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": [
-                  "Save a digital copy",
-                  "Keep the original safe"
-                ],
+                "pills": ["Save a digital copy", "Keep the original safe"],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4347,11 +4247,7 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": [
-                  "Approval date",
-                  "Receipt number",
-                  "Priority date"
-                ],
+                "pills": ["Approval date", "Receipt number", "Priority date"],
                 "note": "For F-4, the priority date is the key date: it decides when your sibling can get a visa."
               },
               {
@@ -4365,11 +4261,7 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": [
-                  "Visa Bulletin",
-                  "Valid documents",
-                  "Contact details"
-                ],
+                "pills": ["Visa Bulletin", "Valid documents", "Contact details"],
                 "note": "Check the Visa Bulletin for current F4 dates instead of assuming one fixed waiting window."
               }
             ],
@@ -6116,9 +6008,7 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -6127,12 +6017,8 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -6140,9 +6026,7 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864 (x2)",
@@ -6151,15 +6035,9 @@
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -9232,10 +9110,7 @@
           "dependencies": ["step_3_11b"],
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "both"]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -9351,11 +9226,7 @@
           "dependencies": ["step_3_11b"],
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "further_review",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
           },
           "actions": [
             "Monitor CEAC status weekly",
