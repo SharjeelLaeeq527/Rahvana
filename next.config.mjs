@@ -193,6 +193,8 @@ const nextConfig = {
 
   outputFileTracingIncludes: {
     "/api/**/*": ["./data/**/*"],
+    // lib/visa-checker/f4Bulletin.ts reads the bulletin snapshot from the backend folder.
+    "/api/visa-bulletin/**/*": ["./backend/data/visa-checker-dates.json"],
   },
 };
 

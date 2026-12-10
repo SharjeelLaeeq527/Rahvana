@@ -102,7 +102,6 @@ const JOURNEY_META: Record<string, JourneyMeta> = {
     name: "F-4 Sibling Visa",
     description: "A guided immigration journey for brothers and sisters of U.S. citizens.",
     route: f4journeyHref,
-    // No F-4 cover image yet; the generic journey image until one is designed.
     image: "/assets/images/f4-sbilings.png",
     code: "F-4",
   },

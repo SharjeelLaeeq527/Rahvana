@@ -67,7 +67,7 @@ describe("F-4 q2: each relationship type sees only its own questions", () => {
   it.each([
     ["full", ["q2s1", "q2s6"]],
     ["half_mother", ["q2s1", "q2s6"]],
-    ["adopted", ["q2s1", "q2s5"]],
+    ["adopted", ["q2s1", "q2s5", "q2s5b", "q2s5c"]],
     ["unsure", ["q2s1"]],
   ])("%s", (type, expected) => {
     expect(visibleIds({ q2s1: type })).toEqual(expected);
@@ -76,7 +76,7 @@ describe("F-4 q2: each relationship type sees only its own questions", () => {
   it("half_father: father questions; legitimation only for a birth outside marriage", () => {
     expect(visibleIds({ q2s1: "half_father", q2s2: "yes" })).toEqual(["q2s1", "q2s2", "q2s2b", "q2s6"]);
     expect(visibleIds({ q2s1: "half_father", q2s2: "no" })).toEqual([
-      "q2s1", "q2s2", "q2s2b", "q2s3", "q2s6",
+      "q2s1", "q2s2", "q2s3", "q2s2b", "q2s6",
     ]);
   });
 
@@ -99,14 +99,19 @@ describe("F-4 q2 results", () => {
   it.each([
     [{ q2s1: "full", q2s6: "no" }, "pass"],
     [{ q2s1: "half_mother", q2s6: "no" }, "pass"],
-    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "yes", q2s6: "no" }, "pass"],
-    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "no", q2s6: "no" }, "review"],
-    [{ q2s1: "half_father", q2s2: "no", q2s2b: "yes", q2s3: "yes", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "sequential", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "overlapping", q2s6: "no" }, "review"],
+    [{ q2s1: "half_father", q2s2: "no", q2s3: "legitimated", q2s2b: "sequential", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "no", q2s3: "bona_fide", q2s2b: "sequential", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "no", q2s3: "no", q2s2b: "sequential", q2s6: "no" }, "review"],
     [{ q2s1: "step", q2s4: "yes", q2s4b: "intact" }, "pass"],
     [{ q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing" }, "caution"],
     [{ q2s1: "step", q2s4: "no" }, "stop"],
-    [{ q2s1: "adopted", q2s5: "yes" }, "pass"],
-    [{ q2s1: "adopted", q2s5: "no" }, "stop"],
+    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "yes", q2s5c: "yes" }, "pass"],
+    [{ q2s1: "adopted", q2s5: "no", q2s5b: "yes", q2s5c: "yes" }, "stop"],
+    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "no", q2s5c: "yes" }, "stop"],
+    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "yes", q2s5c: "no" }, "stop"],
+    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "unsure", q2s5c: "yes" }, "review"],
     [{ q2s1: "not_sibling" }, "stop"],
   ])("%j -> %s", (answers, want) => {
     expect(result(answers as QuestAnswers)).toBe(want);
@@ -114,7 +119,9 @@ describe("F-4 q2 results", () => {
 
   it("a stale father answer does not affect an adopted sibling's result", () => {
     // The user first answered as half_father ("married to both mothers"), then switched to adopted.
-    expect(result({ q2s1: "adopted", q2s5: "yes", q2s2: "yes", q2s2b: "no" })).toBe("pass");
+    expect(
+      result({ q2s1: "adopted", q2s5: "yes", q2s5b: "yes", q2s5c: "yes", q2s2: "yes", q2s2b: "overlapping" })
+    ).toBe("pass");
   });
 });
 

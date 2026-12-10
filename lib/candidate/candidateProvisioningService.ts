@@ -20,7 +20,7 @@ import {
   poolMembers,
 } from "./candidateKeys";
 import { CANDIDATE_ID_HIGH_WATER_KEY, loadAllocationState } from "./candidateAllocation";
-import { primaryCandidateDefaults } from "./categoryDefaults";
+// import { primaryCandidateDefaults } from "./categoryDefaults";
 import type { CandidateProfile, CandidateTier } from "@/types/candidate";
 import { DocumentDatabaseStorage } from "@/lib/document-vault/storage-database";
 import { journeyService } from "@/lib/journey/service";
@@ -29,6 +29,7 @@ import {
   journeyBaseCategory,
   journeyConfigPathFor,
 } from "@/lib/journey/journeyConfig";
+import type { CandidateRelation } from "@/types/candidate";
 
 /**
  * Config a paid journey is seeded from. Categories without their own config keep the
@@ -38,6 +39,18 @@ function provisioningConfigPath(canonicalVisa: string): string {
   return hasJourneyConfig(canonicalVisa)
     ? journeyConfigPathFor(canonicalVisa)
     : "data/visa-category/ir-1.json";
+}
+
+/** Defaults for a pool's first candidate (IR-1 / IR-5 values are unchanged). */
+function primaryCandidateDefaults(canonicalVisa: string): {
+  relation: CandidateRelation;
+  colorTag: CandidateProfile["colorTag"];
+} {
+  if (canonicalVisa === "IR-5") return { relation: "Other", colorTag: "purple" };
+  if (canonicalVisa === "IR-2") return { relation: "Child", colorTag: "blue" };
+  // Without this an F-4 purchase fell through to "Spouse".
+  if (canonicalVisa === "F-4") return { relation: "Sibling", colorTag: "amber" };
+  return { relation: "Spouse", colorTag: "emerald" };
 }
 
 export interface ProvisionCandidatesParams {

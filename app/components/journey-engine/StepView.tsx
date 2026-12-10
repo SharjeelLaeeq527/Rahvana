@@ -410,7 +410,10 @@ export const StepView: React.FC<StepViewProps> = ({
   const isIr5Journey = normJourneyType === "IR5";
   // IR-2 (and CR-2, same data file) has no I-130A step either, so its chapter-1 keys follow IR-5.
   const isIr2Journey = normJourneyType === "IR2" || normJourneyType === "CR2";
-  const usesNoI130aLayout = isIr5Journey || isIr2Journey;
+  // F-4 Chapter 1 reuses IR-2's step keys (no I-130A step), so it shares IR-2's layout. Without
+  // this it fell through to IR-1's keys, which are shifted by one.
+  const isF4Journey = normJourneyType === "F4";
+  const usesNoI130aLayout = isIr5Journey || isIr2Journey || isF4Journey;
   const isUscisAccountStep = sId === "step_1_6" || (usesNoI130aLayout && sId === "step_1_5");
   const inlineGuideData = data.inline_guide_data || {};
   // ── Step-level entitlement gating ──────────────────────────────────────────
@@ -425,12 +428,6 @@ export const StepView: React.FC<StepViewProps> = ({
   // Shared resolver: "IR2" -> "IR-2" as before, and "F4" -> "F-4" (the old IR-only parsing
   // returned "F4", which matches no category).
   const toolJourneyCategory = getBaseVisaCategory(data.journey_type || "IR1");
-  // const toolJourneyCategory = journeyTypeToken.startsWith("IR")
-  //   ? `IR-${journeyTypeToken.slice(2)}`
-  //   : journeyTypeToken === "F4"
-  //     ? "F-4"
-  //     : journeyTypeToken || "IR-1";
-
   const toolJourneySlug = `${journeyTypeToken.toLowerCase()}-journey`;
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,
@@ -667,9 +664,9 @@ export const StepView: React.FC<StepViewProps> = ({
     const isIr5 = isIr5Journey;
 
     const milestoneMetaMap: Record<string, { key: string; value?: () => string }> = {
-      ...(isIr2Journey
+      ...(isIr2Journey || isF4Journey
         ? {
-            // IR2 Chapter 1 (no I-130A step). step_1_8 = Review & Sign, step_1_9 = Pay Fee & Submit,
+            // IR2 Chapter 1 (no I-130A step); F-4 Chapter 1 uses the same keys. step_1_8 = Review & Sign, step_1_9 = Pay Fee & Submit,
             // step_1_17 = Receive Approval Notice (step_1_15 is "Save Your USCIS Receipt Number").
             step_1_5: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account
             step_1_9: { key: "submissionDate", value: () => new Date().toISOString().slice(0, 10) }, // Pay Fee & Submit, triggers c1_receipt_missing reminder
@@ -712,7 +709,11 @@ export const StepView: React.FC<StepViewProps> = ({
       // Shared Chapter 2 & 3 milestones (step numbers align across IR1 and IR5)
       step_2_10: { key: "dqDate", value: () => new Date().toISOString().slice(0, 10) },
       step_3_1: { key: "med_date", value: () => new Date().toISOString().slice(0, 10) }, // Medical exam date (if manually entered)
-      step_3_7: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
+      // Fallback only: the step_2_12 "Interview Appointment Received" tool saves the real
+      // interviewDate. In the engine JSONs (IR-5 / IR-2 / F-4) step_3_7 is "Review Document
+      // Readiness", which is weeks before the interview, so the fallback sits on step_3_9
+      // ("Attend Visa Interview"), where today really is the interview date.
+      step_3_9: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
       step_2_1: {
         key: "nvcCaseNum",
         value: () => "NVC2026-" + Math.floor(Math.random() * 1000000),

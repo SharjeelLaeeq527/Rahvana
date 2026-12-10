@@ -308,9 +308,8 @@ const PortalWallet: React.FC = () => {
         c.relation === "Child" ||
         c.visaCategory?.toUpperCase().includes("IR-2") ||
         c.visaCategory?.toUpperCase().includes("CR-2");
+      const isSibling = c.relation === "Sibling" || getBaseVisaCategory(c.visaCategory) === "F-4";
 
-      const isSibling =
-        c.relation === "Sibling" || c.visaCategory?.toUpperCase().includes("F-4");
       const journey: Journey = isSibling
         ? "F-4"
         : isChild && !isParent

@@ -289,11 +289,14 @@ function JourneyVisaFormsEmbeddedTool({
   journeyContext,
   effectiveJourneyTier,
   initialFormCode,
+  journeyMetadata,
   onClose,
 }: {
   journeyContext: any;
   effectiveJourneyTier: string;
   initialFormCode?: string;
+  /** The journey's case data, used to suggest answers the user already gave the journey. */
+  journeyMetadata?: Record<string, unknown> | null;
   onClose?: () => void;
 }) {
   const [activeFormCode, setActiveFormCode] = React.useState<string | null>(
@@ -329,6 +332,11 @@ function JourneyVisaFormsEmbeddedTool({
           subscriptionTier: effectiveJourneyTier,
         }}
         journeyTier={effectiveJourneyTier}
+        journeyPrefill={
+          activeFormCode === "i130"
+            ? getI130JourneyPrefill(journeyContext?.journeyCategory, journeyMetadata)
+            : null
+        }
         isEmbedded={true}
         showHeader={false}
         onClose={onClose}
@@ -338,6 +346,7 @@ function JourneyVisaFormsEmbeddedTool({
 }
 
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
+import { getI130JourneyPrefill } from "@/lib/forms/i130JourneyPrefill";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { TOOL_FEATURE_MAP } from "@/lib/constants/journey-app-groups";
 import {
@@ -880,6 +889,7 @@ export function EmbeddedToolContainer({
             journeyContext={journeyContext}
             effectiveJourneyTier={effectiveJourneyTier}
             initialFormCode={(data as any)?.formCode || (data as any)?.form_id}
+            journeyMetadata={resolvedState?.metadata ?? null}
             onClose={onClose}
           />
         );

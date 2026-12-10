@@ -38,6 +38,7 @@ import { useStandaloneToolUnlock } from "@/lib/wallet/useStandaloneToolUnlock";
 import { smartFormResourceId } from "@/lib/wallet/catalog";
 import { useFreePreview } from "./useFreePreview";
 import { MobileBottomSheet } from "@/app/components/shared/table/MobileBottomSheet";
+import { applyPrefillToEmptyFields } from "@/lib/forms/i130JourneyPrefill";
 import { useResolveToolMode } from "@/lib/hooks/useResolveToolMode";
 import type { ToolMode, JourneyToolContext, ToolModeProps } from "@/types/tool-mode";
 
@@ -156,6 +157,11 @@ export interface MultiStepFormProps extends ToolModeProps {
   showHeader?: boolean;
   applicantId?: string | null;
   initialJourneyKey?: string | null;
+  /**
+   * Journey mode: suggested answers from the journey (lib/forms/i130JourneyPrefill.ts). Filled
+   * only into empty fields, and the questions stay visible so the user can change them.
+   */
+  journeyPrefill?: Record<string, string> | null;
 }
 
 const getLastAnsweredIndex = (fields: ConfigField[], data: Record<string, string>) => {
@@ -183,6 +189,7 @@ export function MultiStepForm({
   showHeader,
   applicantId = null,
   initialJourneyKey = null,
+  journeyPrefill = null,
 }: MultiStepFormProps) {
   const { isJourney, journeyContext, journeyTier } = useResolveToolMode({
     mode: propMode,
@@ -631,8 +638,11 @@ export function MultiStepForm({
 
             if (defaultRel) {
               validatedPayload.relationship = defaultRel;
-              journeySkippedRelationship = true;
+              // F-4 keeps the relationship card on screen: its follow-ups (item 1.a, adoption)
+              // are pre-filled from the journey and the user must be able to see and change them.
+              journeySkippedRelationship = defaultRel !== "BrotherSister";
             }
+            Object.assign(validatedPayload, applyPrefillToEmptyFields(validatedPayload, journeyPrefill));
           }
 
           if (isMounted) {
@@ -685,8 +695,10 @@ export function MultiStepForm({
 
             if (defaultRel) {
               initialData.relationship = defaultRel;
-              freshJourneySkippedRelationship = true;
+              // F-4: show the card (see the draft path above).
+              freshJourneySkippedRelationship = defaultRel !== "BrotherSister";
             }
+            Object.assign(initialData, applyPrefillToEmptyFields(initialData, journeyPrefill));
           }
 
           if (isMounted) {
@@ -1366,7 +1378,9 @@ export function MultiStepForm({
         prevIndex === 0 &&
         currentStep === 1 &&
         visibleFields[0]?.key === "relationship" &&
-        !!formData.relationship;
+        !!formData.relationship &&
+        // F-4 shows the card (pre-filled follow-ups), so the user can go back to it.
+        formData.relationship !== "BrotherSister";
 
       if (isLockedRelationshipCard) {
         // Already at the first meaningful question — go back to section intro or
@@ -2327,6 +2341,9 @@ export function MultiStepForm({
                           progressiveSubQuestionIndices={progressiveSubQuestionIndices}
                           formCode={formCode}
                           activeCandidate={activeCandidate}
+                          // The journey's own category decides which relationship the I-130 card offers
+                          // (F-4: only Brother or Sister). The candidate's category can be stale.
+                          journeyCategory={isJourney ? journeyContext?.journeyCategory ?? null : null}
                         />
 
                         {/* Navigation Buttons */}
