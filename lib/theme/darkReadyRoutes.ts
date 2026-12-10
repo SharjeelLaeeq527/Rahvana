@@ -22,6 +22,17 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/signature-image-processing",
   "/cspa-age-checker",
   "/case-status",
+  // Phase 6: guides (shared wizard shell + each guide's steps)
+  "/guides/passport-guide",
+  "/guides/police-verification-guide",
+  "/guides/cnic-guide",
+  "/guides/birth-certificate-guide",
+  "/guides/frc-guide",
+  "/guides/nikah-nama-guide",
+  "/guides/polio-vaccination-guide",
+  "/guides/step-parent-guide",
+  "/guides/adoptive-parent-guide",
+  "/guides/child-citizenship-guide",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */
