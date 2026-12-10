@@ -123,9 +123,9 @@ export const JourneyServiceModule: React.FC<JourneyServiceModuleProps> = ({
           when the service path is locked AND we have a hint worth surfacing. Styled
           to mirror the tool-intro lock banner so both surfaces share a visual language. */}
       {locked && (lockedHint || record?.referenceDate) && (
-        <div className="mb-5 flex items-start gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3.5">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-          <div className="text-sm leading-relaxed text-warning">
+        <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <div className="text-sm leading-relaxed text-amber-900">
             {lockedHint ?? `Active until ${record?.referenceDate}`}
           </div>
         </div>
@@ -134,16 +134,16 @@ export const JourneyServiceModule: React.FC<JourneyServiceModuleProps> = ({
       {/* Summary card (Sponsorship style) */}
       {hasRecord && (
         <div className="w-full">
-          <div className="mb-[12px] text-[12px] font-semibold tracking-wide text-subtle uppercase">
+          <div className="mb-[12px] text-[12px] font-semibold tracking-wide text-[#6b8097] uppercase">
             {summaryTitle}
           </div>
 
-          <div className="animate-in fade-in rounded-[10px] border-[1.5px] border-line bg-surface-sunken p-[20px] duration-300">
+          <div className="animate-in fade-in rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[20px] duration-300">
             <div className="mb-[14px] flex items-center justify-between">
-              <div className="text-[10px] font-bold tracking-widest text-info uppercase">
+              <div className="text-[10px] font-bold tracking-widest text-[#3b7dd8] uppercase">
                 Request Summary
               </div>
-              <div className="flex items-center gap-1.5 rounded bg-success-soft px-2 py-0.5 text-[10px] font-bold text-success uppercase">
+              <div className="flex items-center gap-1.5 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 uppercase">
                 <CheckCircle2 size={12} />
                 {record?.status ? record.status : "Requested"}
               </div>
@@ -154,10 +154,10 @@ export const JourneyServiceModule: React.FC<JourneyServiceModuleProps> = ({
                 .map(([k, v], i) => (
                   <div
                     key={i}
-                    className="flex items-start justify-between border-b border-line/50 py-[6px] text-[13px] last:border-b-0"
+                    className="flex items-start justify-between border-b border-[#d0e4f7]/50 py-[6px] text-[13px] last:border-b-0"
                   >
-                    <span className="text-subtle">{k}</span>
-                    <span className="max-w-[60%] text-right font-semibold text-strong">{v}</span>
+                    <span className="text-[#6b8097]">{k}</span>
+                    <span className="max-w-[60%] text-right font-semibold text-[#0c1b33]">{v}</span>
                   </div>
                 ))}
             </div>

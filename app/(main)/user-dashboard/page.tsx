@@ -94,7 +94,7 @@ const UserDashboard = () => {
     return (
       <div className="flex flex-col items-center justify-center h-screen gap-4">
         <Loader size="lg" />
-        <p className="text-brand-text text-sm font-medium mt-2">Preparing your dashboard...</p>
+        <p className="text-[#0d7377] text-sm font-medium mt-2">Preparing your dashboard...</p>
       </div>
     );
   }
@@ -205,19 +205,19 @@ const UserDashboard = () => {
   // ];
 
   return (
-    <div className="bg-background">
+    <div className="bg-[#f8fafa]">
       <div className="w-full site-main-px site-main-py mt-14">
         {/* Header */}
         <div className="mb-8">
           <div className="flex justify-start mb-2">
-            <h2 className="text-[28px] font-bold text-strong mb-2">Dashboard</h2>
+            <h2 className="text-[28px] font-bold text-[#0a1128] mb-2">Dashboard</h2>
           </div>
 
-          <h1 className="text-[28px] font-bold text-strong mb-2">
+          <h1 className="text-[28px] font-bold text-[#0a1128] mb-2">
             Welcome back, {profile?.full_name || "Valued User"}!
           </h1>
 
-          <p className="text-[15px] text-subtle">
+          <p className="text-[15px] text-[#67737e]">
             Track your guides, document translations, interview prep, consultations, PCC filing, and
             medical appointments to prepare for every step of your journey.
           </p>
@@ -227,7 +227,7 @@ const UserDashboard = () => {
           {/* MAIN CONTENT */}
           <div className="flex-1">
             <div className="mb-8">
-              <h2 className="text-[17px] font-semibold text-strong mb-4">Your Services</h2>
+              <h2 className="text-[17px] font-semibold text-[#0a1128] mb-4">Your Services</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {services.map((service, index) => (
@@ -257,11 +257,11 @@ const UserDashboard = () => {
 
       {/* Dialog modal to show requests and statuses */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] md:w-full max-w-2xl bg-card rounded-2xl p-0 shadow-xl max-h-[85vh] overflow-hidden border border-line flex flex-col">
+        <DialogContent className="w-[calc(100%-2rem)] md:w-full max-w-2xl bg-white rounded-2xl p-0 shadow-xl max-h-[85vh] overflow-hidden border border-gray-100 flex flex-col">
           {/* Close button in top-right */}
           <button
             onClick={() => setIsModalOpen(false)}
-            className="absolute right-4 top-4 rounded-full p-1.5 text-faint hover:text-default hover:bg-muted transition-colors focus:outline-none z-10060 cursor-pointer"
+            className="absolute right-4 top-4 rounded-full p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors focus:outline-none z-10060 cursor-pointer"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -270,13 +270,13 @@ const UserDashboard = () => {
           {selectedModalType === "pcc" ? (
             <>
               {/* Static Header */}
-              <div className="flex items-center gap-3 border-b border-line px-6 py-5 shrink-0 pr-12">
-                <Shield className="h-6 w-6 text-brand-text flex-shrink-0" />
+              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-5 shrink-0 pr-12">
+                <Shield className="h-6 w-6 text-teal-650 flex-shrink-0" />
                 <div>
-                  <DialogTitle className="text-xl font-bold text-strong">
+                  <DialogTitle className="text-xl font-bold text-gray-900">
                     Sindh PCC Requests
                   </DialogTitle>
-                  <DialogDescription className="text-sm text-subtle mt-1">
+                  <DialogDescription className="text-sm text-gray-500 mt-1">
                     Track the status of your Police Character Certificate filing for Sindh.
                   </DialogDescription>
                 </div>
@@ -290,9 +290,9 @@ const UserDashboard = () => {
                   </div>
                 ) : pccRequests.length === 0 ? (
                   <div className="text-center py-8">
-                    <Shield className="h-12 w-12 text-faint mx-auto mb-3" />
-                    <p className="text-subtle font-medium">No active PCC requests found</p>
-                    <p className="text-sm text-faint mt-1 mb-4">
+                    <Shield className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                    <p className="text-gray-600 font-medium">No active PCC requests found</p>
+                    <p className="text-sm text-gray-400 mt-1 mb-4">
                       You haven&apos;t requested any Sindh PCC filing yet.
                     </p>
                     <button
@@ -300,7 +300,7 @@ const UserDashboard = () => {
                         setIsModalOpen(false);
                         router.push("/police-verification/apply?province=Sindh");
                       }}
-                      className="inline-flex items-center justify-center px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-medium text-sm transition cursor-pointer"
+                      className="inline-flex items-center justify-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-medium text-sm transition cursor-pointer"
                     >
                       Apply for PCC Sindh
                     </button>
@@ -310,30 +310,30 @@ const UserDashboard = () => {
                     {pccRequests.map((req) => (
                       <div
                         key={req.id}
-                        className="border border-line rounded-xl p-4 bg-surface-sunken hover:bg-muted transition"
+                        className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:bg-gray-50 transition"
                       >
                         <div className="flex justify-between items-start mb-2">
                           <div>
-                            <span className="font-mono text-xs font-bold text-brand-text bg-brand-soft px-2 py-0.5 rounded">
+                            <span className="font-mono text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
                               {req.request_id}
                             </span>
-                            <h4 className="font-semibold text-strong mt-1">{req.full_name}</h4>
+                            <h4 className="font-semibold text-gray-900 mt-1">{req.full_name}</h4>
                           </div>
                           <span
                             className={`text-xs font-semibold px-2.5 py-0.5 rounded-full capitalize ${
                               req.status === "completed"
-                                ? "bg-success-soft text-success"
+                                ? "bg-green-100 text-green-700"
                                 : req.status === "in_progress"
-                                  ? "bg-info-soft text-info"
+                                  ? "bg-blue-100 text-blue-700"
                                   : req.status === "action_required"
-                                    ? "bg-danger-soft text-danger"
-                                    : "bg-warning-soft text-warning"
+                                    ? "bg-red-100 text-red-700"
+                                    : "bg-amber-100 text-amber-700"
                             }`}
                           >
                             {req.status?.replace("_", " ") || "Pending"}
                           </span>
                         </div>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-subtle mt-2 border-t border-line pt-2">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-500 mt-2 border-t pt-2">
                           <div>
                             <span className="font-medium">District:</span> {req.district}
                           </div>
@@ -360,13 +360,13 @@ const UserDashboard = () => {
           ) : (
             <>
               {/* Static Header */}
-              <div className="flex items-center gap-3 border-b border-line px-6 py-5 shrink-0 pr-12">
+              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-5 shrink-0 pr-12">
                 <Calendar className="h-6 w-6 text-emerald-600 flex-shrink-0" />
                 <div>
-                  <DialogTitle className="text-xl font-bold text-strong">
+                  <DialogTitle className="text-xl font-bold text-gray-900">
                     Medical Appointments
                   </DialogTitle>
-                  <DialogDescription className="text-sm text-subtle mt-1">
+                  <DialogDescription className="text-sm text-gray-500 mt-1">
                     Manage and view the status of your booked medical examinations.
                   </DialogDescription>
                 </div>
@@ -380,9 +380,9 @@ const UserDashboard = () => {
                   </div>
                 ) : medicalAppointments.length === 0 ? (
                   <div className="text-center py-8">
-                    <Calendar className="h-12 w-12 text-faint mx-auto mb-3" />
-                    <p className="text-subtle font-medium">No medical appointments booked</p>
-                    <p className="text-sm text-faint mt-1 mb-4">
+                    <Calendar className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                    <p className="text-gray-600 font-medium">No medical appointments booked</p>
+                    <p className="text-sm text-gray-400 mt-1 mb-4">
                       You haven't scheduled a medical appointment yet.
                     </p>
                     <button
@@ -390,7 +390,7 @@ const UserDashboard = () => {
                         setIsModalOpen(false);
                         router.push("/book-appointment");
                       }}
-                      className="inline-flex items-center justify-center px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-medium text-sm transition cursor-pointer"
+                      className="inline-flex items-center justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium text-sm transition cursor-pointer"
                     >
                       Book Appointment
                     </button>
@@ -400,32 +400,32 @@ const UserDashboard = () => {
                     {medicalAppointments.map((appointment) => (
                       <div
                         key={appointment.id}
-                        className="border border-line rounded-xl p-4 bg-surface-sunken hover:bg-muted transition"
+                        className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:bg-gray-50 transition"
                       >
                         <div className="flex justify-between items-start mb-2">
                           <div>
-                            <span className="font-semibold text-strong">
+                            <span className="font-semibold text-gray-900">
                               {appointment.medical_website || "Medical Examination"}
                             </span>
-                            <p className="text-xs text-subtle capitalize mt-0.5">
+                            <p className="text-xs text-gray-500 capitalize mt-0.5">
                               Location: {appointment.location}
                             </p>
                           </div>
                           <span
                             className={`text-xs font-semibold px-2.5 py-0.5 rounded-full capitalize ${
                               appointment.status === "completed"
-                                ? "bg-success-soft text-success"
+                                ? "bg-green-100 text-green-700"
                                 : appointment.status === "in_progress"
-                                  ? "bg-info-soft text-info"
+                                  ? "bg-blue-100 text-blue-700"
                                   : appointment.status === "cancelled"
-                                    ? "bg-muted text-muted-foreground"
-                                    : "bg-warning-soft text-warning"
+                                    ? "bg-gray-100 text-gray-700"
+                                    : "bg-amber-100 text-amber-700"
                             }`}
                           >
                             {appointment.status || "Pending"}
                           </span>
                         </div>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-subtle mt-2 border-t border-line pt-2">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-500 mt-2 border-t pt-2">
                           <div>
                             <span className="font-medium">Applicant:</span> {appointment.full_name}
                           </div>
@@ -449,7 +449,7 @@ const UserDashboard = () => {
                           </div>
                         </div>
                         {appointment.notes && (
-                          <div className="mt-2 text-xs text-subtle bg-muted/50 p-2 rounded">
+                          <div className="mt-2 text-xs text-gray-600 bg-gray-100/50 p-2 rounded">
                             <span className="font-semibold">Note:</span> {appointment.notes}
                           </div>
                         )}

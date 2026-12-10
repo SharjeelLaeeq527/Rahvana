@@ -69,7 +69,7 @@ export function ReviewStep({
 
   if (!questionnaireSections) {
     return (
-      <div className="rounded-xl border border-danger/25 bg-danger-soft p-6">
+      <div className="rounded-xl border border-red-200 bg-red-50 p-6">
         Questionnaire not found for "{categorySlug}".
       </div>
     );
@@ -167,7 +167,7 @@ export function ReviewStep({
               >
                 {/* Header */}
                 <div
-                  className="flex cursor-pointer items-center gap-4 px-5 py-4 transition-colors hover:bg-surface md:px-6"
+                  className="flex cursor-pointer items-center gap-4 px-5 py-4 transition-colors hover:bg-slate-50 md:px-6"
                   onClick={() => toggleSection(idx)}
                 >
                   <div
@@ -177,20 +177,20 @@ export function ReviewStep({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-bold text-strong md:text-lg">
+                    <h3 className="truncate text-base font-bold text-gray-900 md:text-lg">
                       {section.title}
                     </h3>
 
-                    <p className="mt-0.5 text-xs text-default md:text-sm">
+                    <p className="mt-0.5 text-xs text-gray-600 md:text-sm">
                       {section.fields.length} {section.fields.length === 1 ? "field" : "fields"}{" "}
                       answered
                     </p>
                   </div>
 
                   {isExpanded ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-faint" />
+                    <ChevronUp className="h-5 w-5 shrink-0 text-gray-400" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-faint" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-gray-400" />
                   )}
                 </div>
 
@@ -214,14 +214,14 @@ export function ReviewStep({
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-line px-5 pb-5 md:px-6">
+                      <div className="border-t border-gray-100 px-5 pb-5 md:px-6">
                         <div className="space-y-3 pt-4">
                           {section.fields.map((field) => (
                             <div
                               key={field.key}
-                              className="flex flex-col gap-2 border-b border-line/50 pb-3 last:border-b-0 sm:flex-row sm:items-start sm:justify-between"
+                              className="flex flex-col gap-2 border-b border-gray-50 pb-3 last:border-b-0 sm:flex-row sm:items-start sm:justify-between"
                             >
-                              <span className="flex-1 text-sm font-semibold text-default">
+                              <span className="flex-1 text-sm font-semibold text-gray-700">
                                 {field.label}
                               </span>
 
@@ -245,13 +245,13 @@ export function ReviewStep({
             );
           })
         ) : (
-          <div className="rounded-lg border border-[#db8090]/30 bg-[#db8090]/6 p-4 text-[#9e4a5a] dark:text-[#e3a1ad]">
+          <div className="rounded-lg border border-[#f0d6dc] bg-[#fff7f8] p-4 text-[#9e4a5a]">
             <p>No information entered yet.</p>
           </div>
         )}
 
         {error && (
-          <div className="rounded-lg border-l-4 border-[#db8090] bg-[#db8090]/6 p-4 text-[#9e4a5a] dark:text-[#e3a1ad]">
+          <div className="rounded-lg border-l-4 border-[#db8090] bg-[#fff7f8] p-4 text-[#9e4a5a]">
             <div className="flex items-start">
               <svg
                 className="mr-3 mt-0.5 h-5 w-5 text-[#db8090]"
@@ -275,7 +275,7 @@ export function ReviewStep({
           <Button
             onClick={onBack}
             variant="outline"
-            className="border-[#db8090]/30 px-6 py-3 text-base text-default hover:bg-[#db8090]/6"
+            className="border-[#f0d6dc] px-6 py-3 text-base text-slate-700 hover:bg-[#fff7f8]"
           >
             ← Back
           </Button>
@@ -283,7 +283,7 @@ export function ReviewStep({
           <Button
             onClick={onSubmit}
             disabled={loading}
-            className="bg-rahvana-primary px-6 py-3 text-base shadow-lg shadow-rahvana-primary/20 hover:bg-rahvana-primary-dark disabled:opacity-50"
+            className="bg-[#0d7377] px-6 py-3 text-base shadow-lg shadow-[#0d7377]/20 hover:bg-[#0a5a5d] disabled:opacity-50"
           >
             {loading ? "Generating Interview Prep..." : "Generate Interview Prep"}
           </Button>

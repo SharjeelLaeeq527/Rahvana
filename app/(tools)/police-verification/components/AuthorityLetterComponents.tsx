@@ -129,16 +129,16 @@ export function AuthorityLetterModal({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-surface-raised w-full max-w-2xl my-auto rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+        className="bg-white w-full max-w-2xl my-auto rounded-3xl shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="p-6 md:p-8 overflow-y-auto bg-surface-raised">
+        <div className="p-6 md:p-8 overflow-y-auto bg-white">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-strong">Generate Authority Letter</h2>
+            <h2 className="text-2xl font-bold text-gray-800">Generate Authority Letter</h2>
             <button
               onClick={onClose}
               className="p-2 hover:bg-primary/30 rounded-full transition-colors bg-primary/10"
             >
-              <X size={24} className="text-subtle " />
+              <X size={24} className="text-gray-500 " />
             </button>
           </div>
 
@@ -155,17 +155,17 @@ export function AuthorityLetterModal({
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Full Name</label>
+                  <label className="text-sm font-semibold text-gray-600">Full Name</label>
                   <input
                     type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">CNIC</label>
+                  <label className="text-sm font-semibold text-gray-600">CNIC</label>
                   <input
                     type="text"
                     name="cnic"
@@ -173,13 +173,13 @@ export function AuthorityLetterModal({
                     onChange={handleChange}
                     maxLength={15}
                     placeholder="XXXXX-XXXXXXX-X"
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Relation Type</label>
+                  <label className="text-sm font-semibold text-gray-600">Relation Type</label>
                   <CustomDropdown
                     value={formData.relationType}
                     onChange={(value) =>
@@ -187,11 +187,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationOptions}
                     placeholder="Select relation"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">
+                  <label className="text-sm font-semibold text-gray-600">
                     Father/Guardian Name
                   </label>
                   <input
@@ -199,52 +199,52 @@ export function AuthorityLetterModal({
                     name="relationName"
                     value={formData.relationName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Passport No</label>
+                  <label className="text-sm font-semibold text-gray-600">Passport No</label>
                   <input
                     type="text"
                     name="passportNo"
                     value={formData.passportNo}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Address Abroad</label>
+                  <label className="text-sm font-semibold text-gray-600">Address Abroad</label>
                   <input
                     type="text"
                     name="abroadAddress"
                     value={formData.abroadAddress}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Stay Duration From</label>
+                  <label className="text-sm font-semibold text-gray-600">Stay Duration From</label>
                   <input
                     type="date"
                     name="stayFrom"
                     value={formData.stayFrom}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Stay Duration To</label>
+                  <label className="text-sm font-semibold text-gray-600">Stay Duration To</label>
                   <input
                     type="date"
                     name="stayTo"
                     value={formData.stayTo}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
@@ -257,17 +257,17 @@ export function AuthorityLetterModal({
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Full Name</label>
+                  <label className="text-sm font-semibold text-gray-600">Full Name</label>
                   <input
                     type="text"
                     name="authFullName"
                     value={formData.authFullName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">CNIC</label>
+                  <label className="text-sm font-semibold text-gray-600">CNIC</label>
                   <input
                     type="text"
                     name="authCnic"
@@ -275,13 +275,13 @@ export function AuthorityLetterModal({
                     onChange={handleChange}
                     maxLength={15}
                     placeholder="XXXXX-XXXXXXX-X"
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">Relation Type</label>
+                  <label className="text-sm font-semibold text-gray-600">Relation Type</label>
                   <CustomDropdown
                     value={formData.authRelationType}
                     onChange={(value) =>
@@ -289,11 +289,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationOptions}
                     placeholder="Select relation"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">
+                  <label className="text-sm font-semibold text-gray-600">
                     Father/Guardian Name
                   </label>
                   <input
@@ -301,13 +301,13 @@ export function AuthorityLetterModal({
                     name="authRelationName"
                     value={formData.authRelationName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">
+                  <label className="text-sm font-semibold text-gray-600">
                     Relationship to Applicant
                   </label>
                   <CustomDropdown
@@ -317,11 +317,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationshipOptions}
                     placeholder="Select relationship"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-subtle">
+                  <label className="text-sm font-semibold text-gray-600">
                     Office Location (City)
                   </label>
                   <input
@@ -330,19 +330,19 @@ export function AuthorityLetterModal({
                     value={formData.officeLocation}
                     onChange={handleChange}
                     placeholder="e.g. Quetta"
-                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-subtle">
+                <label className="text-sm font-semibold text-gray-600">
                   Residential Address (In Pakistan)
                 </label>
                 <textarea
                   name="authAddress"
                   value={formData.authAddress}
                   onChange={handleChange}
-                  className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none min-h-[80px]"
+                  className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none min-h-[80px]"
                 />
               </div>
             </div>
@@ -352,7 +352,7 @@ export function AuthorityLetterModal({
                 type="button"
                 onClick={onOpenPreview}
                 disabled={!formData.fullName || !formData.authFullName}
-                className="flex-1 py-4 bg-surface-sunken text-strong font-bold rounded-2xl hover:bg-line transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-4 bg-gray-100 text-gray-800 font-bold rounded-2xl hover:bg-gray-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Eye size={20} /> Preview
               </button>
@@ -418,11 +418,11 @@ export function AuthorityLetterPreviewModal({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 20 }}
-        className="bg-surface-raised w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]"
+        className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]"
       >
-        <div className="p-6 border-b border-line flex items-center justify-between bg-surface-raised sticky top-0 z-10">
+        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-white sticky top-0 z-10">
           <div className="flex items-center gap-4">
-            <h2 className="text-xl font-bold text-strong">Preview</h2>
+            <h2 className="text-xl font-bold text-gray-800">Preview</h2>
             <button
               onClick={downloadPDF}
               className="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg flex items-center gap-2 whitespace-nowrap"
@@ -430,13 +430,13 @@ export function AuthorityLetterPreviewModal({
               <Download size={16} /> Download
             </button>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-surface-sunken rounded-full">
-            <X size={24} className="text-subtle" />
+          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full">
+            <X size={24} className="text-gray-500" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-surface-sunken flex justify-center">
-          <div className="theme-light shadow-lg w-full max-w-[210mm] bg-white p-20 min-h-[297mm] font-serif transition-all">
+        <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-gray-50 flex justify-center">
+          <div className="shadow-lg w-full max-w-[210mm] bg-white p-20 min-h-[297mm] font-serif transition-all">
             <AuthorityLetterContent formData={formData} province={province} />
           </div>
         </div>

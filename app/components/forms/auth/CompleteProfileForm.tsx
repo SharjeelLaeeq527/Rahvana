@@ -469,7 +469,7 @@ export default function CompleteProfileForm() {
             />
 
             {!formData.sameAsCurrentAddress && (
-              <div className="space-y-4 mt-4 p-4 bg-muted/40 rounded-lg border border-border">
+              <div className="space-y-4 mt-4 p-4 bg-slate-50 rounded-lg border border-slate-100">
                 <FormField
                   label="Street Address"
                   value={formData.mailingAddress?.street || ""}
@@ -515,8 +515,8 @@ export default function CompleteProfileForm() {
       description: "Information for spousal visa forms",
       render: () => (
         <div className="space-y-5">
-          <div className="bg-muted/40 border border-border rounded-md px-3 py-2.5">
-            <p className="text-xs text-muted-foreground">
+          <div className="bg-slate-50 border border-slate-200 rounded-md px-3 py-2.5">
+            <p className="text-xs text-slate-600">
               This information helps us auto-fill spousal visa forms (I-130). Skip if not
               applicable.
             </p>
@@ -858,8 +858,8 @@ export default function CompleteProfileForm() {
       description: "Optional: Helps us auto-fill your visa application forms",
       render: () => (
         <div className="space-y-5">
-          <div className="bg-muted/40 border border-border rounded-md px-3 py-2.5 mb-4">
-            <p className="text-xs text-muted-foreground">
+          <div className="bg-slate-50 border border-slate-200 rounded-md px-3 py-2.5 mb-4">
+            <p className="text-xs text-slate-600">
               This information is optional but helps us auto-fill visa forms. Skip if you&apos;re
               not currently applying for a visa.
             </p>
@@ -1060,7 +1060,7 @@ export default function CompleteProfileForm() {
           </FormSection>
 
           <FormSection title="Immigration History">
-            <div className="space-y-3 bg-muted/40 rounded-md px-4 py-3 border border-border">
+            <div className="space-y-3 bg-slate-50 rounded-md px-4 py-3 border border-slate-200">
               <FormCheckbox
                 id="prevVisa"
                 label="I have applied for a US visa before"
@@ -1111,7 +1111,7 @@ export default function CompleteProfileForm() {
             title="Relationship Evidence"
             description="Do you have these proofs available?"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-muted/40 rounded-md px-4 py-3 border border-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 rounded-md px-4 py-3 border border-slate-200">
               <FormCheckbox
                 id="cohabitation"
                 label="Proof of living together (Lease/Deed)"
@@ -1151,7 +1151,7 @@ export default function CompleteProfileForm() {
             title="Document Readiness"
             description="Check documents you currently have available"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-muted/40 rounded-md px-4 py-3 border border-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 rounded-md px-4 py-3 border border-slate-200">
               <FormCheckbox
                 id="hasPassport"
                 label="Valid Passport"
@@ -1332,33 +1332,33 @@ export default function CompleteProfileForm() {
   };
 
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
+    <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
       {/* Header with step indicator */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 border-b border-border px-4 sm:px-5 py-3 sm:py-4 bg-muted/20">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 border-b border-slate-100 px-4 sm:px-5 py-3 sm:py-4 bg-slate-50/50">
         <div>
-          <h2 className="text-base font-semibold text-foreground">{steps[currentStep].title}</h2>
+          <h2 className="text-base font-semibold text-slate-900">{steps[currentStep].title}</h2>
           {steps[currentStep].description && (
-            <p className="text-xs text-muted-foreground mt-0.5">{steps[currentStep].description}</p>
+            <p className="text-xs text-slate-500 mt-0.5">{steps[currentStep].description}</p>
           )}
         </div>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground self-start sm:self-auto">
-          <span className="px-2.5 py-1 bg-card border border-border rounded-md font-medium">
+        <div className="flex items-center gap-2 text-xs text-slate-500 self-start sm:self-auto">
+          <span className="px-2.5 py-1 bg-white border border-slate-200 rounded-md font-medium">
             Step {currentStep + 1} of {steps.length}
           </span>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="h-1 bg-muted">
+      <div className="h-1 bg-slate-100">
         <div
-          className="h-full bg-primary transition-all duration-300"
+          className="h-full bg-[#0d7377] transition-all duration-300"
           style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
         />
       </div>
 
       <div className="p-4 sm:p-5">
         {error && (
-          <div className="mb-4 px-3 py-2 bg-destructive/10 border border-destructive/20 text-destructive rounded-md text-xs">
+          <div className="mb-4 px-3 py-2 bg-red-50 border border-red-200 text-red-700 rounded-md text-xs">
             {error}
           </div>
         )}
@@ -1367,7 +1367,7 @@ export default function CompleteProfileForm() {
         <div className="mb-5">{steps[currentStep].render()}</div>
 
         {/* Navigation */}
-        <div className="flex justify-between pt-4 border-t border-border">
+        <div className="flex justify-between pt-4 border-t border-slate-100">
           <Button
             variant="outline"
             onClick={prevStep}

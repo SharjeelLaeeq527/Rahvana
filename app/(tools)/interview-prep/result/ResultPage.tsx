@@ -375,8 +375,8 @@ export const ResultPage = ({
   if (error) {
     return (
       <div className="py-8 text-center">
-        <p className="text-danger">Error: {error}</p>
-        <Button onClick={onRestart} className="mt-4 bg-rahvana-primary text-white hover:bg-rahvana-primary-dark">
+        <p className="text-red-600">Error: {error}</p>
+        <Button onClick={onRestart} className="mt-4 bg-[#0d7377] text-white hover:bg-[#0a5a5d]">
           Restart
         </Button>
       </div>
@@ -385,8 +385,8 @@ export const ResultPage = ({
 
   if (mode === "mock" && showMockInterviewPage) {
     return (
-      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface">
-        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-brand/7 blur-3xl" />
+      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50">
+        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-[#afdbdb]/12 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 bottom-32 h-80 w-80 rounded-full bg-[#cdadcc]/10 blur-3xl" />
         <div className="relative z-10 mb-8 text-center">
           <InterviewModeTabs
@@ -396,8 +396,8 @@ export const ResultPage = ({
             onMock={handleMockInterviewPageStart}
           />
 
-          <h2 className="mb-2 text-3xl font-bold text-strong">Mock Interview Mode</h2>
-          <p className="text-default">
+          <h2 className="mb-2 text-3xl font-bold text-slate-900">Mock Interview Mode</h2>
+          <p className="text-slate-600">
             Immersive voice interview simulation designed to mirror real interview experiences{" "}
           </p>
         </div>
@@ -430,9 +430,9 @@ export const ResultPage = ({
 
   if (results && results.questions) {
     return (
-      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface">
+      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50">
         {/* Ambient gradient blobs */}
-        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-brand/7 blur-3xl" />
+        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-[#afdbdb]/12 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 bottom-32 h-80 w-80 rounded-full bg-[#cdadcc]/10 blur-3xl" />
         <div className="">
           <div className="mb-8 text-center">
@@ -443,14 +443,14 @@ export const ResultPage = ({
               onMock={handleMockInterviewPageStart}
             />
 
-            <h2 className="my-2 text-3xl font-bold text-strong">
+            <h2 className="my-2 text-3xl font-bold text-slate-900">
               {mode === "prep"
                 ? "Interview Preparation Flashcards"
                 : mode === "rapid"
                   ? "Rapid Fire Practice"
                   : "Mock Interview Mode"}
             </h2>
-            <p className="text-default">
+            <p className="text-slate-600">
               {mode === "prep"
                 ? "Click any question to view answers and guidance"
                 : mode === "rapid"
@@ -482,7 +482,7 @@ export const ResultPage = ({
                   type="button"
                   onClick={() => setIsQuestionsTrayOpen(true)}
                   aria-label="Open questions"
-                  className="inline-flex items-center gap-2 rounded-lg border border-brand/15 bg-surface-raised px-3.5 py-2 text-sm font-semibold text-brand-text shadow-sm transition-all hover:border-brand/30 hover:shadow-md active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#dceaea] bg-white px-3.5 py-2 text-sm font-semibold text-[#0d7377] shadow-sm transition-all hover:border-[#0d7377]/30 hover:shadow-md active:scale-[0.98]"
                 >
                   <Menu className="h-4 w-4" />
                   <span>Questions</span>
@@ -517,15 +517,15 @@ export const ResultPage = ({
             {/* Questions Sidebar - Only in prep mode */}
             {mode === "prep" && !sidebarCollapsed && (
               <div className="hidden px-4 lg:block lg:w-1/3 lg:px-0">
-                <div className="sticky top-6 flex h-87.5 flex-col rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-4 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm transition-shadow duration-200 sm:h-100 lg:h-126">
+                <div className="sticky top-6 flex h-87.5 flex-col rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-4 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm transition-shadow duration-200 sm:h-100 lg:h-126">
                   <div className="mb-4 flex items-center justify-between border-b border-[rgba(13,115,119,0.08)] pb-3">
-                    <h3 className="flex items-center gap-2 text-base font-bold text-strong">
-                      <BookOpen className="h-5 w-5 text-brand-text" />
+                    <h3 className="flex items-center gap-2 text-base font-bold text-slate-800">
+                      <BookOpen className="h-5 w-5 text-[#0d7377]" />
                       Questions ({questionsList.length})
                     </h3>
                     <button
                       onClick={() => setSidebarCollapsed(true)}
-                      className="rounded p-1 text-subtle transition-colors hover:bg-surface-sunken hover:text-brand-text"
+                      className="rounded p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-teal-600"
                       aria-label="Collapse sidebar"
                     >
                       <svg
@@ -550,8 +550,8 @@ export const ResultPage = ({
                           onClick={() => handleQuestionSelect(item)}
                           className={`group w-full cursor-pointer rounded-lg border p-4 transition-all duration-200 hover:shadow-[0_4px_16px_-6px_rgba(13,115,119,0.15)] ${
                             selectedQuestion?.id === item.id
-                              ? "border-2 border-[#cdadcc]/15 bg-[#cdadcc] shadow-[0_4px_16px_-6px_rgba(107,91,123,0.2)]"
-                              : "border-[#cdadcc]/40 bg-surface-raised hover:border-[#cdadcc] hover:bg-[#cdadcc]/10 hover:shadow-[0_4px_12px_-6px_rgba(107,91,123,0.12)]"
+                              ? "border-2 border-[#faf8fb] bg-[#cdadcc] shadow-[0_4px_16px_-6px_rgba(107,91,123,0.2)]"
+                              : "border-[#f0e7f1] bg-white hover:border-[#cdadcc] hover:bg-[#faf8fb] hover:shadow-[0_4px_12px_-6px_rgba(107,91,123,0.12)]"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -563,11 +563,11 @@ export const ResultPage = ({
                               {index + 1}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-medium text-strong">
+                              <p className="text-sm font-medium text-slate-800">
                                 {item.selectedQuestion || item.question}
                               </p>
                               <div className="mt-2">
-                                <span className="rounded-full bg-[#9c6f38]/12 px-1.5 py-0.5 text-xs font-medium text-[#9c6f38] dark:text-[#d9ad74]">
+                                <span className="rounded-full bg-[#f3ede7] px-1.5 py-0.5 text-xs font-medium text-[#9c6f38]">
                                   {item.category}
                                 </span>
                               </div>
@@ -586,7 +586,7 @@ export const ResultPage = ({
               <div className="lg:w-1/12">
                 <button
                   onClick={() => setSidebarCollapsed(false)}
-                  className="sticky top-6 h-fit rounded-xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-3 text-[#89a4a0] shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm transition-colors duration-200 hover:text-brand-text"
+                  className="sticky top-6 h-fit rounded-xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-3 text-[#89a4a0] shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm transition-colors duration-200 hover:text-[#0d7377]"
                   aria-label="Expand sidebar"
                 >
                   <svg
@@ -621,8 +621,8 @@ export const ResultPage = ({
                     }}
                     className={`group flex w-full cursor-pointer gap-3 rounded-lg border p-4 transition-all duration-200 ${
                       selectedQuestion?.id === item.id
-                        ? "border-2 border-[#cdadcc]/15 bg-[#cdadcc] shadow-[0_4px_16px_-6px_rgba(107,91,123,0.2)]"
-                        : "border-[#cdadcc]/40 bg-surface-raised hover:border-[#cdadcc] hover:bg-[#cdadcc]/10"
+                        ? "border-2 border-[#faf8fb] bg-[#cdadcc] shadow-[0_4px_16px_-6px_rgba(107,91,123,0.2)]"
+                        : "border-[#f0e7f1] bg-white hover:border-[#cdadcc] hover:bg-[#faf8fb]"
                     }`}
                   >
                     {/* Question Number */}
@@ -636,11 +636,11 @@ export const ResultPage = ({
 
                     {/* Question */}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm leading-relaxed font-medium text-strong">
+                      <p className="text-sm leading-relaxed font-medium text-slate-900">
                         {item.selectedQuestion || item.question}
                       </p>
 
-                      <span className="mt-2 inline-block rounded-full bg-[#cdadcc]/10 px-2.5 py-1 text-[10px] font-semibold text-[#6b5b7b] dark:text-[#c4b5d4]">
+                      <span className="mt-2 inline-block rounded-full bg-[#faf8fb] px-2.5 py-1 text-[10px] font-semibold text-[#6b5b7b]">
                         {item.category}
                       </span>
                     </div>
@@ -656,7 +656,7 @@ export const ResultPage = ({
                   sidebarCollapsed ? "lg:flex-1" : "lg:w-2/3"
                 } flex flex-col px-4 lg:px-0`}
               >
-                <div className="h-[500px] overflow-hidden rounded-2xl border border-line/50 bg-surface-raised shadow-xl">
+                <div className="h-[500px] overflow-hidden rounded-2xl border border-slate-200/50 bg-white shadow-xl">
                   {selectedQuestion ? (
                     <div className="flex h-full w-full items-center justify-center p-3 sm:p-4 lg:p-6">
                       <div
@@ -670,7 +670,7 @@ export const ResultPage = ({
                       >
                         {/* Front of Card - Question */}
                         <div
-                          className="absolute relative inset-0 flex flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] p-4 text-strong shadow-[0_8px_30px_rgba(13,115,119,0.1)] backface-hidden sm:p-5 lg:p-7"
+                          className="absolute relative inset-0 flex flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] p-4 text-slate-900 shadow-[0_8px_30px_rgba(13,115,119,0.1)] backface-hidden sm:p-5 lg:p-7"
                           style={{
                             background:
                               "linear-gradient(145deg, #ffffff 0%, #fdfbf8 35%, #faf6f0 70%, #f7f1e8 100%)",
@@ -678,21 +678,21 @@ export const ResultPage = ({
                           onClick={handleCardClick}
                         >
                           {/* Soft radial glow top-right */}
-                          <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/8 blur-2xl" />
+                          <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#afdbdb]/15 blur-2xl" />
                           {/* Decorative watermark */}
                           <div className="pointer-events-none absolute right-6 bottom-6 opacity-[0.035]">
-                            <BookOpen className="h-28 w-28 text-brand-text" strokeWidth={1} />
+                            <BookOpen className="h-28 w-28 text-[#0d7377]" strokeWidth={1} />
                           </div>
                           <div className="relative z-10 space-y-2 sm:space-y-3">
                             <div className="flex items-start justify-between gap-2 sm:gap-4">
-                              <span className="rounded-full bg-[#9c6f38]/12 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-[#9c6f38] dark:text-[#d9ad74] sm:px-3 sm:py-1">
+                              <span className="rounded-full bg-[#f3ede7] px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-[#9c6f38] sm:px-3 sm:py-1">
                                 {selectedQuestion.category}
                               </span>
                               {selectedQuestion.tooltip && (
                                 <div className="group relative z-50">
                                   <Info
                                     size={20}
-                                    className="text-[#89a4a0] transition-colors duration-200 hover:text-brand-text"
+                                    className="text-[#89a4a0] transition-colors duration-200 hover:text-[#0d7377]"
                                   />
                                   <div className="absolute top-full right-0 z-50 mt-2 hidden w-64 rounded-lg border border-slate-700 bg-slate-800 p-3 text-xs text-white shadow-xl group-hover:block">
                                     <div className="mb-1 flex items-center gap-1 font-medium text-[#afdbdb]">
@@ -705,15 +705,15 @@ export const ResultPage = ({
                                 </div>
                               )}
                             </div>
-                            <h3 className="text-lg leading-snug font-bold text-strong sm:text-xl lg:text-2xl">
+                            <h3 className="text-lg leading-snug font-bold text-slate-800 sm:text-xl lg:text-2xl">
                               {selectedQuestion.selectedQuestion || selectedQuestion.question}
                             </h3>
                           </div>
                           <div className="relative z-10 mt-52 space-y-1 pt-8 text-center">
                             <p className="text-xs text-[#89a4a0]">Click to reveal</p>
                             <div className="flex justify-center">
-                              <div className="flex h-4 w-4 animate-bounce items-center justify-center rounded-full border-2 border-brand/30">
-                                <div className="h-1 w-1 rounded-full bg-rahvana-primary/50"></div>
+                              <div className="flex h-4 w-4 animate-bounce items-center justify-center rounded-full border-2 border-[#0d7377]/30">
+                                <div className="h-1 w-1 rounded-full bg-[#0d7377]/50"></div>
                               </div>
                             </div>
                           </div>
@@ -806,7 +806,7 @@ export const ResultPage = ({
                                       [selectedQuestion.id]: !prev[selectedQuestion.id],
                                     }));
                                   }}
-                                  className="w-full bg-surface-raised py-1 text-xs font-semibold text-brand-text hover:bg-brand-soft sm:py-2 sm:text-sm"
+                                  className="w-full bg-white py-1 text-xs font-semibold text-teal-700 hover:bg-teal-50 sm:py-2 sm:text-sm"
                                 >
                                   {showSampleAnswerInFlashcard[selectedQuestion.id]
                                     ? "Hide Sample"
@@ -834,7 +834,7 @@ export const ResultPage = ({
 
                                     setShowAnswerModal(true);
                                   }}
-                                  className="w-full bg-surface-raised py-1 text-xs font-semibold text-brand-text hover:bg-brand-soft sm:py-2 sm:text-sm"
+                                  className="w-full bg-white py-1 text-xs font-semibold text-teal-700 hover:bg-teal-50 sm:py-2 sm:text-sm"
                                 >
                                   {savedAnswers[selectedQuestion.id] ? "Edit" : "Answer"}
                                 </Button>
@@ -879,7 +879,7 @@ export const ResultPage = ({
                     </div>
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <div className="text-center text-subtle">
+                      <div className="text-center text-slate-500">
                         <BookOpen className="mx-auto mb-4 h-16 w-16 opacity-50" />
 
                         <h3 className="mb-2 text-xl font-medium">Select a Question</h3>
@@ -897,16 +897,16 @@ export const ResultPage = ({
             {/* Rapid Fire Mode */}
             {mode === "rapid" && (
               <div className="mx-auto w-full max-w-2xl">
-                <div className="site-main-px relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/80 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
+                <div className="site-main-px relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white/80 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
                   {/* Soft decorative glow */}
                   <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[#cdadcc]/12 blur-3xl" />
-                  <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-brand/6 blur-3xl" />
+                  <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-[#afdbdb]/10 blur-3xl" />
                   <div className="site-main-py relative z-10 text-center">
                     <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[#cdadcc]/30 bg-[#cdadcc]/25 shadow-[0_4px_16px_-6px_rgba(205,173,204,0.4)]">
-                      <Zap className="h-8 w-8 text-[#6b5b7b] dark:text-[#c4b5d4]" />
+                      <Zap className="h-8 w-8 text-[#6b5b7b]" />
                     </div>
 
-                    <h3 className="mb-2 text-2xl font-bold text-strong">Rapid Fire Practice</h3>
+                    <h3 className="mb-2 text-2xl font-bold text-slate-900">Rapid Fire Practice</h3>
 
                     <p className="mx-auto mb-6 max-w-2xl text-[#89a4a0]">
                       Simulate real interview pressure with timed questions, adaptive retries, and
@@ -939,7 +939,7 @@ export const ResultPage = ({
           {/* Answer Modal */}
           {showAnswerModal && selectedQuestion && (
             <div className="animate-in fade-in fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm duration-200">
-              <div className="animate-in zoom-in-95 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised shadow-[0_30px_80px_-30px_rgba(13,115,119,0.35)] duration-200">
+              <div className="animate-in zoom-in-95 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white shadow-[0_30px_80px_-30px_rgba(13,115,119,0.35)] duration-200">
                 {/* Modal Header */}
                 <div
                   className="flex shrink-0 items-start justify-between p-5 text-white"
@@ -962,18 +962,18 @@ export const ResultPage = ({
                 <div className="scrollbar-premium flex-1 overflow-y-auto">
                   <div className="space-y-6 p-6">
                     {/* Sample Answer Reference - Premium Style */}
-                    <div className="rounded-xl border border-brand/15 bg-linear-to-br from-rahvana-primary-pale to-surface-raised p-5 shadow-sm transition-shadow hover:shadow-md">
-                      <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-brand-text">
+                    <div className="rounded-xl border border-[#0d7377]/15 bg-linear-to-br from-[#e8f6f6] to-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                      <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0d7377]">
                         Sample Answer
                       </h4>
-                      <p className="text-sm leading-relaxed text-brand-text italic">
+                      <p className="text-sm leading-relaxed text-[#0d7377] italic">
                         {selectedQuestion.sampleAnswer}
                       </p>
                     </div>
 
                     {/* User's Text Input with Improve Icon */}
                     <div>
-                      <label className="mb-2 block text-sm font-semibold text-default">
+                      <label className="mb-2 block text-sm font-semibold text-slate-700">
                         Your Answer:
                       </label>
                       <div className="relative">
@@ -986,7 +986,7 @@ export const ResultPage = ({
                             }))
                           }
                           placeholder="Write your answer here... (minimum 10 characters)"
-                          className="min-h-40 rounded-lg border-2 border-line pr-12 text-base focus:border-brand"
+                          className="min-h-40 rounded-lg border-2 border-slate-200 pr-12 text-base focus:border-teal-500"
                         />
                         {/* Only show AI icon if answer is saved */}
                         {savedAnswers[selectedQuestion.id] && (
@@ -1004,7 +1004,7 @@ export const ResultPage = ({
                             aria-label="Improve answer with AI"
                           >
                             {aiImproving[selectedQuestion.id] ? (
-                              <Loader2 className="h-6 w-6 animate-spin text-brand-text" />
+                              <Loader2 className="h-6 w-6 animate-spin text-teal-600" />
                             ) : (
                               <Image
                                 src="/rahvana-ai.png"
@@ -1017,7 +1017,7 @@ export const ResultPage = ({
                           </button>
                         )}
                       </div>
-                      <p className="mt-2 text-xs text-subtle">
+                      <p className="mt-2 text-xs text-slate-500">
                         {
                           (userAnswers[selectedQuestion.id] || "").split(/\s+/).filter((w) => w)
                             .length
@@ -1028,27 +1028,27 @@ export const ResultPage = ({
 
                     {/* AI Improvements - Minimal Design */}
                     {improvedAnswers[selectedQuestion.id] && (
-                      <div className="rounded-xl border border-brand/15 bg-linear-to-br from-rahvana-primary-pale to-surface-raised p-5 shadow-sm transition-shadow hover:shadow-md">
+                      <div className="rounded-xl border border-[#0d7377]/15 bg-linear-to-br from-[#e8f6f6] to-white p-5 shadow-sm transition-shadow hover:shadow-md">
                         <div className="mb-3 flex items-start justify-between">
-                          <h4 className="flex items-center gap-2 text-sm font-semibold text-brand-text">
+                          <h4 className="flex items-center gap-2 text-sm font-semibold text-[#0d7377]">
                             AI-Improved Version
                           </h4>
-                          <span className="rounded-full bg-rahvana-primary/8 px-2 py-1 text-xs font-medium text-brand-text">
+                          <span className="rounded-full bg-[#0d7377]/8 px-2 py-1 text-xs font-medium text-[#0d7377]">
                             Review before using
                           </span>
                         </div>
-                        <p className="mb-4 text-sm leading-relaxed text-brand-text italic">
+                        <p className="mb-4 text-sm leading-relaxed text-[#0d7377] italic">
                           {improvedAnswers[selectedQuestion.id]}
                         </p>
                         <Button
                           onClick={() => acceptImprovement(selectedQuestion.id)}
                           size="sm"
-                          className="bg-rahvana-primary font-semibold text-white hover:bg-rahvana-primary-dark"
+                          className="bg-[#0d7377] font-semibold text-white hover:bg-[#0a5a5d]"
                         >
                           <Check className="mr-2 h-4 w-4" />
                           Use This Improvement
                         </Button>
-                        <p className="mt-4 border-t border-brand/8 pt-4 text-xs text-brand-text">
+                        <p className="mt-4 border-t border-[#0d7377]/8 pt-4 text-xs text-[#0a5a5d]">
                           <span className="font-medium">Tip:</span> AI can make mistakes and may not
                           fully reflect your intent. Please review carefully before using.
                         </p>
@@ -1059,7 +1059,7 @@ export const ResultPage = ({
                     <Button
                       onClick={() => handleSaveAnswer(selectedQuestion.id)}
                       disabled={savingAnswers[selectedQuestion.id]}
-                      className="w-full bg-rahvana-primary py-2 font-semibold text-white shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] transition-all duration-200 hover:bg-rahvana-primary-dark"
+                      className="w-full bg-[#0d7377] py-2 font-semibold text-white shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] transition-all duration-200 hover:bg-[#0a5a5d]"
                     >
                       {savingAnswers[selectedQuestion.id] ? "Saving..." : "Save Answer"}
                     </Button>
@@ -1097,8 +1097,8 @@ export const ResultPage = ({
 
   return (
     <div className="py-8 text-center">
-      <p className="text-default">{msg(E.TOOL_INTERVIEW_NO_SESSION)}</p>
-      <Button onClick={onRestart} className="mt-4 bg-rahvana-primary text-white hover:bg-rahvana-primary-dark">
+      <p className="text-slate-600">{msg(E.TOOL_INTERVIEW_NO_SESSION)}</p>
+      <Button onClick={onRestart} className="mt-4 bg-[#0d7377] text-white hover:bg-[#0a5a5d]">
         Restart
       </Button>
     </div>

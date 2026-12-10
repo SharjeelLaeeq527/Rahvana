@@ -42,7 +42,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <div
-      className="sticky top-0 backdrop-blur-xl border-b z-40 bg-surface-raised/90 w-full"
+      className="sticky top-0 z-40 w-full border-b bg-white/90 backdrop-blur-xl"
       style={{ borderColor: "rgba(13, 115, 119, 0.12)" }}
     >
       <div className="w-full px-4 py-3 sm:px-6 md:px-8">
@@ -53,7 +53,7 @@ export function Header({
             {showMenu && (
               <button
                 onClick={onOpenMenu}
-                className="lg:hidden p-2 rounded-lg hover:bg-rahvana-primary-pale text-brand-text transition shrink-0"
+                className="shrink-0 rounded-lg p-2 text-[#0d7377] transition hover:bg-[#e8f6f6] lg:hidden"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -61,19 +61,19 @@ export function Header({
 
             {/* Teal icon badge */}
             <div
-              className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl shrink-0"
-              style={{ background: "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)" }}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9"
+              style={{ background: "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)" }}
             >
               <BookOpen className="h-4 w-4 text-white" />
             </div>
 
             {/* Form title + subtitle */}
             <div className="min-w-0 text-left">
-              <h1 className="text-sm sm:text-base font-bold text-strong truncate">
+              <h1 className="truncate text-sm font-bold text-gray-900 sm:text-base">
                 {formTitle || "Form"}
               </h1>
               {formSubtitle && (
-                <p className="text-[11px] sm:text-xs text-subtle truncate hidden sm:block">
+                <p className="hidden truncate text-[11px] text-gray-500 sm:block sm:text-xs">
                   {formSubtitle}
                 </p>
               )}
@@ -84,10 +84,10 @@ export function Header({
           {(applicantLabel || (isStandalone && (isAutoSaving || lastSavedAt))) && (
             <div className="flex min-w-0 shrink-0 items-center gap-2">
               {applicantLabel && (
-                <div className="inline-flex max-w-[260px] items-center gap-2 rounded-lg border border-info/30 bg-info-soft px-3 py-1.5 text-xs text-info sm:max-w-none">
+                <div className="inline-flex max-w-[260px] items-center gap-2 rounded-lg border border-[#d0e4f7] bg-[#f8fbff] px-3 py-1.5 text-xs text-[#2d4a6e] sm:max-w-none">
                   <span className="truncate">
                     Filling for:{" "}
-                    <strong className="font-semibold text-strong">{applicantLabel}</strong>
+                    <strong className="font-semibold text-[#0c1b33]">{applicantLabel}</strong>
                   </span>
                 </div>
               )}
@@ -95,15 +95,15 @@ export function Header({
               {isStandalone && (isAutoSaving || lastSavedAt) && (
                 <>
                   {isAutoSaving ? (
-                    <div className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-raised px-3 py-1.5 text-sm font-medium text-default shadow-sm">
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm">
                       <Loader size="sm" />
                       <span>Saving...</span>
                     </div>
                   ) : lastSavedAt ? (
-                    <div className="inline-flex items-center gap-2 rounded-lg border border-success/30 bg-success-soft px-3 py-1.5 text-sm font-semibold text-success shadow-sm">
-                      <Check className="h-4 w-4 text-success" />
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800 shadow-sm">
+                      <Check className="h-4 w-4 text-emerald-700" />
                       <span>Saved</span>
-                      <span className="text-xs font-normal text-success opacity-80">
+                      <span className="text-xs font-normal text-emerald-700 opacity-80">
                         {formatRelativeTime(lastSavedAt)}
                       </span>
                     </div>

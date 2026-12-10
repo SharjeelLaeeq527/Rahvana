@@ -65,12 +65,12 @@ const StatusBadge = ({ status, version = 1 }: { status: string; version?: number
     { color: string; icon: ElementType; label: string }
   > = {
     PENDING: {
-      color: "bg-warning-soft text-warning",
+      color: "bg-yellow-100 text-yellow-800",
       icon: Clock,
       label: t("documentTranslation.statusLabels.PENDING"),
     },
     IN_REVIEW: {
-      color: "bg-info-soft text-info",
+      color: "bg-blue-100 text-blue-800",
       icon: FileText,
       label: t("documentTranslation.statusLabels.IN_REVIEW"),
     },
@@ -80,12 +80,12 @@ const StatusBadge = ({ status, version = 1 }: { status: string; version?: number
       label: t("documentTranslation.statusLabels.TRANSLATED"),
     },
     USER_CONFIRMED: {
-      color: "bg-success-soft text-success",
+      color: "bg-green-100 text-green-800",
       icon: CheckCheck,
       label: t("documentTranslation.statusLabels.USER_CONFIRMED"),
     },
     CHANGES_REQUESTED: {
-      color: "bg-warning-soft text-warning",
+      color: "bg-orange-100 text-orange-800",
       icon: AlertTriangle,
       label: t("documentTranslation.statusLabels.CHANGES_REQUESTED"),
     },
@@ -97,7 +97,7 @@ const StatusBadge = ({ status, version = 1 }: { status: string; version?: number
   };
 
   const config = statusConfig[status as TranslationStatus] || {
-    color: "bg-surface-sunken text-strong",
+    color: "bg-gray-100 text-gray-800",
     icon: XCircle,
     label: status,
   };
@@ -231,7 +231,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] bg-surface-sunken text-strong py-12 px-4">
+      <div className="min-h-[50vh] bg-linear-to-br from-slate-50 to-slate-100 text-gray-800 py-12 px-4">
         <div className="">
           <div className="flex justify-center items-center h-64">
             <Loader size="lg" text="Loading translation request..." />
@@ -243,14 +243,14 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
 
   if (!request) {
     return (
-      <div className="bg-surface-sunken text-strong site-main-px site-main-py">
+      <div className="bg-linear-to-br from-slate-50 to-slate-100 text-gray-800 site-main-px site-main-py">
         <div className="">
-          <div className="bg-surface-raised rounded-xl shadow-md p-8 text-center">
-            <XCircle className="w-16 h-16 text-danger mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-strong mb-2">
+          <div className="bg-white rounded-xl shadow-md p-8 text-center">
+            <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-gray-800 mb-2">
               {t("documentTranslation.requestDetailsPage.notFound.title")}
             </h2>
-            <p className="text-subtle mb-6">
+            <p className="text-gray-600 mb-6">
               {t("documentTranslation.requestDetailsPage.notFound.desc")}
             </p>
             <Button
@@ -267,7 +267,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
 
   return (
     <ResultGate feature="document_translation">
-      <div className="mt-[55px] bg-surface-raised text-strong">
+      <div className="mt-[55px] bg-white text-gray-800">
         <ServiceSkinShell
           service="translate"
           title="Document translation"
@@ -321,17 +321,17 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
           )}
 
           {/* Summary Card */}
-          <div className="bg-surface-raised rounded-xl shadow-md p-6 mb-8">
+          <div className="bg-white rounded-xl shadow-md p-6 mb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-lg font-semibold text-strong mb-4">
+                <h3 className="text-lg font-semibold text-gray-800 mb-4">
                   {t("documentTranslation.requestDetailsPage.docInfo.title")}
                 </h3>
                 <div className="space-y-3">
                   <div className="flex items-start">
                     <FileText className="w-5 h-5 text-primary/80 mt-0.5 mr-3 shrink-0" />
                     <div>
-                      <p className="text-sm text-subtle">
+                      <p className="text-sm text-gray-500">
                         {t("documentTranslation.requestDetailsPage.docInfo.typeLabel")}
                       </p>
                       <p className="font-medium">
@@ -343,7 +343,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                   <div className="flex items-start">
                     <Calendar className="w-5 h-5 text-primary/80 mt-0.5 mr-3 shrink-0" />
                     <div>
-                      <p className="text-sm text-subtle">
+                      <p className="text-sm text-gray-500">
                         {t("documentTranslation.requestDetailsPage.docInfo.submittedLabel")}
                       </p>
                       <p className="font-medium">{formatDate(request.created_at)}</p>
@@ -354,7 +354,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                     <div className="flex items-start">
                       <Clock className="w-5 h-5 text-primary/80 mt-0.5 mr-3 shrink-0" />
                       <div>
-                        <p className="text-sm text-subtle">
+                        <p className="text-sm text-gray-500">
                           {t("documentTranslation.requestDetailsPage.docInfo.translatedLabel")}
                         </p>
                         <p className="font-medium">{formatDate(request.translatedUploadedAt)}</p>
@@ -365,7 +365,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-strong mb-4">
+                <h3 className="text-lg font-semibold text-gray-800 mb-4">
                   {t("documentTranslation.requestDetailsPage.statusAndActions.title")}
                 </h3>
                 <div className="flex flex-col gap-4">
@@ -377,26 +377,26 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                   <div className="flex flex-col gap-3 mt-4">
                     <a
                       href={request.originalFileUrl || "#"}
-                      className={`flex items-center justify-between gap-3 p-3 bg-surface-sunken hover:bg-surface-raised rounded-lg border border-line transition-colors ${!request.originalFileUrl ? "opacity-50 pointer-events-none" : ""}`}
+                      className={`flex items-center justify-between gap-3 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors ${!request.originalFileUrl ? "opacity-50 pointer-events-none" : ""}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="p-2 bg-info-soft rounded-full">
-                          <FileText className="w-5 h-5 text-info" />
+                        <div className="p-2 bg-blue-100 rounded-full">
+                          <FileText className="w-5 h-5 text-blue-600" />
                         </div>
                         <div className="text-left">
-                          <p className="font-medium text-strong text-sm">
+                          <p className="font-medium text-gray-900 text-sm">
                             {t(
                               "documentTranslation.requestDetailsPage.statusAndActions.originalPdf"
                             )}
                           </p>
-                          <p className="text-xs text-subtle truncate max-w-[150px]">
+                          <p className="text-xs text-gray-500 truncate max-w-[150px]">
                             {request.original_filename || request.originalFilename}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 text-info">
+                      <div className="flex items-center gap-2 text-blue-600">
                         <span className="text-sm font-medium">
                           {t("documentTranslation.requestDetailsPage.statusAndActions.download")}
                         </span>
@@ -407,26 +407,26 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                     {request.translatedFileUrl && (
                       <a
                         href={request.translatedFileUrl || "#"}
-                        className={`flex items-center justify-between gap-3 p-3 bg-surface-sunken hover:bg-surface-raised rounded-lg border border-line transition-colors ${!request.translatedFileUrl ? "opacity-50 pointer-events-none" : ""}`}
+                        className={`flex items-center justify-between gap-3 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors ${!request.translatedFileUrl ? "opacity-50 pointer-events-none" : ""}`}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="p-2 bg-success-soft rounded-full">
-                            <FileText className="w-5 h-5 text-success" />
+                          <div className="p-2 bg-green-100 rounded-full">
+                            <FileText className="w-5 h-5 text-green-600" />
                           </div>
                           <div className="text-left">
-                            <p className="font-medium text-strong text-sm">
+                            <p className="font-medium text-gray-900 text-sm">
                               {t(
                                 "documentTranslation.requestDetailsPage.statusAndActions.translatedPdf"
                               )}
                             </p>
-                            <p className="text-xs text-subtle truncate max-w-[150px]">
+                            <p className="text-xs text-gray-500 truncate max-w-[150px]">
                               {request.translated_filename || request.translatedFilename}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 text-success">
+                        <div className="flex items-center gap-2 text-green-600">
                           <span className="text-sm font-medium">
                             {t("documentTranslation.requestDetailsPage.statusAndActions.download")}
                           </span>
@@ -442,27 +442,27 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
 
           {/* Notes Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div className="bg-surface-raised rounded-xl shadow-md p-6">
+            <div className="bg-white rounded-xl shadow-md p-6">
               <div className="flex items-center mb-4">
                 <User className="w-5 h-5 text-primary/80 mr-2" />
-                <h3 className="text-lg font-semibold text-strong">
+                <h3 className="text-lg font-semibold text-gray-800">
                   {t("documentTranslation.requestDetailsPage.notes.yourNotesTitle")}
                 </h3>
               </div>
-              <p className="text-default">
+              <p className="text-gray-700">
                 {request.user_notes ||
                   t("documentTranslation.requestDetailsPage.notes.noUserNotes")}
               </p>
             </div>
 
-            <div className="bg-surface-raised rounded-xl shadow-md p-6">
+            <div className="bg-white rounded-xl shadow-md p-6">
               <div className="flex items-center mb-4">
                 <MessageSquare className="w-5 h-5 text-primary/80 mr-2" />
-                <h3 className="text-lg font-semibold text-strong">
+                <h3 className="text-lg font-semibold text-gray-800">
                   {t("documentTranslation.requestDetailsPage.notes.adminNotesTitle")}
                 </h3>
               </div>
-              <p className="text-default">
+              <p className="text-gray-700">
                 {request.admin_notes ||
                   t("documentTranslation.requestDetailsPage.notes.noAdminNotes")}
               </p>
@@ -471,8 +471,8 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
 
           {/* Action Buttons - Shown based on status */}
           {request.status === "TRANSLATED" && (
-            <div className="bg-surface-raised rounded-xl shadow-md p-6 mb-8">
-              <h3 className="text-lg font-semibold text-strong mb-4">
+            <div className="bg-white rounded-xl shadow-md p-6 mb-8">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">
                 {t("documentTranslation.requestDetailsPage.actions.title")}
               </h3>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -488,7 +488,7 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                   <DialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="border-danger text-danger hover:bg-danger-soft flex-1 cursor-pointer"
+                      className="border-red-500 text-red-600 hover:bg-red-50 flex-1 cursor-pointer"
                     >
                       <AlertTriangle className="w-5 h-5" />
                       {t("documentTranslation.requestDetailsPage.actions.requestChangesBtn")}
@@ -496,12 +496,12 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-md">
                     <DialogHeader>
-                      <DialogTitle className="text-lg font-semibold text-strong">
+                      <DialogTitle className="text-lg font-semibold text-gray-900">
                         {t("documentTranslation.requestDetailsPage.actions.modalTitle")}
                       </DialogTitle>
                     </DialogHeader>
                     <div className="py-2">
-                      <label className="block text-sm font-medium text-default mb-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
                         {t("documentTranslation.requestDetailsPage.actions.reasonLabel")}
                       </label>
                       <textarea
@@ -510,10 +510,10 @@ export default function TranslationRequestDetails({ params }: { params: Promise<
                         placeholder={t(
                           "documentTranslation.requestDetailsPage.actions.reasonPlaceholder"
                         )}
-                        className="w-full border border-line-strong rounded-lg p-3 bg-surface-raised text-strong min-h-[100px] focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full border border-gray-300 rounded-lg p-3 min-h-[100px] focus:ring-2 focus:ring-primary focus:border-transparent"
                         maxLength={500}
                       />
-                      <p className="text-xs text-subtle mt-1 text-right">
+                      <p className="text-xs text-gray-500 mt-1 text-right">
                         {t("documentTranslation.requestDetailsPage.actions.characters").replace(
                           "{length}",
                           changeRequestReason.length.toString()

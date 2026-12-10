@@ -35,7 +35,7 @@ export function MobileBottomSheet({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 bg-overlay"
+            className="fixed inset-0 z-40 bg-black/40"
           />
 
           {/* Bottom Sheet */}
@@ -56,27 +56,27 @@ export function MobileBottomSheet({
                 onClose();
               }
             }}
-            className={`fixed right-0 bottom-0 left-0 z-50 flex flex-col rounded-t-3xl bg-surface-raised shadow-2xl ${className}`}
+            className={`fixed right-0 bottom-0 left-0 z-50 flex flex-col rounded-t-3xl bg-white shadow-2xl ${className}`}
             style={{ height }}
           >
             {/* Drag Handle */}
             {showDragHandle && (
-              <div className="flex shrink-0 flex-col items-center rounded-t-3xl border-b border-line bg-surface-sunken py-3">
-                <div className="mb-1 h-1.5 w-12 rounded-full bg-faint" />
+              <div className="flex shrink-0 flex-col items-center rounded-t-3xl border-b bg-gray-50 py-3">
+                <div className="mb-1 h-1.5 w-12 rounded-full bg-gray-400" />
               </div>
             )}
 
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3">
-                {title ? <h2 className="text-lg font-bold text-strong">{title}</h2> : <div />}
+              <div className="flex shrink-0 items-center justify-between border-b px-5 py-3">
+                {title ? <h2 className="text-lg font-bold text-gray-900">{title}</h2> : <div />}
 
                 {showCloseButton && (
                   <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="rounded-lg p-2 transition-colors hover:bg-surface-sunken"
+                    className="rounded-lg p-2 transition-colors hover:bg-gray-100"
                   >
                     <X className="h-5 w-5" />
                   </button>

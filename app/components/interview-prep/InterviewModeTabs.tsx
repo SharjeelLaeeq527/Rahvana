@@ -14,13 +14,13 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
   return (
     <>
       {/* Mobile: Segmented Control */}
-      <div className="flex w-full rounded-xl border border-line bg-surface p-1 md:hidden">
+      <div className="flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1 md:hidden">
         {/* Prep */}
         <button
           type="button"
           onClick={onPrep}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 ${
-            mode === "prep" ? "bg-rahvana-primary text-white shadow-sm" : "text-brand-text hover:bg-surface-raised"
+            mode === "prep" ? "bg-[#0d7377] text-white shadow-sm" : "text-[#0d7377] hover:bg-white"
           }`}
         >
           <BookOpen className="h-4 w-4 shrink-0" />
@@ -32,7 +32,7 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
           type="button"
           onClick={onRapid}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 ${
-            mode === "rapid" ? "bg-[#6b5b7b] text-white shadow-sm" : "text-[#6b5b7b] dark:text-[#c4b5d4] hover:bg-surface-raised"
+            mode === "rapid" ? "bg-[#6b5b7b] text-white shadow-sm" : "text-[#6b5b7b] hover:bg-white"
           }`}
         >
           <Zap className="h-4 w-4 shrink-0" />
@@ -44,7 +44,7 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
           type="button"
           onClick={onMock}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 ${
-            mode === "mock" ? "bg-[#db8090] text-white shadow-sm" : "text-[#db8090] hover:bg-surface-raised"
+            mode === "mock" ? "bg-[#db8090] text-white shadow-sm" : "text-[#db8090] hover:bg-white"
           }`}
         >
           <Mic className="h-4 w-4 shrink-0" />
@@ -60,12 +60,12 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
           variant={mode === "prep" ? "default" : "outline"}
           className={`w-full transition-all duration-200 md:w-auto ${
             mode === "prep"
-              ? "bg-rahvana-primary shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] hover:bg-rahvana-primary-dark"
-              : "border-brand/35 bg-brand/5 text-brand-text hover:border-brand/35 hover:bg-brand/5 hover:text-brand-text"
+              ? "bg-[#0d7377] shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] hover:bg-[#0a5a5d]"
+              : "border-[#afdbdb] bg-[#f4fbfb] text-[#0d7377] hover:border-[#afdbdb] hover:bg-[#f4fbfb] hover:text-[#0d7377]"
           }`}
         >
           <BookOpen
-            className={`mr-2 h-4 w-4 ${mode === "prep" ? "text-white" : "text-brand-text"}`}
+            className={`mr-2 h-4 w-4 ${mode === "prep" ? "text-white" : "text-[#0d7377]"}`}
           />
           Prep Mode
         </Button>
@@ -77,7 +77,7 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
           className={`w-full transition-all duration-200 md:w-auto ${
             mode === "rapid"
               ? "bg-[#6b5b7b] shadow-[0_4px_16px_-4px_rgba(107,91,123,0.4)] hover:bg-[#5a4a6a]"
-              : "border-[#cdadcc] bg-[#cdadcc]/10 text-[#6b5b7b] dark:text-[#c4b5d4] hover:border-[#cdadcc] hover:bg-[#cdadcc]/10 hover:text-[#6b5b7b] hover:dark:text-[#c4b5d4]"
+              : "border-[#cdadcc] bg-[#faf8fb] text-[#6b5b7b] hover:border-[#cdadcc] hover:bg-[#faf8fb] hover:text-[#6b5b7b]"
           }`}
         >
           <Zap className={`mr-2 h-4 w-4 ${mode === "rapid" ? "text-white" : "text-[#cdadcc]"}`} />
@@ -91,7 +91,7 @@ export function InterviewModeTabs({ mode, onPrep, onRapid, onMock }: InterviewMo
           className={`w-full transition-all duration-200 md:w-auto ${
             mode === "mock"
               ? "bg-[#db8090] shadow-[0_4px_16px_-4px_rgba(219,128,144,0.45)] hover:bg-[#c96f80]"
-              : "border-[#db8090]/40 bg-[#db8090]/6 text-[#db8090] hover:border-[#db8090]/40 hover:bg-[#db8090]/6 hover:text-[#db8090]"
+              : "border-[#f0c7cf] bg-[#fff7f8] text-[#db8090] hover:border-[#f0c7cf] hover:bg-[#fff7f8] hover:text-[#db8090]"
           }`}
         >
           <Mic className={`mr-2 h-4 w-4 ${mode === "mock" ? "text-white" : "text-[#db8090]"}`} />

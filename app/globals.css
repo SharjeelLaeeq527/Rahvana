@@ -37,11 +37,7 @@ html {
       radial-gradient(ellipse at 0% 100%, rgba(13, 115, 119, 0.1), transparent 52%),
       linear-gradient(135deg, transparent 0 47%, rgba(13, 115, 119, 0.08) 48%, transparent 49%),
       linear-gradient(45deg, transparent 0 47%, rgba(13, 115, 119, 0.055) 48%, transparent 49%);
-    background-size:
-      auto,
-      auto,
-      32px 32px,
-      32px 32px;
+    background-size: auto, auto, 32px 32px, 32px 32px;
   }
 
   .dark .mobile-bottom-nav {
@@ -50,11 +46,7 @@ html {
       radial-gradient(ellipse at 0% 100%, rgba(45, 212, 191, 0.12), transparent 52%),
       linear-gradient(135deg, transparent 0 47%, rgba(45, 212, 191, 0.09) 48%, transparent 49%),
       linear-gradient(45deg, transparent 0 47%, rgba(45, 212, 191, 0.06) 48%, transparent 49%);
-    background-size:
-      auto,
-      auto,
-      32px 32px,
-      32px 32px;
+    background-size: auto, auto, 32px 32px, 32px 32px;
   }
 }
 
@@ -234,11 +226,9 @@ html {
 }
 /* Chapter 1 Step Background Utility */
 
-/* dark: applies inside .dark, except inside a .theme-light island (e.g. the PDF editor). */
-@custom-variant dark (&:is(.dark *):not(:where(.theme-light, .theme-light *)));
+@custom-variant dark (&:is(.dark *));
 
-:root,
-.theme-light {
+:root {
   /* --background: oklch(1 0 0); */
   --background: #f8fafc;
   --foreground: oklch(0.145 0 0);
@@ -246,8 +236,7 @@ html {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #0d7377;
-  /* --primary: #0d9488; */
+  --primary: #0d9488;
   /* --primary: #d884ae; */
   /* refined brand: blue-teal */
   /* --primary: oklch(0.58 0.16 230); refined brand: blue-teal */
@@ -338,32 +327,6 @@ html {
   --guide-card-shadow: 0 4px 24px -4px hsl(168 70% 42% / 0.15);
   --guide-card-hover-shadow: 0 8px 32px -4px hsl(168 70% 42% / 0.25);
   --guide-grid-color: hsl(168 70% 42% / 0.025);
-
-  /* Theme tokens (docs/dark-mode-palette.md). Dark values live in .dark below. */
-  --surface: #f8fafc;
-  --surface-raised: #ffffff;
-  --surface-sunken: #f1f5f9;
-  --text-strong: #0f172a;
-  --text-default: #334155;
-  --text-subtle: #5b6b80;
-  --text-faint: #94a3b8;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --brand: #0d7377;
-  --brand-text: #0f766e;
-  --brand-hover: #0f766e;
-  --brand-soft: #f0fdfa;
-  --brand-contrast: #ffffff;
-  --success: #15744f;
-  --success-soft: #e8f5ef;
-  --warning: #8a6200;
-  --warning-soft: #fef8e8;
-  --danger: #b91c1c;
-  --danger-soft: #fef2f2;
-  --info: #2460bb;
-  --info-soft: #e8f1fb;
-  --overlay: rgb(15 23 42 / 0.5);
-  --shadow-color: rgb(15 23 42 / 0.08);
 
   /* Global Site Padding Variables */
   --site-px-default: 1rem; /* px-4 */
@@ -504,160 +467,40 @@ html {
   }
 }
 
-:root,
-.theme-light {
-  color-scheme: light;
-}
-
-/* Dark theme (docs/dark-mode-palette.md). Only applied on routes listed in
-   lib/theme/darkReadyRoutes.ts; every other route is forced light. */
 .dark {
-  color-scheme: dark;
-
-  /* Theme tokens */
-  --surface: #0b1220;
-  --surface-raised: #111a2e;
-  --surface-sunken: #070d18;
-  --text-strong: #f1f5f9;
-  --text-default: #cbd5e1;
-  --text-subtle: #94a3b8;
-  --text-faint: #64748b;
-  --line: #1e293b;
-  --line-strong: #334155;
-  --brand: #2dd4bf;
-  --brand-text: #2dd4bf;
-  --brand-hover: #5eead4;
-  --brand-soft: #0f2e33;
-  --brand-contrast: #042f2e;
-  --success: #4ade80;
-  --success-soft: #0f2a1d;
-  --warning: #fbbf24;
-  --warning-soft: #2b2108;
-  --danger: #f87171;
-  --danger-soft: #2d1517;
-  --info: #60a5fa;
-  --info-soft: #0f2140;
-  --overlay: rgb(0 0 0 / 0.6);
-  --shadow-color: rgb(0 0 0 / 0.4);
-
-  /* shadcn variables mapped onto the tokens */
-  --background: var(--surface);
-  --foreground: var(--text-strong);
-  --card: var(--surface-raised);
-  --card-foreground: var(--text-strong);
-  --popover: var(--surface-raised);
-  --popover-foreground: var(--text-strong);
-  --primary: var(--brand);
-  --primary-foreground: var(--brand-contrast);
-  --secondary: #1e293b;
-  --secondary-foreground: var(--text-strong);
-  --muted: #1e293b;
-  --muted-foreground: var(--text-subtle);
-  --accent: var(--brand-soft);
-  --accent-foreground: var(--text-strong);
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: var(--line);
-  --input: var(--line-strong);
-  --ring: var(--brand);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(97.572% 0.01181 16.844);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.8 0.15 60);
-  --sidebar: var(--surface-raised);
-  --sidebar-foreground: var(--text-strong);
-  --sidebar-primary: var(--brand);
-  --sidebar-primary-foreground: var(--brand-contrast);
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: var(--text-strong);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--brand);
-
-  /* Brand variables. --rahvana-primary / -light / -dark keep their light values:
-     they are used both as button backgrounds (with white text) and as text colours,
-     so each screen moves to tokens during its migration. */
-  --rahvana-primary-pale: #0f2e33;
-
-  --rv-navy: #f1f5f9;
-  --rv-ink: #e2e8f0;
-  --rv-soft: #cbd5e1;
-  --rv-muted: #94a3b8;
-  --rv-line: #1e3350;
-  --rv-sky: #0f2140;
-  --rv-blue: #60a5fa;
-  --rv-blue-dark: #3b82f6;
-  --rv-green: #4ade80;
-  --rv-green-bg: #0f2a1d;
-  --rv-amber: #fbbf24;
-  --rv-amber-bg: #2b2108;
-  --rv-purple: #c4b5fd;
-  --rv-purple-bg: #1f1838;
-  --rv-rose: #fb7185;
-  --rv-rose-bg: #2d1520;
-  --rv-rose-soft: #161a2e;
-
-  --guide-card-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.5);
-  --guide-card-hover-shadow: 0 8px 32px -4px rgb(0 0 0 / 0.6);
-  --guide-grid-color: hsl(168 70% 60% / 0.04);
-}
-
-/* Shared tool layout (components/tools/layout). The warm "paper" look in light, palette
-   surfaces in dark. Per-tool accents come from inline --tool-accent / -dark / -tint on the
-   .tool-surface root (toolThemes.ts).
-   - --tool-accent-ink: the accent for TEXT (accent-dark in light, a light mix in dark).
-     Use it instead of var(--tool-accent-dark) for text.
-   - --tool-accent-dark stays as is in dark: it is a button / band background with white text.
-   - --tool-accent-tint becomes a dark wash in dark (!important beats the inline value). */
-:root,
-.theme-light {
-  --tool-paper: #f6f4ef;
-  --tool-card: #ffffff;
-  --tool-card-sunken: #fafaf8;
-  --tool-ink: #16302c;
-  --tool-muted: #66787a;
-  --tool-line: #ddd9ce;
-  --tool-link: #0a4f49;
-  --tool-cta: #0a4f49;
-  --tool-scrim: rgb(22 48 44 / 0.35);
-  --tool-bench-shadow: 0 14px 40px -16px rgb(22 48 44 / 0.28);
-  /* Solid "ink" button (dark green in light, inverted to light-on-dark in dark). */
-  --tool-btn: #16302c;
-  --tool-btn-hover: #234b45;
-  --tool-btn-text: #ffffff;
-}
-
-.dark {
-  --tool-paper: var(--surface);
-  --tool-card: var(--surface-raised);
-  --tool-card-sunken: #0d1526;
-  --tool-ink: #e6eeec;
-  --tool-muted: var(--text-subtle);
-  --tool-line: #243049;
-  --tool-link: #5eead4;
-  --tool-cta: #0f2e33;
-  --tool-scrim: rgb(0 0 0 / 0.6);
-  --tool-bench-shadow: 0 14px 40px -16px rgb(0 0 0 / 0.6);
-  --tool-btn: #e6eeec;
-  --tool-btn-hover: #ffffff;
-  --tool-btn-text: #0b1220;
-}
-
-.tool-surface {
-  --tool-accent-ink: var(--tool-accent-dark);
-}
-
-.dark .tool-surface {
-  --tool-accent-ink: color-mix(in srgb, var(--tool-accent) 45%, #ffffff);
-  --tool-accent-tint: color-mix(in srgb, var(--tool-accent) 18%, var(--surface-raised)) !important;
-}
-
-.dark input:-webkit-autofill,
-.dark textarea:-webkit-autofill,
-.dark select:-webkit-autofill {
-  -webkit-text-fill-color: var(--text-strong);
-  -webkit-box-shadow: 0 0 0 1000px var(--surface-sunken) inset;
-  caret-color: var(--text-strong);
+  --chart-5: oklch(100% 0.00011 271.152);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
 }
 
 @keyframes fade-up {
@@ -733,46 +576,6 @@ html {
   --color-rahvana-primary-dark: var(--rahvana-primary-dark);
   --color-rahvana-primary-pale: var(--rahvana-primary-pale);
   --color-rahvana-secondary: var(--rahvana-secondary);
-
-  /* Theme tokens -> classes (bg-surface, text-subtle, border-line, text-brand, bg-success-soft ...). */
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-sunken: var(--surface-sunken);
-  --color-strong: var(--text-strong);
-  --color-default: var(--text-default);
-  --color-subtle: var(--text-subtle);
-  --color-faint: var(--text-faint);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-brand: var(--brand);
-  --color-brand-text: var(--brand-text);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-contrast: var(--brand-contrast);
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
-  --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
-  --color-overlay: var(--overlay);
-
-  /* Tool layout tokens -> bg-tool-paper, text-tool-ink, border-tool-line ... */
-  --color-tool-paper: var(--tool-paper);
-  --color-tool-card: var(--tool-card);
-  --color-tool-card-sunken: var(--tool-card-sunken);
-  --color-tool-ink: var(--tool-ink);
-  --color-tool-muted: var(--tool-muted);
-  --color-tool-line: var(--tool-line);
-  --color-tool-link: var(--tool-link);
-  --color-tool-cta: var(--tool-cta);
-  --color-tool-scrim: var(--tool-scrim);
-  --color-tool-accent-ink: var(--tool-accent-ink);
-  --color-tool-btn: var(--tool-btn);
-  --color-tool-btn-hover: var(--tool-btn-hover);
-  --color-tool-btn-text: var(--tool-btn-text);
 
   --animate-shimmer: shimmer 2.5s infinite;
 

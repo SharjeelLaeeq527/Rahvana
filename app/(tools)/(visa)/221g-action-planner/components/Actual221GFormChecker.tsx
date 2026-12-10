@@ -221,7 +221,7 @@ export default function Actual221GFormChecker({
                 <span className="text-muted-foreground italic">(submit via courier)</span>
               </Label>
               {!!selectedItems.nikah_nama && (
-                <div className="mt-2 rounded-md border border-warning/25 bg-warning-soft p-2 text-xs font-medium text-warning">
+                <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs font-medium text-amber-700">
                   Note: You must also submit a Computerized Marriage Registration Certificate (MRC)
                   and the beneficiary&apos;s CNIC showing husband&apos;s name.
                 </div>
@@ -390,10 +390,10 @@ export default function Actual221GFormChecker({
                 // --- PREMIUM SEQUENTIAL LAYOUT (Only for Smart Mode) ---
                 <>
                   {!!selectedItems.i864_affidavit && (
-                    <div className="animate-in fade-in slide-in-from-top-2 mt-4 space-y-4 rounded-xl border border-success/20 bg-success-soft/40 p-4 shadow-sm duration-500 sm:ml-6 sm:space-y-6 sm:p-5">
+                    <div className="animate-in fade-in slide-in-from-top-2 mt-4 space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-sm duration-500 sm:ml-6 sm:space-y-6 sm:p-5">
                       {/* Submission Method Selection */}
-                      <div className="flex flex-col space-y-2 border-b border-success/20 pb-4">
-                        <Label className="mb-1 text-[11px] font-bold tracking-wider text-success uppercase">
+                      <div className="flex flex-col space-y-2 border-b border-emerald-100 pb-4">
+                        <Label className="mb-1 text-[11px] font-bold tracking-wider text-emerald-900 uppercase">
                           Submission Method *
                         </Label>
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -408,7 +408,7 @@ export default function Actual221GFormChecker({
                             />
                             <Label
                               htmlFor="i864_courier"
-                              className="cursor-pointer text-xs font-semibold text-success transition-colors group-hover:text-success"
+                              className="cursor-pointer text-xs font-semibold text-emerald-800 transition-colors group-hover:text-emerald-900"
                             >
                               Submit via Courier
                             </Label>
@@ -424,7 +424,7 @@ export default function Actual221GFormChecker({
                             />
                             <Label
                               htmlFor="i864_online"
-                              className="cursor-pointer text-xs font-semibold text-success transition-colors group-hover:text-success"
+                              className="cursor-pointer text-xs font-semibold text-emerald-800 transition-colors group-hover:text-emerald-900"
                             >
                               Submit Online (CEAC)
                             </Label>
@@ -456,7 +456,7 @@ export default function Actual221GFormChecker({
                             },
                           ]}
                           placeholder="How are you sponsoring?"
-                          className="w-full [&_button]:h-10 [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-surface-raised [&_button]:text-success"
+                          className="w-full [&_button]:h-10 [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-white [&_button]:text-emerald-900"
                         />
                       </div>
 
@@ -468,7 +468,7 @@ export default function Actual221GFormChecker({
                           </Label>
                           <div className="grid grid-cols-1 gap-4 sm:ml-7 sm:grid-cols-2">
                             <div className="space-y-1.5 focus-within:ring-0">
-                              <Label className="ml-1 text-[11px] font-medium text-success/70">
+                              <Label className="ml-1 text-[11px] font-medium text-emerald-800/70">
                                 Petitioner Full Name (optional)
                               </Label>
                               <Input
@@ -478,13 +478,13 @@ export default function Actual221GFormChecker({
                                   handleInputChange("i864_petitioner_name", e.target.value)
                                 }
                                 placeholder="Full name as on I-864"
-                                className="h-10 border-success/20 bg-surface-raised font-medium shadow-none transition-all hover:border-success/20 focus:border-success focus:ring-1 focus:ring-emerald-500"
+                                className="h-10 border-emerald-100 bg-white font-medium shadow-none transition-all hover:border-emerald-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
                               />
                             </div>
 
                             {showJointSponsorName && (
                               <div className="animate-in slide-in-from-left-2 space-y-1.5 duration-500">
-                                <Label className="ml-1 text-[11px] font-medium text-success/70">
+                                <Label className="ml-1 text-[11px] font-medium text-emerald-800/70">
                                   Joint Sponsor Full Name (optional)
                                 </Label>
                                 <Input
@@ -494,14 +494,14 @@ export default function Actual221GFormChecker({
                                     handleInputChange("i864_joint_sponsor_name", e.target.value)
                                   }
                                   placeholder="Full name of joint sponsor"
-                                  className="h-10 border-success/20 bg-surface-raised font-medium shadow-none focus:border-success focus:ring-1 focus:ring-emerald-500"
+                                  className="h-10 border-emerald-100 bg-white font-medium shadow-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
                                 />
                               </div>
                             )}
 
                             {showHouseholdMemberName && (
                               <div className="animate-in slide-in-from-left-2 space-y-1.5 duration-500">
-                                <Label className="ml-1 text-[11px] font-medium text-success/70">
+                                <Label className="ml-1 text-[11px] font-medium text-emerald-800/70">
                                   Household Member Name (optional)
                                 </Label>
                                 <Input
@@ -511,7 +511,7 @@ export default function Actual221GFormChecker({
                                     handleInputChange("i864_household_member_name", e.target.value)
                                   }
                                   placeholder="Name from I-864A contract"
-                                  className="h-10 border-success/20 bg-surface-raised font-medium shadow-none focus:border-success focus:ring-1 focus:ring-emerald-500"
+                                  className="h-10 border-emerald-100 bg-white font-medium shadow-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
                                 />
                               </div>
                             )}
@@ -533,7 +533,7 @@ export default function Actual221GFormChecker({
                           ].map((form) => (
                             <div
                               key={form.id}
-                              className="group flex items-center space-x-2 rounded-lg border border-success/20 bg-surface-raised p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-success/40"
+                              className="group flex items-center space-x-2 rounded-lg border border-emerald-50 bg-white p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-emerald-300"
                             >
                               <Checkbox
                                 id={`premium_${form.id}`}
@@ -548,7 +548,7 @@ export default function Actual221GFormChecker({
                               />
                               <Label
                                 htmlFor={`premium_${form.id}`}
-                                className="cursor-pointer text-[11px] font-semibold transition-colors group-hover:text-success"
+                                className="cursor-pointer text-[11px] font-semibold transition-colors group-hover:text-emerald-700"
                               >
                                 {form.label}
                               </Label>
@@ -573,7 +573,7 @@ export default function Actual221GFormChecker({
                           ].map((ev) => (
                             <div
                               key={ev.id}
-                              className="group flex items-center space-x-2 rounded-lg border border-success/20 bg-surface-raised p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-success/40"
+                              className="group flex items-center space-x-2 rounded-lg border border-emerald-50 bg-white p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-emerald-300"
                             >
                               <Checkbox
                                 id={`premium_${ev.id}`}
@@ -588,7 +588,7 @@ export default function Actual221GFormChecker({
                               />
                               <Label
                                 htmlFor={`premium_${ev.id}`}
-                                className="cursor-pointer text-[11px] font-semibold group-hover:text-success"
+                                className="cursor-pointer text-[11px] font-semibold group-hover:text-emerald-700"
                               >
                                 {ev.label}
                               </Label>
@@ -612,7 +612,7 @@ export default function Actual221GFormChecker({
                           ].map((status) => (
                             <div
                               key={status.id}
-                              className="group flex items-center space-x-2 rounded-lg border border-success/20 bg-surface-raised p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-success/40"
+                              className="group flex items-center space-x-2 rounded-lg border border-emerald-50 bg-white p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:border-emerald-300"
                             >
                               <Checkbox
                                 id={`premium_${status.id}`}
@@ -627,7 +627,7 @@ export default function Actual221GFormChecker({
                               />
                               <Label
                                 htmlFor={`premium_${status.id}`}
-                                className="cursor-pointer text-[11px] font-semibold group-hover:text-success"
+                                className="cursor-pointer text-[11px] font-semibold group-hover:text-emerald-700"
                               >
                                 {status.label}
                               </Label>
@@ -647,9 +647,9 @@ export default function Actual221GFormChecker({
                             value={selectedItems.i864_tax_years || ""}
                             onChange={(e) => handleInputChange("i864_tax_years", e.target.value)}
                             placeholder="e.g., 2024, 2023, 2022"
-                            className="h-10 border-success/20 bg-surface-raised shadow-none focus:border-success focus:ring-1 focus:ring-emerald-500"
+                            className="h-10 border-emerald-100 bg-white shadow-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
                           />
-                          <div className="mt-2 ml-1 flex text-[10px] font-medium text-success/80">
+                          <div className="mt-2 ml-1 flex text-[10px] font-medium text-emerald-700/80">
                             <Settings className="mr-1.5 flex-shrink-0" size={14} />
                             <span>
                               Only provide years expressly mentioned on your 221(g) letter.

@@ -32,22 +32,22 @@ export const UrduKeyboard: React.FC<UrduKeyboardProps> = ({
           animate={{ y: 0, x: "-50%", opacity: 1 }}
           exit={{ y: "120%", x: "-50%", opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          className="fixed bottom-6 left-1/2 z-100 w-[95vw] max-w-2xl bg-surface-raised border border-line rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.2)] p-3 md:p-4"
+          className="fixed bottom-6 left-1/2 z-100 w-[95vw] max-w-2xl bg-white border border-[#d0e8e9] rounded-2xl shadow-[0_12px_50px_rgba(0,0,0,0.2)] p-3 md:p-4"
         >
           <div className="w-full mx-auto">
             {/* Header */}
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-rahvana-primary" />
-                <span className="text-[10px] font-bold text-brand-text uppercase tracking-wider">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#0d7377]" />
+                <span className="text-[10px] font-bold text-[#0d7377] uppercase tracking-wider">
                   Urdu Keyboard
                 </span>
               </div>
               <button
                 onClick={onClose}
-                className="p-1 hover:bg-surface-sunken rounded-full transition-colors"
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
               >
-                <X className="w-4 h-4 text-subtle" />
+                <X className="w-4 h-4 text-gray-500" />
               </button>
             </div>
 
@@ -71,21 +71,21 @@ export const UrduKeyboard: React.FC<UrduKeyboardProps> = ({
               <div className="flex justify-center gap-1 mt-1">
                 <KeyButton
                   onClick={onBackspace}
-                  className="w-10 h-9 md:h-11 bg-surface border-line"
+                  className="w-10 h-9 md:h-11 bg-gray-50 border-gray-200"
                 >
-                  <Delete className="w-4 h-4 text-subtle" />
+                  <Delete className="w-4 h-4 text-gray-600" />
                 </KeyButton>
 
                 <KeyButton
                   onClick={() => onKeyPress(" ")}
-                  className="flex-[2] max-w-sm h-9 md:h-11 bg-surface border-line"
+                  className="flex-[2] max-w-sm h-9 md:h-11 bg-gray-50 border-gray-200"
                 >
-                  <Space className="w-4 h-4 text-subtle" />
+                  <Space className="w-4 h-4 text-gray-600" />
                 </KeyButton>
 
                 <KeyButton
                   onClick={onClose}
-                  className="w-14 h-9 md:h-11 bg-rahvana-primary border-rahvana-primary text-[10px] font-bold hover:text-white hover:bg-rahvana-primary-dark"
+                  className="w-14 h-9 md:h-11 bg-[#0d7377] border-[#0d7377] text-[10px] font-bold hover:text-white hover:bg-[#0a5a5d]"
                 >
                   DONE
                 </KeyButton>
@@ -108,9 +108,9 @@ const KeyButton: React.FC<{
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
     className={`
-      flex items-center justify-center rounded-xl border-2 border-line 
-      bg-surface-raised text-strong shadow-sm transition-colors duration-150
-      hover:border-brand hover:text-brand-text
+      flex items-center justify-center rounded-xl border-2 border-[#d0e8e9] 
+      bg-white text-gray-800 shadow-sm transition-colors duration-150
+      hover:border-[#0d7377] hover:text-[#0d7377]
       ${className}
     `}
   >

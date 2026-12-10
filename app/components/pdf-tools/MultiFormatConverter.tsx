@@ -184,7 +184,7 @@ export default function PDFConverterApp() {
         <button
           onClick={handleConvert}
           disabled={!file || converting}
-          className="bg-rahvana-primary hover:bg-rahvana-primary-dark mx-auto flex w-full transform items-center justify-center rounded-xl py-4 text-lg font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-tool-line disabled:text-tool-muted disabled:shadow-none lg:w-1/2"
+          className="bg-rahvana-primary hover:bg-rahvana-primary-dark mx-auto flex w-full transform items-center justify-center rounded-xl py-4 text-lg font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none lg:w-1/2"
         >
           {converting ? (
             <>{t("pdfProcessing.convert.converting")}</>
@@ -198,12 +198,12 @@ export default function PDFConverterApp() {
 
         {/* Error Message */}
         {error && (
-          <div className="mt-6 rounded-lg border-l-4 border-danger bg-danger-soft p-5">
+          <div className="mt-6 rounded-lg border-l-4 border-red-500 bg-red-50 p-5">
             <div className="flex items-start">
-              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-danger" />
+              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-red-500" />
               <div>
-                <h3 className="mb-1 font-semibold text-danger">Error</h3>
-                <p className="text-sm text-danger">{error}</p>
+                <h3 className="mb-1 font-semibold text-red-800">Error</h3>
+                <p className="text-sm text-red-700">{error}</p>
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function PDFConverterApp() {
 
         {/* Success Result */}
         {result && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-tool-line bg-tool-card shadow-lg">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg">
             <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-4">
               <div className="rounded-full bg-white/20 p-2">
                 <FileCheck className="h-6 w-6 text-white" />
@@ -227,37 +227,37 @@ export default function PDFConverterApp() {
             </div>
             <div className="p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-tool-line bg-tool-paper p-4 text-center">
+                <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <FileText className="h-4 w-4 text-tool-muted" />
+                    <FileText className="h-4 w-4 text-gray-400" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-tool-muted">
+                  <p className="mb-1 text-xs font-medium text-gray-500">
                     {t("pdfProcessing.compress.originalSize")}
                   </p>
-                  <p className="text-lg font-bold text-tool-ink">
+                  <p className="text-lg font-bold text-gray-800">
                     {formatBytes(result.originalSize)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-tool-line bg-tool-paper p-4 text-center">
+                <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <ArrowRightLeft className="h-4 w-4 text-success" />
+                    <ArrowRightLeft className="h-4 w-4 text-emerald-500" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-tool-muted">
+                  <p className="mb-1 text-xs font-medium text-gray-500">
                     {t("pdfProcessing.convert.convertedSize")}
                   </p>
-                  <p className="text-lg font-bold text-success">
+                  <p className="text-lg font-bold text-emerald-600">
                     {formatBytes(result.convertedSize)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-success/20 bg-success-soft p-4 text-center">
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <Zap className="h-4 w-4 text-success" />
+                    <Zap className="h-4 w-4 text-emerald-600" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-success">
+                  <p className="mb-1 text-xs font-medium text-emerald-600">
                     {t("pdfProcessing.compress.spaceSaved")}
                   </p>
-                  <p className="text-2xl font-bold text-success">{result.reduction}%</p>
-                  <p className="mt-1 text-xs text-success">
+                  <p className="text-2xl font-bold text-emerald-700">{result.reduction}%</p>
+                  <p className="mt-1 text-xs text-emerald-500">
                     {formatBytes(result.originalSize - result.convertedSize)}{" "}
                     {t("pdfProcessing.compress.saved")}
                   </p>

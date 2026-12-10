@@ -232,7 +232,7 @@ export default function PoliceVerificationPage() {
                     />
                   ) : (
                     <div className="flex flex-col items-center justify-center h-full text-center space-y-6">
-                      <div className="w-24 h-24 bg-warning-soft rounded-full flex items-center justify-center">
+                      <div className="w-24 h-24 bg-orange-50 rounded-full flex items-center justify-center">
                         <AlertCircle className="text-orange-500" size={48} />
                       </div>
                       <div className="space-y-2 max-w-md">
@@ -691,7 +691,7 @@ function PunjabInstructions({
             Part {currentStepIndex + 1} of {instructionSets.length}
           </span>
         </div>
-        <p className="text-subtle">{currentSet.description}</p>
+        <p className="text-gray-500">{currentSet.description}</p>
       </div>
 
       <div className="space-y-4 overflow-y-auto px-1">
@@ -736,7 +736,7 @@ function PunjabInstructions({
             onClick={() => prevStep()}
             className={`${
               isFirstStep ? "invisible" : ""
-            } flex items-center gap-2 text-subtle hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-surface-sunken rounded-lg`}
+            } flex items-center gap-2 text-gray-500 hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-gray-50 rounded-lg`}
           >
             <ChevronLeft size={20} /> Back
           </button>
@@ -843,7 +843,7 @@ function PKMLocator({ province }: { province: string }) {
   };
 
   return (
-    <div className="bg-surface-raised rounded-3xl border border-primary/10 shadow-sm p-6 space-y-6">
+    <div className="bg-white rounded-3xl border border-primary/10 shadow-sm p-6 space-y-6">
       <div className="flex flex-col md:flex-row gap-4">
         <button
           onClick={getBrowserLocation}
@@ -860,7 +860,7 @@ function PKMLocator({ province }: { province: string }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Or enter city/area"
-              className="w-full p-4 pr-12 rounded-2xl border border-line focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all"
+              className="w-full p-4 pr-12 rounded-2xl border border-gray-100 focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all"
             />
             <button
               type="submit"
@@ -874,7 +874,7 @@ function PKMLocator({ province }: { province: string }) {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 p-4 rounded-xl bg-danger-soft text-danger text-sm">
+        <div className="flex items-center gap-2 p-4 rounded-xl bg-red-50 text-red-600 text-sm">
           <AlertCircle size={18} />
           {error}
         </div>
@@ -885,15 +885,15 @@ function PKMLocator({ province }: { province: string }) {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-4 pt-4 border-t border-line"
+            className="space-y-4 pt-4 border-t border-gray-50"
           >
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-strong">
+              <h4 className="font-bold text-gray-800">
                 Nearest {province === "KPK" ? "PAL / PKM" : "PKM"} Centers
               </h4>
               <button
                 onClick={() => setNearestCenters([])}
-                className="text-faint hover:text-default"
+                className="text-gray-400 hover:text-gray-600"
               >
                 <X size={18} />
               </button>
@@ -902,19 +902,19 @@ function PKMLocator({ province }: { province: string }) {
               {nearestCenters.map((center, index) => (
                 <div
                   key={index}
-                  className="p-4 rounded-2xl bg-surface-sunken border border-line flex items-start gap-4 hover:border-primary/20 transition-all"
+                  className="p-4 rounded-2xl bg-gray-50 border border-gray-100 flex items-start gap-4 hover:border-primary/20 transition-all"
                 >
-                  <div className="p-3 rounded-xl bg-surface-raised text-primary shadow-sm">
+                  <div className="p-3 rounded-xl bg-white text-primary shadow-sm">
                     <Building2 size={20} />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h5 className="font-semibold text-strong">{center.name}</h5>
+                      <h5 className="font-semibold text-gray-800">{center.name}</h5>
                       <span className="text-xs font-bold text-primary bg-primary/5 px-2 py-1 rounded-full border border-primary/10">
                         ~{center.distance.toFixed(1)} km
                       </span>
                     </div>
-                    <p className="text-sm text-subtle mt-1">{center.address}</p>
+                    <p className="text-sm text-gray-500 mt-1">{center.address}</p>
                   </div>
                 </div>
               ))}
@@ -1054,13 +1054,13 @@ function BalochistanInstructions({
             Part {currentStepIndex + 1} of {instructionSets.length}
           </span>
         </div>
-        <p className="text-subtle">{currentSet.description}</p>
+        <p className="text-gray-500">{currentSet.description}</p>
       </div>
 
       <div className="space-y-4 overflow-y-auto px-1">
         {currentSet.steps.map((step, index) => (
           <div key={index}>
-            <div className="flex gap-4 p-4 rounded-2xl border border-line bg-surface-sunken hover:bg-surface-raised hover:shadow-sm hover:border-primary/10 transition-all">
+            <div className="flex gap-4 p-4 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-sm hover:border-primary/10 transition-all">
               <div className="shrink-0">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                   {index + 1}
@@ -1093,13 +1093,13 @@ function BalochistanInstructions({
         ))}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-6 bg-surface-raised border-t border-line flex items-center justify-between md:absolute md:rounded-b-3xl">
+      <div className="fixed bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-100 flex items-center justify-between md:absolute md:rounded-b-3xl">
         <div className="w-1/3 flex justify-start">
           <button
             onClick={() => prevStep()}
             className={`${
               isFirstStep ? "invisible" : ""
-            } flex items-center gap-2 text-subtle hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-surface-sunken rounded-lg`}
+            } flex items-center gap-2 text-gray-500 hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-gray-50 rounded-lg`}
           >
             <ChevronLeft size={20} /> Back
           </button>
@@ -1267,13 +1267,13 @@ function KPKInstructions({
             Part {currentStepIndex + 1} of {instructionSets.length}
           </span>
         </div>
-        <p className="text-subtle">{currentSet.description}</p>
+        <p className="text-gray-500">{currentSet.description}</p>
       </div>
 
       <div className="space-y-4 overflow-y-auto px-1">
         {currentSet.steps.map((step, index) => (
           <div key={index}>
-            <div className="flex gap-4 p-4 rounded-2xl border border-line bg-surface-sunken hover:bg-surface-raised hover:shadow-sm hover:border-primary/10 transition-all">
+            <div className="flex gap-4 p-4 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-sm hover:border-primary/10 transition-all">
               <div className="shrink-0">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                   {index + 1}
@@ -1306,13 +1306,13 @@ function KPKInstructions({
         ))}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-6 bg-surface-raised border-t border-line flex items-center justify-between md:absolute md:rounded-b-3xl">
+      <div className="fixed bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-100 flex items-center justify-between md:absolute md:rounded-b-3xl">
         <div className="w-1/3 flex justify-start">
           <button
             onClick={() => prevStep()}
             className={`${
               isFirstStep ? "invisible" : ""
-            } flex items-center gap-2 text-subtle hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-surface-sunken rounded-lg`}
+            } flex items-center gap-2 text-gray-500 hover:text-primary font-medium transition-colors px-4 py-2 hover:bg-gray-50 rounded-lg`}
           >
             <ChevronLeft size={20} /> Back
           </button>
@@ -1525,7 +1525,7 @@ function LetterModal({
             <div className="space-y-2">
               <label className="text-sm font-semibold text-muted-foreground">
                 CNIC Number
-                {errors.cnic && <span className="text-danger text-xs ml-2">({errors.cnic})</span>}
+                {errors.cnic && <span className="text-red-500 text-xs ml-2">({errors.cnic})</span>}
               </label>
               <input
                 type="text"
@@ -1586,7 +1586,7 @@ function LetterModal({
                 <label className="text-sm font-semibold text-muted-foreground">
                   Email Address
                   {errors.email && (
-                    <span className="text-danger text-xs ml-2">(Invalid format)</span>
+                    <span className="text-red-500 text-xs ml-2">(Invalid format)</span>
                   )}
                 </label>
                 <input
@@ -1710,16 +1710,16 @@ function PreviewModal({ isOpen, onClose, province, formData }: PreviewModalProps
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-surface-sunken rounded-full transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           >
-            <X size={24} className="text-subtle" />
+            <X size={24} className="text-gray-500" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-surface-sunken flex justify-center">
+        <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-gray-50 flex justify-center">
           <div
             ref={previewRef}
-            className="theme-light shadow-lg w-full max-w-[210mm]"
+            className="shadow-lg w-full max-w-[210mm]"
             style={{ backgroundColor: "#ffffff" }}
           >
             <LetterContent formData={formData} province={province} />
