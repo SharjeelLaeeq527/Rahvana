@@ -43,8 +43,10 @@ export async function GET(request: NextRequest) {
     const status = searchParams.get("status");
     const from = searchParams.get("from");
     const to = searchParams.get("to");
-    const limit = Math.min(parseInt(searchParams.get("limit") || "50", 10), 200);
-    const offset = parseInt(searchParams.get("offset") || "0", 10);
+    const rawLimit = parseInt(searchParams.get("limit") || "50", 10);
+    const limit = Math.min(Math.max(Number.isNaN(rawLimit) ? 50 : rawLimit, 1), 200);
+    const rawOffset = parseInt(searchParams.get("offset") || "0", 10);
+    const offset = Math.max(Number.isNaN(rawOffset) ? 0 : rawOffset, 0);
 
     // Build query using admin client (bypasses RLS to see all logs)
     // count: "planned" uses Postgres's query-planner ESTIMATE instead of
@@ -68,10 +70,18 @@ export async function GET(request: NextRequest) {
       query = query.eq("status", status);
     }
     if (from) {
-      query = query.gte("created_at", new Date(from).toISOString());
+      const fromDate = new Date(from);
+      if (Number.isNaN(fromDate.getTime())) {
+        return NextResponse.json({ error: "Invalid 'from' date filter" }, { status: 400 });
+      }
+      query = query.gte("created_at", fromDate.toISOString());
     }
     if (to) {
-      query = query.lte("created_at", new Date(to).toISOString());
+      const toDate = new Date(to);
+      if (Number.isNaN(toDate.getTime())) {
+        return NextResponse.json({ error: "Invalid 'to' date filter" }, { status: 400 });
+      }
+      query = query.lte("created_at", toDate.toISOString());
     }
 
     const { data, error, count } = await query;
