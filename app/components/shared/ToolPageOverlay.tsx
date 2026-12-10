@@ -281,12 +281,16 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
     return accountPlan;
   }, [passedPlan, passedTier, accountPlan]);
 
-  // Lock body scroll while overlay is open
+  // Lock root/body scroll while overlay is open so only the overlay scrolls
   useEffect(() => {
     if (!toolHref) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [toolHref]);
 

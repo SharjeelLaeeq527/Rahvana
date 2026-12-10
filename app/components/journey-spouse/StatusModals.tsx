@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
 
-// Shared hook to lock body scroll when a modal is open
+// Shared hook to lock root/body scroll when a modal is open
 function useBodyScrollLock(open: boolean) {
   useEffect(() => {
     if (!open) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [open]);
 }
@@ -176,79 +179,77 @@ export function RelationshipEvidenceModal({
 }
 
 export function AffidavitSupportModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [toolHref, setToolHref] = useState<string | null>(null);
-  useBodyScrollLock(open || Boolean(toolHref));
-  if (!open && !toolHref) return null;
+  useBodyScrollLock(open);
+  if (!open) return null;
   return (
-    <>
-      {open && (
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40"
+    <div
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40"
+      onClick={onClose}
+    >
+      <div
+        className="animate-fadeIn relative mx-4 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-[#f8fafc] p-5 shadow-2xl md:p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#d0e4f7] bg-[#e8f1fb] text-[#3a4f63] hover:bg-[#d0e4f7]"
           onClick={onClose}
+          aria-label="Close"
         >
-          <div
-            className="animate-fadeIn relative mx-4 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-[#f8fafc] p-5 shadow-2xl md:p-8"
-            onClick={(e) => e.stopPropagation()}
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
           >
-            <button
-              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#d0e4f7] bg-[#e8f1fb] text-[#3a4f63] hover:bg-[#d0e4f7]"
-              onClick={onClose}
-              aria-label="Close"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-            <div className="mb-1 pr-10 font-serif text-[1.4rem] text-[#0c1b33] md:text-[1.5rem]">
-              Affidavit-of-support preview
-            </div>
-            <div className="mb-3 text-[12px] text-[#6b8097] md:text-[13px]">
-              Prepare early without overwhelming yourself.
-            </div>
-            <div className="text-[13px] leading-[1.7] text-[#3a4f63] md:text-[14px]">
-              While this is not the stage to file the I-864, it is smart to use the quiet time to
-              understand sponsor strategy, household size, income questions, and what documentation
-              may later be needed.
-            </div>
-            <div className="mt-5 flex flex-col items-stretch justify-between gap-3 border-t border-[#e2e8f0] pt-4 sm:flex-row sm:items-center">
-              <div className="text-[12px] text-[#6b8097]">
-                Check whether you meet income guidelines or need a joint sponsor.
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setToolHref("/affidavit-support-calculator");
-                  onClose();
-                }}
-                className="bg-primary hover:bg-primary/80 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-white shadow-sm transition"
-              >
-                Open Sponsorship Calculator
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            </div>
-          </div>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div className="mb-1 pr-10 font-serif text-[1.4rem] text-[#0c1b33] md:text-[1.5rem]">
+          Affidavit-of-support preview
         </div>
-      )}
-      <ToolPageOverlay toolHref={toolHref} onClose={() => setToolHref(null)} />
-    </>
+        <div className="mb-3 text-[12px] text-[#6b8097] md:text-[13px]">
+          Prepare early without overwhelming yourself.
+        </div>
+        <div className="text-[13px] leading-[1.7] text-[#3a4f63] md:text-[14px]">
+          While this is not the stage to file the I-864, it is smart to use the quiet time to
+          understand sponsor strategy, household size, income questions, and what documentation may
+          later be needed.
+        </div>
+        <div className="mt-5 flex flex-col items-stretch justify-between gap-3 border-t border-[#e2e8f0] pt-4 sm:flex-row sm:items-center">
+          <div className="text-[12px] text-[#6b8097]">
+            Check whether you meet income guidelines or need a joint sponsor.
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              window.dispatchEvent(
+                new CustomEvent("journey-launch-tool", {
+                  detail: { toolKey: "sponsorship_calculator" },
+                })
+              );
+            }}
+            className="bg-primary hover:bg-primary/80 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-white shadow-sm transition"
+          >
+            Open Sponsorship Calculator
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h14" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 

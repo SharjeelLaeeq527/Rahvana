@@ -70,6 +70,19 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
     return () => window.removeEventListener("journey-overlay-name", handleOverlayName);
   }, []);
 
+  useEffect(() => {
+    const handleLaunchTool = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ toolKey?: string; autoCompleteStepKey?: string | null }>
+      ).detail;
+      if (detail?.toolKey) {
+        launchTool(detail.toolKey, detail.autoCompleteStepKey ?? null);
+      }
+    };
+    window.addEventListener("journey-launch-tool", handleLaunchTool);
+    return () => window.removeEventListener("journey-launch-tool", handleLaunchTool);
+  }, []);
+
   const { showToast } = useToast();
   const { user } = useAuth();
 
