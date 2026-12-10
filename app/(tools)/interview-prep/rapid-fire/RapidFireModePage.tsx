@@ -726,17 +726,17 @@ export const RapidFireModePage = ({
 
   if (!currentQuestion) {
     return (
-      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50">
-        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-[#afdbdb]/12 blur-3xl" />
+      <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface">
+        <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-brand/7 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 bottom-32 h-80 w-80 rounded-full bg-[#cdadcc]/10 blur-3xl" />
         <div className="">
-          <div className="rounded-xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-8 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
+          <div className="rounded-xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-8 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
             <h3 className="mb-4 text-xl font-bold">No Questions Available</h3>
-            <p className="mb-6 text-slate-600">
+            <p className="mb-6 text-default">
               No applicable questions found for rapid fire mode.
             </p>
             <div className="flex justify-center gap-3">
-              <Button onClick={onSwitchToPrep} className="bg-[#0d7377] hover:bg-[#0a5a5d]">
+              <Button onClick={onSwitchToPrep} className="bg-rahvana-primary hover:bg-rahvana-primary-dark">
                 Switch to Prep Mode
               </Button>
               <Button onClick={onExit} variant="outline"></Button>
@@ -756,18 +756,18 @@ export const RapidFireModePage = ({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm"
+          className="absolute inset-0 bg-overlay/40 backdrop-blur-sm"
         />
         <motion.div
           initial={{ scale: 0.94, opacity: 0, y: 16 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)]"
+          className="relative w-full max-w-md rounded-3xl border border-line bg-surface-raised p-8 text-center shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)]"
         >
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0d7377]/10 text-[#0d7377]">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-rahvana-primary/10 text-brand-text">
             <Zap className="h-8 w-8" />
           </div>
-          <h3 className="mb-3 text-2xl font-bold text-slate-900">Restoring Rapid Fire</h3>
-          <p className="leading-relaxed text-slate-500">
+          <h3 className="mb-3 text-2xl font-bold text-strong">Restoring Rapid Fire</h3>
+          <p className="leading-relaxed text-subtle">
             Resuming your last round and restoring timer state.
           </p>
         </motion.div>
@@ -785,41 +785,41 @@ export const RapidFireModePage = ({
         description="Upgrade to Basic or above to view your readiness score, question breakdown, and performance review."
         minHeight="400px"
       >
-        <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50">
+        <div className="interview-dots-bg site-main-py site-main-px relative min-h-screen overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface">
           {/* Ambient gradient blobs */}
-          <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-[#afdbdb]/12 blur-3xl" />
+          <div className="pointer-events-none absolute top-20 -left-32 h-96 w-96 rounded-full bg-brand/7 blur-3xl" />
           <div className="pointer-events-none absolute -right-32 bottom-32 h-80 w-80 rounded-full bg-[#cdadcc]/10 blur-3xl" />
           <div className="relative z-10">
             <div className="mb-8 text-center">
-              <h1 className="mb-2 text-3xl font-bold text-slate-900">
+              <h1 className="mb-2 text-3xl font-bold text-strong">
                 {screen === "completed" ? "Training Complete!" : "Round Complete"}
               </h1>
-              <p className="text-slate-600">
+              <p className="text-default">
                 {screen === "completed"
                   ? "Your final readiness assessment"
                   : `Round ${currentRound} performance summary`}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] backdrop-blur-sm">
+            <div className="rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] backdrop-blur-sm">
               <div className="mb-8 text-center">
                 <div className="relative mb-6 inline-block">
-                  <div className="flex h-40 w-40 items-center justify-center rounded-full border-8 border-[#afdbdb] bg-linear-to-br from-[#f0faf9] to-[#afdbdb]/20">
+                  <div className="flex h-40 w-40 items-center justify-center rounded-full border-8 border-brand/35 bg-linear-to-br from-brand-soft to-brand/8">
                     <div className="text-center">
-                      <span className="text-4xl font-bold text-[#0d7377]">
+                      <span className="text-4xl font-bold text-brand-text">
                         {roundScore ?? totalScore ?? 0}%
                       </span>
-                      <div className="mt-1 text-sm font-medium text-[#0d7377]">Readiness Score</div>
+                      <div className="mt-1 text-sm font-medium text-brand-text">Readiness Score</div>
                     </div>
                   </div>
                   <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 transform">
                     <div
                       className={`rounded-full px-4 py-2 text-sm font-semibold ${
                         (roundScore ?? totalScore ?? 0) >= 80
-                          ? "bg-green-100 text-green-800"
+                          ? "bg-success-soft text-success"
                           : (roundScore ?? totalScore ?? 0) >= 60
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-red-100 text-red-800"
+                            ? "bg-warning-soft text-warning"
+                            : "bg-danger-soft text-danger"
                       }`}
                     >
                       {(roundScore ?? totalScore ?? 0) >= 80
@@ -832,16 +832,16 @@ export const RapidFireModePage = ({
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-lg font-medium text-slate-700">
+                  <p className="text-lg font-medium text-default">
                     {(roundScore ?? totalScore ?? 0) >= 80
                       ? "Outstanding interview preparation!"
                       : (roundScore ?? totalScore ?? 0) >= 60
                         ? "Solid foundation established!"
                         : "Keep practicing to build confidence"}
                   </p>
-                  <p className="text-slate-500">
+                  <p className="text-subtle">
                     You scored{" "}
-                    <span className="font-semibold text-teal-600">
+                    <span className="font-semibold text-brand-text">
                       {roundSummary?.earnedPoints ?? score}
                     </span>{" "}
                     points out of{" "}
@@ -852,10 +852,10 @@ export const RapidFireModePage = ({
                     possible
                   </p>
                   <div className="mt-4 flex justify-center gap-2">
-                    <div className="rounded-full bg-slate-100 px-3 py-1 text-sm">
+                    <div className="rounded-full bg-surface-sunken px-3 py-1 text-sm">
                       Questions: {shuffledQuestions.length}
                     </div>
-                    <div className="rounded-full bg-slate-100 px-3 py-1 text-sm">
+                    <div className="rounded-full bg-surface-sunken px-3 py-1 text-sm">
                       Time: {shuffledQuestions.length * 10}s
                     </div>
                   </div>
@@ -864,22 +864,22 @@ export const RapidFireModePage = ({
 
               <>
                 <div className="mb-8 grid grid-cols-3 gap-4">
-                  <div className="rounded-lg border border-[#0d7377]/15 bg-[#0d7377]/8 p-4 text-center">
-                    <div className="text-2xl font-bold text-[#0d7377]">
+                  <div className="rounded-lg border border-brand/15 bg-rahvana-primary/8 p-4 text-center">
+                    <div className="text-2xl font-bold text-brand-text">
                       {roundSummary?.coveredCount ??
                         questionResponses.filter((r) => r.response === "covered").length}
                     </div>
-                    <div className="text-sm text-[#0d7377]/80">Covered Well</div>
+                    <div className="text-sm text-brand-text/80">Covered Well</div>
                   </div>
                   <div className="rounded-lg border border-[#cdadcc]/25 bg-[#cdadcc]/12 p-4 text-center">
-                    <div className="text-2xl font-bold text-[#6b5b7b]">
+                    <div className="text-2xl font-bold text-[#6b5b7b] dark:text-[#c4b5d4]">
                       {roundSummary?.partialCount ??
                         questionResponses.filter((r) => r.response === "partial").length}
                     </div>
                     <div className="text-sm text-[#6b5b7b]/80">Partial Coverage</div>
                   </div>
                   <div className="rounded-lg border border-[#db8090]/20 bg-[#db8090]/10 p-4 text-center">
-                    <div className="text-2xl font-bold text-[#9e4a5a]">
+                    <div className="text-2xl font-bold text-[#9e4a5a] dark:text-[#e3a1ad]">
                       {roundSummary?.missedCount ??
                         questionResponses.filter((r) => r.response === "missed").length}
                     </div>
@@ -889,18 +889,18 @@ export const RapidFireModePage = ({
 
                 {skippedQuestions > 0 && (
                   <div className="mb-6 text-center">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2">
-                      <span className="text-slate-600">Questions skipped:</span>
-                      <span className="font-bold text-slate-800">{skippedQuestions}</span>
+                    <div className="inline-flex items-center gap-2 rounded-full bg-surface-sunken px-4 py-2">
+                      <span className="text-default">Questions skipped:</span>
+                      <span className="font-bold text-strong">{skippedQuestions}</span>
                     </div>
                   </div>
                 )}
 
                 {/* Reviewable Progress Bar */}
                 <div className="mb-8">
-                  <h3 className="mb-4 text-lg font-semibold text-slate-900">Performance Review</h3>
-                  <div className="mt-4 rounded-lg border border-[#afdbdb]/50 bg-[#afdbdb]/30 p-3">
-                    <p className="text-sm text-[#0d7377]">
+                  <h3 className="mb-4 text-lg font-semibold text-strong">Performance Review</h3>
+                  <div className="mt-4 rounded-lg border border-brand/20 bg-brand/15 p-3">
+                    <p className="text-sm text-brand-text">
                       <span className="font-medium">Note:</span> Click on any of the color-coded
                       tabs to review the Q&A.
                     </p>
@@ -913,7 +913,7 @@ export const RapidFireModePage = ({
                       if (response) {
                         switch (response.response) {
                           case "covered":
-                            bgColor = "bg-[#0d7377]";
+                            bgColor = "bg-rahvana-primary";
                             break;
                           case "partial":
                             bgColor = "bg-[#cdadcc]";
@@ -942,7 +942,7 @@ export const RapidFireModePage = ({
                       );
                     })}
                   </div>
-                  <div className="mx-auto grid max-w-3xl grid-cols-2 gap-x-5 gap-y-3 text-sm text-slate-600 md:grid-cols-4">
+                  <div className="mx-auto grid max-w-3xl grid-cols-2 gap-x-5 gap-y-3 text-sm text-default md:grid-cols-4">
                     <div className="flex items-center gap-2">
                       <div className="h-3 w-3 shrink-0 rounded-sm bg-green-500" />
                       <span>Covered Well</span>
@@ -967,9 +967,9 @@ export const RapidFireModePage = ({
 
                 {/* Review Question Card */}
                 {reviewQuestion && (
-                  <div className="mb-8 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-6 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
+                  <div className="mb-8 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-6 shadow-[0_8px_30px_rgba(13,115,119,0.08)] backdrop-blur-sm">
                     <div className="mb-4 flex items-center justify-between">
-                      <h4 className="text-lg font-semibold text-slate-900">Question Review</h4>
+                      <h4 className="text-lg font-semibold text-strong">Question Review</h4>
                       <Button variant="ghost" size="sm" onClick={() => setReviewQuestion(null)}>
                         Close
                       </Button>
@@ -986,29 +986,29 @@ export const RapidFireModePage = ({
                     >
                       {/* Front of Card - Question */}
                       <div
-                        className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-xl border border-[rgba(13,115,119,0.08)] text-slate-900 shadow-[0_8px_30px_rgba(13,115,119,0.1)] backface-hidden"
+                        className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-xl border border-[rgba(13,115,119,0.08)] text-strong shadow-[0_8px_30px_rgba(13,115,119,0.1)] backface-hidden"
                         style={{
                           background:
                             "linear-gradient(145deg, #ffffff 0%, #fdfbf8 35%, #faf6f0 70%, #f7f1e8 100%)",
                         }}
                       >
                         {/* Soft radial glow */}
-                        <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#afdbdb]/15 blur-2xl" />
+                        <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/8 blur-2xl" />
                         {/* Decorative watermark */}
                         <div className="pointer-events-none absolute right-6 bottom-6 opacity-[0.035]">
-                          <Zap className="h-28 w-28 text-[#0d7377]" strokeWidth={1} />
+                          <Zap className="h-28 w-28 text-brand-text" strokeWidth={1} />
                         </div>
                         <div className="relative z-10 flex flex-1 flex-col justify-between p-6">
                           <div>
                             <div className="mb-4 flex items-start justify-between">
-                              <span className="rounded-full bg-[#f3ede7] px-2 py-1 text-xs font-semibold text-[#9c6f38]">
+                              <span className="rounded-full bg-[#9c6f38]/12 px-2 py-1 text-xs font-semibold text-[#9c6f38] dark:text-[#d9ad74]">
                                 {reviewQuestion.category}
                               </span>
                               <span className="hidden rounded-full bg-[#89a4a0]/10 px-2 py-1 text-xs font-medium text-[#89a4a0] md:block">
                                 Review Mode
                               </span>
                             </div>
-                            <h3 className="text-lg leading-tight font-bold text-slate-800">
+                            <h3 className="text-lg leading-tight font-bold text-strong">
                               {reviewQuestion.selectedQuestion || reviewQuestion.question}
                             </h3>
                           </div>
@@ -1017,8 +1017,8 @@ export const RapidFireModePage = ({
                               Click to see answer and guidance
                             </p>
                             <div className="mt-2 flex justify-center">
-                              <div className="flex h-6 w-6 animate-bounce items-center justify-center rounded-full border-2 border-[#0d7377]/30">
-                                <div className="h-1.5 w-1.5 rounded-full bg-[#0d7377]/50"></div>
+                              <div className="flex h-6 w-6 animate-bounce items-center justify-center rounded-full border-2 border-brand/30">
+                                <div className="h-1.5 w-1.5 rounded-full bg-rahvana-primary/50"></div>
                               </div>
                             </div>
                           </div>
@@ -1081,7 +1081,7 @@ export const RapidFireModePage = ({
                   onClick={() => {
                     onExit();
                   }}
-                  className="cursor-pointer bg-[#0d7377] shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] transition-all duration-200 hover:bg-[#0a5a5d]"
+                  className="cursor-pointer bg-rahvana-primary shadow-[0_4px_16px_-4px_rgba(13,115,119,0.4)] transition-all duration-200 hover:bg-rahvana-primary-dark"
                 >
                   Continue Training Later
                 </Button>

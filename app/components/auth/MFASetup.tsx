@@ -185,7 +185,7 @@ export function MFASetup() {
 
     return (
       <div className="mx-auto mt-8 w-full max-w-xl px-4 py-10 sm:py-16">
-        <Card className="relative overflow-hidden rounded-3xl border border-[#0d7377]/15 bg-white p-0 shadow-[0_24px_60px_-30px_rgba(13,115,119,0.45)]">
+        <Card className="relative overflow-hidden rounded-3xl border border-[#0d7377]/15 bg-card p-0 shadow-[0_24px_60px_-30px_rgba(13,115,119,0.45)] dark:border-border dark:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)]">
           {/* Accent header */}
           <div className="relative overflow-hidden bg-[#0d7377] px-6 py-8 sm:px-9 sm:py-10">
             <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-[#32e0c4]/25 blur-2xl" />
@@ -229,7 +229,7 @@ export function MFASetup() {
           </div>
 
           <div className="px-6 py-4 sm:px-9">
-            <p className="text-sm leading-relaxed text-black/70">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {enabled
                 ? "Control and update your existing two-factor authentication settings."
                 : "Add an extra layer of security to your account with a time-based one-time code from your authenticator app."}
@@ -243,10 +243,10 @@ export function MFASetup() {
               ].map((f) => (
                 <div
                   key={f.t}
-                  className="rounded-2xl border border-[#0d7377]/12 bg-[#0d7377]/[0.04] p-3.5"
+                  className="rounded-2xl border border-[#0d7377]/12 bg-[#0d7377]/[0.04] p-3.5 dark:border-border dark:bg-muted/40"
                 >
-                  <p className="text-[13px] font-semibold text-black">{f.t}</p>
-                  <p className="mt-1 text-[11px] leading-snug text-black/70">{f.d}</p>
+                  <p className="text-[13px] font-semibold text-foreground">{f.t}</p>
+                  <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{f.d}</p>
                 </div>
               ))}
             </div>
@@ -270,7 +270,7 @@ export function MFASetup() {
               </Button>
             )}
 
-            <p className="mt-4 text-center text-[11px] text-[#8284bf]">
+            <p className="mt-4 text-center text-[11px] text-[#8284bf] dark:text-muted-foreground">
               Works with Google Authenticator, 1Password, Authy and any TOTP app.
             </p>
           </div>
@@ -298,31 +298,31 @@ export function MFASetup() {
   if (step === "qr") {
     return (
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-14">
-        <Card className="overflow-hidden rounded-3xl border border-[#0d7377]/15 bg-white p-0 shadow-[0_30px_80px_-40px_rgba(13,115,119,0.5)]">
+        <Card className="overflow-hidden rounded-3xl border border-[#0d7377]/15 bg-card p-0 shadow-[0_30px_80px_-40px_rgba(13,115,119,0.5)] dark:border-border dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]">
           <div className="grid lg:grid-cols-[1.35fr_1fr]">
             {/* LEFT — light panel with all the info */}
-            <div className="bg-white px-6 py-8 sm:px-10 sm:py-10">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#0d7377]/8 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#0d7377] uppercase ring-1 ring-[#0d7377]/15">
+            <div className="bg-card px-6 py-8 sm:px-10 sm:py-10">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#0d7377]/8 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#0d7377] uppercase ring-1 ring-[#0d7377]/15 dark:bg-brand/15 dark:text-brand dark:ring-brand/30">
                 Step 2 of 2
               </span>
 
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0d7377] sm:text-3xl">
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0d7377] dark:text-brand sm:text-3xl">
                 Scan the QR code
               </h2>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-black/70">
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
                 Open Google Authenticator (or any TOTP app), scan the code on the right, then enter
                 the 6-digit code it generates to finish enabling 2FA.
               </p>
 
               {/* manual secret */}
               <div className="mt-8">
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8284bf] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8284bf] dark:text-muted-foreground uppercase">
                   Can&apos;t scan? Enter this key
                 </p>
 
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-3">
-                  <div className="min-w-0 flex-1 rounded-xl border border-[#0d7377]/15 bg-[#0d7377]/[0.04] px-4 py-3">
-                    <p className="font-mono text-[13px] leading-relaxed tracking-[0.14em] break-all text-black/70 sm:text-sm">
+                  <div className="min-w-0 flex-1 rounded-xl border border-[#0d7377]/15 bg-[#0d7377]/[0.04] px-4 py-3 dark:border-border dark:bg-muted/40">
+                    <p className="font-mono text-[13px] leading-relaxed tracking-[0.14em] break-all text-foreground sm:text-sm">
                       {secret.match(/.{1,4}/g)?.join(" ")}
                     </p>
                   </div>
@@ -344,7 +344,7 @@ export function MFASetup() {
 
               {/* app downloads */}
               <div className="mt-7">
-                <p className="text-sm font-semibold text-[#8284bf]">
+                <p className="text-sm font-semibold text-[#8284bf] dark:text-muted-foreground">
                   Don&apos;t have Google Authenticator?
                 </p>
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row">
@@ -352,7 +352,7 @@ export function MFASetup() {
                     href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 rounded-xl border border-[#0d7377]/15 bg-white px-4 py-3 text-center text-sm font-semibold text-[#0d7377] shadow-[0_6px_18px_-12px_rgba(13,115,119,0.6)] transition-colors hover:border-[#0d7377]/35 hover:bg-[#0d7377]/[0.05]"
+                    className="flex-1 rounded-xl border border-[#0d7377]/15 bg-card px-4 py-3 text-center text-sm font-semibold text-[#0d7377] shadow-[0_6px_18px_-12px_rgba(13,115,119,0.6)] transition-colors hover:border-[#0d7377]/35 hover:bg-[#0d7377]/[0.05] dark:border-border dark:text-brand dark:hover:bg-muted/60"
                   >
                     Download for Android
                   </a>
@@ -360,25 +360,25 @@ export function MFASetup() {
                     href="https://apps.apple.com/us/app/google-authenticator/id388497605"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 rounded-xl border border-[#8284bf]/25 bg-[#8284bf]/8 px-4 py-3 text-center text-sm font-semibold text-[#5f6199] transition-colors hover:bg-[#8284bf] hover:text-white"
+                    className="flex-1 rounded-xl border border-[#8284bf]/25 bg-[#8284bf]/8 px-4 py-3 text-center text-sm font-semibold text-[#5f6199] transition-colors hover:bg-[#8284bf] hover:text-white dark:border-border dark:bg-muted/40 dark:text-muted-foreground dark:hover:bg-muted/80 dark:hover:text-foreground"
                   >
                     Download for iOS
                   </a>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#8284bf]/25 bg-[#8284bf]/8 px-4 py-3">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#8284bf] text-[11px] font-bold text-white">
+              <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#8284bf]/25 bg-[#8284bf]/8 px-4 py-3 dark:border-border dark:bg-muted/30">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#8284bf] text-[11px] font-bold text-white dark:bg-muted-foreground/30 dark:text-foreground">
                   i
                 </span>
-                <p className="text-[13px] leading-relaxed text-[#5f6199]">
+                <p className="text-[13px] leading-relaxed text-[#5f6199] dark:text-muted-foreground">
                   Any TOTP-compatible authenticator app will work.
                 </p>
               </div>
 
               {/* verify */}
-              <div className="mt-8 rounded-2xl border border-[#0d7377]/12 bg-[#0d7377]/[0.03] p-5">
-                <label className="text-[11px] font-semibold tracking-[0.16em] text-black uppercase">
+              <div className="mt-8 rounded-2xl border border-[#0d7377]/12 bg-[#0d7377]/[0.03] p-5 dark:border-border dark:bg-muted/30">
+                <label className="text-[11px] font-semibold tracking-[0.16em] text-foreground uppercase">
                   Verification code
                 </label>
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row">
@@ -389,7 +389,7 @@ export function MFASetup() {
                     maxLength={6}
                     inputMode="numeric"
                     autoComplete="one-time-code"
-                    className="h-12 flex-1 rounded-xl border-[#0d7377]/20 bg-white text-center font-mono text-lg tracking-[0.45em] text-[#0d7377] placeholder:text-[#0d7377]/25 focus-visible:border-[#32e0c4] focus-visible:ring-2 focus-visible:ring-[#32e0c4]/40 sm:text-left sm:tracking-[0.35em]"
+                    className="h-12 flex-1 rounded-xl border-[#0d7377]/20 bg-background text-center font-mono text-lg tracking-[0.45em] text-[#0d7377] placeholder:text-[#0d7377]/25 focus-visible:border-[#32e0c4] focus-visible:ring-2 focus-visible:ring-[#32e0c4]/40 sm:text-left sm:tracking-[0.35em] dark:border-border dark:text-foreground dark:placeholder:text-muted-foreground/40"
                   />
                   <Button
                     onClick={handleVerifyCode}

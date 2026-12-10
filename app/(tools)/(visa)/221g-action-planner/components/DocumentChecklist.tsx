@@ -90,11 +90,11 @@ export default function DocumentChecklist({
       case "missing":
         return <XCircle className="h-4 w-4 text-destructive" />;
       case "in-progress":
-        return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
+        return <AlertTriangle className="h-4 w-4 text-warning" />;
       case "ready":
-        return <CheckCircle2 className="h-4 w-4 text-green-500" />;
+        return <CheckCircle2 className="h-4 w-4 text-success" />;
       case "submitted":
-        return <Package className="h-4 w-4 text-blue-500" />;
+        return <Package className="h-4 w-4 text-info" />;
       default:
         return <XCircle className="h-4 w-4 text-destructive" />;
     }
@@ -174,14 +174,14 @@ export default function DocumentChecklist({
               return (
                 <div
                   key={doc.id}
-                  className="border rounded-lg p-4 hover:bg-gray-50 transition-colors"
+                  className="border rounded-lg p-4 hover:bg-surface transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
                     <div className="flex items-center space-x-3">
                       {getStatusIcon(doc.status)}
                       <div>
                         <h3 className="font-medium">{doc.name}</h3>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-subtle">
                           {doc.required ? "Required" : "Recommended"}
                         </p>
                       </div>
@@ -207,11 +207,11 @@ export default function DocumentChecklist({
 
                     {/* Action Buttons Row - Only show if files are uploaded */}
                     {hasUploads && (
-                      <div className="flex flex-wrap items-center gap-2 justify-end pt-2 border-t border-gray-100">
+                      <div className="flex flex-wrap items-center gap-2 justify-end pt-2 border-t border-line/60">
                         <Button
                           size="sm"
                           variant="default"
-                          className="bg-teal-600 hover:bg-teal-700 text-white"
+                          className="bg-primary hover:bg-brand-hover text-primary-foreground"
                           onClick={() => {
                             // Find the most recently uploaded file for this document
                             if (hasUploads) {
@@ -255,8 +255,8 @@ export default function DocumentChecklist({
 
                                     // Add hidden debug info
                                     issues.push(`
-                                      <details class="mt-4 p-2 bg-gray-100 rounded text-xs font-mono">
-                                        <summary class="cursor-pointer font-bold text-gray-600">Show Debug Info (OCR Text)</summary>
+                                      <details class="mt-4 p-2 bg-surface-sunken rounded text-xs font-mono">
+                                        <summary class="cursor-pointer font-bold text-subtle">Show Debug Info (OCR Text)</summary>
                                         <div class="mt-2 whitespace-pre-wrap break-all">
                                           ${text.substring(0, 500)}...
                                         </div>
@@ -304,7 +304,7 @@ export default function DocumentChecklist({
                       {uploadedDocs[docId].map((upload, fileIdx) => (
                         <div
                           key={fileIdx}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between p-2 bg-gray-50 rounded text-xs gap-2"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between p-2 bg-surface rounded text-xs gap-2"
                         >
                           <span className="flex items-center gap-2 overflow-hidden w-full sm:w-auto">
                             <span className="truncate flex-1 sm:flex-none" title={upload.file.name}>
@@ -315,12 +315,12 @@ export default function DocumentChecklist({
                             </Badge>
                           </span>
                           <div className="flex items-center gap-2 self-end sm:self-auto">
-                            <span className="text-gray-500 unshrinkable">
+                            <span className="text-subtle unshrinkable">
                               {(upload.file.size / 1024).toFixed(1)} KB
                             </span>
                             <button
                               onClick={() => onFileRemove(docId, fileIdx)}
-                              className="text-red-500 hover:text-red-700 cursor-pointer p-1"
+                              className="text-danger hover:text-danger cursor-pointer p-1"
                               title="Remove file"
                             >
                               ✕
@@ -330,7 +330,7 @@ export default function DocumentChecklist({
                       ))}
 
                       {doc.status === "ready" ? (
-                        <div className="p-2 rounded text-xs bg-green-50 text-green-700">
+                        <div className="p-2 rounded text-xs bg-success-soft text-success">
                           ✓ Document validated successfully
                         </div>
                       ) : (
@@ -339,7 +339,7 @@ export default function DocumentChecklist({
                             className={`p-2 rounded text-xs ${
                               qualityCheck.passed
                                 ? "bg-primary/10 text-primary"
-                                : "bg-red-50 text-red-700"
+                                : "bg-danger-soft text-danger"
                             }`}
                           >
                             {qualityCheck.passed
@@ -354,8 +354,8 @@ export default function DocumentChecklist({
               );
             })
           ) : (
-            <div className="text-center py-8 text-gray-500">
-              <FileText className="h-12 w-12 mx-auto text-gray-300" />
+            <div className="text-center py-8 text-subtle">
+              <FileText className="h-12 w-12 mx-auto text-faint" />
               <p>No documents required based on your 221(g) form selections</p>
               <p className="text-sm mt-1">
                 Go back to the 221(g) form checker to select required documents
@@ -420,7 +420,7 @@ export default function DocumentChecklist({
       <Dialog open={showErrorDialog} onOpenChange={setShowErrorDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-red-600 flex items-center gap-2">
+            <DialogTitle className="text-danger flex items-center gap-2">
               <AlertTriangle className="h-5 w-5" />
               Validation Issues Found
             </DialogTitle>
@@ -432,7 +432,7 @@ export default function DocumentChecklist({
             {validationErrors.map((error, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-red-50 border border-red-100 rounded-md text-sm text-red-800"
+                className="p-3 bg-danger-soft border border-danger/20 rounded-md text-sm text-danger"
               >
                 • {error}
               </div>

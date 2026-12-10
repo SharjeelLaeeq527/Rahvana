@@ -30,8 +30,8 @@ import { useLanguage } from "@/app/context/LanguageContext";
  *   amber  (Tailwind amber) ONLY for blanks
  * Everything else is neutral slate.
  */
-const TEAL = "#0d7377";
-const TEAL_TINT = "#e8f6f6";
+const TEAL = "var(--rahvana-primary)";
+const TEAL_TINT = "var(--rahvana-primary-pale)";
 const TEAL_GLOW = "#3fb8b0";
 
 /* ─── helpers ─────────────────────────────────────────────────────────────── */
@@ -508,17 +508,17 @@ export function ReviewPage({
     <div className="mx-auto w-full max-w-3xl pb-4">
       {/* Free preview banner (teal: amber is reserved for blanks) */}
       {isFreePreview && (
-        <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-[#e8f6f6] px-4 py-2.5">
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-brand/30 bg-rahvana-primary-pale px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Lock size={15} className="shrink-0 text-[#0d7377]" />
-            <p className="text-[13px] text-slate-800">
+            <Lock size={15} className="shrink-0 text-brand-text" />
+            <p className="text-[13px] text-strong">
               <span className="font-bold">Demo mode.</span> Fill up to {freePreviewLimit} questions
               and preview the first page of your PDF.
             </p>
           </div>
           <button
             onClick={onUpgradeClick}
-            className="shrink-0 cursor-pointer rounded-lg bg-[#0d7377] px-3 py-1.5 text-[13px] font-bold text-white hover:bg-[#0a5c5f]"
+            className="shrink-0 cursor-pointer rounded-lg bg-rahvana-primary px-3 py-1.5 text-[13px] font-bold text-white hover:bg-rahvana-primary-dark"
           >
             Unlock full PDF
           </button>
@@ -526,7 +526,7 @@ export function ReviewPage({
       )}
 
       {/* Header card: title, who it's for, a message for where you are, progress */}
-      <div className="mb-4 flex gap-3.5 rounded-2xl border border-teal-200 bg-gradient-to-br from-[#e8f6f6] to-white p-4">
+      <div className="mb-4 flex gap-3.5 rounded-2xl border border-brand/30 bg-gradient-to-br from-rahvana-primary-pale to-surface-raised p-4">
         <span
           className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white sm:flex"
           style={{ background: TEAL }}
@@ -539,17 +539,17 @@ export function ReviewPage({
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-strong">
               {unlocked ? "You're all set" : "Check your answers"}
             </h1>
             {activeCandidate && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-2.5 py-0.5 text-xs font-semibold text-info">
                 <User className="h-3 w-3" />
                 {candidateName}
               </span>
             )}
           </div>
-          <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">{headerMessage}</p>
+          <p className="mt-1 text-[13.5px] leading-relaxed text-subtle">{headerMessage}</p>
 
           <div
             className="mt-3 h-[6px] overflow-hidden rounded-full"
@@ -567,7 +567,7 @@ export function ReviewPage({
               }}
             />
           </div>
-          <p className="mt-1.5 text-[12.5px] font-semibold text-[#0d7377]">
+          <p className="mt-1.5 text-[12.5px] font-semibold text-brand-text">
             {confirmedCount} of {sectionData.length} sections checked
           </p>
         </div>
@@ -577,11 +577,11 @@ export function ReviewPage({
       {carriedItems.length > 0 && (
         <div
           id="review-carried"
-          className="mb-4 scroll-mt-4 overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-sm"
+          className="mb-4 scroll-mt-4 overflow-hidden rounded-2xl border border-info/25 bg-surface-raised shadow-sm"
         >
-          <div className="border-b border-blue-200 bg-blue-50 px-3.5 py-3">
+          <div className="border-b border-info/25 bg-info-soft px-3.5 py-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="inline-flex items-center gap-1.5 text-[15px] font-bold text-blue-950">
+              <h2 className="inline-flex items-center gap-1.5 text-[15px] font-bold text-strong">
                 <RefreshCw className="h-4 w-4" />
                 Check these first
               </h2>
@@ -589,13 +589,13 @@ export function ReviewPage({
                 <button
                   type="button"
                   onClick={markAllCarried}
-                  className="cursor-pointer text-[13px] font-semibold text-blue-800 hover:underline"
+                  className="cursor-pointer text-[13px] font-semibold text-info hover:underline"
                 >
                   {allCarriedResolved ? "Clear all" : "Mark all correct"}
                 </button>
               )}
             </div>
-            <p className="mt-1 text-[14px] leading-snug text-slate-900">
+            <p className="mt-1 text-[14px] leading-snug text-strong">
               These were copied from <span className="font-bold">{prefilledFromName}</span>. Make
               sure they are right for <span className="font-bold">{candidateName}</span>, not left
               over from someone else.
@@ -603,25 +603,25 @@ export function ReviewPage({
           </div>
 
           {allCarriedResolved && (
-            <p className="flex items-center gap-1.5 border-b border-teal-100 bg-[#e8f6f6] px-3.5 py-2 text-[12.5px] font-semibold text-[#0d7377]">
+            <p className="flex items-center gap-1.5 border-b border-brand/20 bg-rahvana-primary-pale px-3.5 py-2 text-[12.5px] font-semibold text-brand-text">
               <Check className="h-3.5 w-3.5" strokeWidth={3} />
               All copied answers confirmed for {candidateName}.
             </p>
           )}
 
-          <ul className="divide-y divide-slate-200">
+          <ul className="divide-y divide-line">
             {carriedItems.map(({ field, stepNum, value }) => {
               const ok = stillCorrect.has(field.key);
               return (
                 <li
                   key={field.key}
-                  className={`flex items-center gap-2 px-3.5 py-2 transition-colors ${ok ? "bg-[#e8f6f6]" : "bg-white"}`}
+                  className={`flex items-center gap-2 px-3.5 py-2 transition-colors ${ok ? "bg-rahvana-primary-pale" : "bg-surface-raised"}`}
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] leading-snug font-medium text-slate-700">
+                    <p className="text-[13px] leading-snug font-medium text-default">
                       {field.label}
                     </p>
-                    <p className="text-sm leading-snug font-semibold break-words text-slate-900">
+                    <p className="text-sm leading-snug font-semibold break-words text-strong">
                       {value}
                     </p>
                   </div>
@@ -632,8 +632,8 @@ export function ReviewPage({
                     aria-pressed={ok}
                     className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
                       ok
-                        ? "border-[#0d7377] bg-[#0d7377] text-white"
-                        : "border-slate-300 bg-white text-slate-500 hover:bg-slate-100"
+                        ? "border-rahvana-primary dark:border-brand bg-rahvana-primary text-white"
+                        : "border-line-strong bg-surface-raised text-subtle hover:bg-surface-sunken"
                     }`}
                   >
                     <Check className="h-4 w-4" strokeWidth={2.5} />
@@ -642,7 +642,7 @@ export function ReviewPage({
                     type="button"
                     onClick={() => onEditStep(stepNum)}
                     aria-label={`Change ${field.label}`}
-                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 transition-colors hover:bg-slate-100"
+                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong bg-surface-raised text-subtle transition-colors hover:bg-surface-sunken"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
@@ -654,18 +654,18 @@ export function ReviewPage({
       )}
 
       {/* Sections */}
-      <div className="mb-1.5 flex items-center justify-between px-0.5 text-[12.5px] text-slate-500">
+      <div className="mb-1.5 flex items-center justify-between px-0.5 text-[12.5px] text-subtle">
         <span>{sectionData.length} sections</span>
         <button
           type="button"
           onClick={() => setAllOpen((v) => !v)}
-          className="cursor-pointer font-semibold text-[#0d7377] hover:underline"
+          className="cursor-pointer font-semibold text-brand-text hover:underline"
         >
           {allOpen ? "Collapse all" : "Expand all"}
         </button>
       </div>
 
-      <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-sm">
         {sectionData.map(({ idx, title, rows, total, answered, requiredBlank, hasPerson }, pos) => {
           const open = allOpen || currentOpen === idx;
           const done = confirmed.has(idx);
@@ -679,14 +679,14 @@ export function ReviewPage({
                 onClick={() => toggleOpen(idx)}
                 aria-expanded={open}
                 className={`flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left transition-colors ${
-                  open ? "" : "bg-white hover:bg-slate-50"
+                  open ? "" : "bg-surface-raised hover:bg-surface-sunken"
                 }`}
                 style={
                   open
                     ? {
                         background: hasPerson
-                          ? "linear-gradient(90deg, #eff6ff 0%, #f8fbff 50%, #ffffff 100%)"
-                          : `linear-gradient(90deg, ${TEAL_TINT} 0%, #f5fbfb 50%, #ffffff 100%)`,
+                          ? "linear-gradient(90deg, var(--info-soft) 0%, color-mix(in srgb, var(--info-soft) 40%, var(--surface-raised)) 50%, var(--surface-raised) 100%)"
+                          : `linear-gradient(90deg, ${TEAL_TINT} 0%, color-mix(in srgb, ${TEAL_TINT} 40%, var(--surface-raised)) 50%, var(--surface-raised) 100%)`,
                       }
                     : undefined
                 }
@@ -694,38 +694,38 @@ export function ReviewPage({
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-shadow ${
                     done
-                      ? "bg-[#0d7377] text-white"
+                      ? "bg-rahvana-primary text-white"
                       : open && hasPerson
                         ? "bg-blue-500 text-white ring-4 ring-blue-500/15"
                         : open
-                          ? "bg-[#0d7377] text-white ring-4 ring-[#0d7377]/15"
+                          ? "bg-rahvana-primary text-white ring-4 ring-rahvana-primary/15"
                           : hasPerson
-                            ? "bg-blue-100 text-blue-700"
-                            : "bg-[#e8f6f6] text-[#0d7377]"
+                            ? "bg-info-soft text-info"
+                            : "bg-rahvana-primary-pale text-brand-text"
                   }`}
                 >
                   {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : pos + 1}
                 </span>
 
                 <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-                  <span className="text-[14.5px] font-semibold text-slate-900">{title}</span>
+                  <span className="text-[14.5px] font-semibold text-strong">{title}</span>
                   {hasPerson && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 text-[11px] font-semibold text-info">
                       <User className="h-3 w-3" />
                       About {candidateName}
                     </span>
                   )}
-                  <span className="text-xs whitespace-nowrap text-slate-500">
+                  <span className="text-xs whitespace-nowrap text-subtle">
                     {answered} of {total}
                   </span>
                 </span>
 
                 {done ? (
-                  <span className="rounded-full bg-[#e8f6f6] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0d7377]">
+                  <span className="rounded-full bg-rahvana-primary-pale px-2.5 py-0.5 text-[11.5px] font-semibold text-brand-text">
                     Checked
                   </span>
                 ) : requiredBlank > 0 ? (
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11.5px] font-semibold text-amber-800">
+                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11.5px] font-semibold text-warning">
                     {requiredBlank} blank
                   </span>
                 ) : null}
@@ -733,18 +733,18 @@ export function ReviewPage({
                 <ChevronDown
                   className={`h-4 w-4 shrink-0 transition-transform ${
                     open
-                      ? `rotate-180 ${hasPerson ? "text-blue-500" : "text-[#0d7377]"}`
-                      : "text-slate-400"
+                      ? `rotate-180 ${hasPerson ? "text-info" : "text-brand-text"}`
+                      : "text-faint"
                   }`}
                 />
               </button>
 
               {open && (
-                <div className="border-t border-slate-200">
+                <div className="border-t border-line">
                   {/* Note for this section: changes with its state */}
                   {requiredBlank > 0 ? (
-                    <p className="border-b border-teal-100 bg-[#e8f6f6]/60 px-4 py-2.5 text-[13px] text-slate-600">
-                      <span className="font-semibold text-slate-800">
+                    <p className="border-b border-brand/20 bg-rahvana-primary-pale/60 px-4 py-2.5 text-[13px] text-subtle">
+                      <span className="font-semibold text-strong">
                         {requiredBlank} {plural(requiredBlank, "question is", "questions are")}{" "}
                         blank.
                       </span>{" "}
@@ -752,7 +752,7 @@ export function ReviewPage({
                       if {plural(requiredBlank, "it doesn't", "they don't")} apply to you.
                     </p>
                   ) : done ? (
-                    <p className="flex items-center gap-2 border-b border-teal-100 bg-[#e8f6f6] px-4 py-2.5 text-[13px] text-[#0d7377]">
+                    <p className="flex items-center gap-2 border-b border-brand/20 bg-rahvana-primary-pale px-4 py-2.5 text-[13px] text-brand-text">
                       <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
                       <span>
                         <span className="font-semibold">Checked.</span> You can still edit this
@@ -760,20 +760,20 @@ export function ReviewPage({
                       </span>
                     </p>
                   ) : (
-                    <p className="border-b border-teal-100 bg-[#e8f6f6]/60 px-4 py-2.5 text-[13px] text-slate-600">
+                    <p className="border-b border-brand/20 bg-rahvana-primary-pale/60 px-4 py-2.5 text-[13px] text-subtle">
                       {hasPerson
                         ? `Everything here is filled in. Check it's right for ${candidateName}, then tap Looks right.`
                         : "Everything here is filled in. Take a look, then tap Looks right."}
                     </p>
                   )}
 
-                  <dl className="divide-y divide-slate-200">
+                  <dl className="divide-y divide-line">
                     {rows.map((row, ri) => {
                       if (row.kind === "heading") {
                         return (
                           <div
                             key={`${row.key}-${ri}`}
-                            className="bg-[#e8f6f6]/70 px-4 py-2 text-[11px] font-bold tracking-wider text-[#0d7377] uppercase"
+                            className="bg-rahvana-primary-pale/70 px-4 py-2 text-[11px] font-bold tracking-wider text-brand-text uppercase"
                           >
                             {row.label}
                           </div>
@@ -785,12 +785,12 @@ export function ReviewPage({
                       const edited = isEdited(f);
                       const nested = row.depth > 0;
                       // Questions are mid slate, answers are near-black bold, so the two never blend together
-                      const qColor = nested ? "text-slate-600" : "text-slate-700";
+                      const qColor = nested ? "text-subtle" : "text-default";
 
                       return (
                         <div
                           key={`${row.key}-${ri}`}
-                          className="bg-white pr-4"
+                          className="bg-surface-raised pr-4"
                           style={{ paddingLeft: 16 + (nested ? row.depth * 20 : 0) }}
                         >
                           <div
@@ -804,7 +804,7 @@ export function ReviewPage({
                               }`}
                             >
                               {nested && (
-                                <CornerDownRight className="mt-px h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                <CornerDownRight className="mt-px h-3.5 w-3.5 shrink-0 text-faint" />
                               )}
                               {f.label}
                             </dt>
@@ -812,21 +812,21 @@ export function ReviewPage({
                               {has ? (
                                 <>
                                   {edited && (
-                                    <span className="mr-2 inline-block rounded-full bg-[#e8f6f6] px-2 py-0.5 align-middle text-[11px] font-semibold text-[#0d7377]">
+                                    <span className="mr-2 inline-block rounded-full bg-rahvana-primary-pale px-2 py-0.5 align-middle text-[11px] font-semibold text-brand-text">
                                       Edited
                                     </span>
                                   )}
-                                  <span className="font-bold text-slate-950">
+                                  <span className="font-bold text-strong">
                                     {getDisplayValue(f, formData)}
                                   </span>
                                 </>
                               ) : optional ? (
-                                <span className="text-slate-400">—</span>
+                                <span className="text-faint">—</span>
                               ) : (
                                 <button
                                   type="button"
                                   onClick={() => onEditStep(idx + 1)}
-                                  className="cursor-pointer rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                                  className="cursor-pointer rounded-full border border-warning/40 bg-surface-raised px-3 py-1 text-xs font-semibold text-warning hover:bg-warning-soft"
                                 >
                                   Add answer
                                 </button>
@@ -838,11 +838,11 @@ export function ReviewPage({
                     })}
                   </dl>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-sunken/80 px-4 py-3">
                     <button
                       type="button"
                       onClick={() => onEditStep(idx + 1)}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-600 hover:text-[#0d7377]"
+                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-subtle hover:text-brand-text"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
@@ -853,7 +853,7 @@ export function ReviewPage({
                       <button
                         type="button"
                         onClick={() => undoConfirm(idx)}
-                        className="h-8 cursor-pointer text-[13px] font-semibold text-slate-500 hover:text-slate-800"
+                        className="h-8 cursor-pointer text-[13px] font-semibold text-subtle hover:text-strong"
                       >
                         Undo
                       </button>
@@ -861,7 +861,7 @@ export function ReviewPage({
                       <button
                         type="button"
                         onClick={() => confirmSection(idx)}
-                        className="h-9 cursor-pointer rounded-xl bg-[#0d7377] px-5 text-[13px] font-semibold text-white shadow-sm shadow-[#0d7377]/25 transition-colors hover:bg-[#0a5c5f]"
+                        className="h-9 cursor-pointer rounded-xl bg-rahvana-primary px-5 text-[13px] font-semibold text-white shadow-sm shadow-rahvana-primary/25 transition-colors hover:bg-rahvana-primary-dark"
                       >
                         {requiredBlank > 0
                           ? `Continue with ${requiredBlank} blank`
@@ -880,7 +880,7 @@ export function ReviewPage({
 
       {/* You're all set */}
       {unlocked && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-teal-200 bg-[#e8f6f6] px-4 py-3.5">
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-brand/30 bg-rahvana-primary-pale px-4 py-3.5">
           <span
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
             style={{ background: TEAL }}
@@ -888,8 +888,8 @@ export function ReviewPage({
             <Check className="h-4 w-4" strokeWidth={3} />
           </span>
           <div>
-            <p className="text-[15px] font-bold text-slate-900">You're all set</p>
-            <p className="mt-0.5 text-[13px] text-slate-600">
+            <p className="text-[15px] font-bold text-strong">You're all set</p>
+            <p className="mt-0.5 text-[13px] text-subtle">
               Every section is checked
               {totalRequiredBlank > 0 ? ", and the blanks are ones you chose to skip" : ""}. Use the
               buttons below to preview your PDF, download it, or save it to your vault.
@@ -900,7 +900,7 @@ export function ReviewPage({
 
       {/* Sticky bottom bar */}
       <div
-        className="sticky bottom-0 z-30 -mx-3 mt-6 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:-mx-6 md:px-6"
+        className="sticky bottom-0 z-30 -mx-3 mt-6 border-t border-line bg-surface-raised/95 px-4 py-3 backdrop-blur-md md:-mx-6 md:px-6"
         style={{ boxShadow: "0 -4px 20px rgba(0,0,0,0.05)" }}
       >
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2">
@@ -909,7 +909,7 @@ export function ReviewPage({
             role="status"
             aria-live="polite"
             className={`flex-1 min-w-[160px] text-[12.5px] font-semibold ${
-              unlocked ? "text-[#0d7377]" : lockedHint ? "text-slate-900" : "text-slate-500"
+              unlocked ? "text-brand-text" : lockedHint ? "text-strong" : "text-subtle"
             }`}
           >
             {unlocked
@@ -923,7 +923,7 @@ export function ReviewPage({
 
           <button
             onClick={onBackToForm}
-            className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold text-slate-500 hover:bg-slate-100"
+            className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold text-subtle hover:bg-surface-sunken"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -933,7 +933,7 @@ export function ReviewPage({
               onClick={guarded(onPreviewPDF)}
               disabled={exportBusy}
               // aria-disabled={!unlocked}
-              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] border border-[#0d7377] bg-white px-3.5 text-[13px] font-semibold text-[#0d7377] hover:bg-[#e8f6f6] disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] border border-rahvana-primary dark:border-brand bg-surface-raised px-3.5 text-[13px] font-semibold text-brand-text hover:bg-rahvana-primary-pale disabled:cursor-not-allowed disabled:opacity-40 ${
                 unlocked ? "cursor-pointer" : "cursor-pointer" //"opacity-40 cursor-not-allowed"
               }`}
             >
@@ -960,7 +960,7 @@ export function ReviewPage({
                 // !unlocked &&
                 !isFreePreview
               }
-              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] bg-[#0d7377] px-3.5 text-[13px] font-semibold text-white hover:bg-[#0a5c5f] disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] bg-rahvana-primary px-3.5 text-[13px] font-semibold text-white hover:bg-rahvana-primary-dark disabled:cursor-not-allowed disabled:opacity-40 ${
                 unlocked || isFreePreview ? "cursor-pointer" : "cursor-pointer" //"opacity-40 cursor-not-allowed"
               }`}
             >
@@ -974,8 +974,8 @@ export function ReviewPage({
           </div>
         </div>
 
-        <div className="mt-2 flex items-center justify-center gap-1 text-[10.5px] font-semibold text-slate-500">
-          <Lock className="h-3 w-3 shrink-0 text-[#0d7377]" />
+        <div className="mt-2 flex items-center justify-center gap-1 text-[10.5px] font-semibold text-subtle">
+          <Lock className="h-3 w-3 shrink-0 text-brand-text" />
           <span>{t("documentVaultPage.components.uploadModal.securityNotice")}</span>
         </div>
       </div>

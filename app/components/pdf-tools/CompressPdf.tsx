@@ -156,7 +156,7 @@ export default function Compress() {
         <button
           onClick={handleCompress}
           disabled={!file || loading}
-          className="bg-rahvana-primary hover:bg-rahvana-primary-dark mx-auto flex w-full transform items-center justify-center rounded-xl py-4 text-lg font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none lg:w-1/2"
+          className="bg-rahvana-primary hover:bg-rahvana-primary-dark mx-auto flex w-full transform items-center justify-center rounded-xl py-4 text-lg font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-tool-line disabled:text-tool-muted disabled:shadow-none lg:w-1/2"
         >
           {loading ? (
             <>{t("pdfProcessing.compress.compressing")}</>
@@ -170,12 +170,12 @@ export default function Compress() {
 
         {/* Error Message */}
         {error && (
-          <div className="mt-6 rounded-lg border-l-4 border-red-500 bg-red-50 p-5">
+          <div className="mt-6 rounded-lg border-l-4 border-danger bg-danger-soft p-5">
             <div className="flex items-start">
-              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-red-500" />
+              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-danger" />
               <div>
-                <h3 className="mb-1 font-semibold text-red-800">Error</h3>
-                <p className="text-sm text-red-700">{error}</p>
+                <h3 className="mb-1 font-semibold text-danger">Error</h3>
+                <p className="text-sm text-danger">{error}</p>
               </div>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function Compress() {
 
         {/* Success Result */}
         {result && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-tool-line bg-tool-card shadow-lg">
             {/* Header */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-4">
               <div className="rounded-full bg-white/20 p-2">
@@ -199,37 +199,37 @@ export default function Compress() {
             {/* Stats Grid */}
             <div className="p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
+                <div className="rounded-xl border border-tool-line bg-tool-paper p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <FileText className="h-4 w-4 text-gray-400" />
+                    <FileText className="h-4 w-4 text-tool-muted" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-gray-500">
+                  <p className="mb-1 text-xs font-medium text-tool-muted">
                     {t("pdfProcessing.compress.originalSize")}
                   </p>
-                  <p className="text-lg font-bold text-gray-800">
+                  <p className="text-lg font-bold text-tool-ink">
                     {formatBytes(result.originalSize)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
+                <div className="rounded-xl border border-tool-line bg-tool-paper p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <Zap className="h-4 w-4 text-emerald-500" />
+                    <Zap className="h-4 w-4 text-success" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-gray-500">
+                  <p className="mb-1 text-xs font-medium text-tool-muted">
                     {t("pdfProcessing.compress.compressedSize")}
                   </p>
-                  <p className="text-lg font-bold text-emerald-600">
+                  <p className="text-lg font-bold text-success">
                     {formatBytes(result.compressedSize)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-center">
+                <div className="rounded-xl border border-success/20 bg-success-soft p-4 text-center">
                   <div className="mb-2 flex items-center justify-center">
-                    <TrendingDown className="h-4 w-4 text-emerald-600" />
+                    <TrendingDown className="h-4 w-4 text-success" />
                   </div>
-                  <p className="mb-1 text-xs font-medium text-emerald-600">
+                  <p className="mb-1 text-xs font-medium text-success">
                     {t("pdfProcessing.compress.spaceSaved")}
                   </p>
-                  <p className="text-2xl font-bold text-emerald-700">{result.reduction}%</p>
-                  <p className="mt-1 text-xs text-emerald-500">
+                  <p className="text-2xl font-bold text-success">{result.reduction}%</p>
+                  <p className="mt-1 text-xs text-success">
                     {formatBytes(result.originalSize - result.compressedSize)}{" "}
                     {t("pdfProcessing.compress.saved")}
                   </p>

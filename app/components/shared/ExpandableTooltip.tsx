@@ -19,28 +19,28 @@ export const ExpandableTooltip = ({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="mb-6 border border-[#14a0a6]/30 rounded-lg bg-[#e8f6f6] overflow-hidden">
+    <div className="mb-6 border border-brand/30 rounded-lg bg-rahvana-primary-pale overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-4 py-3 hover:bg-[#d4f0f0] transition-colors duration-200"
+        className="w-full flex items-center justify-between px-4 py-3 hover:bg-rahvana-primary/10 transition-colors duration-200"
       >
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded-full bg-[#0d7377] text-white text-xs flex items-center justify-center font-semibold">
+          <div className="w-5 h-5 rounded-full bg-rahvana-primary text-white text-xs flex items-center justify-center font-semibold">
             {icon}
           </div>
-          <span className="text-sm font-medium text-[#0d7377]">{title}</span>
+          <span className="text-sm font-medium text-brand-text">{title}</span>
         </div>
         <ChevronDown
           size={18}
-          className={`text-[#14a0a6] transition-transform duration-300 ${
+          className={`text-brand transition-transform duration-300 ${
             isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="px-4 py-3 border-t border-[#14a0a6]/30 bg-white">
-          <p className="text-xs text-[#0d7377] leading-relaxed">{message}</p>
+        <div className="px-4 py-3 border-t border-brand/30 bg-surface-raised">
+          <p className="text-xs text-brand-text leading-relaxed">{message}</p>
         </div>
       )}
     </div>
