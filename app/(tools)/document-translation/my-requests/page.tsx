@@ -214,7 +214,7 @@ export default function MyTranslationRequests() {
     //   description="Upgrade your plan to view your submitted translation requests, track review statuses, and download your translated/certified PDF documents."
     // >
     <>
-      <div className="mt-[55px] bg-white text-gray-800">
+      <div className="mt-[55px] bg-surface-raised text-strong">
         <ServiceSkinShell
           service="translate"
           title="Document translation"

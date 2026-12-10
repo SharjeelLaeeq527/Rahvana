@@ -54,7 +54,7 @@ const getThemeColor = (themeColor: string) => {
   > = {
     teal: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #fafffe 40%, #f0faf9 70%, #edf7f6 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#fafffe, color-mix(in srgb, #fafffe 6%, var(--surface-raised))) 40%, light-dark(#f0faf9, color-mix(in srgb, #f0faf9 6%, var(--surface-raised))) 70%, light-dark(#edf7f6, color-mix(in srgb, #edf7f6 6%, var(--surface-raised))) 100%)",
       iconBg: "#afdbdb",
       iconColor: "#0d7377",
       border: "rgba(13, 115, 119, 0.08)",
@@ -64,7 +64,7 @@ const getThemeColor = (themeColor: string) => {
 
     blue: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #f8fbff 40%, #eef5ff 70%, #e8f0ff 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#f8fbff, color-mix(in srgb, #f8fbff 6%, var(--surface-raised))) 40%, light-dark(#eef5ff, color-mix(in srgb, #eef5ff 6%, var(--surface-raised))) 70%, light-dark(#e8f0ff, color-mix(in srgb, #e8f0ff 6%, var(--surface-raised))) 100%)",
       iconBg: "#dbeafe",
       iconColor: "#2563eb",
       border: "rgba(37, 99, 235, 0.08)",
@@ -74,7 +74,7 @@ const getThemeColor = (themeColor: string) => {
 
     purple: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #fdfbff 40%, #f8f0ff 70%, #f3e8ff 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#fdfbff, color-mix(in srgb, #fdfbff 6%, var(--surface-raised))) 40%, light-dark(#f8f0ff, color-mix(in srgb, #f8f0ff 6%, var(--surface-raised))) 70%, light-dark(#f3e8ff, color-mix(in srgb, #f3e8ff 6%, var(--surface-raised))) 100%)",
       iconBg: "#cdadcc",
       iconColor: "#6b5b7b",
       border: "rgba(107, 91, 123, 0.08)",
@@ -84,7 +84,7 @@ const getThemeColor = (themeColor: string) => {
 
     green: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #f8fdfb 40%, #edf7f2 70%, #e8f0ed 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#f8fdfb, color-mix(in srgb, #f8fdfb 6%, var(--surface-raised))) 40%, light-dark(#edf7f2, color-mix(in srgb, #edf7f2 6%, var(--surface-raised))) 70%, light-dark(#e8f0ed, color-mix(in srgb, #e8f0ed 6%, var(--surface-raised))) 100%)",
       iconBg: "#89a4a0",
       iconColor: "#5a7570",
       border: "rgba(137, 164, 160, 0.08)",
@@ -94,7 +94,7 @@ const getThemeColor = (themeColor: string) => {
 
     orange: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #fdfaf7 40%, #f9f0e7 70%, #f3ede7 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#fdfaf7, color-mix(in srgb, #fdfaf7 6%, var(--surface-raised))) 40%, light-dark(#f9f0e7, color-mix(in srgb, #f9f0e7 6%, var(--surface-raised))) 70%, light-dark(#f3ede7, color-mix(in srgb, #f3ede7 6%, var(--surface-raised))) 100%)",
       iconBg: "#f3ede7",
       iconColor: "#9c6f38",
       border: "rgba(156, 111, 56, 0.08)",
@@ -104,7 +104,7 @@ const getThemeColor = (themeColor: string) => {
 
     rose: {
       gradient:
-        "linear-gradient(145deg, #ffffff 0%, #fffafa 40%, #fef0f2 70%, #fce8ec 100%)",
+        "linear-gradient(145deg, light-dark(#ffffff, color-mix(in srgb, #ffffff 6%, var(--surface-raised))) 0%, light-dark(#fffafa, color-mix(in srgb, #fffafa 6%, var(--surface-raised))) 40%, light-dark(#fef0f2, color-mix(in srgb, #fef0f2 6%, var(--surface-raised))) 70%, light-dark(#fce8ec, color-mix(in srgb, #fce8ec 6%, var(--surface-raised))) 100%)",
       iconBg: "#fce8ec",
       iconColor: "#db8090",
       border: "rgba(219, 128, 144, 0.08)",
@@ -153,16 +153,16 @@ export function CategorySelectionStep({
 
   if (visibleCategories.length === 0) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm sm:px-10 sm:py-14">
+      <div className="rounded-3xl border border-line bg-surface-raised px-5 py-12 text-center shadow-sm sm:px-10 sm:py-14">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <FileText className="h-8 w-8" />
         </div>
 
-        <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+        <h3 className="mt-5 text-xl font-semibold tracking-tight text-strong sm:text-2xl">
           No categories available
         </h3>
 
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-subtle sm:text-base">
           You already have sessions for the available categories here. Open My
           Sessions to resume one, or choose a different country to see new
           options.
@@ -178,7 +178,7 @@ export function CategorySelectionStep({
                 window.location.href = "/interview-prep/my-sessions";
               }
             }}
-            className="rounded-full bg-primary px-5 text-white shadow-sm shadow-primary/20 hover:bg-primary/90"
+            className="rounded-full bg-primary px-5 text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90"
           >
             Open My Sessions
           </Button>
@@ -191,7 +191,7 @@ export function CategorySelectionStep({
     <div className="mx-0 space-y-6 sm:mx-2 sm:space-y-8">
       {/* Error Message */}
       {error && (
-        <div className="rounded-lg border-l-4 border-[#db8090] bg-[#fff7f8] p-4 text-[#9e4a5a]">
+        <div className="rounded-lg border-l-4 border-[#db8090] bg-[#db8090]/6 p-4 text-[#9e4a5a] dark:text-[#e3a1ad]">
           <div className="flex items-start">
             <svg
               className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-[#db8090]"
@@ -257,7 +257,9 @@ export function CategorySelectionStep({
               {/* Watermark icon */}
               <div
                 className="pointer-events-none absolute -bottom-4 -right-4 opacity-[0.04]"
-                style={{ color: theme.iconColor }}
+                style={{
+                  color: `light-dark(${theme.iconColor}, color-mix(in srgb, ${theme.iconColor} 45%, white))`,
+                }}
               >
                 {getWatermarkIcon(category.ui.icon)}
               </div>
@@ -278,7 +280,7 @@ export function CategorySelectionStep({
 
                   {/* Title and status badge */}
                   <div className="min-w-0 flex-1 pt-0.5">
-                    <h3 className="mb-2 pr-1 text-base font-bold leading-tight text-slate-900 sm:text-xl">
+                    <h3 className="mb-2 pr-1 text-base font-bold leading-tight text-strong sm:text-xl">
                       {category.displayName}
                     </h3>
 
@@ -287,7 +289,7 @@ export function CategorySelectionStep({
                       {isJourney ? (
                         journeyTier &&
                         journeyTier.toLowerCase() !== "free" ? (
-                          <span className="inline-flex max-w-full items-center rounded-full bg-green-100 px-2 py-1 text-[10px] font-medium leading-tight text-green-800 sm:text-xs">
+                          <span className="inline-flex max-w-full items-center rounded-full bg-success-soft px-2 py-1 text-[10px] font-medium leading-tight text-success sm:text-xs">
                             <svg
                               className="mr-1 h-3 w-3 shrink-0"
                               fill="currentColor"
@@ -302,7 +304,7 @@ export function CategorySelectionStep({
                             Included in Journey
                           </span>
                         ) : (
-                          <span className="inline-flex max-w-full items-center rounded-full bg-amber-100 px-2 py-1 text-[10px] font-medium leading-tight text-amber-800 sm:text-xs">
+                          <span className="inline-flex max-w-full items-center rounded-full bg-warning-soft px-2 py-1 text-[10px] font-medium leading-tight text-warning sm:text-xs">
                             <svg
                               className="mr-1 h-3 w-3 shrink-0"
                               fill="currentColor"
@@ -318,7 +320,7 @@ export function CategorySelectionStep({
                           </span>
                         )
                       ) : (
-                        <span className="inline-flex max-w-full items-center rounded-full bg-orange-100 px-2 py-1 text-[10px] font-medium leading-tight text-orange-800 sm:text-xs">
+                        <span className="inline-flex max-w-full items-center rounded-full bg-warning-soft px-2 py-1 text-[10px] font-medium leading-tight text-warning sm:text-xs">
                           <svg
                             className="mr-1 h-3 w-3 shrink-0"
                             fill="currentColor"
@@ -360,7 +362,7 @@ export function CategorySelectionStep({
                 </div>
 
                 {/* Description */}
-                <p className="mt-4 text-[13px] leading-relaxed text-slate-600 sm:mt-5 sm:text-sm">
+                <p className="mt-4 text-[13px] leading-relaxed text-default sm:mt-5 sm:text-sm">
                   {category.description}
                 </p>
               </div>

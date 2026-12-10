@@ -10,6 +10,12 @@
   --svk-mut: #66787a;
   --svk-line: #ddd9ce;
   --svk-err: #b3261e;
+  --svk-paper: #fff;
+  --svk-hover: #faf9f6;
+  --svk-chip: #eef2f1;
+  --svk-ph: #9aa3a4;
+  --svk-line-h: #c9c4b6;
+  --svk-scrim: rgba(22, 48, 44, 0.28);
   --svk-a: #0f8f80;
   --svk-ad: #0a4f49;
   --svk-at: #e1f2ee;
@@ -34,7 +40,7 @@
   container-type: inline-size;
   container-name: svk;
   width: 100%;
-  background: #fff;
+  background: var(--svk-paper);
   color: var(--svk-ink);
   font-family: var(--svk-sans), system-ui, sans-serif;
   font-size: 15px;
@@ -57,7 +63,7 @@
 }
 .svk[data-layout="embedded"] .svk-split { min-height: 0; }
 
-.svk-main { background: #fff; }
+.svk-main { background: var(--svk-paper); }
 
 /* ---------- Left pane ---------- */
 .svk-pane {
@@ -94,7 +100,7 @@
 .svk-req-label {
   position: absolute; right: calc(100% + 6px); top: 50%; transform: translate(4px, -50%);
   white-space: nowrap; pointer-events: none; opacity: 0;
-  background: #fff; color: var(--svk-ad); font-size: 12px; font-weight: 600; line-height: 1;
+  background: var(--svk-paper); color: var(--svk-ink); font-size: 12px; font-weight: 600; line-height: 1;
   padding: 6px 9px; border-radius: 7px; box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
   transition: opacity 0.15s, transform 0.15s;
 }
@@ -154,7 +160,7 @@
 .svk-subject select:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
 .svk-subject select:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .svk-subject select:disabled { cursor: default; opacity: 1; }
-.svk-subject select option { color: #16302c; background: #fff; font-weight: 500; }
+.svk-subject select option { color: var(--svk-ink); background: var(--svk-paper); font-weight: 500; }
 .svk-subject svg { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: 0.85; }
 .svk-subject select:disabled + svg { display: none; }
 
@@ -173,7 +179,7 @@
 /* Service switcher: a toggle at the start of the form column (moves with the form). */
 .svk-switch {
   display: inline-flex; gap: 2px; padding: 3px; margin: 0;
-  border-radius: 999px; background: #eef2f1; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border-radius: 999px; background: var(--svk-chip); max-width: 100%; overflow-x: auto; scrollbar-width: none;
 }
 .svk-switch::-webkit-scrollbar { display: none; }
 .svk-switch button {
@@ -183,7 +189,7 @@
   transition: background-color 0.15s, color 0.15s, opacity 0.15s;
 }
 .svk-switch button:hover { opacity: 1; }
-.svk-switch button[aria-pressed="true"] { background: var(--svk-ink); color: #fff; opacity: 1; font-weight: 600; }
+.svk-switch button[aria-pressed="true"] { background: var(--svk-ink); color: var(--svk-paper); opacity: 1; font-weight: 600; }
 .svk-switch-lock { width: 12px; height: 12px; opacity: 0.7; }
 .svk-col { width: 100%; min-width: 0; max-width: clamp(480px, 44cqw, 980px); margin-block: auto; padding: clamp(8px, 1.5vh, 20px) 0 clamp(40px, 14vh, 180px); animation: svk-up 0.35s both; }
 .svk-kick { font-size: clamp(12px, calc(6px + 0.5cqw), 16px); color: var(--svk-mut); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -199,7 +205,7 @@
   position: sticky; bottom: 0; z-index: 5;
   display: flex; gap: 12px; align-items: center;
   padding: 1.3em 0 calc(1em + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(rgba(255, 255, 255, 0), #fff 28%);
+  background: linear-gradient(transparent, var(--svk-paper) 28%);
 }
 .svk-btn {
   border: 0; border-radius: 12px; padding: 0.8em 1.7em; font-weight: 700; cursor: pointer; min-height: var(--svk-field);
@@ -210,7 +216,7 @@
 .svk-btn-pri:not(:disabled):hover { filter: brightness(0.92); }
 .svk-btn-gho { background: none; color: var(--svk-mut); padding: 12px 10px; }
 .svk-btn-gho:not(:disabled):hover { color: var(--svk-ink); }
-.svk-btn-out { background: #fff; color: var(--svk-ink); border: 1.5px solid var(--svk-line); }
+.svk-btn-out { background: var(--svk-paper); color: var(--svk-ink); border: 1.5px solid var(--svk-line); }
 
 /* ---------- Form controls inside the body (visual only) ---------- */
 .svk-body input[type="text"],
@@ -225,7 +231,7 @@
 .svk-body button[role="combobox"] {
   border: 1.5px solid var(--svk-line);
   border-radius: 12px;
-  background-color: #fff;
+  background-color: var(--svk-paper);
   min-height: 50px;
   box-shadow: none;
 }
@@ -242,10 +248,10 @@
 .svk-body label { color: var(--svk-ink); }
 
 /* ---------- Form details (visual only, scoped to the step content) ---------- */
-.svk-body ::placeholder { color: #9aa3a4; }
+.svk-body ::placeholder { color: var(--svk-ph); }
 .svk-body input:hover:not(:focus):not(:disabled),
 .svk-body textarea:hover:not(:focus):not(:disabled),
-.svk-body button[role="combobox"]:hover { border-color: #c9c4b6; }
+.svk-body button[role="combobox"]:hover { border-color: var(--svk-line-h); }
 
 /* Clean form look (matches the design): one label style, one field height,
    even spacing, and flat sections instead of grey boxes. Visual only. */
@@ -314,7 +320,7 @@
 .svk-med .flex.pt-4:has(> button[data-slot="button"]) {
   position: sticky; bottom: 0; z-index: 5; gap: 12px; align-items: center;
   padding: 20px 0 calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 4px;
-  background: linear-gradient(rgba(255, 255, 255, 0), #fff 28%);
+  background: linear-gradient(transparent, var(--svk-paper) 28%);
 }
 .svk-med .flex.pt-4 > button[data-slot="button"] {
   min-height: var(--svk-field); height: auto; border-radius: 12px; padding: 12px 26px; font-size: 1em; font-weight: 700;
@@ -333,13 +339,13 @@
 }
 .svk-toolbar .svk-btn { flex: none; min-height: 44px; padding: 0.55em 1.2em; font-size: 0.93em; }
 .svk-rl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65em; }
-.svk-rl-item { border: 1.5px solid var(--svk-line); border-radius: 12px; background: #fff; overflow: hidden; }
+.svk-rl-item { border: 1.5px solid var(--svk-line); border-radius: 12px; background: var(--svk-paper); overflow: hidden; }
 .svk-rl-main {
   all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 14px;
   padding: 0.9em 1.1em;
 }
 button.svk-rl-main { cursor: pointer; transition: background-color 0.15s; }
-button.svk-rl-main:hover { background: #faf9f6; }
+button.svk-rl-main:hover { background: var(--svk-hover); }
 button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offset: -2px; }
 .svk-rl-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .svk-rl-text b { font-weight: 600; color: var(--svk-ink); overflow-wrap: anywhere; }
@@ -358,7 +364,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 .svk-rl-extra { border-top: 1px solid var(--svk-line); padding: 0.8em 1.1em 1em; display: grid; gap: 0.7em; font-size: 0.93em; }
 .svk-rl-extra .svk-alt-times { display: flex; flex-wrap: wrap; gap: 8px; }
 .svk-rl-extra .svk-alt-times button {
-  border: 1.5px solid var(--svk-line); background: #fff; border-radius: 10px; padding: 7px 12px;
+  border: 1.5px solid var(--svk-line); background: var(--svk-paper); border-radius: 10px; padding: 7px 12px;
   cursor: pointer; font: inherit; font-size: 0.9em; font-weight: 500; color: var(--svk-ink);
 }
 .svk-rl-extra .svk-alt-times button:hover { border-color: var(--svk-a); }
@@ -381,12 +387,12 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 /* ---------- Switch confirm dialog ---------- */
 .svk-confirm {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10050;
-  width: min(420px, calc(100vw - 32px)); background: #fff; color: #16302c; border-radius: 16px;
+  width: min(420px, calc(100vw - 32px)); background: var(--svk-paper); color: var(--svk-ink); border-radius: 16px;
   padding: 22px 22px 16px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.4);
   font-family: var(--svk-sans), system-ui, sans-serif; animation: svk-up 0.2s both;
 }
 .svk-confirm h2 { font-family: var(--svk-serif), Georgia, serif; font-weight: 600; font-size: 20px; margin: 0 0 6px; }
-.svk-confirm p { margin: 0 0 16px; color: #66787a; font-size: 14px; }
+.svk-confirm p { margin: 0 0 16px; color: var(--svk-mut); font-size: 14px; }
 .svk-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .svk-confirm-actions .svk-btn-pri { flex: none; }
 
@@ -396,21 +402,21 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 .svk-ok path { fill: none; stroke: var(--svk-a); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 50; stroke-dashoffset: 50; animation: svk-draw 0.4s 0.7s forwards; }
 
 /* ---------- FAQ drawer (portalled to body, so it is scoped by .svk-drawer) ---------- */
-.svk-scrim { position: fixed; inset: 0; background: rgba(22, 48, 44, 0.28); z-index: 10040; }
+.svk-scrim { position: fixed; inset: 0; background: var(--svk-scrim); z-index: 10040; }
 .svk-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
-  background: #fff; color: #16302c; box-shadow: -20px 0 50px -20px rgba(0, 0, 0, 0.35);
+  background: var(--svk-paper); color: var(--svk-ink); box-shadow: -20px 0 50px -20px rgba(0, 0, 0, 0.35);
   z-index: 10050; padding: 28px; overflow: auto; animation: svk-slide 0.3s both;
   font-family: var(--svk-sans), system-ui, sans-serif;
 }
 .svk-drawer h2 { font-family: var(--svk-serif), Georgia, serif; font-weight: 600; font-size: 22px; margin: 6px 0 10px; }
-.svk-drawer .svk-close { background: none; border: 0; font-weight: 600; cursor: pointer; padding: 6px 0; color: #16302c; text-decoration: underline; text-underline-offset: 4px; }
-.svk-drawer details { border-bottom: 1px solid #ddd9ce; }
+.svk-drawer .svk-close { background: none; border: 0; font-weight: 600; cursor: pointer; padding: 6px 0; color: var(--svk-ink); text-decoration: underline; text-underline-offset: 4px; }
+.svk-drawer details { border-bottom: 1px solid var(--svk-line); }
 .svk-drawer summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .svk-drawer summary::-webkit-details-marker { display: none; }
 .svk-drawer summary::after { content: "+"; color: var(--svk-a, #0f8f80); font-size: 22px; line-height: 1; }
 .svk-drawer details[open] summary::after { content: "-"; }
-.svk-drawer details p { margin: 0 0 15px; color: #66787a; }
+.svk-drawer details p { margin: 0 0 15px; color: var(--svk-mut); }
 
 @keyframes svk-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes svk-draw { to { stroke-dashoffset: 0; } }
@@ -421,7 +427,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
    white sheet with rounded top corners that overlaps it. */
 @container svk (max-width: 720px) {
   .svk-split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .svk:not([data-layout="embedded"]) { background: #fff; }
+  .svk:not([data-layout="embedded"]) { background: var(--svk-paper); }
   .svk-pane, .svk[data-layout="embedded"] .svk-pane {
     position: static; height: auto; min-height: 0; padding: 18px 20px 46px; border-radius: 0;
     background:
@@ -509,7 +515,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 .svk-pcc-docs .grid.gap-8 label[for] {
   display: flex; width: 100%; align-items: center; gap: 0.85em;
   min-height: var(--svk-field); padding: 0.55em 0.7em 0.55em 0.6em;
-  background: #fff; border: 1.5px dashed var(--svk-line); border-radius: 12px;
+  background: var(--svk-paper); border: 1.5px dashed var(--svk-line); border-radius: 12px;
   font-size: 1em; font-weight: 400;
 }
 .svk-pcc-docs .grid.gap-8 label[for]:hover { border-color: var(--svk-a); background: var(--svk-at); }
@@ -540,7 +546,7 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
 .svk-body label[for].h-24.border-dashed {
   display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.85em;
   width: 100%; height: auto; min-height: var(--svk-field); padding: 0.55em 0.9em 0.55em 0.6em;
-  background: #fff; border: 1.5px dashed var(--svk-line); border-radius: 12px;
+  background: var(--svk-paper); border: 1.5px dashed var(--svk-line); border-radius: 12px;
   font-size: 1em; font-weight: 400; color: var(--svk-ink);
 }
 .svk-body label[for].h-24.border-dashed:hover { border-color: var(--svk-a); background: var(--svk-at); color: var(--svk-ink); }
@@ -554,3 +560,31 @@ button.svk-rl-main:focus-visible { outline: 2px solid var(--svk-a); outline-offs
   border-style: solid; border-color: var(--svk-a);
 }
 .svk-body .space-y-2 > p.text-green-600 { color: var(--svk-a); font-weight: 500; }
+
+/* ---------- Dark mode ----------
+   Only the neutrals flip. The left pane keeps its deep service colour; accents get a
+   dark tint, and the re-themed teal text shades are lightened so they stay readable. */
+.dark .svk {
+  --svk-bg: #0b1220;
+  --svk-ink: #e6edf3;
+  --svk-mut: #94a3b8;
+  --svk-line: #26344a;
+  --svk-err: #f2877f;
+  --svk-paper: #0f1626;
+  --svk-hover: #162036;
+  --svk-chip: #1a2438;
+  --svk-ph: #64748b;
+  --svk-line-h: #3b4c68;
+  --svk-scrim: rgba(0, 0, 0, 0.6);
+  --svk-at: #12332f;
+  --color-teal-700: var(--svk-a);
+  --color-teal-800: color-mix(in srgb, var(--svk-a) 55%, white);
+  --color-teal-900: color-mix(in srgb, var(--svk-a) 40%, white);
+  color-scheme: dark;
+}
+.dark .svk[data-s="medical"] { --svk-at: #3a1c1a; }
+.dark .svk[data-s="police"] { --svk-at: #1d2243; }
+.dark .svk[data-s="translate"] { --svk-at: #3a2d10; }
+.dark .svk-need b { color: var(--svk-ink); }
+.dark .svk-req-label { box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.7); }
+.dark .svk-body .rounded-3xl.bg-orange-50 { background: color-mix(in srgb, #f59e0b 14%, transparent); }

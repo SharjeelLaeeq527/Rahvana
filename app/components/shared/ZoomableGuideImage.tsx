@@ -168,9 +168,9 @@ export function ZoomableGuideImage({
   };
 
   const renderFallback = () => (
-    <div className="flex h-full min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-lg bg-[#f8f9fb] p-6 text-center text-slate-400 select-none">
-      <ImageOff className="h-9 w-9 stroke-[1.5] text-slate-400 opacity-70" />
-      <span className="text-xs font-medium text-slate-500">Image unavailable</span>
+    <div className="flex h-full min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-lg bg-surface p-6 text-center text-faint select-none">
+      <ImageOff className="h-9 w-9 stroke-[1.5] text-faint opacity-70" />
+      <span className="text-xs font-medium text-subtle">Image unavailable</span>
     </div>
   );
 
@@ -182,8 +182,8 @@ export function ZoomableGuideImage({
     return (
       <div className="relative flex h-full w-full items-center justify-center">
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#f8f9fb]/80 backdrop-blur-[1px] z-10">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0c1b33]/60" />
+          <div className="absolute inset-0 flex items-center justify-center bg-surface/80 backdrop-blur-[1px] z-10">
+            <Loader2 className="h-6 w-6 animate-spin text-strong/60" />
           </div>
         )}
         <img

@@ -146,13 +146,13 @@ export default function InterviewPrepResultPage({
   if (error) {
     return (
       <ToastProvider>
-        <div className={`site-main-px ${isEmbedded ? "py-4" : "site-main-py mt-20"} flex min-h-[60vh] items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50/40`}>
+        <div className={`site-main-px ${isEmbedded ? "py-4" : "site-main-py mt-20"} flex min-h-[60vh] items-center justify-center bg-gradient-to-br from-surface via-surface-raised to-brand-soft/40`}>
           <div className="w-full max-w-xl">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
+            <div className="overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-xl shadow-line/50">
               <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50">
+                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-danger-soft">
                   <svg
-                    className="h-8 w-8 text-red-500"
+                    className="h-8 w-8 text-danger"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -166,29 +166,29 @@ export default function InterviewPrepResultPage({
                   </svg>
                 </div>
 
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h2 className="text-2xl font-bold tracking-tight text-strong">
                   Unable to Load Your Interview
                 </h2>
 
-                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 sm:text-base">
+                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-subtle sm:text-base">
                   We couldn&apos;t load your interview preparation session. Please try again or
                   start a new session.
                 </p>
 
-                <div className="mx-auto mt-5 max-w-md rounded-xl border border-red-100 bg-red-50/70 px-4 py-3">
-                  <p className="text-sm font-medium text-red-700">{error}</p>
+                <div className="mx-auto mt-5 max-w-md rounded-xl border border-danger/15 bg-danger-soft/70 px-4 py-3">
+                  <p className="text-sm font-medium text-danger">{error}</p>
                 </div>
 
                 <div className="mt-7 flex justify-center">
                   <button
                     onClick={handleRestart}
-                    className="inline-flex h-11 items-center justify-center rounded-full bg-[#0d7377] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0a5a5d] hover:shadow-md focus:ring-2 focus:ring-[#0d7377]/30 focus:ring-offset-2 focus:outline-none"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-rahvana-primary px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-rahvana-primary-dark hover:shadow-md focus:ring-2 focus:ring-brand/30 focus:ring-offset-2 focus:outline-none"
                   >
                     Resume Interview Prep
                   </button>
                 </div>
 
-                <p className="mt-5 text-xs text-slate-400">
+                <p className="mt-5 text-xs text-faint">
                   Your previous session may still be available from My Sessions.
                 </p>
               </div>
@@ -202,13 +202,13 @@ export default function InterviewPrepResultPage({
   if (!results || results.questions.length === 0) {
     return (
       <ToastProvider>
-        <div className={`site-main-px ${isEmbedded ? "py-4" : "site-main-py"} flex min-h-[60vh] items-center justify-center bg-gradient-to-br from-slate-50 via-white to-amber-50/30`}>
+        <div className={`site-main-px ${isEmbedded ? "py-4" : "site-main-py"} flex min-h-[60vh] items-center justify-center bg-gradient-to-br from-surface via-surface-raised to-warning-soft/30`}>
           <div className="w-full max-w-xl">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
+            <div className="overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-xl shadow-line/50">
               <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50">
+                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-warning-soft">
                   <svg
-                    className="h-8 w-8 text-amber-500"
+                    className="h-8 w-8 text-warning"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -222,17 +222,17 @@ export default function InterviewPrepResultPage({
                   </svg>
                 </div>
 
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h2 className="text-2xl font-bold tracking-tight text-strong">
                   No Results Available
                 </h2>
 
-                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 sm:text-base">
+                <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-subtle sm:text-base">
                   We couldn&apos;t find any interview results for this session. You can start a new
                   interview preparation session to continue.
                 </p>
 
-                <div className="mx-auto mt-5 max-w-md rounded-xl border border-amber-100 bg-amber-50/70 px-4 py-3">
-                  <p className="text-sm font-medium text-amber-700">
+                <div className="mx-auto mt-5 max-w-md rounded-xl border border-warning/20 bg-warning-soft/70 px-4 py-3">
+                  <p className="text-sm font-medium text-warning">
                     This session doesn&apos;t contain any completed interview results yet.
                   </p>
                 </div>
@@ -240,13 +240,13 @@ export default function InterviewPrepResultPage({
                 <div className="mt-7 flex justify-center">
                   <button
                     onClick={handleRestart}
-                    className="inline-flex h-11 items-center justify-center rounded-full bg-[#0d7377] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0a5a5d] hover:shadow-md focus:ring-2 focus:ring-[#0d7377]/30 focus:ring-offset-2 focus:outline-none"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-rahvana-primary px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-rahvana-primary-dark hover:shadow-md focus:ring-2 focus:ring-brand/30 focus:ring-offset-2 focus:outline-none"
                   >
                     Start New Interview Prep
                   </button>
                 </div>
 
-                <p className="mt-5 text-xs text-slate-400">
+                <p className="mt-5 text-xs text-faint">
                   You can also return to My Sessions to review your existing sessions.
                 </p>
               </div>

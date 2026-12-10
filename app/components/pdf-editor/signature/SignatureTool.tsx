@@ -51,7 +51,7 @@ export default function SignatureTool({ onSignature, onOpen }: Props) {
           if (!open) handleCloseModal();
         }}
       >
-        <DialogContent className="w-full max-w-2xl bg-white rounded-xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden p-0 gap-0 border-none">
+        <DialogContent className="theme-light w-full max-w-2xl bg-white rounded-xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden p-0 gap-0 border-none">
           {/* Header */}
           <div className="shrink-0 flex items-center justify-between border-b p-4 sm:px-6 sm:py-4">
             <DialogTitle className="text-xl font-semibold text-gray-900">
