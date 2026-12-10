@@ -187,6 +187,15 @@ Progress:
   `uscis` accent variables (`resolveToolTheme("uscis")`) to use the same tool tokens.
 - [ ] Next on `ToolLayout`, smallest first: Interview Prep, 221(g) intake, Smart Form Filler
   library, Sponsorship. PDF Toolkit last (its editor canvas stays light).
+- [x] Guides (10): Passport, Police Character Certificate (PCC), CNIC, Birth Certificate, FRC,
+  Marriage Registration (`nikah-nama-guide`), Polio, Step-Parent, Adoptive Parent, Child
+  Citizenship. Shared shell converted first (`app/components/guides/*`: `WizardHeader`,
+  `WizardSidebar`, `WizardInfoPanel`, `steps/*`), plus what every guide opens: 221(g)
+  `NarrativeModal` (guide intro), `FeedbackButton`, `StandaloneAccessGate`,
+  `shared/QuickAccessButton`, `shared/GuidePageOverlay`. Each `/guides/<slug>` route is
+  dark-ready; `/guides` (index) and the other guides stay light until converted. Kept as fixed
+  bands (same in both themes): the teal `WizardHeader` band, `WhatsThisModal` (deep-teal modal),
+  white `/10`-`/30` overlays on coloured cards, and the QuickAccess pin tooltip.
 
 How to convert a tool on `ToolLayout`:
 - Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
@@ -206,7 +215,26 @@ How to convert a tool on `ToolLayout`:
 - Image / document previews that show dark ink (signature, scans) keep a light backdrop.
 
 - One tool per PR, starting with tools on `ToolLayout` (fix `ToolLayout` first).
-- Guides: fix the shared wizard shell first, then each guide's steps.
+- Guides: fix the shared wizard shell first, then each guide's steps. Guides are not on
+  `ToolLayout`, so they use the GLOBAL tokens (cheat sheet below): `bg-surface` (page),
+  `bg-surface-raised` (cards), `bg-surface-sunken` (insets), `text-strong/default/subtle/faint`,
+  `border-line(-strong)`, `text-brand-text`, `bg-brand-soft`, status `*-soft` pairs.
+  - `bg-primary` is bright teal in dark: text / icons on it use `text-primary-foreground`,
+    never `text-white` (check conditionals where the bg and text sit in different strings).
+  - Solid teal that must keep white text (phase circles, gradient Next buttons):
+    `bg-rahvana-primary` / `from-rahvana-primary to-rahvana-primary-light` (same in both themes).
+  - Dark ink buttons / tooltips / toasts (`bg-slate-900 text-white`): `bg-strong
+    text-surface-raised hover:bg-default` (inverted in dark).
+  - Inline-style colour constants: point them at CSS variables (`var(--brand-text)`,
+    `var(--rahvana-primary)`, `var(--rv-rose)`, `color-mix(...)`), as `NarrativeModal` does.
+    Then search for hex-alpha suffixes built on them (`` `${colors.x}50` ``): they are invalid
+    with a `var()` and the element silently disappears; use
+    `color-mix(in srgb, ${colors.x} 31%, transparent)` instead.
+  - Also convert arbitrary `hsl(...)` / `rgb(...)` classes (`text-[hsl(220_20%_10%)]`,
+    `bg-[linear-gradient(...hsl...)]`): `check:colors` does not count them, but they stay light
+    in dark (the guide step headings and option cards used them). Pastel option-card gradients
+    become `bg-*-soft` (`success` / `warning` / `info`, `--rv-purple-bg`, `--rv-rose-bg`).
+  - Faint grid backgrounds use `var(--guide-grid-color)` (has a dark value).
 - Add each route to the list after its PR is merged.
 
 ---

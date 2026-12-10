@@ -1048,7 +1048,13 @@ into `user_profiles.profile_details`** so tools share one profile.
   light, the brighter accent in dark). A dialog portalled out of `ToolLayout` needs
   `tool-surface` + the theme's accent variables on its content to use tool tokens (Case Status
   history dialog). Dark-ready tools so far: DQ Status, Photo Booth, Snap & Sign, CSPA, Case
-  Status. Toggle:
+  Status. **Guides (Phase 6):** the 10 wizard guides (Passport, PCC, CNIC, Birth, FRC,
+  Marriage, Polio, Step-Parent, Adoptive, Child Citizenship) and their shared shell
+  (`app/components/guides/*`) use the GLOBAL tokens (they are not on `ToolLayout`); each
+  `/guides/<slug>` is listed separately in `darkReadyRoutes.ts`, so unconverted guides and the
+  `/guides` index stay light. Text on `bg-primary` uses `text-primary-foreground` (bright teal
+  in dark); solid teal with white text uses `bg-rahvana-primary`. Fixed in both themes: the
+  teal `WizardHeader` band and `WhatsThisModal`. Toggle:
   `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
   `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
   when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above
