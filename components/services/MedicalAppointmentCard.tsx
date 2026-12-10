@@ -28,18 +28,18 @@ export interface MedicalAppointmentRow {
 
 export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAppointmentRow }) {
   return (
-    <div className="rounded-xl border border-line bg-surface-sunken p-4 transition hover:bg-surface-raised">
+    <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 transition hover:bg-gray-50">
       <div className="mb-2 flex items-start justify-between">
         <div>
-          <span className="font-semibold text-strong">
+          <span className="font-semibold text-gray-900">
             {appointment.medical_website || "Medical Examination"}
           </span>
-          <p className="mt-0.5 text-xs text-subtle capitalize">
+          <p className="mt-0.5 text-xs text-gray-500 capitalize">
             Location: {appointment.location}
           </p>
           {/* F-4: Show applicant ID if present */}
           {appointment.applicant_id && (
-            <p className="mt-1 text-xs text-subtle">
+            <p className="mt-1 text-xs text-gray-600">
               <span className="font-medium">Applicant ID:</span> {appointment.applicant_id}
             </p>
           )}
@@ -51,14 +51,14 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
               : appointment.status === "in_progress"
                 ? "bg-blue-100 text-blue-700"
                 : appointment.status === "cancelled"
-                  ? "bg-surface-sunken text-default"
+                  ? "bg-gray-100 text-gray-700"
                   : "bg-amber-100 text-amber-700"
           }`}
         >
           {appointment.status || "Pending"}
         </span>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-subtle">
+      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-gray-500">
         <div>
           <span className="font-medium">Applicant:</span> {appointment.full_name}
         </div>
@@ -90,7 +90,7 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         </div>
       </div>
       {appointment.notes && (
-        <div className="mt-2 rounded bg-surface-sunken p-2 text-xs text-subtle">
+        <div className="mt-2 rounded bg-gray-100/50 p-2 text-xs text-gray-600">
           <span className="font-semibold">Note:</span> {appointment.notes}
         </div>
       )}

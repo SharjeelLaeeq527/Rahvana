@@ -749,16 +749,6 @@ export class ReminderEngine {
         doc_child_passport: "Child's Passport",
       },
     },
-    // F-4 - brother or sister of U.S. citizen. The "Required Now" items of f-4.json step_1_2:
-    // citizenship proof and BOTH siblings' birth certificates (the shared-parent proof).
-    "f-4": {
-      docIds: ["doc_citizenship", "doc_petitioner_birth_cert", "doc_sibling_birth_cert"],
-      labels: {
-        doc_citizenship: "Proof of U.S. Citizenship",
-        doc_petitioner_birth_cert: "Petitioner's Birth Certificate",
-        doc_sibling_birth_cert: "Beneficiary's Birth Certificate",
-      },
-    },
     "cr-2": {
       docIds: [
         "doc_citizenship",
@@ -855,11 +845,7 @@ export class ReminderEngine {
     const hoursSince = (Date.now() - updatedAt.getTime()) / (1000 * 60 * 60);
     if (hoursSince < 48) return [];
 
-    // pendingDocs are journey_documents rows, not ids (mapping the row itself printed
-    // "[object Object]" in the reminder body).
-    const pendingLabels = pendingDocs.map(
-      (doc) => REQUIRED_DOC_LABELS[doc.document_type] ?? doc.document_label ?? doc.document_type
-    );
+    const pendingLabels = pendingDocs.map((id) => REQUIRED_DOC_LABELS[id] ?? id);
     const count = pendingDocs.length;
 
     // Opt-in escalation: match the dashboard's urgency for step_1_2 instead of an

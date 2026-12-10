@@ -34,16 +34,16 @@ export default function ConsultationRequestCard({ req }: Props) {
   const slotDate = req.selected_slot ? new Date(req.selected_slot) : null;
 
   return (
-    <div className="rounded-xl border border-line bg-surface-raised p-4 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-[#0d7377]">
             <Video size={16} />
           </div>
           <div>
-            <div className="text-sm font-semibold text-strong">Expert Consultation</div>
+            <div className="text-sm font-semibold text-slate-900">Expert Consultation</div>
             {req.issue_category && (
-              <div className="text-xs text-subtle">{req.issue_category}</div>
+              <div className="text-xs text-slate-500">{req.issue_category}</div>
             )}
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function ConsultationRequestCard({ req }: Props) {
       </div>
 
       {slotDate && (
-        <div className="flex items-center gap-2 text-xs text-subtle">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <Calendar size={12} />
           <span>
             {slotDate.toLocaleString(undefined, {
@@ -68,7 +68,7 @@ export default function ConsultationRequestCard({ req }: Props) {
       )}
 
       {req.reference_id && (
-        <div className="mt-1 font-mono text-[11px] text-faint">{req.reference_id}</div>
+        <div className="mt-1 font-mono text-[11px] text-slate-400">{req.reference_id}</div>
       )}
     </div>
   );

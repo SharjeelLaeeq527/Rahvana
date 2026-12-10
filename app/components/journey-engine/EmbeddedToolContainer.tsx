@@ -7,7 +7,6 @@ import { useCandidate } from "@/app/context/CandidateContext";
 import { usePlan, PlanContext } from "@/app/context/PlanContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useDocumentVaultStore } from "@/lib/document-vault/store";
-import { PRINCIPAL_APPLICANT_ID } from "@/lib/journey/applicantHelpers";
 import {
   isJourneyRequestLocked,
   isPccRequestLocked,
@@ -99,8 +98,6 @@ interface EmbeddedToolContainerProps {
    *  When set, the service skin shows a switcher between the four services; the
    *  target still goes through this container's plan gate. */
   onSwitchTool?: (toolKey: string) => void;
-  /** F-4: applicant whose service request is being submitted (null for non-F-4 or case-scoped steps). */
-  selectedApplicantId?: string | null;
 }
 
 function ToolSkeleton() {
@@ -289,14 +286,11 @@ function JourneyVisaFormsEmbeddedTool({
   journeyContext,
   effectiveJourneyTier,
   initialFormCode,
-  journeyMetadata,
   onClose,
 }: {
   journeyContext: any;
   effectiveJourneyTier: string;
   initialFormCode?: string;
-  /** The journey's case data, used to suggest answers the user already gave the journey. */
-  journeyMetadata?: Record<string, unknown> | null;
   onClose?: () => void;
 }) {
   const [activeFormCode, setActiveFormCode] = React.useState<string | null>(
@@ -332,11 +326,6 @@ function JourneyVisaFormsEmbeddedTool({
           subscriptionTier: effectiveJourneyTier,
         }}
         journeyTier={effectiveJourneyTier}
-        journeyPrefill={
-          activeFormCode === "i130"
-            ? getI130JourneyPrefill(journeyContext?.journeyCategory, journeyMetadata)
-            : null
-        }
         isEmbedded={true}
         showHeader={false}
         onClose={onClose}
@@ -346,7 +335,6 @@ function JourneyVisaFormsEmbeddedTool({
 }
 
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
-import { getI130JourneyPrefill } from "@/lib/forms/i130JourneyPrefill";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { TOOL_FEATURE_MAP } from "@/lib/constants/journey-app-groups";
 import {
@@ -420,7 +408,6 @@ export function EmbeddedToolContainer({
   onClose,
   autoCompleteStepKey,
   onSwitchTool,
-  selectedApplicantId,
 }: EmbeddedToolContainerProps) {
   const { journeySlug, candidateId } = useJourneyEnvironment();
   const { activeCandidate, activeJourneyKey, activeApplicants } = useCandidate();
@@ -490,35 +477,6 @@ export function EmbeddedToolContainer({
 
   const resolvedBackendId = (state as any)?.backendId || resolvedState?.backendId || null;
 
-  // F-4: Medical / PCC requests belong to one applicant. Opened from a per-applicant
-  // step this is the person picked there; opened from the toolbox it is the principal,
-  // the same default the tools submit with. The lock, the request list and the saved
-  // record all use this one id.
-  const serviceApplicantId: string | null =
-    journeyCategory === "F-4" ? selectedApplicantId || PRINCIPAL_APPLICANT_ID : null;
-  const applicantServiceData = serviceApplicantId
-    ? ((resolvedState?.metadata?.applicants?.[serviceApplicantId] as
-        | Record<string, unknown>
-        | undefined) ?? {})
-    : null;
-  const serviceMetadata: Record<string, unknown> | undefined =
-    applicantServiceData ?? resolvedState?.metadata;
-  const typedActions = actions as
-    | {
-        updateMetadata?: (updates: Record<string, unknown>) => void;
-        updateApplicantData?: (id: string, patch: Record<string, unknown>) => Promise<void>;
-        setApplicantStepStatus?: (stepKey: string, id: string, status: "done") => Promise<void>;
-        toggleComplete?: (id: string) => void;
-      }
-    | undefined;
-  const updateServiceMetadata = serviceApplicantId
-    ? typedActions?.updateApplicantData
-      ? (patch: Record<string, unknown>) => {
-          void typedActions.updateApplicantData!(serviceApplicantId, patch).catch(() => {});
-        }
-      : undefined
-    : typedActions?.updateMetadata;
-
   const journeyContext = {
     journeySlug: resolvedSlug,
     journeyCategory,
@@ -539,12 +497,12 @@ export function EmbeddedToolContainer({
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: resolvedSlug,
     candidateId: resolvedCandidateId,
-    applicantId: serviceApplicantId ?? undefined,
-    medicalMetadata: (serviceMetadata?.medicalBooking as JourneyServiceRecord) ?? null,
-    pccMetadata: (serviceMetadata?.pccFiling as JourneyServiceRecord) ?? null,
+    medicalMetadata: (resolvedState?.metadata?.medicalBooking as JourneyServiceRecord) ?? null,
+    pccMetadata: (resolvedState?.metadata?.pccFiling as JourneyServiceRecord) ?? null,
     consultationMetadata: resolvedState?.metadata?.consultationBooking as
       JourneyServiceRecord | null | undefined,
-    updateMetadata: updateServiceMetadata,
+    updateMetadata: (actions as { updateMetadata?: (updates: Record<string, unknown>) => void })
+      ?.updateMetadata,
     enabled: isServiceTool,
   });
 
@@ -578,21 +536,12 @@ export function EmbeddedToolContainer({
     key: "medicalBooking" | "pccFiling" | "consultationBooking",
     record: unknown
   ) => {
-    const isApplicantRecord = !!serviceApplicantId && key !== "consultationBooking";
-    if (isApplicantRecord && typedActions?.updateApplicantData) {
-      void typedActions.updateApplicantData(serviceApplicantId!, { [key]: record }).catch(() => {});
-    } else {
-      typedActions?.updateMetadata?.({ [key]: record });
-    }
-    // F-4 per-applicant step: mark only this person done. Toggling the parent step
-    // would complete it for every applicant.
-    if (autoCompleteStepKey && isApplicantRecord && typedActions?.setApplicantStepStatus) {
-      void typedActions
-        .setApplicantStepStatus(autoCompleteStepKey, serviceApplicantId!, "done")
-        .catch(() => {});
-    } else if (autoCompleteStepKey) {
-      // When launched from a roadmap step, mark that step complete on successful save.
-      // Guard against re-toggling an already-complete step off (toggleComplete is a toggle).
+    (actions as { updateMetadata?: (u: Record<string, unknown>) => void })?.updateMetadata?.({
+      [key]: record,
+    });
+    // When launched from a roadmap step, mark that step complete on successful save.
+    // Guard against re-toggling an already-complete step off (toggleComplete is a toggle).
+    if (autoCompleteStepKey) {
       const alreadyComplete = (
         state as { completedSteps?: Set<string> } | undefined
       )?.completedSteps?.has?.(autoCompleteStepKey);
@@ -726,16 +675,13 @@ export function EmbeddedToolContainer({
             onClose={onClose}
             embedded
             mode="journey"
-            journeyContext={{
-              ...journeyContext,
-              ...(serviceApplicantId ? { selectedApplicantId: serviceApplicantId } : {}),
-            }}
+            journeyContext={journeyContext}
             journeyTier={effectiveJourneyTier}
             existingRequests={serviceStatus.medicalRows}
             statusLoading={serviceLoading}
             locked={medicalLocked}
             lockHint={medicalLockHint}
-            initialData={(serviceMetadata?.medicalBooking as Record<string, unknown>) || {}}
+            initialData={(resolvedState?.metadata?.medicalBooking as Record<string, unknown>) || {}}
             onSave={(record) => saveServiceRecord("medicalBooking", record)}
           />
         );
@@ -747,16 +693,13 @@ export function EmbeddedToolContainer({
             onClose={onClose}
             embedded
             mode="journey"
-            journeyContext={{
-              ...journeyContext,
-              ...(serviceApplicantId ? { selectedApplicantId: serviceApplicantId } : {}),
-            }}
+            journeyContext={journeyContext}
             journeyTier={effectiveJourneyTier}
             existingRequests={serviceStatus.pccRows}
             statusLoading={serviceLoading}
             locked={pccLocked}
             lockHint={pccLockHint}
-            initialData={(serviceMetadata?.pccFiling as Record<string, unknown>) || {}}
+            initialData={(resolvedState?.metadata?.pccFiling as Record<string, unknown>) || {}}
             onSave={(record) => saveServiceRecord("pccFiling", record)}
           />
         );
@@ -889,7 +832,6 @@ export function EmbeddedToolContainer({
             journeyContext={journeyContext}
             effectiveJourneyTier={effectiveJourneyTier}
             initialFormCode={(data as any)?.formCode || (data as any)?.form_id}
-            journeyMetadata={resolvedState?.metadata ?? null}
             onClose={onClose}
           />
         );

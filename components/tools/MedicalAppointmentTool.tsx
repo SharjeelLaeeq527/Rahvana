@@ -2770,7 +2770,7 @@ export default function MedicalAppointmentTool({
               : { source: "standalone" }),
             // F-4 specific: pass applicant ID for per-applicant request tracking
             ...(isJourney && journeyContext?.journeyCategory === "F-4"
-              ? { applicantId: journeyContext?.selectedApplicantId || "principal" }
+              ? { applicantId: subject?.id || "principal" }
               : {}),
             // Exclude file objects from the initial request
             scannedPassport: undefined,

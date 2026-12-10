@@ -172,17 +172,7 @@ export const getSponsorshipResult = (d: any) => {
 
   const householdSize = calculateSponsorshipHouseholdSize(d);
   const jurisdiction = resolveJurisdiction(d.state);
-  // 100% of the guidelines only for an active-duty petitioner sponsoring their own spouse or
-  // child (Form I-864P); every other case, and every joint sponsor, uses 125%.
-  const relLower = d.relationshipToApplicant?.toLowerCase();
-  const isSpouseOrChildPetition =
-    d.beneficiaryRelationship === "spouse" ||
-    d.beneficiaryRelationship === "child" ||
-    relLower === "spouse" ||
-    relLower === "child" ||
-    (!d.beneficiaryRelationship && !relLower);
-  const povertyLevel: 100 | 125 =
-    d.isMilitary && d.currentSponsoredApplicant && isSpouseOrChildPetition ? 100 : 125;
+  const povertyLevel = d.isMilitary && d.currentSponsoredApplicant ? 100 : 125;
   const requiredIncome = getSponsorshipThreshold(householdSize, povertyLevel, jurisdiction);
 
   // Primary Income Logic (AGI Fallback)
@@ -205,7 +195,7 @@ export const getSponsorshipResult = (d: any) => {
   // Joint sponsors (at most two). Only the first two count.
   const jointSponsorResults = evaluateJointSponsors(
     { ...d, jointSponsors: (d.jointSponsors || []).slice(0, MAX_JOINT_SPONSORS) },
-    125
+    povertyLevel
   );
   const jsIncome = jointSponsorResults.reduce((sum, s) => sum + s.income, 0);
   const jointSponsorQualifies = jointSponsorResults.some((s) => s.qualifies);

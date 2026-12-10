@@ -3497,7 +3497,7 @@
               },
               {
                 "type": "rfe",
-                "label": "RFE(Request for Evidence)",
+                "label": "RFE, Request for Evidence",
                 "icon": "document",
                 "description": "USCIS needs additional evidence or information before it can decide your petition. This is the most common notice. Receiving an RFE does not mean your petition has been denied.",
                 "severity": "standard",
@@ -3505,7 +3505,7 @@
               },
               {
                 "type": "rfi",
-                "label": "RFI(Request for Additional Information)",
+                "label": "RFI, Request for Additional Information",
                 "icon": "info",
                 "description": "USCIS is asking for clarifying information. Similar in nature to an RFE but typically more limited in scope.",
                 "severity": "standard",
@@ -3513,7 +3513,7 @@
               },
               {
                 "type": "rfo",
-                "label": "RFO(Request for Original Document)",
+                "label": "RFO, Request for Original Document",
                 "icon": "folder",
                 "description": "USCIS is requesting an original document. You may have submitted a copy where an original is required.",
                 "severity": "standard",
@@ -3521,7 +3521,7 @@
               },
               {
                 "type": "noid",
-                "label": "NOID(Notice of Intent to Deny)",
+                "label": "NOID, Notice of Intent to Deny",
                 "icon": "alert",
                 "description": "USCIS is considering denying your petition and is giving you a chance to respond. This is more serious than an RFE. Consider consulting a qualified immigration attorney.",
                 "severity": "serious",

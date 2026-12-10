@@ -41,7 +41,7 @@ export function CollapsibleAdminNotes({ notes }: { notes: string }) {
         />
       </button>
       {isOpen && (
-        <div className="border-t border-line bg-surface-raised px-3 py-2.5 text-xs leading-relaxed text-default">
+        <div className="border-t border-teal-50 bg-white px-3 py-2.5 text-xs leading-relaxed text-slate-700">
           {notes}
         </div>
       )}
@@ -51,16 +51,16 @@ export function CollapsibleAdminNotes({ notes }: { notes: string }) {
 
 export function PccRequestCard({ req }: { req: PccRequestRow }) {
   return (
-    <div className="rounded-xl border border-line bg-surface-sunken p-4 transition hover:bg-surface-raised">
+    <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 transition hover:bg-gray-50">
       <div className="mb-2 flex items-start justify-between">
         <div>
           <span className="rounded bg-teal-50 px-2 py-0.5 font-mono text-xs font-bold text-teal-700">
             {req.request_id}
           </span>
-          <h4 className="mt-1 font-semibold text-strong">{req.full_name}</h4>
+          <h4 className="mt-1 font-semibold text-gray-900">{req.full_name}</h4>
           {/* F-4: Show applicant ID if present */}
           {req.applicant_id && (
-            <p className="mt-1 text-xs text-subtle">
+            <p className="mt-1 text-xs text-gray-600">
               <span className="font-medium">Applicant ID:</span> {req.applicant_id}
             </p>
           )}
@@ -79,7 +79,7 @@ export function PccRequestCard({ req }: { req: PccRequestRow }) {
           {req.status?.replace("_", " ") || "Pending"}
         </span>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-subtle">
+      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-gray-500">
         <div>
           <span className="font-medium">District:</span> {req.district}
         </div>

@@ -6,7 +6,6 @@ import crypto from "crypto";
 import { msg, E } from "@/lib/errors";
 import { checkRateLimit, rateLimitResponse } from "@/lib/security/rate-limit";
 import { auditLog, auditBlocked } from "@/lib/security/audit-log";
-import { findAuthUserByEmail } from "@/lib/security/auth-helpers";
 
 // Create admin client for password reset
 const supabaseAdmin = createClient(
@@ -31,7 +30,7 @@ export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json();
 
-    if (typeof email !== "string" || !email.trim()) {
+    if (!email) {
       return NextResponse.json(
         {
           success: false,
@@ -44,10 +43,13 @@ export async function POST(request: NextRequest) {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    const { user, error: listError } = await findAuthUserByEmail(supabaseAdmin, normalizedEmail);
+    const { data, error: listError } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 1000,
+    });
 
     if (listError) {
-      console.error("Find user error:", listError);
+      console.error("List users error:", listError);
       return NextResponse.json(
         {
           success: false,
@@ -57,6 +59,8 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    const user = data.users.find((u) => u.email?.toLowerCase() === normalizedEmail);
 
     if (!user) {
       return NextResponse.json({ success: true });

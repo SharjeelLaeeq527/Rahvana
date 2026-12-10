@@ -407,3 +407,67 @@
 .rvm .gw.lkd { position: relative; }
 .rvm .gwk { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; color: var(--teal); }
 .rvm .gwk .rv-ic { width: 22px; height: 22px; }
+
+
+/* ─── Journey Dashboard Mobile — Dark Mode Overrides ────────────────────────
+   Added by the dark-mode migration (Phase 4).
+   Scoped to .dark .rvm so they only fire in dark mode.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.dark .rvm {
+  /* Text */
+  --ink:   #e2e8f0;       /* was #13201f */
+  --mu:    #94a3b8;       /* was #6f7a79 */
+
+  /* Brand teal */
+  --teal:  #2dd4bf;       /* was #0e5a5e */
+  --teald: #14b8a6;       /* was #093f43 */
+  --tl:    #0f2a2a;       /* was #e1edec */
+  --tm:    #134040;       /* was #c3dad7 */
+
+  /* Semantic */
+  --sand:  #3d2a0a;       /* was #ece2cb — amber-tinted dark */
+  --clay:  #d4a74a;       /* was #a8691f */
+  --clayl: #2d1d05;       /* was #f3e5cb */
+  --brick: #f9a8b8;       /* was #a8453d */
+  --brickl:#3b1a1f;       /* was #f1dcd8 */
+
+  /* Page bg */
+  --bg:    #0d1717;       /* was #f1efea */
+
+  /* Shadow */
+  --sh: 0 0 0 1px rgba(255,255,255,0.05), 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* ── Structural backgrounds ─────────────────────────────────────────────── */
+.dark .rvm .card {
+  background: #111f20;
+}
+
+/* Hero gradient — dark, with subtle dot pattern retained */
+.dark .rvm .hero {
+  background:
+    radial-gradient(rgba(45, 212, 191, 0.07) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #0f2a2a, #0d1717);
+}
+
+/* Lock screen overlay */
+.dark .rvm .csk {
+  background: rgba(13, 23, 23, 0.86);
+}
+
+/* Upcoming list separator */
+.dark .rvm .ul {
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+
+/* Calendar nav buttons */
+.dark .rvm .cal .nb button {
+  background: #1a2e30;
+  color: var(--teal);
+}
+
+/* Notes / plan locked overlay */
+.dark .rvm .csk b {
+  color: var(--ink);
+}

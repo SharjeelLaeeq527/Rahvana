@@ -701,7 +701,7 @@ function PoliceApplyContent({
             : { source: "standalone" }),
           // F-4 specific: pass applicant ID for per-applicant request tracking
           ...(isJourney && journeyContext?.journeyCategory === "F-4"
-            ? { applicantId: journeyContext?.selectedApplicantId || "principal" }
+            ? { applicantId: subject?.id || "principal" }
             : {}),
         };
 

@@ -132,31 +132,3 @@ describe("Form I-864EZ only when the beneficiary is the only immigrant", () => {
     expect(r.forms[0].id).toBe("i864");
   });
 });
-
-describe("100% poverty line for an active-duty sponsor (Form I-864P)", () => {
-  const need100 = (size: number) => getSponsorshipThreshold(size, 100, "contiguous");
-
-  it("applies only when the petitioner sponsors their own spouse or child", () => {
-    const spouse = getSponsorshipResult(
-      f4({ isMilitary: true, relationshipToApplicant: "spouse", beneficiaryRelationship: "spouse" })
-    );
-    expect(spouse.requiredIncome).toBe(need100(2));
-  });
-
-  it("does not apply to a sibling petition", () => {
-    const r = getSponsorshipResult(f4({ isMilitary: true }));
-    expect(r.requiredIncome).toBe(need(2));
-  });
-
-  it("never applies to a joint sponsor", () => {
-    const r = getSponsorshipResult(
-      f4({
-        isMilitary: true,
-        relationshipToApplicant: "spouse",
-        beneficiaryRelationship: "spouse",
-        jointSponsors: [{ name: "JS", annualIncome: 1, ownHouseholdSize: 1 }],
-      })
-    );
-    expect(r.jointSponsorResults[0].requiredIncome).toBe(need(2));
-  });
-});

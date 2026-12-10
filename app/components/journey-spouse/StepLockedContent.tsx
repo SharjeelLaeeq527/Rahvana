@@ -30,43 +30,43 @@ const TIER_THEME: Record<
   }
 > = {
   basic: {
-    bg: "bg-[#e4f4f2]",
-    border: "border-[#98d0ca]",
-    circleBg: "bg-[#b8e4de]",
-    circleBorder: "border-[#78c8c0]",
-    iconColor: "text-[#1e8880]",
-    ctaBtn: "bg-[#4aada4]",
-    ctaBtnHover: "hover:bg-[#3a9d94]",
-    ctaText: "text-[#1e8880]",
-    ctaTextHover: "hover:text-[#0e6860]",
-    titleColor: "text-[#072c2a]",
-    overlayBorder: "border-[#98d0ca]",
+    bg: "bg-teal-500/10 dark:bg-teal-950/20",
+    border: "border-teal-500/30",
+    circleBg: "bg-teal-500/20",
+    circleBorder: "border-teal-500/40",
+    iconColor: "text-teal-600 dark:text-teal-400",
+    ctaBtn: "bg-teal-600",
+    ctaBtnHover: "hover:bg-teal-500",
+    ctaText: "text-teal-600 dark:text-teal-400",
+    ctaTextHover: "hover:text-teal-700 dark:hover:text-teal-300",
+    titleColor: "text-foreground",
+    overlayBorder: "border-teal-500/30",
   },
   premium: {
-    bg: "bg-[#eeeeF8]",
-    border: "border-[#c0c0dc]",
-    circleBg: "bg-[#dcdcf0]",
-    circleBorder: "border-[#a8a8cc]",
-    iconColor: "text-[#585878]",
-    ctaBtn: "bg-[#8888a8]",
-    ctaBtnHover: "hover:bg-[#787898]",
-    ctaText: "text-[#585878]",
-    ctaTextHover: "hover:text-[#383858]",
-    titleColor: "text-[#181830]",
-    overlayBorder: "border-[#c0c0dc]",
+    bg: "bg-indigo-500/10 dark:bg-indigo-950/20",
+    border: "border-indigo-500/30",
+    circleBg: "bg-indigo-500/20",
+    circleBorder: "border-indigo-500/40",
+    iconColor: "text-indigo-600 dark:text-indigo-400",
+    ctaBtn: "bg-indigo-600",
+    ctaBtnHover: "hover:bg-indigo-500",
+    ctaText: "text-indigo-600 dark:text-indigo-400",
+    ctaTextHover: "hover:text-indigo-700 dark:hover:text-indigo-300",
+    titleColor: "text-foreground",
+    overlayBorder: "border-indigo-500/30",
   },
   executive: {
-    bg: "bg-[#fdf4d8]",
-    border: "border-[#e4cc88]",
-    circleBg: "bg-[#f0e0a0]",
-    circleBorder: "border-[#d0b060]",
-    iconColor: "text-[#8a6810]",
-    ctaBtn: "bg-[#b89030]",
-    ctaBtnHover: "hover:bg-[#a88020]",
-    ctaText: "text-[#8a6810]",
-    ctaTextHover: "hover:text-[#6a4800]",
-    titleColor: "text-[#3a2800]",
-    overlayBorder: "border-[#e4cc88]",
+    bg: "bg-amber-500/10 dark:bg-amber-950/20",
+    border: "border-amber-500/30",
+    circleBg: "bg-amber-500/20",
+    circleBorder: "border-amber-500/40",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    ctaBtn: "bg-amber-600",
+    ctaBtnHover: "hover:bg-amber-500",
+    ctaText: "text-amber-600 dark:text-amber-400",
+    ctaTextHover: "hover:text-amber-700 dark:hover:text-amber-300",
+    titleColor: "text-foreground",
+    overlayBorder: "border-amber-500/30",
   },
 };
 
@@ -214,10 +214,10 @@ export function StepLockedContent({
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl">
           <div
             className={`
-              bg-white/95 backdrop-blur-sm rounded-2xl
+              bg-card/95 backdrop-blur-sm rounded-2xl
               border ${theme.overlayBorder}
               px-6 py-4 flex flex-col items-center gap-2.5
-              shadow-[0_8px_30px_rgba(12,27,51,0.08)]
+              shadow-lg
               max-w-[260px] text-center
             `}
           >

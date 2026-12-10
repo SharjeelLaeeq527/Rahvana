@@ -14,10 +14,6 @@ export async function GET(req: NextRequest) {
     const scope = searchParams.get("scope");
     const journeySlug = searchParams.get("journeySlug");
     const applicantId = searchParams.get("applicantId");
-    // F-4 only (the client sends applicantId for F-4 journeys). A journey row saved
-    // without an applicant_id defaulted to the principal, so it counts as theirs.
-    const matchesApplicant = (item: { applicant_id?: string | null }) =>
-      !applicantId || (item.applicant_id || "principal") === applicantId;
 
     // 1. Authenticate user session
     const authClient = await createClient();
@@ -124,14 +120,14 @@ export async function GET(req: NextRequest) {
         (item: any) =>
           item.source === "journey" &&
           (!journeySlug || item.journey_slug === journeySlug) &&
-          matchesApplicant(item)
+          (!applicantId || item.applicant_id === applicantId)
       );
 
       medicalAppointments = medicalAppointments.filter(
         (item: any) =>
           item.source === "journey" &&
           (!journeySlug || item.journey_slug === journeySlug) &&
-          matchesApplicant(item)
+          (!applicantId || item.applicant_id === applicantId)
       );
 
       consultationBookings = consultationBookings.filter(

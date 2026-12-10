@@ -569,6 +569,9 @@ export const FRIENDLY_JOURNEY_NAMES: Record<string, string> = {
   cr1: "CR-1 Spouse Visa Journey",
   "cr-1": "CR-1 Spouse Visa Journey",
   "CR-1": "CR-1 Spouse Visa Journey",
+  f4: "F-4 Sibling Visa Journey",
+  "f-4": "F-4 Sibling Visa Journey",
+  "F-4": "F-4 Sibling Visa Journey",
 };
 
 export function getFriendlyJourneyName(journeyType: string, defaultName?: string): string {
@@ -781,6 +784,9 @@ export const JOURNEY_TYPE_TO_VISA: Record<string, string> = {
   cr1: "CR-1",
   "cr-1": "CR-1",
   "CR-1": "CR-1",
+  f4: "F-4",
+  "f-4": "F-4",
+  "F-4": "F-4",
 };
 
 export function journeyTypeToVisaCategory(journeyType: string): VisaCategory | null {
