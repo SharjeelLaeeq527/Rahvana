@@ -3522,7 +3522,7 @@
           "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 19,
-          "step_description": "USCIS may issue a Request for Evidence (RFE) or Notice of Intent to Deny (NOID) if additional information or documents are needed. Respond fully before the stated deadline.",
+          "step_description": "USCIS may issue a Request for Evidence (RFE) if additional information or documents are needed. Respond fully before the stated deadline.",
           "legal_review": "pending",
           "guide_data": {
             "id": "step_1_19",
@@ -3679,7 +3679,7 @@
                 }
               ]
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. If your RFE involves complex legal issues or you are uncertain how to respond, consider consulting a qualified immigration attorney."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. If your RFE involves complex issues or you are uncertain how to respond, you can book a consultation with a Rahvana immigration expert for personalized guidance."
           },
           "applicant_scope": "case"
         },
@@ -3702,7 +3702,7 @@
           "guide_data": {
             "id": "step_1_20",
             "title": "Respond to USCIS RFI",
-            "subtitle": "A Request for Additional Information (RFI) means USCIS needs specific clarifying information before proceeding. Read the notice carefully and respond directly to what is asked.",
+            "subtitle": "USCIS has issued a Request for Additional Information (RFI) on your I-130 petition. An RFI requests additional or clarifying information. Read the actual notice to determine exactly what USCIS requires and the applicable deadline. USCIS usually asks for missing evidence on an I-130 through a Request for Evidence (RFE); if your notice is titled Request for Evidence, follow the RFE step instead.",
             "chips": [
               {
                 "label": "Petitioner",
