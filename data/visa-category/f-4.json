@@ -295,19 +295,24 @@
                   {
                     "id": "q2s2b",
                     "label": "Father's Earlier Marriages",
-                    "question": "Did each of the father's earlier marriages legally end before the next one began?",
-                    "helper": "USCIS asks for the father's marriage certificate to each mother and proof that any earlier marriage legally ended. If the father was married to both mothers at the same time, the case needs legal review before filing.",
+                    "question": "If the father or either mother had an earlier marriage, did each earlier marriage legally end before the later marriage took place?",
+                    "helper": "For paternal half-siblings, USCIS requires the father's marriage certificate to each mother and evidence that any prior marriages of the father or either mother legally ended. U.S. immigration law does not recognize polygamous marriages. If an earlier marriage overlapped with a later marriage, the later marriage was invalid and the sibling relationship through that marriage does not qualify.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, each earlier marriage legally ended before the next one",
+                        "label": "Yes, any earlier marriages legally ended before the later marriages",
                         "value": "yes",
                         "outcome": "next"
                       },
                       {
-                        "label": "No, he was married to both mothers at the same time",
+                        "label": "No, at least one earlier marriage overlapped with a later marriage",
                         "value": "no",
-                        "outcome": "review"
+                        "outcome": "stop"
+                      },
+                      {
+                        "label": "There were no earlier marriages",
+                        "value": "none",
+                        "outcome": "next"
                       },
                       {
                         "label": "Not sure",
@@ -322,19 +327,20 @@
                   {
                     "id": "q2s3",
                     "label": "Legitimation or Father-Child Relationship",
-                    "question": "Was the sibling born to unmarried parents legitimated before 18, or did a genuine father-child relationship exist while that sibling was unmarried and under 21?",
-                    "helper": "Legitimation is a legal act, for example the parents marrying each other later; a marriage counts only if it happened before the sibling turned 18. If there was no legitimation, show a genuine father-child relationship: the father's active concern for the child's support, schooling, and welfare. The strongest evidence was created at the time, such as money transfer receipts or school records; affidavits from people who knew the family can also help.",
+                    "question": "For each sibling born to unmarried parents, does at least one of these apply: (1) the child was legitimated before age 18, OR (2) a genuine father-child relationship existed while the child was unmarried and under 21?",
+                    "helper": "A child may be legitimated through the parents' marriage before the child's 18th birthday or under applicable law of the child's or father's residence or domicile. Legal custody requirements must also be met. If the child was not legitimated, a genuine father-child relationship must have existed while the child was unmarried and under 21. Evidence may include financial support, schooling, correspondence, living arrangements, and the father's involvement in the child's welfare. Records created at the time are especially persuasive.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, one of these applies",
+                        "label": "Yes, one or both of these apply",
                         "value": "yes",
                         "outcome": "next"
                       },
                       {
                         "label": "No, neither applies",
                         "value": "no",
-                        "outcome": "review"
+                        "outcome": "stop",
+                        "sub": "If the child was neither legitimated before 18 nor had a recognized father-child relationship while unmarried and under 21, the sibling relationship does not qualify under this rule."
                       },
                       {
                         "label": "Not sure",
@@ -350,8 +356,8 @@
                   {
                     "id": "q2s4",
                     "label": "Step-Relationship Timing",
-                    "question": "Did the marriage that created the step-relationship happen before the stepchild turned 18?",
-                    "helper": "A step-relationship counts only if the parent's marriage took place before the stepchild's 18th birthday. Earlier marriages of either parent must have legally ended first.",
+                    "question": "Did the marriage that created the step-sibling relationship take place before both siblings turned 18?",
+                    "helper": "For F-4 purposes, both the petitioner and beneficiary must have been under 18 when the valid marriage between their respective parents created the step-sibling relationship. Any prior marriages of the parents must also have legally ended before the marriage.",
                     "type": "single",
                     "options": [
                       {
@@ -360,7 +366,7 @@
                         "outcome": "next"
                       },
                       {
-                        "label": "No, the marriage happened on or after the stepchild's 18th birthday",
+                        "label": "No, at least one sibling was already 18 or older when the marriage took place",
                         "value": "no",
                         "outcome": "stop",
                         "sub": "A marriage after the stepchild turned 18 does not create a qualifying step-sibling relationship."
@@ -390,12 +396,13 @@
                       {
                         "label": "It ended, but we still have a family relationship",
                         "value": "ended_continuing",
-                        "outcome": "caution"
+                        "outcome": "next"
                       },
                       {
                         "label": "It ended and we no longer have a family relationship",
                         "value": "ended_no_relationship",
-                        "outcome": "review"
+                        "outcome": "stop",
+                        "sub": "If the marriage has ended and no family relationship between the step-siblings continues in fact, the step-sibling relationship does not qualify."
                       },
                       {
                         "label": "Not sure",
@@ -406,6 +413,34 @@
                     "show_if": {
                       "q2s1": ["step"],
                       "q2s4": ["yes", "unsure"]
+                    }
+                  },
+                  {
+                    "id": "q2s4c",
+                    "label": "Evidence of Continuing Step-Sibling Relationship",
+                    "question": "If the marriage that created the step-relationship has ended, do you have evidence that a family relationship still continues between you, such as correspondence, visits, calls, shared family events, or financial support?",
+                    "helper": "If the step-marriage has ended, USCIS will look at whether the step-siblings maintain an ongoing family relationship in fact. Gather documentation such as photos, emails, letters, phone records, evidence of visits, or other proof of ongoing contact and family involvement.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, we have evidence of continuing relationship",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "We have a relationship but lack documented evidence",
+                        "value": "relationship_no_evidence",
+                        "outcome": "caution"
+                      },
+                      {
+                        "label": "Not sure if we have adequate evidence",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["step"],
+                      "q2s4b": ["ended_continuing"]
                     }
                   },
                   {
@@ -423,7 +458,7 @@
                       {
                         "label": "Adopted at 16 or 17 by the same parents who adopted a birth sibling before 16",
                         "value": "sibling_exception",
-                        "outcome": "review"
+                        "outcome": "next"
                       },
                       {
                         "label": "No, the adoption does not meet these rules",
@@ -442,10 +477,39 @@
                     }
                   },
                   {
+                    "id": "q2s5b",
+                    "label": "Type of Adoption Document",
+                    "question": "Was this a formal legal adoption by a court (a final adoption decree), not a Pakistani guardianship order or informal custody arrangement?",
+                    "helper": "U.S. immigration law recognizes only formal legal adoptions completed through court proceedings. Pakistani law does not recognize adoption. A Pakistani guardianship order (Wilayat), informal custody affidavit, or other non-judicial arrangement is not equivalent to an adoption for U.S. immigration purposes.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, it is a formal legal adoption decree from a court",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, it is a Pakistani guardianship order or informal arrangement",
+                        "value": "no",
+                        "outcome": "stop",
+                        "sub": "A Pakistani guardianship order or informal custody arrangement does not count as an adoption under U.S. immigration law. The sibling relationship does not qualify through this arrangement."
+                      },
+                      {
+                        "label": "Not sure what type of document we have",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["adopted"],
+                      "q2s5": ["yes", "sibling_exception"]
+                    }
+                  },
+                  {
                     "id": "q2s6",
                     "label": "Adopted Out of the Family",
-                    "question": "Was the petitioner or the beneficiary adopted by another family, outside the shared parent?",
-                    "helper": "After an adoption, the birth parent no longer counts as that person's parent under U.S. immigration law. If either sibling was adopted away from the shared parent, the sibling link through that parent generally no longer counts.",
+                    "question": "Has either sibling been legally adopted by someone other than the parent through whom you are claiming the sibling relationship?",
+                    "helper": "A qualifying adoption generally terminates the previous legal parent-child relationship for U.S. immigration purposes. If either sibling was adopted by another family, the claimed relationship through the birth parent may no longer qualify. A Pakistani guardianship order alone is not a qualifying adoption. These cases require individual legal review.",
                     "type": "single",
                     "options": [
                       {
@@ -469,7 +533,7 @@
                     }
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['no','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: overlapping marriages of the father, a birth outside marriage, a step-relationship that has ended, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"stop\", title: \"Overlapping marriages prevent qualification\", body: \"If a parent's earlier marriage overlapped with a later marriage, the later marriage was invalid. The sibling relationship through that marriage does not qualify under F-4.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Pakistani guardianship does not qualify\", body: \"A Pakistani guardianship order or informal custody arrangement is not equivalent to a legal adoption for U.S. immigration purposes.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'no') return { state: \"stop\", title: \"Continuing step-sibling relationship cannot be documented\", body: \"The step-marriage has ended and there is no documented evidence of a continuing family relationship. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear citizenship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption questions, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"The step-sibling relationship may still qualify, but gather evidence\", body: \"The marriage that created the step-sibling relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"While you report a continuing family relationship after the step-marriage ended, USCIS will want documentation such as letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -482,7 +546,7 @@
                     "question": "Which primary relationship records are currently available?",
                     "helper": "Select all that apply. Both siblings' birth certificates are the core proof; the rest depend on the relationship type.",
                     "type": "multi",
-                    "multiPassLogic": "(function(values) { if (values.includes('none')) return 'caution'; if (values.includes('petitioner_birth') && values.includes('beneficiary_birth')) return 'next_strong'; return 'next_medium'; })(answers['q3s1'] || [])",
+                    "multiPassLogic": "(function(values) { var relType = answers['q2s1']; if (values.includes('none')) return 'caution'; if (values.includes('petitioner_birth') && values.includes('beneficiary_birth')) { if (relType === 'full') return 'next_strong'; if (relType === 'half_mother') return 'next_strong'; if (relType === 'half_father' && values.includes('parents_marriage')) return 'next_strong'; if (relType === 'step' && values.includes('step_marriage')) return 'next_strong'; if (relType === 'adopted' && values.includes('adoption')) return 'next_strong'; if (relType === 'half_father' || relType === 'step' || relType === 'adopted') return 'next_missing'; } return 'next_medium'; })(answers['q3s1'] || [])",
                     "options": [
                       {
                         "label": "Petitioner's birth certificate showing the parents' names",
@@ -509,6 +573,22 @@
                         "value": "adoption"
                       },
                       {
+                        "label": "Legitimation records for a sibling born to unmarried parents",
+                        "value": "legitimation"
+                      },
+                      {
+                        "label": "Evidence of the genuine father-child relationship (financial support, school records, correspondence, or parental involvement)",
+                        "value": "father_child_evidence"
+                      },
+                      {
+                        "label": "Evidence of continuing family contact after the step-relationship marriage ended",
+                        "value": "step_relationship_evidence"
+                      },
+                      {
+                        "label": "Legal name-change records for a sibling or shared parent, if applicable",
+                        "value": "name_change"
+                      },
+                      {
                         "label": "None of these are currently available",
                         "value": "none"
                       }
@@ -518,7 +598,7 @@
                     "id": "q3s2",
                     "label": "Parents' Names Match",
                     "question": "Do both siblings' birth records show the shared parent's name the same way?",
-                    "helper": "USCIS compares the shared parent's name and details across both siblings' records. Late-registered births and spelling differences are common in Pakistani records; prepare an explanation and supporting evidence for any difference.",
+                    "helper": "If a required civil record is unavailable or does not adequately establish the relationship, supporting evidence may help. When birth certificates have name differences, a NADRA Family Registration Certificate is valuable evidence in Pakistan. Other evidence includes school or medical records, religious records, and affidavits from people with personal knowledge. When an official record is unavailable, obtain evidence of its unavailability where possible. USCIS may request additional evidence or DNA testing if the claimed relationship remains uncertain.",
                     "type": "single",
                     "options": [
                       {
@@ -547,8 +627,9 @@
                     "id": "q3s3",
                     "label": "Secondary Evidence",
                     "question": "If a primary record is unavailable or inconsistent, is credible secondary evidence available?",
-                    "helper": "Secondary evidence can help when a birth record is unavailable, late-registered, or inconsistent. USCIS may ask for more evidence or suggest DNA testing in some cases.",
+                    "helper": "Secondary evidence can help when a birth record is unavailable, late-registered, or inconsistent. When birth certificates show different names for the shared parent, a NADRA Family Registration Certificate (FRC) is particularly valuable. USCIS may ask for more evidence or suggest DNA testing in some cases. If an FRC is not available, school, medical, or religious records and affidavits may help establish the relationship, though they carry less weight than an FRC.",
                     "type": "multi",
+                    "secondaryEvidencePriority": "(function() { if (['diff_proof','diff_no_proof','unsure'].includes(answers['q3s2'])) return 'frc_required'; return 'flexible'; })()",
                     "options": [
                       {
                         "label": "NADRA Family Registration Certificate (FRC) listing both siblings",
@@ -606,7 +687,7 @@
                     ]
                   }
                 ],
-                "result_logic": "(function() { var p = answers['q3s1'] || []; var s = answers['q3s3'] || []; if (p.includes('none') && (s.includes('none') || s.length === 0)) return { state: \"review\", title: \"Sibling relationship evidence is currently insufficient\", body: \"No primary or credible secondary evidence was identified. Do not file until both siblings' records have been obtained or their unavailability is properly documented.\" }; if (p.includes('none') || s.includes('none') || ['diff_no_proof','unsure'].includes(answers['q3s2']) || answers['q3s4'] === 'can_get' || answers['q3s4'] === 'no') return { state: \"caution\", title: \"The relationship may qualify, evidence preparation is incomplete\", body: \"Some birth records, name-difference evidence, secondary evidence, or translations still need to be gathered. Address these gaps before filing to reduce the risk of a request for evidence or a denial.\" }; return { state: \"pass\", title: \"The sibling relationship appears documentable\", body: \"Both siblings' records or credible backup evidence are identifiable, and translation needs appear manageable.\" }; })()"
+                "result_logic": "(function() { var p = answers['q3s1'] || []; var s = answers['q3s3'] || []; var relType = answers['q2s1']; var nameMatch = answers['q3s2']; if (!p.includes('petitioner_birth') || !p.includes('beneficiary_birth')) return { state: \"stop\", title: \"Both siblings' birth certificates are required\", body: \"For any sibling relationship, you must have both the petitioner's and beneficiary's birth certificates showing the shared parent's name. Without both birth certificates, the F-4 petition cannot be filed.\" }; if (p.includes('none') && (s.includes('none') || s.length === 0)) return { state: \"review\", title: \"Sibling relationship evidence is currently insufficient\", body: \"No primary or credible secondary evidence was identified beyond the two birth certificates. Do not file until both siblings' records have been obtained or their unavailability is properly documented.\" }; if (relType === 'half_father' && !p.includes('parents_marriage')) return { state: \"stop\", title: \"Paternal half-sibling evidence is missing critical documents\", body: \"For a half-sibling relationship through the father, you must provide the father's marriage certificate to each mother. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'step' && !p.includes('step_marriage')) return { state: \"stop\", title: \"Step-sibling evidence is missing critical documents\", body: \"For a step-sibling relationship, you must provide the marriage certificate that created the step-relationship. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'adopted' && !p.includes('adoption')) return { state: \"stop\", title: \"Adoption evidence is missing critical documents\", body: \"For adopted siblings, you must provide the final adoption decree with evidence of custody and residence. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'half_father' && answers['q2s2'] === 'no') { if (!p.includes('legitimation') && !p.includes('father_child_evidence')) return { state: \"stop\", title: \"Evidence of legitimation or father-child relationship is required\", body: \"For a half-sibling born to unmarried parents, you must provide either legitimation records (issued before the sibling turned 18) OR evidence of a genuine father-child relationship (financial support, school records, correspondence, parental involvement) established while the sibling was unmarried and under 21. Without one of these, the relationship does not qualify.\" }; } if (nameMatch !== 'match' && nameMatch !== 'diff_proof') { if (!s.includes('frc') && nameMatch === 'diff_no_proof') return { state: \"caution\", title: \"Name difference evidence is weak without an FRC\", body: \"When birth certificates show different names for the shared parent, a NADRA Family Registration Certificate (FRC) is valuable evidence. Try to obtain an FRC to strengthen the case.\" }; } if (p.includes('none') || s.includes('none') || ['diff_no_proof','unsure'].includes(nameMatch) || answers['q3s4'] === 'can_get' || answers['q3s4'] === 'no') return { state: \"caution\", title: \"The relationship may qualify, evidence preparation is incomplete\", body: \"Some birth records, name-difference evidence, secondary evidence, or translations still need to be gathered. Address these gaps before filing to reduce the risk of a request for evidence or a denial.\" }; return { state: \"pass\", title: \"The sibling relationship appears documentable\", body: \"Both siblings' birth certificates and the required relationship-specific evidence are identifiable, and translation needs appear manageable.\" }; })()"
               },
               {
                 "id": "q4",
@@ -616,8 +697,37 @@
                   {
                     "id": "q4s1",
                     "label": "Beneficiary's Immigration History",
-                    "question": "Has the beneficiary ever been refused a U.S. visa, denied an immigration benefit, removed, deported, ordered to leave, or accused of fraud or misrepresentation?",
-                    "helper": "A prior refusal does not automatically prevent approval, but fraud, removal, or misrepresentation may create serious legal issues.",
+                    "question": "Has the beneficiary ever been denied a U.S. visa or immigration benefit for fraud, misrepresentation, or character-related grounds?",
+                    "helper": "Routine visa refusals (e.g., for incomplete documentation or insufficient ties to home country) are different from refusals based on fraud, misrepresentation, criminal conduct, or other character concerns. Character-based refusals may create serious legal issues. Administrative or procedural refusals are often resolved on a new application.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "No, no visa denials or character-related issues",
+                        "value": "no",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Yes, denied for fraud, misrepresentation, or character grounds",
+                        "value": "yes_character",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "Routine refusal (incomplete docs, insufficient ties, etc.)",
+                        "value": "yes_routine",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure of the reason for the refusal",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "q4s1b",
+                    "label": "Other Immigration Actions",
+                    "question": "Has the beneficiary ever been removed, deported, ordered to leave the United States, or accused of fraud or misrepresentation?",
+                    "helper": "Removal, deportation, or orders to leave the United States, as well as accusations of fraud or misrepresentation, can affect eligibility. These require individual legal review before filing.",
                     "type": "single",
                     "options": [
                       {
@@ -734,7 +844,7 @@
                     ]
                   }
                 ],
-                "result_logic": "(function() { if (['q4s1','q4s2','q4s3'].some(function(k){ return answers[k] === 'yes' || answers[k] === 'unsure'; })) return { state: \"review\", title: \"One or more possible visa ineligibility issues were flagged\", body: \"The beneficiary's immigration, criminal, or U.S. presence history needs individual review. These answers do not automatically mean the beneficiary is ineligible, but this should not be treated as a routine case.\" }; if (['no','unsure'].includes(answers['q4s4']) || ['no','unsure'].includes(answers['q4s5'])) return { state: \"caution\", title: \"Core eligibility may exist, planning is needed\", body: \"No disqualification was identified, but separate petitions for each sibling or the long F-4 wait need attention before filing.\" }; return { state: \"pass\", title: \"No major F-4 eligibility or planning issue identified\", body: \"No visa ineligibility concern was flagged, and the family is planning for the F-4 wait. Continue to gather the documents for Form I-130.\" }; })()"
+                "result_logic": "(function() { if (['q4s2','q4s3'].some(function(k){ return answers[k] === 'yes' || answers[k] === 'unsure'; }) || answers['q4s1b'] === 'yes' || answers['q4s1'] === 'yes_character' || answers['q4s1'] === 'unsure') return { state: \"review\", title: \"One or more possible visa ineligibility issues were flagged\", body: \"The beneficiary's immigration, criminal, or U.S. presence history needs individual review. These answers do not automatically mean the beneficiary is ineligible, but this should not be treated as a routine case.\" }; if (answers['q4s4'] !== 'yes' || answers['q4s5'] !== 'yes') return { state: \"caution\", title: \"Core eligibility may exist, planning is needed\", body: \"No disqualification was identified. However, to proceed with filing: (1) if more than one sibling will immigrate, confirm that separate Form I-130 petitions will be filed for each one, and (2) confirm that the family understands the long F-4 wait (currently over a decade for Pakistan) and is prepared for it. Address these before filing.\" }; return { state: \"pass\", title: \"No major F-4 eligibility or planning issue identified\", body: \"No visa ineligibility concern was flagged, and the family is prepared for the F-4 wait. Continue to gather the documents for Form I-130.\" }; })()"
               }
             ]
           },
@@ -979,7 +1089,7 @@
             {
               "id": "doc_parents_prior_marriages",
               "name": "Termination of the Parents' Earlier Marriages",
-              "subtitle": "Divorce or death records showing a parent's earlier marriage ended before the next one (half-sibling and step-sibling cases)",
+              "subtitle": "Divorce, annulment, or death records showing that relevant earlier marriages of the father or either mother legally ended.",
               "tag": "both",
               "guideUrl": "/guides",
               "icon": "Scale",
@@ -1001,7 +1111,7 @@
             {
               "id": "doc_step_marriage",
               "name": "Marriage Certificate Creating the Step-Relationship",
-              "subtitle": "Shows the parent's marriage happened before the stepchild turned 18",
+              "subtitle": "Shows that the valid marriage between the siblings' parents took place before both siblings turned 18.",
               "tag": "both",
               "guideUrl": "/guides",
               "icon": "FileCheck",
@@ -1023,7 +1133,7 @@
             {
               "id": "doc_adoption_custody_residence",
               "name": "Legal Custody and Joint Residence Evidence",
-              "subtitle": "Shows 2 years of legal custody and 2 years of living with the adoptive parent in an adoption case",
+              "subtitle": "Evidence of at least 2 years of legal custody and at least 2 years of joint residence with the adoptive parent. These periods are assessed separately and do not have to overlap.",
               "tag": "both",
               "guideUrl": "/guides",
               "icon": "FileText",
