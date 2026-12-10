@@ -50,17 +50,17 @@ export default function WaitingStateCard({
   };
 
   const statusColors = {
-    complete: "bg-card border-teal-500/30 text-foreground",
-    pending: "bg-card border-purple-500/30 text-foreground",
-    waiting: "bg-card border-teal-500/30 text-foreground",
-    "action-needed": "bg-card border-rose-500/30 text-foreground",
+    complete: "bg-white border-[#afdbdb] text-slate-900",
+    pending: "bg-white border-[#cdadcc] text-slate-900",
+    waiting: "bg-white border-[#a8d4d5] text-slate-900",
+    "action-needed": "bg-white border-[#db8090] text-slate-900",
   };
 
   const badgeColors = {
-    complete: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/30",
-    pending: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30",
-    waiting: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/30",
-    "action-needed": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30",
+    complete: "bg-[#e6f5f5] text-[#095c5f] border border-[#a8d4d5]/50",
+    pending: "bg-[#f5eef5] text-[#6b4566] border border-[#d5c0d3]/50",
+    waiting: "bg-[#e6f5f5] text-[#095c5f] border border-[#a8d4d5]/50",
+    "action-needed": "bg-[#fbe8ec] text-[#7a3a4a] border border-[#f0c8d0]/50",
   };
 
   return (
@@ -93,7 +93,7 @@ export default function WaitingStateCard({
                   <Button
                     size="sm"
                     onClick={onAction}
-                    className="text-xs bg-teal-600 text-white border-0 hover:bg-teal-700 hover:text-white shadow-sm"
+                    className="text-xs bg-[#0d7377] text-white border-0 hover:bg-[#095c5f] hover:text-white shadow-sm"
                   >
                     {actionLabel}
                     <ArrowRight className="ml-1 h-3 w-3" />
@@ -103,7 +103,7 @@ export default function WaitingStateCard({
                   <Button
                     size="sm"
                     onClick={() => window.open(actionUrl, "_blank")}
-                    className="text-xs bg-teal-600 text-white border-0 hover:bg-teal-700 hover:text-white shadow-sm"
+                    className="text-xs bg-[#0d7377] text-white border-0 hover:bg-[#095c5f] hover:text-white shadow-sm"
                   >
                     <ExternalLink className="mr-1 h-3 w-3" />
                     Open Link
@@ -114,15 +114,15 @@ export default function WaitingStateCard({
 
             {/* IV Wait Times Tool Link */}
             {showIVToolLink && ivEmbassy && (
-              <div className="mt-3 p-3 bg-muted/40 rounded-xl border border-border">
-                <p className="text-xs font-semibold mb-1 text-foreground/80">
+              <div className="mt-3 p-3 bg-[#f7fafa] rounded-xl border border-[#e0eded]">
+                <p className="text-xs font-semibold mb-1 text-slate-700">
                   📊 Estimated Wait Time at {ivEmbassy}:
                 </p>
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => window.open(`/iv-tool?city=${ivEmbassy}`, "_blank")}
-                  className="text-xs p-0 h-auto font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-transparent"
+                  className="text-xs p-0 h-auto font-semibold text-[#0d7377] hover:text-[#095c5f] hover:bg-[#0d7377]/8"
                 >
                   View IV Wait Times <ExternalLink className="ml-1 h-3 w-3" />
                 </Button>

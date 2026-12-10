@@ -27,6 +27,9 @@ export const IR5_ENABLED =
 
 export const IR2_ENABLED = true;
 
+/** F-4 (sibling) journey is live; only selling/checkout is gated by F4_SALES_ENABLED below. */
+export const F4_ENABLED = true;
+
 /**
  * Dark mode toggle (docs/dark-mode-implementation-plan.md). Same resolution as
  * NEXT_PUBLIC_ENABLE_IR5: "true" forces on, "false" forces off, unset = on
@@ -42,7 +45,7 @@ export const DARK_MODE_ENABLED =
  * NEXT_PUBLIC_ENABLE_F4: shown everywhere except production until launch.
  * Only Chapter 1 of data/visa-category/f-4.json is F-4 content so far.
  */
-export const F4_ENABLED =
-  process.env.NEXT_PUBLIC_ENABLE_F4 === "true" ||
-  (process.env.NEXT_PUBLIC_ENABLE_F4 !== "false" &&
-    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
+// export const F4_ENABLED =
+//   process.env.NEXT_PUBLIC_ENABLE_F4 === "true" ||
+//   (process.env.NEXT_PUBLIC_ENABLE_F4 !== "false" &&
+//     process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");

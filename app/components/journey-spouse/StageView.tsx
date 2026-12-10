@@ -57,7 +57,7 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
   const isStarted = prog.done > 0;
 
   const badgeCls = isDone
-    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
     : isStarted
       ? isChapter3
         ? "bg-primary/10 text-primary border-primary/20"
@@ -84,31 +84,31 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
           Back to Dashboard
         </button>
 
-        <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div
             className={`inline-flex items-center px-3 py-1 rounded-full border text-[10px] font-black uppercase tracking-[0.12em] mb-4 ${badgeCls}`}
           >
             {badgeText}
           </div>
-          <h1 className="text-3xl md:text-4xl font-black text-foreground tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             {stage.chapter_name}
           </h1>
-          <p className="text-muted-foreground text-[14px] md:text-[15px] leading-relaxed mb-8 max-w-2xl font-medium">
+          <p className="text-slate-500 text-[14px] md:text-[15px] leading-relaxed mb-8 max-w-2xl font-medium">
             {stage.chapter_description}
           </p>
 
-          <div className="flex items-center gap-6 bg-muted/40 p-4 rounded-2xl border border-border">
-            <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
+          <div className="flex items-center gap-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
               <div
                 className={`h-full ${chSolidBg} transition-all duration-1000 ease-out`}
                 style={{ width: `${prog.pct}%` }}
               />
             </div>
             <div className="flex flex-col items-end">
-              <span className="text-[18px] font-black text-foreground leading-none">
+              <span className="text-[18px] font-black text-slate-900 leading-none">
                 {prog.pct}%
               </span>
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">
                 Total Progress
               </span>
             </div>
@@ -117,12 +117,12 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
 
         {/* Branch Warning (Chapter 1 specific) */}
         {stageIdx === 0 && !state.metadata.filingMethod && (
-          <div className="bg-amber-500/10 border-2 border-amber-500/30 rounded-2xl p-5 flex gap-4 mb-6 animate-in fade-in slide-in-from-top-2 duration-500 shadow-sm">
-            <div className="w-10 h-10 rounded-full bg-card flex items-center justify-center shrink-0 shadow-sm border border-amber-500/30">
-              <AlertTriangle className="text-amber-500" size={20} />
+          <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 flex gap-4 mb-6 animate-in fade-in slide-in-from-top-2 duration-500 shadow-sm">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-amber-200">
+              <AlertTriangle className="text-amber-600" size={20} />
             </div>
-            <div className="text-[14px] leading-relaxed text-foreground/90">
-              <strong className="block mb-1 text-amber-600 dark:text-amber-400 text-[13px] uppercase tracking-wide">
+            <div className="text-[14px] leading-relaxed text-slate-800">
+              <strong className="block mb-1 text-amber-900 text-[13px] uppercase tracking-wide">
                 Action Required: Filing Method
               </strong>
               Filing method not yet chosen. Complete Step 3 to select Online or Paper filing. Steps
@@ -133,10 +133,10 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
 
         <div className="space-y-3">
           <div className="flex items-center justify-between px-2 mb-2">
-            <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+            <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
               Step-by-Step Roadmap
             </h2>
-            <span className="text-[11px] font-bold text-muted-foreground">
+            <span className="text-[11px] font-bold text-slate-400">
               {activeSteps.length} Steps Total
             </span>
           </div>
@@ -151,6 +151,12 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
             );
 
             return (
+              //              <div
+              //   key={step.step_key}
+              //   onClick={() => onSelectStep(stageIdx, fullStepIdx)}
+              //   className={`group flex items-center gap-5 p-5 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden animate-in fade-in slide-in-from-right-4 duration-500 delay-${idx * 50} ch3step-bg
+              //     ${isCompleted ? "border-emerald-100 bg-emerald-50/20" : isNext ? "border-primary shadow-xl shadow-primary/5 ring-4 ring-primary/5 scale-[1.01]" : "border-slate-100 hover:border-slate-200 hover:shadow-md active:scale-[0.99]"}`}
+              // >
               <div
                 key={step.step_key}
                 onClick={() => onSelectStep(stageIdx, fullStepIdx)}
@@ -181,7 +187,7 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
                     {step.step_name}
                   </div>
                   {step.step_description && (
-                    <div className="text-[12px] text-muted-foreground truncate font-medium mt-0.5">
+                    <div className="text-[12px] text-slate-500 truncate font-medium mt-0.5">
                       {step.step_description}
                     </div>
                   )}

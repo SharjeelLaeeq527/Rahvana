@@ -231,6 +231,12 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
   inheritance, not tier-gated. _Standalone mode:_ draft key `"standalone"`, no candidate data,
   gated by `plan.canUse("smart_form_filler")`; `api/visa-forms/[formCode]/progress` never falls
   back to the legacy `global` draft for standalone.
+  Journey I-130: the relationship is set from the category and its card is skipped, except F-4,
+  which keeps the card visible because item 1.a ("related through adoption?") is pre-selected
+  from the eligibility quest (`lib/forms/i130JourneyPrefill.ts`, passed by
+  `EmbeddedToolContainer` as `journeyPrefill`; fills empty fields only, the user can change it).
+  Known gap: IR-5 / IR-2 still skip the card, so its "born in wedlock / stepchild / adopted"
+  follow-up is never asked in a journey.
 
 **Journey toolbox (app groups).** `types/app-groups.ts` + `lib/constants/journey-app-groups.ts`
 define `JOURNEY_APP_GROUPS`: **Tools** (221g planner, interview prep, sponsorship calculator,
@@ -442,6 +448,13 @@ autoCompleteStepKey)` passes `autoCompleteStepKey` to `EmbeddedToolContainer`, s
   `PCC_LOCK_MONTHS = 4` after receipt (`pccRenewalDate`), a deliberate 2-month margin inside the
   real `PCC_VALIDITY_MONTHS = 6` (`pccExpiryDate`); Consultation (`isConsultationRequestLocked`)
   compares the full slot timestamp and never locks on cancelled/rejected sessions.
+  **F-4: Medical and PCC lock per applicant**, not per journey. The client sends the picked
+  person (`principal` / `drv-<uuid>`, toolbox launches = `principal`) as `applicantId`;
+  `book-appointment` and `police-verification/apply` check it against the candidate's roster
+  (`lib/journey/f4ServiceApplicant.ts`; the journey row's type is `f4` / `f4_candidateN`, so
+  use `isF4JourneyType`, never `=== "F4"`) and store it in `applicant_id`; `services-status`
+  filters by it (an F-4 row with no `applicant_id` counts as the principal's), and
+  `medicalBooking` / `pccFiling` are applicant-scoped case_data keys.
 - **Origin tagging:** journey launches write `source: "journey"` + `journey_slug` + `candidate_id`
   on the row (`app/api/consultation/route.ts` forwards them for consultations), which is how
   `services-status` separates journey requests from standalone / My Resources ones.
@@ -652,7 +665,7 @@ Scores case strength grounded in USCIS policy + practitioner patterns, now **sca
 across visa categories via a profile/Strategy pattern** (no longer IR-1-only).
 
 - **Category registry:** `categories/index.ts` — `CASE_STRENGTH_PROFILES = [IR1_PROFILE,
-IR5_PROFILE, IR2_PROFILE]`; `resolveCaseStrengthProfile(journeyType)` matches by BASE category
+IR5_PROFILE, IR2_PROFILE, F4_PROFILE]` (F-4 `detectF4EligibilityRisks` reads its own q1-q4 eligibility quest: quest "stop" answers -> critical, "review" -> warning); `resolveCaseStrengthProfile(journeyType)` matches by BASE category
   (`getBaseVisaCategory`, so `ir5_candidate-2` -> IR-5, `ir2_candidate-1` -> IR-2) and returns **`GENERIC_PROFILE`**
   (`categories/generic.ts`: no step checks, no risks, DOB-only consistency, passports-only
   evidence) for unknown/missing/unregistered categories - **never `IR1_PROFILE`**. `findCaseStrengthProfile` / `hasCaseStrengthProfile`
@@ -896,6 +909,15 @@ There are **two distinct reminder engines** (do not conflate):
 - `lib/notifications/UnifiedReminderEngine.ts` — schedules reminders on step completion
   (`scheduleForStep`) and metadata change (`scheduleForMetadata`), driven by
   `reminderRegistry.ts` (`REMINDER_REGISTRY`, `getRemindersForStep`, `getCeacGroups`, ...).
+  Triggers and suppressions are mostly metadata keys (`submissionDate`, `receiptNum`, `approvalDate`,
+  `nvcCaseNum`, ...) set by the StepViews' `milestoneMetaMap`, so a category whose step keys differ
+  must get the right map (engine StepView: IR-2 and F-4 share one). `suppressWhen` can be
+  `{ type: "any", conditions: [...] }`. The registry has no per-category filter, so a
+  category-only reminder must trigger on a key only that category writes (F-4: the
+  `f4PriorityDateWait` metadata, or completing `step_2_f4_pd_wait`, which starts the INA 203(g)
+  one-year warning). In the engine StepView, `interviewDate` is saved by the step_2_12 tool;
+  the milestone-map fallback is step_3_9 "Attend Visa Interview" (step_3_7 is "Review Document
+  Readiness" in IR-5 / IR-2 / F-4).
 - `lib/reminders/ReminderEngine.ts` — auto-generates in-app reminders (IR-1/CR-1/IR-5)
   derived from case-strength `computeDocumentStage`/`alert-gating` via
   `generateReminders(journeyId)`.
@@ -1026,22 +1048,6 @@ into `user_profiles.profile_details`** so tools share one profile.
   - **UserProfileContext** — loads `MasterProfile` once ("fill once, use everywhere"),
     optimistic merge + debounced save to `/api/profile/complete` (server-side encryption).
   - **LanguageContext** — `en` / `ur` i18n with `t()`/`tRaw()`, persisted to localStorage.
-- **Theme (dark mode, in rollout; plan `docs/dark-mode-implementation-plan.md`, palette
-  `docs/dark-mode-palette.md`).** `app/components/theme/AppThemeProvider.tsx` (next-themes,
-  `attribute="class"`, default `light`, storage key `rahvana-theme`) wraps everything in
-  `app/layout.tsx`. A route renders dark only when `DARK_MODE_ENABLED` (`lib/feature-flags.ts`,
-  env `NEXT_PUBLIC_ENABLE_DARK_MODE`, off on production by default) AND it is listed in
-  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`); every other route is `forcedTheme`
-  light, and `/admin` never goes dark. Colours come from tokens in `app/globals.css` (`:root`
-  light, `.dark` dark) exposed as classes `bg-surface` / `-raised` / `-sunken`, `text-strong` /
-  `-default` / `-subtle` / `-faint`, `border-line`, `text-brand-text`, `bg-brand-soft`,
-  `bg-success-soft text-success` (also warning / danger / info), `bg-overlay`; the shadcn
-  variables map onto them in `.dark`. There is no plain `brand` colour class (old vault classes
-  `bg-brand` / `text-brand` would start rendering); use `bg-primary`. Toggle:
-  `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
-  `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
-  when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above
-  `scripts/color-baseline.json`; re-run with `-- --update` after converting a screen.
 - **Server cache:** SWR for reads; 30s cache on `journeys/initialize`.
 - **Client stores (Zustand):** document vault (`lib/document-vault/store.ts`), PDF editor
   (`usePDFStore`) + a roadmap `useStore` (both in `lib/store.ts`), progress tree
@@ -1573,7 +1579,7 @@ Permissions-Policy, XSS) are applied globally via `next.config.mjs` `headers()`.
   secret, `RESEND_*`, `GEMINI_API_KEY`, `EASYPOST_*`, `USCIS_*` (Torch API), GA4 creds,
   `GOOGLE_SERVICE_ACCOUNT_JSON` (Sheets), `UPSTASH_REDIS_*` (optional), `ADMIN_EMAILS`,
   `SECURITY_ALERT_EMAIL`, `PORTAL_WALLET_SECRET` / profile encryption key,
-  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_IR5` /
+  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_F4_SALES` (F-4 plans on sale), `NEXT_PUBLIC_ENABLE_IR5` /
   `NEXT_PUBLIC_ENVIRONMENT` (IR-5 flag), `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`,
   `NEXT_PUBLIC_SITE_URL`, `EMAIL_FROM`, `OCR_SPACE_API_KEY`, `NEXT_PUBLIC_PROPERTY_ID` (GA4),
   `PYTHON_API_URL`, `COMPRESSION_API_URL`, `PDF_FILL_INTERNAL_TOKEN` (shared secret, set on the

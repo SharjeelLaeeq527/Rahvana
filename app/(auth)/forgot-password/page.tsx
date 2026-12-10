@@ -108,7 +108,7 @@ export default function ForgotPasswordPage() {
             {/* Header */}
             <div className="px-6 pt-8 pb-6 text-center sm:px-8 sm:pt-10">
               {/* Email Icon */}
-              <div className="dark:from-brand/60 dark:to-brand/90 mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-200 dark:shadow-none">
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-200">
                 <svg
                   className="h-10 w-10 text-white"
                   fill="none"
@@ -185,7 +185,7 @@ export default function ForgotPasswordPage() {
                   )}
                 </Button>
                 <Link href="/login" className="flex-1">
-                  <Button className="bg-brand hover:bg-primary/90 h-11 w-full rounded-xl font-medium text-white">
+                  <Button className="bg-primary hover:bg-primary/90 h-11 w-full rounded-xl font-medium text-white">
                     Back to login
                   </Button>
                 </Link>
@@ -194,7 +194,7 @@ export default function ForgotPasswordPage() {
           </div>
 
           {/* Help Link */}
-          <p className="text-muted-foreground mt-6 text-center text-sm">
+          <p className="mt-6 text-center text-sm text-slate-400">
             Having trouble?{" "}
             <a
               href="mailto:support@rahvana.com"
@@ -277,10 +277,10 @@ export default function ForgotPasswordPage() {
 
               {/* Error Message */}
               {error && (
-                <div className="border-destructive/20 bg-destructive/10 flex items-center gap-3 rounded-xl border p-4">
-                  <div className="bg-destructive/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                <div className="flex items-center gap-3 rounded-xl border border-red-100 bg-red-50 p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
                     <svg
-                      className="text-destructive h-5 w-5"
+                      className="h-5 w-5 text-red-600"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -294,10 +294,8 @@ export default function ForgotPasswordPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-destructive text-sm font-medium">
-                      Unable to send reset email
-                    </p>
-                    <p className="text-destructive mt-0.5 text-sm">{error}</p>
+                    <p className="text-sm font-medium text-red-800">Unable to send reset email</p>
+                    <p className="mt-0.5 text-sm text-red-600">{error}</p>
                   </div>
                 </div>
               )}

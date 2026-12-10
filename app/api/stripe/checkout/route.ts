@@ -3,7 +3,7 @@ import { stripe, PRODUCTS } from "@/lib/stripe/config";
 import { paymentService } from "@/lib/services/paymentService";
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
-import { VISA_CATEGORIES, ADDONS } from "@/app/(main)/pricing/data/pricing";
+import { ADDONS, findVisaCategoryPricing } from "@/app/(main)/pricing/data/pricing";
 import { reconcileUserPlan } from "@/lib/plan/reconcile";
 import * as fs from "fs";
 import * as path from "path";
@@ -11,7 +11,7 @@ import * as crypto from "crypto";
 import { E, msg } from "@/lib/errors";
 import { requireActiveSessionForRequest } from "@/lib/security/session-guard";
 import { acquireCheckoutLock, releaseCheckoutLock } from "@/lib/stripe/checkoutLock";
-import { IR2_ENABLED } from "@/lib/feature-flags";
+import { isJourneyCategoryOnSale } from "@/lib/pricing/journeyCategories";
 import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
 import { isMultiCandidateCategory } from "@/lib/candidate/candidateSyncService";
 import { isSamePool, resolveCandidateJourneyKey } from "@/lib/candidate/candidateKeys";
@@ -167,9 +167,10 @@ export async function POST(request: NextRequest) {
     const effectiveVisaCategory = visaCategory || dbVisaCategory || "IR-1 / CR-1";
     const selectedJourneyType = journeyTypeForVisaCategory(effectiveVisaCategory);
 
-    // IR-2 is not on sale while its flag is off. The pricing page hides it, but the
-    // category arrives from the client, so refuse it here too (before any Stripe call).
-    if (productTier && selectedJourneyType === "IR2" && !IR2_ENABLED) {
+    // A category whose sale switch is off (lib/pricing/journeyCategories.ts, e.g. IR-2 or
+    // F-4 behind their flags) is refused. The pricing page hides it, but the category
+    // arrives from the client, so refuse it here too (before any Stripe call).
+    if (productTier && !isJourneyCategoryOnSale(effectiveVisaCategory)) {
       return NextResponse.json(
         { error: "This visa category is not available yet.", code: "CATEGORY_NOT_AVAILABLE" },
         { status: 400 }
@@ -615,7 +616,7 @@ export async function POST(request: NextRequest) {
       let currentAnnualPrice = 0;
 
       if (effectiveVisaCategory) {
-        const category = VISA_CATEGORIES.find((v) => v.id === effectiveVisaCategory);
+        const category = findVisaCategoryPricing(effectiveVisaCategory);
         if (category) {
           const plan = category.plans.find((p) => p.id === tierLower);
           if (plan) targetAnnualPrice = plan.price;
@@ -650,7 +651,7 @@ export async function POST(request: NextRequest) {
         upgradeMonthsElapsed = cycle.monthsElapsed;
         upgradeMonthsRemaining = cycle.monthsRemaining;
 
-        const category = VISA_CATEGORIES.find((v) => v.id === effectiveVisaCategory);
+        const category = findVisaCategoryPricing(effectiveVisaCategory);
         const curPlanObj = category?.plans.find((p) => p.id === serverCurrentTier);
         const targetPlanObj = category?.plans.find((p) => p.id === tierLower);
 

@@ -149,9 +149,7 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
 
       {/* Intro card */}
       {introCard && (
-        <div
-          className="mb-6 rounded-2xl border border-[#d0e4f7] bg-[#fafcff] p-4"
-        >
+        <div className="mb-6 rounded-2xl border border-[#d0e4f7] bg-[#fafcff] p-4">
           <div className="mb-1 text-[14px] font-semibold text-[#0c1b33]">{introCard.heading}</div>
           <p className="text-[13px] leading-[1.65] text-[#3a4f63]">{introCard.body}</p>
         </div>
@@ -165,8 +163,8 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
         {noticeTypes.map((notice: any) => {
           const isSelected = selected === notice.type;
           const styles = isSelected
-            ? SELECTED_STYLES[notice.severity] ?? SELECTED_STYLES.standard
-            : SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard;
+            ? (SELECTED_STYLES[notice.severity] ?? SELECTED_STYLES.standard)
+            : (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard);
 
           return (
             <button
@@ -174,7 +172,9 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
               type="button"
               onClick={() => handleSelect(notice.type)}
               className={`group relative flex w-full cursor-pointer items-start gap-4 rounded-2xl border-[1.5px] p-4 text-left transition-all duration-200 select-none ${
-                isSelected ? styles.card : (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard).card
+                isSelected
+                  ? styles.card
+                  : (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard).card
               }`}
             >
               {/* Radio indicator */}
@@ -201,7 +201,8 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 ${
                   isSelected
                     ? styles.iconBg + " " + styles.iconColor
-                    : (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard).iconBg + " " +
+                    : (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard).iconBg +
+                      " " +
                       (SEVERITY_STYLES[notice.severity] ?? SEVERITY_STYLES.standard).iconColor
                 }`}
               >
@@ -209,22 +210,22 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="mb-0.5 flex items-center gap-2 flex-wrap">
+                <div className="mb-0.5 flex flex-wrap items-center gap-2">
                   <span className="text-[14px] font-semibold text-[#0c1b33]">{notice.label}</span>
                   {notice.severity === "serious" && (
-                    <span className="rounded-full bg-[#fee2e2] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#7f1d1d]">
+                    <span className="rounded-full bg-[#fee2e2] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#7f1d1d] uppercase">
                       Serious
                     </span>
                   )}
                 </div>
                 <p className="text-[13px] leading-[1.6] text-[#6b8097]">{notice.description}</p>
-                {isSelected && notice.cta && (
+                {/* {isSelected && notice.cta && (
                   <div className="mt-2 flex items-center gap-1 text-[12px] font-semibold"
                     style={{ color: notice.severity === "serious" ? "#b91c1c" : "#2f6fd4" }}>
                     <span>{notice.cta}</span>
                     <ArrowRight className="h-3 w-3" />
                   </div>
-                )}
+                )} */}
               </div>
             </button>
           );
@@ -235,16 +236,14 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
       {selected && (
         <div className="animate-in fade-in slide-in-from-bottom-2 mb-6 duration-300">
           {alreadySaved ? (
-            <div
-              className="flex items-center gap-3 rounded-2xl border border-[#a8d9be] bg-[#e8f5ef] px-5 py-4"
-            >
+            <div className="flex items-center gap-3 rounded-2xl border border-[#a8d9be] bg-[#e8f5ef] px-5 py-4">
               <CheckCircle className="h-5 w-5 shrink-0 text-[#15744f]" />
               <div>
                 <div className="text-[14px] font-semibold text-[#15744f]">Notice type saved</div>
                 <p className="text-[12.5px] text-[#2a6644]">
                   Rahvana is now guiding you based on your{" "}
-                  <strong>{noticeTypes.find((n) => n.type === selected)?.label ?? selected}</strong>.
-                  Check the next step in your journey.
+                  <strong>{noticeTypes.find((n) => n.type === selected)?.label ?? selected}</strong>
+                  . Check the next step in your journey.
                 </p>
               </div>
             </div>
@@ -255,11 +254,12 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
               onClick={handleConfirm}
               className="flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[14px] font-semibold text-white transition-all"
               style={{
-                background: noticeTypes.find((n) => n.type === selected)?.severity === "serious"
-                  ? "#b91c1c"
-                  : noticeTypes.find((n) => n.type === selected)?.severity === "success"
-                  ? "#15744f"
-                  : "#2f6fd4",
+                background:
+                  noticeTypes.find((n) => n.type === selected)?.severity === "serious"
+                    ? "#b91c1c"
+                    : noticeTypes.find((n) => n.type === selected)?.severity === "success"
+                      ? "#15744f"
+                      : "#2f6fd4",
                 cursor: selected ? "pointer" : "not-allowed",
               }}
             >
@@ -269,7 +269,10 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
                 <>
                   <span>
                     Confirm — I received a{" "}
-                    {noticeTypes.find((n) => n.type === selected)?.label?.split("—")[0]?.trim() ?? selected.toUpperCase()}
+                    {noticeTypes
+                      .find((n) => n.type === selected)
+                      ?.label?.split("—")[0]
+                      ?.trim() ?? selected.toUpperCase()}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </>
@@ -288,11 +291,8 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
           </div>
           <div className="flex flex-col gap-2">
             {whereToFind.items.map((item: any, i: number) => (
-              <div
-                key={i}
-                className="rounded-xl border border-[#d0e4f7] bg-[#fafcff] px-4 py-3"
-              >
-                <div className="mb-0.5 text-[12px] font-bold uppercase tracking-wider text-[#2f6fd4]">
+              <div key={i} className="rounded-xl border border-[#d0e4f7] bg-[#fafcff] px-4 py-3">
+                <div className="mb-0.5 text-[12px] font-bold tracking-wider text-[#2f6fd4] uppercase">
                   {item.source}
                 </div>
                 <p className="text-[12.5px] leading-[1.6] text-[#3a4f63]">{item.detail}</p>

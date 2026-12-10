@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 
-// Shared hook to lock body scroll when a modal is open
+// Shared hook to lock root/body scroll when a modal is open
 function useBodyScrollLock(open: boolean) {
   useEffect(() => {
     if (!open) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [open]);
 }
@@ -217,11 +221,17 @@ export function AffidavitSupportModal({ open, onClose }: { open: boolean; onClos
           <div className="text-[12px] text-[#6b8097]">
             Check whether you meet income guidelines or need a joint sponsor.
           </div>
-          <a
-            href="/affidavit-support-calculator"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary hover:bg-primary/80 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-white shadow-sm transition"
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              window.dispatchEvent(
+                new CustomEvent("journey-launch-tool", {
+                  detail: { toolKey: "sponsorship_calculator" },
+                })
+              );
+            }}
+            className="bg-primary hover:bg-primary/80 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-white shadow-sm transition"
           >
             Open Sponsorship Calculator
             <svg
@@ -233,11 +243,10 @@ export function AffidavitSupportModal({ open, onClose }: { open: boolean; onClos
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
+              <path d="M5 12h14" />
+              <polyline points="12 5 19 12 12 19" />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -383,4 +392,4 @@ export function MilestonesModal({ open, onClose }: { open: boolean; onClose: () 
       </div>
     </div>
   );
-}   
+}
