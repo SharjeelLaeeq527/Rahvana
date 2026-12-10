@@ -2915,10 +2915,10 @@
             ],
             "launch_cues": [
               "Receipt numbers use 3 letters followed by 10 numbers.",
-              "Save the priority date as soon as it appears on the receipt. For F-4 it decides when your sibling can get a visa.",
+              "Save the priority date as soon as it appears on the receipt. For F-4, it decides when your sibling can get a visa.",
               "Upload and manual entry are both supported.",
-              "Tracking should be treated as monitored status lookup, not a guaranteed USCIS API feed.",
-              "If the priority date is missing or wrong on the notice, contact USCIS to request a corrected notice. For F-4 the priority date sets your place in line."
+              "Tracking should be treated as monitored status lookup rather than a live USCIS feed.",
+              "If the priority date is missing or wrong on the notice, contact USCIS to request a corrected notice. For F-4, the priority date sets your place in line."
             ],
             "cards": [
               {
@@ -3400,7 +3400,7 @@
                 "type": "denied",
                 "label": "Denial, I-130 Petition Denied",
                 "icon": "x-circle",
-                "description": "USCIS has issued a denial of your I-130 petition. Review the denial notice carefully, it explains the reasons and your available options such as appeal or motion.",
+                "description": "USCIS has issued a denial of your I-130 petition. Review the denial notice carefully; it explains the reasons and your available options such as appeal or motion.",
                 "severity": "serious",
                 "cta": "Review denial options"
               },
