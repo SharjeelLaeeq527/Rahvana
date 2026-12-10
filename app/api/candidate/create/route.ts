@@ -49,7 +49,8 @@ const RELATIONS: ReadonlySet<CandidateRelation> = new Set([
   "AdoptiveParent",
   "Child",
   "Spouse",
-  "Sibling",
+  // F-4 siblings only while the F-4 journey is enabled (lib/feature-flags).
+  ...(F4_ENABLED ? (["Sibling"] as const) : []),
   "Other",
 ]);
 

@@ -27,6 +27,9 @@ export const IR5_ENABLED =
 
 export const IR2_ENABLED = true;
 
+/** F-4 (sibling) journey is live; only selling/checkout is gated by F4_SALES_ENABLED below. */
+export const F4_ENABLED = true;
+
 /**
  * F-4 (sibling) journey plans on /pricing and in checkout. The F-4 journey itself is live;
  * only SELLING it is gated, because its prices are still placeholders

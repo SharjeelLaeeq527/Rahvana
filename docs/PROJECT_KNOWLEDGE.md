@@ -231,6 +231,12 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
   inheritance, not tier-gated. _Standalone mode:_ draft key `"standalone"`, no candidate data,
   gated by `plan.canUse("smart_form_filler")`; `api/visa-forms/[formCode]/progress` never falls
   back to the legacy `global` draft for standalone.
+  Journey I-130: the relationship is set from the category and its card is skipped, except F-4,
+  which keeps the card visible because item 1.a ("related through adoption?") is pre-selected
+  from the eligibility quest (`lib/forms/i130JourneyPrefill.ts`, passed by
+  `EmbeddedToolContainer` as `journeyPrefill`; fills empty fields only, the user can change it).
+  Known gap: IR-5 / IR-2 still skip the card, so its "born in wedlock / stepchild / adopted"
+  follow-up is never asked in a journey.
 
 **Journey toolbox (app groups).** `types/app-groups.ts` + `lib/constants/journey-app-groups.ts`
 define `JOURNEY_APP_GROUPS`: **Tools** (221g planner, interview prep, sponsorship calculator,
@@ -659,7 +665,7 @@ Scores case strength grounded in USCIS policy + practitioner patterns, now **sca
 across visa categories via a profile/Strategy pattern** (no longer IR-1-only).
 
 - **Category registry:** `categories/index.ts` — `CASE_STRENGTH_PROFILES = [IR1_PROFILE,
-IR5_PROFILE, IR2_PROFILE]`; `resolveCaseStrengthProfile(journeyType)` matches by BASE category
+IR5_PROFILE, IR2_PROFILE, F4_PROFILE]` (F-4 `detectF4EligibilityRisks` reads its own q1-q4 eligibility quest: quest "stop" answers -> critical, "review" -> warning); `resolveCaseStrengthProfile(journeyType)` matches by BASE category
   (`getBaseVisaCategory`, so `ir5_candidate-2` -> IR-5, `ir2_candidate-1` -> IR-2) and returns **`GENERIC_PROFILE`**
   (`categories/generic.ts`: no step checks, no risks, DOB-only consistency, passports-only
   evidence) for unknown/missing/unregistered categories - **never `IR1_PROFILE`**. `findCaseStrengthProfile` / `hasCaseStrengthProfile`
@@ -903,6 +909,15 @@ There are **two distinct reminder engines** (do not conflate):
 - `lib/notifications/UnifiedReminderEngine.ts` — schedules reminders on step completion
   (`scheduleForStep`) and metadata change (`scheduleForMetadata`), driven by
   `reminderRegistry.ts` (`REMINDER_REGISTRY`, `getRemindersForStep`, `getCeacGroups`, ...).
+  Triggers and suppressions are mostly metadata keys (`submissionDate`, `receiptNum`, `approvalDate`,
+  `nvcCaseNum`, ...) set by the StepViews' `milestoneMetaMap`, so a category whose step keys differ
+  must get the right map (engine StepView: IR-2 and F-4 share one). `suppressWhen` can be
+  `{ type: "any", conditions: [...] }`. The registry has no per-category filter, so a
+  category-only reminder must trigger on a key only that category writes (F-4: the
+  `f4PriorityDateWait` metadata, or completing `step_2_f4_pd_wait`, which starts the INA 203(g)
+  one-year warning). In the engine StepView, `interviewDate` is saved by the step_2_12 tool;
+  the milestone-map fallback is step_3_9 "Attend Visa Interview" (step_3_7 is "Review Document
+  Readiness" in IR-5 / IR-2 / F-4).
 - `lib/reminders/ReminderEngine.ts` — auto-generates in-app reminders (IR-1/CR-1/IR-5)
   derived from case-strength `computeDocumentStage`/`alert-gating` via
   `generateReminders(journeyId)`.
