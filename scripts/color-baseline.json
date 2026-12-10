@@ -117,7 +117,7 @@
   "app/components/journey-spouse": 1860,
   "app/components/journey-spouse/components": 2510,
   "app/components/journey-v3/components": 162,
-  "app/components/layout": 50,
+  "app/components/layout": 51,
   "app/components/pdf-editor": 33,
   "app/components/pdf-editor/pages": 9,
   "app/components/pdf-editor/shapes": 37,
@@ -139,7 +139,7 @@
   "components/policy": 13,
   "components/pricing": 7,
   "components/resources": 82,
-  "components/services": 24,
+  "components/services": 1,
   "components/tools": 272,
   "components/tools/layout": 48,
   "components/ui": 12

@@ -50,8 +50,8 @@ export default function FormWizardPage({ params }: Props) {
     <main className="min-h-screen">
       <Suspense
         fallback={
-          <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
-            <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#0d7377] border-t-transparent" />
+          <div className="min-h-screen flex items-center justify-center bg-surface">
+            <div className="h-8 w-8 animate-spin rounded-full border-3 border-rahvana-primary border-t-transparent" />
           </div>
         }
       >
