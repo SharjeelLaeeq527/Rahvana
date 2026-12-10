@@ -150,10 +150,10 @@ const LocationStep = ({
 
   return (
     <div className="space-y-6">
-      <h2 className="mb-6 text-xl font-bold text-slate-900 sm:text-2xl">
+      <h2 className="mb-6 text-xl font-bold text-strong sm:text-2xl">
         {t("bookAppointment.locationStep.title")}
       </h2>
-      <p className="mb-8 text-slate-600">{t("bookAppointment.locationStep.subtitle")}</p>
+      <p className="mb-8 text-default">{t("bookAppointment.locationStep.subtitle")}</p>
 
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -162,14 +162,14 @@ const LocationStep = ({
             className={`rounded-xl border-2 p-4 text-center transition-all sm:p-6 ${
               formData.location === "karachi"
                 ? "border-teal-600 bg-teal-50"
-                : "border-gray-200 hover:border-teal-400"
+                : "border-line hover:border-teal-400"
             }`}
             onClick={() => onLocationChange("karachi")}
           >
             <h3 className="mb-2 text-lg font-semibold">
               {t("bookAppointment.locationStep.karachi")}
             </h3>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-default">
               {t("bookAppointment.locationStep.wilcareMedical")}
             </p>
           </button>
@@ -179,14 +179,14 @@ const LocationStep = ({
             className={`rounded-xl border-2 p-4 text-center transition-all sm:p-6 ${
               formData.location === "lahore"
                 ? "border-teal-600 bg-teal-50"
-                : "border-gray-200 hover:border-teal-400"
+                : "border-line hover:border-teal-400"
             }`}
             onClick={() => onLocationChange("lahore")}
           >
             <h3 className="mb-2 text-lg font-semibold">
               {t("bookAppointment.locationStep.lahore")}
             </h3>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-default">
               {t("bookAppointment.locationStep.wilcareMedical")}
             </p>
           </button>
@@ -196,22 +196,22 @@ const LocationStep = ({
             className={`rounded-xl border-2 p-4 text-center transition-all sm:p-6 ${
               formData.location === "islamabad"
                 ? "border-teal-600 bg-teal-50"
-                : "border-gray-200 hover:border-teal-400"
+                : "border-line hover:border-teal-400"
             }`}
             onClick={() => onLocationChange("islamabad")}
           >
             <h3 className="mb-2 text-lg font-semibold">
               {t("bookAppointment.locationStep.islamabad")}
             </h3>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-default">
               {t("bookAppointment.locationStep.chooseProviderBelow")}
             </p>
           </button>
         </div>
 
         {formData.location === "islamabad" && (
-          <div className="space-y-4 rounded-lg border border-blue-200 bg-blue-50 p-4 sm:p-6">
-            <h3 className="text-lg font-semibold text-slate-900">
+          <div className="space-y-4 rounded-lg border border-info/30 bg-info-soft p-4 sm:p-6">
+            <h3 className="text-lg font-semibold text-strong">
               {t("bookAppointment.locationStep.selectProviderTitle")}
             </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -219,13 +219,13 @@ const LocationStep = ({
                 type="button"
                 className={`rounded-lg border-2 p-4 text-center transition-all ${
                   formData.islamabadProvider === "amc"
-                    ? "border-blue-600 bg-blue-100"
-                    : "border-gray-300 hover:border-blue-400"
+                    ? "border-blue-600 bg-info-soft"
+                    : "border-line-strong hover:border-blue-400"
                 }`}
                 onClick={() => onProviderChange("amc")}
               >
                 <h4 className="mb-1 font-semibold">{t("bookAppointment.locationStep.amc")}</h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-default">
                   {t("bookAppointment.locationStep.amcDesc")}
                 </p>
               </button>
@@ -234,13 +234,13 @@ const LocationStep = ({
                 type="button"
                 className={`rounded-lg border-2 p-4 text-center transition-all ${
                   formData.islamabadProvider === "iom"
-                    ? "border-blue-600 bg-blue-100"
-                    : "border-gray-300 hover:border-blue-400"
+                    ? "border-blue-600 bg-info-soft"
+                    : "border-line-strong hover:border-blue-400"
                 }`}
                 onClick={() => onProviderChange("iom")}
               >
                 <h4 className="mb-1 font-semibold">{t("bookAppointment.locationStep.iom")}</h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-default">
                   {t("bookAppointment.locationStep.iomDesc")}
                 </p>
               </button>
@@ -249,7 +249,7 @@ const LocationStep = ({
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -297,7 +297,7 @@ const BasicInfoStep = ({
             ? t("bookAppointment.basicInfoStep.amcBadge")
             : t("bookAppointment.basicInfoStep.hiBadge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.basicInfoStep.title")}
         </h2>
       </div>
@@ -520,7 +520,7 @@ const BasicInfoStep = ({
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -554,8 +554,8 @@ const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
   const isFutureDob = Boolean(applicant.dateOfBirth && applicant.dateOfBirth > today);
 
   return (
-    <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:p-6">
-      <h3 className="mb-4 text-lg font-semibold text-slate-900">Applicant {index + 1}</h3>
+    <div className="mb-6 rounded-lg border border-line bg-surface-sunken p-4 sm:p-6">
+      <h3 className="mb-4 text-lg font-semibold text-strong">Applicant {index + 1}</h3>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-2">
@@ -616,7 +616,7 @@ const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
             className={isFutureDob ? "border-red-500 focus-visible:ring-red-500" : ""}
           />
           {isFutureDob && (
-            <p className="text-xs font-medium text-red-500">
+            <p className="text-xs font-medium text-danger">
               {t("bookAppointment.validation.dobFuture") !== "bookAppointment.validation.dobFuture"
                 ? t("bookAppointment.validation.dobFuture")
                 : "Date of birth cannot be in the future"}
@@ -662,15 +662,15 @@ const PersonalInfoStep = ({
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
           {t("bookAppointment.personalInfoStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.personalInfoStep.title")}
         </h2>
       </div>
 
       <div className="space-y-6">
         {/* Primary applicant information */}
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 sm:p-6">
-          <h3 className="mb-4 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg border border-info/30 bg-info-soft p-4 sm:p-6">
+          <h3 className="mb-4 text-lg font-semibold text-strong">
             {t("bookAppointment.personalInfoStep.primaryApplicantTitle")}
           </h3>
 
@@ -730,7 +730,7 @@ const PersonalInfoStep = ({
                 className={isPrimaryDobFuture ? "border-red-500 focus-visible:ring-red-500" : ""}
               />
               {isPrimaryDobFuture && (
-                <p className="text-xs font-medium text-red-500">
+                <p className="text-xs font-medium text-danger">
                   {t("bookAppointment.validation.dobFuture") !==
                   "bookAppointment.validation.dobFuture"
                     ? t("bookAppointment.validation.dobFuture")
@@ -744,7 +744,7 @@ const PersonalInfoStep = ({
         {/* Additional applicants if any */}
         {parseInt(formData.numberOfApplicants) > 1 && (
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-slate-900">
+            <h3 className="mb-4 text-lg font-semibold text-strong">
               {t("bookAppointment.personalInfoStep.additionalApplicantsTitle")}
             </h3>
             {formData.applicants.map((applicant, index) => (
@@ -759,7 +759,7 @@ const PersonalInfoStep = ({
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -800,8 +800,8 @@ const ApplicantPassportInfo = ({
 }: ApplicantPassportInfoProps) => {
   const { t } = useLanguage();
   return (
-    <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:p-6">
-      <h3 className="mb-4 text-lg font-semibold text-slate-900">Applicant {index + 1}</h3>
+    <div className="mb-6 rounded-lg border border-line bg-surface-sunken p-4 sm:p-6">
+      <h3 className="mb-4 text-lg font-semibold text-strong">Applicant {index + 1}</h3>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-2">
@@ -899,15 +899,15 @@ const PassportDetailsStep = ({
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
           {t("bookAppointment.passportDetailsStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.passportDetailsStep.title")}
         </h2>
       </div>
 
       <div className="space-y-6">
         {/* Primary applicant passport details */}
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 sm:p-6">
-          <h3 className="mb-4 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg border border-info/30 bg-info-soft p-4 sm:p-6">
+          <h3 className="mb-4 text-lg font-semibold text-strong">
             {t("bookAppointment.passportDetailsStep.primaryApplicantTitle")}
           </h3>
 
@@ -985,7 +985,7 @@ const PassportDetailsStep = ({
         {/* Additional applicants if any */}
         {parseInt(formData.numberOfApplicants) > 1 && (
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-slate-900">
+            <h3 className="mb-4 text-lg font-semibold text-strong">
               {t("bookAppointment.passportDetailsStep.additionalApplicantsTitle")}
             </h3>
             {formData.applicants.map((applicant, index) => (
@@ -1001,7 +1001,7 @@ const PassportDetailsStep = ({
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -1039,7 +1039,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
           {t("bookAppointment.documentsStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.documentsStep.title")}
         </h2>
       </div>
@@ -1048,12 +1048,12 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="surname">{t("bookAppointment.documentsStep.surname")}</label>
-            <Input value={formData.surname} disabled className="bg-gray-50" />
+            <Input value={formData.surname} disabled className="bg-surface-sunken" />
           </div>
 
           <div className="space-y-2">
             <label htmlFor="givenName">{t("bookAppointment.documentsStep.givenName")}</label>
-            <Input value={formData.givenName} disabled className="bg-gray-50" />
+            <Input value={formData.givenName} disabled className="bg-surface-sunken" />
           </div>
         </div>
 
@@ -1064,7 +1064,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
           />
           <label
             htmlFor="scannedPassport"
-            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-slate-500 transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
+            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface-sunken text-subtle transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
           >
             <svg className="mb-2 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -1087,7 +1087,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
             className="hidden"
           />
           {formData.scannedPassport && (
-            <p className="flex items-center gap-2 text-sm text-green-600">
+            <p className="flex items-center gap-2 text-sm text-success">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -1099,7 +1099,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
               {formData.scannedPassport.name}
             </p>
           )}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-subtle">
             {t("bookAppointment.documentsStep.uploadScannedDesc")}
           </p>
         </div>
@@ -1108,7 +1108,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
           <Label>{t("bookAppointment.documentsStep.k1Letter")}</Label>
           <label
             htmlFor="kOneLetter"
-            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-slate-500 transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
+            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface-sunken text-subtle transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
           >
             <svg className="mb-2 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -1131,7 +1131,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
             className="hidden"
           />
           {formData.kOneLetter && (
-            <p className="flex items-center gap-2 text-sm text-green-600">
+            <p className="flex items-center gap-2 text-sm text-success">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -1143,7 +1143,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
               {formData.kOneLetter.name}
             </p>
           )}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-subtle">
             {t("bookAppointment.documentsStep.uploadK1Desc")}
           </p>
         </div>
@@ -1152,7 +1152,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
           <Label>{t("bookAppointment.documentsStep.appointmentLetter")}</Label>
           <label
             htmlFor="appointmentConfirmationLetter"
-            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-slate-500 transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
+            className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line-strong bg-surface-sunken text-subtle transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
           >
             <svg className="mb-2 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -1175,7 +1175,7 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
             className="hidden"
           />
           {formData.appointmentConfirmationLetter && (
-            <p className="flex items-center gap-2 text-sm text-green-600">
+            <p className="flex items-center gap-2 text-sm text-success">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -1187,13 +1187,13 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
               {formData.appointmentConfirmationLetter.name}
             </p>
           )}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-subtle">
             {t("bookAppointment.documentsStep.uploadAppointmentDesc")}
           </p>
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -1241,12 +1241,12 @@ const ScheduleStep = ({
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
           {t("bookAppointment.scheduleStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.scheduleStep.title")}
         </h2>
       </div>
 
-      <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
+      <div className="mb-6 rounded-lg border border-info/30 bg-info-soft p-4">
         <p className="text-lg font-semibold">
           {formData.surname}, {formData.givenName}
         </p>
@@ -1301,7 +1301,7 @@ const ScheduleStep = ({
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -1359,14 +1359,14 @@ const ReviewStep = ({
           <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
             {t("bookAppointment.reviewStep.badge")}
           </div>
-          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+          <h2 className="text-xl font-bold text-strong sm:text-2xl">
             {t("bookAppointment.reviewStep.title")}
           </h2>
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+          <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
               <svg
                 className="h-5 w-5 text-teal-600"
                 fill="none"
@@ -1390,7 +1390,7 @@ const ReviewStep = ({
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.selectedCentre")}
                 </p>
                 <p className="font-medium capitalize">
@@ -1403,8 +1403,8 @@ const ReviewStep = ({
             </div>
           </div>
 
-          <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+          <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
               <svg
                 className="h-5 w-5 text-teal-600"
                 fill="none"
@@ -1422,17 +1422,17 @@ const ReviewStep = ({
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.fullName")}</p>
+                <p className="text-sm text-default">{t("bookAppointment.reviewStep.fullName")}</p>
                 <p className="font-medium">{formData.fullName}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.passportNumber")}
                 </p>
                 <p className="font-medium">{formData.passportNumber}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.dateOfBirth")}
                 </p>
                 <p className="font-medium">
@@ -1442,27 +1442,27 @@ const ReviewStep = ({
                 </p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.visaType")}</p>
+                <p className="text-sm text-default">{t("bookAppointment.reviewStep.visaType")}</p>
                 <p className="font-medium">{formData.visaType}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.contactNumber")}
                 </p>
                 <p className="font-medium">{formatPhoneNumber(formData.contactNumber)}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.email")}</p>
+                <p className="text-sm text-default">{t("bookAppointment.reviewStep.email")}</p>
                 <p className="font-medium">{formData.email}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.preferredLocation")}
                 </p>
                 <p className="font-medium capitalize">{formData.preferredLocation}</p>
               </div>
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.destinationCountry")}
                 </p>
                 <p className="font-medium">{formData.destinationCountry}</p>
@@ -1471,7 +1471,7 @@ const ReviewStep = ({
           </div>
 
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
               {error}
             </div>
           )}
@@ -1505,14 +1505,14 @@ const ReviewStep = ({
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">
           {t("bookAppointment.reviewStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">
           {t("bookAppointment.reviewStep.title")}
         </h2>
       </div>
 
       <div className="space-y-6">
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1536,7 +1536,7 @@ const ReviewStep = ({
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-default">
                 {t("bookAppointment.reviewStep.selectedCentre")}
               </p>
               <p className="font-medium capitalize">
@@ -1551,8 +1551,8 @@ const ReviewStep = ({
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1570,18 +1570,18 @@ const ReviewStep = ({
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-default">
                 {t("bookAppointment.reviewStep.primaryContact")}
               </p>
               <p className="font-medium">{formatPhoneNumber(formData.primaryContact)}</p>
             </div>
             <div>
-              <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.email")}</p>
+              <p className="text-sm text-default">{t("bookAppointment.reviewStep.email")}</p>
               <p className="font-medium">{formData.email}</p>
             </div>
             {formData.interviewDate && (
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.interviewDate")}
                 </p>
                 <p className="font-medium">{formatDate(formData.interviewDate)}</p>
@@ -1589,7 +1589,7 @@ const ReviewStep = ({
             )}
             {formData.visaCategory && (
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.visaCategory")}
                 </p>
                 <p className="font-medium">{formData.visaCategory}</p>
@@ -1597,7 +1597,7 @@ const ReviewStep = ({
             )}
             {formData.appointmentType && (
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.appointmentType")}
                 </p>
                 <p className="font-medium">{formData.appointmentType}</p>
@@ -1605,7 +1605,7 @@ const ReviewStep = ({
             )}
             {formData.visaType && (
               <div>
-                <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.visaType")}</p>
+                <p className="text-sm text-default">{t("bookAppointment.reviewStep.visaType")}</p>
                 <p className="font-medium">{formData.visaType}</p>
               </div>
             )}
@@ -1613,25 +1613,25 @@ const ReviewStep = ({
             {isIOM && (
               <>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.fullName")}
                   </p>
                   <p className="font-medium">{formData.fullName}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.contactNumber")}
                   </p>
                   <p className="font-medium">{formatPhoneNumber(formData.contactNumber)}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.preferredLocation")}
                   </p>
                   <p className="font-medium">{formData.preferredLocation}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.destinationCountry")}
                   </p>
                   <p className="font-medium">{formData.destinationCountry}</p>
@@ -1641,8 +1641,8 @@ const ReviewStep = ({
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1660,29 +1660,29 @@ const ReviewStep = ({
           </h3>
           <div className="space-y-6">
             {/* Primary applicant */}
-            <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-              <h4 className="mb-3 font-semibold text-slate-900">
+            <div className="rounded-lg border border-info/30 bg-info-soft p-4">
+              <h4 className="mb-3 font-semibold text-strong">
                 {t("bookAppointment.reviewStep.primaryApplicant")}
               </h4>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.surname")}
                   </p>
                   <p className="font-medium">{formData.surname}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.givenName")}
                   </p>
                   <p className="font-medium">{formData.givenName}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.gender")}</p>
+                  <p className="text-sm text-default">{t("bookAppointment.reviewStep.gender")}</p>
                   <p className="font-medium">{formData.gender}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.dateOfBirth")}
                   </p>
                   <p className="font-medium">
@@ -1697,36 +1697,36 @@ const ReviewStep = ({
             {/* Additional applicants if any */}
             {parseInt(formData.numberOfApplicants) > 1 && formData.applicants.length > 0 && (
               <div>
-                <h4 className="mb-3 font-semibold text-slate-900">
+                <h4 className="mb-3 font-semibold text-strong">
                   {t("bookAppointment.reviewStep.additionalApplicants")}
                 </h4>
                 {formData.applicants.map((applicant, index) => (
                   <div
                     key={applicant.id}
-                    className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4"
+                    className="mb-4 rounded-lg border border-line bg-surface-sunken p-4"
                   >
-                    <h5 className="mb-2 font-semibold text-slate-900">Applicant {index + 1}</h5>
+                    <h5 className="mb-2 font-semibold text-strong">Applicant {index + 1}</h5>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.surname")}
                         </p>
                         <p className="font-medium">{applicant.surname}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.givenName")}
                         </p>
                         <p className="font-medium">{applicant.givenName}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.gender")}
                         </p>
                         <p className="font-medium">{applicant.gender}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.dob")}
                         </p>
                         <p className="font-medium">
@@ -1743,8 +1743,8 @@ const ReviewStep = ({
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1762,19 +1762,19 @@ const ReviewStep = ({
           </h3>
           <div className="space-y-6">
             {/* Primary applicant */}
-            <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-              <h4 className="mb-3 font-semibold text-slate-900">
+            <div className="rounded-lg border border-info/30 bg-info-soft p-4">
+              <h4 className="mb-3 font-semibold text-strong">
                 {t("bookAppointment.reviewStep.primaryApplicant")}
               </h4>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.passportNumber")}
                   </p>
                   <p className="font-medium">{formData.passportNumber}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.issueDate")}
                   </p>
                   <p className="font-medium">
@@ -1784,7 +1784,7 @@ const ReviewStep = ({
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-default">
                     {t("bookAppointment.reviewStep.expiryDate")}
                   </p>
                   <p className="font-medium">
@@ -1795,7 +1795,7 @@ const ReviewStep = ({
                 </div>
                 {formData.caseNumber && (
                   <div>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-sm text-default">
                       {t("bookAppointment.reviewStep.caseNumber")}
                     </p>
                     <p className="font-medium">{formData.caseNumber}</p>
@@ -1803,7 +1803,7 @@ const ReviewStep = ({
                 )}
                 {isAMC && formData.caseRef && (
                   <div>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-sm text-default">
                       {t("bookAppointment.reviewStep.caseRef")}
                     </p>
                     <p className="font-medium">{formData.caseRef}</p>
@@ -1815,24 +1815,24 @@ const ReviewStep = ({
             {/* Additional applicants if any */}
             {parseInt(formData.numberOfApplicants) > 1 && formData.applicants.length > 0 && (
               <div>
-                <h4 className="mb-3 font-semibold text-slate-900">
+                <h4 className="mb-3 font-semibold text-strong">
                   {t("bookAppointment.reviewStep.additionalApplicants")}
                 </h4>
                 {formData.applicants.map((applicant, index) => (
                   <div
                     key={applicant.id}
-                    className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-4"
+                    className="mb-4 rounded-lg border border-line bg-surface-sunken p-4"
                   >
-                    <h5 className="mb-2 font-semibold text-slate-900">Applicant {index + 1}</h5>
+                    <h5 className="mb-2 font-semibold text-strong">Applicant {index + 1}</h5>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.passportNumber")}
                         </p>
                         <p className="font-medium">{applicant.passportNumber}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.issueDate")}
                         </p>
                         <p className="font-medium">
@@ -1842,7 +1842,7 @@ const ReviewStep = ({
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.expiryDate")}
                         </p>
                         <p className="font-medium">
@@ -1852,14 +1852,14 @@ const ReviewStep = ({
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-default">
                           {t("bookAppointment.reviewStep.caseNumber")}
                         </p>
                         <p className="font-medium">{applicant.caseNumber}</p>
                       </div>
                       {isAMC && (
                         <div>
-                          <p className="text-sm text-slate-600">
+                          <p className="text-sm text-default">
                             {t("bookAppointment.reviewStep.caseRef")}
                           </p>
                           <p className="font-medium">{applicant.caseRef}</p>
@@ -1873,8 +1873,8 @@ const ReviewStep = ({
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1891,31 +1891,31 @@ const ReviewStep = ({
             {t("bookAppointment.reviewStep.uploadedDocsSection")}
           </h3>
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded border bg-white p-3">
-              <span className="text-sm text-slate-600">
+            <div className="flex items-center justify-between rounded border bg-surface-raised p-3">
+              <span className="text-sm text-default">
                 {t("bookAppointment.reviewStep.scannedPassport")}
               </span>
-              <span className="text-sm font-medium text-green-600">
+              <span className="text-sm font-medium text-success">
                 {formData.scannedPassport
                   ? formData.scannedPassport.name
                   : t("bookAppointment.reviewStep.notUploaded")}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded border bg-white p-3">
-              <span className="text-sm text-slate-600">
+            <div className="flex items-center justify-between rounded border bg-surface-raised p-3">
+              <span className="text-sm text-default">
                 {t("bookAppointment.reviewStep.k1Letter")}
               </span>
-              <span className="text-sm font-medium text-green-600">
+              <span className="text-sm font-medium text-success">
                 {formData.kOneLetter
                   ? formData.kOneLetter.name
                   : t("bookAppointment.reviewStep.notUploaded")}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded border bg-white p-3">
-              <span className="text-sm text-slate-600">
+            <div className="flex items-center justify-between rounded border bg-surface-raised p-3">
+              <span className="text-sm text-default">
                 {t("bookAppointment.reviewStep.appointmentConfirmation")}
               </span>
-              <span className="text-sm font-medium text-green-600">
+              <span className="text-sm font-medium text-success">
                 {formData.appointmentConfirmationLetter
                   ? formData.appointmentConfirmationLetter.name
                   : t("bookAppointment.reviewStep.notUploaded")}
@@ -1924,8 +1924,8 @@ const ReviewStep = ({
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-4 sm:p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900">
+        <div className="rounded-lg bg-surface-sunken p-4 sm:p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-strong">
             <svg
               className="h-5 w-5 text-teal-600"
               fill="none"
@@ -1944,14 +1944,14 @@ const ReviewStep = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {formData.estimatedCharges && (
               <div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-default">
                   {t("bookAppointment.reviewStep.estimatedCharges")}
                 </p>
                 <p className="font-medium">{formData.estimatedCharges}</p>
               </div>
             )}
             <div>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-default">
                 {t("bookAppointment.reviewStep.preferredDate")}
               </p>
               <p className="font-medium">
@@ -1961,7 +1961,7 @@ const ReviewStep = ({
               </p>
             </div>
             <div className="col-span-2">
-              <p className="text-sm text-slate-600">{t("bookAppointment.reviewStep.timeSlot")}</p>
+              <p className="text-sm text-default">{t("bookAppointment.reviewStep.timeSlot")}</p>
               <p className="font-medium">
                 {formData.preferredTime || t("bookAppointment.reviewStep.notSpecified")}
               </p>
@@ -1970,7 +1970,7 @@ const ReviewStep = ({
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -2032,59 +2032,59 @@ const CheckoutStep = ({
     <div className="space-y-6">
       <div className="mb-6 flex items-center gap-2">
         <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">Checkout</div>
-        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">Payment &amp; Confirmation</h2>
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">Payment &amp; Confirmation</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
         {/* Left column: Booking summary */}
         <div className="space-y-4 md:col-span-3">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <h4 className="text-xs font-bold tracking-tight text-slate-400 uppercase">
+          <div className="rounded-2xl border border-line bg-surface-sunken p-5">
+            <h4 className="text-xs font-bold tracking-tight text-faint uppercase">
               Booking Summary
             </h4>
             <div className="mt-3 space-y-2">
               {isAMC && (
-                <p className="text-sm font-semibold text-slate-800">
+                <p className="text-sm font-semibold text-strong">
                   {formData.surname}, {formData.givenName}
                 </p>
               )}
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-subtle">
                 Center:{" "}
-                <span className="font-medium text-slate-700 capitalize">{formData.location}</span>
+                <span className="font-medium text-default capitalize">{formData.location}</span>
                 {formData.location === "islamabad" && formData.islamabadProvider && (
                   <>
                     {" "}
                     -{" "}
-                    <span className="font-medium text-slate-700 uppercase">
+                    <span className="font-medium text-default uppercase">
                       {formData.islamabadProvider}
                     </span>
                   </>
                 )}
               </p>
               {formData.preferredAppointmentDate && (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-subtle">
                   Preferred Date:{" "}
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-default">
                     {formatDate(formData.preferredAppointmentDate)}
                   </span>
                 </p>
               )}
               {formData.preferredTime && (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-subtle">
                   Preferred Time:{" "}
-                  <span className="font-medium text-slate-700">{formData.preferredTime}</span>
+                  <span className="font-medium text-default">{formData.preferredTime}</span>
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-2xl border border-slate-200/60 bg-slate-50 p-5">
+          <div className="flex items-start gap-3 rounded-2xl border border-line/60 bg-surface-sunken p-5">
             <CreditCard className="mt-0.5 h-5 w-5 flex-shrink-0 text-teal-600" />
             <div>
-              <h5 className="text-xs font-bold tracking-wide text-slate-900 uppercase">
+              <h5 className="text-xs font-bold tracking-wide text-strong uppercase">
                 Secure Transaction
               </h5>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              <p className="mt-1 text-xs leading-relaxed text-subtle">
                 Standalone bookings are paid with your Rahvana Wallet credits ($1 = 1 credit). If
                 your balance is short, you can top up instantly via Stripe.
               </p>
@@ -2094,46 +2094,46 @@ const CheckoutStep = ({
 
         {/* Right column: Cart breakdown */}
         <div className="md:col-span-2">
-          <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/55 p-6">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface-sunken/55 p-6">
             <div>
-              <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-slate-900 uppercase">
+              <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-strong uppercase">
                 <ShoppingBag className="h-4 w-4 text-teal-600" />
                 Price Breakdown
               </h4>
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-slate-600">1x Medical Exam Booking</span>
-                  <span className="font-bold text-slate-800">5 Credits ($5.00)</span>
+                  <span className="font-medium text-default">1x Medical Exam Booking</span>
+                  <span className="font-bold text-strong">5 Credits ($5.00)</span>
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-slate-600">Wallet Balance</span>
-                  <span className="font-bold text-slate-800">
+                  <span className="font-medium text-default">Wallet Balance</span>
+                  <span className="font-bold text-strong">
                     {walletLoading ? "..." : `${walletBalance ?? 0} Credits`}
                   </span>
                 </div>
                 {hasWalletCredits && (
-                  <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                  <div className="flex items-center justify-between text-sm text-brand-text">
                     <span className="font-medium">Balance After Booking</span>
                     <span className="font-bold">{(walletBalance ?? 5) - costCredits} Credits</span>
                   </div>
                 )}
 
-                <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
-                  <span className="text-base font-bold text-slate-900">Total Due</span>
-                  <span className="text-xl font-black text-slate-900">5 Credits ($5.00)</span>
+                <div className="mt-2 flex items-center justify-between border-t border-line pt-4">
+                  <span className="text-base font-bold text-strong">Total Due</span>
+                  <span className="text-xl font-black text-strong">5 Credits ($5.00)</span>
                 </div>
               </div>
             </div>
 
             {error && (
-              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div className="mt-4 rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
                 {error}
               </div>
             )}
 
-            <div className="mt-6 flex flex-col-reverse justify-between border-t border-slate-200 pt-6">
+            <div className="mt-6 flex flex-col-reverse justify-between border-t border-line pt-6">
               <Button
                 onClick={onBack}
                 variant="outline"
@@ -2168,9 +2168,9 @@ const SuccessStep = ({ onReset }: SuccessStepProps) => {
   const { t } = useLanguage();
   return (
     <div className="py-12 text-center">
-      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-soft">
         <svg
-          className="h-10 w-10 text-green-600"
+          className="h-10 w-10 text-success"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -2183,10 +2183,10 @@ const SuccessStep = ({ onReset }: SuccessStepProps) => {
           ></path>
         </svg>
       </div>
-      <h2 className="mb-4 text-xl font-bold text-slate-900 sm:text-2xl">
+      <h2 className="mb-4 text-xl font-bold text-strong sm:text-2xl">
         {t("bookAppointment.successStep.title")}
       </h2>
-      <p className="mb-8 text-slate-600">{t("bookAppointment.successStep.desc")}</p>
+      <p className="mb-8 text-default">{t("bookAppointment.successStep.desc")}</p>
       <div className="flex justify-center gap-4">
         <Button onClick={onReset} className="bg-teal-600 text-white hover:bg-teal-700">
           {t("bookAppointment.successStep.bookAnotherBtn")}
@@ -3138,7 +3138,7 @@ export default function MedicalAppointmentTool({
   const medStepIndex = showIntro ? -1 : isIOM ? (iomStepIndex[step] ?? 0) : step - 1;
   if (showRequests && !isJourney) {
     return (
-      <div className="mt-[55px] bg-white">
+      <div className="mt-[55px] bg-surface-raised">
         <StandaloneRequestsView service="medical" onBack={() => setShowRequests(false)} />
       </div>
     );
@@ -3150,22 +3150,22 @@ export default function MedicalAppointmentTool({
         isJourney
           ? embedded
             ? "w-full font-sans"
-            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-white font-sans duration-[0.28s] ease-in-out"
-          : "mt-[55px] bg-white"
+            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-surface-raised font-sans duration-[0.28s] ease-in-out"
+          : "mt-[55px] bg-surface-raised"
       }
     >
       {isJourney && !embedded && (
-        <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
+        <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-line bg-surface-raised px-4 sm:gap-4 sm:px-6">
           <button
             onClick={onClose}
             aria-label="Close"
-            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
+            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-surface-sunken text-default transition-all outline-none focus:ring-2"
           >
             <X size={16} strokeWidth={2} />
           </button>
           <div className="flex-1" />
           {!showIntro && (
-            <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+            <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-subtle">
               Step {medCurrentStep} of {medTotalSteps}
             </div>
           )}
@@ -3231,7 +3231,7 @@ export default function MedicalAppointmentTool({
               </div>
             )}
             {statusLoading ? (
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+              <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-raised px-4 py-3.5">
                 <svg
                   className="h-4 w-4 animate-spin text-teal-600"
                   viewBox="0 0 24 24"
@@ -3252,14 +3252,14 @@ export default function MedicalAppointmentTool({
                     d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
                   />
                 </svg>
-                <span className="text-sm text-slate-600">
+                <span className="text-sm text-default">
                   Checking your existing appointments...
                 </span>
               </div>
             ) : locked ? (
-              <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3.5">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-warning"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -3271,7 +3271,7 @@ export default function MedicalAppointmentTool({
                   <rect x="3" y="11" width="18" height="11" rx="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <div className="text-sm leading-relaxed text-amber-900">
+                <div className="text-sm leading-relaxed text-warning">
                   {lockHint ||
                     "You already have an active medical appointment. You can book another once its appointment date passes."}
                 </div>

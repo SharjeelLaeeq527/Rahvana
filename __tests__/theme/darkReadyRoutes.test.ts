@@ -53,6 +53,10 @@ describe("isDarkReadyRoute", () => {
       "/pdf-processing",
       "/visa-forms",
       "/affidavit-support-calculator",
+      "/book-consultation",
+      "/book-appointment",
+      "/police-verification",
+      "/document-translation",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
@@ -63,6 +67,8 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/visa-forms")).toBe(true);
     expect(isDarkReadyRoute("/visa-forms/i-130/wizard")).toBe(true);
     expect(isDarkReadyRoute("/affidavit-support-calculator/guide")).toBe(true);
+    expect(isDarkReadyRoute("/document-translation/request/abc")).toBe(true);
+    expect(isDarkReadyRoute("/police-verification/apply")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
   });
 });

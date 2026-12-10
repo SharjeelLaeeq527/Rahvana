@@ -27,6 +27,11 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/pdf-processing",
   "/visa-forms",
   "/affidavit-support-calculator",
+  // Phase 6: services
+  "/book-consultation",
+  "/book-appointment",
+  "/police-verification",
+  "/document-translation",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */

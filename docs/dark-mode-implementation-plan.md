@@ -187,6 +187,7 @@ Progress:
 - [x] `MultiStepForm` (form wizard, `app/components/forms/auto-visaform-filling/*`) and the shared
   `MobileBottomSheet`: `/visa-forms` is now a prefix entry (library + wizard).
 - [x] `/affidavit-support-calculator/guide`: the entry is now a prefix (calculator + guide).
+- [x] Services (all four): shared `service-skin.css` (the `.svk` neutrals are variables, `.dark .svk` flips them; the left pane keeps its deep service colour, accents get dark tints), Consultation (`/book-consultation`), Medical (`/book-appointment`), PCC (`/police-verification`, the letter previews stay light via `theme-light`) and Document Translation (`/document-translation`, all sub-pages). `JourneyServiceModule` keeps its navy decision card dark in both themes.
 - Owned by another developer: Snap & Sign, CSPA, Case Status.
 
 Tools on this pass use `light-dark()` in a few inline styles (Interview Prep category cards,
