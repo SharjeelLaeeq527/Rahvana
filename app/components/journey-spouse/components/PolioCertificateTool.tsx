@@ -46,19 +46,23 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
         {data.chips.map((chip: any, i: number) => (
           <span
             key={i}
-            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "med" ? "bg-teal-50 text-teal-700 border-teal-200" : "bg-amber-50 text-amber-700 border-amber-100"}`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${
+              chip.type === "med"
+                ? "bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30"
+                : "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30"
+            }`}
           >
             {chip.label}
           </span>
         ))}
       </div>
 
-      <div className="relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl p-8 mb-4">
+      <div className="relative bg-[rgb(14,30,56)] rounded-2xl border border-zinc-50/10 shadow-2xl p-8 mb-4">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-teal-500 via-amber-400 to-transparent opacity-75" />
-        <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
+        <div className="text-[10px] font-black tracking-widest uppercase text-zinc-50/30 mb-1">
           {data.launchModule.eyebrow}
         </div>
-        <div className="text-xl text-white/95 font-bold mb-6">{data.launchModule.heading}</div>
+        <div className="text-xl text-zinc-50/95 font-bold mb-6">{data.launchModule.heading}</div>
         <button
           onClick={() => {
             if (guard && !guard()) return;
@@ -74,13 +78,13 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
         </button>
       </div>
 
-      <div className="bg-white border-[1.5px] border-slate-200 p-6 rounded-2xl shadow-sm">
-        <div className="text-sm font-bold mb-4">{data.completionCard.title}</div>
+      <div className="bg-card border-[1.5px] border-border p-6 rounded-2xl shadow-sm">
+        <div className="text-sm font-bold text-foreground mb-4">{data.completionCard.title}</div>
         <div className="flex flex-col gap-3">
           {data.completionCard.items.map((item: string, i: number) => (
             <label
               key={i}
-              className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${polioChecks[i] ? "bg-primary/10 border-primary/50" : "hover:bg-slate-50 border-transparent"}`}
+              className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${polioChecks[i] ? "bg-primary/10 border-primary/50" : "hover:bg-muted/60 border-transparent"}`}
             >
               <input
                 type="checkbox"
@@ -95,7 +99,7 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
                 className="mt-1 accent-primary"
               />
               <span
-                className={`text-xs leading-tight ${polioChecks[i] ? "text-primary font-bold" : "text-slate-600"}`}
+                className={`text-xs leading-tight ${polioChecks[i] ? "text-primary font-bold" : "text-muted-foreground"}`}
               >
                 {item}
               </span>
@@ -105,15 +109,15 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
       </div>
 
       {isPolioGuideOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border flex items-center gap-4">
             <button
               onClick={() => setIsPolioGuideOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -121,7 +125,7 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {polioGuideStep + 1} / {data.guideSteps.length}
             </div>
           </div>
@@ -130,10 +134,10 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {polioGuideStep + 1}, {data.guideSteps[polioGuideStep].label}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 {data.guideSteps[polioGuideStep].heading}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">
                 {data.guideSteps[polioGuideStep].instruction}
               </p>
 
@@ -141,7 +145,7 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
                 {polioGuideStep > 0 && (
                   <button
                     onClick={() => setPolioGuideStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground/80 hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
