@@ -16,6 +16,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/complete-profile",
   "/settings",
   "/profile",
+  "/visa-category/ir1-journey"
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */

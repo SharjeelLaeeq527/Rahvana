@@ -26,28 +26,25 @@ interface StepHealthInlineProps extends StepCheckContext {
 
 const LEVEL_STYLE = {
   critical: {
-    bg: "#fef2f2",
-    border: "#fecaca",
-    title: "#991b1b",
-    hint: "#7f1d1d",
+    containerClass: "border-destructive/30 bg-destructive/10",
+    titleClass: "text-destructive",
+    hintClass: "text-destructive/90",
     Icon: CircleAlert,
-    iconColor: "#dc2626",
+    iconClass: "text-destructive",
   },
   warning: {
-    bg: "#fffbeb",
-    border: "#fde68a",
-    title: "#92400e",
-    hint: "#78350f",
+    containerClass: "border-amber-500/30 bg-amber-500/10",
+    titleClass: "text-amber-800 dark:text-amber-300",
+    hintClass: "text-amber-900/90 dark:text-amber-200/90",
     Icon: AlertTriangle,
-    iconColor: "#d97706",
+    iconClass: "text-amber-600 dark:text-amber-400",
   },
   info: {
-    bg: "#eff6ff",
-    border: "#bfdbfe",
-    title: "#1e40af",
-    hint: "#1e3a8a",
+    containerClass: "border-primary/30 bg-primary/10",
+    titleClass: "text-primary",
+    hintClass: "text-primary/90",
     Icon: Info,
-    iconColor: "#3b82f6",
+    iconClass: "text-primary",
   },
 } as const;
 
@@ -69,21 +66,18 @@ export function StepHealthInline({
         return (
           <div
             key={i}
-            className={`rounded-xl border flex items-start gap-2.5 ${compact ? "px-3 py-2.5" : "px-3.5 py-3"}`}
-            style={{ background: s.bg, borderColor: s.border }}
+            className={`rounded-xl border flex items-start gap-2.5 ${s.containerClass} ${compact ? "px-3 py-2.5" : "px-3.5 py-3"}`}
           >
-            <s.Icon size={compact ? 13 : 15} color={s.iconColor} className="shrink-0 mt-0.5" />
+            <s.Icon size={compact ? 13 : 15} className={`shrink-0 mt-0.5 ${s.iconClass}`} />
             <div className="flex-1 min-w-0">
               <div
-                className={`font-semibold leading-snug ${compact ? "text-[11.5px]" : "text-[12.5px]"}`}
-                style={{ color: s.title }}
+                className={`font-semibold leading-snug ${s.titleClass} ${compact ? "text-[11.5px]" : "text-[12.5px]"}`}
               >
                 {r.title}
               </div>
               {r.hint && (
                 <div
-                  className={`leading-relaxed mt-0.5 ${compact ? "text-[10.5px]" : "text-[11.5px]"}`}
-                  style={{ color: s.hint, opacity: 0.9 }}
+                  className={`leading-relaxed mt-0.5 ${s.hintClass} ${compact ? "text-[10.5px]" : "text-[11.5px]"}`}
                 >
                   {r.hint}
                 </div>

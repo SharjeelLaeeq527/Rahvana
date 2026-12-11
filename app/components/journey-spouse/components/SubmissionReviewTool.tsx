@@ -71,11 +71,11 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
               <div className="w-[44px] h-[44px] rounded-[10px] bg-[var(--rv-ch2)] border border-[var(--rv-ch2)]/50 flex items-center justify-center shrink-0">
                 <ExternalLink size={21} className="text-white" />
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#9C8E9C]">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
                 {tool.launch_module.eyebrow}
               </div>
             </div>
-            <div className="w-full text-[clamp(18px,2.6vw,22px)] text-[#F4E6F3] leading-[1.25]">
+            <div className="w-full text-[clamp(18px,2.6vw,22px)] text-[var(--rv-ch2-text)] leading-[1.25]">
               {tool.launch_module.heading}
             </div>
           </div>
@@ -108,8 +108,8 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
       {/* Checklist and Pitfalls Side-by-Side */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px] mb-[18px]">
         {/* Final Review Checklist */}
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px_22px]">
-          <div className="text-[13px] font-bold tracking-wide uppercase text-[#6b8097] mb-[14px] flex items-center gap-[8px]">
+        <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px_22px]">
+          <div className="text-[13px] font-bold tracking-wide uppercase text-muted-foreground mb-[14px] flex items-center gap-[8px]">
             <span className="w-[8px] h-[8px] rounded-full bg-primary" />
             Final Review Checklist
           </div>
@@ -128,21 +128,21 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
                 className={`flex items-start gap-[10px] p-[9px_12px] rounded-[10px] cursor-pointer transition-all border-[1.5px] ${
                   submissionChecklistStatus[i]
                     ? "bg-primary/10 border-primary/40"
-                    : "border-transparent hover:bg-[#eef3fa]"
+                    : "border-transparent hover:bg-muted/60"
                 }`}
               >
                 <div
                   className={`w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex items-center justify-center shrink-0 mt-[1px] ${
                     submissionChecklistStatus[i]
                       ? "bg-primary border-primary"
-                      : "bg-white border-[#d0e4f7]"
+                      : "bg-card border-border"
                   }`}
                 >
-                  {submissionChecklistStatus[i] && <Check size={10} className="text-white" />}
+                  {submissionChecklistStatus[i] && <Check size={10} className="text-primary-foreground" />}
                 </div>
                 <span
                   className={`text-[13px] leading-[1.45] ${
-                    submissionChecklistStatus[i] ? "text-primary" : "text-[#3a4f63]"
+                    submissionChecklistStatus[i] ? "text-primary" : "text-foreground/80"
                   }`}
                 >
                   {item}
@@ -153,9 +153,9 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
         </div>
 
         {/* Common Pitfalls to Avoid */}
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px_22px]">
-          <div className="text-[13px] font-bold tracking-wide uppercase text-[#6b8097] mb-[14px] flex items-center gap-[8px]">
-            <span className="w-[8px] h-[8px] rounded-full bg-[#b91c1c]" />
+        <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px_22px]">
+          <div className="text-[13px] font-bold tracking-wide uppercase text-muted-foreground mb-[14px] flex items-center gap-[8px]">
+            <span className="w-[8px] h-[8px] rounded-full bg-destructive" />
             Common Pitfalls to Avoid
           </div>
           <div className="flex flex-col gap-[8px]">
@@ -169,12 +169,12 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
             ].map((pitfall, i) => (
               <div
                 key={i}
-                className="flex items-start gap-[10px] p-[9px_12px] rounded-[10px] border-[1.5px] border-[#fecaca] bg-[#fef2f2]"
+                className="flex items-start gap-[10px] p-[9px_12px] rounded-[10px] border-[1.5px] border-destructive/30 bg-destructive/10"
               >
                 <span className="text-[14px] shrink-0 mt-[1px]">
                   <AlertTriangle className="h-4 w-4 text-amber-500" />
                 </span>
-                <span className="text-[13px] leading-[1.45] text-[#3a4f63]">{pitfall}</span>
+                <span className="text-[13px] leading-[1.45] text-foreground/80">{pitfall}</span>
               </div>
             ))}
           </div>
@@ -182,9 +182,9 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
       </div>
 
       {/* Corrections Warning Note */}
-      <div className="flex items-start gap-[10px] bg-[#fff8ed] border border-[#f5d78e] rounded-[12px] p-[13px_15px] mb-[18px]">
-        <AlertTriangle size={15} className="text-[#a06000] shrink-0 mt-[1px]" />
-        <p className="text-[12px] text-[#7a5200] leading-[1.65]">
+      <div className="flex items-start gap-[10px] bg-amber-500/10 border border-amber-500/30 rounded-[12px] p-[13px_15px] mb-[18px]">
+        <AlertTriangle size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-[1px]" />
+        <p className="text-[12px] text-amber-900 dark:text-amber-200 leading-[1.65]">
           <span className="font-semibold">Before you submit:</span> even a single corrected document returns your case to NVC&apos;s full review queue — the clock effectively resets. Take the time to get each file right before submitting.
         </p>
       </div>
@@ -192,10 +192,10 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
       {/* Submission Status Section */}
       <div
         onClick={isStatusLocked ? onLockedClick : undefined}
-        className={`relative bg-white border-[1.5px] rounded-[16px] p-[24px_22px] shadow-[0_4px_16px_rgba(15,31,56,0.04)] transition-all ${
+        className={`relative bg-card border-[1.5px] rounded-[16px] p-[24px_22px] shadow-[0_4px_16px_rgba(15,31,56,0.04)] transition-all ${
           isStatusLocked
-            ? "border-[#d0e4f7] cursor-pointer hover:border-[#f0c878] hover:shadow-[0_4px_20px_rgba(160,96,0,0.08)]"
-            : "border-[#d0e4f7]"
+            ? "border-border cursor-pointer hover:border-amber-500/60 hover:shadow-[0_4px_20px_rgba(160,96,0,0.08)]"
+            : "border-border"
         }`}
       >
         {/* Tier lock badge */}
@@ -209,19 +209,19 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
           <div
             className={`w-[40px] h-[40px] rounded-[10px] border flex items-center justify-center shrink-0 transition-opacity ${
               isStatusLocked
-                ? "bg-[#e8f1fb] border-[#d0e4f7] opacity-50"
-                : "bg-[#e8f1fb] border-[#d0e4f7]"
+                ? "bg-primary/10 border-primary/20 opacity-50"
+                : "bg-primary/10 border-primary/20"
             }`}
           >
-            <Send size={20} className={isStatusLocked ? "text-[#6b8097]" : "text-primary"} />
+            <Send size={20} className={isStatusLocked ? "text-muted-foreground" : "text-primary"} />
           </div>
           <div>
             <div
-              className={`text-[15px] font-bold ${isStatusLocked ? "text-[#6b8097]" : "text-[#0c1b33]"}`}
+              className={`text-[15px] font-bold ${isStatusLocked ? "text-muted-foreground" : "text-foreground"}`}
             >
               Document Submission Status
             </div>
-            <div className={`text-[12px] ${isStatusLocked ? "text-[#9aabb8]" : "text-[#6b8097]"}`}>
+            <div className={`text-[12px] ${isStatusLocked ? "text-muted-foreground/70" : "text-muted-foreground"}`}>
               Have you officially submitted your documents on the CEAC portal?
             </div>
           </div>
@@ -229,7 +229,7 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
 
         {/* Locked overlay — amber CTA */}
         {isStatusLocked ? (
-          <div className="flex items-center gap-1 text-[12px] font-semibold text-[#a06000]">
+          <div className="flex items-center gap-1 text-[12px] font-semibold text-amber-600 dark:text-amber-400">
             <Lock size={11} strokeWidth={2.2} />
             <span>Unlock to record submission status</span>
           </div>
@@ -244,7 +244,7 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
                 className={`flex items-center justify-center gap-[8px] p-[12px] rounded-[12px] border-[1.5px] font-sans text-[14px] font-semibold transition-all ${
                   localIsSubmitted === true
                     ? "bg-primary/10 border-primary text-primary"
-                    : "bg-white border-[#d0e4f7] text-[#3a4f63] hover:bg-[#f8fafc]"
+                    : "bg-card border-border text-foreground/80 hover:bg-muted/60"
                 }`}
               >
                 <Check size={16} />
@@ -258,8 +258,8 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
                 }}
                 className={`flex items-center justify-center gap-[8px] p-[12px] rounded-[12px] border-[1.5px] font-sans text-[14px] font-semibold transition-all ${
                   localIsSubmitted === false
-                    ? "bg-[#fef2f2] border-[#b91c1c] text-[#b91c1c]"
-                    : "bg-white border-[#d0e4f7] text-[#3a4f63] hover:bg-[#f8fafc]"
+                    ? "bg-destructive/10 border-destructive text-destructive"
+                    : "bg-card border-border text-foreground/80 hover:bg-muted/60"
                 }`}
               >
                 <X className="h-4 w-4" />
@@ -269,7 +269,7 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
 
             {localIsSubmitted === true && (
               <div className="flex flex-col gap-[10px] animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="text-[13px] font-semibold text-[#3a4f63] flex items-center gap-2">
+                <div className="text-[13px] font-semibold text-foreground/80 flex items-center gap-2">
                   <Calendar size={14} />
                   When did you submit?
                 </div>
@@ -278,7 +278,7 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
                   value={localDate}
                   max={new Date().toISOString().split("T")[0]}
                   onChange={(e) => setLocalDate(e.target.value)}
-                  className="w-full p-[12px] border-[1.5px] border-[#d0e4f7] rounded-[10px] text-[14px] outline-none focus:border-primary transition-all bg-white text-[#0c1b33]"
+                  className="w-full p-[12px] border-[1.5px] border-border rounded-[10px] text-[14px] outline-none focus:border-primary transition-all bg-background text-foreground"
                 />
               </div>
             )}
@@ -289,8 +289,8 @@ export const SubmissionReviewTool: React.FC<SubmissionReviewToolProps> = ({
                 disabled={localIsSubmitted === null || (localIsSubmitted === true && !localDate)}
                 className={`w-full p-[14px] rounded-[12px] font-sans text-[15px] font-semibold flex items-center justify-center gap-[9px] transition-all ${
                   localIsSubmitted === null || (localIsSubmitted === true && !localDate)
-                    ? "bg-slate-100 text-slate-400 cursor-not-allowed border-transparent"
-                    : "bg-primary text-white cursor-pointer hover:bg-primary/90 hover:-translate-y-0.5 shadow-[0_4px_12px_rgba(47,111,212,0.2)]"
+                    ? "bg-muted text-muted-foreground cursor-not-allowed border-transparent"
+                    : "bg-primary text-primary-foreground cursor-pointer hover:bg-primary/90 hover:-translate-y-0.5 shadow-[0_4px_12px_rgba(47,111,212,0.2)]"
                 }`}
               >
                 <Save size={18} />
