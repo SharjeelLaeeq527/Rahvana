@@ -20,8 +20,6 @@ export interface JourneyToolContext {
   backendId?: string | null;
   /** Plan tier for this specific journey instance (e.g. "free", "basic", "premium", "executive") */
   subscriptionTier?: string | null;
-  /** F-4: applicant whose service request is being submitted (null for non-F-4 or case-scoped steps). */
-  selectedApplicantId?: string | null;
 }
 
 export interface ToolModeProps {

@@ -15,7 +15,7 @@ export const ToggleSwitch = ({ checked, onChange, className }: ToggleSwitchProps
       <span
         className={cn(
           "text-sm font-medium transition-colors duration-200",
-          checked ? "text-faint" : "text-default"
+          checked ? "text-slate-400" : "text-slate-700"
         )}
       >
         No
@@ -29,14 +29,14 @@ export const ToggleSwitch = ({ checked, onChange, className }: ToggleSwitchProps
         onClick={() => onChange(!checked)}
         className={cn(
           "relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors duration-200",
-          checked ? "bg-primary" : "bg-line-strong",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
+          checked ? "bg-teal-600" : "bg-slate-300",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2",
           className
         )}
       >
         <span
           className={cn(
-            "inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-surface-raised shadow-md transition-transform duration-200",
+            "inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-md transition-transform duration-200",
             checked ? "translate-x-6" : "translate-x-1"
           )}
         />
@@ -46,7 +46,7 @@ export const ToggleSwitch = ({ checked, onChange, className }: ToggleSwitchProps
       <span
         className={cn(
           "text-sm font-medium transition-colors duration-200",
-          checked ? "text-default" : "text-faint"
+          checked ? "text-slate-700" : "text-slate-400"
         )}
       >
         Yes

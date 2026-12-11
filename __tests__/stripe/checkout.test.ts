@@ -18,14 +18,6 @@ jest.mock('@/lib/api/authGuards', () => ({
   getAuthenticatedUser: jest.fn().mockResolvedValue({ id: 'user-123', email: 'test@test.com' }),
 }))
 
-// The route authenticates through the session guard (it needs a request scope for cookies).
-jest.mock('@/lib/security/session-guard', () => ({
-  requireActiveSessionForRequest: jest.fn().mockResolvedValue({
-    ok: true,
-    context: { user: { id: 'user-123', email: 'test@test.com' } },
-  }),
-}))
-
 // Deterministic lock (its own unit tests cover token/ownership behavior).
 jest.mock('@/lib/stripe/checkoutLock', () => ({
   acquireCheckoutLock: jest.fn().mockResolvedValue({ ok: true, token: 'tok' }),
@@ -133,11 +125,7 @@ jest.mock('@/lib/services/paymentService', () => ({
   },
 }))
 
-jest.mock('@/app/(main)/pricing/data/pricing', () => ({
-  VISA_CATEGORIES: [],
-  ADDONS: [],
-  findVisaCategoryPricing: () => undefined,
-}))
+jest.mock('@/app/(main)/pricing/data/pricing', () => ({ VISA_CATEGORIES: [], ADDONS: [] }))
 
 import { POST } from '@/app/api/stripe/checkout/route'
 
@@ -493,61 +481,6 @@ describe('Checkout - IR-2 plans are scoped to the IR-2 journey', () => {
     } finally {
       if (prev === undefined) delete process.env.NEXT_PUBLIC_ENABLE_IR2
       else process.env.NEXT_PUBLIC_ENABLE_IR2 = prev
-    }
-  })
-})
-
-// --- F-4 is its own journey (docs/f4-implementation-tasks.md section 7) ---
-// Risk: "F-4" was mapped to IR1, so buying F-4 could be blocked by (or retire) an IR-1 plan.
-
-describe('Checkout - F-4 plans are scoped to the F-4 journey', () => {
-  beforeEach(resetAll)
-
-  it('reads the F-4 journey row, not the IR-1 row, for the tier guard', async () => {
-    mockCustomerId = 'cus_1'
-    await POST(makeRequest({ productTier: 'basic', visaCategory: 'F-4' }))
-    expect(mockIlike).toHaveBeenCalledWith('journey_type', 'F4')
-    expect(mockIlike).not.toHaveBeenCalledWith('journey_type', 'IR1')
-  })
-
-  it("reads a sibling's own row by its F-4 slot", async () => {
-    mockCustomerId = 'cus_1'
-    mockRoster = [
-      { id: 'candidate-1', visaCategory: 'IR-1', relation: 'Spouse' },
-      { id: 'candidate-2', visaCategory: 'F-4', relation: 'Sibling', categorySlot: 1 },
-      { id: 'candidate-3', visaCategory: 'F-4', relation: 'Sibling', categorySlot: 2 },
-    ]
-    await POST(makeRequest({ productTier: 'basic', visaCategory: 'F-4', candidateId: 'candidate-3' }))
-    expect(mockIlike).toHaveBeenCalledWith('journey_type', 'f4_candidate2')
-  })
-
-  it('an IR-1 executive plan does not block buying F-4 basic', async () => {
-    mockCustomerId = 'cus_1'
-    mockSubsList.mockImplementation(() =>
-      asyncSubs([
-        { id: 'sub_ir1', status: 'active', metadata: { tier: 'executive', visa_category: 'IR-1 / CR-1' }, items: { data: [] } },
-      ])
-    )
-    const res = await POST(makeRequest({ productTier: 'basic', visaCategory: 'F-4' }))
-    expect(res.status).toBe(200)
-  })
-
-  it('refuses an F-4 plan purchase while F-4 sales are switched off', async () => {
-    const prev = process.env.NEXT_PUBLIC_ENABLE_F4_SALES
-    process.env.NEXT_PUBLIC_ENABLE_F4_SALES = 'false'
-    try {
-      let isolatedPOST: typeof POST = POST
-      jest.isolateModules(() => {
-        isolatedPOST = require('@/app/api/stripe/checkout/route').POST
-      })
-      const res = await isolatedPOST(makeRequest({ productTier: 'basic', visaCategory: 'F-4' }))
-      expect(res.status).toBe(400)
-      expect((await res.json()).code).toBe('CATEGORY_NOT_AVAILABLE')
-      const ir1 = await isolatedPOST(makeRequest({ productTier: 'basic', visaCategory: 'IR-1 / CR-1' }))
-      expect(ir1.status).toBe(200)
-    } finally {
-      if (prev === undefined) delete process.env.NEXT_PUBLIC_ENABLE_F4_SALES
-      else process.env.NEXT_PUBLIC_ENABLE_F4_SALES = prev
     }
   })
 })

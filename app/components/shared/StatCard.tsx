@@ -47,11 +47,11 @@ const StatCard: React.FC<StatCardProps> = ({
         {/* <div
           className={`
             flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase
-            ${isLive ? "bg-rahvana-primary-pale text-brand-text" : "bg-surface-sunken text-faint"}
+            ${isLive ? "bg-[#e8f6f6] text-[#0d7377]" : "bg-[#f3f4f6] text-[#9ca3af]"}
           `}
         >
           <span
-            className={`inline-block w-1.5 h-1.5 rounded-full ${isLive ? "bg-rahvana-secondary" : "bg-line-strong"}`}
+            className={`inline-block w-1.5 h-1.5 rounded-full ${isLive ? "bg-[#32e0c4]" : "bg-[#d1d5db]"}`}
           />
           {isLive ? "Live" : "Coming Soon"}
         </div> */}

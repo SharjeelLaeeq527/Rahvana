@@ -80,10 +80,10 @@ export function QuickAccessButton({
           onClick={handleToggle}
           disabled={isPending}
           aria-label={pinned ? "Remove from Favorites" : "Add to Favorites"}
-          className={`relative flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rahvana-primary/50 ${
+          className={`relative flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d7377]/50 ${
             pinned
-              ? "text-brand-text hover:text-danger"
-              : "text-muted-foreground bg-transparent hover:text-brand-text"
+              ? "text-[#0d7377] hover:text-red-500"
+              : "text-muted-foreground bg-transparent hover:text-[#0d7377]"
           } ${isPending ? "cursor-wait opacity-60" : "cursor-pointer"} ${className}`}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -124,10 +124,10 @@ export function QuickAccessButton({
         onClick={handleToggle}
         disabled={isPending}
         aria-label={pinned ? "Remove from Favorites" : "Add to Favorites"}
-        className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rahvana-primary/50 ${
+        className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0d7377]/50 ${
           pinned
-            ? "border border-rahvana-primary/20 bg-rahvana-primary/10 text-brand-text hover:border-danger/25 hover:bg-danger-soft hover:text-danger"
-            : "text-muted-foreground border-border border bg-transparent hover:border-rahvana-primary/30 hover:bg-rahvana-primary/10 hover:text-brand-text"
+            ? "border border-[#0d7377]/20 bg-[#0d7377]/10 text-[#0d7377] hover:border-red-200 hover:bg-red-50 hover:text-red-500"
+            : "text-muted-foreground border-border border bg-transparent hover:border-[#0d7377]/30 hover:bg-[#0d7377]/10 hover:text-[#0d7377]"
         } ${isPending ? "cursor-wait opacity-60" : "cursor-pointer"} ${className}`}
       >
         <AnimatePresence mode="wait" initial={false}>

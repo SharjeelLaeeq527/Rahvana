@@ -27,21 +27,6 @@ export const IR5_ENABLED =
 
 export const IR2_ENABLED = true;
 
-/** F-4 (sibling) journey is live; only selling/checkout is gated by F4_SALES_ENABLED below. */
-export const F4_ENABLED = true;
-
-/**
- * F-4 (sibling) journey plans on /pricing and in checkout. The F-4 journey itself is live;
- * only SELLING it is gated, because its prices are still placeholders
- * (`F4_PLAN_PRICES` in app/(main)/pricing/data/pricing.ts). Same resolution as IR-5:
- * NEXT_PUBLIC_ENABLE_F4_SALES "true" forces on, "false" forces off, unset = on everywhere
- * except production. Turn it on in production once the real prices are set.
- */
-export const F4_SALES_ENABLED =
-  process.env.NEXT_PUBLIC_ENABLE_F4_SALES === "true" ||
-  (process.env.NEXT_PUBLIC_ENABLE_F4_SALES !== "false" &&
-    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
-
 /**
  * Dark mode toggle (docs/dark-mode-implementation-plan.md). Same resolution as
  * NEXT_PUBLIC_ENABLE_IR5: "true" forces on, "false" forces off, unset = on
@@ -51,4 +36,13 @@ export const F4_SALES_ENABLED =
 export const DARK_MODE_ENABLED =
   process.env.NEXT_PUBLIC_ENABLE_DARK_MODE === "true" ||
   (process.env.NEXT_PUBLIC_ENABLE_DARK_MODE !== "false" &&
+    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
+
+ /* F-4 (sibling visa) follows the IR-5 rules above with its own variable,
+ * NEXT_PUBLIC_ENABLE_F4: shown everywhere except production until launch.
+ * Only Chapter 1 of data/visa-category/f-4.json is F-4 content so far.
+ */
+export const F4_ENABLED =
+  process.env.NEXT_PUBLIC_ENABLE_F4 === "true" ||
+  (process.env.NEXT_PUBLIC_ENABLE_F4 !== "false" &&
     process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");

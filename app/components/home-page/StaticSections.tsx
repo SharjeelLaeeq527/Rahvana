@@ -90,7 +90,7 @@ export function HomeSection({
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="mb-3 text-xl font-bold text-black">👪 IR-5 Parents Visa</h3>
+            <h3 className="mb-3 text-xl font-bold text-strong">👪 IR-5 Parents Visa</h3>
             <p className="mb-4 text-slate-500">
               Sponsor your parents to join you in the U.S. Complete petition and consular guide.
             </p>
@@ -105,7 +105,7 @@ export function HomeSection({
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="mb-3 text-xl font-bold text-black">💍 K-1 Fiancé Visa</h3>
+            <h3 className="mb-3 text-xl font-bold text-strong">💍 K-1 Fiancé Visa</h3>
             <p className="mb-4 text-slate-500">
               Bring your fiancé to marry in the U.S. Petition through interview and adjustment.
             </p>

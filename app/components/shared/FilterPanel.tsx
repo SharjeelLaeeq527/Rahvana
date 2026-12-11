@@ -98,7 +98,7 @@ export const FilterPanel = ({
   variant="outline"
   className={`gap-3 !px-6 !py-5 ${
     activeFiltersCount > 0
-      ? "border-[var(--tool-accent,var(--brand))] bg-[var(--tool-accent-tint,var(--brand-soft))]"
+      ? "border-[var(--tool-accent,#5eead4)] bg-[var(--tool-accent-tint,#f0fdfa)]"
       : ""
   }`}
 >
@@ -106,7 +106,7 @@ export const FilterPanel = ({
   Filters
 
   {activeFiltersCount > 0 && (
-    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--tool-accent,var(--rahvana-primary))] px-1 text-xs font-semibold text-white">
+    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--tool-accent,#0d9488)] px-1 text-xs font-semibold text-white">
       {activeFiltersCount}
     </span>
   )}
@@ -115,15 +115,15 @@ export const FilterPanel = ({
       {showPopover && (
         <div
           ref={popoverRef}
-          className={`absolute top-full z-50 mt-2 max-h-125 w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-line bg-surface-raised shadow-xl ${
+          className={`absolute top-full z-50 mt-2 max-h-125 w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
-          <div className="sticky top-0 flex items-center justify-between border-b border-line bg-surface-raised p-4">
-            <h3 className="font-semibold text-strong">{title}</h3>
+          <div className="sticky top-0 flex items-center justify-between border-b border-slate-100 bg-white p-4">
+            <h3 className="font-semibold text-slate-900">{title}</h3>
             <button
               onClick={() => setShowPopover(false)}
-              className="text-subtle transition-colors hover:text-strong"
+              className="text-slate-600 transition-colors hover:text-slate-900"
             >
               <X className="h-4 w-4" />
             </button>
@@ -132,7 +132,7 @@ export const FilterPanel = ({
           <div className="space-y-4 p-4" onClick={(e) => e.stopPropagation()}>
             {fields.map((field) => (
               <div key={field.key} onClick={(e) => e.stopPropagation()}>
-                <label className="mb-2 block text-xs font-semibold tracking-wide text-strong uppercase">
+                <label className="mb-2 block text-xs font-semibold tracking-wide text-slate-900 uppercase">
                   {field.label}
                 </label>
                 <CustomDropdown
@@ -147,7 +147,7 @@ export const FilterPanel = ({
             ))}
           </div>
 
-          <div className="sticky bottom-0 space-y-3 border-t border-line bg-surface px-4 py-3">
+          <div className="sticky bottom-0 space-y-3 border-t border-slate-100 bg-slate-50 px-4 py-3">
             <div className="flex gap-2">
               {activeFiltersCount > 0 && (
                 <button
@@ -155,21 +155,21 @@ export const FilterPanel = ({
                     e.stopPropagation();
                     handleReset();
                   }}
-                  className="flex-1 rounded-lg bg-[var(--tool-accent,var(--rahvana-primary))] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--tool-accent-dark,var(--rahvana-primary-dark))]"
+                  className="flex-1 rounded-lg bg-[var(--tool-accent,#0d9488)] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--tool-accent-dark,#0f766e)]"
                 >
                   Reset
                 </button>
               )}
               <button
                 onClick={() => setShowPopover(false)}
-                className="flex-1 rounded-lg bg-line px-3 py-2 text-sm font-medium text-default transition-colors hover:bg-line-strong"
+                className="flex-1 rounded-lg bg-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-300"
               >
                 Done
               </button>
             </div>
-            <div className="text-center text-xs text-subtle">
-              Showing <span className="font-semibold text-strong">{itemCount}</span> of{" "}
-              <span className="font-semibold text-strong">{totalCount}</span>
+            <div className="text-center text-xs text-slate-600">
+              Showing <span className="font-semibold text-slate-900">{itemCount}</span> of{" "}
+              <span className="font-semibold text-slate-900">{totalCount}</span>
             </div>
           </div>
         </div>

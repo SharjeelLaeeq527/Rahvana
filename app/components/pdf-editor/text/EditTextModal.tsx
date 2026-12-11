@@ -18,7 +18,7 @@ export function EditTextModal({ isOpen, onClose }: EditTextModalProps) {
         if (!open) onClose();
       }}
     >
-      <DialogContent className="theme-light max-w-md w-full overflow-hidden p-0 gap-0 bg-white border-none shadow-2xl">
+      <DialogContent className="max-w-md w-full overflow-hidden p-0 gap-0 bg-white border-none shadow-2xl">
         {/* Header */}
         <div className="bg-linear-to-r from-primary to-primary text-white px-6 py-6 flex items-center justify-between">
           <div className="flex items-center gap-3">

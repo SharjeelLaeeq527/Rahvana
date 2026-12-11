@@ -20,8 +20,7 @@ import {
   poolMembers,
 } from "./candidateKeys";
 import { CANDIDATE_ID_HIGH_WATER_KEY, loadAllocationState } from "./candidateAllocation";
-// import { primaryCandidateDefaults } from "./categoryDefaults";
-import type { CandidateProfile, CandidateTier } from "@/types/candidate";
+import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
 import { DocumentDatabaseStorage } from "@/lib/document-vault/storage-database";
 import { journeyService } from "@/lib/journey/service";
 import {
@@ -29,7 +28,6 @@ import {
   journeyBaseCategory,
   journeyConfigPathFor,
 } from "@/lib/journey/journeyConfig";
-import type { CandidateRelation } from "@/types/candidate";
 
 /**
  * Config a paid journey is seeded from. Categories without their own config keep the
@@ -48,7 +46,6 @@ function primaryCandidateDefaults(canonicalVisa: string): {
 } {
   if (canonicalVisa === "IR-5") return { relation: "Other", colorTag: "purple" };
   if (canonicalVisa === "IR-2") return { relation: "Child", colorTag: "blue" };
-  // Without this an F-4 purchase fell through to "Spouse".
   if (canonicalVisa === "F-4") return { relation: "Sibling", colorTag: "amber" };
   return { relation: "Spouse", colorTag: "emerald" };
 }
@@ -113,16 +110,11 @@ export async function provisionCandidateJourneysAndVaults({
     const dbStorage = new DocumentDatabaseStorage(supabase);
 
     // ── 0. Roster + existing rows ─────────────────────────────────────────────
-    const { data: profileRow, error } = await supabase
+    const { data: profileRow } = await supabase
       .from("user_profiles")
       .select("profile_details")
       .eq("id", userId)
       .maybeSingle();
-    if (error) throw error;
-
-    if (!profileRow) {
-      throw new Error("User profile not found");
-    }
 
     const profileDetails = (profileRow?.profile_details || {}) as Record<string, unknown>;
     let roster: CandidateProfile[] = Array.isArray(profileDetails.candidates)
@@ -156,10 +148,7 @@ export async function provisionCandidateJourneysAndVaults({
 
       const existing = rowForKey(key);
       if (existing) {
-        const { error } = await supabase.from("journeys").update(payload).eq("id", existing.id);
-
-        if (error) throw error;
-
+        await supabase.from("journeys").update(payload).eq("id", existing.id);
         existing.subscription_tier = tier;
         return existing.id;
       }
@@ -177,7 +166,7 @@ export async function provisionCandidateJourneysAndVaults({
       }
 
       if (!journeyId) {
-        const { data: inserted, error } = await supabase
+        const { data: inserted } = await supabase
           .from("journeys")
           .insert({
             user_id: userId,
@@ -190,7 +179,6 @@ export async function provisionCandidateJourneysAndVaults({
           })
           .select("id")
           .single();
-        if (error) throw error;
         journeyId = inserted?.id;
       } else {
         await supabase.from("journeys").update(payload).eq("id", journeyId);

@@ -248,9 +248,9 @@ const DocumentValidator = ({
                   className="max-w-full rounded border"
                 />
               ) : (
-                <div className="flex items-center justify-center rounded border bg-surface p-8">
-                  <FileText className="h-12 w-12 text-faint" />
-                  <span className="ml-2 text-subtle">PDF Preview not available</span>
+                <div className="flex items-center justify-center rounded border bg-gray-50 p-8">
+                  <FileText className="h-12 w-12 text-gray-400" />
+                  <span className="ml-2 text-gray-600">PDF Preview not available</span>
                 </div>
               )}
             </div>
@@ -282,11 +282,11 @@ const DocumentValidator = ({
           {/* Validation results */}
           {validationResult && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between rounded-lg bg-surface p-4">
+              <div className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
                 <div>
                   <h4 className="font-medium">Validation Result</h4>
                   <p
-                    className={`text-sm ${validationResult.isValid ? "text-success" : "text-danger"}`}
+                    className={`text-sm ${validationResult.isValid ? "text-green-600" : "text-red-600"}`}
                   >
                     {validationResult.isValid ? "Document appears valid" : "Issues detected"}
                   </p>
@@ -304,9 +304,9 @@ const DocumentValidator = ({
                       key={idx}
                       className={`${
                         issue.severity === "critical"
-                          ? "border-danger/20 bg-danger-soft"
+                          ? "border-red-200 bg-red-50"
                           : issue.severity === "warning"
-                            ? "border-warning/25 bg-warning-soft"
+                            ? "border-yellow-200 bg-yellow-50"
                             : "bg-primary/10 border-primary/30"
                       }`}
                     >
@@ -323,9 +323,9 @@ const DocumentValidator = ({
                   ))}
                 </div>
               ) : (
-                <Alert className="border-success/20 bg-success-soft">
-                  <CheckCircle className="h-4 w-4 text-success" />
-                  <AlertDescription className="text-success">
+                <Alert className="border-green-200 bg-green-50">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <AlertDescription className="text-green-700">
                     No issues detected. Document appears ready for submission.
                   </AlertDescription>
                 </Alert>

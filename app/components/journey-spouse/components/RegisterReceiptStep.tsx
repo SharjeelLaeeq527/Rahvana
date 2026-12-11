@@ -22,9 +22,9 @@ import { useLanguage } from "@/app/context/LanguageContext";
 const CheckIcon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="w-[18px] h-[18px]"
+    className="w-[18px] h-[18px] text-emerald-600 dark:text-emerald-400"
     fill="none"
-    stroke="#15744f"
+    stroke="currentColor"
     strokeWidth={1.8}
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -35,9 +35,9 @@ const CheckIcon = () => (
 const BookIcon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="w-[18px] h-[18px]"
+    className="w-[18px] h-[18px] text-[var(--rv-ch1-accent)]"
     fill="none"
-    stroke="#4a2d8a"
+    stroke="currentColor"
     strokeWidth={1.8}
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -90,45 +90,28 @@ const UpgradeNudge: React.FC<UpgradeNudgeProps> = ({
   onUpgrade,
   onDismiss,
 }) => (
-  <div
-    className="rounded-2xl p-4 mb-4 animate-in fade-in slide-in-from-top-2 duration-200"
-    style={{
-      background: "#f0f1fb",
-      border: "1.5px solid rgba(130,132,191,0.3)",
-    }}
-  >
+  <div className="rounded-2xl p-4 mb-4 animate-in fade-in slide-in-from-top-2 duration-200 bg-[var(--rv-ch1-chip-bg)] border-[1.5px] border-[var(--rv-ch1-chip-border)]">
     <div className="flex items-start gap-3">
-      <div
-        className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
-        style={{ background: "#8284bf" }}
-      >
+      <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-[var(--rv-ch1)]">
         <span className="plan-icon plan-icon--premium scale-110" aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-[14px] font-bold mb-1" style={{ color: "#8284bf" }}>
+        <div className="text-[14px] font-bold mb-1 text-[var(--rv-ch1-accent)]">
           {title}
         </div>
-        <div className="text-[13px] leading-[1.6]" style={{ color: "#4a2f55" }}>
+        <div className="text-[13px] leading-[1.6] text-foreground/90">
           {description}
         </div>
         <div className="flex gap-2 mt-3 flex-wrap">
           <button
             onClick={onUpgrade}
-            className="px-4 py-1.5 rounded-full text-[13px] font-bold text-white transition-colors"
-            style={{ background: "#8284bf" }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "#6d5fb0")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "#8284bf")}
+            className="px-4 py-1.5 rounded-full text-[13px] font-bold text-white transition-colors bg-[var(--rv-ch1)] hover:bg-[var(--rv-ch1-dark)]"
           >
             Upgrade Plan
           </button>
           <button
             onClick={onDismiss}
-            className="px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors"
-            style={{
-              border: "1.5px solid rgba(130,132,191,0.3)",
-              color: "#8284bf",
-              background: "transparent",
-            }}
+            className="px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors border-[1.5px] border-[var(--rv-ch1-chip-border)] text-[var(--rv-ch1-accent)] bg-transparent hover:bg-[var(--rv-ch1-feature-bg)]"
           >
             Maybe later
           </button>
@@ -168,18 +151,13 @@ const StatusTimelinePanel: React.FC<{ record: ReceiptRecord }> = ({ record }) =>
 
   return (
     <div
-      className="w-full rounded-2xl overflow-hidden flex flex-col mt-6"
+      className="w-full rounded-2xl overflow-hidden flex flex-col mt-6 bg-[var(--rv-ch1-module-bg)] border-[1.5px] border-[var(--rv-ch1)]"
       style={{
-        background: "#8284bf",
-        border: "1.5px solid #c6c8ea",
         boxShadow: "0 12px 30px rgba(0, 0, 0, 0.15)",
       }}
     >
-      <div className="px-6 py-4" style={{ borderBottom: "1px solid #8284bf33" }}>
-        <div
-          className="text-[10px] font-bold uppercase tracking-widest"
-          style={{ color: "#8284bf" }}
-        >
+      <div className="px-6 py-4 border-b border-[var(--rv-ch1)]/20">
+        <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--rv-ch1)]">
           Post-Filing Checkpoint
         </div>
         <div className="text-[18px] font-semibold text-white">
@@ -191,38 +169,30 @@ const StatusTimelinePanel: React.FC<{ record: ReceiptRecord }> = ({ record }) =>
           {summaryCards.map(({ k, v }) => (
             <div
               key={k}
-              className="rounded-xl p-3"
-              style={{ background: "#f0f1fb", border: "1px solid #c6c8ea" }}
+              className="rounded-xl p-3 border border-[var(--rv-ch1)]/30 bg-[var(--rv-ch1-feature-bg)]"
             >
-              <div
-                className="text-[10px] font-bold uppercase tracking-wider mb-1"
-                style={{ color: "#8284bf" }}
-              >
+              <div className="text-[10px] font-bold uppercase tracking-wider mb-1 text-[var(--rv-ch1)]">
                 {k}
               </div>
-              <div className="text-[13px] font-semibold" style={{ color: "#28151c" }}>
+              <div className="text-[13px] font-semibold text-white">
                 {v}
               </div>
             </div>
           ))}
         </div>
-        <div className="h-px mb-5" style={{ background: "#8284bf33" }} />
+        <div className="h-px mb-5 bg-[var(--rv-ch1)]/20" />
         <div className="flex flex-col gap-2">
           {items.map((item, i) => (
             <div
               key={i}
-              className="flex gap-3 items-start rounded-xl p-3"
-              style={{ background: "#f0f1fb", border: "1px solid #c6c8ea" }}
+              className="flex gap-3 items-start rounded-xl p-3 border border-[var(--rv-ch1)]/30 bg-[var(--rv-ch1-feature-bg)]"
             >
-              <span
-                className="w-2.5 h-2.5 rounded-full mt-1 flex-shrink-0"
-                style={{ background: "#8284bf" }}
-              />
+              <span className="w-2.5 h-2.5 rounded-full mt-1 flex-shrink-0 bg-[var(--rv-ch1)]" />
               <div>
-                <div className="text-[13px] font-bold" style={{ color: "#28151c" }}>
+                <div className="text-[13px] font-bold text-white">
                   {item.title}
                 </div>
-                <div className="text-[12px]" style={{ color: "#5c6570" }}>
+                <div className="text-[12px] text-[var(--rv-ch1-text)]">
                   {item.sub}
                 </div>
               </div>
@@ -301,14 +271,7 @@ async function fetchReceipt(journeyId: string) {
 
 const ErrorBanner: React.FC<{ message: string }> = ({ message }) =>
   message ? (
-    <div
-      className="rounded-lg p-3 text-[13px] mb-4"
-      style={{
-        background: "#fff1f2",
-        border: "1px solid #fecdd3",
-        color: "#9f1239",
-      }}
-    >
+    <div className="rounded-lg p-3 text-[13px] mb-4 bg-destructive/10 border border-destructive/30 text-destructive">
       {message}
     </div>
   ) : null;
@@ -347,9 +310,9 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
   const set = (k: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setFields((f) => ({ ...f, [k]: e.target.value }));
   const focusBorder = (e: React.FocusEvent<HTMLInputElement>) =>
-    (e.target.style.borderColor = "#8284bf");
+    (e.target.style.borderColor = "var(--rv-ch1)");
   const blurBorder = (e: React.FocusEvent<HTMLInputElement>) =>
-    (e.target.style.borderColor = "#d0e4f7");
+    (e.target.style.borderColor = "hsl(var(--border))");
 
   useEffect(() => {
     console.log("[ManualForm v2] noticeDate state updated:", fields.noticeDate);
@@ -377,17 +340,11 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
   }
 
   return (
-    <div
-      className="rounded-2xl p-5 md:p-10 mb-6"
-      style={{
-        background: "#fff",
-        border: "1.5px solid rgba(130,132,191,0.4)",
-      }}
-    >
-      <div className="text-[22px] mb-2 font-semibold" style={{ color: "#28151c" }}>
+    <div className="rounded-2xl p-5 md:p-10 mb-6 bg-card border-[1.5px] border-[var(--rv-ch1-chip-border)]">
+      <div className="text-[22px] mb-2 font-semibold text-foreground">
         {isUpdate ? "Update receipt details" : "Register the receipt notice"}
       </div>
-      <div className="text-[14px] mb-6" style={{ color: "#28151c" }}>
+      <div className="text-[14px] mb-6 text-muted-foreground">
         {isUpdate
           ? "You can update dates and the case label. The receipt number is locked to prevent accidental re-registration."
           : "Enter the receipt number and dates exactly as they appear on your USCIS notice. You will not be able to update the receipt number later, so please enter it carefully."}
@@ -395,25 +352,20 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
       <ErrorBanner message={error} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-4">
         <div className="md:col-span-2 flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider flex items-center justify-between"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider flex items-center justify-between text-muted-foreground">
             <span>Receipt Number</span>
             {isUpdate && (
-              <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500 normal-case tracking-normal">
-                <Lock className="w-3 h-3 text-slate-400" /> Locked
+              <span className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground normal-case tracking-normal">
+                <Lock className="w-3 h-3 text-muted-foreground" /> Locked
               </span>
             )}
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none transition-colors"
-            style={{
-              border: isUpdate ? "1.5px solid #e2e8f0" : "1.5px solid #d0e4f7",
-              color: isUpdate ? "#64748b" : "#1c2b3a",
-              background: isUpdate ? "#f8fafc" : "#fff",
-              cursor: isUpdate ? "not-allowed" : "text",
-            }}
+            className={`rounded-lg px-4 py-3 text-[15px] outline-none transition-colors border-[1.5px] ${
+              isUpdate
+                ? "border-border text-muted-foreground bg-muted cursor-not-allowed"
+                : "border-border text-foreground bg-background cursor-text"
+            }`}
             placeholder="IOE1234567890"
             maxLength={13}
             value={fields.receiptNumber}
@@ -424,21 +376,17 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
           />
           <ReceiptFormatChip value={fields.receiptNumber} />
           {!isUpdate && (
-            <p className="text-[11.5px] text-[#6b8097] mt-1">
+            <p className="text-[11.5px] text-muted-foreground mt-1">
               Double-check your receipt number carefully, it cannot be updated or changed once saved.
             </p>
           )}
         </div>
         <div className="flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Notice Date
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none"
-            style={{ border: "1.5px solid #d0e4f7", color: "#1c2b3a" }}
+            className="rounded-lg px-4 py-3 text-[15px] outline-none border-[1.5px] border-border bg-background text-foreground"
             type="date"
             value={fields.noticeDate}
             max={new Date().toISOString().split("T")[0]}
@@ -448,15 +396,11 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Priority Date
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none"
-            style={{ border: "1.5px solid #d0e4f7", color: "#1c2b3a" }}
+            className="rounded-lg px-4 py-3 text-[15px] outline-none border-[1.5px] border-border bg-background text-foreground"
             type="date"
             value={fields.priorityDate}
             max={new Date().toISOString().split("T")[0]}
@@ -466,15 +410,11 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
           />
         </div>
         <div className="md:col-span-2 flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Case Label <span className="normal-case font-normal">(optional)</span>
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none"
-            style={{ border: "1.5px solid #d0e4f7", color: "#1c2b3a" }}
+            className="rounded-lg px-4 py-3 text-[15px] outline-none border-[1.5px] border-border bg-background text-foreground"
             placeholder="IR-1 I-130 · March 2026 filing"
             value={fields.caseLabel}
             onChange={set("caseLabel")}
@@ -483,26 +423,16 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
           />
         </div>
       </div>
-      <div
-        className="rounded-lg p-3 text-[13px] mb-5"
-        style={{
-          background: "#f0f1fb",
-          border: "1px solid rgba(130,132,191,0.3)",
-          color: "#28151c",
-        }}
-      >
+      <div className="rounded-lg p-3 text-[13px] mb-5 bg-[var(--rv-ch1-chip-bg)] border border-[var(--rv-ch1-chip-border)] text-foreground">
         Always confirm the receipt number before saving. It is the primary key used for case
         tracking and cannot be changed later.
       </div>
 
       {/* Tracking locked notice for Basic tier (new registration only) */}
       {trackingLocked && !isUpdate && (
-        <div
-          className="rounded-xl p-3 mb-4 flex items-start gap-2.5"
-          style={{ background: "#fef9e7", border: "1px solid #f0d98a" }}
-        >
-          <Lock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#8a6200" }} />
-          <p className="text-[12.5px] leading-[1.6]" style={{ color: "#8a6200" }}>
+        <div className="rounded-xl p-3 mb-4 flex items-start gap-2.5 bg-amber-500/10 border border-amber-500/30">
+          <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+          <p className="text-[12.5px] leading-[1.6] text-amber-700 dark:text-amber-400">
             <strong>Tracking is not included in your current plan.</strong> Your details will be
             saved, but automatic case status monitoring requires a higher tier. You can upgrade any
             time to enable tracking.
@@ -513,24 +443,16 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
       {/* Desktop Buttons */}
       <div className="hidden md:flex gap-2">
         <button
-          className="px-5 py-2 rounded-full text-[14px] font-semibold"
-          style={{
-            background: "#fff",
-            border: "1.5px solid #8284bf",
-            color: "#8284bf",
-          }}
+          className="px-5 py-2 rounded-full text-[14px] font-semibold bg-card border-[1.5px] border-[var(--rv-ch1)] text-[var(--rv-ch1-accent)]"
           onClick={onBack}
           disabled={loading}
         >
           Back
         </button>
         <button
-          className="px-5 py-2 rounded-full text-[14px] font-semibold text-white disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
-          style={{ background: "#8284bf" }}
+          className="px-5 py-2 rounded-full text-[14px] font-semibold text-white bg-[var(--rv-ch1)] hover:bg-[var(--rv-ch1-dark)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 transition-colors"
           onClick={handleSubmit}
           disabled={loading}
-          onMouseEnter={(e) => !loading && (e.currentTarget.style.background = "#6d5fb0")}
-          onMouseLeave={(e) => !loading && (e.currentTarget.style.background = "#8284bf")}
         >
           {trackingLocked && !isUpdate && <Lock className="w-3.5 h-3.5" />}
           {loading
@@ -546,8 +468,7 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
       {/* Mobile Buttons */}
       <div className="flex md:hidden flex-col gap-2 w-full mt-2">
         <button
-          className="w-full py-3 rounded-xl text-[15px] font-semibold text-white disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-          style={{ background: "#8284bf" }}
+          className="w-full py-3 rounded-xl text-[15px] font-semibold text-white bg-[var(--rv-ch1)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           onClick={handleSubmit}
           disabled={loading}
         >
@@ -561,11 +482,7 @@ const ManualForm: React.FC<ManualFormProps & { journeyId: string }> = ({
                 : "Save & Enable Tracking"}
         </button>
         <button
-          className="w-full py-2.5 text-[14px] font-medium"
-          style={{
-            background: "transparent",
-            color: "#6b8097",
-          }}
+          className="w-full py-2.5 text-[14px] font-medium bg-transparent text-muted-foreground"
           onClick={onBack}
           disabled={loading}
         >
@@ -613,9 +530,9 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
   const set = (k: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setFields((f) => ({ ...f, [k]: e.target.value }));
   const focusBorder = (e: React.FocusEvent<HTMLInputElement>) =>
-    (e.target.style.borderColor = "#8284bf");
+    (e.target.style.borderColor = "var(--rv-ch1)");
   const blurBorder = (e: React.FocusEvent<HTMLInputElement>) =>
-    (e.target.style.borderColor = "#d0e4f7");
+    (e.target.style.borderColor = "hsl(var(--border))");
 
   useEffect(() => {
     console.log("[UploadForm v2] noticeDate state updated:", fields.noticeDate);
@@ -732,32 +649,23 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
   }
 
   return (
-    <div
-      className="rounded-2xl p-5 md:p-10 mb-6"
-      style={{
-        background: "#fff",
-        border: "1.5px solid rgba(130,132,191,0.4)",
-      }}
-    >
-      <div className="text-[22px] mb-2 font-semibold" style={{ color: "#28151c" }}>
+    <div className="rounded-2xl p-5 md:p-10 mb-6 bg-card border-[1.5px] border-[var(--rv-ch1-chip-border)]">
+      <div className="text-[22px] mb-2 font-semibold text-foreground">
         {isUpdate ? "Upload a new notice file" : "Upload receipt notice"}
       </div>
-      <div className="text-[14px] mb-3" style={{ color: "#28151c" }}>
+      <div className="text-[14px] mb-3 text-muted-foreground">
         {isUpdate
           ? "You can replace the notice file on record. The receipt number below is locked."
           : "Upload your notice file, then confirm the key details below before saving. You will not be able to update the receipt number later."}
       </div>
-      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold mb-6">
+      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-semibold mb-6">
         <Lock className="w-3.5 h-3.5 text-primary shrink-0" />
         <span className={isUrdu ? "font-urdu-body" : ""}>
           {t("documentVaultPage.components.uploadModal.securityNotice")}
         </span>
       </div>
       <ErrorBanner message={error} />
-      <label
-        className="text-[11px] font-semibold uppercase tracking-wider block mb-1"
-        style={{ color: "#6b8097" }}
-      >
+      <label className="text-[11px] font-semibold uppercase tracking-wider block mb-1 text-muted-foreground">
         Receipt Notice File
       </label>
       <div className="mb-4">
@@ -773,13 +681,11 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
         />
         <label
           htmlFor="receipt-upload-input"
-          className="flex flex-col items-center justify-center rounded-xl px-6 py-10 cursor-pointer transition-colors"
-          style={{
-            background: isDropActive ? "#e8eafd" : "#f8f9fd",
-            border: `2px dashed ${
-              isDropActive ? "rgba(130,132,191,0.85)" : "rgba(130,132,191,0.45)"
-            }`,
-          }}
+          className={`flex flex-col items-center justify-center rounded-xl px-6 py-10 cursor-pointer transition-colors border-2 border-dashed ${
+            isDropActive
+              ? "bg-[var(--rv-ch1-chip-bg)] border-[var(--rv-ch1)]"
+              : "bg-muted/30 border-[var(--rv-ch1-chip-border)]"
+          }`}
           onDragEnter={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -819,78 +725,49 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
             await applySelectedFiles(dt.files);
           }}
         >
-          <span className="text-[15px] font-semibold mb-1 text-center" style={{ color: "#28151c" }}>
+          <span className="text-[15px] font-semibold mb-1 text-center text-foreground">
             Drag & drop your receipt notice here
           </span>
-          <span className="text-[13px] mb-4 text-center" style={{ color: "#6b8097" }}>
+          <span className="text-[13px] mb-4 text-center text-muted-foreground">
             or click anywhere in this area to choose a file
           </span>
-          <span
-            className="px-4 py-2 rounded-lg text-[14px] font-semibold pointer-events-none"
-            style={{
-              background: "#f0f1fb",
-              border: "1px solid rgba(130,132,191,0.4)",
-              color: "#8284bf",
-            }}
-          >
+          <span className="px-4 py-2 rounded-lg text-[14px] font-semibold pointer-events-none bg-[var(--rv-ch1-chip-bg)] border border-[var(--rv-ch1-chip-border)] text-[var(--rv-ch1-accent)]">
             Choose File
           </span>
-          <span
-            className="text-[13px] mt-4 text-center truncate max-w-full px-2"
-            style={{ color: "#6b8097" }}
-          >
+          <span className="text-[13px] mt-4 text-center truncate max-w-full px-2 text-muted-foreground">
             {uploadFile ? uploadFile.name : "No file chosen"}
           </span>
         </label>
       </div>
       {ocrLoading && (
-        <div className="text-[13px] mt-2" style={{ color: "#8284bf" }}>
+        <div className="text-[13px] mt-2 text-[var(--rv-ch1-accent)]">
           Extracting receipt details...
         </div>
       )}
       {ocrError && (
-        <div
-          className="rounded-lg p-3 text-[13px] mb-4 mt-3"
-          style={{
-            background: "#fff1f2",
-            border: "1px solid #fecdd3",
-            color: "#9f1239",
-          }}
-        >
+        <div className="rounded-lg p-3 text-[13px] mb-4 mt-3 bg-destructive/10 border border-destructive/30 text-destructive">
           {ocrError}
         </div>
       )}
-      <div
-        className="rounded-lg p-3 mb-5 text-[13px]"
-        style={{
-          background: "#f4f7fb",
-          border: "1px solid #d0e4f7",
-          color: "#3a4f63",
-        }}
-      >
+      <div className="rounded-lg p-3 mb-5 text-[13px] bg-muted/50 border border-border text-muted-foreground">
         Accepted formats: PDF, PNG, JPG. Confirm the receipt number and dates below before saving.
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-4">
         <div className="md:col-span-2 flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider flex items-center justify-between"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider flex items-center justify-between text-muted-foreground">
             <span>{isUpdate ? "Receipt Number" : "Confirm Receipt Number"}</span>
             {isUpdate && (
-              <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500 normal-case tracking-normal">
-                <Lock className="w-3 h-3 text-slate-400" /> Locked
+              <span className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground normal-case tracking-normal">
+                <Lock className="w-3 h-3 text-muted-foreground" /> Locked
               </span>
             )}
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none transition-colors"
-            style={{
-              border: isUpdate ? "1.5px solid #e2e8f0" : "1.5px solid #d0e4f7",
-              color: isUpdate ? "#64748b" : "#1c2b3a",
-              background: isUpdate ? "#f8fafc" : "#fff",
-              cursor: isUpdate ? "not-allowed" : "text",
-            }}
+            className={`rounded-lg px-4 py-3 text-[15px] outline-none transition-colors border-[1.5px] ${
+              isUpdate
+                ? "border-border text-muted-foreground bg-muted cursor-not-allowed"
+                : "border-border text-foreground bg-background cursor-text"
+            }`}
             placeholder="IOE1234567890"
             maxLength={13}
             value={fields.receiptNumber}
@@ -901,21 +778,17 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
           />
           <ReceiptFormatChip value={fields.receiptNumber} />
           {!isUpdate && (
-            <p className="text-[11.5px] text-[#6b8097] mt-1">
+            <p className="text-[11.5px] text-muted-foreground mt-1">
               Double-check your receipt number carefully, it cannot be updated or changed once saved.
             </p>
           )}
         </div>
         <div className="flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Notice Date
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none"
-            style={{ border: "1.5px solid #d0e4f7", color: "#1c2b3a" }}
+            className="rounded-lg px-4 py-3 text-[15px] outline-none border-[1.5px] border-border bg-background text-foreground"
             type="date"
             value={fields.noticeDate}
             max={new Date().toISOString().split("T")[0]}
@@ -925,15 +798,11 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label
-            className="text-[11px] font-semibold uppercase tracking-wider"
-            style={{ color: "#6b8097" }}
-          >
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Priority Date
           </label>
           <input
-            className="rounded-lg px-4 py-3 text-[15px] outline-none"
-            style={{ border: "1.5px solid #d0e4f7", color: "#1c2b3a" }}
+            className="rounded-lg px-4 py-3 text-[15px] outline-none border-[1.5px] border-border bg-background text-foreground"
             type="date"
             value={fields.priorityDate}
             max={new Date().toISOString().split("T")[0]}
@@ -943,37 +812,22 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
           />
         </div>
       </div>
-      <div
-        className="rounded-lg p-3 text-[13px] mb-5"
-        style={{
-          background: "#f0f1fb",
-          border: "1px solid rgba(130,132,191,0.3)",
-          color: "#28151c",
-        }}
-      >
+      <div className="rounded-lg p-3 text-[13px] mb-5 bg-[var(--rv-ch1-chip-bg)] border border-[var(--rv-ch1-chip-border)] text-foreground">
         Please confirm the receipt number before enabling tracking.
       </div>
       {/* Desktop Buttons */}
       <div className="hidden md:flex gap-2 justify-end">
         <button
-          className="px-5 py-2 rounded-full text-[14px] font-semibold"
-          style={{
-            background: "#fff",
-            border: "1.5px solid #8284bf",
-            color: "#8284bf",
-          }}
+          className="px-5 py-2 rounded-full text-[14px] font-semibold bg-card border-[1.5px] border-[var(--rv-ch1)] text-[var(--rv-ch1-accent)]"
           onClick={onBack}
           disabled={loading}
         >
           Back
         </button>
         <button
-          className="px-5 py-2 rounded-full text-[14px] font-semibold text-white disabled:opacity-60 disabled:cursor-not-allowed"
-          style={{ background: "#8284bf" }}
+          className="px-5 py-2 rounded-full text-[14px] font-semibold text-white bg-[var(--rv-ch1)] hover:bg-[var(--rv-ch1-dark)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           onClick={handleSubmit}
           disabled={loading || ocrLoading}
-          onMouseEnter={(e) => !loading && (e.currentTarget.style.background = "#6d5fb0")}
-          onMouseLeave={(e) => !loading && (e.currentTarget.style.background = "#8284bf")}
         >
           {loading ? "Saving..." : isUpdate ? "Save Changes" : "Save Receipt & Enable Tracking"}
         </button>
@@ -982,19 +836,14 @@ const UploadForm: React.FC<UploadFormProps & { journeyId: string }> = ({
       {/* Mobile Buttons */}
       <div className="flex md:hidden flex-col gap-2 w-full mt-2">
         <button
-          className="w-full py-3 rounded-xl text-[15px] font-semibold text-white disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-          style={{ background: "#8284bf" }}
+          className="w-full py-3 rounded-xl text-[15px] font-semibold text-white bg-[var(--rv-ch1)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           onClick={handleSubmit}
           disabled={loading || ocrLoading}
         >
           {loading ? "Saving..." : isUpdate ? "Save Changes" : "Save & Enable Tracking"}
         </button>
         <button
-          className="w-full py-2.5 text-[14px] font-medium"
-          style={{
-            background: "transparent",
-            color: "#6b8097",
-          }}
+          className="w-full py-2.5 text-[14px] font-medium bg-transparent text-muted-foreground"
           onClick={onBack}
           disabled={loading}
         >
@@ -1119,7 +968,7 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
             <span className="text-[11px] font-semibold uppercase tracking-wider accent-brown">
               Chapter 1 · USCIS Petition Filing
             </span>
-            <span className="text-[11px]" style={{ color: "#b8d4f0" }}>
+            <span className="text-[11px] text-blue-300">
               ›
             </span>
             <span className="text-[11px] font-semibold uppercase tracking-wider accent-brown">
@@ -1127,10 +976,10 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
             </span>
           </div> */}
 
-          <h1 className="page-title text-[clamp(28px,4vw,36px)] font-bold text-[#0c1b33] leading-[1.15] tracking-tight mb-1">
+          <h1 className="page-title text-[clamp(28px,4vw,36px)] font-bold text-foreground leading-[1.15] tracking-tight mb-1">
             {tool.title}
           </h1>
-          <p className="text-[15px] md:text-[16px] leading-[1.7] max-w-full md:max-w-[560px] mb-3.5 sm:mb-6 text-[#3a4f63]">
+          <p className="text-[15px] md:text-[16px] leading-[1.7] max-w-full md:max-w-[560px] mb-3.5 sm:mb-6 text-muted-foreground">
             {tool.subtitle}
           </p>
 
@@ -1145,10 +994,10 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                 key={chip.label}
                 className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${
                   chip.type === "role"
-                    ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]"
+                    ? "bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)] border-[var(--rv-ch3-chip-border)]"
                     : chip.type === "path"
-                      ? "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]"
-                      : "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]"
+                      ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                      : "bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)] border-[var(--rv-ch1-chip-border)]"
                 }`}
               >
                 {chip.label}
@@ -1157,63 +1006,41 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
           </div>
 
           {/* Launch module */}
-          <div
-            className="rounded-2xl mb-5 relative overflow-hidden w-full"
-            style={{ background: "#251f32" }}
-          >
+          <div className="rounded-2xl mb-5 relative overflow-hidden w-full bg-[var(--rv-launch-deep)]">
             <div
               className="absolute top-0 left-0 right-0 h-[2px]"
               style={{
-                background: "linear-gradient(to right, #8284bf, #4e518c, transparent)",
+                background: "linear-gradient(to right, var(--rv-ch1), var(--rv-ch1-dark), transparent)",
                 opacity: 0.8,
               }}
             />
             <div className="p-5 sm:p-8 md:p-[32px_34px_28px]">
               <div className="mb-6">
                 <div className="flex items-center gap-4 mb-4">
-                  <div
-                    className="w-[46px] h-[46px] rounded-[11px] flex items-center justify-center shrink-0"
-                    style={{ background: "#8284bf" }}
-                  >
+                  <div className="w-[46px] h-[46px] rounded-[11px] flex items-center justify-center shrink-0 bg-[var(--rv-ch1)]">
                     <Globe className="w-6 h-6 text-white" />
                   </div>
-                  <div
-                    className="text-[10px] font-bold uppercase tracking-widest"
-                    style={{ color: "#8284bf" }}
-                  >
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--rv-ch1)]">
                     Post-Filing Checkpoint
                     <span className="hidden sm:inline"> · </span>
                     <br className="sm:hidden" />
                     Receipt Registration
                   </div>
                 </div>
-                <div
-                  className="text-[clamp(19px,2.8vw,23px)] leading-tight"
-                  style={{ color: "#fff" }}
-                >
+                <div className="text-[clamp(19px,2.8vw,23px)] leading-tight text-white">
                   Wait for the notice, register it, then let Rahvana monitor the case
                 </div>
               </div>
-              <div className="h-px mb-5" style={{ background: "#8284bf33" }} />
+              <div className="h-px mb-5 bg-[var(--rv-ch1)]/20" />
               {tool.phases?.map((p: any, i: number) => (
                 <div
                   key={i}
-                  className="flex flex-col gap-2.5 items-start rounded-[10px] px-4 py-3 mb-2"
-                  style={{
-                    background: "rgba(130,132,191,0.18)",
-                    border: "1px solid #8284bf55",
-                  }}
+                  className="flex flex-col gap-2.5 items-start rounded-[10px] px-4 py-3 mb-2 border border-[var(--rv-ch1)]/35 bg-[var(--rv-ch1-feature-bg)]"
                 >
-                  <span
-                    className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full whitespace-nowrap"
-                    style={{ background: "#8284bf", color: "#fff" }}
-                  >
+                  <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full whitespace-nowrap bg-[var(--rv-ch1)] text-white">
                     {p.badge}
                   </span>
-                  <span
-                    className="text-[13px] leading-snug"
-                    style={{ color: "rgba(255,255,255,0.75)" }}
-                  >
+                  <span className="text-[13px] leading-snug text-white/75">
                     {p.copy}
                   </span>
                 </div>
@@ -1222,21 +1049,10 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                 {tool.launch_cues?.map((cue: string, i: number) => (
                   <div
                     key={i}
-                    className="flex gap-3 items-center rounded-xl px-5 py-4"
-                    style={{
-                      background: "#4e518c",
-                      border: "1.5px solid #8284bf55",
-                      minHeight: "60px",
-                    }}
+                    className="flex gap-3 items-center rounded-xl px-5 py-4 bg-[var(--rv-ch1-dark)] border-[1.5px] border-[var(--rv-ch1)]/35 min-h-[60px]"
                   >
-                    <span
-                      className="w-[6px] h-[6px] rounded-full shrink-0"
-                      style={{ background: "#8284bf" }}
-                    />
-                    <span
-                      className="text-[14px] font-normal leading-snug"
-                      style={{ color: "rgba(255,255,255,0.8)" }}
-                    >
+                    <span className="w-[6px] h-[6px] rounded-full shrink-0 bg-[var(--rv-ch1)]" />
+                    <span className="text-[14px] font-normal leading-snug text-white/80">
                       {cue}
                     </span>
                   </div>
@@ -1250,46 +1066,27 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
             {/* Card 1 — Register / Update */}
             <div className="relative">
               <button
-                className="rounded-2xl p-5 flex flex-col items-start text-left w-full"
+                className="rounded-2xl p-5 flex flex-col items-start text-left w-full bg-card border-[1.5px] border-border hover:border-primary hover:shadow-md hover:-translate-y-px transition-all"
                 style={{
-                  background: "#fff",
-                  border: "1.5px solid #d0e4f7",
-                  transition: "border-color 0.22s, box-shadow 0.22s, transform 0.22s",
                   ...(stepEntitlement.isLocked ? { opacity: 0.7, cursor: "not-allowed" } : {}),
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#2f6fd4";
-                  e.currentTarget.style.boxShadow = "0 4px 20px rgba(47,111,212,0.10)";
-                  e.currentTarget.style.transform = "translateY(-1px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "#d0e4f7";
-                  e.currentTarget.style.boxShadow = "none";
-                  e.currentTarget.style.transform = "translateY(0)";
                 }}
                 onClick={handleRegisterCardClick}
                 disabled={stepEntitlement.isLocked}
               >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-[14px]"
-                  style={{ background: "#e8f5ef", border: "1px solid #a8d9be" }}
-                >
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-[14px] bg-emerald-500/10 border border-emerald-500/30">
                   <CheckIcon />
                 </div>
-                <div className="text-[15px] font-semibold mb-[5px]" style={{ color: "#0c1b33" }}>
+                <div className="text-[15px] font-semibold mb-[5px] text-foreground">
                   {hasExistingReceipt
                     ? "Receipt Notice Registered"
                     : "I Received My Receipt Notice"}
                 </div>
-                <div className="text-[13px] leading-[1.55]" style={{ color: "#6b8097" }}>
+                <div className="text-[13px] leading-[1.55] text-muted-foreground">
                   {hasExistingReceipt
                     ? `Tracking active for ${savedRecord!.receiptNumber}. Tap to update dates or the case label.`
                     : "Move into the registration step and save the receipt details inside Rahvana."}
                 </div>
-                <div
-                  className="flex items-center gap-[5px] font-semibold text-[12px] mt-[13px]"
-                  style={{ color: "#2f6fd4" }}
-                >
+                <div className="flex items-center gap-[5px] font-semibold text-[12px] mt-[13px] text-primary">
                   {hasExistingReceipt ? (
                     <>
                       <EditIcon />
@@ -1313,28 +1110,11 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
             {/* Card 2 — Guide (locked for Basic) */}
             <div className="relative">
               <button
-                className="rounded-2xl p-5 flex flex-col items-start text-left w-full"
-                style={{
-                  background: isBasic ? "#f9f9fb" : "#fff",
-                  border: `1.5px solid ${isBasic ? "#e2e8f0" : "#d0e4f7"}`,
-                  transition: "border-color 0.22s, box-shadow 0.22s, transform 0.22s",
-                  opacity: isBasic ? 0.72 : 1,
-                  cursor: isBasic ? "default" : "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  if (!isBasic) {
-                    e.currentTarget.style.borderColor = "#2f6fd4";
-                    e.currentTarget.style.boxShadow = "0 4px 20px rgba(47,111,212,0.10)";
-                    e.currentTarget.style.transform = "translateY(-1px)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isBasic) {
-                    e.currentTarget.style.borderColor = "#d0e4f7";
-                    e.currentTarget.style.boxShadow = "none";
-                    e.currentTarget.style.transform = "translateY(0)";
-                  }
-                }}
+                className={`rounded-2xl p-5 flex flex-col items-start text-left w-full border-[1.5px] transition-all ${
+                  isBasic
+                    ? "bg-muted/40 border-border opacity-75 cursor-default"
+                    : "bg-card border-border hover:border-primary hover:shadow-md hover:-translate-y-px cursor-pointer"
+                }`}
                 onClick={() => {
                   if (isBasic) {
                     setUpgradeModalFeature("receipt_guide");
@@ -1347,27 +1127,21 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                 }}
                 disabled={stepEntitlement.isLocked && !isBasic}
               >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-[14px]"
-                  style={{
-                    background: "#f3f0fb",
-                    border: "1px solid #c9bef2",
-                    position: "relative",
-                  }}
-                >
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-[14px] bg-[var(--rv-ch1-chip-bg)] border border-[var(--rv-ch1-chip-border)] relative">
                   <BookIcon />
                 </div>
-                <div className="text-[15px] font-semibold mb-[5px]" style={{ color: "#0c1b33" }}>
+                <div className="text-[15px] font-semibold mb-[5px] text-foreground">
                   Where Do I Find the Receipt Number?
                 </div>
-                <div className="text-[13px] leading-[1.55]" style={{ color: "#6b8097" }}>
+                <div className="text-[13px] leading-[1.55] text-muted-foreground">
                   {isBasic
                     ? "Step-by-step walkthrough included in Premium and above."
                     : "Open a short walkthrough that shows where to look and what information to bring back."}
                 </div>
                 <div
-                  className="flex items-center gap-[5px] font-semibold text-[12px] mt-[13px]"
-                  style={{ color: isBasic ? "#8284bf" : "#2f6fd4" }}
+                  className={`flex items-center gap-[5px] font-semibold text-[12px] mt-[13px] ${
+                    isBasic ? "text-[var(--rv-ch1-accent)]" : "text-primary"
+                  }`}
                 >
                   {isBasic ? (
                     <>
@@ -1382,23 +1156,14 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                 </div>
               </button>
               {isBasic && (
-                <div
-                  className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center"
-                  style={{
-                    background: "#f0f1fb",
-                    border: "1px solid rgba(130,132,191,0.3)",
-                  }}
-                >
-                  <Lock size={11} style={{ color: "#8284bf" }} />
+                <div className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-[var(--rv-ch1-chip-bg)] border border-[var(--rv-ch1-chip-border)]">
+                  <Lock size={11} className="text-[var(--rv-ch1-accent)]" />
                 </div>
               )}
             </div>
           </div>
 
-          <p
-            className="text-[11.5px] text-center mt-[6px] mb-4"
-            style={{ color: "#6b8097", lineHeight: 1.6 }}
-          >
+          <p className="text-[11.5px] text-center mt-[6px] mb-4 text-muted-foreground leading-[1.6]">
             {hasExistingReceipt
               ? "One receipt number per case. Use (Update details)"
               : "Best next move: wait until USCIS accepts the filing, then return here with the receipt number or receipt notice."}
@@ -1442,27 +1207,21 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
               ) : (
                 <>
                   {/* Tab bar — Upload tab locked for Basic */}
-                  <div
-                    className="flex flex-nowrap gap-2 mb-4 overflow-x-auto"
-                    style={{ borderBottom: "1px solid #e5e7eb" }}
-                  >
+                  <div className="flex flex-nowrap gap-2 mb-4 overflow-x-auto border-b border-border">
                     {(["manual", "upload"] as const).map((tab) => {
                       const tabLocked = tab === "upload" && isBasic;
                       return (
                         <button
                           key={tab}
-                          className="flex-1 min-w-0 whitespace-nowrap px-3 sm:px-5 py-2 text-[13px] sm:text-[15px] font-semibold transition-colors duration-150 flex items-center justify-center gap-1.5"
-                          style={{
-                            borderBottom:
-                              activeTab === tab ? "2px solid #8284bf" : "2px solid transparent",
-                            color: tabLocked
-                              ? "#a0aec0"
+                          className={`flex-1 min-w-0 whitespace-nowrap px-3 sm:px-5 py-2 text-[13px] sm:text-[15px] font-semibold transition-colors duration-150 flex items-center justify-center gap-1.5 bg-transparent cursor-pointer border-b-2 ${
+                            activeTab === tab ? "border-[var(--rv-ch1)]" : "border-transparent"
+                          } ${
+                            tabLocked
+                              ? "text-muted-foreground/60"
                               : activeTab === tab
-                                ? "#8284bf"
-                                : "#6b8097",
-                            background: "transparent",
-                            cursor: tabLocked ? "pointer" : "pointer",
-                          }}
+                                ? "text-[var(--rv-ch1-accent)]"
+                                : "text-muted-foreground"
+                          }`}
                           onClick={() => {
                             if (tabLocked) {
                               handleUploadLocked();
@@ -1471,16 +1230,10 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                             setActiveTab(tab);
                           }}
                         >
-                          {tabLocked && <Lock size={12} style={{ color: "#a0aec0" }} />}
+                          {tabLocked && <Lock size={12} className="text-muted-foreground/60" />}
                           {tab === "manual" ? "Enter Receipt Number" : "Upload Receipt Notice"}
                           {tabLocked && (
-                            <span
-                              className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
-                              style={{
-                                background: "#f0f1fb",
-                                color: "#8284bf",
-                              }}
-                            >
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-accent)]">
                               Premium
                             </span>
                           )}
@@ -1518,14 +1271,11 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
           {/* ── Confirmation + timeline ── */}
           {savedRecord && uiState === "idle" && (
             <>
-              <div
-                className="rounded-2xl p-4 sm:p-6 mb-2"
-                style={{ background: "#f0f1fb", border: "1.5px solid #8284bf" }}
-              >
-                <div className="text-[24px] mb-1 font-semibold" style={{ color: "#0c1b33" }}>
+              <div className="rounded-2xl p-4 sm:p-6 mb-2 bg-[var(--rv-ch1-chip-bg)] border-[1.5px] border-[var(--rv-ch1)]">
+                <div className="text-[24px] mb-1 font-semibold text-foreground">
                   Receipt notice registered
                 </div>
-                <div className="text-[14px]" style={{ color: "#3a4f63" }}>
+                <div className="text-[14px] text-muted-foreground">
                   Rahvana now has the core case reference needed to monitor status changes.
                 </div>
               </div>
@@ -1533,16 +1283,13 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
                 <StatusTimelinePanel record={savedRecord} />
               </div>
               {vaultDocs[RECEIPT_NOTICE_DOC_ID]?.length > 0 && (
-                <div
-                  className="rounded-xl px-5 py-3 mt-3 flex items-center gap-3"
-                  style={{ background: "#f4f7fb", border: "1px solid #d0e4f7" }}
-                >
-                  <span style={{ color: "#2f6fd4", fontSize: 18 }}>📄</span>
+                <div className="rounded-xl px-5 py-3 mt-3 flex items-center gap-3 bg-muted/50 border border-border">
+                  <span className="text-primary text-[18px]">📄</span>
                   <div>
-                    <div className="text-[13px] font-semibold" style={{ color: "#1c2b3a" }}>
+                    <div className="text-[13px] font-semibold text-foreground">
                       Receipt notice saved to document vault
                     </div>
-                    <div className="text-[11px]" style={{ color: "#6b8097" }}>
+                    <div className="text-[11px] text-muted-foreground">
                       {vaultDocs[RECEIPT_NOTICE_DOC_ID].map((v) => v.file.name).join(", ")}
                       {" · "}
                       {vaultDocs[RECEIPT_NOTICE_DOC_ID][0].quality}
@@ -1566,7 +1313,7 @@ const RegisterReceiptStep: React.FC<RegisterReceiptStepProps> = ({
           )}
 
           {tool.footer_note && (
-            <div className="mt-8 text-xs border-t pt-4" style={{ color: "#6b8097" }}>
+            <div className="mt-8 text-xs border-t border-border pt-4 text-muted-foreground">
               {tool.footer_note}
             </div>
           )}

@@ -37,9 +37,9 @@ function resourceLabel(t: LedgerTransaction): string | null {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-line py-2.5 last:border-b-0">
-      <dt className="shrink-0 text-[12.5px] font-medium text-subtle">{label}</dt>
-      <dd className="min-w-0 text-right text-[13px] font-semibold text-strong">{children}</dd>
+    <div className="flex items-start justify-between gap-4 border-b border-slate-100 py-2.5 last:border-b-0">
+      <dt className="shrink-0 text-[12.5px] font-medium text-slate-500">{label}</dt>
+      <dd className="min-w-0 text-right text-[13px] font-semibold text-slate-800">{children}</dd>
     </div>
   );
 }
@@ -79,18 +79,18 @@ export function TransactionDetailModal({ transaction: t, onClose }: Props) {
     >
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-surface-raised shadow-2xl sm:max-w-lg sm:rounded-3xl">
+      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-lg sm:rounded-3xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
           className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/5 transition-colors hover:bg-black/10"
         >
-          <X size={14} strokeWidth={2.5} className="text-subtle" />
+          <X size={14} strokeWidth={2.5} className="text-slate-600" />
         </button>
 
         {/* Header */}
-        <div className="shrink-0 border-b border-rahvana-primary/15 bg-gradient-to-br from-rahvana-primary/10 to-rahvana-primary/5 px-5 pt-6 pb-5">
+        <div className="shrink-0 border-b border-[#0d7377]/15 bg-gradient-to-br from-[#0d7377]/10 to-[#0d7377]/5 px-5 pt-6 pb-5">
           <div className="flex items-center gap-3 pr-8">
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${category.tile}`}
@@ -100,11 +100,11 @@ export function TransactionDetailModal({ transaction: t, onClose }: Props) {
             <div className="min-w-0">
               <h2
                 id="txn-detail-title"
-                className="truncate text-[16px] font-extrabold tracking-tight text-brand-text"
+                className="truncate text-[16px] font-extrabold tracking-tight text-[#0d7377]"
               >
                 Transaction Details
               </h2>
-              <p className="text-[12px] font-medium text-subtle">{category.label}</p>
+              <p className="text-[12px] font-medium text-slate-600">{category.label}</p>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between gap-3">
@@ -114,7 +114,7 @@ export function TransactionDetailModal({ transaction: t, onClose }: Props) {
               {status.label}
             </span>
             <span
-              className={`text-[17px] font-extrabold tabular-nums ${amount >= 0 ? "text-success" : "text-strong"}`}
+              className={`text-[17px] font-extrabold tabular-nums ${amount >= 0 ? "text-emerald-600" : "text-slate-900"}`}
             >
               {formatSignedCredits(t.amount)}
             </span>
@@ -137,18 +137,18 @@ export function TransactionDetailModal({ transaction: t, onClose }: Props) {
             <span className="tabular-nums">{formatCredits(t.balance_before)} Credits</span>
           </Row>
           <Row label="Balance After">
-            <span className="text-brand-text tabular-nums">
+            <span className="text-[#0d7377] tabular-nums">
               {formatCredits(t.balance_after)} Credits
             </span>
           </Row>
         </dl>
 
         {/* Footer */}
-        <div className="shrink-0 border-t border-line px-5 py-4">
+        <div className="shrink-0 border-t border-slate-100 px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-2xl border border-line bg-surface-raised px-4 py-2.5 text-[14px] font-bold text-default transition-colors hover:bg-surface-sunken"
+            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-[14px] font-bold text-slate-700 transition-colors hover:bg-slate-50"
           >
             Close
           </button>

@@ -70,13 +70,13 @@ const IOMInfoStep = ({
         <div className="rounded bg-blue-600 px-3 py-1 text-sm font-semibold text-white sm:text-base">
           {t("bookAppointment.iomInfoStep.badge")}
         </div>
-        <h2 className="text-xl font-bold text-strong sm:text-2xl">
+        <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
           {t("bookAppointment.iomInfoStep.title")}
         </h2>
       </div>
 
-      <div className="space-y-6 rounded-xl border border-info/30 bg-linear-to-br from-blue-50 to-blue-100 p-4 sm:p-8">
-        <p className="text-base text-default sm:text-lg">
+      <div className="space-y-6 rounded-xl border border-blue-200 bg-linear-to-br from-blue-50 to-blue-100 p-4 sm:p-8">
+        <p className="text-base text-slate-700 sm:text-lg">
           {t("bookAppointment.iomInfoStep.subtitle")}
         </p>
 
@@ -121,7 +121,7 @@ const IOMInfoStep = ({
               className={isFutureDob ? "border-red-500 focus-visible:ring-red-500" : ""}
             />
             {isFutureDob && (
-              <p className="text-xs font-medium text-danger">
+              <p className="text-xs font-medium text-red-500">
                 {t("bookAppointment.validation.dobFuture") !==
                 "bookAppointment.validation.dobFuture"
                   ? t("bookAppointment.validation.dobFuture")
@@ -202,13 +202,13 @@ const IOMInfoStep = ({
               name="destinationCountry"
               value={formData.destinationCountry || "United States"}
               disabled
-              className="cursor-not-allowed bg-surface-sunken font-medium text-default"
+              className="cursor-not-allowed bg-gray-100 font-medium text-gray-700"
             />
           </div>
         </div>
 
         {error && (
-          <div className="rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             {error}
           </div>
         )}

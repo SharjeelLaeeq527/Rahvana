@@ -32,13 +32,13 @@ interface JourneyGuidePageProps {
 }
 
 const ToolLoadingState = () => (
-  <div className="flex min-h-[50vh] w-full items-center justify-center bg-surface">
+  <div className="flex min-h-[50vh] w-full items-center justify-center bg-[#f8fafc]">
     <Loader size="md" text="Loading tool..." className="!gap-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-0" />
   </div>
 );
 
 const GuideLoadingState = () => (
-  <div className="flex min-h-[50vh] w-full items-center justify-center bg-surface">
+  <div className="flex min-h-[50vh] w-full items-center justify-center bg-[#f8fafc]">
     <Loader size="md" text="Loading guide..." className="!gap-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-0" />
   </div>
 );
@@ -204,7 +204,7 @@ const DynamicMultiStepForm = dynamic(
       }),
   {
     loading: () => (
-      <div className="flex min-h-[60vh] w-full items-center justify-center bg-surface">
+      <div className="flex min-h-[60vh] w-full items-center justify-center bg-[#f8fafc]">
         <Loader size="md" text="Loading form wizard..." />
       </div>
     ),
@@ -326,7 +326,7 @@ function extractFormCode(href: string | null): string | null {
   if (detectedFormCode) {
     return (
       <div
-        className="journey-guide-page fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface font-sans animate-in fade-in duration-200"
+        className="journey-guide-page fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f8fafc] font-sans animate-in fade-in duration-200"
         style={{ top: journeyHeaderBottom }}
         role="dialog"
         aria-modal="true"
@@ -363,7 +363,7 @@ function extractFormCode(href: string | null): string | null {
 
   return (
     <div
-      className="journey-guide-page fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface font-sans animate-in fade-in duration-200"
+      className="journey-guide-page fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f8fafc] font-sans animate-in fade-in duration-200"
       style={{ top: journeyHeaderBottom }}
       role="dialog"
       aria-modal="true"
@@ -379,16 +379,16 @@ function extractFormCode(href: string | null): string | null {
             </PlanContext.Provider>
           ) : (
             <div className="min-h-full flex flex-col items-center justify-center p-6 text-center">
-              <h2 className="text-lg font-bold text-strong mb-2">
+              <h2 className="text-lg font-bold text-slate-900 mb-2">
                 {isTool ? "Tool Not Found" : "Guide Not Found"}
               </h2>
-              <p className="text-sm text-subtle mb-4">
+              <p className="text-sm text-slate-500 mb-4">
                 Could not load {isTool ? "tool" : "guide"} for: {" "}
-                <code className="text-xs bg-surface-sunken p-1 rounded">{guideUrl}</code>
+                <code className="text-xs bg-slate-100 p-1 rounded">{guideUrl}</code>
               </p>
               <button
                 onClick={onClose}
-                className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90"
+                className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90"
               >
                 Close
               </button>

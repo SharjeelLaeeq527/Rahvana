@@ -10,7 +10,6 @@ import {
 import { getServiceRoleClient } from "@/lib/api/authGuards";
 import { createClient } from "@/lib/supabase/server";
 import { requireActiveSession } from "@/lib/security/session-guard";
-import { resolveF4ServiceApplicant } from "@/lib/journey/f4ServiceApplicant";
 
 interface PoliceVerificationData {
   user_id?: string;
@@ -91,6 +90,11 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
 
+    const bodyWithApplicantId = {
+      ...body,
+      applicantId: body.applicantId || body.applicant_id,
+    };
+
     const requestId = generateRequestId();
 
     // Payment is decided here, never by the client (see book-appointment).
@@ -108,20 +112,40 @@ export async function POST(req: NextRequest) {
       journeyPlan = access;
     }
 
-    // F-4: each request belongs to one applicant (see book-appointment).
-    let f4ApplicantId: string | null = null;
-    if (isJourneyRequest && journeyPlan) {
-      const applicant = await resolveF4ServiceApplicant(
-        supabase,
-        user.id,
-        journeyPlan.journeyType,
-        body.applicantId || body.applicant_id,
-        body.candidateId || body.candidate_id || null
-      );
-      if (!applicant.ok) {
-        return Response.json({ error: applicant.error }, { status: applicant.status });
+    // F-4 specific: Validate applicant belongs to the journey
+    if (isJourneyRequest && journeyPlan?.journeyType === "F4") {
+      const applicantId = bodyWithApplicantId.applicantId;
+
+      if (!applicantId) {
+        return Response.json(
+          { error: "Applicant ID is required for F-4 PCC filings." },
+          { status: 400 }
+        );
       }
-      f4ApplicantId = applicant.applicantId;
+
+      // Fetch journey metadata
+      const { data: journey, error: journeyError } = await supabase
+        .from("journeys")
+        .select("metadata")
+        .eq("id", journeyPlan.journeyId)
+        .eq("user_id", user.id)
+        .single();
+
+      if (journeyError || !journey) {
+        return Response.json({ error: "Journey not found." }, { status: 404 });
+      }
+
+      // Validate applicant against journey roster
+      const applicants = journey.metadata?.applicants || [];
+
+      const applicantExists = applicants.some((a: { id: string }) => a.id === applicantId);
+
+      if (!applicantExists && applicantId !== "principal") {
+        return Response.json(
+          { error: "Applicant not found in this F-4 journey." },
+          { status: 400 }
+        );
+      }
     }
 
     const verificationData: PoliceVerificationData = {
@@ -178,7 +202,8 @@ export async function POST(req: NextRequest) {
       source: isJourneyRequest ? "journey" : "standalone",
       journey_slug: isJourneyRequest ? body.journey_slug || null : null,
       // F-4 only: Store selected applicant ID
-      applicant_id: f4ApplicantId,
+      applicant_id:
+        journeyPlan?.journeyType === "F4" ? bodyWithApplicantId.applicantId || null : null,
       awaiting_payment: !isJourneyRequest,
       payment_status: isJourneyRequest ? "paid" : "pending",
     };

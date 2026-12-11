@@ -10,9 +10,9 @@ const FD = "'Fraunces', Georgia, serif";
 const FB = "'DM Sans', system-ui, sans-serif";
 
 /* Cool, neutral paper — no warmth */
-const PAPER = "#f0f1f3";
+const PAPER = "var(--hcb-f0f1f3)";
 /* Fountain-pen dark blue-black ink */
-const INK = (a: number) => `rgba(12,18,42,${a})`;
+const INK = (a: number) => `color-mix(in srgb, var(--text-strong) ${a * 100}%, transparent)`;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
@@ -80,7 +80,7 @@ function SkipIntroButton({
         height: compact ? 90 : 110,
         pointerEvents: "none",
         background:
-          "radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--surface-raised) 85%, transparent) 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 70%)",
+          "radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--hcb-f0f1f3) 85%, transparent) 0%, color-mix(in srgb, var(--hcb-f0f1f3) 0%, transparent) 70%)",
       }}
     >
       <motion.button
@@ -237,7 +237,7 @@ function FullPageSketch({ go, vw, vh }: { go: boolean; vw: number; vh: number })
 
   /* Outline path: draws in via pathLength animation                            */
   const seg = (delay: number, dur: number, stroke: string, sw: number) => ({
-    stroke,
+    style: { stroke },
     strokeWidth: String(
       sw / scale
     ) /* compensate stroke for scale so width stays visually consistent */,
@@ -258,7 +258,7 @@ function FullPageSketch({ go, vw, vh }: { go: boolean; vw: number; vh: number })
 
   /* Shading path: opacity fade, no filter so strokes remain crisp              */
   const sh = (delay: number, stroke: string, sw: number) => ({
-    stroke,
+    style: { stroke },
     strokeWidth: String(sw / scale),
     strokeLinecap: "round" as const,
     fill: "none",

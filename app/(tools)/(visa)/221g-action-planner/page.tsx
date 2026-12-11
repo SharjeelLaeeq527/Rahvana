@@ -128,7 +128,7 @@ export default function TwentyTwoOneGActionPlanner() {
             <button
               type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-surface-raised/10"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-white/10"
               title="Clear saved standalone draft and reset form"
             >
               <RotateCcw className="h-4 w-4" />
@@ -138,7 +138,7 @@ export default function TwentyTwoOneGActionPlanner() {
           <button
             type="button"
             onClick={() => setWelcomeRequest((n) => n + 1)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-surface-raised/10"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-white/10"
           >
             <CircleHelp className="h-4 w-4" />
             <span>What&apos;s this?</span>
@@ -150,15 +150,15 @@ export default function TwentyTwoOneGActionPlanner() {
       {mounted && savedResult && (
         <div className="mb-6 rounded-xl border border-[var(--tool-accent)]/25 bg-[var(--tool-accent-tint)] p-3.5 text-left">
           <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-tool-accent-ink uppercase">
+            <span className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[var(--tool-accent-dark)] uppercase">
               <CheckCircle2 className="h-3.5 w-3.5 text-[var(--tool-accent)]" />
               Last Saved Response Packet
             </span>
-            <span className="text-xs font-semibold text-tool-accent-ink">
+            <span className="text-xs font-semibold text-[var(--tool-accent-dark)]">
               {savedResult.formData.caseNumber || savedResult.formData.visaCategory || "Completed"}
             </span>
           </div>
-          <p className="mt-1 text-xs text-subtle">
+          <p className="mt-1 text-xs text-slate-600">
             Your customized action plan and packet checklist are loaded and ready for review or
             export.
           </p>

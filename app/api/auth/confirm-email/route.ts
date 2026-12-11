@@ -4,7 +4,6 @@ import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 import { checkRateLimit, rateLimitResponse } from "@/lib/security/rate-limit";
 import { auditLog, auditBlocked } from "@/lib/security/audit-log";
-import { safeCompare, isTokenExpired, findAuthUserByEmail } from "@/lib/security/auth-helpers";
 
 // Create admin client
 const supabaseAdmin = createClient(
@@ -38,13 +37,15 @@ export async function GET(request: NextRequest) {
     // Hash the provided token
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
 
-    // Find the user (indexed profile lookup + paginated fallback)
-    const { user, error: listError } = await findAuthUserByEmail(supabaseAdmin, email);
+    // Find the user
+    const { data: users, error: listError } = await supabaseAdmin.auth.admin.listUsers();
 
     if (listError) {
-      console.error("Error finding user:", listError);
+      console.error("Error listing users:", listError);
       return NextResponse.redirect(new URL("/login?error=server_error", request.url));
     }
+
+    const user = users.users.find((u) => u.email?.toLowerCase() === email.toLowerCase());
 
     if (!user) {
       return NextResponse.redirect(new URL("/login?error=user_not_found", request.url));
@@ -54,17 +55,17 @@ export async function GET(request: NextRequest) {
     const storedTokenHash = user.user_metadata?.confirm_token_hash;
     const tokenExpiry = user.user_metadata?.confirm_token_expiry;
 
-    if (typeof storedTokenHash !== "string" || !tokenExpiry) {
+    if (!storedTokenHash || !tokenExpiry) {
       return NextResponse.redirect(new URL("/login?error=invalid_link", request.url));
     }
 
-    // Check if token matches using constant-time comparison
-    if (!safeCompare(tokenHash, storedTokenHash)) {
+    // Check if token matches
+    if (tokenHash !== storedTokenHash) {
       return NextResponse.redirect(new URL("/login?error=invalid_link", request.url));
     }
 
-    // Check if token expired (fails closed on invalid/unparseable dates)
-    if (isTokenExpired(tokenExpiry)) {
+    // Check if token expired
+    if (new Date() > new Date(tokenExpiry)) {
       return NextResponse.redirect(new URL("/login?error=link_expired", request.url));
     }
 

@@ -147,7 +147,7 @@ export function StepStatusIcon({ status, index }: { status: string; index: numbe
 
   if (status === "locked") {
     return (
-      <div className="flex size-7 items-center justify-center rounded-full border-2 border-neutral-300 bg-neutral-100 text-neutral-400">
+      <div className="flex size-7 items-center justify-center rounded-full border-2 border-line-strong bg-surface-sunken text-faint">
         <Lock size={12} strokeWidth={2.5} />
       </div>
     );
@@ -188,7 +188,7 @@ export function StepRow({
               ? "border-[var(--hcl-8b4388)] bg-[linear-gradient(100deg,#520a50_0%,#2f062e_58%,color-mix(in srgb, var(--hcb-0b4f3a) 88%, transparent)_76%,#0b4f3a_100%)] text-white"
               : "border-[var(--hcl-b9bbe2)] bg-[linear-gradient(100deg,#8284bf_0%,#4e518c_58%,color-mix(in srgb, var(--hcb-0b4f3a) 88%, transparent)_76%,#0b4f3a_100%)] text-white"
           : isLocked
-            ? "border-neutral-200 bg-neutral-50 text-neutral-400 opacity-80"
+            ? "border-line bg-surface text-faint opacity-80"
             : `bg-surface-raised/95 ${chapter.border} ${chapter.text}`
       } ${isCurrent && !isDone && !isLocked ? "before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full" : ""}`}
       style={
@@ -230,7 +230,7 @@ export function StepRow({
         </div>
       </div>
       {isLocked ? (
-        <span className="shrink-0 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-400">
+        <span className="shrink-0 rounded-full border border-line bg-surface-sunken px-2 py-0.5 text-[10px] font-bold text-faint">
           Upgrade
         </span>
       ) : (

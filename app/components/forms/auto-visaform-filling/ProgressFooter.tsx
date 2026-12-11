@@ -24,7 +24,7 @@ export function ProgressFooter({ current, total, progress, sections }: ProgressF
 
   return (
     <div
-      className="mt-8 border-t border-rahvana-primary-pale py-4 px-3 sm:py-6 sm:px-4 md:px-8"
+      className="mt-8 border-t border-[#e8f6f6] py-4 px-3 sm:py-6 sm:px-4 md:px-8"
       style={{
         background: "linear-gradient(135deg, #0b5f63 0%, #0d7377 50%, #0f8f94 100%)",
       }}

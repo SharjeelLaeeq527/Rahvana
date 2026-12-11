@@ -113,8 +113,8 @@ const explainer =
   return (
     <div className="flex flex-col mt-4">
       {/* Explainer Banner */}
-      <div className="relative bg-[#0e1e38] rounded-[16px] p-6 mb-4 overflow-hidden border border-white/10 shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
-  <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-[#8a6200] via-[#f0d98a] to-transparent opacity-85" />
+      <div className="relative bg-[var(--rv-launch-navy)] rounded-[16px] p-6 mb-4 overflow-hidden border border-white/10 shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+  <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-amber-600 via-amber-300 to-transparent opacity-85" />
 
   <div className="text-[10px] font-bold uppercase tracking-widest text-white/35 mb-2">
     {explainer.eyebrow}
@@ -131,20 +131,20 @@ const explainer =
 
       {/* AP Status Recorder Card */}
       {!isApSaved ? (
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-6 mb-4 shadow-[0_4px_24px_rgba(12,27,51,0.08)] transition-all">
+        <div className="bg-card border-[1.5px] border-border rounded-[16px] p-6 mb-4 shadow-sm transition-all">
           <div className="flex items-center gap-2.5 mb-5">
-            <div className="w-10 h-10 rounded-xl bg-[#fef8e8] border border-[#f0d98a] flex items-center justify-center shrink-0">
-              <Calendar size={18} className="text-[#8a6200]" strokeWidth={1.8} />
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <Calendar size={18} className="text-amber-600 dark:text-amber-400" strokeWidth={1.8} />
             </div>
             <div>
-              <div className="text-[14px] font-bold text-[#0c1b33]">{tool.recorder.title}</div>
-              <div className="text-[12px] text-[#6b8097]">{tool.recorder.subtitle}</div>
+              <div className="text-[14px] font-bold text-foreground">{tool.recorder.title}</div>
+              <div className="text-[12px] text-muted-foreground">{tool.recorder.subtitle}</div>
             </div>
           </div>
 
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#6b8097]">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 Did you receive a 221(g) or AP notice?
               </div>
               <div className="flex gap-2">
@@ -152,8 +152,8 @@ const explainer =
                   onClick={() => setApDetails({ ...apDetails, received: true })}
                   className={`flex-1 p-2.5 rounded-lg border-[1.5px] text-[13px] font-bold transition-all ${
                     apDetails.received === true
-                      ? "bg-[#fef8e8] border-[#8a6200] text-[#8a6200]"
-                      : "bg-white border-[#d0e4f7] text-[#3a4f63] hover:border-[#3a4f63]"
+                      ? "bg-amber-500/10 border-amber-500/50 text-amber-700 dark:text-amber-400"
+                      : "bg-card border-border text-muted-foreground hover:border-foreground/50"
                   }`}
                 >
                   Yes, AP received
@@ -162,8 +162,8 @@ const explainer =
                   onClick={() => setApDetails({ ...apDetails, received: false })}
                   className={`flex-1 p-2.5 rounded-lg border-[1.5px] text-[13px] font-bold transition-all ${
                     apDetails.received === false
-                      ? "bg-[#e8f5ef] border-[#a8d9be] text-[#15744f]"
-                      : "bg-white border-[#d0e4f7] text-[#3a4f63] hover:border-[#3a4f63]"
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
+                      : "bg-card border-border text-muted-foreground hover:border-foreground/50"
                   }`}
                 >
                   No, awaiting outcome
@@ -173,7 +173,7 @@ const explainer =
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wide text-[#6b8097]">
+                <label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                   Date of Interview (when AP was placed)
                 </label>
                 <input
@@ -186,7 +186,7 @@ const explainer =
                       interviewDate: e.target.value,
                     })
                   }
-                  className="p-2.5 border-[1.5px] border-[#d0e4f7] rounded-lg text-[14px] outline-none focus:border-primary transition-all"
+                  className="p-2.5 border-[1.5px] border-border bg-background text-foreground rounded-lg text-[14px] outline-none focus:border-primary transition-all"
                 />
               </div>
               {/* Live status tracking card */}
@@ -195,43 +195,43 @@ const explainer =
                 const lastChecked = state.metadata?.admin_last_check_date as string | undefined;
                 const statusDotColor =
                   liveStatus === "Issued" || liveStatus === "Approved"
-                    ? "#15744f"
+                    ? "rgb(21, 116, 79)"
                     : liveStatus === "Refused"
-                      ? "#dc2626"
+                      ? "rgb(220, 38, 38)"
                       : liveStatus === "Administrative Processing" || liveStatus === "221(g)"
-                        ? "#d97706"
+                        ? "rgb(217, 119, 6)"
                         : liveStatus === "Ready"
-                          ? "#2563eb"
-                          : "#6b8097";
+                          ? "rgb(37, 99, 235)"
+                          : "rgb(107, 128, 151)";
                 return (
-                  <div className="rounded-xl border border-[#d0e4f7] bg-[#f8fafc] overflow-hidden">
-                    <div className="flex items-center gap-2 px-4 py-2 border-b border-[#e8f1fb] bg-white">
+                  <div className="rounded-xl border border-border bg-muted/40 overflow-hidden">
+                    <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-card">
                       <span
                         className="w-1.5 h-1.5 rounded-full animate-pulse"
-                        style={{ backgroundColor: liveStatus ? statusDotColor : "#d0e4f7" }}
+                        style={{ backgroundColor: liveStatus ? statusDotColor : "hsl(var(--border))" }}
                       />
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#6b8097]">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                         Live CEAC Status
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 divide-x divide-[#e8f1fb]">
+                    <div className="grid grid-cols-2 divide-x divide-border">
                       <div className="px-4 py-3">
-                        <div className="text-[10px] font-semibold text-[#6b8097] mb-1">
+                        <div className="text-[10px] font-semibold text-muted-foreground mb-1">
                           Current Status
                         </div>
-                        <div className="text-[14px] font-bold text-[#0c1b33]">
+                        <div className="text-[14px] font-bold text-foreground">
                           {liveStatus || (
-                            <span className="text-[#9ab0c8] font-normal italic text-[13px]">
+                            <span className="text-muted-foreground/60 font-normal italic text-[13px]">
                               Awaiting update
                             </span>
                           )}
                         </div>
                       </div>
                       <div className="px-4 py-3">
-                        <div className="text-[10px] font-semibold text-[#6b8097] mb-1">
+                        <div className="text-[10px] font-semibold text-muted-foreground mb-1">
                           Last Checked
                         </div>
-                        <div className="text-[14px] font-bold text-[#0c1b33]">
+                        <div className="text-[14px] font-bold text-foreground">
                           {lastChecked ? (
                             new Date(lastChecked).toLocaleDateString("en-US", {
                               month: "short",
@@ -239,7 +239,7 @@ const explainer =
                               year: "numeric",
                             })
                           ) : (
-                            <span className="text-[#9ab0c8] font-normal italic text-[13px]">, </span>
+                            <span className="text-muted-foreground/60 font-normal italic text-[13px]">, </span>
                           )}
                         </div>
                       </div>
@@ -250,14 +250,14 @@ const explainer =
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold uppercase tracking-wide text-[#6b8097]">
+              <label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 Notes (optional)
               </label>
               <textarea
                 value={apDetails.notes}
                 onChange={(e) => setApDetails({ ...apDetails, notes: e.target.value })}
                 placeholder="e.g. 221(g) sheet received..."
-                className="p-2.5 border-[1.5px] border-[#d0e4f7] rounded-lg text-[14px] outline-none focus:border-primary transition-all min-h-[80px]"
+                className="p-2.5 border-[1.5px] border-border bg-background text-foreground rounded-lg text-[14px] outline-none focus:border-primary transition-all min-h-[80px]"
               />
             </div>
 
@@ -285,32 +285,32 @@ const explainer =
             </button>
 
             {refusedPromptOpen && (
-              <div className="mt-4 bg-[#fff7ed] border border-[#f0d98a] rounded-xl p-5 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="text-[12px] font-bold uppercase tracking-wide text-[#8a6200] mb-2">
+              <div className="mt-4 bg-amber-500/10 border border-amber-500/30 rounded-xl p-5 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="text-[12px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400 mb-2">
                   One more question
                 </div>
-                <p className="text-[13.5px] text-[#3a4f63] leading-relaxed mb-4">
+                <p className="text-[13.5px] text-foreground/85 leading-relaxed mb-4">
                   Your CEAC status is <strong>Refused</strong>. This can mean two very different
                   things. Which one applies to your case?
                 </p>
                 <div className="flex flex-col gap-2">
                   <button
                     onClick={() => clarifyRefusedSubType("refusal_221g")}
-                    className="w-full p-3.5 rounded-lg border-[1.5px] border-[#f0d98a] bg-white text-[13px] font-semibold text-[#8a6200] text-left hover:bg-[#fef8e8] transition-all"
+                    className="w-full p-3.5 rounded-lg border-[1.5px] border-amber-500/30 bg-card text-[13px] font-semibold text-amber-700 dark:text-amber-400 text-left hover:bg-amber-500/10 transition-all"
                   >
                     <span className="font-black">221(g)</span>, Officer requested more documents or
                     info. Case is still active.
                   </button>
                   <button
                     onClick={() => clarifyRefusedSubType("refusal_final")}
-                    className="w-full p-3.5 rounded-lg border-[1.5px] border-[#fecdd3] bg-white text-[13px] font-semibold text-[#9f1239] text-left hover:bg-[#fff1f2] transition-all"
+                    className="w-full p-3.5 rounded-lg border-[1.5px] border-destructive/30 bg-card text-[13px] font-semibold text-destructive text-left hover:bg-destructive/10 transition-all"
                   >
                     <span className="font-black">Final Denial</span>, Officer denied under a
                     specific ground (INA §212 etc.)
                   </button>
                   <button
                     onClick={() => setRefusedPromptOpen(false)}
-                    className="text-[12px] text-[#6b8097] hover:text-[#1c2b3a] mt-1 text-center"
+                    className="text-[12px] text-muted-foreground hover:text-foreground mt-1 text-center"
                   >
                     Not sure yet, I&apos;ll check my notice
                   </button>
@@ -320,9 +320,9 @@ const explainer =
           </div>
         </div>
       ) : (
-        <div className="bg-white border-[1.5px] border-[#f0d98a] rounded-[16px] p-6 mb-4 shadow-[0_4px_24px_rgba(12,27,51,0.08)] animate-in fade-in duration-300">
+        <div className="bg-card border-[1.5px] border-amber-500/30 rounded-[16px] p-6 mb-4 shadow-sm animate-in fade-in duration-300">
           <div className="flex items-center justify-between mb-4">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-[#8a6200]">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               AP Details Recorded, Tracking Active
             </div>
             <button
@@ -334,8 +334,8 @@ const explainer =
           </div>
           <div className="grid grid-cols-2 gap-y-4 gap-x-6">
             <div>
-              <div className="text-[11px] text-[#6b8097] font-medium mb-0.5">Interview Date</div>
-              <div className="text-[13px] font-bold text-[#0c1b33]">
+              <div className="text-[11px] text-muted-foreground font-medium mb-0.5">Interview Date</div>
+              <div className="text-[13px] font-bold text-foreground">
                 {apDetails.interviewDate
                   ? new Date(apDetails.interviewDate + "T00:00:00").toLocaleDateString("en-US", {
                       year: "numeric",
@@ -346,10 +346,10 @@ const explainer =
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#6b8097] font-medium mb-0.5">
+              <div className="text-[11px] text-muted-foreground font-medium mb-0.5">
                 221(g) / AP Received
               </div>
-              <div className="text-[13px] font-bold text-[#0c1b33]">
+              <div className="text-[13px] font-bold text-foreground">
                 {apDetails.received === true
                   ? "Yes, 221(g) received"
                   : apDetails.received === false
@@ -358,14 +358,14 @@ const explainer =
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#6b8097] font-medium mb-0.5">CEAC Status</div>
-              <div className="text-[13px] font-bold text-[#0c1b33]">
+              <div className="text-[11px] text-muted-foreground font-medium mb-0.5">CEAC Status</div>
+              <div className="text-[13px] font-bold text-foreground">
                 {state.metadata?.admin_case_status || apDetails.ceacStatus || ""}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#6b8097] font-medium mb-0.5">Last Checked</div>
-              <div className="text-[13px] font-bold text-[#0c1b33]">
+              <div className="text-[11px] text-muted-foreground font-medium mb-0.5">Last Checked</div>
+              <div className="text-[13px] font-bold text-foreground">
                 {state.metadata?.admin_last_check_date
                   ? new Date(state.metadata.admin_last_check_date).toLocaleDateString("en-US", {
                       month: "short",
@@ -383,9 +383,9 @@ const explainer =
             </div>
           </div>
           {apDetails.notes && (
-            <div className="mt-4 pt-4 border-t border-[#f0d98a]">
-              <div className="text-[11px] text-[#6b8097] font-medium mb-1">Notes</div>
-              <div className="text-[13px] text-[#3a4f63] leading-relaxed">{apDetails.notes}</div>
+            <div className="mt-4 pt-4 border-t border-amber-500/20">
+              <div className="text-[11px] text-muted-foreground font-medium mb-1">Notes</div>
+              <div className="text-[13px] text-foreground/85 leading-relaxed">{apDetails.notes}</div>
             </div>
           )}
         </div>
@@ -393,21 +393,21 @@ const explainer =
 
       {/* Docs Requested Alert */}
       {apDetails.docsRequested === "yes" && isApSaved && (
-        <div className="bg-[#fef8e8] border-[1.5px] border-[#f0d98a] rounded-[16px] p-5 mb-4 shadow-[0_4px_12px_rgba(12,27,51,0.04)] animate-in slide-in-from-top-2 duration-300">
+        <div className="bg-amber-500/10 border-[1.5px] border-amber-500/30 rounded-[16px] p-5 mb-4 shadow-xs animate-in slide-in-from-top-2 duration-300">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[18px]">📎</span>
-            <div className="text-[14px] font-bold text-[#8a6200]">
+            <div className="text-[14px] font-bold text-amber-700 dark:text-amber-400">
               Additional documents were requested
             </div>
           </div>
-          <div className="text-[13px] text-[#8a6200] leading-relaxed mb-4">
+          <div className="text-[13px] text-amber-700/90 dark:text-amber-300/90 leading-relaxed mb-4">
             The consulate has requested additional documents as part of your 221(g) or AP process.
             Review the request carefully, provide exactly what was asked, and submit via the method
             specified.
           </div>
           <button
             onClick={() => setToolHref("/document-vault")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#8a6200] text-white rounded-lg text-[13px] font-bold transition-all hover:opacity-90 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-700 text-white rounded-lg text-[13px] font-bold transition-all hover:opacity-90 cursor-pointer"
           >
             <Upload size={14} />
             <span>Save documents to Document Vault</span>
@@ -416,9 +416,9 @@ const explainer =
       )}
 
       {/* Update Log Card */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-6 mb-4 shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+      <div className="bg-card border-[1.5px] border-border rounded-[16px] p-6 mb-4 shadow-sm">
         <div className="flex items-center justify-between mb-4">
-          <div className="text-[14px] font-bold text-[#0c1b33]">Case Update Log</div>
+          <div className="text-[14px] font-bold text-foreground">Case Update Log</div>
           <button
             onClick={() => setIsApUpdateModalOpen(true)}
             className="text-[12px] font-bold text-primary hover:underline cursor-pointer"
@@ -428,14 +428,14 @@ const explainer =
         </div>
         <div className="flex flex-col gap-2">
           {apUpdateLog.length === 0 ? (
-            <div className="text-[13px] text-[#6b8097] italic py-2">
+            <div className="text-[13px] text-muted-foreground italic py-2">
               No updates logged yet. Add updates each time you check CEAC or receive new
               information.
             </div>
           ) : (
             apUpdateLog.map((entry: any, i: number) => (
-              <div key={i} className="bg-[#f4f7fb] border border-[#d0e4f7] rounded-xl p-3">
-                <div className="text-[11px] font-bold text-[#6b8097] mb-1">
+              <div key={i} className="bg-muted/40 border border-border rounded-xl p-3">
+                <div className="text-[11px] font-bold text-muted-foreground mb-1">
                   {new Date(entry.date + "T00:00:00").toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -443,7 +443,7 @@ const explainer =
                   })}
                   {entry.ceac && ` · CEAC: ${entry.ceac}`}
                 </div>
-                <div className="text-[13px] text-[#3a4f63] leading-relaxed">
+                <div className="text-[13px] text-foreground/85 leading-relaxed">
                   {entry.note || "Status checked, no change noted."}
                 </div>
               </div>
@@ -464,29 +464,29 @@ const explainer =
         {tool.info_sections.map((section: any, idx: number) => (
           <div
             key={idx}
-            className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-5 shadow-[0_4px_20px_rgba(12,27,51,0.06)]"
+            className="bg-card border-[1.5px] border-border rounded-[16px] p-5 shadow-xs"
           >
             <div className="flex items-center gap-2.5 mb-4">
               <div
                 className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
                   section.type === "sky"
-                    ? "bg-[#e8f1fb] border-[#d0e4f7]"
-                    : "bg-[#e8f6f6] border-[#9fd6d6]"
+                    ? "bg-blue-500/10 border-blue-500/30"
+                    : "bg-teal-500/10 border-teal-500/30"
                 }`}
               >
                 {section.icon === "info" ? (
-                  <Info size={16} className="text-[#2f6fd4]" strokeWidth={2} />
+                  <Info size={16} className="text-blue-600 dark:text-blue-400" strokeWidth={2} />
                 ) : (
-                  <Check size={16} className="text-[#0d6b6b]" strokeWidth={2.5} />
+                  <Check size={16} className="text-teal-600 dark:text-teal-400" strokeWidth={2.5} />
                 )}
               </div>
-              <div className="text-[14px] font-bold text-[#0c1b33]">{section.title}</div>
+              <div className="text-[14px] font-bold text-foreground">{section.title}</div>
             </div>
             <div className="flex flex-col gap-2.5">
               {section.items.map((item: string, i: number) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="w-1 h-1 rounded-full bg-[#d0e4f7] mt-[7.5px] shrink-0" />
-                  <span className="text-[13px] text-[#3a4f63] leading-relaxed">{item}</span>
+                  <div className="w-1 h-1 rounded-full bg-border mt-[7.5px] shrink-0" />
+                  <span className="text-[13px] text-muted-foreground leading-relaxed">{item}</span>
                 </div>
               ))}
             </div>

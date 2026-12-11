@@ -8,7 +8,6 @@ import { checkRateLimit, rateLimitResponse } from "@/lib/security/rate-limit";
 import { auditLog, auditBlocked } from "@/lib/security/audit-log";
 import { validateStrongPassword } from "@/lib/security/password";
 import { isStagingEmailAllowed } from "@/lib/security/staging-access";
-import { findAuthUserByEmail } from "@/lib/security/auth-helpers";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -20,6 +19,14 @@ const supabaseAdmin = createClient(
     },
   }
 );
+
+// Constant-time comparison
+function safeCompare(a: string, b: string) {
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  if (hashA.length !== hashB.length) return false;
+  return crypto.timingSafeEqual(hashA, hashB);
+}
 
 export async function POST(request: NextRequest) {
   // ── Rate Limit ──
@@ -84,23 +91,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: msg(E.AUTH_PASSWORD_TOO_WEAK) }, { status: 400 });
     }
 
-    // Check existing user (indexed profile lookup + paginated fallback)
-    const { user: existingUser, error: lookupError } = await findAuthUserByEmail(
-      supabaseAdmin,
-      email
-    );
+    // List users to check existing
+    const { data: users } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 100,
+    });
 
-    if (lookupError) {
-      console.error("Error looking up existing user:", lookupError);
-      return NextResponse.json(
-        {
-          success: false,
-          code: E.AUTH_SIGNUP_CREATE_FAILED,
-          message: msg(E.AUTH_SIGNUP_CREATE_FAILED),
-        },
-        { status: 500 }
-      );
-    }
+    const existingUser = users?.users?.find((u) =>
+      safeCompare(u.email?.toLowerCase() || "", email)
+    );
 
     // Build confirmation token & link (for both new and existing unconfirmed users)
     const confirmToken = crypto.randomBytes(32).toString("hex");

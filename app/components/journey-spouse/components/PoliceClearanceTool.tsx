@@ -90,24 +90,28 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
   const currentSteps = pccOverlayMode === "service" ? data.serviceSteps : data.guideSteps;
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border p-6 rounded-2xl bg-white">
+    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border border-border p-6 rounded-2xl bg-card">
       <div className="flex items-center gap-1.5 flex-wrap mb-3.5 sm:mb-8">
         {data.chips.map((chip: any, i: number) => (
           <span
             key={i}
-            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "pcc" ? "bg-blue-50 text-blue-700 border-blue-100" : "bg-purple-50 text-purple-700 border-purple-100"}`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${
+              chip.type === "pcc"
+                ? "bg-primary/10 text-primary border-primary/20"
+                : "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30"
+            }`}
           >
             {chip.label}
           </span>
         ))}
       </div>
 
-      <div className="relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl p-8 mb-6 overflow-hidden">
+      <div className="relative bg-[rgb(14,30,56)] rounded-2xl border border-zinc-50/10 shadow-2xl p-8 mb-6 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-blue-500 to-transparent opacity-75" />
-        <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
+        <div className="text-[10px] font-black tracking-widest uppercase text-zinc-50/30 mb-1">
           {data.decisionModule.eyebrow}
         </div>
-        <div className="text-xl text-white/95 font-bold mb-6">{data.decisionModule.heading}</div>
+        <div className="text-xl text-zinc-50/95 font-bold mb-6">{data.decisionModule.heading}</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {data.decisionModule.paths.map((p: any) => (
             <button
@@ -118,20 +122,20 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                 setPccOverlayStep(0);
                 setIsPccOverlayOpen(true);
               }}
-              className="p-5 bg-white/5 border border-white/10 rounded-xl text-left hover:bg-white/10 transition-all group"
+              className="p-5 bg-zinc-50/5 border border-zinc-50/10 rounded-xl text-left hover:bg-zinc-50/10 transition-all group"
             >
               <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">
                 {p.icon}
               </div>
               <div className="text-sm font-bold text-white mb-1">{p.title}</div>
-              <div className="text-[10px] text-white/50 leading-tight">{p.sub}</div>
+              <div className="text-[10px] text-zinc-50/50 leading-tight">{p.sub}</div>
             </button>
           ))}
         </div>
       </div>
 
-      <div className="bg-slate-50 border rounded-2xl p-6 mb-6">
-        <div className="text-sm font-bold flex items-center gap-2 mb-4">
+      <div className="bg-muted/40 border border-border rounded-2xl p-6 mb-6">
+        <div className="text-sm font-bold text-foreground flex items-center gap-2 mb-4">
           <Search size={16} /> {data.trackingCard.title}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -143,12 +147,12 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
             return (
               <div key={f.id} className="flex flex-col gap-1">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <label className="text-[10px] font-bold text-muted-foreground uppercase">
                     {f.label}
                   </label>
                   {!isDate && (
                     <span
-                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-slate-400"}`}
+                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-muted-foreground"}`}
                     >
                       {currentVal.length}/{MAX_LEN}
                     </span>
@@ -172,8 +176,8 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                     }
                     setPccData({ ...pccData, [f.id]: val });
                   }}
-                  className={`p-3 border rounded-xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm ${
-                    errors[f.id] ? "border-red-500 bg-red-50/30" : "border-slate-200"
+                  className={`p-3 border rounded-xl bg-background text-foreground focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm ${
+                    errors[f.id] ? "border-red-500 bg-red-500/10" : "border-border"
                   }`}
                 />
                 {errors[f.id] && (
@@ -308,15 +312,15 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
       )}
 
       {isPccOverlayOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border flex items-center gap-4">
             <button
               onClick={() => setIsPccOverlayOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -324,7 +328,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {pccOverlayStep + 1} / {currentSteps.length}
             </div>
           </div>
@@ -333,10 +337,10 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 {currentSteps[pccOverlayStep].label}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 {currentSteps[pccOverlayStep].heading}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">
                 {currentSteps[pccOverlayStep].instruction}
               </p>
 
@@ -350,10 +354,10 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                         setToolHref("/police-verification/apply?province=Sindh");
                       }
                     }}
-                    className="relative w-full bg-primary text-white py-4 rounded-xl font-bold hover:bg-primary/90 transition-colors mb-4"
+                    className="relative w-full bg-primary text-primary-foreground py-4 rounded-xl font-bold hover:bg-primary/90 transition-colors mb-4"
                   >
                     {tier !== "executive" && (
-                      <div className="absolute top-2 left-2 bg-white/20 p-1 rounded-md">
+                      <div className="absolute top-2 left-2 bg-zinc-50/20 p-1 rounded-md">
                         <Lock size={12} className="text-white" />
                       </div>
                     )}
@@ -366,7 +370,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                 {pccOverlayStep > 0 && (
                   <button
                     onClick={() => setPccOverlayStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground/80 hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
@@ -379,7 +383,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                       setIsPccOverlayOpen(false);
                     }
                   }}
-                  className="flex-1 bg-slate-900 text-white p-4 rounded-xl font-bold hover:bg-slate-800 transition-colors"
+                  className="flex-1 bg-primary text-primary-foreground p-4 rounded-xl font-bold hover:bg-primary/90 transition-colors"
                 >
                   {pccOverlayStep === currentSteps.length - 1 ? "Finish Guide" : "Next →"}
                 </button>

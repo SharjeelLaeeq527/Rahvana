@@ -84,12 +84,11 @@ describe("resolveCaseStrengthProfile", () => {
   });
 
   it("never falls back to the spouse profile: unknown, missing, or unregistered -> generic", () => {
-    for (const t of [undefined, null, "", "something-else", "F2A", "eb-2"]) {
+    for (const t of [undefined, null, "", "something-else", "F4", "eb-2"]) {
       expect(resolveCaseStrengthProfile(t).id).toBe("generic");
       expect(resolveCaseStrengthProfile(t)).not.toBe(IR1_PROFILE);
     }
-    expect(hasCaseStrengthProfile("F2A")).toBe(false);
-    expect(hasCaseStrengthProfile("F4")).toBe(true);
+    expect(hasCaseStrengthProfile("F4")).toBe(false);
     expect(hasCaseStrengthProfile("IR2")).toBe(true);
     expect(hasCaseStrengthProfile("ir2_candidate-2")).toBe(true);
     expect(hasCaseStrengthProfile("ir5_candidate-2")).toBe(true);

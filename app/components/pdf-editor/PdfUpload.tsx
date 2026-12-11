@@ -118,11 +118,11 @@ export function PDFUpload() {
 
             {/* Loading Overlay */}
             {loading && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-tool-card/70 backdrop-blur-[2px]">
+              <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-white/70 backdrop-blur-[2px]">
                 <div className="flex flex-col items-center gap-3">
-                  <div className="border-t-rahvana-primary h-8 w-8 animate-spin rounded-full border-4 border-tool-line" />
+                  <div className="border-t-rahvana-primary h-8 w-8 animate-spin rounded-full border-4 border-gray-200" />
 
-                  <p className="text-sm font-semibold text-tool-ink">
+                  <p className="text-sm font-semibold text-gray-700">
                     {t("pdfProcessing.editor.loading")}
                   </p>
                 </div>
@@ -133,14 +133,14 @@ export function PDFUpload() {
 
         {/* Error Message */}
         {error && (
-          <div className="mt-6 rounded-lg border-l-4 border-danger bg-danger-soft p-5">
+          <div className="mt-6 rounded-lg border-l-4 border-red-500 bg-red-50 p-5">
             <div className="flex items-start">
-              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-danger" />
+              <AlertCircle className="mt-0.5 mr-3 h-6 w-6 shrink-0 text-red-500" />
 
               <div>
-                <h3 className="mb-1 font-semibold text-danger">Error</h3>
+                <h3 className="mb-1 font-semibold text-red-800">Error</h3>
 
-                <p className="text-sm text-danger">{error}</p>
+                <p className="text-sm text-red-700">{error}</p>
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function PDFUpload() {
 
         {/* Success Result */}
         {result && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-tool-line bg-tool-card shadow-lg">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg">
             {/* Success Header */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-4">
               <div className="rounded-full bg-white/20 p-2">
@@ -168,23 +168,23 @@ export function PDFUpload() {
             <div className="p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Original Size */}
-                <div className="rounded-xl border border-tool-line bg-tool-paper p-4 text-center">
-                  <p className="mb-1 text-xs font-medium text-tool-muted">
+                <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">
+                  <p className="mb-1 text-xs font-medium text-gray-500">
                     {t("pdfProcessing.compress.originalSize")}
                   </p>
 
-                  <p className="text-lg font-bold text-tool-ink">
+                  <p className="text-lg font-bold text-gray-800">
                     {formatBytes(result.originalSize)}
                   </p>
                 </div>
 
                 {/* Total Pages */}
-                <div className="rounded-xl border border-success/20 bg-success-soft p-4 text-center">
-                  <p className="mb-1 text-xs font-medium text-success">
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-center">
+                  <p className="mb-1 text-xs font-medium text-emerald-600">
                     {t("pdfProcessing.merge.pages")}
                   </p>
 
-                  <p className="text-2xl font-bold text-success">{result.totalPages}</p>
+                  <p className="text-2xl font-bold text-emerald-700">{result.totalPages}</p>
                 </div>
               </div>
             </div>

@@ -256,7 +256,7 @@ export function PDFEditor() {
                   />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="theme-light w-44 bg-white z-50">
+              <DropdownMenuContent align="start" className="w-44 bg-white z-50">
                 <DropdownMenuItem
                   onClick={() => handleShapeSelect("check")}
                   className="px-4 py-2 flex items-center gap-2 cursor-pointer hover:bg-gray-50 transition-colors"

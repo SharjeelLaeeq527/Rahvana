@@ -37,7 +37,7 @@ export function PageGate({ feature, children, title, description, planTier, allo
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   // If plan is loading, show loading spinner instead of the restriction card
-  // We wrap the loader in a solid page-background screen with z-[9999] to completely mask
+  // We wrap the loader in a solid bg-[#fafcff] screen with z-[9999] to completely mask
   // the header/footer during access verification for a cleaner, premium user experience.
   if (plan.isLoading) {
     return (
@@ -75,22 +75,22 @@ export function PageGate({ feature, children, title, description, planTier, allo
   const tierColors =
     targetTier === "executive"
       ? {
-          icon: "text-[#9a6f00] dark:text-warning",
-          bg: "bg-[#fdf6e3] border-[#e8c96a] dark:bg-warning-soft dark:border-warning/30", // warm gold
+          icon: "text-[#9a6f00]",
+          bg: "bg-[#fdf6e3] border-[#e8c96a]", // warm gold
         }
       : targetTier === "premium"
         ? {
-          icon: "text-[#5a5a6e] dark:text-subtle",
-          bg: "bg-[#f0f0f0] border-[#c0c0cc] dark:bg-surface-sunken dark:border-line-strong", // cool grey/silver
+          icon: "text-[#5a5a6e]",
+          bg: "bg-[#f0f0f0] border-[#c0c0cc]", // cool grey/silver
         }
         : targetTier === "basic"
           ? {
-            icon: "text-[#2d7a7a] dark:text-brand-text",
-            bg: "bg-[#e8f4f4] border-[#a8d4d4] dark:bg-brand-soft dark:border-brand/30", // teal
+            icon: "text-[#2d7a7a]",
+            bg: "bg-[#e8f4f4] border-[#a8d4d4]", // teal
           }
           : {
-            icon: "text-[#6b8097] dark:text-subtle",
-            bg: "bg-[#f4f7fb] border-[#d0e4f7] dark:bg-surface-sunken dark:border-line-strong",
+            icon: "text-[#6b8097]",
+            bg: "bg-[#f4f7fb] border-[#d0e4f7]",
           };
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-sunken p-6">
@@ -155,7 +155,7 @@ export function PageGate({ feature, children, title, description, planTier, allo
               onClick={() => setShowUpgradeModal(true)}
               className={`group flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-[14px] font-bold text-white shadow-md transition-all ${
                 targetTier === "executive"
-                  ? "bg-[#0c1b33] text-white hover:bg-[#1a2b4a] dark:bg-warning dark:text-surface dark:hover:bg-warning/90"
+                  ? "bg-[#0c1b33] text-white hover:bg-[#1a2b4a]"
                   : "bg-primary hover:bg-primary/90 text-white"
               }`}
             >

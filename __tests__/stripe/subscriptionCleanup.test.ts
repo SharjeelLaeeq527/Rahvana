@@ -283,28 +283,6 @@ describe("IR-2 is its own journey for plan ownership", () => {
     expect(journeyTypeForVisaCategory("ir5_candidate-2")).toBe("IR5");
   });
 
-  it("maps every F-4 spelling to F4, never IR-1 or IR-5", () => {
-    expect(journeyTypeForVisaCategory("F-4")).toBe("F4");
-    expect(journeyTypeForVisaCategory("f4")).toBe("F4");
-    expect(journeyTypeForVisaCategory("f4_candidate2")).toBe("F4");
-    expect(journeyTypeForVisaCategory("f4_candidate5")).toBe("F4");
-  });
-
-  it("an F-4 upgrade retires only the old F-4 plan, never IR-1 or IR-5", async () => {
-    setPages([
-      plan("sub_f4_new", "F-4", "premium"),
-      plan("sub_f4_old", "F-4", "basic"),
-      plan("sub_ir1", "IR-1 / CR-1", "premium"),
-      plan("sub_ir5", "IR-5", "basic"),
-    ]);
-    const cancelled = await cancelSupersededSubscriptions({
-      customerId: "cus_1",
-      keepSubId: "sub_f4_new",
-      visaCategory: "F-4",
-    });
-    expect(cancelled).toEqual(["sub_f4_old"]);
-  });
-
   it("keeps the legacy IR1 default for categories that are not sold as journeys yet", () => {
     expect(journeyTypeForVisaCategory("F-2A")).toBe("IR1");
     expect(journeyTypeForVisaCategory("K-1 / K-2")).toBe("IR1");
