@@ -12,7 +12,7 @@ export function HomeSection({
     <section id="home" className="block">
       <div className="w-full px-6 py-8 md:py-12">
         {/* Hero */}
-        <div className="mb-[60px] rounded-xl bg-linear-to-br from-[#0d9488]/10 to-[#f59e0b]/10 px-6 py-20 text-center">
+        <div className="mb-[60px] rounded-xl bg-linear-to-br from-[var(--hcb-0d9488)]/10 to-[var(--hcb-f59e0b)]/10 px-6 py-20 text-center">
           <h1 className="mb-4 text-3xl leading-tight font-extrabold text-slate-900 md:text-5xl">
             Your U.S. visa journey, guided step-by-step
           </h1>
@@ -22,7 +22,7 @@ export function HomeSection({
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <button
-              className="cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
+              className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
               onClick={() => onNavigate("journeys")}
               suppressHydrationWarning
             >
@@ -30,7 +30,7 @@ export function HomeSection({
             </button>
             {isSignedIn && (
               <button
-                className="cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
+                className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
                 onClick={() => onNavigate("dashboard")}
                 suppressHydrationWarning
               >
@@ -70,7 +70,7 @@ export function HomeSection({
         <h2 className="mt-[60px] mb-10 text-center text-3xl font-bold">Available Journeys</h2>
         <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-            <div className="absolute top-4 right-4 rounded-full bg-[#10b981] px-3 py-1 text-xs font-semibold text-white">
+            <div className="absolute top-4 right-4 rounded-full bg-[var(--hcb-10b981)] px-3 py-1 text-xs font-semibold text-white">
               Active
             </div>
             <h3 className="mb-3 text-xl font-bold">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
@@ -79,7 +79,7 @@ export function HomeSection({
               beneficiaries.
             </p>
             <button
-              className="cursor-pointer rounded-lg bg-[#0d9488] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
+              className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
               onClick={() => onNavigate("ir1-journey")}
               suppressHydrationWarning
             >
@@ -90,7 +90,7 @@ export function HomeSection({
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="mb-3 text-xl font-bold text-black">👪 IR-5 Parents Visa</h3>
+            <h3 className="mb-3 text-xl font-bold text-strong">👪 IR-5 Parents Visa</h3>
             <p className="mb-4 text-slate-500">
               Sponsor your parents to join you in the U.S. Complete petition and consular guide.
             </p>
@@ -105,7 +105,7 @@ export function HomeSection({
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="mb-3 text-xl font-bold text-black">💍 K-1 Fiancé Visa</h3>
+            <h3 className="mb-3 text-xl font-bold text-strong">💍 K-1 Fiancé Visa</h3>
             <p className="mb-4 text-slate-500">
               Bring your fiancé to marry in the U.S. Petition through interview and adjustment.
             </p>
@@ -167,7 +167,7 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
 
         <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-            <div className="absolute top-4 right-4 rounded-full bg-[#10b981] px-3 py-1 text-xs font-semibold text-white">
+            <div className="absolute top-4 right-4 rounded-full bg-[var(--hcb-10b981)] px-3 py-1 text-xs font-semibold text-white">
               Active
             </div>
             <h3 className="mb-4 text-xl font-bold">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
@@ -187,7 +187,7 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
               stage-by-stage guidance, document vault, and tools.
             </p>
             <button
-              className="mt-4 w-full cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
+              className="mt-4 w-full cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
               onClick={() => onNavigate("ir1-journey")}
               suppressHydrationWarning
             >
@@ -241,24 +241,24 @@ export function ToolsSection() {
       title: "Photo Booth",
       desc: "Make a compliant passport/visa photo in minutes.",
       tags: [
-        { label: "Free", color: "bg-[#d1fae5] text-[#065f46]" },
-        { label: "Stage I, II, III", color: "bg-[#dbeafe] text-[#1e40af]" },
+        { label: "Free", color: "bg-[var(--hcb-d1fae5)] text-[var(--hcf-065f46)]" },
+        { label: "Stage I, II, III", color: "bg-[var(--hcb-dbeafe)] text-[var(--hcf-1e40af)]" },
       ],
     },
     {
       title: "PDF Tool Kit",
       desc: "Merge • compress • convert • edit, all in one toolkit.",
       tags: [
-        { label: "Free", color: "bg-[#d1fae5] text-[#065f46]" },
-        { label: "Stage II", color: "bg-[#dbeafe] text-[#1e40af]" },
+        { label: "Free", color: "bg-[var(--hcb-d1fae5)] text-[var(--hcf-065f46)]" },
+        { label: "Stage II", color: "bg-[var(--hcb-dbeafe)] text-[var(--hcf-1e40af)]" },
       ],
     },
     {
       title: "Sponsorship Calculator",
       desc: "Auto-check income/assets and tell you what you still need.",
       tags: [
-        { label: "Free", color: "bg-[#d1fae5] text-[#065f46]" },
-        { label: "Stage II", color: "bg-[#dbeafe] text-[#1e40af]" },
+        { label: "Free", color: "bg-[var(--hcb-d1fae5)] text-[var(--hcf-065f46)]" },
+        { label: "Stage II", color: "bg-[var(--hcb-dbeafe)] text-[var(--hcf-1e40af)]" },
       ],
     },
   ];
@@ -291,7 +291,7 @@ export function ToolsSection() {
                   ))}
                 </div>
               </div>
-              <button className="mt-6 w-fit cursor-pointer rounded-lg bg-[#0d9488] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md">
+              <button className="mt-6 w-fit cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md">
                 Open Tool →
               </button>
             </div>
@@ -306,7 +306,7 @@ export function ToolsSection() {
               Create perfect cover letters for USCIS and NVC packages. Pre-filled with
               Pakistan-specific requirements.
             </p>
-            <button className="rounded-lg border border-slate-200 px-5 py-2 text-[13px] font-semibold transition-colors hover:border-[#0d9488]">
+            <button className="rounded-lg border border-slate-200 px-5 py-2 text-[13px] font-semibold transition-colors hover:border-[var(--hcl-0d9488)]">
               Start Generator
             </button>
           </div>
@@ -328,7 +328,7 @@ export function PricingSection() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
             <h3 className="mb-2 text-xl font-bold">Rahvana Core</h3>
-            <div className="my-4 text-[48px] font-bold text-[#0d9488]">
+            <div className="my-4 text-[48px] font-bold text-[var(--hcf-0d9488)]">
               $0 <span className="text-sm font-normal text-slate-400">Free Forever</span>
             </div>
             <ul className="my-8 space-y-3 text-left">
@@ -342,17 +342,17 @@ export function PricingSection() {
                 <span className="font-bold text-green-500">✓</span> Browser Progress Saving
               </li>
             </ul>
-            <button className="w-full rounded-lg border border-slate-200 bg-white px-6 py-4 font-bold transition-colors hover:border-[#0d9488]">
+            <button className="w-full rounded-lg border border-slate-200 bg-white px-6 py-4 font-bold transition-colors hover:border-[var(--hcl-0d9488)]">
               Get Started Free
             </button>
           </div>
 
-          <div className="relative scale-105 rounded-xl border-2 border-[#0d9488] bg-white p-8 text-center shadow-xl">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#0d9488] px-4 py-1 text-xs font-bold text-white uppercase">
+          <div className="relative scale-105 rounded-xl border-2 border-[var(--hcl-0d9488)] bg-white p-8 text-center shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[var(--hcb-0d9488)] px-4 py-1 text-xs font-bold text-white uppercase">
               Popular
             </div>
             <h3 className="mb-2 text-xl font-bold">Rahvana Plus</h3>
-            <div className="my-4 text-[48px] font-bold text-[#0d9488]">
+            <div className="my-4 text-[48px] font-bold text-[var(--hcf-0d9488)]">
               $9.99 <span className="text-sm font-normal text-slate-400">one-time</span>
             </div>
             <ul className="my-8 space-y-3 text-left">
@@ -369,7 +369,7 @@ export function PricingSection() {
                 <span className="font-bold text-green-500">✓</span> NVC Document Verification
               </li>
             </ul>
-            <button className="w-full rounded-lg bg-[#0d9488] px-6 py-4 font-bold text-white shadow-lg transition-colors hover:bg-[#0f766e]">
+            <button className="w-full rounded-lg bg-[var(--hcb-0d9488)] px-6 py-4 font-bold text-white shadow-lg transition-colors hover:bg-[var(--hcb-0f766e)]">
               Upgrade to Plus →
             </button>
           </div>
@@ -426,7 +426,7 @@ export function IR1JourneyDetail({
           {/* Stage Overview */}
           <div className="mb-12">
             <div className="mb-8 flex items-center gap-3">
-              <div className="h-8 w-1 rounded-full bg-[#0d9488]" />
+              <div className="h-8 w-1 rounded-full bg-[var(--hcb-0d9488)]" />
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                 The 5 Stages of Your Journey
               </h2>
@@ -471,7 +471,7 @@ export function IR1JourneyDetail({
                 },
               ].map(({ stage, title, time, icon: Icon, color }) => (
                 <div key={stage} className="group relative">
-                  <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0d9488]/30 hover:shadow-md">
+                  <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--hcl-0d9488)]/30 hover:shadow-md">
                     <div
                       className={`h-10 w-10 rounded-xl ${color} mb-4 flex items-center justify-center transition-transform group-hover:scale-110`}
                     >
@@ -500,7 +500,7 @@ export function IR1JourneyDetail({
           </div>
 
           {!isSignedIn && (
-            <div className="mb-8 rounded-2xl bg-[#faba20] p-6 text-center text-[#7c2d12] shadow-sm">
+            <div className="mb-8 rounded-2xl bg-[var(--hcb-faba20)] p-6 text-center text-[var(--hcf-7c2d12)] shadow-sm">
               <div className="mb-4 flex items-center justify-center gap-2">
                 <span className="text-2xl" role="img" aria-label="lock">
                   🔒
@@ -511,7 +511,7 @@ export function IR1JourneyDetail({
                 Sign in free to save your progress, mark steps complete, and use the document vault.
               </p>
               <button
-                className="bg-primary/90 rounded-xl px-8 py-3 text-lg font-bold text-white shadow-lg transition-all hover:bg-[#0f766e] active:scale-95"
+                className="bg-primary/90 rounded-xl px-8 py-3 text-lg font-bold text-white shadow-lg transition-all hover:bg-[var(--hcb-0f766e)] active:scale-95"
                 onClick={onToggleAuth}
                 suppressHydrationWarning
               >

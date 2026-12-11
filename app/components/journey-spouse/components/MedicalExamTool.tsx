@@ -89,13 +89,13 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
       </div>
 
       {!medSaved ? (
-        <div className="relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl overflow-hidden mb-4">
+        <div className="relative bg-[rgb(14,30,56)] rounded-2xl border border-zinc-50/10 shadow-2xl overflow-hidden mb-4">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-teal-500 to-blue-500 opacity-75" />
           <div className="p-8">
-            <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
+            <div className="text-[10px] font-black tracking-widest uppercase text-zinc-50/30 mb-1">
               {data.decisionModule.eyebrow}
             </div>
-            <div className="text-xl text-white/95 font-bold mb-6">
+            <div className="text-xl text-zinc-50/95 font-bold mb-6">
               {data.decisionModule.heading}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -108,28 +108,28 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                     setMedWizardStep(0);
                     setIsMedWizardOpen(true);
                   }}
-                  className="bg-white/5 border border-white/10 rounded-xl p-5 text-left transition-all hover:bg-white/10 hover:-translate-y-1 active:translate-y-0 group"
+                  className="bg-zinc-50/5 border border-zinc-50/10 rounded-xl p-5 text-left transition-all hover:bg-zinc-50/10 hover:-translate-y-1 active:translate-y-0 group"
                 >
                   <div className="text-2xl mb-3 group-hover:scale-110 transition-transform">
                     {p.icon}
                   </div>
                   <div className="text-sm font-bold text-white mb-1">{p.title}</div>
-                  <div className="text-[10px] text-white/50 leading-relaxed">{p.sub}</div>
+                  <div className="text-[10px] text-zinc-50/50 leading-relaxed">{p.sub}</div>
                 </button>
               ))}
             </div>
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm flex justify-between items-center animate-in fade-in">
+        <div className="bg-emerald-500/10 border border-emerald-500/30 p-5 rounded-2xl mb-4 shadow-sm flex justify-between items-center animate-in fade-in">
           <div>
-            <div className="text-[10px] font-black uppercase text-emerald-800 mb-1">
+            <div className="text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300 mb-1">
               ✓ Medical Appointment Confirmed
             </div>
-            <div className="text-sm font-bold text-emerald-900">
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
               {medDate} at {medTime}
             </div>
-            <div className="text-[10px] text-emerald-700 font-medium">{medClinic}</div>
+            <div className="text-[10px] text-emerald-700 dark:text-emerald-300 font-medium">{medClinic}</div>
           </div>
           <button
             onClick={() => setMedSaved(false)}
@@ -141,15 +141,15 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
       )}
 
       {isMedWizardOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border flex items-center gap-4">
             <button
               onClick={() => setIsMedWizardOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -157,7 +157,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {medWizardStep + 1} / {currentSteps.length}
             </div>
           </div>
@@ -166,18 +166,18 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {medWizardStep + 1}, {medWizardMode === "service" ? "Service" : "Guide"}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">{s.heading}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">{s.sub}</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">{s.heading}</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">{s.sub}</p>
 
               {(s as any).card && (
-                <div className="bg-slate-50 border rounded-2xl p-6 mb-8 shadow-sm">
-                  <div className="font-bold text-slate-900 mb-1">{(s as any).card.title}</div>
-                  <div className="text-sm text-slate-500 mb-6">{(s as any).card.description}</div>
+                <div className="bg-muted/40 border border-border rounded-2xl p-6 mb-8 shadow-sm">
+                  <div className="font-bold text-foreground mb-1">{(s as any).card.title}</div>
+                  <div className="text-sm text-muted-foreground mb-6">{(s as any).card.description}</div>
                   <Link
                     href={(s as any).card.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 group cursor-pointer"
+                    className="w-full bg-primary text-primary-foreground py-3 rounded-xl font-bold flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     {(s as any).card.buttonLabel}{" "}
                     <ExternalLink
@@ -191,7 +191,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
               {s.form && (
                 <div className="grid grid-cols-2 gap-4 mb-8">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase">Date</label>
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Date</label>
                     <input
                       type="date"
                       value={medDate}
@@ -200,7 +200,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                         setMedDate(e.target.value);
                         setMedErrors((prev) => ({ ...prev, medDate: "" }));
                       }}
-                      className={`p-3 border rounded-xl ${medErrors.medDate ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border border-border bg-background text-foreground rounded-xl ${medErrors.medDate ? "border-red-500 bg-red-500/10" : ""}`}
                     />
                     {medErrors.medDate && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -209,7 +209,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                     )}
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase">Time</label>
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Time</label>
                     <input
                       type="time"
                       value={to24h(medTime)}
@@ -217,7 +217,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                         setMedTime(to12h(e.target.value));
                         setMedErrors((prev) => ({ ...prev, medTime: "" }));
                       }}
-                      className={`p-3 border rounded-xl font-mono appearance-none ${medErrors.medTime ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border border-border bg-background text-foreground rounded-xl font-mono appearance-none ${medErrors.medTime ? "border-red-500 bg-red-500/10" : ""}`}
                     />
                     {medErrors.medTime && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -227,11 +227,11 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                   </div>
                   <div className="col-span-2 flex flex-col gap-1">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">
+                      <label className="text-[10px] font-bold text-muted-foreground uppercase">
                         Clinic / Physician Name
                       </label>
                       <span
-                        className={`text-[9px] font-medium ${medClinic.length >= 80 ? "text-red-500" : "text-slate-400"}`}
+                        className={`text-[9px] font-medium ${medClinic.length >= 80 ? "text-red-500" : "text-muted-foreground"}`}
                       >
                         {medClinic.length}/80
                       </span>
@@ -248,7 +248,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                         setMedClinic(val);
                         setMedErrors((prev) => ({ ...prev, medClinic: "" }));
                       }}
-                      className={`p-3 border rounded-xl ${medErrors.medClinic ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border border-border bg-background text-foreground rounded-xl ${medErrors.medClinic ? "border-red-500 bg-red-500/10" : ""}`}
                     />
                     {medErrors.medClinic && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -263,7 +263,7 @@ export const MedicalExamTool: React.FC<MedicalExamToolProps> = ({ actions, medSt
                 {medWizardStep > 0 && (
                   <button
                     onClick={() => setMedWizardStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground/80 hover:bg-muted transition-colors"
                   >
                     Back
                   </button>

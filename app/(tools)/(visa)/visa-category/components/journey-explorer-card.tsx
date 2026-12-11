@@ -35,9 +35,9 @@ export function ExplorerJourneyCard({
     <motion.article
       whileHover={isSelected ? undefined : { y: -5 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className={`group flex h-full flex-col overflow-hidden rounded-[1.35rem] border bg-white transition-all duration-200 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-[1.35rem] border bg-surface-raised transition-all duration-200 ${
         isSelected
-          ? "border-transparent shadow-[0_12px_36px_rgba(13,122,92,0.18)] ring-2 ring-[#0d7a5c] ring-offset-2 ring-offset-[#fafcfb]"
+          ? "border-transparent shadow-[0_12px_36px_rgba(13,122,92,0.18)] ring-2 ring-[#0d7a5c] ring-offset-2 ring-offset-background"
           : "border-[var(--rv-line)] shadow-[0_20px_46px_-34px_rgba(12,27,51,0.48)]"
       } ${className}`}
     >
@@ -48,7 +48,7 @@ export function ExplorerJourneyCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,27,51,0.86)] via-[rgba(12,27,51,0.28)] to-transparent" />
         <div className="absolute top-4 left-4 flex items-center gap-2">
-          {/* <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[var(--rahvana-primary-dark)] uppercase backdrop-blur">
+          {/* <span className="rounded-full bg-surface-raised/90 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[var(--rahvana-primary-dark)] uppercase backdrop-blur">
             {card.category}
           </span> */}
           <span
@@ -57,7 +57,7 @@ export function ExplorerJourneyCard({
             className={`flex h-7 w-7 items-center justify-center rounded-full shadow-xs backdrop-blur ${
               isLive
                 ? "bg-[var(--rahvana-secondary)]/90 text-[var(--rv-navy)]"
-                : "bg-white/80 text-[var(--rv-muted)]"
+                : "bg-surface-raised/80 text-[var(--rv-muted)]"
             }`}
           >
             {isLive ? <Radio className="h-3.5 w-3.5" /> : <Hourglass className="h-3.5 w-3.5" />}
@@ -112,7 +112,7 @@ export function ExplorerJourneyCard({
             {showStartJourney && (
               <Link
               href={getJourneyHrefByType(card.code) || "/visa-category/ir1-journey"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--rahvana-primary)] bg-white px-5 py-3 text-xs font-semibold text-[var(--rahvana-primary)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--rahvana-primary)] bg-surface-raised px-5 py-3 text-xs font-semibold text-[var(--rahvana-primary)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
               >
                 Start Journey
                 <ArrowRight className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function ExplorerJourneyCard({
               <button
                 type="button"
                 onClick={onSelect}
-                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--rv-line)] bg-white px-5 py-3 text-xs font-semibold text-[var(--rv-navy)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rv-sky)]"
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--rv-line)] bg-surface-raised px-5 py-3 text-xs font-semibold text-[var(--rv-navy)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rv-sky)]"
               >
                 See Journey Plans
                 <ArrowRight className="h-4 w-4" />
@@ -150,7 +150,7 @@ function ComingSoonJourneyCard() {
     <motion.article
       whileHover={{ y: -5 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className="guide-grid-bg relative flex h-full min-h-[341px] flex-col overflow-hidden rounded-[1.35rem] border border-[var(--rv-line)] bg-white p-6 text-center shadow-[0_20px_46px_-34px_rgba(12,27,51,0.48)]"
+      className="guide-grid-bg relative flex h-full min-h-[341px] flex-col overflow-hidden rounded-[1.35rem] border border-[var(--rv-line)] bg-surface-raised p-6 text-center shadow-[0_20px_46px_-34px_rgba(12,27,51,0.48)]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(232,241,251,0.72))]" />
 
@@ -171,11 +171,11 @@ function ComingSoonJourneyCard() {
           COMING SOON
         </p>
 
-        <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.04em] text-[#667085]">
+        <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.04em] text-subtle">
           More Journeys Coming Soon
         </h3>
 
-        <p className="mt-3 max-w-xs text-sm leading-7 text-[#A3ACB8]">
+        <p className="mt-3 max-w-xs text-sm leading-7 text-faint">
           More immigration pathways are on the way. Stay tuned.
         </p>
       </div>

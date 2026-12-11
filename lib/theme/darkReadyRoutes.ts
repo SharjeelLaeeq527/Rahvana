@@ -32,6 +32,11 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/book-appointment",
   "/police-verification",
   "/document-translation",
+  // Marketing (Phase 7): pricing and the home page ("/" = home only)
+  "/pricing",
+  "/",
+  // Phase 4: journey dashboard (journey-ui)
+  "/visa-category/ir1-journey",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */

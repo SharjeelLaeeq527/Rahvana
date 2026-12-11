@@ -66,17 +66,17 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-300 w-full gap-4">
       {/* ── Submission Log ─────────────────────────────────────────── */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] overflow-hidden shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
-        <div className="px-5 py-4 border-b border-[#eef4fb]">
+      <div className="bg-card border-[1.5px] border-border rounded-[16px] overflow-hidden shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+        <div className="px-5 py-4 border-b border-border/60">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#fef8e8] border border-[#f0d98a] flex items-center justify-center shrink-0">
-              <Calendar size={14} className="text-[#8a6200]" strokeWidth={2} />
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <Calendar size={14} className="text-amber-700 dark:text-amber-300" strokeWidth={2} />
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#6b8097]">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 Submission Log
               </div>
-              <div className="text-[13px] font-bold text-[#0c1b33]">
+              <div className="text-[13px] font-bold text-foreground">
                 Record when and how you submitted your packet
               </div>
             </div>
@@ -87,7 +87,7 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
           <div className="p-5">
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-bold uppercase tracking-wide text-[#6b8097]">
+                <label className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                   Date Submitted
                 </label>
                 <input
@@ -95,11 +95,11 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
                   value={submissionDate}
                   max={new Date().toISOString().split("T")[0]}
                   onChange={(e) => setSubmissionDate(e.target.value)}
-                  className="p-2.5 border-[1.5px] border-[#d0e4f7] rounded-lg text-[13px] outline-none focus:border-primary transition-all"
+                  className="p-2.5 border-[1.5px] border-border rounded-lg text-[13px] bg-background text-foreground outline-none focus:border-primary transition-all"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-bold uppercase tracking-wide text-[#6b8097]">
+                <label className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                   Submission Method
                 </label>
                 <CustomDropdown
@@ -120,7 +120,7 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
             <button
               onClick={handleSave}
               disabled={!submissionDate}
-              className="w-full p-3 bg-primary text-white rounded-xl text-[13px] font-bold transition-all shadow-[0_4px_16px_rgba(47,111,212,0.3)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40 disabled:translate-y-0 disabled:cursor-not-allowed"
+              className="w-full p-3 bg-primary text-primary-foreground rounded-xl text-[13px] font-bold transition-all shadow-[0_4px_16px_rgba(47,111,212,0.3)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40 disabled:translate-y-0 disabled:cursor-not-allowed"
             >
               Save Submission Details
             </button>
@@ -128,17 +128,17 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
         ) : (
           <div className="px-5 py-4 flex items-center justify-between">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#15744f] mb-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 mb-0.5">
                 ✓ Submission Logged
               </div>
-              <div className="text-[13.5px] font-bold text-[#0c1b33]">
+              <div className="text-[13.5px] font-bold text-foreground">
                 {new Date(submissionDate + "T00:00:00").toLocaleDateString("en-US", {
                   year: "numeric",
                   month: "long",
                   day: "numeric",
                 })}
                 {submissionMethod && (
-                  <span className="text-[#6b8097] font-normal ml-1.5 text-[12.5px]">
+                  <span className="text-muted-foreground font-normal ml-1.5 text-[12.5px]">
                     · via {submissionMethod.replace(/_/g, " ")}
                   </span>
                 )}

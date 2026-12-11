@@ -71,41 +71,41 @@ import { primaryCandidateDefaults } from "@/lib/candidate/categoryDefaults";
    =========================================================================== */
 const TIER = {
   basic: {
-    cardBg: "bg-gradient-to-br from-[#e8f5f1] to-[#cce9df]",
-    border: "border-[#92ccbc]",
-    selBorder: "border-[#0d7a5c]",
-    textAccent: "text-[#0d7a5c]",
-    badgeBg: "bg-[#aed9ca]",
-    badgeText: "text-[#065e42]",
-    checkCol: "text-[#0d7a5c]",
+    cardBg: "bg-gradient-to-br from-[#e8f5f1] to-[#cce9df] dark:from-[var(--pg-green-bg)] dark:to-[var(--pg-green-bg)]",
+    border: "border-[#92ccbc] dark:border-[var(--pg-green-line)]",
+    selBorder: "border-[#0d7a5c] dark:border-[var(--pg-green-ink)]",
+    textAccent: "text-[#0d7a5c] dark:text-[var(--pg-green-ink)]",
+    badgeBg: "bg-[#aed9ca] dark:bg-[var(--pg-green-soft)]",
+    badgeText: "text-[#065e42] dark:text-[var(--pg-green-ink)]",
+    checkCol: "text-[#0d7a5c] dark:text-[var(--pg-green-ink)]",
     btn: "bg-[#0d7a5c] hover:bg-[#0a6048] text-white",
-    btnOut: "border border-[#92ccbc] text-[#0d7a5c] hover:bg-[#aed9ca]/50 bg-transparent",
+    btnOut: "border border-[#92ccbc] text-[#0d7a5c] hover:bg-[#aed9ca]/50 bg-transparent dark:border-[var(--pg-green-line)] dark:text-[var(--pg-green-ink)] dark:hover:bg-[var(--pg-green-soft)]",
     ring: "ring-2 ring-[#0d7a5c]/20",
     glow: "[box-shadow:0_16px_52px_rgba(13,122,92,0.15)]",
   },
   premium: {
-    cardBg: "bg-gradient-to-br from-[#ede8f8] to-[#d9d0f2]",
-    border: "border-[#b5a5e3]",
-    selBorder: "border-[#5c2db8]",
-    textAccent: "text-[#5c2db8]",
-    badgeBg: "bg-[#c4b6ed]",
-    badgeText: "text-[#471e9c]",
-    checkCol: "text-[#5c2db8]",
+    cardBg: "bg-gradient-to-br from-[#ede8f8] to-[#d9d0f2] dark:from-[var(--pg-violet-bg)] dark:to-[var(--pg-violet-bg)]",
+    border: "border-[#b5a5e3] dark:border-[var(--pg-violet-line)]",
+    selBorder: "border-[#5c2db8] dark:border-[var(--pg-violet-ink)]",
+    textAccent: "text-[#5c2db8] dark:text-[var(--pg-violet-ink)]",
+    badgeBg: "bg-[#c4b6ed] dark:bg-[var(--pg-violet-soft)]",
+    badgeText: "text-[#471e9c] dark:text-[var(--pg-violet-ink)]",
+    checkCol: "text-[#5c2db8] dark:text-[var(--pg-violet-ink)]",
     btn: "bg-[#5c2db8] hover:bg-[#4b22a3] text-white",
-    btnOut: "border border-[#b5a5e3] text-[#5c2db8] hover:bg-[#c4b6ed]/50 bg-transparent",
+    btnOut: "border border-[#b5a5e3] text-[#5c2db8] hover:bg-[#c4b6ed]/50 bg-transparent dark:border-[var(--pg-violet-line)] dark:text-[var(--pg-violet-ink)] dark:hover:bg-[var(--pg-violet-soft)]",
     ring: "ring-2 ring-[#5c2db8]/20",
     glow: "[box-shadow:0_16px_52px_rgba(92,45,184,0.15)]",
   },
   executive: {
-    cardBg: "bg-gradient-to-br from-[#fdf4e2] to-[#f1dea8]",
-    border: "border-[#d9ba6e]",
-    selBorder: "border-[#b45309]",
-    textAccent: "text-[#b45309]",
-    badgeBg: "bg-[#e8c96c]",
-    badgeText: "text-[#8a3f07]",
-    checkCol: "text-[#b45309]",
+    cardBg: "bg-gradient-to-br from-[#fdf4e2] to-[#f1dea8] dark:from-[var(--pg-amber-bg)] dark:to-[var(--pg-amber-bg)]",
+    border: "border-[#d9ba6e] dark:border-[var(--pg-amber-line)]",
+    selBorder: "border-[#b45309] dark:border-[var(--pg-amber-ink)]",
+    textAccent: "text-[#b45309] dark:text-[var(--pg-amber-ink)]",
+    badgeBg: "bg-[#e8c96c] dark:bg-[var(--pg-amber-soft)]",
+    badgeText: "text-[#8a3f07] dark:text-[var(--pg-amber-ink)]",
+    checkCol: "text-[#b45309] dark:text-[var(--pg-amber-ink)]",
     btn: "bg-[#b45309] hover:bg-[#9c4808] text-white",
-    btnOut: "border border-[#d9ba6e] text-[#b45309] hover:bg-[#e8c96c]/50 bg-transparent",
+    btnOut: "border border-[#d9ba6e] text-[#b45309] hover:bg-[#e8c96c]/50 bg-transparent dark:border-[var(--pg-amber-line)] dark:text-[var(--pg-amber-ink)] dark:hover:bg-[var(--pg-amber-soft)]",
     ring: "ring-2 ring-[#b45309]/20",
     glow: "[box-shadow:0_16px_52px_rgba(180,83,9,0.15)]",
   },
@@ -378,7 +378,7 @@ function CompareModal({
                   >
                     <span className="sr-only">Differences only</span>
                     <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ${
+                      className={`inline-block h-4 w-4 transform rounded-full bg-surface-raised shadow-sm ring-0 transition duration-200 ${
                         differencesOnly ? "translate-x-4" : "translate-x-0"
                       }`}
                     />
@@ -404,7 +404,7 @@ function CompareModal({
                   >
                     <span className="sr-only">Differences only</span>
                     <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ${
+                      className={`inline-block h-4 w-4 transform rounded-full bg-surface-raised shadow-sm ring-0 transition duration-200 ${
                         differencesOnly ? "translate-x-4" : "translate-x-0"
                       }`}
                     />
@@ -1970,7 +1970,7 @@ function PricingContent() {
 
                     <h1 className="page-heading m-0">
                       Choose your plan for{" "}
-                      <span className="text-primary dark:text-[#32e0c4]">
+                      <span className="text-primary dark:text-brand-text">
                         {activeExplorerCard
                           ? `${activeExplorerCard.code} ${activeExplorerCard.title}`
                           : activeVisaCategory.label}
@@ -2666,7 +2666,7 @@ function PricingContent() {
                   <div className="flex shrink-0 flex-wrap gap-3">
                     <button
                       type="button"
-                      className="text-primary cursor-pointer rounded-full bg-white px-5 py-[9px] text-[13.5px] font-semibold transition-colors hover:bg-white/90"
+                      className="text-primary cursor-pointer rounded-full bg-surface-raised px-5 py-[9px] text-[13.5px] font-semibold transition-colors hover:bg-surface-raised/90"
                       onClick={() =>
                         window.scrollTo({
                           top: 0,
@@ -2680,7 +2680,7 @@ function PricingContent() {
                     <Link href="/#contact">
                       <button
                         type="button"
-                        className="cursor-pointer rounded-full border border-white/30 px-5 py-[9px] text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10"
+                        className="cursor-pointer rounded-full border border-white/30 px-5 py-[9px] text-[13.5px] font-semibold text-white transition-colors hover:bg-surface-raised/10"
                       >
                         Talk to Support
                       </button>

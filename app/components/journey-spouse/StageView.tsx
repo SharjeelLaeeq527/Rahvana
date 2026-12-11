@@ -18,6 +18,33 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
   const isChapter1 = stageIdx === 0;
   const isChapter2 = stageIdx === 1;
   const isChapter3 = stageIdx === 2;
+
+  const chSolidBg = isChapter3
+    ? "bg-primary"
+    : isChapter2
+      ? "bg-[var(--rv-ch2)] dark:bg-purple-600"
+      : "bg-[var(--rv-ch1)]";
+  const chBorder = isChapter3
+    ? "border-primary"
+    : isChapter2
+      ? "border-[var(--rv-ch2-accent)]"
+      : "border-[var(--rv-ch1-accent)]";
+  const chText = isChapter3
+    ? "text-primary"
+    : isChapter2
+      ? "text-[var(--rv-ch2-chip-text)]"
+      : "text-[var(--rv-ch1-chip-text)]";
+  const chRing = isChapter3
+    ? "ring-primary/10"
+    : isChapter2
+      ? "ring-purple-500/10"
+      : "ring-indigo-500/10";
+  const chHoverText = isChapter3
+    ? "group-hover:text-primary"
+    : isChapter2
+      ? "group-hover:text-[var(--rv-ch2-chip-text)]"
+      : "group-hover:text-[var(--rv-ch1-chip-text)]";
+
   const stage = data.chapters[stageIdx];
   const activeSteps = useMemo(
     () => getActiveStepsForStage(data, stageIdx, state.metadata, state.filingType),
@@ -32,7 +59,11 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
   const badgeCls = isDone
     ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
     : isStarted
-      ? "bg-primary/5 text-primary border-primary/20"
+      ? isChapter3
+        ? "bg-primary/10 text-primary border-primary/20"
+        : isChapter2
+          ? "bg-[var(--rv-ch2-chip-bg)] text-[var(--rv-ch2-chip-text)] border-[var(--rv-ch2-chip-border)]"
+          : "bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)] border-[var(--rv-ch1-chip-border)]"
       : "bg-muted text-muted-foreground border-border";
 
   const badgeText = isDone
@@ -69,7 +100,7 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
           <div className="flex items-center gap-6 bg-muted/40 p-4 rounded-2xl border border-border">
             <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
               <div
-                className="h-full bg-primary transition-all duration-1000 ease-out shadow-[0_0_12px_rgba(13,115,119,0.3)]"
+                className={`h-full ${chSolidBg} transition-all duration-1000 ease-out`}
                 style={{ width: `${prog.pct}%` }}
               />
             </div>
@@ -124,7 +155,7 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
                 key={step.step_key}
                 onClick={() => onSelectStep(stageIdx, fullStepIdx)}
                 className={`group flex items-center gap-5 p-5 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden animate-in fade-in slide-in-from-right-4 duration-500 delay-${idx * 50} 
-                  ${isCompleted ? "border-emerald-500/30 bg-emerald-500/10" : isNext ? "border-primary shadow-xl shadow-primary/5 ring-4 ring-primary/5 scale-[1.01] bg-card" : "border-border bg-card hover:border-border/80 hover:shadow-md active:scale-[0.99]"}`}
+                  ${isCompleted ? "border-emerald-500/30 bg-emerald-500/10" : isNext ? `${chBorder} shadow-xl ring-4 ${chRing} scale-[1.01] bg-card` : "border-border bg-card hover:border-border/80 hover:shadow-md active:scale-[0.99]"}`}
               >
                 {/* Visual indicator for completed step */}
                 {isCompleted && (
@@ -138,14 +169,14 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
 
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-[14px] shrink-0 transition-all duration-500
-                  ${isCompleted ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 rotate-3" : isNext ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-muted text-muted-foreground group-hover:bg-muted/80"}`}
+                  ${isCompleted ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 rotate-3" : isNext ? `${chSolidBg} text-white shadow-lg` : "bg-muted text-muted-foreground group-hover:bg-muted/80"}`}
                 >
                   {isCompleted ? <CheckCircle2 size={18} strokeWidth={3} /> : idx + 1}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div
-                    className={`text-[16px] font-bold truncate transition-colors ${isCompleted ? "text-muted-foreground" : "text-foreground group-hover:text-primary"}`}
+                    className={`text-[16px] font-bold truncate transition-colors ${isCompleted ? "text-muted-foreground" : `text-foreground ${chHoverText}`}`}
                   >
                     {step.step_name}
                   </div>
@@ -157,7 +188,7 @@ export function StageView({ data, stageIdx, state, onBack, onSelectStep }: Stage
                 </div>
 
                 <div
-                  className={`transition-all duration-300 ${isNext ? "text-primary translate-x-0" : "text-muted-foreground/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-2"}`}
+                  className={`transition-all duration-300 ${isNext ? `${chText} translate-x-0` : "text-muted-foreground/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-2"}`}
                 >
                   <ChevronRight size={22} strokeWidth={3} />
                 </div>

@@ -40,21 +40,24 @@ export interface AlertCenterProps {
 
 const SEV = {
   critical: {
-    accent: "#DC2626",
-    rowBg: "#FEF2F2",
-    expandedBg: "#FEE2E2",
-    chipBg: "#FEF2F2",
-    chipFg: "#DC2626",
-    border: "#EF4444",
+    rowClass:
+      "border-destructive/50 bg-destructive/5 dark:bg-destructive/10 shadow-[0_1px_3px_rgba(220,38,38,0.06)]",
+    expandedRowClass:
+      "border-destructive/60 bg-destructive/10 dark:bg-destructive/15 shadow-[0_4px_12px_rgba(220,38,38,0.12)]",
+    iconBoxClass: "bg-destructive/10 text-destructive",
+    titleClass: "text-destructive",
+    chipClass: "border border-destructive/30 bg-destructive/10 text-destructive",
     icon: CircleAlert,
   },
   warning: {
-    accent: "#D97706",
-    rowBg: "#FFF7ED",
-    expandedBg: "#FFEDD5",
-    chipBg: "#FFF7ED",
-    chipFg: "#D97706",
-    border: "#F59E0B",
+    rowClass:
+      "border-amber-500/50 bg-amber-500/5 dark:bg-amber-500/10 shadow-[0_1px_3px_rgba(217,119,6,0.06)]",
+    expandedRowClass:
+      "border-amber-500/60 bg-amber-500/10 dark:bg-amber-500/15 shadow-[0_4px_12px_rgba(217,119,6,0.12)]",
+    iconBoxClass: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    titleClass: "text-amber-800 dark:text-amber-300",
+    chipClass:
+      "border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     icon: AlertTriangle,
   },
 };
@@ -84,53 +87,34 @@ function AlertRow({
 
   return (
     <div
-      className="overflow-hidden rounded-xl transition-all"
-      style={{
-        background: expanded ? s.expandedBg : s.rowBg,
-        border: `1px solid ${s.border}`,
-        boxShadow: expanded
-          ? `0 2px 8px ${s.accent}15, inset 0 1px 0 rgba(255,255,255,0.6)`
-          : `0 1px 3px ${s.accent}10`,
-      }}
+      className={`overflow-hidden rounded-xl border transition-all ${
+        expanded ? s.expandedRowClass : s.rowClass
+      }`}
     >
       <button
         onClick={onToggle}
         className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors"
-        style={{
-          background: expanded ? "transparent" : undefined,
-        }}
       >
         <div
-          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border"
-          style={{
-            background: s.chipBg,
-            borderColor: s.border,
-            color: s.accent,
-          }}
+          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${s.iconBoxClass} ${
+            issue.level === "critical" ? "border-destructive/40" : "border-amber-500/40"
+          }`}
         >
           <Icon size={13} strokeWidth={2.5} />
         </div>
         <div className="min-w-0 flex-1">
-          <p
-            className="text-[11px] leading-snug font-bold"
-            style={{ color: issue.level === "critical" ? "#991B1B" : "#92400E" }}
-          >
+          <p className={`text-[11px] leading-snug font-bold ${s.titleClass}`}>
             {issue.title}
           </p>
           <span
-            className="mt-1.5 inline-block rounded-md border px-2 py-0.5 text-[8.5px] font-bold"
-            style={{
-              background: s.chipBg,
-              color: s.chipFg,
-              borderColor: `${s.border}80`,
-            }}
+            className={`mt-1.5 inline-block rounded-md px-2 py-0.5 text-[8.5px] font-bold ${s.chipClass}`}
           >
             {stepLabel}
           </span>
         </div>
         <ChevronDown
           size={12}
-          className="mt-1 shrink-0 text-slate-400 transition-transform duration-200"
+          className="mt-1 shrink-0 text-muted-foreground transition-transform duration-200"
           style={{ transform: expanded ? "rotate(180deg)" : "rotate(0)" }}
         />
       </button>
@@ -145,11 +129,12 @@ function AlertRow({
             className="overflow-hidden"
           >
             <div
-              className="space-y-2 border-t px-3 pt-0.5 pb-3"
-              style={{ borderColor: `${s.border}40` }}
+              className={`space-y-2 border-t px-3 pt-0.5 pb-3 ${
+                issue.level === "critical" ? "border-destructive/25" : "border-amber-500/25"
+              }`}
             >
               {issue.hint && (
-                <p className="pt-2 text-[10.5px] leading-relaxed text-slate-600">{issue.hint}</p>
+                <p className="pt-2 text-[10.5px] leading-relaxed text-muted-foreground">{issue.hint}</p>
               )}
               {isScoreDrop
                 ? onViewScore && (
@@ -158,8 +143,7 @@ function AlertRow({
                         e.stopPropagation();
                         onViewScore();
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition-all hover:brightness-95"
-                      style={{ background: s.chipBg, color: s.chipFg, borderColor: s.border }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition-all hover:brightness-95 ${s.chipClass}`}
                     >
                       View breakdown <ChevronRight size={10} />
                     </button>
@@ -170,12 +154,7 @@ function AlertRow({
                         e.stopPropagation();
                         onOpenStep();
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition-all hover:brightness-95"
-                      style={{
-                        background: s.chipBg,
-                        color: s.chipFg,
-                        borderColor: s.border,
-                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition-all hover:brightness-95 ${s.chipClass}`}
                     >
                       Go to step <ChevronRight size={10} />
                     </button>
@@ -208,13 +187,13 @@ export function AlertCenter({ issues, onOpenStep, onViewScore, notStarted }: Ale
   if (activeIssues.length === 0) {
     if (notStarted) {
       return (
-        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100">
-            <ShieldCheck size={15} className="text-slate-400" />
+        <div className="flex items-center gap-3 rounded-2xl border border-border bg-muted/50 px-4 py-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-muted">
+            <ShieldCheck size={15} className="text-muted-foreground" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-extrabold text-slate-500">No alerts yet</div>
-            <div className="mt-0.5 text-[9.5px] text-slate-400">
+            <div className="text-[11px] font-extrabold text-foreground/70">No alerts yet</div>
+            <div className="mt-0.5 text-[9.5px] text-muted-foreground">
               Alerts will appear here as you work through your steps.
             </div>
           </div>
@@ -223,40 +202,39 @@ export function AlertCenter({ issues, onOpenStep, onViewScore, notStarted }: Ale
     }
 
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-[#afdbdb]/40 bg-gradient-to-br from-[#e6f5f5]/60 to-[#f7fafa] px-4 py-4 shadow-sm">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#afdbdb]/50 bg-[#e6f5f5]">
-          <ShieldCheck size={15} className="text-[#0d7377]" />
+      <div className="flex items-center gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 px-4 py-4 shadow-sm">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-teal-500/30 bg-teal-500/15">
+          <ShieldCheck size={15} className="text-teal-700 dark:text-teal-300" />
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] font-extrabold text-[#0d7377]">All clear</div>
-          <div className="mt-0.5 text-[9.5px] text-[#89a4a0]">No critical or warning issues</div>
+          <div className="text-[11px] font-extrabold text-teal-700 dark:text-teal-300">All clear</div>
+          <div className="mt-0.5 text-[9.5px] text-teal-700/70 dark:text-teal-300/70">
+            No critical or warning issues
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#f4f6f7] shadow-md">
+    <div className="overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-md">
       {/* Header */}
       <div
-        className="border-b border-slate-200/60 px-4 py-3.5"
-        style={{
-          background:
-            critCount > 0
-              ? "linear-gradient(135deg, #FEF2F2 0%, #FFF7ED 100%)"
-              : "linear-gradient(135deg, #FFF7ED 0%, #FFFBEB 100%)",
-        }}
+        className={`border-b border-border/60 px-4 py-3.5 ${
+          critCount > 0
+            ? "bg-gradient-to-br from-destructive/10 to-amber-500/10"
+            : "bg-gradient-to-br from-amber-500/10 to-amber-500/5"
+        }`}
       >
         {/* Header title + collapse/expand button */}
         <div className="mb-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <div
-              className="flex h-6 w-6 items-center justify-center rounded-lg border"
-              style={{
-                background: critCount > 0 ? "#FEF2F2" : "#FFF7ED",
-                borderColor: critCount > 0 ? "#EF4444" : "#F59E0B",
-                color: critCount > 0 ? "#DC2626" : "#D97706",
-              }}
+              className={`flex h-6 w-6 items-center justify-center rounded-lg border ${
+                critCount > 0
+                  ? "border-destructive/50 bg-destructive/10 text-destructive"
+                  : "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+              }`}
             >
               {critCount > 0 ? (
                 <CircleAlert size={12} strokeWidth={2.5} />
@@ -265,7 +243,7 @@ export function AlertCenter({ issues, onOpenStep, onViewScore, notStarted }: Ale
               )}
             </div>
 
-            <h3 className="text-[10px] font-bold tracking-[0.14em] text-slate-600 uppercase">
+            <h3 className="text-[10px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
               Alert Center
             </h3>
           </div>
@@ -276,7 +254,7 @@ export function AlertCenter({ issues, onOpenStep, onViewScore, notStarted }: Ale
             onClick={() => setIsCollapsed((prev) => !prev)}
             aria-label={isCollapsed ? "Expand Alert Center" : "Collapse Alert Center"}
             aria-expanded={!isCollapsed}
-            className="flex h-7 w-7 items-center justify-center  text-slate-500 transition-colors"
+            className="flex h-7 w-7 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             {isCollapsed ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
           </button>
@@ -285,27 +263,13 @@ export function AlertCenter({ issues, onOpenStep, onViewScore, notStarted }: Ale
         {/* Severity count badges */}
         <div className="flex flex-wrap items-center gap-2">
           {critCount > 0 && (
-            <span
-              className="rounded-full border px-2.5 py-1 text-[9px] font-bold"
-              style={{
-                background: "#FEF2F2",
-                color: "#DC2626",
-                borderColor: "#EF4444",
-              }}
-            >
+            <span className="rounded-full border border-destructive/40 bg-destructive/10 px-2.5 py-1 text-[9px] font-bold text-destructive">
               {critCount} Critical Issue{critCount !== 1 ? "s" : ""}
             </span>
           )}
 
           {warnCount > 0 && (
-            <span
-              className="rounded-full border px-2.5 py-1 text-[9px] font-bold"
-              style={{
-                background: "#FFF7ED",
-                color: "#D97706",
-                borderColor: "#F59E0B",
-              }}
-            >
+            <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[9px] font-bold text-amber-700 dark:text-amber-300">
               {warnCount} Warning{warnCount !== 1 ? "s" : ""}
             </span>
           )}

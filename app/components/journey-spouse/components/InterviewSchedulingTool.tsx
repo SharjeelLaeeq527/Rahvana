@@ -95,8 +95,8 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 flex flex-col duration-380">
       {/* Queue status card */}
-      <div className="relative mb-[16px] overflow-hidden rounded-[16px] bg-[#0c1b33] p-[24px_26px]">
-        <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-[#b38600] via-[#f0d98a] to-transparent opacity-[0.85]" />
+      <div className="relative mb-[16px] overflow-hidden rounded-[16px] bg-[var(--rv-launch-navy-deep)] p-[24px_26px]">
+        <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-amber-600 via-amber-300 to-transparent opacity-[0.85]" />
         <div className="mb-[8px] text-[10px] font-bold tracking-widest text-white/38 uppercase">
           Post-DQ Queue Status
         </div>
@@ -104,12 +104,12 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
           className="mb-[18px] flex items-center gap-[10px] font-serif text-[20px] text-white/92"
           style={{ fontFamily: "'DM Serif Display', serif" }}
         >
-          <span className="inline-block h-[7px] w-[7px] animate-pulse rounded-full bg-[#6aa8f0] shadow-[0_0_8px_rgba(106,168,240,0.6)]" />
+          <span className="inline-block h-[7px] w-[7px] animate-pulse rounded-full bg-[var(--rv-launch-blue)] shadow-[0_0_8px_rgba(106,168,240,0.6)]" />
           In queue, awaiting interview letter
         </div>
         {savedMonth && (
-          <div className="mb-[18px] rounded-lg border border-[#6aa8f0]/40 bg-[#172d4b] px-3 py-2">
-            <div className="text-[10px] font-semibold tracking-widest text-[#f0d98a] uppercase">
+          <div className="mb-[18px] rounded-lg border border-[var(--rv-launch-blue)]/40 bg-zinc-50/10 px-3 py-2">
+            <div className="text-[10px] font-semibold tracking-widest text-amber-300 uppercase">
               IV Tool Result
             </div>
             <div className="text-[13px] font-semibold text-white/90">
@@ -130,7 +130,7 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
             <div className="mb-[3px] text-[10px] font-semibold tracking-widest text-white/36 uppercase">
               DQ Date
             </div>
-            <div className="text-[13px] font-semibold text-[#f0d98a]">
+            <div className="text-[13px] font-semibold text-amber-300">
               {state.metadata.dqDate
                 ? new Date(state.metadata.dqDate + "T00:00:00").toLocaleDateString("en-US", {
                     year: "numeric",
@@ -153,18 +153,18 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
 
       {/* Scheduling grid */}
       <div className="mb-[14px] grid grid-cols-1 gap-[14px] md:grid-cols-2">
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
-          <div className="mb-[6px] text-[10px] font-bold tracking-widest text-[#2d4a6e] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-border bg-card p-[18px_20px] shadow-sm">
+          <div className="mb-[6px] text-[10px] font-bold tracking-widest text-[var(--rv-ch3-chip-text)] uppercase">
             Official IV Scheduling Status
           </div>
-          <div className="mb-[4px] text-[13px] font-semibold text-[#0c1b33]">
+          <div className="mb-[4px] text-[13px] font-semibold text-foreground">
             Embassy currently scheduling DQ month:
           </div>
 
           {savedMonth ? (
             <div className="mb-3">
               <div
-                className="mb-1 font-serif text-[22px] font-bold text-[#0c1b33]"
+                className="mb-1 font-serif text-[22px] font-bold text-foreground"
                 style={{ fontFamily: "'DM Serif Display', serif" }}
               >
                 {(() => {
@@ -176,11 +176,11 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
                 })()}
               </div>
               {savedUpdated && (
-                <div className="text-[10px] text-[#6b8097]">Last synced: {savedUpdated}</div>
+                <div className="text-[10px] text-muted-foreground">Last synced: {savedUpdated}</div>
               )}
             </div>
           ) : (
-            <div className="mb-3 text-[12.5px] leading-relaxed text-[#6b8097]">
+            <div className="mb-3 text-[12.5px] leading-relaxed text-muted-foreground">
               Sync from the official IV Scheduling Status Tool to see what DQ month the embassy is
               currently processing.
             </div>
@@ -210,15 +210,15 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
             )}
           </button>
 
-          <div className="mt-[10px] inline-flex items-center gap-[4px] rounded-full border border-[#d0e4f7] bg-[#e8f1fb] px-[10px] py-[3px] text-[10px] font-semibold text-[#2d4a6e]">
+          <div className="mt-[10px] inline-flex items-center gap-[4px] rounded-full border border-[var(--rv-ch3-chip-border)] bg-[var(--rv-ch3-chip-bg)] px-[10px] py-[3px] text-[10px] font-semibold text-[var(--rv-ch3-chip-text)]">
             <Info size={9} strokeWidth={2.5} />
             U.S. State Department · Official
           </div>
         </div>
 
         {/* Estimate Card */}
-        <div className="rounded-[16px] border-[1.5px] border-[#e8d47a] bg-[#fafcff] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
-          <div className="mb-[6px] text-[10px] font-bold tracking-widest text-[#b38600] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-amber-500/40 bg-card p-[18px_20px] shadow-sm">
+          <div className="mb-[6px] text-[10px] font-bold tracking-widest text-amber-600 dark:text-amber-400 uppercase">
             Rahvana Estimate
           </div>
           {(() => {
@@ -226,7 +226,7 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
             const dqDateStr = state.metadata?.dqDate as string;
             if (!ivMonth || !dqDateStr) {
               return (
-                <div className="text-[13px] leading-relaxed text-[#6b8097]">
+                <div className="text-[13px] leading-relaxed text-muted-foreground">
                   Enter the current scheduling month above from the official IV Tool to see your
                   personal estimate.
                 </div>
@@ -247,23 +247,23 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
               d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
             return (
               <>
-                <div className="mb-[2px] text-[13px] font-semibold text-[#0c1b33]">
+                <div className="mb-[2px] text-[13px] font-semibold text-foreground">
                   Estimated interview window:
                 </div>
                 <div
-                  className="mb-[4px] font-serif text-[20px] text-[#b38600]"
+                  className="mb-[4px] font-serif text-[20px] text-amber-600 dark:text-amber-400"
                   style={{ fontFamily: "'DM Serif Display', serif" }}
                 >
                   {waitMonths === 0 ? "Approaching now" : `${fmt(low)} ${fmt(high)}`}
                 </div>
-                <div className="text-[12px] leading-[1.5] text-[#6b8097]">
+                <div className="text-[12px] leading-[1.5] text-muted-foreground">
                   Embassy is approx {waitMonths} month{waitMonths !== 1 ? "s" : ""} away from your
                   DQ date. Keep documents ready.
                 </div>
               </>
             );
           })()}
-          <div className="mt-[8px] inline-flex items-center gap-[4px] rounded-full border border-[#e8d47a] bg-[#fffbec] px-[10px] py-[3px] text-[10px] font-semibold text-[#b38600]">
+          <div className="mt-[8px] inline-flex items-center gap-[4px] rounded-full border border-amber-500/30 bg-amber-500/10 px-[10px] py-[3px] text-[10px] font-semibold text-amber-700 dark:text-amber-400">
             <Activity size={9} strokeWidth={2.5} />
             Rahvana Estimate · Not guaranteed
           </div>
@@ -272,45 +272,45 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
 
       {/* While you wait + milestone line */}
       <div className="mb-[14px] grid grid-cols-1 gap-[14px] md:grid-cols-2">
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+        <div className="rounded-[16px] border-[1.5px] border-border bg-card p-[18px_20px] shadow-sm">
           <div className="mb-[12px] flex items-center gap-[9px]">
-            <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-[#a8d9be] bg-[#e8f5ef]">
-              <Clock size={16} className="text-[#15744f]" strokeWidth={1.8} />
+            <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-emerald-500/30 bg-emerald-500/10">
+              <Clock size={16} className="text-emerald-700 dark:text-emerald-400" strokeWidth={1.8} />
             </div>
-            <div className="text-[14px] font-semibold text-[#0c1b33]">While you wait</div>
+            <div className="text-[14px] font-semibold text-foreground">While you wait</div>
           </div>
           <div className="flex flex-col gap-[7px]">
             {INTERVIEW_SCHEDULING_DATA.whileYouWait.map((item: string, i: number) => (
               <div
                 key={i}
-                className="flex items-start gap-[8px] text-[13px] leading-[1.5] text-[#3a4f63]"
+                className="flex items-start gap-[8px] text-[13px] leading-[1.5] text-muted-foreground"
               >
-                <div className="mt-[6px] h-[4px] w-[4px] shrink-0 rounded-full bg-[#b8d4f0]" />
+                <div className="mt-[6px] h-[4px] w-[4px] shrink-0 rounded-full bg-primary/40" />
                 <span>{item}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
-          <div className="mb-[14px] text-[13px] font-semibold text-[#0c1b33]">
+        <div className="rounded-[16px] border-[1.5px] border-border bg-card p-[18px_20px] shadow-sm">
+          <div className="mb-[14px] text-[13px] font-semibold text-foreground">
             Your progress in Chapter 2
           </div>
           <div className="relative flex flex-col pl-[22px]">
-            <div className="absolute top-[6px] bottom-[6px] left-[7px] w-[2px] rounded-[2px] bg-[#d0e4f7]" />
+            <div className="absolute top-[6px] bottom-[6px] left-[7px] w-[2px] rounded-[2px] bg-border" />
             {INTERVIEW_SCHEDULING_DATA.milestones.map((ms: any, i: number) => (
               <div key={i} className="mb-[12px] flex items-center gap-[10px] last:mb-0">
                 <div
                   className={`z-[1] ml-[-22px] h-[14px] w-[14px] shrink-0 rounded-full ${
                     ms.status === "done"
-                      ? "bg-[#15744f]"
+                      ? "bg-emerald-600"
                       : ms.status === "active"
-                        ? "animate-pulse bg-[#2f6fd4]"
-                        : "bg-[#d0e4f7]"
+                        ? "animate-pulse bg-blue-600"
+                        : "bg-border"
                   }`}
                 />
                 <span
-                  className={`text-[13px] ${ms.status === "done" ? "font-medium text-[#0e5c3c]" : ms.status === "active" ? "font-bold text-[#2f6fd4]" : "font-medium text-[#6b8097]"}`}
+                  className={`text-[13px] ${ms.status === "done" ? "font-medium text-emerald-700 dark:text-emerald-400" : ms.status === "active" ? "font-bold text-blue-600 dark:text-blue-400" : "font-medium text-muted-foreground"}`}
                 >
                   {ms.label} {ms.status === "active" && "← here"}
                 </span>
@@ -320,12 +320,12 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
         </div>
       </div>
 
-      <div className="mb-[14px] rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+      <div className="mb-[14px] rounded-[16px] border-[1.5px] border-border bg-card p-[18px_20px] shadow-sm">
         <div className="mb-[12px] flex items-center gap-[9px]">
-          <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-[#d0e4f7] bg-[#e8f1fb]">
-            <Info size={16} className="text-[#2f6fd4]" strokeWidth={1.8} />
+          <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-blue-500/30 bg-blue-500/10">
+            <Info size={16} className="text-blue-600 dark:text-blue-400" strokeWidth={1.8} />
           </div>
-          <div className="text-[14px] font-semibold text-[#0c1b33]">
+          <div className="text-[14px] font-semibold text-foreground">
             How interview scheduling works at this stage
           </div>
         </div>
@@ -333,9 +333,9 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
           {INTERVIEW_SCHEDULING_DATA.howItWorks.map((item: string, i: number) => (
             <div
               key={i}
-              className="flex items-start gap-[8px] text-[13px] leading-[1.5] text-[#3a4f63]"
+              className="flex items-start gap-[8px] text-[13px] leading-[1.5] text-muted-foreground"
             >
-              <div className="mt-[6px] h-[4px] w-[4px] shrink-0 rounded-full bg-[#b8d4f0]" />
+              <div className="mt-[6px] h-[4px] w-[4px] shrink-0 rounded-full bg-primary/40" />
               <span>{item}</span>
             </div>
           ))}

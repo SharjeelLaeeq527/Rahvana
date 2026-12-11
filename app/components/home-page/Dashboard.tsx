@@ -38,11 +38,11 @@ export function Dashboard({
 
         {!isSignedIn && (
           <div id="guest-dashboard-msg">
-            <div className="rounded-xl border-2 border-[#f59e0b]/20 bg-[#f59e0b]/5 p-8 text-center">
+            <div className="rounded-xl border-2 border-[var(--hcl-f59e0b)]/20 bg-[var(--hcb-f59e0b)]/5 p-8 text-center">
               <h4 className="mb-2 text-xl font-bold">{t("dashboard.guest.headline")}</h4>
               <p className="mb-6 text-slate-500">{t("dashboard.guest.description")}</p>
               <button
-                className="rounded-lg bg-[#0d9488] px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-[#0f766e]"
+                className="rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-[var(--hcb-0f766e)]"
                 onClick={onToggleAuth}
               >
                 {t("dashboard.guest.signInBtn")}
@@ -65,7 +65,7 @@ export function Dashboard({
                   </p>
                   <div className="mb-3 h-3 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className="h-full bg-linear-to-r from-[#0d9488] to-[#10b981] transition-all duration-500"
+                      className="h-full bg-linear-to-r from-[var(--hcb-0d9488)] to-[var(--hcb-10b981)] transition-all duration-500"
                       style={{ width: `${progress}%` }}
                     ></div>
                   </div>
@@ -76,7 +76,7 @@ export function Dashboard({
                     <span className="text-slate-500">{progress}% Complete</span>
                   </div>
                   <button
-                    className="w-full rounded-lg bg-[#0d9488] px-6 py-4 font-bold text-white shadow-lg transition-colors hover:bg-[#0f766e]"
+                    className="w-full rounded-lg bg-[var(--hcb-0d9488)] px-6 py-4 font-bold text-white shadow-lg transition-colors hover:bg-[var(--hcb-0f766e)]"
                     onClick={onContinue}
                   >
                     {t("dashboard.activeJourneys.continueBtn")}
@@ -110,7 +110,7 @@ export function Dashboard({
                     )}
                   />
                   <button
-                    className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 font-bold text-slate-800 transition-colors hover:border-[#0d9488]"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 font-bold text-slate-800 transition-colors hover:border-[var(--hcl-0d9488)]"
                     onClick={onContinue}
                   >
                     {t("dashboard.documentVault.openVaultBtn")}
@@ -122,7 +122,7 @@ export function Dashboard({
                     {t("dashboard.documentVault.upcomingMilestone")}
                   </h4>
                   <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-[#5eead4] px-3 py-2 text-lg font-bold text-[#0f766e]">
+                    <div className="rounded-lg bg-[var(--hcb-5eead4)] px-3 py-2 text-lg font-bold text-[var(--hcf-0f766e)]">
                       II
                     </div>
                     <div>
@@ -145,7 +145,7 @@ export function Dashboard({
                   className="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all hover:shadow-md"
                   onClick={() => onNavigate("ir1-journey")}
                 >
-                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[#0d9488]">
+                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[var(--hcf-0d9488)]">
                     {t("dashboard.quickActions.openWizard")}
                   </h4>
                   <p className="text-sm text-slate-500">
@@ -156,7 +156,7 @@ export function Dashboard({
                   className="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all hover:shadow-md"
                   onClick={() => onNavigate("tools")}
                 >
-                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[#0d9488]">
+                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[var(--hcf-0d9488)]">
                     {t("dashboard.quickActions.browseTools")}
                   </h4>
                   <p className="text-sm text-slate-500">
@@ -167,7 +167,7 @@ export function Dashboard({
                   className="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all hover:shadow-md"
                   onClick={() => onNavigate("pricing")}
                 >
-                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[#0d9488]">
+                  <h4 className="mb-1 text-lg font-bold transition-colors group-hover:text-[var(--hcf-0d9488)]">
                     {t("dashboard.quickActions.viewPremium")}
                   </h4>
                   <p className="text-sm text-slate-500">
