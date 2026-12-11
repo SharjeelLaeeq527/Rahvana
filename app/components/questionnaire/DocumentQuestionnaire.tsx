@@ -141,13 +141,13 @@ export function DocumentQuestionnaire({
 
   // ── Render ───────────────────────────────────────────────────────
   return (
-    <div className="animate-in slide-in-from-bottom-[20px] fade-in fixed inset-0 z-[110] flex flex-col overflow-hidden overscroll-none bg-[#fafcff] font-sans duration-[0.28s] ease-[cubic-bezier(0.4,0,0.2,1)]">
+    <div className="animate-in slide-in-from-bottom-[20px] fade-in fixed inset-0 z-[110] flex flex-col overflow-hidden overscroll-none bg-background font-sans duration-[0.28s] ease-[cubic-bezier(0.4,0,0.2,1)]">
       {/* ── Header ───────────────────────────────────────────── */}
-      <header className="flex h-[64px] shrink-0 items-center gap-[32px] border-b border-[#e1eefc] bg-white px-[24px]">
+      <header className="flex h-[64px] shrink-0 items-center gap-[32px] border-b border-border bg-card px-[24px]">
         {onDismiss && (
           <button
             onClick={onDismiss}
-            className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-50 hover:text-slate-600"
+            className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <X size={20} strokeWidth={2.5} />
           </button>
@@ -162,7 +162,7 @@ export function DocumentQuestionnaire({
           </div>
         </div>
 
-        <div className="shrink-0 text-[12px] font-bold whitespace-nowrap text-slate-400">
+        <div className="shrink-0 text-[12px] font-bold whitespace-nowrap text-muted-foreground">
           {showSummary ? "Summary" : `${currentIdx + 1} / ${totalVisible}`}
         </div>
       </header>
@@ -170,7 +170,7 @@ export function DocumentQuestionnaire({
       {/* ── Body ─────────────────────────────────────────────── */}
       <div
         ref={scrollContainerRef}
-        className="flex flex-1 flex-col items-center overflow-y-auto bg-[#fafcff] p-[48px_24px_32px]"
+        className="flex flex-1 flex-col items-center overflow-y-auto bg-background p-[48px_24px_32px]"
       >
         <div className="flex w-full max-w-[560px] flex-col items-center">
           {!showSummary && currentQuestion ? (
@@ -187,11 +187,11 @@ export function DocumentQuestionnaire({
                 Document Checklist · Personalization
               </div>
 
-              <h2 className="mb-[10px] text-[clamp(20px,3.5vw,26px)] leading-[1.35] font-bold text-[#0f1f38]">
+              <h2 className="mb-[10px] text-[clamp(20px,3.5vw,26px)] leading-[1.35] font-bold text-foreground">
                 {currentQuestion.question}
               </h2>
 
-              <p className="mb-[28px] text-[14px] leading-[1.6] text-[#3a4f63]">
+              <p className="mb-[28px] text-[14px] leading-[1.6] text-foreground/80">
                 {currentQuestion.helper}
               </p>
 
@@ -203,27 +203,27 @@ export function DocumentQuestionnaire({
                     onClick={() => handleSelectOption(opt.value)}
                     className={`flex w-full items-start gap-[14px] rounded-[14px] border-[1.5px] p-[16px_20px] text-left transition-all duration-200 select-none ${
                       selectedValue === opt.value
-                        ? "border-primary bg-[rgba(59,125,216,0.15)] shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"
-                        : "hover:border-primary border-[#d0e4f7] bg-[#fafcff] hover:bg-[rgba(59,125,216,0.05)]"
+                        ? "border-primary bg-primary/15 shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"
+                        : "hover:border-primary border-border bg-card hover:bg-primary/5"
                     }`}
                   >
                     <div
                       className={`mt-px flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-[0.22s] ${
                         selectedValue === opt.value
                           ? "border-primary bg-primary"
-                          : "border-[#d0e4f7]"
+                          : "border-border"
                       }`}
                     >
                       {selectedValue === opt.value && (
-                        <div className="animate-in zoom-in h-[8px] w-[8px] rounded-full bg-white duration-150" />
+                        <div className="animate-in zoom-in h-[8px] w-[8px] rounded-full bg-zinc-50 duration-150" />
                       )}
                     </div>
                     <div className="flex-1">
-                      <span className="text-[15px] leading-[1.4] font-medium text-[#1c2b3a]">
+                      <span className="text-[15px] leading-[1.4] font-medium text-foreground">
                         {opt.label}
                       </span>
                       {opt.helper && (
-                        <p className="mt-[4px] text-[12px] leading-[1.5] text-[#6b8097]">
+                        <p className="mt-[4px] text-[12px] leading-[1.5] text-muted-foreground">
                           {opt.helper}
                         </p>
                       )}
@@ -237,7 +237,7 @@ export function DocumentQuestionnaire({
                 {currentIdx > 0 && (
                   <button
                     onClick={handleBack}
-                    className="flex items-center justify-center gap-[6px] rounded-[14px] border-[1.5px] border-[#d0e4f7] px-[24px] py-[14px] text-[14px] font-medium text-[#3a4f63] transition-all hover:border-[#3a4f63] hover:text-[#1c2b3a]"
+                    className="flex items-center justify-center gap-[6px] rounded-[14px] border-[1.5px] border-border px-[24px] py-[14px] text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground/50 hover:text-foreground"
                   >
                     <ArrowLeft size={16} strokeWidth={2} />
                     Back
@@ -249,8 +249,8 @@ export function DocumentQuestionnaire({
                   onClick={handleContinue}
                   className={`flex flex-1 items-center justify-center gap-[8px] rounded-[14px] p-[16px] text-[15px] font-semibold transition-all duration-[0.2s] ${
                     selectedValue
-                      ? "bg-primary hover:bg-primary/80 text-white hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(59,125,216,0.28)]"
-                      : "bg-primary/30 cursor-not-allowed text-[#6b8097] opacity-50"
+                      ? "bg-primary hover:bg-primary/90 text-primary-foreground hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(59,125,216,0.28)]"
+                      : "bg-primary/30 cursor-not-allowed text-muted-foreground opacity-50"
                   }`}
                 >
                   Continue
@@ -262,22 +262,22 @@ export function DocumentQuestionnaire({
             /* ── Summary Screen ──────────────────────────────── */
             <div className="animate-in fade-in slide-in-from-right-[10px] w-full duration-[0.22s] ease-out">
               {/* Success Icon */}
-              <div className="mx-auto mb-[22px] flex h-[68px] w-[68px] items-center justify-center rounded-full border-[2px] border-[#8ecdb8] bg-[#f0faf6] text-[#0e5c42]">
+              <div className="mx-auto mb-[22px] flex h-[68px] w-[68px] items-center justify-center rounded-full border-[2px] border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 size={28} strokeWidth={2} />
               </div>
 
-              <h2 className="mb-[10px] w-full text-center text-[clamp(22px,3.5vw,28px)] leading-[1.3] font-bold text-[#0f1f38]">
+              <h2 className="mb-[10px] w-full text-center text-[clamp(22px,3.5vw,28px)] leading-[1.3] font-bold text-foreground">
                 Your document checklist is ready
               </h2>
 
-              <p className="mx-auto mt-2 mb-[28px] max-w-[460px] text-center text-[14px] leading-[1.7] text-[#3a4f63]">
+              <p className="mx-auto mt-2 mb-[28px] max-w-[460px] text-center text-[14px] leading-[1.7] text-foreground/80">
                 Based on your answers, we&apos;ve built a personalized checklist of{" "}
                 {finalDocuments.length} documents for your {config.title} application.
               </p>
 
               {/* Document Summary */}
-              <div className="mb-[28px] rounded-[14px] border border-[#d0e4f7] bg-[#f5f7fa] p-[18px_20px]">
-                <div className="mb-[12px] text-[11px] font-semibold tracking-[0.08em] text-[#6b8097] uppercase">
+              <div className="mb-[28px] rounded-[14px] border border-border bg-muted/40 p-[18px_20px]">
+                <div className="mb-[12px] text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
                   Your Personalized Document List
                 </div>
 
@@ -290,24 +290,24 @@ export function DocumentQuestionnaire({
                     return (
                       <div key={groupName} className="mb-[16px] last:mb-0">
                         <div className="mb-[8px] flex items-center gap-[8px]">
-                          <span className="text-[10px] font-semibold tracking-[0.08em] text-[#6b8097] uppercase">
+                          <span className="text-[10px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
                             {groupName}
                           </span>
-                          <div className="h-px flex-1 bg-[#d0e4f7]" />
+                          <div className="h-px flex-1 bg-border" />
                         </div>
                         <div className="flex flex-col">
                           {groupDocs.map((doc) => (
                             <div
                               key={doc.id}
-                              className="flex items-center gap-[10px] border-b border-[#e8f0f8] py-[10px] last:border-b-0"
+                              className="flex items-center gap-[10px] border-b border-border/60 py-[10px] last:border-b-0"
                             >
-                              <div className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#3a4f63]" />
+                              <div className="h-[5px] w-[5px] shrink-0 rounded-full bg-foreground/60" />
                               <div className="min-w-0 flex-1">
-                                <span className="text-[14px] leading-normal font-medium text-[#1c2b3a]">
+                                <span className="text-[14px] leading-normal font-medium text-foreground">
                                   {doc.name}
                                 </span>
                                 {!doc.required && (
-                                  <span className="ml-[8px] text-[11px] font-medium whitespace-nowrap text-[#d97706]">
+                                  <span className="ml-[8px] text-[11px] font-medium whitespace-nowrap text-amber-600 dark:text-amber-400">
                                     (Optional)
                                   </span>
                                 )}
@@ -315,12 +315,12 @@ export function DocumentQuestionnaire({
                               <span
                                 className={`shrink-0 self-center rounded-full px-[8px] py-[2px] text-[10px] font-semibold tracking-[0.04em] whitespace-nowrap uppercase ${
                                   doc.tag === "petitioner"
-                                    ? "text-primary/80 bg-[#e8f1fb]"
+                                    ? "text-primary bg-primary/10"
                                     : doc.tag === "beneficiary"
-                                      ? "bg-[#eaf7f2] text-[#1a7a5e]"
+                                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                                       : doc.tag === "joint_sponsor"
-                                        ? "bg-[#fef8e8] text-[#8a6200]"
-                                        : "bg-[#f3f0fb] text-[#4a2d80]"
+                                        ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                                        : "bg-purple-500/10 text-purple-700 dark:text-purple-300"
                                 }`}
                               >
                                 {doc.tag === "third party"
@@ -342,7 +342,7 @@ export function DocumentQuestionnaire({
               <div className="flex flex-col gap-[10px] sm:gap-[12px]">
                 <button
                   onClick={handleConfirm}
-                  className="bg-primary hover:bg-primary/80 active:scale-[0.99] flex w-full items-center justify-center gap-[6px] sm:gap-[8px] rounded-[14px] px-[12px] py-[13px] sm:p-[16px] text-[13.5px] sm:text-[15px] font-semibold leading-tight text-white transition-all duration-[0.2s] hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(59,125,216,0.28)]"
+                  className="bg-primary hover:bg-primary/90 active:scale-[0.99] flex w-full items-center justify-center gap-[6px] sm:gap-[8px] rounded-[14px] px-[12px] py-[13px] sm:p-[16px] text-[13.5px] sm:text-[15px] font-semibold leading-tight text-primary-foreground transition-all duration-[0.2s] hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(59,125,216,0.28)]"
                 >
                   <ClipboardList className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" strokeWidth={2} />
                   <span>Confirm &amp; Start Gathering Documents</span>
@@ -350,7 +350,7 @@ export function DocumentQuestionnaire({
 
                 <button
                   onClick={handleBack}
-                  className="flex w-full items-center justify-center gap-[6px] rounded-[14px] border-[1.5px] border-[#d0e4f7] bg-transparent py-[12px] sm:py-[14px] text-[13px] sm:text-[14px] font-medium text-[#3a4f63] transition-all hover:border-[#3a4f63] hover:text-[#1c2b3a]"
+                  className="flex w-full items-center justify-center gap-[6px] rounded-[14px] border-[1.5px] border-border bg-transparent py-[12px] sm:py-[14px] text-[13px] sm:text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground/50 hover:text-foreground"
                 >
                   <ArrowLeft size={14} strokeWidth={2} className="shrink-0" />
                   Review my answers
@@ -358,7 +358,7 @@ export function DocumentQuestionnaire({
               </div>
 
               {/* Disclaimer */}
-              <p className="mt-[20px] text-center text-[11px] leading-[1.6] text-[#6b8097]">
+              <p className="mt-[20px] text-center text-[11px] leading-[1.6] text-muted-foreground">
                 Rahvana provides structured guidance only. This is not legal advice. Consult a
                 licensed immigration attorney for case-specific decisions.
               </p>

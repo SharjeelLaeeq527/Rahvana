@@ -88,7 +88,7 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
   return (
     <div className="mb-8">
       <h2 className="mb-4 text-[20px] font-semibold text-foreground md:text-[22px]">
-        Step-by-step guide
+        Step-By-Step Guide
       </h2>
       <div className="flex flex-col gap-3">
         {steps.map((step: any, i: number) => {

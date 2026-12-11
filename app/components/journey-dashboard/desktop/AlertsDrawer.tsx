@@ -86,20 +86,20 @@ export function AlertsDrawer({
           <div className="na-eb">Needs you</div>
           <h2>{alertsHeadline(alerts.length)}</h2>
           <div className="na-bar" role="img" aria-label={`${blocking.length} blocking, ${checks.length} to check`}>
-            {blocking.length > 0 && <span style={{ flex: blocking.length, background: "#b4405a" }} />}
-            {checks.length > 0 && <span style={{ flex: checks.length, background: "#d89a45" }} />}
-            {alerts.length === 0 && <span style={{ flex: 1, background: "#0d9488" }} />}
+            {blocking.length > 0 && <span style={{ flex: blocking.length, background: "var(--roseD)" }} />}
+            {checks.length > 0 && <span style={{ flex: checks.length, background: "var(--sand)" }} />}
+            {alerts.length === 0 && <span style={{ flex: 1, background: "var(--t2)" }} />}
           </div>
           {alerts.length > 0 && (
             <div className="na-lg">
-              {blocking.length > 0 && <span style={{ color: "#b4405a" }}>{blocking.length} blocking</span>}
-              {checks.length > 0 && <span style={{ color: "#b9822f" }}>{checks.length} to check</span>}
+              {blocking.length > 0 && <span style={{ color: "var(--roseD)" }}>{blocking.length} blocking</span>}
+              {checks.length > 0 && <span style={{ color: "var(--sand)" }}>{checks.length} to check</span>}
             </div>
           )}
           {blocking.length > 0 && (
             <>
               <div className="na-sec">
-                <b style={{ color: "#b4405a" }}>Blocking</b>, clear these first
+                <b style={{ color: "var(--roseD)" }}>Blocking</b>, clear these first
               </div>
               {blocking.map(row)}
             </>
@@ -107,7 +107,7 @@ export function AlertsDrawer({
           {checks.length > 0 && (
             <>
               <div className="na-sec">
-                <b style={{ color: "#b9822f" }}>To check</b>, these can slow you down
+                <b style={{ color: "var(--sand)" }}>To check</b>, these can slow you down
               </div>
               {checks.map(row)}
             </>

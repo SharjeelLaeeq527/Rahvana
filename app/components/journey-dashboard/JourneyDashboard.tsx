@@ -188,22 +188,22 @@ function ApTrackerPanel({ children, onClose }: { children: ReactNode; onClose: (
   }, [onClose]);
   return (
     <div
-      className="fixed inset-0 z-[9990] flex items-center justify-center bg-[#0b1b26]/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[9990] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Administrative processing tracker"
     >
       <div
-        className="relative max-h-[calc(100dvh-32px)] w-full max-w-[720px] overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:p-6"
+        className="relative max-h-[calc(100dvh-32px)] w-full max-w-[720px] overflow-y-auto rounded-3xl border border-border bg-card p-4 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-[15px] font-bold text-[#0c1b33]">Administrative processing</h2>
+          <h2 className="text-[15px] font-bold text-foreground">Administrative processing</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full px-3 py-1 text-[13px] font-semibold text-[#0d7377] hover:bg-[#e6f5f5]"
+            className="rounded-full px-3 py-1 text-[13px] font-semibold text-primary hover:bg-primary/10"
           >
             Close
           </button>
@@ -238,31 +238,31 @@ function FavouritesPanel({
   if (!mounted) return null;
   return createPortal(
     <div
-      className="fixed inset-0 z-[9990] flex items-end justify-center bg-slate-900/40 p-4 sm:items-center"
+      className="fixed inset-0 z-[9990] flex items-end justify-center bg-black/50 p-4 sm:items-center"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
       aria-modal="true"
       aria-labelledby="rv-fav-title"
     >
-      <div className="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h2 id="rv-fav-title" className="text-base font-bold text-slate-900">
+      <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h2 id="rv-fav-title" className="text-base font-bold text-foreground">
             Journey favourites
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500"
+            className="grid h-8 w-8 place-items-center rounded-full bg-muted text-muted-foreground hover:text-foreground"
           >
             <Icon n="x" size={14} />
           </button>
         </div>
         <div className="max-h-[60vh] overflow-y-auto">
           {isPending && list.length === 0 ? (
-            <p className="px-6 py-10 text-center text-sm text-slate-400">Loading</p>
+            <p className="px-6 py-10 text-center text-sm text-muted-foreground">Loading</p>
           ) : list.length === 0 ? (
-            <p className="px-6 py-10 text-center text-sm text-slate-500">
+            <p className="px-6 py-10 text-center text-sm text-muted-foreground">
               Tap the heart on any tool, guide or service in the toolbox to pin it here.
             </p>
           ) : (
@@ -271,13 +271,13 @@ function FavouritesPanel({
                 key={item.id}
                 type="button"
                 onClick={() => onLaunch(item.id)}
-                className="flex w-full items-center gap-3 border-b border-slate-100 px-5 py-3 text-left text-sm font-medium text-slate-800 last:border-0 hover:bg-slate-50"
+                className="flex w-full items-center gap-3 border-b border-border px-5 py-3 text-left text-sm font-medium text-foreground last:border-0 hover:bg-muted/60"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#0d7377]/10 text-[#0d7377]">
+                <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary/10 text-primary">
                   <Icon n="heart" size={15} />
                 </span>
                 <span className="flex-1 truncate">{item.title}</span>
-                <Icon n="chev" size={15} className="text-slate-400" />
+                <Icon n="chev" size={15} className="text-muted-foreground" />
               </button>
             ))
           )}

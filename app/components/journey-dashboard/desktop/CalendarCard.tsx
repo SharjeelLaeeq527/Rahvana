@@ -73,7 +73,7 @@ export function CalendarCard({
       <div className="fl">
         <div className="cf f" aria-hidden={face === "b"}>
           <div className="hd ch">
-            <span className="ico" style={{ background: "var(--blue)", color: "#3b62a0" }}>
+            <span className="ico" style={{ background: "var(--blue)", color: "var(--blueD)" }}>
               <Icon n="cal" size={15} />
             </span>
             <b className="mt">
@@ -155,7 +155,7 @@ export function CalendarCard({
 
         <div className="cf b" aria-hidden={face === "f"}>
           <div className="hd ch">
-            <span className="ico" style={{ background: "var(--blue)", color: "#3b62a0" }}>
+            <span className="ico" style={{ background: "var(--blue)", color: "var(--blueD)" }}>
               <Icon n="cal" size={15} />
             </span>
             <b className="mt">Key dates</b>
