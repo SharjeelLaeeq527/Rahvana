@@ -289,9 +289,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ]
+                      "q2s1": ["half_father"]
                     }
                   },
                   {
@@ -318,9 +316,34 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ]
+                      "q2s1": ["half_father"]
+                    }
+                  },
+                  {
+                    "id": "q2s2c",
+                    "label": "Paternal Marriage Overlap",
+                    "question": "Was the father legally married to both mothers at the same time?",
+                    "helper": "For paternal half-siblings, the validity of the father's marriages to each mother must be established. If the marriages overlapped, the validity of the later marriage and its effect on the claimed sibling relationship require individual legal review.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, the father's marriages overlapped",
+                        "value": "overlapping",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "No, the marriages did not overlap",
+                        "value": "no_overlap",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["half_father"]
                     }
                   },
                   {
@@ -331,8 +354,8 @@
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, one of these applies",
-                        "value": "yes",
+                        "label": "Yes, the child was legitimated before age 18",
+                        "value": "legitimated",
                         "outcome": "next"
                       },
                       {
@@ -347,24 +370,19 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "half_father"
-                      ],
-                      "q2s2": [
-                        "no",
-                        "unsure"
-                      ]
+                      "q2s1": ["half_father"],
+                      "q2s2": ["no", "unsure"]
                     }
                   },
                   {
                     "id": "q2s4",
-                    "label": "Step-Relationship Timing",
-                    "question": "Did the marriage that created the step-relationship happen before the stepchild turned 18?",
-                    "helper": "A step-relationship counts only if the parent's marriage took place before the stepchild's 18th birthday. Earlier marriages of either parent must have legally ended first.",
+                    "label": "Step-Relationship Formation",
+                    "question": "Did the marriage that created the step-relationship take place before the stepchild sibling turned 18?",
+                    "helper": "The stepchild sibling is the one who became the child of the other sibling's parent through this marriage. The step-relationship counts only if the marriage took place before that sibling's 18th birthday. If both siblings became stepchildren through the marriage, at least one of them must have been under 18. Any earlier marriage of either parent must have legally ended first.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, the marriage happened before the stepchild turned 18",
+                        "label": "Yes, the marriage took place before the stepchild sibling turned 18",
                         "value": "yes",
                         "outcome": "next"
                       },
@@ -381,9 +399,7 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "step"
-                      ]
+                      "q2s1": ["step"]
                     }
                   },
                   {
@@ -415,13 +431,8 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "step"
-                      ],
-                      "q2s4": [
-                        "yes",
-                        "unsure"
-                      ]
+                      "q2s1": ["step"],
+                      "q2s4": ["yes", "unsure"]
                     }
                   },
                   {
@@ -442,7 +453,61 @@
                         "outcome": "review"
                       },
                       {
-                        "label": "No, the adoption does not meet these rules",
+                        "label": "No, one or both requirements are not satisfied",
+                        "value": "no",
+                        "outcome": "stop"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["adopted"]
+                    }
+                  },
+                  {
+                    "id": "q2s5c",
+                    "label": "Common Parent",
+                    "question": "Are the petitioner and the beneficiary both children of the same parent, by birth or by adoption?",
+                    "helper": "Adopted siblings qualify only when both were, at some point, the child of the same parent. For example, both were adopted by the same parent, or one sibling was adopted by the other sibling's birth parent.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, both siblings are children of the same parent",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, the siblings do not share a parent",
+                        "value": "no",
+                        "outcome": "stop"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["adopted"]
+                    }
+                  },
+                  {
+                    "id": "q2s5d",
+                    "label": "Type of Adoption Document",
+                    "question": "Was this a formal legal adoption by a court (a final adoption decree), not a Pakistani guardianship order or informal custody arrangement?",
+                    "helper": "U.S. immigration law recognizes only formal legal adoptions completed through court proceedings. Pakistani law does not recognize adoption. A Pakistani guardianship order (Wilayat), informal custody affidavit, or other non-judicial arrangement is not equivalent to an adoption for U.S. immigration purposes.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, it is a formal legal adoption decree from a court",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "No, it is a Pakistani guardianship order or informal arrangement",
                         "value": "no",
                         "outcome": "stop",
                         "sub": "An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship."
@@ -454,9 +519,9 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "adopted"
-                      ]
+                      "q2s1": ["adopted"],
+                      "q2s5": ["yes", "sibling_exception"],
+                      "q2s5b": ["yes"]
                     }
                   },
                   {
@@ -483,15 +548,11 @@
                       }
                     ],
                     "show_if": {
-                      "q2s1": [
-                        "full",
-                        "half_mother",
-                        "half_father"
-                      ]
+                      "q2s1": ["full", "half_mother", "half_father"]
                     }
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s4'] === 'no' || answers['q2s5'] === 'no') return { state: \"stop\", title: \"The sibling relationship does not meet the rules\", body: \"The step-relationship was created too late, or the adoption does not meet the age, custody, and residence rules. Speak with a qualified U.S. immigration attorney before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || ['no','unsure'].includes(answers['q2s2b']) || ['no','unsure'].includes(answers['q2s3']) || answers['q2s4'] === 'unsure' || ['ended_no_relationship','unsure'].includes(answers['q2s4b']) || ['sibling_exception','unsure'].includes(answers['q2s5']) || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: overlapping marriages of the father, a birth outside marriage, a step-relationship that has ended, an adoption, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"caution\", title: \"The step-sibling relationship may still qualify\", body: \"The marriage that created the step-relationship has ended. Gather evidence that a family relationship between you continues, such as contact, visits, support, and shared family events.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"stop\", title: \"Overlapping marriages prevent qualification\", body: \"If a parent's earlier marriage overlapped with a later marriage, the later marriage may be invalid. The sibling relationship through that marriage requires legal review.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'relationship_no_evidence') return { state: \"caution\", title: \"Continuing step-sibling relationship needs evidence\", body: \"The step-marriage has ended, but the family relationship reportedly continues. Gather correspondence, photographs, visits, shared family events, or other evidence of the continuing relationship.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"The step-sibling relationship may still qualify, but gather evidence\", body: \"The marriage that created the step-sibling relationship has ended. Clarify the available evidence of the continuing family relationship, such as contact, visits, support, and shared family events.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"Clarify whether adequate documentation exists for the continuing family relationship after the step-marriage ended. USCIS may consider letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -812,9 +873,10 @@
               {
                 "id": "father_overlapping_marriages",
                 "title": "Father's marriages may overlap",
-                "trigger_field": "eligibility_quest_q2s2b",
+                "trigger_field": "eligibility_quest_q2s2c",
+                "condition": "value == overlapping",
                 "severity": "warning",
-                "advisory": "Paternal half-sibling cases need proof that each of the father's earlier marriages legally ended before the next one. If the father was married to both mothers at the same time, get legal review before filing.",
+                "advisory": "Paternal half-sibling cases need proof that each of the father's earlier marriages legally ended before the next one. If the father was married to both mothers at the same time, obtain legal review before filing.",
                 "source_basis": "8 CFR 204.2(g)(2)(i)"
               },
               {
@@ -850,6 +912,15 @@
                 "severity": "critical",
                 "advisory": "An adoption away from the shared parent can end the sibling link for immigration purposes. Speak with a qualified U.S. immigration attorney before filing.",
                 "source_basis": "INA 101(b)(1)(E); Matter of Li, 20 I&N Dec. 700 (BIA 1993)"
+              },
+              {
+                "id": "adoption_document_not_qualifying",
+                "title": "Adoption document may not establish a qualifying adoption",
+                "trigger_field": "eligibility_quest_q2s5d",
+                "condition": "value == no",
+                "severity": "critical",
+                "advisory": "The document may be a Pakistani guardianship order or informal custody arrangement rather than a qualifying formal adoption. Obtain individual U.S. immigration legal review.",
+                "source_basis": "INA 101(b)(1)(E); 8 CFR 204.2(d)(2)(vii)"
               },
               {
                 "id": "sibling_records_mismatch",
@@ -1188,9 +1259,7 @@
           "step_description": "Decide between Online vs. Paper filing",
           "who": "Petitioner",
           "where": "Rahvana tool",
-          "dependencies": [
-            "step_1_2"
-          ],
+          "dependencies": ["step_1_2"],
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
@@ -1391,9 +1460,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "2-4 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 2,
           "is_required": true,
           "display_order": 4,
@@ -1493,9 +1560,7 @@
           },
           "step_description": "Set up the petitioner's USCIS online account, the gateway for filing Form I-130 digitally, tracking the case, and responding to any USCIS requests.",
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 5,
@@ -1574,9 +1639,7 @@
           "step_description": "Sign in to your USCIS account and begin the online I-130 petition. From your account dashboard, click \"File a Form Online\" to start the form and enter your prepared information.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_5"
-          ],
+          "dependencies": ["step_1_5"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 6,
@@ -1799,9 +1862,7 @@
           "step_description": "Attach your supporting documents inside the USCIS online portal. This is the evidence-upload phase, your documents become part of the official I-130 filing record.",
           "who": "Petitioner",
           "where": "myaccount.uscis.gov",
-          "dependencies": [
-            "step_1_6"
-          ],
+          "dependencies": ["step_1_6"],
           "visible_when": {
             "filingMethodConfirmed": true,
             "filingMethod": "online"
@@ -1933,13 +1994,7 @@
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Always verify current requirements at uscis.gov before submitting.",
             "quality_requirements": {
               "max_file_size_mb": 12,
-              "accepted_formats": [
-                "PDF",
-                "JPG",
-                "JPEG",
-                "TIF",
-                "TIFF"
-              ],
+              "accepted_formats": ["PDF", "JPG", "JPEG", "TIF", "TIFF"],
               "guidance": [
                 "Each individual file must be 12 MB or smaller (USCIS portal limit)",
                 "Scans must be clear and legible, USCIS commonly issues RFEs for unreadable documents",
@@ -1966,9 +2021,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Same session as payment",
-          "dependencies": [
-            "step_1_7"
-          ],
+          "dependencies": ["step_1_7"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 8,
@@ -2127,9 +2180,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / pay.gov",
           "timeline": "Same session as review",
-          "dependencies": [
-            "step_1_8"
-          ],
+          "dependencies": ["step_1_8"],
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 9,
@@ -2243,9 +2294,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_3"
-          ],
+          "dependencies": ["step_1_3"],
           "is_required": true,
           "display_order": 10,
           "action_data": {
@@ -2377,9 +2426,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/g-1055?form=i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_10"
-          ],
+          "dependencies": ["step_1_10"],
           "is_required": true,
           "display_order": 11,
           "action_data": {
@@ -2532,9 +2579,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_11"
-          ],
+          "dependencies": ["step_1_11"],
           "is_required": true,
           "display_order": 12,
           "action_data": {
@@ -2705,9 +2750,7 @@
           "who": "Petitioner",
           "where": "uscis.gov/i-130-addresses",
           "timeline": "1-2 hours",
-          "dependencies": [
-            "step_1_12"
-          ],
+          "dependencies": ["step_1_12"],
           "is_required": true,
           "display_order": 13,
           "action_data": {
@@ -2820,10 +2863,7 @@
           "who": "Petitioner",
           "where": "egov.uscis.gov / my.uscis.gov",
           "timeline": "When the receipt notice arrives",
-          "dependencies": [
-            "step_1_9",
-            "step_1_13"
-          ],
+          "dependencies": ["step_1_9", "step_1_13"],
           "is_required": true,
           "display_order": 14,
           "tool_data": {
@@ -3024,9 +3064,7 @@
           "who": "Petitioner",
           "where": "egov.uscis.gov",
           "timeline": "Ongoing while the I-130 is pending",
-          "dependencies": [
-            "step_1_15"
-          ],
+          "dependencies": ["step_1_15"],
           "is_required": true,
           "display_order": 15,
           "tool_data": {
@@ -3167,19 +3205,13 @@
                 "icon": "green",
                 "title": "Add new evidence entries",
                 "copy": "Note any new record that supports your relationship, for example a corrected civil document or a new FRC.",
-                "buttons": [
-                  "Add note",
-                  "Mark planned"
-                ]
+                "buttons": ["Add note", "Mark planned"]
               },
               {
                 "icon": "rose",
                 "title": "Track household or income changes",
                 "copy": "If finances, employment, or household size change while waiting, keeping that organized now can make later sponsorship steps easier.",
-                "buttons": [
-                  "Save reminder",
-                  "Open notes"
-                ]
+                "buttons": ["Save reminder", "Open notes"]
               }
             ],
             "tutorial_steps": [
@@ -3191,11 +3223,7 @@
                 "kicker": "Official USCIS tracking",
                 "head": "Case Status Online",
                 "copy": "Track your case using the 13-character receipt number.",
-                "pills": [
-                  "Receipt number required",
-                  "Last action shown",
-                  "Official USCIS tool"
-                ],
+                "pills": ["Receipt number required", "Last action shown", "Official USCIS tool"],
                 "note": "A quiet status page does not necessarily mean nothing is happening internally. It usually means there has been no new official outward-facing update yet."
               },
               {
@@ -3206,12 +3234,7 @@
                 "kicker": "Status guide",
                 "head": "Status meanings",
                 "copy": "Separate passive waiting from states that require action.",
-                "pills": [
-                  "Received",
-                  "Actively reviewed",
-                  "RFE",
-                  "Approved"
-                ],
+                "pills": ["Received", "Actively reviewed", "RFE", "Approved"],
                 "note": "Use this guide to understand whether you need to act now or simply stay prepared."
               },
               {
@@ -3222,11 +3245,7 @@
                 "kicker": "While-you-wait tools",
                 "head": "Stay prepared while waiting",
                 "copy": "A prep checklist, next-step preview, and useful modules for this waiting period.",
-                "pills": [
-                  "Prep checklist",
-                  "Coming next",
-                  "Useful right now"
-                ],
+                "pills": ["Prep checklist", "Coming next", "Useful right now"],
                 "note": "A few small tasks now can make the next phase feel much easier when the case moves forward."
               },
               {
@@ -3237,11 +3256,7 @@
                 "kicker": "Next-step guide",
                 "head": "Pivot when USCIS changes the status",
                 "copy": "RFE and approval should each unlock their own dedicated next-step experiences.",
-                "pills": [
-                  "Conditional branches",
-                  "Next step unlocks",
-                  "Action clarity"
-                ],
+                "pills": ["Conditional branches", "Next step unlocks", "Action clarity"],
                 "note": "Your next task should match the actual update USCIS gives you."
               }
             ],
@@ -3268,9 +3283,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Varies by notice type",
-          "dependencies": [
-            "step_1_16"
-          ],
+          "dependencies": ["step_1_16"],
           "is_required": false,
           "display_order": 17,
           "tool_data": {
@@ -3401,9 +3414,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 19,
           "step_description": "USCIS may issue a Request for Evidence (RFE) or Notice of Intent to Deny (NOID) if additional information or documents are needed. Respond fully before the stated deadline.",
@@ -3580,9 +3591,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 20,
           "guide_data": {
@@ -3651,9 +3660,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 21,
           "guide_data": {
@@ -3722,9 +3729,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 22,
           "guide_data": {
@@ -3832,13 +3837,7 @@
           "who": "Petitioner",
           "where": "my.uscis.gov",
           "timeline": "Varies by case",
-          "dependencies": [
-            "step_1_19",
-            "step_1_20",
-            "step_1_21",
-            "step_1_22",
-            "step_1_25"
-          ],
+          "dependencies": ["step_1_19", "step_1_20", "step_1_21", "step_1_22", "step_1_25"],
           "is_required": false,
           "display_order": 23,
           "tool_data": {
@@ -3905,9 +3904,7 @@
           "who": "Petitioner",
           "where": "Denial notice / USCIS (Form I-290B or EOIR-29)",
           "timeline": "Varies, deadlines apply",
-          "dependencies": [
-            "step_1_23"
-          ],
+          "dependencies": ["step_1_23"],
           "is_required": false,
           "display_order": 24,
           "guide_data": {
@@ -4021,9 +4018,7 @@
           "who": "Petitioner / Beneficiary",
           "where": "my.uscis.gov / mail",
           "timeline": "Before deadline on notice",
-          "dependencies": [
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_18"],
           "is_required": false,
           "display_order": 25,
           "guide_data": {
@@ -4170,10 +4165,7 @@
           },
           "is_required": false,
           "who": "Petitioner",
-          "dependencies": [
-            "step_1_16",
-            "step_1_18"
-          ],
+          "dependencies": ["step_1_16", "step_1_18"],
           "tool_data": {
             "eyebrow": {
               "chapter": "Chapter 1 Â· USCIS Petition Filing",
@@ -4321,10 +4313,7 @@
                   "src": "/assets/images/ir1-journey/c1_step13/approvalnotice.png",
                   "alt": "Approval notice example"
                 },
-                "pills": [
-                  "Save a digital copy",
-                  "Keep the original safe"
-                ],
+                "pills": ["Save a digital copy", "Keep the original safe"],
                 "note": "This is a USCIS milestone notice. The next major handoff is usually to the National Visa Center."
               },
               {
@@ -4336,11 +4325,7 @@
                   "type": "video",
                   "src": "/assets/videos/ir1-journey/c1_step13/savedetails.mp4"
                 },
-                "pills": [
-                  "Approval date",
-                  "Receipt number",
-                  "Priority date"
-                ],
+                "pills": ["Approval date", "Receipt number", "Priority date"],
                 "note": "For F-4, the priority date is the key date: it decides when your sibling can get a visa."
               },
               {
@@ -4354,11 +4339,7 @@
                   "alt": "Approval to NVC flowchart",
                   "frame": false
                 },
-                "pills": [
-                  "Visa Bulletin",
-                  "Valid documents",
-                  "Contact details"
-                ],
+                "pills": ["Visa Bulletin", "Valid documents", "Contact details"],
                 "note": "Check the Visa Bulletin for current F4 dates instead of assuming one fixed waiting window."
               }
             ],
@@ -6105,9 +6086,7 @@
             "scenarios": {
               "pet-only": {
                 "label": "Petitioner only (qualifies alone)",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": [],
                 "forms": "I-864",
@@ -6116,12 +6095,8 @@
               },
               "pet-hm": {
                 "label": "Petitioner + Household Member",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
                 "jointSponsors": [],
                 "forms": "I-864, I-864A",
                 "taxYears": 1,
@@ -6129,9 +6104,7 @@
               },
               "pet-js1": {
                 "label": "Petitioner + 1 Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
                 "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864 (x2)",
@@ -6140,15 +6113,9 @@
               },
               "pet-hm-js": {
                 "label": "Petitioner + Household Member + Joint Sponsor",
-                "sponsors": [
-                  "Petitioner"
-                ],
-                "householdMembers": [
-                  "Household Member 1"
-                ],
-                "jointSponsors": [
-                  "Joint Sponsor 1"
-                ],
+                "sponsors": ["Petitioner"],
+                "householdMembers": ["Household Member 1"],
+                "jointSponsors": ["Joint Sponsor 1"],
                 "forms": "I-864, I-864A, separate Joint Sponsor I-864",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each contributor"
@@ -9221,10 +9188,7 @@
           "dependencies": ["step_3_11b"],
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "both"]
           },
           "actions": [
             "Read your 221(g) letter thoroughly",
@@ -9340,11 +9304,7 @@
           "dependencies": ["step_3_11b"],
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": [
-              "docs_requested",
-              "further_review",
-              "both"
-            ]
+            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
           },
           "actions": [
             "Monitor CEAC status weekly",
