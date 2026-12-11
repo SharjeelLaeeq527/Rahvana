@@ -38,7 +38,7 @@
             "Screen for possible immigrant visa ineligibility issues",
             "Plan for the F-4 wait for a visa number"
           ],
-          "output": "Eligibility confirmed",
+          "output": "Preliminary F-4 eligibility assessment completed",
           "relevant_tools": [
             {
               "label": "Visa Path Finder",
@@ -324,32 +324,32 @@
                     }
                   },
                   {
-  "id": "q2s2c",
-  "label": "Paternal Marriage Overlap",
-  "question": "Was the father legally married to both mothers at the same time?",
-  "helper": "For paternal half-siblings, the validity of the father's marriages to each mother must be established. If the marriages overlapped, the validity of the later marriage and its effect on the claimed sibling relationship require individual legal review.",
-  "type": "single",
-  "options": [
-    {
-      "label": "Yes, the father's marriages overlapped",
-      "value": "overlapping",
-      "outcome": "review"
-    },
-    {
-      "label": "No, the marriages did not overlap",
-      "value": "no_overlap",
-      "outcome": "next"
-    },
-    {
-      "label": "Not sure",
-      "value": "unsure",
-      "outcome": "review"
-    }
-  ],
-  "show_if": {
-    "q2s1": ["half_father"]
-  }
-},
+                    "id": "q2s2c",
+                    "label": "Paternal Marriage Overlap",
+                    "question": "Was the father legally married to both mothers at the same time?",
+                    "helper": "For paternal half-siblings, the validity of the father's marriages to each mother must be established. If the marriages overlapped, the validity of the later marriage and its effect on the claimed sibling relationship require individual legal review.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, the father's marriages overlapped",
+                        "value": "overlapping",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "No, the marriages did not overlap",
+                        "value": "no_overlap",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ],
+                    "show_if": {
+                      "q2s1": ["half_father"]
+                    }
+                  },
                   {
                     "id": "q2s3",
                     "label": "Legitimation or Father-Child Relationship",
@@ -358,10 +358,10 @@
                     "type": "single",
                     "options": [
                       {
-  "label": "Yes, the child was legitimated before age 18",
-  "value": "legitimated",
-  "outcome": "next"
-},
+                        "label": "Yes, the child was legitimated before age 18",
+                        "value": "legitimated",
+                        "outcome": "next"
+                      },
                       {
                         "label": "Yes, a genuine father-child relationship existed during that period",
                         "value": "bona_fide",
@@ -387,12 +387,12 @@
                   {
                     "id": "q2s4",
                     "label": "Step-Relationship Formation",
-                    "question": "Did the marriage that created the step-relationship take place before the stepchild sibling turned 18?",
-                    "helper": "The stepchild sibling is the one who became the child of the other sibling's parent through this marriage. The step-relationship counts only if the marriage took place before that sibling's 18th birthday. If both siblings became stepchildren through the marriage, at least one of them must have been under 18. Any earlier marriage of either parent must have legally ended first.",
+                    "question": "Did the marriage that created the step-relationship take place before both the petitioner and the beneficiary turned 18?",
+                    "helper": "For F-4 purposes, both the petitioner and the beneficiary must have been under 18 when the valid marriage between their respective parents established the step-sibling relationship. Any earlier marriage of either parent must have legally ended before the marriage creating the step-relationship.",
                     "type": "single",
                     "options": [
                       {
-                        "label": "Yes, the marriage took place before the stepchild sibling turned 18",
+                        "label": "Yes, both siblings were under 18 when the marriage took place",
                         "value": "yes",
                         "outcome": "next"
                       },
@@ -579,10 +579,10 @@
                       }
                     ],
                     "show_if": {
-  "q2s1": ["adopted"],
-  "q2s5": ["yes", "sibling_exception"],
-  "q2s5b": ["yes"]
-}
+                      "q2s1": ["adopted"],
+                      "q2s5": ["yes", "sibling_exception"],
+                      "q2s5b": ["yes"]
+                    }
                   },
                   {
                     "id": "q2s6",
@@ -612,8 +612,7 @@
                     }
                   }
                 ],
-                "result_logic": 
-"(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"stop\", title: \"Overlapping marriages prevent qualification\", body: \"If a parent's earlier marriage overlapped with a later marriage, the later marriage may be invalid. The sibling relationship through that marriage requires legal review.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'relationship_no_evidence') return { state: \"caution\", title: \"Continuing step-sibling relationship needs evidence\", body: \"The step-marriage has ended, but the family relationship reportedly continues. Gather correspondence, photographs, visits, shared family events, or other evidence of the continuing relationship.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"The step-sibling relationship may still qualify, but gather evidence\", body: \"The marriage that created the step-sibling relationship has ended. Clarify the available evidence of the continuing family relationship, such as contact, visits, support, and shared family events.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"Clarify whether adequate documentation exists for the continuing family relationship after the step-marriage ended. USCIS may consider letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"review\", title: \"Earlier marriage may have overlapped with a later marriage\", body: \"At least one earlier marriage may not have legally ended before a later marriage took place. The validity of the relevant marriages and their effect on the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"review\", title: \"Step-sibling relationship requires legal review\", body: \"The marriage that created the step-sibling relationship has ended. Although a continuing family relationship is reported, continuing contact or supporting evidence does not automatically establish F-4 eligibility. Obtain individual legal review of the circumstances and available evidence before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"Clarify whether adequate documentation exists for the continuing family relationship after the step-marriage ended. USCIS may consider letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -903,7 +902,7 @@
                     "id": "q4s5",
                     "label": "Visa Bulletin Wait",
                     "question": "Is the family prepared for a multi-year wait for an F-4 visa number after the I-130 is approved?",
-                    "helper": "The wait depends on the priority date (the date USCIS receives the I-130) and the monthly Visa Bulletin. During the wait, family changes matter: a child of the beneficiary who turns 21 or marries may no longer be able to come along. Save the priority date from the receipt notice and compare it with the F4 dates in each month's Visa Bulletin.",
+                    "helper": "The wait depends on the priority date, generally established by the date Form I-130 is properly filed, and the monthly Visa Bulletin. During the wait, family changes matter: a child of the beneficiary who turns 21 or marries may no longer be able to come along. Save the priority date shown on the receipt notice and compare it with the F4 dates in each month's Visa Bulletin.",
                     "type": "single",
                     "options": [
                       {
@@ -978,14 +977,14 @@
                 "source_basis": "8 CFR 204.2(g)(2)(i); USCIS: Bringing Siblings to Live in the United States"
               },
               {
-  "id": "father_overlapping_marriages",
-  "title": "Father's marriages may overlap",
-  "trigger_field": "eligibility_quest_q2s2c",
-  "condition": "value == overlapping",
-  "severity": "warning",
-  "advisory": "Paternal half-sibling cases need proof that each of the father's earlier marriages legally ended before the next one. If the father was married to both mothers at the same time, obtain legal review before filing.",
-  "source_basis": "8 CFR 204.2(g)(2)(i)"
-},
+                "id": "father_overlapping_marriages",
+                "title": "Father's marriages may overlap",
+                "trigger_field": "eligibility_quest_q2s2c",
+                "condition": "value == overlapping",
+                "severity": "warning",
+                "advisory": "Paternal half-sibling cases need proof that each of the father's earlier marriages legally ended before the next one. If the father was married to both mothers at the same time, obtain legal review before filing.",
+                "source_basis": "8 CFR 204.2(g)(2)(i)"
+              },
               {
                 "id": "late_step_relationship",
                 "title": "Step-relationship created after age 18",
@@ -1021,14 +1020,14 @@
                 "source_basis": "INA 101(b)(1)(E); Matter of Li, 20 I&N Dec. 700 (BIA 1993)"
               },
               {
-  "id": "adoption_document_not_qualifying",
-  "title": "Adoption document may not establish a qualifying adoption",
-  "trigger_field": "eligibility_quest_q2s5d",
-  "condition": "value == no",
-  "severity": "critical",
-  "advisory": "The document may be a Pakistani guardianship order or informal custody arrangement rather than a qualifying formal adoption. Obtain individual U.S. immigration legal review.",
-  "source_basis": "INA 101(b)(1)(E); 8 CFR 204.2(d)(2)(vii)"
-},
+                "id": "adoption_document_not_qualifying",
+                "title": "Adoption document may not establish a qualifying adoption",
+                "trigger_field": "eligibility_quest_q2s5d",
+                "condition": "value == no",
+                "severity": "critical",
+                "advisory": "The document may be a Pakistani guardianship order or informal custody arrangement rather than a qualifying formal adoption. Obtain individual U.S. immigration legal review.",
+                "source_basis": "INA 101(b)(1)(E); 8 CFR 204.2(d)(2)(vii)"
+              },
               {
                 "id": "sibling_records_mismatch",
                 "title": "Shared parent's name differs across the siblings' records",
