@@ -6,7 +6,7 @@ interface FieldLabelProps {
 }
 
 export default function FieldLabel({
-  className = "mb-2 block text-sm font-medium text-gray-700",
+  className = "mb-2 block text-sm font-medium text-default",
   title,
   htmlFor,
   required = true,
@@ -15,7 +15,7 @@ export default function FieldLabel({
     <label htmlFor={htmlFor} className={className}>
       {title}
       {required && (
-        <span className="ml-1 text-red-500" aria-hidden="true">
+        <span className="ml-1 text-danger" aria-hidden="true">
           *
         </span>
       )}

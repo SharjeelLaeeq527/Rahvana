@@ -272,7 +272,7 @@ export default function ActionPlanResults({
   if (!data) {
     return (
       <div className="w-full py-12 text-center">
-        <p className="text-[#6b8097]">Generating results...</p>
+        <p className="text-subtle">Generating results...</p>
       </div>
     );
   }
@@ -394,7 +394,7 @@ export default function ActionPlanResults({
   return (
     <div className="w-full animate-in fade-in slide-in-from-bottom-2 duration-300">
       {/* ── Tab Bar ── */}
-      <div className="flex bg-[#f1f5f9] rounded-xl p-1 mb-5 gap-1">
+      <div className="flex bg-surface-sunken rounded-xl p-1 mb-5 gap-1">
         {tabs.map((t) => {
           const Icon = t.icon;
           const isActive = activeTab === t.key;
@@ -406,7 +406,7 @@ export default function ActionPlanResults({
                 setCurrentStageIdx(0);
               }}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[12px] font-bold transition-all ${
-                isActive ? "bg-white text-primary shadow-sm" : "text-[#6b8097] hover:text-[#3a4f63]"
+                isActive ? "bg-surface-raised text-primary shadow-sm" : "text-subtle hover:text-default"
               }`}
             >
               <Icon size={14} />
@@ -430,14 +430,14 @@ export default function ActionPlanResults({
                     ? "bg-primary"
                     : idx < currentStageIdx
                       ? "bg-primary/30"
-                      : "bg-[#d0e4f7]"
+                      : "bg-[var(--rv-line)]"
                 }`}
               />
             ))}
           </div>
 
           <div className="flex items-center justify-between mb-3">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-[#6b8097]">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-subtle">
               Stage {currentStageIdx + 1} of {totalStages}
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 text-primary text-[10px] font-bold uppercase tracking-wider">
@@ -446,17 +446,17 @@ export default function ActionPlanResults({
             </div>
           </div>
 
-          <div className="bg-white border border-[#d0e4f7] rounded-2xl overflow-hidden shadow-sm mb-4">
-            <div className="bg-[#f8fafc] border-b border-[#e8f1fb] px-5 py-4">
+          <div className="bg-surface-raised border border-[var(--rv-line)] rounded-2xl overflow-hidden shadow-sm mb-4">
+            <div className="bg-surface border-b border-[var(--rv-sky)] px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center text-[13px] font-black shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-[13px] font-black shrink-0">
                   {currentStageIdx + 1}
                 </div>
                 <div>
-                  <div className="text-[16px] font-bold text-[#0c1b33] leading-tight">
+                  <div className="text-[16px] font-bold text-strong leading-tight">
                     {current.stage.title}
                   </div>
-                  <div className="text-[11px] text-[#6b8097] mt-0.5">
+                  <div className="text-[11px] text-subtle mt-0.5">
                     {current.plan.title.replace(" - Action Plan", "")}
                   </div>
                 </div>
@@ -465,25 +465,25 @@ export default function ActionPlanResults({
 
             <div className="p-5 space-y-5">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-[#6b8097] mb-3 flex items-center gap-1.5">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-subtle mb-3 flex items-center gap-1.5">
                   <Check size={12} className="text-primary" strokeWidth={3} />
                   Steps to take
                 </div>
                 <div className="space-y-2.5">
                   {current.stage.actions.map((action, i) => (
                     <div key={i} className="flex gap-3 group">
-                      <div className="w-5 h-5 rounded-md bg-[#e8f1fb] text-primary flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 group-hover:bg-primary group-hover:text-white transition-colors">
+                      <div className="w-5 h-5 rounded-md bg-[var(--rv-sky)] text-primary flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 group-hover:bg-primary group-hover:text-white transition-colors">
                         {i + 1}
                       </div>
-                      <div className="text-[13px] text-[#3a4f63] leading-relaxed">{action}</div>
+                      <div className="text-[13px] text-default leading-relaxed">{action}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
               {current.stage.documents && current.stage.documents.length > 0 && (
-                <div className="bg-[#f8fafc] rounded-xl p-4 border border-[#e8f1fb]">
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#6b8097] mb-2.5 flex items-center gap-1.5">
+                <div className="bg-surface rounded-xl p-4 border border-[var(--rv-sky)]">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-subtle mb-2.5 flex items-center gap-1.5">
                     <FileDigit size={12} className="text-primary" />
                     Documents needed
                   </div>
@@ -491,7 +491,7 @@ export default function ActionPlanResults({
                     {current.stage.documents.map((doc, i) => (
                       <span
                         key={i}
-                        className="bg-white px-2.5 py-1 rounded-md border border-[#d0e4f7] text-[11px] font-medium text-[#3a4f63]"
+                        className="bg-surface-raised px-2.5 py-1 rounded-md border border-[var(--rv-line)] text-[11px] font-medium text-default"
                       >
                         {doc}
                       </span>
@@ -501,8 +501,8 @@ export default function ActionPlanResults({
               )}
 
               {current.stage.tips.length > 0 && (
-                <div className="bg-[#eff6ff] rounded-xl p-4 border border-[#dbeafe]">
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#4f46e5] mb-2 flex items-center gap-1.5">
+                <div className="bg-[#eff6ff] dark:bg-info-soft rounded-xl p-4 border border-[#dbeafe] dark:border-info/25">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#4f46e5] dark:text-indigo-300 mb-2 flex items-center gap-1.5">
                     <Lightbulb size={12} />
                     Pro Tips
                   </div>
@@ -510,7 +510,7 @@ export default function ActionPlanResults({
                     {current.stage.tips.map((tip, i) => (
                       <div
                         key={i}
-                        className="text-[12px] text-[#4338ca]/80 leading-relaxed flex gap-2"
+                        className="text-[12px] text-[#4338ca]/80 dark:text-indigo-300 leading-relaxed flex gap-2"
                       >
                         <span className="shrink-0">•</span>
                         <span>{tip}</span>
@@ -526,19 +526,19 @@ export default function ActionPlanResults({
             <button
               onClick={goPrev}
               disabled={currentStageIdx === 0}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed bg-[#f1f5f9] text-[#3a4f63] hover:bg-[#e2e8f0]"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed bg-surface-sunken text-default hover:bg-line"
             >
               <ChevronLeft size={14} /> Previous
             </button>
             {currentStageIdx < totalStages - 1 ? (
               <button
                 onClick={goNext}
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-[12px] font-bold bg-primary text-white shadow-md shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-[12px] font-bold bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
               >
                 Next Stage <ChevronRight size={14} />
               </button>
             ) : (
-              <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#e8f5ef] text-[#15744f] text-[12px] font-bold">
+              <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-success-soft text-success text-[12px] font-bold">
                 <CheckCircle2 size={14} /> All stages reviewed
               </div>
             )}
@@ -552,8 +552,8 @@ export default function ActionPlanResults({
           {/* Header row — progress + download */}
           <div className="flex items-start justify-between gap-3 mb-3">
             <div>
-              <div className="text-[15px] font-bold text-[#0c1b33]">Packet Assembly</div>
-              <div className="text-[12px] text-[#6b8097] mt-0.5">
+              <div className="text-[15px] font-bold text-strong">Packet Assembly</div>
+              <div className="text-[12px] text-subtle mt-0.5">
                 {isReloadingDocs ? (
                   "Checking vault..."
                 ) : (
@@ -570,7 +570,7 @@ export default function ActionPlanResults({
                 onClick={() =>
                   handleCopyText(docItems.map((d, i) => `${i + 1}. ${d.label}`).join("\n"))
                 }
-                className="flex items-center gap-1 text-[11px] font-bold text-[#6b8097] hover:text-primary transition-colors"
+                className="flex items-center gap-1 text-[11px] font-bold text-subtle hover:text-primary transition-colors"
                 title="Copy list"
               >
                 <CopyIcon size={12} />
@@ -597,7 +597,7 @@ export default function ActionPlanResults({
           {/* Progress bar */}
           {uploadableItems.length > 0 && (
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex-1 h-[5px] bg-[#e8f1fb] rounded-full overflow-hidden">
+              <div className="flex-1 h-[5px] bg-[var(--rv-sky)] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-700"
                   style={{
@@ -606,7 +606,7 @@ export default function ActionPlanResults({
                   }}
                 />
               </div>
-              <span className="text-[11px] font-bold text-[#6b8097] shrink-0 w-8 text-right">
+              <span className="text-[11px] font-bold text-subtle shrink-0 w-8 text-right">
                 {pct}%
               </span>
             </div>
@@ -635,10 +635,10 @@ export default function ActionPlanResults({
                     canUpload ? "cursor-pointer" : "cursor-default"
                   } ${
                     isUploaded
-                      ? "bg-[#e8f5ef] border-[#a8d9be] hover:border-[#7ec8a4]"
+                      ? "bg-success-soft border-[#a8d9be] dark:border-success/30 hover:border-[#7ec8a4] dark:hover:border-success/30"
                       : canUpload
-                        ? "bg-white border-[#e8f1fb] hover:border-primary hover:shadow-[0_4px_12px_rgba(47,111,212,0.08)] hover:-translate-y-[1px]"
-                        : "bg-white border-[#e8f1fb]"
+                        ? "bg-surface-raised border-[var(--rv-sky)] hover:border-primary hover:shadow-[0_4px_12px_rgba(47,111,212,0.08)] hover:-translate-y-[1px]"
+                        : "bg-surface-raised border-[var(--rv-sky)]"
                   }`}
                 >
                   {/* Number badge */}
@@ -646,7 +646,7 @@ export default function ActionPlanResults({
                     className={`w-5 h-5 rounded-md flex items-center justify-center text-[9px] font-bold shrink-0 ${
                       isUploaded
                         ? "bg-[#15744f] text-white"
-                        : "bg-[#f1f5f9] border border-[#d0e4f7] text-primary"
+                        : "bg-surface-sunken border border-[var(--rv-line)] text-primary"
                     }`}
                   >
                     {isUploaded ? <Check size={10} strokeWidth={3} /> : i + 1}
@@ -656,20 +656,20 @@ export default function ActionPlanResults({
                   <div className="flex-1 min-w-0">
                     <div
                       className={`text-[13px] font-medium leading-snug ${
-                        isUploaded ? "text-[#0e5c3c]" : "text-[#3a4f63]"
+                        isUploaded ? "text-[#0e5c3c] dark:text-success" : "text-default"
                       }`}
                     >
                       {item.label}
                     </div>
-                    <div className="text-[10.5px] text-[#6b8097] mt-0.5">{item.sub}</div>
+                    <div className="text-[10.5px] text-subtle mt-0.5">{item.sub}</div>
                   </div>
 
                   {/* Action */}
                   {isReloadingDocs ? (
-                    <RefreshCw size={12} className="animate-spin text-[#6b8097] shrink-0" />
+                    <RefreshCw size={12} className="animate-spin text-subtle shrink-0" />
                   ) : isUploaded ? (
                     <div className="shrink-0 flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-[#15744f] uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-success uppercase tracking-wider">
                         Saved 
                       </span>
                       <Check size={12} className="text-primary opacity-60" strokeWidth={2} />
@@ -679,7 +679,7 @@ export default function ActionPlanResults({
                       <Upload size={12} className="text-primary opacity-60" strokeWidth={2} />
                     </div>
                   ) : (
-                    <span className="shrink-0 text-[10px] font-semibold text-[#6b8097] bg-[#f4f7fb] px-2 py-0.5 rounded-full border border-[#d0e4f7]">
+                    <span className="shrink-0 text-[10px] font-semibold text-subtle bg-surface px-2 py-0.5 rounded-full border border-[var(--rv-line)]">
                       Manual
                     </span>
                   )}
@@ -710,9 +710,9 @@ export default function ActionPlanResults({
 
       {/* ── Disclaimer ── */}
       {!hideDisclaimer && (
-        <div className="flex items-start gap-2.5 mt-5 p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
-          <AlertCircle size={14} className="text-amber-500 shrink-0 mt-0.5" />
-          <p className="text-[11px] text-amber-700/80 leading-relaxed">
+        <div className="flex items-start gap-2.5 mt-5 p-3.5 rounded-xl bg-warning-soft/60 border border-warning/25">
+          <AlertCircle size={14} className="text-warning shrink-0 mt-0.5" />
+          <p className="text-[11px] text-warning/80 leading-relaxed">
             Based on your inputs. Always follow your embassy&apos;s 221(g) letter exactly. This is
             not legal advice.
           </p>

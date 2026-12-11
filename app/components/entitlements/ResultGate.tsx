@@ -139,19 +139,19 @@ export function ResultGate({
   const tierColors =
     targetTier === "executive"
       ? {
-          icon: "text-[#9a6f00]",
-          bg: "bg-[#fdf6e3] border-[#e8c96a]",
-          btn: "bg-[#0c1b33] hover:bg-[#1a2b4a]",
+          icon: "text-[#9a6f00] dark:text-warning",
+          bg: "bg-[#fdf6e3] border-[#e8c96a] dark:bg-warning-soft dark:border-warning/30",
+          btn: "bg-[#0c1b33] hover:bg-[#1a2b4a] dark:bg-warning dark:text-surface dark:hover:bg-warning/90",
         }
       : targetTier === "premium"
         ? {
-            icon: "text-[#5a5a6e]",
-            bg: "bg-[#f0f0f0] border-[#c0c0cc]",
+            icon: "text-[#5a5a6e] dark:text-subtle",
+            bg: "bg-[#f0f0f0] border-[#c0c0cc] dark:bg-surface-sunken dark:border-line-strong",
             btn: "bg-primary hover:bg-primary/90",
           }
         : {
-            icon: "text-[#2d7a7a]",
-            bg: "bg-[#e8f4f4] border-[#a8d4d4]",
+            icon: "text-[#2d7a7a] dark:text-brand-text",
+            bg: "bg-[#e8f4f4] border-[#a8d4d4] dark:bg-brand-soft dark:border-brand/30",
             btn: "bg-primary hover:bg-primary/90",
           };
 

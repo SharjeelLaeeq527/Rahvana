@@ -357,7 +357,7 @@ export function DynamicQuestionStep({
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-surface-raised">
       <div className="site-main-px site-main-py">
         {/* Section Header with Icon */}
         <div className="mb-10 sm:mb-14 text-center">
@@ -372,7 +372,7 @@ export function DynamicQuestionStep({
             {section.title}
           </h2>
 
-          <p className="text-lg text-slate-600 leading-relaxed max-w-xl mx-auto">
+          <p className="text-lg text-default leading-relaxed max-w-xl mx-auto">
             {section.description}
           </p>
         </div>
@@ -405,7 +405,7 @@ export function DynamicQuestionStep({
                         {question.required && <span style={{ color: COLORS.warning }}> *</span>}
                       </label>
                       {question.helpText && (
-                        <p className="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p className="text-sm text-subtle mt-2 leading-relaxed">
                           {question.helpText}
                         </p>
                       )}
@@ -438,10 +438,10 @@ export function DynamicQuestionStep({
         </div>
 
         {/* Navigation Buttons */}
-        <div className="flex gap-3 justify-between pt-6 border-t border-slate-200">
+        <div className="flex gap-3 justify-between pt-6 border-t border-line">
           <button
             onClick={onBack}
-            className="px-6 py-2 rounded-lg font-semibold text-sm border-2 transition-all bg-white hover:bg-slate-50"
+            className="px-6 py-2 rounded-lg font-semibold text-sm border-2 transition-all bg-surface-raised hover:bg-surface"
             style={{
               borderColor: sectionColor,
               color: sectionColor,

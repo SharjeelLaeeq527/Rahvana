@@ -67,7 +67,7 @@ export function ToolLayout({
 
   return (
     <div
-      className={`${inJourney ? "" : "min-h-screen "}bg-[#F6F4EF] text-[#16302C] antialiased ${className}`}
+      className={`tool-surface ${inJourney ? "" : "min-h-screen "}bg-tool-paper text-tool-ink antialiased ${className}`}
       style={
         {
           "--tool-accent": palette.accent,
@@ -101,7 +101,7 @@ export function ToolLayout({
       >
         <div className="mx-auto max-w-6xl">
           <div
-            className={`overflow-hidden rounded-[22px] border border-[#DDD9CE] bg-white shadow-[0_14px_40px_-16px_rgba(22,48,44,0.28)] transition-all duration-300 ${
+            className={`border-tool-line bg-tool-card overflow-hidden rounded-[22px] border shadow-[var(--tool-bench-shadow)] transition-all duration-300 ${
               effectiveLayout === "split"
                 ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)]"
                 : "block"
@@ -109,7 +109,7 @@ export function ToolLayout({
           >
             {/* Work Area (Inputs, Forms, Uploader, Practice questions) */}
             <div
-              className={`min-w-0 bg-white p-6 sm:p-8 lg:p-10 ${workClassName}`}
+              className={`bg-tool-card min-w-0 p-6 sm:p-8 lg:p-10 ${workClassName}`}
             >
               {children}
             </div>
@@ -117,8 +117,8 @@ export function ToolLayout({
             {/* Answer / Verdict Aside (Only in split mode) */}
             {effectiveLayout === "split" && answer && (
               <aside
-                className={`min-w-0 border-t lg:border-t-0 lg:border-l border-[#DDD9CE]/70 p-6 sm:p-8 lg:p-9 flex flex-col gap-5 ${answerClassName}`}
-                style={{ backgroundColor: palette.accentTint }}
+                className={`min-w-0 border-t lg:border-t-0 lg:border-l border-tool-line/70 p-6 sm:p-8 lg:p-9 flex flex-col gap-5 ${answerClassName}`}
+                style={{ backgroundColor: "var(--tool-accent-tint)" }}
                 aria-live="polite"
               >
                 {answer}

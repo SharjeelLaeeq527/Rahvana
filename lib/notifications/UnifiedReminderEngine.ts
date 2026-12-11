@@ -331,6 +331,9 @@ export class UnifiedReminderEngine {
       case "never":
         return false;
 
+      case "any":
+        return condition.conditions.some((c) => this._isSuppressed(c, state));
+
       case "step_completed": {
         const key = getSuppressStepKey(condition)!;
         return state.completedStepKeys.has(key);

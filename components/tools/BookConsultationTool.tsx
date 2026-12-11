@@ -1188,7 +1188,7 @@ export default function BookConsultationTool({
                   className={errors.issue_category ? "border-red-500" : ""}
                 />
                 {errors.issue_category && (
-                  <p className="mt-1 text-sm text-red-600">{errors.issue_category}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.issue_category}</p>
                 )}
               </div>
             </div>
@@ -1212,11 +1212,11 @@ export default function BookConsultationTool({
                   className={errors.case_stage ? "border-red-500" : ""}
                 />
                 {errors.case_stage && (
-                  <p className="mt-1 text-sm text-red-600">{errors.case_stage}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.case_stage}</p>
                 )}
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-default">
                   Embassy / Consulate
                 </label>
                 <Input
@@ -1226,7 +1226,7 @@ export default function BookConsultationTool({
                   placeholder="Select embassy..."
                   disabled
                   readOnly
-                  className="cursor-not-allowed bg-gray-100 font-medium text-gray-700"
+                  className="cursor-not-allowed bg-surface-sunken font-medium text-default"
                 />
               </div>
               <div>
@@ -1247,7 +1247,7 @@ export default function BookConsultationTool({
                   placeholder="Select urgency level..."
                   className={errors.urgency ? "border-red-500" : ""}
                 />
-                {errors.urgency && <p className="mt-1 text-sm text-red-600">{errors.urgency}</p>}
+                {errors.urgency && <p className="mt-1 text-sm text-danger">{errors.urgency}</p>}
               </div>
             </div>
           </div>
@@ -1259,7 +1259,7 @@ export default function BookConsultationTool({
               <div>
                 <FieldLabel title="Full Name" />
                 <div className="relative">
-                  <User className="absolute top-3.5 left-3 h-5 w-5 text-gray-400" />
+                  <User className="absolute top-3.5 left-3 h-5 w-5 text-faint" />
                   <input
                     type="text"
                     value={formData.full_name}
@@ -1281,20 +1281,20 @@ export default function BookConsultationTool({
                       }
                     }}
                     className={`w-full rounded-lg border py-3 pr-4 pl-10 transition focus:ring-2 focus:ring-teal-500 ${
-                      errors.full_name ? "border-red-500" : "border-gray-300"
+                      errors.full_name ? "border-red-500" : "border-line-strong"
                     }`}
                     placeholder="John Doe"
                     required
                   />
                 </div>
                 {errors.full_name && (
-                  <p className="mt-1 text-sm text-red-600">{errors.full_name}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.full_name}</p>
                 )}
               </div>
               <div>
                 <FieldLabel title="Email Address" />
                 <div className="relative">
-                  <Mail className="absolute top-3.5 left-3 h-5 w-5 text-gray-400" />
+                  <Mail className="absolute top-3.5 left-3 h-5 w-5 text-faint" />
                   <input
                     type="email"
                     value={formData.email}
@@ -1316,13 +1316,13 @@ export default function BookConsultationTool({
                       }
                     }}
                     className={`w-full rounded-lg border py-3 pr-4 pl-10 transition focus:ring-2 focus:ring-teal-500 ${
-                      errors.email ? "border-red-500" : "border-gray-300"
+                      errors.email ? "border-red-500" : "border-line-strong"
                     }`}
                     placeholder="john@example.com"
                     required
                   />
                 </div>
-                {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+                {errors.email && <p className="mt-1 text-sm text-danger">{errors.email}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -1346,7 +1346,7 @@ export default function BookConsultationTool({
                   className={errors.phone_number ? "border-red-500" : ""}
                 />
                 {errors.phone_number && (
-                  <p className="mt-1 text-sm text-red-600">{errors.phone_number}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.phone_number}</p>
                 )}
               </div>
               <div>
@@ -1368,12 +1368,12 @@ export default function BookConsultationTool({
                   className={errors.preferred_language ? "border-red-500" : ""}
                 />
                 {errors.preferred_language && (
-                  <p className="mt-1 text-sm text-red-600">{errors.preferred_language}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.preferred_language}</p>
                 )}
               </div>
             </div>
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-default">
                 Attachments (Optional)
               </label>
               <div
@@ -1384,7 +1384,7 @@ export default function BookConsultationTool({
                 className={`group block cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition-all ${
                   isDraggingFiles
                     ? "border-teal-500 bg-teal-50/60"
-                    : "border-gray-200 hover:border-teal-400 hover:bg-teal-50/30"
+                    : "border-line hover:border-teal-400 hover:bg-teal-50/30"
                 }`}
               >
                 <input
@@ -1395,11 +1395,11 @@ export default function BookConsultationTool({
                   className="hidden"
                   accept=".pdf,.jpg,.jpeg,.png,.gif"
                 />
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 transition-colors group-hover:bg-teal-100">
-                  <FileText className="h-6 w-6 text-gray-400 group-hover:text-teal-600" />
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-sunken transition-colors group-hover:bg-teal-100">
+                  <FileText className="h-6 w-6 text-faint group-hover:text-teal-600" />
                 </div>
-                <p className="text-sm font-bold text-gray-700">Click to upload or drag and drop</p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="text-sm font-bold text-default">Click to upload or drag and drop</p>
+                <p className="mt-1 text-xs text-subtle">
                   Notices, letters, or forms relevant to your case
                 </p>
               </div>
@@ -1408,13 +1408,13 @@ export default function BookConsultationTool({
                   {attachments.map((file, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between rounded-lg bg-gray-100 p-3 text-sm"
+                      className="flex items-center justify-between rounded-lg bg-surface-sunken p-3 text-sm"
                     >
                       <span>{file.name}</span>
                       <Button
                         variant="ghost"
                         onClick={() => removeAttachment(index)}
-                        className="h-auto p-1 text-red-500 hover:bg-red-50"
+                        className="h-auto p-1 text-danger hover:bg-danger-soft"
                       >
                         <CloseIcon className="h-4 w-4" />
                       </Button>
@@ -1446,13 +1446,13 @@ export default function BookConsultationTool({
                 }}
                 rows={5}
                 className={`min-h-30 w-full rounded-lg border px-4 py-3 transition focus:ring-2 focus:ring-teal-500 ${
-                  errors.case_summary ? "border-red-500" : "border-gray-300"
+                  errors.case_summary ? "border-red-500" : "border-line-strong"
                 }`}
                 placeholder="Tell us about your visa status, any RFE/221g received, and specific questions you have..."
                 required
               />
               {errors.case_summary && (
-                <p className="mt-1 text-sm text-red-600">{errors.case_summary}</p>
+                <p className="mt-1 text-sm text-danger">{errors.case_summary}</p>
               )}
             </div>
             <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5 sm:p-6">
@@ -1473,18 +1473,18 @@ export default function BookConsultationTool({
                     }
                   }}
                   className={`mt-0.5 h-3 w-3 shrink-0 cursor-pointer rounded border ${
-                    errors.consent ? "border-red-500" : "border-gray-300"
+                    errors.consent ? "border-red-500" : "border-line-strong"
                   } text-teal-600 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2`}
                 />
 
-                <span className="min-w-0 flex-1 pl-2 text-[14px] leading-6 font-medium text-gray-600 transition-colors group-hover:text-teal-900">
+                <span className="min-w-0 flex-1 pl-2 text-[14px] leading-6 font-medium text-default transition-colors group-hover:text-teal-900">
                   I consent to being contacted via email and WhatsApp. I understand this
                   consultation provides general guidance and does not constitute legal advice.
                 </span>
               </label>
 
               {errors.consent && (
-                <p className="mt-2.5 pl-[30px] text-sm text-red-600">{errors.consent}</p>
+                <p className="mt-2.5 pl-[30px] text-sm text-danger">{errors.consent}</p>
               )}
             </div>
           </div>
@@ -1563,21 +1563,21 @@ export default function BookConsultationTool({
             </div>
 
             {/* Google Calendar Controls Toolbar */}
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gray-200 bg-gray-50/50 p-4 md:flex-row md:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface-sunken/50 p-4 md:flex-row md:items-center">
               {/* Left Side: Navigation Controls */}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setCurrentCalendarDate(new Date())}
-                  className="flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-xs font-extrabold text-gray-700 shadow-sm transition hover:border-gray-400 hover:bg-gray-50 hover:shadow-md active:scale-95"
+                  className="flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-surface-raised px-4 py-2 text-xs font-extrabold text-default shadow-sm transition hover:border-line-strong hover:bg-surface-sunken hover:shadow-md active:scale-95"
                 >
                   Today
                 </button>
-                <div className="flex min-h-10 items-center overflow-hidden rounded-xl border border-gray-300 bg-white shadow-sm">
+                <div className="flex min-h-10 items-center overflow-hidden rounded-xl border border-line-strong bg-surface-raised shadow-sm">
                   <button
                     type="button"
                     onClick={handlePrevDate}
-                    className="flex cursor-pointer items-center justify-center border-r border-gray-200 p-2.5 text-gray-600 transition hover:bg-gray-50"
+                    className="flex cursor-pointer items-center justify-center border-r border-line p-2.5 text-default transition hover:bg-surface-sunken"
                     title="Previous"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -1585,13 +1585,13 @@ export default function BookConsultationTool({
                   <button
                     type="button"
                     onClick={handleNextDate}
-                    className="flex cursor-pointer items-center justify-center p-2.5 text-gray-600 transition hover:bg-gray-50"
+                    className="flex cursor-pointer items-center justify-center p-2.5 text-default transition hover:bg-surface-sunken"
                     title="Next"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
-                <h3 className="ml-2 text-base font-black tracking-tight text-gray-800 select-none sm:text-lg">
+                <h3 className="ml-2 text-base font-black tracking-tight text-strong select-none sm:text-lg">
                   {calendarView === "day" && getDayLabel(currentCalendarDate)}
                   {calendarView === "week" && getWeekRangeLabel(currentCalendarDate)}
                   {calendarView === "month" && getMonthLabel(currentCalendarDate)}
@@ -1623,12 +1623,12 @@ export default function BookConsultationTool({
               <div>
                 {/* 1. WEEK VIEW */}
                 {calendarView === "week" && (
-                  <div className="relative overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-xs select-none">
+                  <div className="relative overflow-x-auto rounded-3xl border border-line bg-surface-raised shadow-xs select-none">
                     <div className="min-w-[800px]">
                       {/* Header Row */}
-                      <div className="flex border-b border-gray-200 bg-gray-50/70 py-1">
+                      <div className="flex border-b border-line bg-surface-sunken/70 py-1">
                         {/* Spacing for Left Hour Labels column */}
-                        <div className="w-18 flex-shrink-0 border-r border-gray-100" />
+                        <div className="w-18 flex-shrink-0 border-r border-line" />
 
                         {/* 7 columns */}
                         <div className="grid flex-1 grid-cols-7">
@@ -1637,9 +1637,9 @@ export default function BookConsultationTool({
                             return (
                               <div
                                 key={idx}
-                                className="flex flex-col items-center justify-center border-r border-gray-100 py-2.5 text-center last:border-r-0"
+                                className="flex flex-col items-center justify-center border-r border-line py-2.5 text-center last:border-r-0"
                               >
-                                <span className="text-[10px] font-extrabold tracking-widest text-gray-400 uppercase">
+                                <span className="text-[10px] font-extrabold tracking-widest text-faint uppercase">
                                   {date.toLocaleDateString(undefined, { weekday: "short" })}
                                 </span>
                                 <span
@@ -1647,7 +1647,7 @@ export default function BookConsultationTool({
                                     "mt-1.5 flex h-8 w-8 items-center justify-center rounded-full text-sm font-black transition-all duration-300",
                                     active
                                       ? "bg-teal-600 text-white shadow-md shadow-teal-100"
-                                      : "text-gray-700"
+                                      : "text-default"
                                   )}
                                 >
                                   {date.getDate()}
@@ -1661,7 +1661,7 @@ export default function BookConsultationTool({
                       {/* Scrollable Timeline Grid Container */}
                       <div
                         ref={scrollContainerRef}
-                        className="relative flex scrollbar-thin scrollbar-thumb-gray-200 overflow-y-auto rounded-b-[22px] border-t border-gray-100"
+                        className="relative flex scrollbar-thin scrollbar-thumb-gray-200 overflow-y-auto rounded-b-[22px] border-t border-line"
                         style={{ height: "500px" }}
                       >
                         {/* 24 hours * 80px height = 1920px vertical height */}
@@ -1670,19 +1670,19 @@ export default function BookConsultationTool({
                           style={{ height: "1920px" }}
                         >
                           {/* Side Hour Labels Column */}
-                          <div className="relative z-10 flex w-18 flex-col border-r border-gray-100 bg-white/95 backdrop-blur-xs select-none">
+                          <div className="relative z-10 flex w-18 flex-col border-r border-line bg-surface-raised/95 backdrop-blur-xs select-none">
                             {hoursRange.map((hour) => (
                               <div
                                 key={hour}
                                 className="relative flex h-20 items-center justify-end pr-3 select-none"
                               >
                                 {hour === 0 && (
-                                  <span className="absolute top-0 right-3 text-[9px] font-bold text-gray-400">
+                                  <span className="absolute top-0 right-3 text-[9px] font-bold text-faint">
                                     {getGMTOffset()}
                                   </span>
                                 )}
                                 {hour < 23 && (
-                                  <span className="absolute right-3 bottom-0 translate-y-1/2 transform text-[9px] font-bold text-gray-400">
+                                  <span className="absolute right-3 bottom-0 translate-y-1/2 transform text-[9px] font-bold text-faint">
                                     {formatHour(hour + 1)}
                                   </span>
                                 )}
@@ -1697,7 +1697,7 @@ export default function BookConsultationTool({
                               {hoursRange.map((hour) => (
                                 <div
                                   key={hour}
-                                  className="flex-1 border-b border-gray-100/60 last:border-b-0"
+                                  className="flex-1 border-b border-line/60 last:border-b-0"
                                 />
                               ))}
                             </div>
@@ -1711,7 +1711,7 @@ export default function BookConsultationTool({
                               return (
                                 <div
                                   key={colIdx}
-                                  className="relative h-full border-r border-gray-100 last:border-r-0"
+                                  className="relative h-full border-r border-line last:border-r-0"
                                 >
                                   {isToday(colDate) && (
                                     <div className="pointer-events-none absolute inset-0 bg-teal-500/3" />
@@ -1759,12 +1759,12 @@ export default function BookConsultationTool({
                                             : isSelectable
                                               ? "border-teal-200 bg-teal-50/50 text-teal-800 hover:border-teal-300 hover:bg-teal-100/70"
                                               : isCancelled
-                                                ? "z-30 animate-pulse border-red-200 bg-red-50 text-red-800"
+                                                ? "z-30 animate-pulse border-danger/30 bg-danger-soft text-danger"
                                                 : !slot.available
                                                   ? isPast
-                                                    ? "border-purple-150 bg-purple-50/60 text-purple-500"
-                                                    : "border-purple-200 bg-purple-50 text-purple-800"
-                                                  : "border-gray-150 bg-gray-100/40 text-gray-400"
+                                                    ? "border-purple-200 dark:border-purple-500/30 bg-purple-50/60 text-purple-500 dark:text-purple-300"
+                                                    : "border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300"
+                                                  : "border-line bg-surface-sunken/40 text-faint"
                                         )}
                                         title={`${slot.formattedTime} - ${isSelectedPrimary ? "Selected" : isCancelled ? "Canceled" : !slot.available ? (isPast ? "Completed" : "Booked") : isPast ? "Passed" : "Click to Select"}`}
                                       >
@@ -1777,12 +1777,12 @@ export default function BookConsultationTool({
                                                 : isSelectable
                                                   ? "text-teal-700"
                                                   : isCancelled
-                                                    ? "font-extrabold text-red-700"
+                                                    ? "font-extrabold text-danger"
                                                     : !slot.available
                                                       ? isPast
                                                         ? "text-purple-500/80"
-                                                        : "text-purple-800"
-                                                      : "text-gray-400"
+                                                        : "text-purple-800 dark:text-purple-300"
+                                                      : "text-faint"
                                             )}
                                           >
                                             {isSelectedPrimary
@@ -1819,24 +1819,24 @@ export default function BookConsultationTool({
 
                 {/* 2. DAY VIEW */}
                 {calendarView === "day" && (
-                  <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs select-none">
+                  <div className="relative overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-xs select-none">
                     {/* Day View Header */}
-                    <div className="flex items-center gap-4 border-b border-gray-200 bg-gray-50/70 px-6 py-4">
+                    <div className="flex items-center gap-4 border-b border-line bg-surface-sunken/70 px-6 py-4">
                       <span
                         className={cn(
                           "flex h-12 w-12 items-center justify-center rounded-full text-xl font-black transition-all duration-300",
                           isToday(currentCalendarDate)
                             ? "bg-teal-600 text-white shadow-md shadow-teal-100"
-                            : "bg-gray-200 text-gray-800"
+                            : "bg-line text-strong"
                         )}
                       >
                         {currentCalendarDate.getDate()}
                       </span>
                       <div>
-                        <h4 className="text-lg font-black tracking-wide text-gray-800 uppercase">
+                        <h4 className="text-lg font-black tracking-wide text-strong uppercase">
                           {currentCalendarDate.toLocaleDateString(undefined, { weekday: "long" })}
                         </h4>
-                        <p className="text-xs font-extrabold text-gray-500">
+                        <p className="text-xs font-extrabold text-subtle">
                           {currentCalendarDate.toLocaleDateString(undefined, {
                             month: "long",
                             year: "numeric",
@@ -1848,25 +1848,25 @@ export default function BookConsultationTool({
                     {/* Day view timeline body */}
                     <div
                       ref={scrollContainerRef}
-                      className="relative flex scrollbar-thin scrollbar-thumb-gray-200 overflow-y-auto rounded-b-[22px] border-t border-gray-100"
+                      className="relative flex scrollbar-thin scrollbar-thumb-gray-200 overflow-y-auto rounded-b-[22px] border-t border-line"
                       style={{ height: "500px" }}
                     >
                       {/* 24 hours * 80px height = 1920px vertical height */}
                       <div className="relative flex w-full flex-1" style={{ height: "1920px" }}>
                         {/* Hours column */}
-                        <div className="relative z-10 flex w-18 flex-col border-r border-gray-100 bg-white/95 backdrop-blur-xs select-none">
+                        <div className="relative z-10 flex w-18 flex-col border-r border-line bg-surface-raised/95 backdrop-blur-xs select-none">
                           {hoursRange.map((hour) => (
                             <div
                               key={hour}
                               className="relative flex h-20 items-center justify-end pr-3 select-none"
                             >
                               {hour === 0 && (
-                                <span className="absolute top-0 right-3 text-[9px] font-semibold text-gray-400">
+                                <span className="absolute top-0 right-3 text-[9px] font-semibold text-faint">
                                   {getGMTOffset()}
                                 </span>
                               )}
                               {hour < 23 && (
-                                <span className="absolute right-3 bottom-0 translate-y-1/2 transform text-[9px] font-semibold text-gray-400">
+                                <span className="absolute right-3 bottom-0 translate-y-1/2 transform text-[9px] font-semibold text-faint">
                                   {formatHour(hour + 1)}
                                 </span>
                               )}
@@ -1881,7 +1881,7 @@ export default function BookConsultationTool({
                             {hoursRange.map((hour) => (
                               <div
                                 key={hour}
-                                className="flex-1 border-b border-gray-100/60 last:border-b-0"
+                                className="flex-1 border-b border-line/60 last:border-b-0"
                               />
                             ))}
                           </div>
@@ -1931,12 +1931,12 @@ export default function BookConsultationTool({
                                         : isSelectable
                                           ? "border-teal-200 bg-teal-50/50 text-teal-800 hover:border-teal-300 hover:bg-teal-100/70"
                                           : isCancelled
-                                            ? "z-30 animate-pulse border-red-200 bg-red-50 text-red-800"
+                                            ? "z-30 animate-pulse border-danger/30 bg-danger-soft text-danger"
                                             : !slot.available
                                               ? isPast
-                                                ? "border-purple-150 bg-purple-50/60 text-purple-500"
-                                                : "border-purple-200 bg-purple-50 text-purple-800"
-                                              : "border-gray-150 bg-gray-100/40 text-gray-400"
+                                                ? "border-purple-200 dark:border-purple-500/30 bg-purple-50/60 text-purple-500 dark:text-purple-300"
+                                                : "border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300"
+                                              : "border-line bg-surface-sunken/40 text-faint"
                                     )}
                                   >
                                     <div className="flex items-center gap-2">
@@ -1948,12 +1948,12 @@ export default function BookConsultationTool({
                                             : isSelectable
                                               ? "text-teal-700"
                                               : isCancelled
-                                                ? "font-extrabold text-red-700"
+                                                ? "font-extrabold text-danger"
                                                 : !slot.available
                                                   ? isPast
                                                     ? "text-purple-500/80"
-                                                    : "text-purple-800"
-                                                  : "text-gray-400"
+                                                    : "text-purple-800 dark:text-purple-300"
+                                                  : "text-faint"
                                         )}
                                       >
                                         {isSelectedPrimary
@@ -1982,10 +1982,10 @@ export default function BookConsultationTool({
                                         isSelectedPrimary
                                           ? "border-white/30 bg-white/20 text-white"
                                           : isSelectable
-                                            ? "border-teal-200/60 bg-white text-teal-700 hover:border-teal-400 hover:bg-teal-50"
+                                            ? "border-teal-200/60 bg-surface-raised text-teal-700 hover:border-teal-400 hover:bg-teal-50"
                                             : isCancelled
-                                              ? "border-red-200 bg-red-100 font-extrabold text-red-700"
-                                              : "pointer-events-none border-gray-200 bg-gray-50 text-gray-400 opacity-60"
+                                              ? "border-danger/30 bg-danger-soft font-extrabold text-danger"
+                                              : "pointer-events-none border-line bg-surface-sunken text-faint opacity-60"
                                       )}
                                     >
                                       {isPast && slot.available
@@ -2010,13 +2010,13 @@ export default function BookConsultationTool({
 
                 {/* 3. MONTH VIEW */}
                 {calendarView === "month" && (
-                  <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs select-none">
+                  <div className="overflow-hidden rounded-3xl border border-line bg-surface-raised shadow-xs select-none">
                     {/* Days of week labels */}
-                    <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50/70">
+                    <div className="grid grid-cols-7 border-b border-line bg-surface-sunken/70">
                       {daysOfWeek.map((day) => (
                         <div
                           key={day}
-                          className="py-3 text-center text-xs font-extrabold tracking-widest text-gray-400 uppercase"
+                          className="py-3 text-center text-xs font-extrabold tracking-widest text-faint uppercase"
                         >
                           {day}
                         </div>
@@ -2024,7 +2024,7 @@ export default function BookConsultationTool({
                     </div>
 
                     {/* Month grid days cells (6 weeks) */}
-                    <div className="grid grid-cols-7 divide-x divide-y divide-gray-100 bg-gray-50/10">
+                    <div className="grid grid-cols-7 divide-x divide-y divide-line bg-surface-sunken/10">
                       {monthDates.map((date, idx) => {
                         const isCurrentMonth = date.getMonth() === currentCalendarDate.getMonth();
                         const active = isToday(date);
@@ -2034,8 +2034,8 @@ export default function BookConsultationTool({
                           <div
                             key={idx}
                             className={cn(
-                              "relative flex min-h-24 flex-col justify-between border-gray-100 p-2 transition-colors",
-                              !isCurrentMonth ? "bg-gray-100/40" : "bg-white",
+                              "relative flex min-h-24 flex-col justify-between border-line p-2 transition-colors",
+                              !isCurrentMonth ? "bg-surface-sunken/40" : "bg-surface-raised",
                               active && "bg-teal-500/3"
                             )}
                           >
@@ -2049,7 +2049,7 @@ export default function BookConsultationTool({
                                 <span
                                   className={cn(
                                     "text-xs font-extrabold",
-                                    isCurrentMonth ? "text-gray-700" : "text-gray-400"
+                                    isCurrentMonth ? "text-default" : "text-faint"
                                   )}
                                 >
                                   {date.getDate()}
@@ -2105,12 +2105,12 @@ export default function BookConsultationTool({
                                         : isSelectable
                                           ? "border-teal-100 bg-teal-50/50 text-teal-800 hover:border-teal-200 hover:bg-teal-100"
                                           : isCancelled
-                                            ? "border-red-200 bg-red-50 text-red-800"
+                                            ? "border-danger/30 bg-danger-soft text-danger"
                                             : !slot.available
                                               ? isPast
-                                                ? "border-purple-150 bg-purple-50/60 text-purple-500"
-                                                : "border-purple-200 bg-purple-50 text-purple-800"
-                                              : "border-gray-150 bg-gray-100/40 text-gray-400"
+                                                ? "border-purple-200 dark:border-purple-500/30 bg-purple-50/60 text-purple-500 dark:text-purple-300"
+                                                : "border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300"
+                                              : "border-line bg-surface-sunken/40 text-faint"
                                     )}
                                     title={`${slot.formattedTime} - ${isSelectedPrimary ? "Selected" : isCancelled ? "Canceled" : !slot.available ? (isPast ? "Completed" : "Booked") : isPast ? "Passed" : "Click to Select"}`}
                                   >
@@ -2137,7 +2137,7 @@ export default function BookConsultationTool({
 
                 {/* 4. YEAR VIEW */}
                 {calendarView === "year" && (
-                  <div className="grid grid-cols-1 gap-6 rounded-3xl border border-gray-200 bg-gray-50/30 p-4 select-none sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-6 rounded-3xl border border-line bg-surface-sunken/30 p-4 select-none sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                     {Array.from({ length: 12 }).map((_, monthIdx) => {
                       const monthDate = new Date(currentCalendarDate.getFullYear(), monthIdx, 1);
                       const days = getDaysInMonthForYearView(
@@ -2148,20 +2148,20 @@ export default function BookConsultationTool({
                       return (
                         <div
                           key={monthIdx}
-                          className="flex flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-2xs transition-all duration-300 hover:border-teal-100 hover:shadow-md"
+                          className="flex flex-col rounded-2xl border border-line bg-surface-raised p-4 shadow-2xs transition-all duration-300 hover:border-teal-100 hover:shadow-md"
                         >
                           <h4
                             onClick={() => {
                               setCurrentCalendarDate(monthDate);
                               setCalendarView("month");
                             }}
-                            className="mb-3 cursor-pointer border-b border-gray-100 pb-1.5 text-center text-xs font-black tracking-widest text-gray-800 uppercase transition hover:text-teal-600"
+                            className="mb-3 cursor-pointer border-b border-line pb-1.5 text-center text-xs font-black tracking-widest text-strong uppercase transition hover:text-teal-600"
                           >
                             {monthDate.toLocaleDateString(undefined, { month: "long" })}
                           </h4>
 
                           {/* Days of week mini labels */}
-                          <div className="mb-1 grid grid-cols-7 text-center text-[8px] font-extrabold text-gray-400">
+                          <div className="mb-1 grid grid-cols-7 text-center text-[8px] font-extrabold text-faint">
                             {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
                               <div key={i}>{d}</div>
                             ))}
@@ -2187,12 +2187,12 @@ export default function BookConsultationTool({
                                   className={cn(
                                     "mx-auto flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-full text-[9px] font-black transition select-none",
                                     !isCurrentMonth
-                                      ? "pointer-events-none bg-transparent text-gray-200"
+                                      ? "pointer-events-none bg-transparent text-faint"
                                       : active
                                         ? "bg-teal-600 text-white shadow-xs"
                                         : hasSlots
                                           ? "border border-teal-200/50 bg-teal-50 font-black text-teal-800 hover:bg-teal-100"
-                                          : "text-gray-500 hover:bg-gray-100"
+                                          : "text-subtle hover:bg-surface-sunken"
                                   )}
                                   title={
                                     hasSlots
@@ -2212,12 +2212,12 @@ export default function BookConsultationTool({
                 )}
               </div>
             ) : (
-              <div className="rounded-3xl border-2 border-dashed border-gray-200 bg-white py-20 text-center select-none">
-                <Calendar className="mx-auto mb-4 h-14 w-14 animate-bounce text-gray-300 duration-1000" />
-                <h4 className="text-base font-black text-gray-800">
+              <div className="rounded-3xl border-2 border-dashed border-line bg-surface-raised py-20 text-center select-none">
+                <Calendar className="mx-auto mb-4 h-14 w-14 animate-bounce text-faint duration-1000" />
+                <h4 className="text-base font-black text-strong">
                   No consultation slots are currently available.
                 </h4>
-                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-gray-400">
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-faint">
                   Please check back later or contact support if you need assistance scheduling your
                   session.
                 </p>
@@ -2226,33 +2226,33 @@ export default function BookConsultationTool({
 
             {/* Step error indicators */}
             {errors.selected_slot && (
-              <p className="mt-4 animate-pulse text-center text-sm font-bold text-red-600">
+              <p className="mt-4 animate-pulse text-center text-sm font-bold text-danger">
                 {errors.selected_slot}
               </p>
             )}
 
             {/* Visual Selected Summary cards below the calendar */}
             {formData.selected_slot && (
-              <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-slate-50 p-5 shadow-2xs">
-                <h4 className="text-xs font-black tracking-wider text-slate-500 uppercase">
+              <div className="space-y-4 rounded-3xl border border-line/80 bg-surface-sunken p-5 shadow-2xs">
+                <h4 className="text-xs font-black tracking-wider text-subtle uppercase">
                   Your Booking Selection
                 </h4>
 
                 <div className="max-w-md">
                   {/* Primary Selection Summary Card */}
-                  <div className="flex items-center justify-between gap-2 rounded-xl border-l-4 border-teal-500 bg-white p-4 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border-l-4 border-teal-500 bg-surface-raised p-4 shadow-sm">
                     <div>
                       <span className="rounded-full border border-teal-100 bg-teal-50 px-2 py-0.5 text-[10px] font-black tracking-wider text-teal-600 uppercase">
                         Selected Slot
                       </span>
-                      <h5 className="mt-1.5 text-sm font-extrabold text-gray-800">
+                      <h5 className="mt-1.5 text-sm font-extrabold text-strong">
                         {formData.selected_slot.toLocaleDateString(undefined, {
                           weekday: "short",
                           month: "short",
                           day: "numeric",
                         })}
                       </h5>
-                      <p className="mt-0.5 text-xs font-bold text-gray-500">
+                      <p className="mt-0.5 text-xs font-bold text-subtle">
                         {visibleSlots.find(
                           (s) => s.date.getTime() === formData.selected_slot?.getTime()
                         )?.formattedTime || ""}
@@ -2261,7 +2261,7 @@ export default function BookConsultationTool({
                     <button
                       type="button"
                       onClick={() => handleInputChange("selected_slot", null)}
-                      className="cursor-pointer p-1 text-slate-400 transition hover:text-red-500"
+                      className="cursor-pointer p-1 text-faint transition hover:text-danger"
                       title="Remove Selection"
                     >
                       <CloseIcon className="h-4.5 w-4.5" />
@@ -2315,7 +2315,7 @@ export default function BookConsultationTool({
                   Order Review
                 </span>
                 <h3 className="text-xl font-bold">Review your Consultation Details</h3>
-                <p className="mt-1 text-xs font-light text-slate-400">
+                <p className="mt-1 text-xs font-light text-faint">
                   Confirm details and complete booking.
                 </p>
               </div>
@@ -2331,60 +2331,60 @@ export default function BookConsultationTool({
               {/* Order breakdown */}
               <div className="space-y-6 md:col-span-3">
                 {/* Summary Card */}
-                <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-md">
-                  <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-slate-900 uppercase">
+                <div className="rounded-2xl border border-line bg-surface-raised p-6 shadow-sm transition hover:shadow-md">
+                  <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-strong uppercase">
                     <FileText className="h-4 w-4 text-teal-600" />
                     Consultation Summary
                   </h4>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                      <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                         Issue / Subject
                       </p>
-                      <p className="mt-1 text-sm font-bold text-slate-800">{selectedIssue}</p>
+                      <p className="mt-1 text-sm font-bold text-strong">{selectedIssue}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                      <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                         Visa Stage
                       </p>
-                      <p className="mt-1 text-sm font-bold text-slate-800">{selectedStage}</p>
+                      <p className="mt-1 text-sm font-bold text-strong">{selectedStage}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                      <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                         Urgency Priority
                       </p>
                       <span
                         className={cn(
                           "mt-1.5 inline-block rounded px-2 py-0.5 text-[11px] font-bold",
                           formData.urgency.startsWith("urgent")
-                            ? "border border-red-100 bg-red-50 text-red-600"
-                            : "border border-slate-100 bg-slate-50 text-slate-600"
+                            ? "border border-danger/20 bg-danger-soft text-danger"
+                            : "border border-line bg-surface-sunken text-default"
                         )}
                       >
                         {selectedUrgency}
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                      <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                         Language Preference
                       </p>
-                      <p className="mt-1 text-sm font-bold text-slate-800">
+                      <p className="mt-1 text-sm font-bold text-strong">
                         {formData.preferred_language}
                       </p>
                     </div>
                     {formData.embassy_consulate && (
                       <div>
-                        <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                        <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                           Embassy / Consulate
                         </p>
-                        <p className="mt-1 text-sm font-bold text-slate-800">{selectedEmbassy}</p>
+                        <p className="mt-1 text-sm font-bold text-strong">{selectedEmbassy}</p>
                       </div>
                     )}
                   </div>
 
-                  <div className="mt-6 border-t border-slate-100 pt-5">
-                    <p className="text-xs font-semibold tracking-tight text-slate-400 uppercase">
+                  <div className="mt-6 border-t border-line pt-5">
+                    <p className="text-xs font-semibold tracking-tight text-faint uppercase">
                       Selected Slot
                     </p>
                     <div className="mt-2 flex items-center gap-3 rounded-xl border border-teal-100/50 bg-teal-50/50 p-4">
@@ -2392,7 +2392,7 @@ export default function BookConsultationTool({
                         <Calendar className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-slate-900">{formattedDate}</p>
+                        <p className="text-sm font-bold text-strong">{formattedDate}</p>
                         <p className="mt-0.5 text-xs font-bold text-teal-700">{slotTime}</p>
                       </div>
                     </div>
@@ -2400,11 +2400,11 @@ export default function BookConsultationTool({
                 </div>
 
                 {/* Secure checkout info */}
-                {/* <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 flex items-start gap-3">
+                {/* <div className="bg-surface-sunken rounded-2xl p-5 border border-line flex items-start gap-3">
                   <ShieldCheck className="h-6 w-6 text-teal-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 uppercase tracking-wide">Secure Transaction Guaranteed</h5>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    <h5 className="text-xs font-bold text-strong uppercase tracking-wide">Secure Transaction Guaranteed</h5>
+                    <p className="text-xs text-subtle mt-1 leading-relaxed">
                       Your consultation details are handled with standard end-to-end encryption. Direct Stripe payment uses secure 256-bit SSL encryption.
                     </p>
                   </div>
@@ -2413,9 +2413,9 @@ export default function BookConsultationTool({
 
               {/* Price Breakdown & Wallet Credits */}
               <div className="space-y-6 md:col-span-2">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/60 bg-slate-50/55 p-6 shadow-sm">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-line/60 bg-surface-sunken/55 p-6 shadow-sm">
                   <div>
-                    <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-slate-900 uppercase">
+                    <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-strong uppercase">
                       <ShoppingBag className="h-4 w-4 text-teal-600" />
                       Price Breakdown
                     </h4>
@@ -2423,27 +2423,27 @@ export default function BookConsultationTool({
                     {/* Order line items */}
                     <div className="space-y-4">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-slate-600">1x Expert Consultation</span>
-                        <span className="font-bold text-slate-800">99 Credits ($99.00)</span>
+                        <span className="font-medium text-default">1x Expert Consultation</span>
+                        <span className="font-bold text-strong">99 Credits ($99.00)</span>
                       </div>
 
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-slate-600">Wallet Balance</span>
-                        <span className="font-bold text-slate-800">
+                        <span className="font-medium text-default">Wallet Balance</span>
+                        <span className="font-bold text-strong">
                           {wallet.isLoading ? "..." : `${wallet.balance ?? 0} Credits`}
                         </span>
                       </div>
 
                       {hasWalletCredits && (
-                        <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                        <div className="flex items-center justify-between text-sm text-brand-text">
                           <span className="font-medium">Balance After Booking</span>
                           <span className="font-bold">{(wallet.balance ?? 99) - 99} Credits</span>
                         </div>
                       )}
 
-                      <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
-                        <span className="text-base font-bold text-slate-900">Total Due</span>
-                        <span className="text-xl font-black text-slate-900">
+                      <div className="mt-2 flex items-center justify-between border-t border-line pt-4">
+                        <span className="text-base font-bold text-strong">Total Due</span>
+                        <span className="text-xl font-black text-strong">
                           99 Credits ($99.00)
                         </span>
                       </div>
@@ -2462,7 +2462,7 @@ export default function BookConsultationTool({
 
   if (activeView === ("requests" as "booking" | "requests")) {
     return (
-      <div className="bg-white pt-[55px]">
+      <div className="bg-surface-raised pt-[55px]">
         <ServiceSkinShell
           service="consult"
           title="Expert consultation"
@@ -2494,7 +2494,7 @@ export default function BookConsultationTool({
                   onKeyDown={(e) => e.key === "Enter" && fetchUserBookings(searchQuery)}
                   className="w-full pr-4 pl-10"
                 />
-                <Globe className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Globe className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-faint" />
               </div>
               <button
                 type="button"
@@ -2594,14 +2594,14 @@ export default function BookConsultationTool({
 
   if (showConfirmation) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
-        <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-xl">
+      <div className="flex min-h-screen items-center justify-center bg-surface-sunken p-4">
+        <div className="w-full max-w-md overflow-hidden rounded-2xl bg-surface-raised text-center shadow-xl">
           <div className="bg-teal-600 py-10">
             <CheckCircle className="mx-auto h-20 w-20 text-white" />
           </div>
           <div className="p-8">
             <h2 className="mb-2 text-2xl font-bold">Request Received!</h2>
-            <p className="mb-6 text-gray-600">
+            <p className="mb-6 text-default">
               Your reference ID is:{" "}
               <span className="font-mono font-bold text-teal-700">{referenceId}</span>
             </p>
@@ -2621,7 +2621,7 @@ export default function BookConsultationTool({
 
   if (authLoading) {
     return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#fafcff]">
+      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-surface-sunken">
         <div className="bg-primary/5 pointer-events-none absolute top-0 right-0 h-96 w-96 translate-x-1/3 -translate-y-1/2 rounded-full blur-[100px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/2 rounded-full bg-purple-500/5 blur-[80px]" />
         <Loader size="lg" text="Loading profile..." />
@@ -2666,23 +2666,23 @@ export default function BookConsultationTool({
         isJourney
           ? embedded
             ? "w-full font-sans"
-            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] flex flex-col overflow-hidden bg-white font-sans duration-[0.28s] ease-in-out"
-          : "bg-white pt-[55px]"
+            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] flex flex-col overflow-hidden bg-surface-raised font-sans duration-[0.28s] ease-in-out"
+          : "bg-surface-raised pt-[55px]"
       }
     >
       {/* Journey overlay topbar: Close only. Progress lives in the service pane. In
           `embedded` mode the RoadmapLayoutEngine breadcrumb provides close/back instead. */}
       {isJourney && !embedded && (
-        <div className="z-10 flex h-[64px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
+        <div className="z-10 flex h-[64px] shrink-0 items-center gap-3 border-b border-line bg-surface-raised px-4 sm:gap-4 sm:px-6">
           <button
             onClick={onClose}
             aria-label="Close"
-            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
+            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-surface-sunken text-default transition-all outline-none focus:ring-2"
           >
             <CloseIcon size={16} strokeWidth={2} />
           </button>
           <div className="flex-1" />
-          <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+          <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-subtle">
             {consultShowIntro
               ? "Expert consultation"
               : `Step ${consultCurrentStep} of ${consultTotalSteps}`}
@@ -2732,7 +2732,7 @@ export default function BookConsultationTool({
                 )}
 
                 {statusLoading ? (
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+                  <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-raised px-4 py-3.5">
                     <svg
                       className="h-4 w-4 animate-spin text-teal-600"
                       viewBox="0 0 24 24"
@@ -2753,14 +2753,14 @@ export default function BookConsultationTool({
                         d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
                       />
                     </svg>
-                    <span className="text-sm text-slate-600">
+                    <span className="text-sm text-default">
                       Checking your existing consultations...
                     </span>
                   </div>
                 ) : locked ? (
-                  <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                    <div className="text-sm leading-relaxed text-amber-900">
+                  <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3.5">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                    <div className="text-sm leading-relaxed text-warning">
                       {lockHint ??
                         "You already have an active consultation. You can book another once its session takes place."}
                     </div>
@@ -2775,7 +2775,7 @@ export default function BookConsultationTool({
                   </button>
                 )}
 
-                <p className="mt-6 text-[12px] leading-[1.65] text-[#66787a]">
+                <p className="mt-6 text-[12px] leading-[1.65] text-subtle">
                   Consultation slots are subject to expert availability. Rahvana provides scheduling
                   and guidance only; final immigration decisions rest with USCIS and your consulate.
                 </p>
@@ -2873,8 +2873,8 @@ const Button: React.FC<ButtonProps> = ({
     "inline-flex items-center justify-center rounded-lg font-medium transition-all px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed";
   const variants: Record<ButtonVariant, string> = {
     primary: "bg-teal-600 text-white hover:bg-teal-700 shadow-sm",
-    outline: "border border-gray-300 text-gray-700 hover:bg-gray-50",
-    ghost: "text-gray-600 hover:bg-gray-100",
+    outline: "border border-line-strong text-default hover:bg-surface-sunken",
+    ghost: "text-default hover:bg-surface-sunken",
   };
   return (
     <button

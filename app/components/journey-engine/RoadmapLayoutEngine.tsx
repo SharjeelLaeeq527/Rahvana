@@ -90,6 +90,19 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     return () => window.removeEventListener("journey-overlay-name", handleOverlayName);
   }, []);
 
+  useEffect(() => {
+    const handleLaunchTool = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ toolKey?: string; autoCompleteStepKey?: string | null }>
+      ).detail;
+      if (detail?.toolKey) {
+        launchTool(detail.toolKey, detail.autoCompleteStepKey ?? null);
+      }
+    };
+    window.addEventListener("journey-launch-tool", handleLaunchTool);
+    return () => window.removeEventListener("journey-launch-tool", handleLaunchTool);
+  }, []);
+
   // Resolve the case-strength profile ONCE from the journey's category. Every
   // case-strength surface (dashboard alerts, per-step health panel) gets this
   // profile's step-checker registry — so IR-5 renders parent-child checks while
@@ -439,6 +452,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
             state={state}
             actions={actions}
             journeyTier={state.subscriptionTier}
+            selectedApplicantId={selectedApplicantId}
           />
         ) : (
           <>

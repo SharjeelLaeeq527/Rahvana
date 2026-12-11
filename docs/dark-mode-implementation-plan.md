@@ -20,9 +20,8 @@ Draft ready: `docs/dark-mode-palette.md` (tokens, contrast check, open decisions
 ## Phase 2: Foundation (hidden from users) - DONE
 
 Notes from the build:
-- There is no plain `bg-brand` / `text-brand` class on purpose: some vault components already
-  carry those class names and they render nothing today, so defining them would change the
-  light site. Use `bg-primary` for the brand fill and `text-brand-text` for brand text.
+- Phase 2 left out a plain `bg-brand` / `text-brand` class (old vault components carry those
+  names); Phase 3 added `--color-brand`, so those vault classes now render teal.
 - `--rahvana-primary` / `-light` / `-dark` keep their light values in dark mode: they are used
   both as button backgrounds (white text) and as text colours, so each screen moves to tokens
   during its migration.
@@ -122,7 +121,13 @@ routes are still light, `npx tsc --noEmit` is clean, `npm run check:colors` pass
 
 ---
 
-## Phase 3: Global shell
+## Phase 3: Global shell - DONE (pending a visual check on staging)
+
+Leftover colours that are deliberate (light value kept, `dark:` variant added, or same in both
+themes): tier badge colours in `UpgradeModal` / `PageGate` / `ResultGate`; the dark `Footer`; the
+SiteHeader home-hero (transparent) state; the dark Quick Access tooltip and the image-zoom
+overlay. `components/ui/lamp.tsx` (home only) moves to Phase 7; the PDF editor's
+`SelectionHandles` stays light. The chat widget already used shadcn tokens.
 
 Convert:
 
@@ -165,6 +170,48 @@ One PR each, in this order. Add the route to the list after its PR is merged.
 ---
 
 ## Phase 6: Tools and guides
+
+Progress:
+- [x] `ToolLayout` chrome (`ToolLayout`, `ToolDrawer`, `ToolBottomBar`) on tool tokens; `ToolHeader`
+  band is the same in both themes (deep accent band, white text).
+- [x] DQ Status Check (`components/tools/DqStatusCheckTool.tsx`), route `/iv-tool` dark-ready.
+- [x] Photo Booth (`PassportPhotoTool`, `PassportPhotoHistoryModal`) + the shared
+  `app/components/wallet/CreditLaunchModal.tsx` (every priced tool opens it), route `/passport`
+  dark-ready. Brand buttons there use `bg-rahvana-primary` (same `#0d7377` in both themes, white
+  text passes); brand text uses `text-brand-text`.
+- [x] `UpgradeModal`: done in Phase 3 (tier colours kept with `dark:` variants).
+- [x] Interview Prep (all of `/interview-prep`), 221(g) Planner (`/221g-action-planner`; the
+  exported Word / print document stays light), PDF Toolkit (`/pdf-processing`; the PDF editor
+  stays light through `.theme-light`), Smart Form library (`=/visa-forms`, page only) and the
+  Sponsorship calculator (`=/affidavit-support-calculator`, page only).
+- [x] `MultiStepForm` (form wizard, `app/components/forms/auto-visaform-filling/*`) and the shared
+  `MobileBottomSheet`: `/visa-forms` is now a prefix entry (library + wizard).
+- [x] `/affidavit-support-calculator/guide`: the entry is now a prefix (calculator + guide).
+- [x] Services (all four): shared `service-skin.css` (the `.svk` neutrals are variables, `.dark .svk` flips them; the left pane keeps its deep service colour, accents get dark tints), Consultation (`/book-consultation`), Medical (`/book-appointment`), PCC (`/police-verification`, the letter previews stay light via `theme-light`) and Document Translation (`/document-translation`, all sub-pages). `JourneyServiceModule` keeps its navy decision card dark in both themes.
+- Owned by another developer: Snap & Sign, CSPA, Case Status.
+
+Tools on this pass use `light-dark()` in a few inline styles (Interview Prep category cards,
+Sponsorship accent text): it needs Chrome 123+, Safari 17.5+, Firefox 120+ and relies on the
+`color-scheme` set per theme. Older browsers drop the whole declaration (the colour falls back to
+the inherited text colour), so check those spots if older browsers matter.
+
+**Light islands (`.theme-light`).** Put `theme-light` on an element that must stay light on a
+dark route (paper-like UI: the PDF editor overlay and its portalled dialogs / menus). It re-applies
+the light tokens to that subtree and switches off every `dark:` variant inside it. A portalled
+child (shadcn Dialog / DropdownMenu content) leaves the island, so give its content element
+`theme-light` too.
+
+**Route entries.** `lib/theme/darkReadyRoutes.ts` takes a prefix (`"/interview-prep"` = the page
+and everything under it) or an exact path (`"=/visa-forms"` = that page only). Use the exact form
+when a page is done but a page under it is not.
+
+How to convert a tool on `ToolLayout`:
+- Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
+  `bg-tool-paper` (inset boxes).
+- Accent: fills and borders keep `var(--tool-accent)`; accent TEXT uses
+  `text-[var(--tool-accent)] dark:text-tool-accent-ink` (or `text-tool-accent-ink` where the light
+  colour was accent-dark). Never `text-[var(--tool-accent-dark)]` for new text.
+- Dark ink buttons (`bg-[#16302C] text-white`): `bg-tool-btn text-tool-btn-text hover:bg-tool-btn-hover`.
 
 - One tool per PR, starting with tools on `ToolLayout` (fix `ToolLayout` first).
 - Guides: fix the shared wizard shell first, then each guide's steps.

@@ -35,7 +35,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   // Marketing (Phase 7): pricing and the home page ("/" = home only)
   "/pricing",
   "/",
-  // Phase 4: journey dashboard (journey-ui branch)
+  // Phase 4: journey dashboard (journey-ui)
   "/visa-category/ir1-journey",
 ];
 

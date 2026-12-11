@@ -121,12 +121,12 @@ export default function TranslationUploadModal({
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => e.preventDefault()}
     >
-      <div className="bg-white rounded-xl p-6 w-full max-w-md mx-4 shadow-xl">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Upload Translated Document</h3>
+      <div className="bg-surface-raised rounded-xl p-6 w-full max-w-md mx-4 shadow-xl">
+        <h3 className="text-lg font-semibold text-strong mb-4">Upload Translated Document</h3>
 
         {/* Upload Area */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-default mb-2">
             Translated PDF File
           </label>
 
@@ -136,7 +136,7 @@ export default function TranslationUploadModal({
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-all ${
-              isDragging ? "border-primary bg-primary/10" : "border-gray-300 hover:border-gray-400"
+              isDragging ? "border-primary bg-primary/10" : "border-line-strong hover:border-primary/50"
             }`}
           >
             <input
@@ -148,9 +148,9 @@ export default function TranslationUploadModal({
             />
 
             {file ? (
-              <div className="text-sm font-medium text-gray-900 break-all">{file.name}</div>
+              <div className="text-sm font-medium text-strong break-all">{file.name}</div>
             ) : (
-              <div className="text-gray-600">
+              <div className="text-subtle">
                 <span className="text-primary font-medium">Click to upload</span> or drag and drop
               </div>
             )}
@@ -159,14 +159,14 @@ export default function TranslationUploadModal({
 
         {/* Notes */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-default mb-2">
             Admin Notes (Optional)
           </label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Add any notes about this translation..."
-            className="w-full border border-gray-300 rounded-lg p-3 min-h-[80px] focus:ring-2 focus:ring-primary focus:border-transparent"
+            className="w-full border border-line-strong rounded-lg p-3 bg-surface-raised text-strong min-h-[80px] focus:ring-2 focus:ring-primary focus:border-transparent"
             maxLength={500}
           />
         </div>

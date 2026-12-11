@@ -13,7 +13,7 @@ export function WalletBalancePill({ tone = "default" }: { tone?: "default" | "he
   const toneCls =
     tone === "hero"
       ? "border-white/40 bg-white/70 text-brand hover:bg-white/90"
-      : "border-[#0d7377]/20 bg-[#0d7377]/5 text-brand hover:bg-[#0d7377]/10";
+      : "border-rahvana-primary/20 bg-rahvana-primary/5 text-brand hover:bg-rahvana-primary/10";
 
   return (
     <button
@@ -30,7 +30,7 @@ export function WalletBalancePill({ tone = "default" }: { tone?: "default" | "he
       <RahvanaCoin size={20} />
       <span className="tabular-nums">{label}</span>
       <span className="text-brand hidden font-medium opacity-80 sm:inline">credits</span>
-      <span className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#0d7377] text-white">
+      <span className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-rahvana-primary text-white">
         <Plus className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
       </span>
     </button>

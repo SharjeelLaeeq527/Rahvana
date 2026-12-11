@@ -135,8 +135,9 @@ export default function PdfToolkitTool({
   }, [isJourney]);
 
   const editorOverlay = pdfFile && (
-    <div className="fixed inset-0 z-[100001] flex flex-col bg-white dark:bg-slate-900">
-      <div className="flex shrink-0 items-center justify-between border-b border-gray-200 p-4 dark:border-slate-800">
+    // theme-light: the editor is paper-like and stays light even on a dark route.
+    <div className="theme-light fixed inset-0 z-[100001] flex flex-col bg-white">
+      <div className="flex shrink-0 items-center justify-between border-b border-gray-200 p-4">
         <button
           onClick={handleCloseEditor}
           className="rounded-lg bg-[var(--tool-accent,#0d7377)] px-4 py-2 font-semibold text-white transition hover:bg-[var(--tool-accent-dark,#095457)]"
@@ -214,23 +215,23 @@ export default function PdfToolkitTool({
                   className={`flex flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left transition shadow-xs ${
                     active
                       ? "border-[var(--tool-accent)] bg-[var(--tool-accent-tint)] shadow-sm ring-1 ring-[var(--tool-accent)]/20"
-                      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                      : "border-tool-line bg-tool-card hover:border-tool-line hover:bg-tool-paper"
                   }`}
                 >
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all ${
                       active
                         ? "bg-[var(--tool-accent)] text-white shadow-sm"
-                        : "bg-[var(--tool-accent-tint)] text-[var(--tool-accent)]"
+                        : "bg-[var(--tool-accent-tint)] text-[var(--tool-accent)] dark:text-tool-accent-ink"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="w-full">
-                    <span className="block text-sm font-bold text-slate-900 sm:text-base">
+                    <span className="block text-sm font-bold text-tool-ink sm:text-base">
                       {title}
                     </span>
-                    <span className="mt-1 block text-xs leading-snug text-slate-600">{desc}</span>
+                    <span className="mt-1 block text-xs leading-snug text-tool-muted">{desc}</span>
                   </span>
                 </button>
               );

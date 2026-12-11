@@ -373,15 +373,15 @@ U.S. citizen petitioner (the account)
 > Blocked on the pricing decision (section 0). The Stripe and pricing bug fixes below can be done
 > right away.
 
-- [ ] `lib/stripe/subscriptionCleanup.ts`: **`journeyTypeForVisaCategory` returns `"IR5"` when the
+- [x] `lib/stripe/subscriptionCleanup.ts`: **`journeyTypeForVisaCategory` returns `"IR5"` when the
       category contains a "5", else `"IR1"`**, so an F-4 purchase is treated as IR-1: buying F-4
       could cancel an IR-1 plan, or an IR-1 plan could block an F-4 checkout. Add `F4` (and fix it
       properly for IR-4 at the same time).
-- [ ] `app/(main)/pricing/page.tsx`: add F-4 to `AVAILABLE_VISA_IDS` (flag-gated) and fix every
+- [x] `app/(main)/pricing/page.tsx`: add F-4 to `AVAILABLE_VISA_IDS` (flag-gated) and fix every
       `includes("5")` / `ir5` check (lines ~755, 779, 1080, 1131, 1417, 1430, 1443) that decides
       the category or multi-candidate behaviour; F-4 must get the beneficiary step (siblings count,
       Upgrade vs Add candidate).
-- [ ] `app/api/stripe/checkout`, `verify-session`, `webhook`: `selectedJourneyType`, per-journey
+- [x] `app/api/stripe/checkout`, `verify-session`, `webhook`: `selectedJourneyType`, per-journey
       cancellation and add-candidate paths for F-4; derivatives never create a purchase. Extend
       `__tests__/stripe/{checkout,webhook,subscriptionCleanup}.test.ts`.
 - [ ] `app/context/PlanContext.tsx`: `journeyTiers` resolves `f4`; an unpurchased F-4 stays `free`.
@@ -390,6 +390,11 @@ U.S. citizen petitioner (the account)
 - [ ] Waiting-mode billing, if chosen (section 0): plan state during the priority-date wait and
       how the user is brought back to pay for the rest of NVC and the interview.
 - [ ] Stripe price IDs / env vars if pricing differs.
+- [ ] **Real F-4 prices.** Done with placeholders (Dec 2026): `F4_PLAN_PRICES` in
+      `app/(main)/pricing/data/pricing.ts` copies the default prices. When prices are decided:
+      set them there, set `pricePending: false` for F-4 in `lib/pricing/journeyCategories.ts`,
+      and set `NEXT_PUBLIC_ENABLE_F4_SALES=true` in production. A price different from the
+      default is charged as a dynamic monthly price (annual / 12), like CR-2.
 
 ## 8. Document vault and OCR
 
@@ -453,6 +458,12 @@ applicantId` (`visa_forms_draft.journey_key` is free text, so no migration); ben
       certificates, the I-130, and each DS-260; parents' names must match on both siblings'
       documents.
 - [ ] `lib/questionnaire/f4-questionnaire.ts` + register in `lib/questionnaire/index.ts`.
+- [x] **Reminders, Chapter 1 (Dec 2026):** engine StepView treats F-4 as the no-I-130A layout with
+      IR-2's milestone map (it used IR-1's keys, so the USCIS-account card, file pre-check,
+      pre-submission snapshot and `submissionDate` / `uscisAccountCreated` fired on the wrong steps);
+      `c1_case_status_check` stops at I-130 approval OR the NVC number (new `any` suppress condition),
+      all categories, and no longer says "6-24 months"; `ReminderEngine` has an `f-4` document
+      config; fixed "[object Object]" in the missing-documents reminder body (all categories).
 - [ ] Reminders (`lib/notifications/reminderRegistry.ts`, `lib/reminders/ReminderEngine.ts`):
       monthly priority-date check; 203(g) one-year window; per-child CSPA age watch; passport
       expiry per applicant during the wait; police certificate and medical validity; tax-year

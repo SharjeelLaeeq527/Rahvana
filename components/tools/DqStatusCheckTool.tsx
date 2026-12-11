@@ -298,13 +298,13 @@ export default function DqStatusCheckTool({
       <div className="flex h-full min-w-0 flex-col gap-6">
         {/* Verdict */}
         <div>
-          <div className="text-xs font-semibold tracking-wider text-[#6F7775] uppercase">
+          <div className="text-xs font-semibold tracking-wider text-tool-muted uppercase">
             The answer
           </div>
-          <h3 className="mt-1 text-3xl font-extrabold tracking-tight text-[#16302C] sm:text-4xl">
+          <h3 className="mt-1 text-3xl font-extrabold tracking-tight text-tool-ink sm:text-4xl">
             {verdictTitle}
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#6F7775] sm:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-tool-muted sm:text-base">
             {verdictSubtitle}
           </p>
         </div>
@@ -312,20 +312,20 @@ export default function DqStatusCheckTool({
         {/* Measure Track Gauge */}
         <div className="relative my-2 h-16 px-1 select-none">
           {/* Rail Track */}
-          <div className="absolute top-[28px] right-0 left-0 h-[3px] rounded-full bg-[#16302C]/15" />
+          <div className="absolute top-[28px] right-0 left-0 h-[3px] rounded-full bg-tool-ink/15" />
 
           {/* Progress Bar (Have) */}
           <div
-            className="absolute top-[27px] left-0 h-[5px] rounded-full bg-[#A06A14] transition-all duration-300"
+            className="absolute top-[27px] left-0 h-[5px] rounded-full bg-[var(--tool-accent)] transition-all duration-300"
             style={{ width: `${cutPct}%` }}
           />
 
           {/* Cutoff Tick */}
           <div
-            className="absolute top-[14px] h-[30px] w-[3px] -translate-x-1/2 rounded-full bg-[#16302C] transition-all duration-300"
+            className="absolute top-[14px] h-[30px] w-[3px] -translate-x-1/2 rounded-full bg-tool-ink transition-all duration-300"
             style={{ left: `${cutPct}%` }}
           >
-            <span className="absolute -top-[20px] left-1/2 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-[#6F7775]">
+            <span className="absolute -top-[20px] left-1/2 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-tool-muted">
               Scheduling up to {fmtMonth(cutoffDate)}
             </span>
           </div>
@@ -333,10 +333,10 @@ export default function DqStatusCheckTool({
           {/* User Tick */}
           {isUserDateValid && userDate && youPct !== null && (
             <div
-              className="absolute top-[14px] h-[30px] w-[3px] -translate-x-1/2 rounded-full bg-[#A06A14] shadow-xs transition-all duration-300"
+              className="absolute top-[14px] h-[30px] w-[3px] -translate-x-1/2 rounded-full bg-[var(--tool-accent)] shadow-xs transition-all duration-300"
               style={{ left: `${youPct}%` }}
             >
-              <span className="absolute top-[32px] left-1/2 -translate-x-1/2 text-[11px] font-bold whitespace-nowrap text-[#A06A14]">
+              <span className="absolute top-[32px] left-1/2 -translate-x-1/2 text-[11px] font-bold whitespace-nowrap text-[var(--tool-accent)] dark:text-tool-accent-ink">
                 You ({fmtMonth(userDate)})
               </span>
             </div>
@@ -344,26 +344,26 @@ export default function DqStatusCheckTool({
         </div>
 
         {/* Specification Rows */}
-        <div className="divide-y divide-[#16302C]/12 border-t border-[#16302C]/12 text-sm">
+        <div className="divide-y divide-tool-ink/12 border-t border-tool-ink/12 text-sm">
           <div className="flex items-baseline justify-between gap-3 py-2.5">
-            <span className="text-[#6F7775]">Post is scheduling</span>
-            <b className="text-right font-semibold text-[#16302C] tabular-nums">
+            <span className="text-tool-muted">Post is scheduling</span>
+            <b className="text-right font-semibold text-tool-ink tabular-nums">
               {loading ? "Updating..." : fmtMonth(cutoffDate)}
             </b>
           </div>
 
           <div className="flex items-baseline justify-between gap-3 py-2.5">
-            <span className="text-[#6F7775]">Your date</span>
-            <b className="text-right font-semibold text-[#16302C] tabular-nums">
+            <span className="text-tool-muted">Your date</span>
+            <b className="text-right font-semibold text-tool-ink tabular-nums">
               {isUserDateValid && userDate ? fmtMonth(userDate) : "Select date"}
             </b>
           </div>
 
           <div className="flex items-baseline justify-between gap-3 py-2.5">
-            <span className="text-[#6F7775]">What to do</span>
+            <span className="text-tool-muted">What to do</span>
             <b
               className={`text-right font-semibold ${
-                isSoon ? "text-[#2E7D32]" : isUserDateValid ? "text-[#B76E00]" : "text-[#6F7775]"
+                isSoon ? "text-success" : isUserDateValid ? "text-warning" : "text-tool-muted"
               }`}
             >
               {isSoon
@@ -376,7 +376,7 @@ export default function DqStatusCheckTool({
         </div>
 
         {/* Small Disclaimer / Note */}
-        <div className="mt-auto pt-2 text-center text-xs text-[#6F7775]">
+        <div className="mt-auto pt-2 text-center text-xs text-tool-muted">
           Live data tracked from U.S. State Department &amp; NVC immigrant visa processing reports.
         </div>
 
@@ -386,7 +386,7 @@ export default function DqStatusCheckTool({
             href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/iv-wait-times.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#16302C] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#234B45] active:scale-[0.99]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-tool-btn px-5 py-2.5 text-sm font-semibold text-tool-btn-text shadow-xs transition hover:bg-tool-btn-hover active:scale-[0.99]"
           >
             <span>NVC Processing Timeframes</span>
             <ExternalLink className="h-4 w-4" />
@@ -395,7 +395,7 @@ export default function DqStatusCheckTool({
             href="https://ceac.state.gov/ceacstattracker/status.aspx"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#DDD9CE] bg-white/80 px-5 py-2.5 text-sm font-medium text-[#16302C] transition hover:bg-white active:scale-[0.99]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-tool-line bg-tool-card/80 px-5 py-2.5 text-sm font-medium text-tool-ink transition hover:bg-tool-card active:scale-[0.99]"
           >
             <span>Check CEAC Status</span>
             <ExternalLink className="h-4 w-4" />
@@ -432,10 +432,10 @@ export default function DqStatusCheckTool({
       {/* Work Section (Left Column) */}
       <div className="space-y-6">
         <div>
-          <div className="text-xs font-semibold tracking-wider text-[#6F7775] uppercase">
+          <div className="text-xs font-semibold tracking-wider text-tool-muted uppercase">
             Your case
           </div>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#16302C] sm:text-3xl">
+          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-tool-ink sm:text-3xl">
             Is your interview coming soon?
           </h2>
         </div>
@@ -443,7 +443,7 @@ export default function DqStatusCheckTool({
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {/* Embassy or Consulate */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#16302C]">
+            <label className="mb-1.5 block text-sm font-semibold text-tool-ink">
               Embassy or consulate
             </label>
             <CustomDropdown
@@ -453,13 +453,13 @@ export default function DqStatusCheckTool({
               placeholder="Select embassy or consulate"
               maxLabelWidth="max-w-[240px] sm:max-w-[340px]"
               className="w-full"
-              triggerClassName="min-h-[50px] rounded-xl border border-[#DDD9CE] bg-white px-3.5 py-3 text-sm font-medium text-[#16302C] shadow-2xs hover:border-[#DDD9CE] focus:border-[#A06A14] focus:ring-2 focus:ring-[#F5ECD8]"
+              triggerClassName="min-h-[50px] rounded-xl border border-tool-line bg-tool-card px-3.5 py-3 text-sm font-medium text-tool-ink shadow-2xs hover:border-tool-line focus:border-[var(--tool-accent)] focus:ring-2 focus:ring-[var(--tool-accent-tint)]"
             />
           </div>
 
           {/* Visa Category */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#16302C]">
+            <label className="mb-1.5 block text-sm font-semibold text-tool-ink">
               Visa category
             </label>
             <CustomDropdown
@@ -469,13 +469,13 @@ export default function DqStatusCheckTool({
               placeholder="Select visa category"
               maxLabelWidth="max-w-[240px] sm:max-w-[340px]"
               className="w-full"
-              triggerClassName="min-h-[50px] rounded-xl border border-[#DDD9CE] bg-white px-3.5 py-3 text-sm font-medium text-[#16302C] shadow-2xs hover:border-[#DDD9CE] focus:border-[#A06A14] focus:ring-2 focus:ring-[#F5ECD8]"
+              triggerClassName="min-h-[50px] rounded-xl border border-tool-line bg-tool-card px-3.5 py-3 text-sm font-medium text-tool-ink shadow-2xs hover:border-tool-line focus:border-[var(--tool-accent)] focus:ring-2 focus:ring-[var(--tool-accent-tint)]"
             />
           </div>
 
           {/* Documentarily Complete Date */}
           <div className="sm:col-span-2">
-            <label htmlFor="d-date" className="mb-1.5 block text-sm font-semibold text-[#16302C]">
+            <label htmlFor="d-date" className="mb-1.5 block text-sm font-semibold text-tool-ink">
               Date NVC marked you documentarily complete
             </label>
             <div className="relative flex items-center">
@@ -484,10 +484,10 @@ export default function DqStatusCheckTool({
                 id="d-date"
                 value={dqDate}
                 onChange={(e) => setDqDate(e.target.value)}
-                className="min-h-[50px] w-full rounded-xl border border-[#DDD9CE] bg-white px-3.5 py-3 text-sm font-medium text-[#16302C] shadow-2xs transition focus:border-[#A06A14] focus:ring-2 focus:ring-[#F5ECD8] focus:outline-hidden"
+                className="min-h-[50px] w-full rounded-xl border border-tool-line bg-tool-card px-3.5 py-3 text-sm font-medium text-tool-ink shadow-2xs transition focus:border-[var(--tool-accent)] focus:ring-2 focus:ring-[var(--tool-accent-tint)] focus:outline-hidden"
               />
             </div>
-            <div className="mt-1.5 text-xs text-[#6F7775]">
+            <div className="mt-1.5 text-xs text-tool-muted">
               From your NVC email notification or the CEAC dashboard
             </div>
           </div>
@@ -499,7 +499,7 @@ export default function DqStatusCheckTool({
             type="button"
             onClick={() => fetchStatus(visaCategory)}
             disabled={loading}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#16302C] px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#234B45] active:scale-[0.99] disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-tool-btn px-6 py-3 text-sm font-semibold text-tool-btn-text shadow-xs transition hover:bg-tool-btn-hover active:scale-[0.99] disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -516,11 +516,11 @@ export default function DqStatusCheckTool({
         </div>
 
         {/* Contextual Educational Note */}
-        <div className="rounded-xl border border-[#DDD9CE]/80 bg-[#F6F4EF]/70 p-4 text-xs leading-relaxed text-[#6F7775]">
+        <div className="rounded-xl border border-tool-line/80 bg-tool-paper/70 p-4 text-xs leading-relaxed text-tool-muted">
           <div className="flex items-start gap-2.5">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A06A14]" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tool-accent)] dark:text-tool-accent-ink" />
             <div>
-              <span className="font-semibold text-[#16302C]">
+              <span className="font-semibold text-tool-ink">
                 What does &quot;Documentarily Complete&quot; mean?
               </span>
               <p className="mt-1">

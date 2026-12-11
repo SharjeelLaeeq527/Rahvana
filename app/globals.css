@@ -240,9 +240,11 @@ html {
 }
 /* Chapter 1 Step Background Utility */
 
-@custom-variant dark (&:is(.dark *));
+/* dark: applies inside .dark, except inside a .theme-light island (e.g. the PDF editor). */
+@custom-variant dark (&:is(.dark *):not(:where(.theme-light, .theme-light *)));
 
-:root {
+:root,
+.theme-light {
   /* --background: oklch(1 0 0); */
   --background: #f8fafc;
   --foreground: oklch(0.145 0 0);
@@ -524,7 +526,8 @@ html {
   }
 }
 
-:root {
+:root,
+.theme-light {
   color-scheme: light;
 }
 
@@ -641,6 +644,56 @@ html {
   --guide-grid-color: hsl(168 70% 60% / 0.04);
 }
 
+/* Shared tool layout (components/tools/layout). The warm "paper" look in light, palette
+   surfaces in dark. Per-tool accents come from inline --tool-accent / -dark / -tint on the
+   .tool-surface root (toolThemes.ts).
+   - --tool-accent-ink: the accent for TEXT (accent-dark in light, a light mix in dark).
+     Use it instead of var(--tool-accent-dark) for text.
+   - --tool-accent-dark stays as is in dark: it is a button / band background with white text.
+   - --tool-accent-tint becomes a dark wash in dark (!important beats the inline value). */
+:root,
+.theme-light {
+  --tool-paper: #f6f4ef;
+  --tool-card: #ffffff;
+  --tool-card-sunken: #fafaf8;
+  --tool-ink: #16302c;
+  --tool-muted: #66787a;
+  --tool-line: #ddd9ce;
+  --tool-link: #0a4f49;
+  --tool-cta: #0a4f49;
+  --tool-scrim: rgb(22 48 44 / 0.35);
+  --tool-bench-shadow: 0 14px 40px -16px rgb(22 48 44 / 0.28);
+  /* Solid "ink" button (dark green in light, inverted to light-on-dark in dark). */
+  --tool-btn: #16302c;
+  --tool-btn-hover: #234b45;
+  --tool-btn-text: #ffffff;
+}
+
+.dark {
+  --tool-paper: var(--surface);
+  --tool-card: var(--surface-raised);
+  --tool-card-sunken: #0d1526;
+  --tool-ink: #e6eeec;
+  --tool-muted: var(--text-subtle);
+  --tool-line: #243049;
+  --tool-link: #5eead4;
+  --tool-cta: #0f2e33;
+  --tool-scrim: rgb(0 0 0 / 0.6);
+  --tool-bench-shadow: 0 14px 40px -16px rgb(0 0 0 / 0.6);
+  --tool-btn: #e6eeec;
+  --tool-btn-hover: #ffffff;
+  --tool-btn-text: #0b1220;
+}
+
+.tool-surface {
+  --tool-accent-ink: var(--tool-accent-dark);
+}
+
+.dark .tool-surface {
+  --tool-accent-ink: color-mix(in srgb, var(--tool-accent) 45%, #ffffff);
+  --tool-accent-tint: color-mix(in srgb, var(--tool-accent) 18%, var(--surface-raised)) !important;
+}
+
 .dark input:-webkit-autofill,
 .dark textarea:-webkit-autofill,
 .dark select:-webkit-autofill {
@@ -747,6 +800,21 @@ html {
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-overlay: var(--overlay);
+
+  /* Tool layout tokens -> bg-tool-paper, text-tool-ink, border-tool-line ... */
+  --color-tool-paper: var(--tool-paper);
+  --color-tool-card: var(--tool-card);
+  --color-tool-card-sunken: var(--tool-card-sunken);
+  --color-tool-ink: var(--tool-ink);
+  --color-tool-muted: var(--tool-muted);
+  --color-tool-line: var(--tool-line);
+  --color-tool-link: var(--tool-link);
+  --color-tool-cta: var(--tool-cta);
+  --color-tool-scrim: var(--tool-scrim);
+  --color-tool-accent-ink: var(--tool-accent-ink);
+  --color-tool-btn: var(--tool-btn);
+  --color-tool-btn-hover: var(--tool-btn-hover);
+  --color-tool-btn-text: var(--tool-btn-text);
 
   --animate-shimmer: shimmer 2.5s infinite;
 
