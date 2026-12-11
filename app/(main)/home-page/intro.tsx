@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ChevronsRight } from "lucide-react";
 import HeroAnimation from "./herosection";
 
-const TEAL = "#2e7175";
+const TEAL = "var(--hcf-2e7175)";
 const FD = "'Fraunces', Georgia, serif";
 const FB = "'DM Sans', system-ui, sans-serif";
 
@@ -80,7 +80,7 @@ function SkipIntroButton({
         height: compact ? 90 : 110,
         pointerEvents: "none",
         background:
-          "radial-gradient(ellipse at 100% 100%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%)",
+          "radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--surface-raised) 85%, transparent) 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 70%)",
       }}
     >
       <motion.button
@@ -683,7 +683,7 @@ export default function Intro({ skipToEnd = false, onSkip }: IntroProps = {}) {
         width: "100%",
         minHeight: "100dvh",
         overflowX: "clip",
-        background: "#f5f7f8",
+        background: "var(--hcb-f5f7f8)",
       }}
     >
       {/* Hero animation — only renders after morph completes */}
@@ -736,7 +736,7 @@ export default function Intro({ skipToEnd = false, onSkip }: IntroProps = {}) {
       <motion.div
         animate={{
           background: isDone
-            ? "linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 40%, #94a3b8 100%)"
+            ? "linear-gradient(135deg, var(--line) 0%, var(--line-strong) 40%, var(--hcb-94a3b8) 100%)"
             : PAPER,
         }}
         transition={{ duration: 1.2, ease: "easeInOut" }}
@@ -763,7 +763,7 @@ export default function Intro({ skipToEnd = false, onSkip }: IntroProps = {}) {
             key="intro"
             /* Stage 1: Paper texture fades out (0–0.5s) */
             animate={{
-              backgroundColor: isDissolving ? "rgba(240, 241, 243, 0)" : PAPER,
+              backgroundColor: isDissolving ? "color-mix(in srgb, var(--hcb-f0f1f3) 0%, transparent)" : PAPER,
             }}
             transition={{
               backgroundColor: { duration: 0.5, ease: "easeOut" },

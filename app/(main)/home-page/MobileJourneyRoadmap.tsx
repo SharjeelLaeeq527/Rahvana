@@ -197,11 +197,11 @@ function MobileRoadmapProvider({ children }: { children: React.ReactNode }) {
   }, [pathSegments]);
 
   const strokeColors: Record<AnchorColor, string> = {
-    teal: "#0d7377",
-    amber: "#8a6200",
-    purple: "#4a2d8a",
-    rose: "#c0596a",
-    green: "#15744f",
+    teal: "var(--hcf-0d7377)",
+    amber: "var(--hcf-8a6200)",
+    purple: "var(--hcf-4a2d8a)",
+    rose: "var(--hcf-c0596a)",
+    green: "var(--hcf-15744f)",
   };
 
   const segmentProgress = pathSegments.map((seg, i) => {
@@ -298,10 +298,10 @@ function MobileNodeCircle({
 }) {
   const bgColors: Record<AnchorColor, string> = {
     teal: "bg-primary",
-    amber: "bg-[#8a6200]",
-    purple: "bg-[#4a2d8a]",
-    rose: "bg-[#c0596a]",
-    green: "bg-[#15744f]",
+    amber: "bg-[var(--hcb-8a6200)]",
+    purple: "bg-[var(--hcb-4a2d8a)]",
+    rose: "bg-[var(--hcb-c0596a)]",
+    green: "bg-[var(--hcb-15744f)]",
   };
 
   return (
@@ -313,7 +313,7 @@ function MobileNodeCircle({
       </div>
       {label && (
         <div className="mt-2 text-center">
-          <span className="inline-block rounded-full border border-slate-200/80 bg-white px-4 py-1 text-sm font-bold text-slate-800 shadow-2xs">
+          <span className="inline-block rounded-full border border-line/80 bg-surface-raised px-4 py-1 text-sm font-bold text-strong shadow-2xs">
             {label}
           </span>
         </div>
@@ -340,15 +340,15 @@ function MobileBirdImage({ n, className = "" }: { n: number; className?: string 
 
 export default function MobileJourneyRoadmap() {
   return (
-    <div className={`block md:hidden w-full bg-white text-slate-800 relative overflow-hidden font-sans ${caveat.variable}`}>
+    <div className={`block md:hidden w-full bg-surface-raised text-strong relative overflow-hidden font-sans ${caveat.variable}`}>
       <MobileRoadmapProvider>
         {/* ─── HOOK / INTRO HEADER ─── */}
-        <section className="relative w-full bg-white px-6 pt-16 pb-10 text-center border-b border-slate-100">
+        <section className="relative w-full bg-surface-raised px-6 pt-16 pb-10 text-center border-b border-slate-100">
           <div className="max-w-xs mx-auto text-center">
-            <h2 className="text-3xl font-semibold text-slate-900 tracking-tight leading-tight mb-2">
+            <h2 className="text-3xl font-semibold text-strong tracking-tight leading-tight mb-2">
               Where do I even start?
             </h2>
-            <p className="text-base text-slate-500 leading-relaxed font-normal">
+            <p className="text-base text-subtle leading-relaxed font-normal">
               If only someone could show me the right order.
             </p>
           </div>
@@ -358,7 +358,7 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #f4fafa 6%, #f4fafa 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 6%, var(--hcb-f4fafa) 94%, var(--surface-raised) 100%)",
           }}
         >
           {/* Centered Title & Subtitle */}
@@ -366,7 +366,7 @@ export default function MobileJourneyRoadmap() {
             <h3 className="text-3xl font-semibold text-primary tracking-tight leading-tight mb-2">
               Let&apos;s take it one step at a time.
             </h3>
-            <p className="text-base text-slate-500 leading-relaxed font-normal">
+            <p className="text-base text-subtle leading-relaxed font-normal">
               Rahvana will guide you through your journey.
             </p>
           </div>
@@ -376,13 +376,13 @@ export default function MobileJourneyRoadmap() {
             {/* Annotation on Left */}
             <div className="w-32 shrink-0 text-right pr-1">
               <p
-                className="text-lg leading-tight font-medium text-slate-500 rotate-2"
+                className="text-lg leading-tight font-medium text-subtle rotate-2"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 A clear path. No more guessing.
               </p>
               <svg
-                className="h-5 w-5 text-slate-400 mt-0.5 ml-auto rotate-[25deg]"
+                className="h-5 w-5 text-faint mt-0.5 ml-auto rotate-[25deg]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -399,8 +399,8 @@ export default function MobileJourneyRoadmap() {
             {/* Start Anchor Point ("01") in Center */}
             <div className="relative flex flex-col items-center shrink-0 mx-2 z-20">
               <MobileRoadmapAnchor id="01" color="teal" className="inline-block">
-                <div className="relative flex h-5 w-5 items-center justify-center rounded-full border border-[#5f9d98] bg-[#7fb8b4]">
-                  <div className="h-1.5 w-1.5 rounded-full bg-white" />
+                <div className="relative flex h-5 w-5 items-center justify-center rounded-full border border-[var(--hcl-5f9d98)] bg-[var(--hcb-7fb8b4)]">
+                  <div className="h-1.5 w-1.5 rounded-full bg-surface-raised" />
                 </div>
               </MobileRoadmapAnchor>
             </div>
@@ -413,14 +413,14 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 2: PETITION NODE (Anchor 02) ─── */}
-        <section className="relative w-full bg-white py-8 px-6 overflow-visible">
+        <section className="relative w-full bg-surface-raised py-8 px-6 overflow-visible">
           <div className="relative z-10 flex flex-col items-center">
             {/* Text top-left */}
             <div className="w-full text-left mb-4">
               <h3 className="text-2xl font-semibold text-primary tracking-tight leading-snug mb-1">
                 Everything starts<br />with the petition.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 This is where your journey <br /> begins.
               </p>
             </div>
@@ -443,7 +443,7 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #f4fafa 6%, #f4fafa 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 6%, var(--hcb-f4fafa) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10">
@@ -456,7 +456,7 @@ export default function MobileJourneyRoadmap() {
                 &ldquo;Wait... these forms <br />look complicated.&rdquo;
               </p>
               <p
-                className="text-sm text-slate-500 mt-1 font-normal"
+                className="text-sm text-subtle mt-1 font-normal"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 Long. Confusing. Full of questions I <br /> don&apos;t understand.
@@ -480,14 +480,14 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 4: RAHVANA SOLUTION (Anchor 04) ─── */}
-        <section className="relative w-full bg-white pt-6 pb-12 px-6">
+        <section className="relative w-full bg-surface-raised pt-6 pb-12 px-6">
           <div className="relative z-10 text-left">
             {/* Text on Top Left */}
             <div className="w-[60%] text-left mb-4">
               <h3 className="text-[1.6rem] font-semibold text-primary tracking-tight leading-snug mb-1">
                 Rahvana breaks <br />it down for you.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 One section at a time.<br /> Clear. Simple. Guided.
               </p>
             </div>
@@ -512,7 +512,7 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #f4fafa 6%, #f4fafa 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 6%, var(--hcb-f4fafa) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10">
@@ -525,7 +525,7 @@ export default function MobileJourneyRoadmap() {
                 &ldquo;... That wasn&apos;t so bad.&rdquo;
               </p>
               <p
-                className="text-sm text-slate-500 font-normal"
+                className="text-sm text-subtle font-normal"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 Petition submitted! One step down. <br />Many more to go.
@@ -540,13 +540,13 @@ export default function MobileJourneyRoadmap() {
 
               <div className="absolute left-[58%] top-2 pointer-events-none w-36">
                 <p
-                  className="text-lg leading-tight font-medium text-slate-500 rotate-3 text-left"
+                  className="text-lg leading-tight font-medium text-subtle rotate-3 text-left"
                   style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
                 >
                   Progress feels good.
                 </p>
                 <svg
-                  className="h-5 w-5 text-slate-400 mt-0.5 rotate-[65deg]"
+                  className="h-5 w-5 text-faint mt-0.5 rotate-[65deg]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
@@ -569,14 +569,14 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 6: DOCUMENTS NODE (Anchor 06) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 flex flex-col items-center">
             <div className="w-full flex justify-between items-start mb-6">
               <div className="w-[45%] text-left pr-1">
-                <h3 className="text-2xl font-semibold text-[#8a6200] tracking-tight leading-snug mb-1">
+                <h3 className="text-2xl font-semibold text-[var(--hcf-8a6200)] tracking-tight leading-snug mb-1">
                   What&apos;s next?
                 </h3>
-                <p className="text-sm text-slate-500 leading-relaxed font-normal">
+                <p className="text-sm text-subtle leading-relaxed font-normal">
                   The next important step is your documents.
                 </p>
               </div>
@@ -594,13 +594,13 @@ export default function MobileJourneyRoadmap() {
               {/* Side Annotation on Left below Documents Node */}
               <div className="absolute left-[-90%] top-30 pointer-events-none w-36">
                 <p
-                  className="text-lg leading-tight font-medium text-slate-500 -rotate-3 text-left"
+                  className="text-lg leading-tight font-medium text-subtle -rotate-3 text-left"
                   style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
                 >
                   Organized &amp; clear.
                 </p>
                 <svg
-                  className="h-5 w-5 text-slate-400 mt-0.5 rotate-[-75deg]"
+                  className="h-5 w-5 text-faint mt-0.5 rotate-[-75deg]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
@@ -621,20 +621,20 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #fffcf6 6%, #fffcf6 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fffcf6) 6%, var(--hcb-fffcf6) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10">
             <div className="flex justify-between items-start mb-6">
               <div className="w-[45%] text-left pr-1">
                 <p
-                  className="text-2xl leading-snug font-normal text-[#8a6200]"
+                  className="text-2xl leading-snug font-normal text-[var(--hcf-8a6200)]"
                   style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
                 >
                   &ldquo;... So many documents... what if I miss something important?&rdquo;
                 </p>
                 <p
-                  className="text-sm text-slate-500 mt-1 font-normal"
+                  className="text-sm text-subtle mt-1 font-normal"
                   style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
                 >
                   I don&apos;t want to get delayed later.
@@ -646,7 +646,7 @@ export default function MobileJourneyRoadmap() {
             </div>
 
             <MobileRoadmapAnchor id="07" color="amber" className="flex justify-center my-6 min-h-[260px]">
-              <div className="relative p-2.5 bg-white rounded-2xl border border-amber-200/80 shadow-md shadow-amber-900/5 max-w-full">
+              <div className="relative p-2.5 bg-surface-raised rounded-2xl border border-amber-200/80 shadow-md shadow-amber-900/5 max-w-full">
                 <AnimationCard
                   file="document_gathering_problem option 1 final.html"
                   title="Gathering documents is confusing"
@@ -659,14 +659,14 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 8: DOCUMENT VAULT (Anchor 08) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 text-left">
             <div className="w-full flex justify-between items-start mb-4">
               <div className="w-[55%] text-left pr-2">
-                <h3 className="text-2xl font-semibold text-[#8a6200] tracking-tight leading-snug mb-1">
+                <h3 className="text-2xl font-semibold text-[var(--hcf-8a6200)] tracking-tight leading-snug mb-1">
                   Rahvana tells you exactly what documents you need.
                 </h3>
-                <p className="text-sm text-slate-500 leading-relaxed font-normal">
+                <p className="text-sm text-subtle leading-relaxed font-normal">
                   Track required documents, upload files, and keep everything organized in one place.
                 </p>
               </div>
@@ -690,19 +690,19 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #fffcf6 6%, #fffcf6 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fffcf6) 6%, var(--hcb-fffcf6) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10">
             <div className="w-[60%] text-left mb-4">
               <p
-                className="text-[1.65rem] text-[#8a6200] font-normal mb-1"
+                className="text-[1.65rem] text-[var(--hcf-8a6200)] font-normal mb-1"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 &ldquo;Finally, I know I <br />have everything.&rdquo;
               </p>
               <p
-                className="text-sm text-slate-500 font-normal"
+                className="text-sm text-subtle font-normal"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 One less thing to worry about.
@@ -715,13 +715,13 @@ export default function MobileJourneyRoadmap() {
               </MobileRoadmapAnchor>
               <div className="absolute left-[5%] top-2 pointer-events-none w-36">
                 <p
-                  className="text-lg leading-tight font-medium text-slate-500 -rotate-3 text-left"
+                  className="text-lg leading-tight font-medium text-subtle -rotate-3 text-left"
                   style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
                 >
                   This feels relieving.
                 </p>
                 <svg
-                  className="h-5 w-5 text-slate-400 mt-0.5 rotate-[-75deg]"
+                  className="h-5 w-5 text-faint mt-0.5 rotate-[-75deg]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
@@ -744,13 +744,13 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 10: FINANCE NODE (Anchor 10) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 text-left">
             <div className="w-[60%] text-left mb-4">
-              <h3 className="text-[1.65rem] font-semibold text-[#4a2d8a] tracking-tight leading-snug mb-1">
+              <h3 className="text-[1.65rem] font-semibold text-[var(--hcf-4a2d8a)] tracking-tight leading-snug mb-1">
                 Next up, the <br /> financial part.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 Let&apos;s make sense of it.
               </p>
             </div>
@@ -772,19 +772,19 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #f5f1f9 6%, #f5f1f9 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f5f1f9) 6%, var(--hcb-f5f1f9) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10">
             <div className="w-[60%] text-left mb-6">
               <p
-                className="text-[1.65rem] leading-snug font-normal text-[#4a2d8a]"
+                className="text-[1.65rem] leading-snug font-normal text-[var(--hcf-4a2d8a)]"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 &ldquo;Do I qualify? <br />What if I don&apos;t <br /> make enough?&rdquo;
               </p>
               <p
-                className="text-sm text-slate-500 mt-1 font-normal"
+                className="text-sm text-subtle mt-1 font-normal"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 The rules are confusing and everyone <br />says something different.
@@ -792,7 +792,7 @@ export default function MobileJourneyRoadmap() {
             </div>
 
             <MobileRoadmapAnchor id="11" color="purple" className="flex justify-center my-6 min-h-[260px]">
-              <div className="relative p-2.5 bg-white rounded-2xl border border-purple-200/80 shadow-md shadow-purple-900/5 max-w-full">
+              <div className="relative p-2.5 bg-surface-raised rounded-2xl border border-purple-200/80 shadow-md shadow-purple-900/5 max-w-full">
                 <AnimationCard
                   file="rahvana_sponsorship_anxiety_v4 final.html"
                   title="Worrying about whether you financially qualify"
@@ -810,13 +810,13 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 12: SPONSORSHIP CALCULATOR (Anchor 12) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 text-left">
             <div className="w-[60%] text-left mb-4">
-              <h3 className="text-[1.65rem] font-semibold text-[#4a2d8a] tracking-tight leading-snug mb-1">
+              <h3 className="text-[1.65rem] font-semibold text-[var(--hcf-4a2d8a)] tracking-tight leading-snug mb-1">
                 Rahvana gives <br />you a clear <br /> answer.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 We&apos;ll calculate it for your <br /> exact situation so you always <br /> know where you stand.
               </p>
             </div>
@@ -841,15 +841,15 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #fef6f7 6%, #fef6f7 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fef6f7) 6%, var(--hcb-fef6f7) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10 text-left">
             <div className="w-[60%] text-left mb-4">
-              <h3 className="text-[1.65rem] font-semibold text-[#c0596a] tracking-tight leading-snug mb-1">
+              <h3 className="text-[1.65rem] font-semibold text-[var(--hcf-c0596a)] tracking-tight leading-snug mb-1">
                 Almost there.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 Now let&apos;s get you ready for the interview.
               </p>
             </div>
@@ -868,17 +868,17 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 14: INTERVIEW ANXIETY (Anchor 14) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 text-left">
             <div className="w-[60%] text-left mb-6">
               <p
-                className="text-[1.65rem] leading-snug font-normal text-[#c0596a]"
+                className="text-[1.65rem] leading-snug font-normal text-[var(--hcf-c0596a)]"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 &ldquo;The interview <br /> makes me nervous.&rdquo;
               </p>
               <p
-                className="text-sm text-slate-500 mt-1 font-normal"
+                className="text-sm text-subtle mt-1 font-normal"
                 style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
               >
                 What if they ask something I don&apos;t <br /> know? What if I forget everything?
@@ -905,15 +905,15 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-16 px-6"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #fef6f7 6%, #fef6f7 94%, #ffffff 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fef6f7) 6%, var(--hcb-fef6f7) 94%, var(--surface-raised) 100%)",
           }}
         >
           <div className="relative z-10 text-left">
             <div className="w-[60%] text-left mb-4">
-              <h3 className="text-2xl font-semibold text-[#c0596a] tracking-tight leading-snug mb-1">
+              <h3 className="text-2xl font-semibold text-[var(--hcf-c0596a)] tracking-tight leading-snug mb-1">
                 Rahvana helps <br /> you prepare with confidence.
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed font-normal">
+              <p className="text-sm text-subtle leading-relaxed font-normal">
                 Practice real questions, get  <br /> feedback, and walk in ready.
               </p>
             </div>
@@ -935,14 +935,14 @@ export default function MobileJourneyRoadmap() {
         </section>
 
         {/* ─── SECTION 16: VISA APPROVED (Anchor 16 — FINAL STOPPING NODE) ─── */}
-        <section className="relative w-full bg-white py-16 px-6">
+        <section className="relative w-full bg-surface-raised py-16 px-6">
           <div className="relative z-10 flex flex-col items-center text-center">
             <div className="w-full flex justify-between items-start mb-6">
               <div className="w-[45%] text-left pr-1">
                 <h3 className="text-4xl font-semibold text-green-800 tracking-tight leading-snug mb-1">
                   Visa Approved
                 </h3>
-                <p className="text-m text-slate-600 leading-relaxed font-normal">
+                <p className="text-m text-default leading-relaxed font-normal">
                   The final milestone in your journey. Your passport is stamped, and you are officially ready to begin your new life together.
                 </p>
               </div>
@@ -958,7 +958,7 @@ export default function MobileJourneyRoadmap() {
             </MobileRoadmapAnchor>
 
             <p
-              className="text-3xl text-[#15744f] font-medium mt-3"
+              className="text-3xl text-[var(--hcf-15744f)] font-medium mt-3"
               style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
             >
               Reunited at last!
@@ -970,20 +970,20 @@ export default function MobileJourneyRoadmap() {
         <section
           className="relative w-full py-20 px-6 text-center"
           style={{
-            background: "linear-gradient(to bottom, #ffffff 0%, #f7fcf9 6%, #f7fcf9 100%)",
+            background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f7fcf9) 6%, var(--hcb-f7fcf9) 100%)",
           }}
         >
           <div className="relative z-10 max-w-xs mx-auto text-left">
-            <h3 className="text-3xl font-semibold text-slate-800 tracking-tight leading-snug mb-3">
+            <h3 className="text-3xl font-semibold text-strong tracking-tight leading-snug mb-3">
               Navigate your spouse visa journey with clarity and confidence
             </h3>
-            <p className="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            <p className="text-base text-default leading-relaxed mb-6 font-normal">
               Whether you&apos;re completing your application, gathering documents, preparing for an interview, or moving to the next step, Rahvana helps you understand where you are, what to do and what comes next.
             </p>
 
             <Link
               href="/visa-category"
-              className="inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl bg-primary text-white font-bold text-base shadow-xs hover:bg-[#0a5c5f] transition-all active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl bg-primary text-white font-bold text-base shadow-xs hover:bg-[var(--hcb-0a5c5f)] transition-all active:scale-[0.98]"
             >
               <span>Start Your Journey</span>
               <Icons.ArrowRight className="w-5 h-5" />

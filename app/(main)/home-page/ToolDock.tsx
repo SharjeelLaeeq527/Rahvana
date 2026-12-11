@@ -48,7 +48,7 @@ const tools: Tool[] = [
     Icon: ShieldCheck,
     tint: "bg-violet-50",
     accent: "text-violet-600",
-    glow: "rgba(167,139,250,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-a78bfa) 35%, transparent)",
     scenario: {
       title: "Got a 221(g) and feeling lost?",
       body: "We turn that scary blue slip into a simple checklist of what to send, where, and when, so you can move forward today.",
@@ -64,7 +64,7 @@ const tools: Tool[] = [
     Icon: MessagesSquare,
     tint: "bg-rose-50",
     accent: "text-rose-600",
-    glow: "rgba(251,113,133,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-fb7185) 35%, transparent)",
     scenario: {
       title: "Interview in a few days?",
       body: "Practice with realistic questions, get instant feedback on your answers, and walk in calm and ready.",
@@ -80,7 +80,7 @@ const tools: Tool[] = [
     Icon: FileText,
     tint: "bg-sky-50",
     accent: "text-sky-600",
-    glow: "rgba(56,189,248,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-38bdf8) 35%, transparent)",
     scenario: {
       title: "Files too big to upload?",
       body: "Merge, shrink and rearrange your documents into the exact format the portal accepts. No tech skills needed.",
@@ -96,7 +96,7 @@ const tools: Tool[] = [
     Icon: Camera,
     tint: "bg-amber-50",
     accent: "text-amber-600",
-    glow: "rgba(251,191,36,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-fbbf24) 35%, transparent)",
     scenario: {
       title: "Need a passport photo tonight?",
       body: "Snap one with your phone. We auto-fix the background, size, and lighting so it passes on the first try.",
@@ -112,7 +112,7 @@ const tools: Tool[] = [
     Icon: FormInput,
     tint: "bg-emerald-50",
     accent: "text-emerald-600",
-    glow: "rgba(52,211,153,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-34d399) 35%, transparent)",
     scenario: {
       title: "Tired of typing the same info?",
       body: "Fill it once. We auto-fill every USCIS form for you and hand back a ready-to-upload PDF.",
@@ -128,7 +128,7 @@ const tools: Tool[] = [
     Icon: PenLine,
     tint: "bg-pink-50",
     accent: "text-pink-600",
-    glow: "rgba(244,114,182,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-f472b6) 35%, transparent)",
     scenario: {
       title: "Signature looks messy on scans?",
       body: "Take a photo of your handwritten signature, we give you a clean, background-free version ready to drop on any form.",
@@ -144,7 +144,7 @@ const tools: Tool[] = [
     Icon: Calculator,
     tint: "bg-emerald-50",
     accent: "text-emerald-700",
-    glow: "rgba(16,185,129,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-10b981) 35%, transparent)",
     scenario: {
       title: "Not sure if you earn enough?",
       body: "Tell us your income and household. We check it against the I-864 rules and say exactly where you stand.",
@@ -160,7 +160,7 @@ const tools: Tool[] = [
     Icon: Stethoscope,
     tint: "bg-rose-50",
     accent: "text-rose-700",
-    glow: "rgba(225,29,72,0.30)",
+    glow: "color-mix(in srgb, var(--hcf-e11d48) 30%, transparent)",
     scenario: {
       title: "Don't know which panel doctor to call?",
       body: "We book your panel physician medical exam and coordinate the schedule for you. You just show up.",
@@ -176,7 +176,7 @@ const tools: Tool[] = [
     Icon: Languages,
     tint: "bg-amber-50",
     accent: "text-amber-700",
-    glow: "rgba(217,119,6,0.30)",
+    glow: "color-mix(in srgb, var(--hcf-d97706) 30%, transparent)",
     scenario: {
       title: "Documents in the wrong language?",
       body: "Get certified, embassy-ready translations for your CNIC, birth certificate, and other civil documents.",
@@ -192,7 +192,7 @@ const tools: Tool[] = [
     Icon: Users,
     tint: "bg-sky-50",
     accent: "text-sky-700",
-    glow: "rgba(2,132,199,0.30)",
+    glow: "color-mix(in srgb, var(--hcf-0284c7) 30%, transparent)",
     scenario: {
       title: "Need someone who's seen your case before?",
       body: "Book a focused 30-minute video session with a specialist for clear, situation-specific guidance.",
@@ -208,7 +208,7 @@ const tools: Tool[] = [
     Icon: FileCheck2,
     tint: "bg-emerald-50",
     accent: "text-emerald-700",
-    glow: "rgba(5,150,105,0.30)",
+    glow: "color-mix(in srgb, var(--hcf-059669) 30%, transparent)",
     scenario: {
       title: "PCC process making your head spin?",
       body: "We handle the police character certificate filing in Sindh end-to-end on your behalf.",
@@ -224,7 +224,7 @@ const tools: Tool[] = [
     Icon: BookOpen,
     tint: "bg-teal-50",
     accent: "text-teal-700",
-    glow: "rgba(13,148,136,0.35)",
+    glow: "color-mix(in srgb, var(--hcf-0d9488) 35%, transparent)",
     scenario: {
       title: "Confused by NADRA, Union Council, or Embassy rules?",
       body: "Step-by-step official roadmaps for CNIC, FRC, Birth Certificates, Marriage Registration, Passports, and Police Clearance.",
@@ -300,7 +300,7 @@ export function ToolsDock() {
   }, []);
 
   return (
-    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-slate-50/50 px-6 pt-10 pb-10 md:pt-14 md:pb-16">
+    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-surface/50 px-6 pt-10 pb-10 md:pt-14 md:pb-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col justify-center">
         {/* Eyebrow + headline */}
         <div className="mx-auto mb-6 md:mb-8 max-w-2xl text-center shrink-0">
@@ -329,13 +329,13 @@ export function ToolsDock() {
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
               animate={{
-                background: `radial-gradient(circle, ${active.glow} 0%, rgba(255,255,255,0) 65%)`,
+                background: `radial-gradient(circle, ${active.glow} 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 65%)`,
               }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
 
             {/* Segmented View Switcher with Sliding Active Pill */}
-            <div className="relative z-20 mb-5 flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/80 p-1 backdrop-blur-xl shadow-md">
+            <div className="relative z-20 mb-5 flex items-center gap-1 rounded-full border border-black/[0.08] bg-surface-raised/80 p-1 backdrop-blur-xl shadow-md">
               <button
                 type="button"
                 onClick={() => setIconInFront(true)}
@@ -383,7 +383,7 @@ export function ToolsDock() {
                   <Link href={active.href} className="block group">
                     <div
                       className={`relative flex h-[240px] w-full flex-col justify-between overflow-hidden rounded-[28px] border border-black/[0.08] ${
-                        iconInFront ? active.tint : "bg-white"
+                        iconInFront ? active.tint : "bg-surface-raised"
                       } p-5 shadow-[0_22px_50px_-15px_rgba(0,0,0,0.18)] transition-transform duration-200 active:scale-[0.99]`}
                     >
                       {iconInFront ? (
@@ -423,7 +423,7 @@ export function ToolsDock() {
                               initial={{ scale: 0.85, rotate: -6 }}
                               animate={{ scale: 1, rotate: 0 }}
                               transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                              className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-[0_10px_25px_-8px_rgba(0,0,0,0.10)] border border-black/5 backdrop-blur-sm"
+                              className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-surface-raised/90 shadow-[0_10px_25px_-8px_rgba(0,0,0,0.10)] border border-black/5 backdrop-blur-sm"
                             >
                               <active.Icon
                                 className={`h-9 w-9 ${active.accent}`}
@@ -436,7 +436,7 @@ export function ToolsDock() {
                             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
                               {active.category === "guides" ? "Official Guide" : "Interactive Tool"}
                             </span>
-                            <div className="flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-transform group-active:scale-95">
+                            <div className="flex items-center gap-1.5 rounded-full bg-surface-raised/90 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-transform group-active:scale-95">
                               <span>{active.ctaText || "Open Tool"}</span>
                               <ArrowRight className={`h-3 w-3 ${active.accent}`} strokeWidth={2.5} />
                             </div>
@@ -494,7 +494,7 @@ export function ToolsDock() {
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
               animate={{
-                background: `radial-gradient(circle, ${active.glow} 0%, rgba(255,255,255,0) 65%)`,
+                background: `radial-gradient(circle, ${active.glow} 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 65%)`,
               }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
@@ -538,7 +538,7 @@ export function ToolsDock() {
                         />
                       </motion.div>
                       {/* Label strip at bottom */}
-                      <div className="border-t border-black/5 bg-white/70 px-3 py-2 backdrop-blur-sm">
+                      <div className="border-t border-black/5 bg-surface-raised/70 px-3 py-2 backdrop-blur-sm">
                         <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-zinc-500">
                           {active.tag}
                         </span>
@@ -548,7 +548,7 @@ export function ToolsDock() {
                       </div>
                       {/* Glassmorphic Hover Overlay */}
                       <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px] rounded-[24px]">
-                        <div className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-zinc-950 shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <div className="rounded-full bg-surface-raised/95 px-3 py-1.5 text-[11px] font-semibold text-zinc-950 shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                           <span>{active.ctaText || "Open Tool"}</span>
                           <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </div>
@@ -573,7 +573,7 @@ export function ToolsDock() {
                       />
                     </motion.div>
                     {/* Label strip at bottom */}
-                    <div className="border-t border-black/5 bg-white/70 px-3 py-2 backdrop-blur-sm">
+                    <div className="border-t border-black/5 bg-surface-raised/70 px-3 py-2 backdrop-blur-sm">
                       <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-zinc-500">
                         {active.tag}
                       </span>
@@ -605,7 +605,7 @@ export function ToolsDock() {
               >
                 {!iconInFront ? (
                   <Link href={active.href} className="block">
-                    <div className="group relative flex h-[240px] w-[250px] flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.22)]">
+                    <div className="group relative flex h-[240px] w-[250px] flex-col justify-between rounded-[24px] border border-black/[0.06] bg-surface-raised p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.22)]">
                       <div className="flex-1 flex flex-col justify-center">
                         <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-zinc-50 px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 font-medium">
                           <span
@@ -639,7 +639,7 @@ export function ToolsDock() {
                     </div>
                   </Link>
                 ) : (
-                  <div className="relative flex h-[240px] w-[250px] flex-col justify-center rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)]">
+                  <div className="relative flex h-[240px] w-[250px] flex-col justify-center rounded-[24px] border border-black/[0.06] bg-surface-raised p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)]">
                     <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-zinc-50 px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 font-medium">
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${active.accent.replace("text-", "bg-")}`}
@@ -724,13 +724,13 @@ function MobileDock({
         onClick={prev}
         aria-label="Previous tool"
         whileTap={{ scale: 0.85 }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-white active:bg-zinc-100 touch-manipulation"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-raised/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-surface-raised active:bg-zinc-100 touch-manipulation"
       >
         <ChevronLeft className="h-4 w-4" strokeWidth={2.2} />
       </motion.button>
 
       {/* Track Container with Glass Border */}
-      <div className="relative flex-1 overflow-hidden rounded-full border border-black/10 bg-white/60 p-1.5 backdrop-blur-xl shadow-inner">
+      <div className="relative flex-1 overflow-hidden rounded-full border border-black/10 bg-surface-raised/60 p-1.5 backdrop-blur-xl shadow-inner">
         <div
           ref={scrollRef}
           className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none snap-x select-none px-1"
@@ -775,7 +775,7 @@ function MobileDock({
         onClick={next}
         aria-label="Next tool"
         whileTap={{ scale: 0.85 }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-white active:bg-zinc-100 touch-manipulation"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-raised/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-surface-raised active:bg-zinc-100 touch-manipulation"
       >
         <ChevronRight className="h-4 w-4" strokeWidth={2.2} />
       </motion.button>
@@ -861,7 +861,7 @@ function CurvedDock({
       <button
         onClick={prev}
         aria-label="Previous"
-        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
+        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-surface-raised text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -878,7 +878,7 @@ function CurvedDock({
               cy - Math.sqrt(r * r - (cx - (width - 40)) * (cx - (width - 40)))
             }`}
             fill="none"
-            stroke="rgba(0,0,0,0.06)"
+            stroke="color-mix(in srgb, var(--text-strong) 6%, transparent)"
             strokeWidth={1}
           />
         </svg>
@@ -945,7 +945,7 @@ function CurvedDock({
       <button
         onClick={next}
         aria-label="Next"
-        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
+        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-surface-raised text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

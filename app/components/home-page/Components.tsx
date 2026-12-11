@@ -108,25 +108,25 @@ export function ProductFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-[24px] border-2 border-[#d0e4f7] bg-[#f4f7fb] text-[#1c2b3a] shadow-[0_28px_76px_rgba(22,33,38,0.16),0_8px_24px_rgba(44,58,62,0.12)] ${className}`}
+      className={`overflow-hidden rounded-[24px] border-2 border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f4f7fb)] text-[var(--hcf-1c2b3a)] shadow-[0_28px_76px_rgba(22,33,38,0.16),0_8px_24px_rgba(44,58,62,0.12)] ${className}`}
       style={style}
     >
-      <div className="flex h-[52px] items-center gap-3 border-b border-white/35 bg-white/45 px-5 pt-2 backdrop-blur-xl">
-        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.05em] text-[#6b8097]">
+      <div className="flex h-[52px] items-center gap-3 border-b border-white/35 bg-surface-raised/45 px-5 pt-2 backdrop-blur-xl">
+        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--hcf-6b8097)]">
           <LayoutDashboard size={14} strokeWidth={3} />
           Dashboard
           {view !== "Dashboard" && (
             <>
               <ChevronRight size={12} className="opacity-30" strokeWidth={3} />
-              <span className="text-[#3a4f63]">{view}</span>
+              <span className="text-[var(--hcf-3a4f63)]">{view}</span>
             </>
           )}
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <span className="rounded-full border border-[#d0e4f7] bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#3a4f63]">
+          <span className="rounded-full border border-[var(--hcl-d0e4f7)] bg-surface-raised px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[var(--hcf-3a4f63)]">
             IR-1
           </span>
-          <span className="hidden rounded-full border border-[#b5e0d0] bg-[#eaf7f2] px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#1a7a5e] sm:inline-flex">
+          <span className="hidden rounded-full border border-[var(--hcl-b5e0d0)] bg-[var(--hcb-eaf7f2)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[var(--hcf-1a7a5e)] sm:inline-flex">
             Saved
           </span>
         </div>
@@ -139,7 +139,7 @@ export function ProductFrame({
 export function StepStatusIcon({ status, index }: { status: string; index: number }) {
   if (status === "done") {
     return (
-      <div className="flex size-7 items-center justify-center rounded-full border-2 border-white/45 bg-white/20 text-[11px] font-bold text-white">
+      <div className="flex size-7 items-center justify-center rounded-full border-2 border-white/45 bg-surface-raised/20 text-[11px] font-bold text-white">
         <Check size={13} strokeWidth={3} />
       </div>
     );
@@ -154,7 +154,7 @@ export function StepStatusIcon({ status, index }: { status: string; index: numbe
   }
 
   return (
-    <div className="flex size-7 items-center justify-center rounded-full border-2 border-current bg-white text-[11px] font-bold">
+    <div className="flex size-7 items-center justify-center rounded-full border-2 border-current bg-surface-raised text-[11px] font-bold">
       {index + 1}
     </div>
   );
@@ -183,13 +183,13 @@ export function StepRow({
       className={`relative flex items-center gap-3 rounded-[13px] border-[1.5px] px-4 py-3 shadow-[0_10px_28px_rgba(22,33,38,0.11),0_2px_8px_rgba(44,58,62,0.08)] ${
         isDone
           ? chapter.number === 3
-            ? "border-[#31415F] bg-[linear-gradient(100deg,#051738_0%,#0a234f_58%,rgba(11,79,58,0.9)_76%,#073827_100%)] text-white"
+            ? "border-[var(--hcl-31415f)] bg-[linear-gradient(100deg,#051738_0%,#0a234f_58%,color-mix(in srgb, var(--hcb-0b4f3a) 90%, transparent)_76%,#073827_100%)] text-white"
             : chapter.number === 2
-              ? "border-[#8B4388] bg-[linear-gradient(100deg,#520a50_0%,#2f062e_58%,rgba(11,79,58,0.88)_76%,#0b4f3a_100%)] text-white"
-              : "border-[#B9BBE2] bg-[linear-gradient(100deg,#8284bf_0%,#4e518c_58%,rgba(11,79,58,0.88)_76%,#0b4f3a_100%)] text-white"
+              ? "border-[var(--hcl-8b4388)] bg-[linear-gradient(100deg,#520a50_0%,#2f062e_58%,color-mix(in srgb, var(--hcb-0b4f3a) 88%, transparent)_76%,#0b4f3a_100%)] text-white"
+              : "border-[var(--hcl-b9bbe2)] bg-[linear-gradient(100deg,#8284bf_0%,#4e518c_58%,color-mix(in srgb, var(--hcb-0b4f3a) 88%, transparent)_76%,#0b4f3a_100%)] text-white"
           : isLocked
             ? "border-neutral-200 bg-neutral-50 text-neutral-400 opacity-80"
-            : `bg-white/95 ${chapter.border} ${chapter.text}`
+            : `bg-surface-raised/95 ${chapter.border} ${chapter.text}`
       } ${isCurrent && !isDone && !isLocked ? "before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full" : ""}`}
       style={
         isCurrent && !isDone && !isLocked
@@ -223,7 +223,7 @@ export function StepRow({
         <div className="truncate text-[14px] font-bold leading-[1.3]">{name}</div>
         <div
           className={`mt-0.5 truncate text-[11.5px] font-semibold ${
-            isDone ? "text-white/90" : isLocked ? "opacity-60" : "text-[#2C3A3E]"
+            isDone ? "text-white/90" : isLocked ? "opacity-60" : "text-[var(--hcf-2c3a3e)]"
           }`}
         >
           {isLocked ? "Upgrade to unlock" : description}
@@ -234,7 +234,7 @@ export function StepRow({
           Upgrade
         </span>
       ) : (
-        <ChevronRight className="shrink-0 text-[#b3a6b3] opacity-35" size={14} strokeWidth={3} />
+        <ChevronRight className="shrink-0 text-[var(--hcf-b3a6b3)] opacity-35" size={14} strokeWidth={3} />
       )}
     </motion.div>
   );
@@ -361,17 +361,17 @@ export function RealDashboardScene({
         style={
           compact
             ? {
-                background: "rgba(255,255,255,0.22)",
+                background: "color-mix(in srgb, var(--surface-raised) 22%, transparent)",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
-                border: "1px solid rgba(255,255,255,0.55)",
+                border: "1px solid color-mix(in srgb, var(--surface-raised) 55%, transparent)",
                 borderRadius: 28,
                 boxShadow: "0 30px 90px rgba(15,23,42,0.30), inset 0 1px 0 rgba(255,255,255,0.38)",
               }
             : undefined
         }
       >
-        <div className="relative h-full min-h-[470px] overflow-hidden bg-white/10">
+        <div className="relative h-full min-h-[470px] overflow-hidden bg-surface-raised/10">
           <motion.div
             className="relative h-full min-h-[470px] overflow-hidden"
             animate={
@@ -433,7 +433,7 @@ export function RealDashboardScene({
               {view === "step" && (
                 <motion.div
                   key="step"
-                  className="absolute inset-0 overflow-hidden bg-white"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{
                     opacity: 1,
@@ -452,7 +452,7 @@ export function RealDashboardScene({
               {view === "autoform" && (
                 <motion.div
                   key="autoform"
-                  className="absolute inset-0 overflow-hidden bg-white"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised"
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.01 }}
@@ -464,7 +464,7 @@ export function RealDashboardScene({
               {view === "pdf" && (
                 <motion.div
                   key="pdf"
-                  className="absolute inset-0 overflow-hidden bg-white p-5"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised p-5"
                   initial={{ opacity: 0, scale: 0.985, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -525,7 +525,7 @@ export function RealDashboardScene({
               {isClicking && (
                 <motion.span
                   key={`hero-cursor-click-${phase}`}
-                  className="absolute left-[-8px] top-[-9px] size-7 rounded-full border-2 border-[#0d7377]/70 bg-[#0d7377]/10"
+                  className="absolute left-[-8px] top-[-9px] size-7 rounded-full border-2 border-[var(--hcl-0d7377)]/70 bg-[var(--hcb-0d7377)]/10"
                   initial={{ opacity: 0.82, scale: 0.45 }}
                   animate={{ opacity: 0, scale: 1.45 }}
                   exit={{ opacity: 0 }}
@@ -555,7 +555,7 @@ export function HeroDashboardPanel({
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="space-y-4">
-        <section className="relative overflow-hidden rounded-[22px] border-2 border-[#31415F] bg-[#051738] p-5 text-white shadow-[0_24px_70px_rgba(5,23,56,0.30),0_8px_28px_rgba(13,115,119,0.16)] outline outline-1 outline-white/20">
+        <section className="relative overflow-hidden rounded-[22px] border-2 border-[var(--hcl-31415f)] bg-[var(--hcb-051738)] p-5 text-white shadow-[0_24px_70px_rgba(5,23,56,0.30),0_8px_28px_rgba(13,115,119,0.16)] outline outline-1 outline-white/20">
           <div className="absolute -right-[50px] -top-[50px] size-[180px] rounded-full bg-[#8284BF24]" />
           <div className="relative z-10">
             <div className="mb-2 text-[10.5px] font-black uppercase tracking-[0.12em] text-white/60">
@@ -565,7 +565,7 @@ export function HeroDashboardPanel({
             <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-white/75">
               {nextStepBody}
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.08em] text-[#051738]">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface-raised px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.08em] text-[var(--hcf-051738)]">
               Continue step
               <ArrowRight size={14} />
             </div>
@@ -576,10 +576,10 @@ export function HeroDashboardPanel({
           {chapters.map((chapter, index) => (
             <motion.div
               key={chapter.name}
-              className={`relative rounded-[18px] border-2 bg-white p-4 text-left ${
+              className={`relative rounded-[18px] border-2 bg-surface-raised p-4 text-left ${
                 index === 0
                   ? `${chapter.border} shadow-[0_16px_42px_rgba(22,33,38,0.15)]`
-                  : "border-[#d0e4f7]"
+                  : "border-[var(--hcl-d0e4f7)]"
               }`}
               animate={
                 index === 0 && chapterTargeted ? { y: -4, scale: 1.018 } : { y: 0, scale: 1 }
@@ -588,7 +588,7 @@ export function HeroDashboardPanel({
             >
               {index === 0 && chapterTargeted && (
                 <motion.span
-                  className="absolute inset-[-5px] rounded-[22px] border border-[#0d7377]/35"
+                  className="absolute inset-[-5px] rounded-[22px] border border-[var(--hcl-0d7377)]/35"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: [0, 0.72, 0] }}
                   transition={{ duration: 0.9, repeat: 1 }}
@@ -599,10 +599,10 @@ export function HeroDashboardPanel({
               >
                 Chapter {chapter.number}
               </div>
-              <p className="text-[13.5px] font-black leading-tight text-[#162126]">
+              <p className="text-[13.5px] font-black leading-tight text-[var(--hcf-162126)]">
                 {chapter.name}
               </p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -617,31 +617,31 @@ export function HeroDashboardPanel({
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-white/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
+        <div className="rounded-[22px] border-2 border-[var(--hcl-d9e2e1)] bg-surface-raised/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
           <div className="flex items-center justify-between">
-            <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[#0c1b33]">
+            <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[var(--hcf-0c1b33)]">
               Case Details
             </h3>
-            <ChevronDown size={14} className="text-[#6b8097]" />
+            <ChevronDown size={14} className="text-[var(--hcf-6b8097)]" />
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {caseFields.map(([label, value]) => (
-              <div key={label} className="rounded-xl border border-[#d0e4f7] bg-[#f4f7fb] p-3">
-                <div className="text-[10.5px] font-black uppercase tracking-[0.1em] text-[#6b8097]">
+              <div key={label} className="rounded-xl border border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f4f7fb)] p-3">
+                <div className="text-[10.5px] font-black uppercase tracking-[0.1em] text-[var(--hcf-6b8097)]">
                   {label}
                 </div>
-                <div className="mt-1 text-[12.5px] font-bold text-[#162126]">{value}</div>
+                <div className="mt-1 text-[12.5px] font-bold text-[var(--hcf-162126)]">{value}</div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-white/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
+        <div className="rounded-[22px] border-2 border-[var(--hcl-d9e2e1)] bg-surface-raised/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
           <div className="flex items-center justify-between">
-            <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[#0c1b33]">
+            <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[var(--hcf-0c1b33)]">
               Milestones
             </h3>
-            <span className="text-[11px] font-black text-[#0d7377]">
+            <span className="text-[11px] font-black text-[var(--hcf-0d7377)]">
               {completedI130 ? "4 / 10" : "3 / 10"}
             </span>
           </div>
@@ -653,20 +653,20 @@ export function HeroDashboardPanel({
                   key={label}
                   className={`flex items-center gap-3 rounded-xl border-b px-2 py-2 shadow-[0_8px_22px_rgba(22,33,38,0.08)] ${
                     isDone
-                      ? "border-l-4 border-[#0D7377]/45 bg-[#e8f5ef]"
-                      : "border-l-4 border-[#D9E2E1] bg-white/95"
+                      ? "border-l-4 border-[var(--hcl-0d7377)]/45 bg-[var(--hcb-e8f5ef)]"
+                      : "border-l-4 border-[var(--hcl-d9e2e1)] bg-surface-raised/95"
                   }`}
                 >
                   <div
                     className={`flex size-5 items-center justify-center rounded-full border-2 text-[10px] font-bold ${
                       isDone
-                        ? "border-[#15744f] bg-[#15744f] text-white"
-                        : "border-[#d0e4f7] bg-[#f4f7fb] text-[#6b8097]"
+                        ? "border-[var(--hcl-15744f)] bg-[var(--hcb-15744f)] text-white"
+                        : "border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f4f7fb)] text-[var(--hcf-6b8097)]"
                     }`}
                   >
                     {isDone ? <Check size={11} strokeWidth={3} /> : index + 1}
                   </div>
-                  <span className="text-[12.5px] font-bold text-[#2C3A3E]">{label}</span>
+                  <span className="text-[12.5px] font-bold text-[var(--hcf-2c3a3e)]">{label}</span>
                 </div>
               );
             })}
@@ -714,29 +714,29 @@ export function HeroChapterOnePanel({
       className="pointer-events-none mx-auto h-full max-w-[680px] overflow-y-auto pt-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
     >
       <motion.div
-        className="ir1-card-primary mb-4 rounded-3xl border-[#B9BBE2] py-[32px] px-[24px]"
+        className="ir1-card-primary mb-4 rounded-3xl border-[var(--hcl-b9bbe2)] py-[32px] px-[24px]"
         initial={false}
       >
         <div className="mb-3 flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#B9BBE2] bg-[#F0F1FB] px-[13px] py-[4px] text-[11px] font-bold uppercase tracking-[0.07em] text-[#4E518C]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hcl-b9bbe2)] bg-[var(--hcb-f0f1fb)] px-[13px] py-[4px] text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--hcf-4e518c)]">
             In Progress
           </div>
         </div>
-        <h1 className="mb-1 text-[clamp(23px,3vw,30px)] font-black tracking-tight text-[#162126]">
+        <h1 className="mb-1 text-[clamp(23px,3vw,30px)] font-black tracking-tight text-[var(--hcf-162126)]">
           USCIS Petition Filing
         </h1>
-        <p className="mb-4 text-[14.5px] leading-[1.7] text-[#2C3A3E]">
+        <p className="mb-4 text-[14.5px] leading-[1.7] text-[var(--hcf-2c3a3e)]">
           File Form I-130 with USCIS to begin the IR-1 spouse visa process for your Pakistani
           spouse.
         </p>
         <div className="flex items-center gap-2.5">
-          <div className="h-[7px] flex-1 overflow-hidden rounded-[13px] bg-[#F0F1FB]">
+          <div className="h-[7px] flex-1 overflow-hidden rounded-[13px] bg-[var(--hcb-f0f1fb)]">
             <div
-              className="h-full rounded-[13px] bg-[#8284BF] shadow-[0_2.5px_12px_rgba(36,42,66,0.18)]"
+              className="h-full rounded-[13px] bg-[var(--hcb-8284bf)] shadow-[0_2.5px_12px_rgba(36,42,66,0.18)]"
               style={{ width: "41%" }}
             />
           </div>
-          <div className="text-[12px] font-bold text-[#4E518C]">41%</div>
+          <div className="text-[12px] font-bold text-[var(--hcf-4e518c)]">41%</div>
         </div>
       </motion.div>
 
@@ -811,7 +811,7 @@ export function HeroI130StepPanel({
   return (
     <div
       ref={scrollContainerRef}
-      className="pointer-events-none h-full overflow-y-auto bg-white [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      className="pointer-events-none h-full overflow-y-auto bg-surface-raised [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
     >
       <motion.div
         className="w-full animate-in fade-in slide-in-from-bottom-6 duration-1000"
@@ -819,36 +819,36 @@ export function HeroI130StepPanel({
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="mx-auto flex w-full max-w-[760px] flex-col px-[24px] pb-[80px] pt-8">
-          <h1 className="text-[clamp(26px,4vw,34px)] font-black leading-[1.2] text-[#0f1f38]">
+          <h1 className="text-[clamp(26px,4vw,34px)] font-black leading-[1.2] text-[var(--hcf-0f1f38)]">
             Fill Form I-130
           </h1>
-          <p className="mb-[28px] max-w-[620px] text-[15px] leading-[1.65] text-[#3a4f63]">
+          <p className="mb-[28px] max-w-[620px] text-[15px] leading-[1.65] text-[var(--hcf-3a4f63)]">
             Use Rahvana&apos;s guided Autoform Filler to complete the I-130 x for Alien Relative, with structured step-by-step support, clear prompts, and a built-in review flow.
           </p>
 
           <div className="mb-[22px] flex flex-wrap gap-[8px]">
-            <span className="rounded-full border border-[#d0e4f7] bg-[#e8f1fb] px-[12px] py-[5px] text-[11px] font-semibold uppercase tracking-[0.06em] text-primary/80">
+            <span className="rounded-full border border-[var(--hcl-d0e4f7)] bg-[var(--hcb-e8f1fb)] px-[12px] py-[5px] text-[11px] font-semibold uppercase tracking-[0.06em] text-primary/80">
               Petitioner
             </span>
-            <span className="rounded-full border border-[#c9bef2] bg-[#f3f0fb] px-[12px] py-[5px] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4a2d8a]">
+            <span className="rounded-full border border-[var(--hcl-c9bef2)] bg-[var(--hcb-f3f0fb)] px-[12px] py-[5px] text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--hcf-4a2d8a)]">
               Rahvana Tool
             </span>
           </div>
 
-          <div className="relative mb-[20px] overflow-hidden rounded-[16px] border border-[#c0596a] bg-[#28151c]">
+          <div className="relative mb-[20px] overflow-hidden rounded-[16px] border border-[var(--hcl-c0596a)] bg-[var(--hcb-28151c)]">
             <div
               className="absolute left-0 right-0 top-0 h-[2px] opacity-70"
               style={{
-                background: "linear-gradient(90deg, #c0596a 0%, #28151c 100%)",
+                background: "linear-gradient(90deg, var(--hcb-c0596a) 0%, var(--hcb-28151c) 100%)",
               }}
             />
             <div className="p-[36px_36px_32px]">
               <div className="mb-[26px] flex items-start gap-[16px]">
-                <div className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px] border border-[#c0596a] bg-[#c0596a]">
+                <div className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--hcl-c0596a)] bg-[var(--hcb-c0596a)]">
                   <FileText size={22} className="text-white" strokeWidth={1.6} />
                 </div>
                 <div className="flex-1">
-                  <div className="mb-[5px] text-[10px] font-bold uppercase tracking-widest text-[#c0596a]">
+                  <div className="mb-[5px] text-[10px] font-bold uppercase tracking-widest text-[var(--hcf-c0596a)]">
                     {tool.launch_module.eyebrow}
                   </div>
                   <h2 className="text-[clamp(20px,3vw,24px)] leading-[1.25] text-white">
@@ -856,14 +856,14 @@ export function HeroI130StepPanel({
                   </h2>
                 </div>
               </div>
-              <div className="mb-[22px] h-px bg-[#c0596a]/30" />
+              <div className="mb-[22px] h-px bg-[var(--hcb-c0596a)]/30" />
               <div className="mb-[26px] grid grid-cols-1 gap-[10px] sm:grid-cols-2">
                 {tool.launch_module.features.map((feat) => (
                   <div
                     key={feat}
-                    className="flex items-start gap-[10px] rounded-[10px] border border-[#c0596a]/30 bg-[#3a232a] p-[12px_14px]"
+                    className="flex items-start gap-[10px] rounded-[10px] border border-[var(--hcl-c0596a)]/30 bg-[var(--hcb-3a232a)] p-[12px_14px]"
                   >
-                    <div className="mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#c0596a]" />
+                    <div className="mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--hcb-c0596a)]" />
                     <div className="text-[13px] leading-[1.4] text-[#fbeaec]">{feat}</div>
                   </div>
                 ))}
@@ -871,7 +871,7 @@ export function HeroI130StepPanel({
               <div className="flex flex-col gap-[11px]">
                 <motion.button
                   ref={buttonRef}
-                  className="group inline-flex w-full cursor-pointer items-center justify-center gap-[10px] rounded-[12px] bg-[#c0596a] p-[16px_28px] font-sans text-[15px] font-semibold tracking-[0.01em] text-white shadow-[0_4px_20px_rgba(192,89,106,0.25)] transition-all duration-200 hover:bg-[#a13e4e]"
+                  className="group inline-flex w-full cursor-pointer items-center justify-center gap-[10px] rounded-[12px] bg-[var(--hcb-c0596a)] p-[16px_28px] font-sans text-[15px] font-semibold tracking-[0.01em] text-white shadow-[0_4px_20px_rgba(192,89,106,0.25)] transition-all duration-200 hover:bg-[var(--hcb-a13e4e)]"
                   animate={
                     isClicking
                       ? {
@@ -961,12 +961,12 @@ export function HeroAutoformPanel({
   }, [playPhase]);
 
   return (
-    <div className="h-full w-full overflow-hidden bg-[#f7fbfb]">
+    <div className="h-full w-full overflow-hidden bg-[var(--hcb-f7fbfb)]">
       <div
         className="backdrop-blur-xl border-b z-30"
         style={{
-          backgroundColor: "rgba(255,255,255,0.85)",
-          borderColor: "rgba(13, 115, 119, 0.08)",
+          backgroundColor: "color-mix(in srgb, var(--surface-raised) 85%, transparent)",
+          borderColor: "color-mix(in srgb, var(--hcf-0d7377) 8%, transparent)",
         }}
       >
         <div className="px-4 md:px-6 py-4">
@@ -974,14 +974,14 @@ export function HeroAutoformPanel({
             <div
               className="hidden md:flex items-center justify-center w-10 h-10 rounded-xl shrink-0"
               style={{
-                background: "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)",
+                background: "linear-gradient(135deg, var(--hcb-0d7377) 0%, var(--hcb-14a0a6) 100%)",
               }}
             >
               <BookOpen className="w-5 h-5 text-white" />
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-base md:text-lg font-bold text-gray-900 truncate">Form I-130</h1>
-              <p className="text-xs md:text-sm text-gray-500 truncate">
+              <h1 className="text-base md:text-lg font-bold text-strong truncate">Form I-130</h1>
+              <p className="text-xs md:text-sm text-subtle truncate">
                 Petition for Alien Relative
               </p>
             </div>
@@ -1021,7 +1021,7 @@ export function HeroAutoformPanel({
             <motion.button
               className="px-6 py-2.5 rounded-xl text-white font-medium shadow-[0_4px_14px_rgba(13,115,119,0.25)] flex items-center gap-2"
               style={{
-                background: "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)",
+                background: "linear-gradient(135deg, var(--hcb-0d7377) 0%, var(--hcb-14a0a6) 100%)",
               }}
               animate={
                 fillStage >= 4
@@ -1046,18 +1046,18 @@ export function HeroPdfPreviewPanel() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    <div className="h-full overflow-hidden bg-[#eef2f7] p-5">
+    <div className="h-full overflow-hidden bg-[var(--hcb-eef2f7)] p-5">
       <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-600">
+        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-default">
           <FileCheck2 size={16} strokeWidth={2.5} />
           Form I-130 PDF Preview
         </div>
-        <span className="rounded-full border border-[#b5e0d0] bg-[#eaf7f2] px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#15744f]">
+        <span className="rounded-full border border-[var(--hcl-b5e0d0)] bg-[var(--hcb-eaf7f2)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[var(--hcf-15744f)]">
           Filled
         </span>
       </div>
-      <div className="relative h-[470px] overflow-hidden rounded-xl border border-gray-300 bg-[#d9e0ea] shadow-inner">
-        <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-gray-300 bg-white/95 px-4 text-[11px] font-bold text-gray-600 shadow-sm">
+      <div className="relative h-[470px] overflow-hidden rounded-xl border border-line-strong bg-[var(--hcb-d9e0ea)] shadow-inner">
+        <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-line-strong bg-surface-raised/95 px-4 text-[11px] font-bold text-default shadow-sm">
           <span>I-130-auto-filled.pdf</span>
           <span>Page 1 of 12</span>
         </div>
@@ -1079,7 +1079,7 @@ export function HeroPdfPreviewPanel() {
           }}
         >
           <div
-            className="relative overflow-hidden border border-[#c8d1dc] bg-white shadow-[0_18px_46px_rgba(15,23,42,0.20)]"
+            className="relative overflow-hidden border border-[var(--hcl-c8d1dc)] bg-surface-raised shadow-[0_18px_46px_rgba(15,23,42,0.20)]"
             style={{
               width: heroI130PreviewDisplay.width,
               minHeight: heroI130PreviewDisplay.height,
@@ -1095,7 +1095,7 @@ export function HeroPdfPreviewPanel() {
               onLoad={() => setIsLoaded(true)}
             />
             {!isLoaded && (
-              <div className="absolute inset-0 animate-pulse bg-[linear-gradient(180deg,rgba(255,255,255,0.72),rgba(233,238,245,0.9))]" />
+              <div className="absolute inset-0 animate-pulse bg-[linear-gradient(180deg,color-mix(in srgb, var(--surface-raised) 72%, transparent),color-mix(in srgb, var(--hcb-e9eef5) 90%, transparent))]" />
             )}
           </div>
         </motion.div>
@@ -1112,8 +1112,8 @@ export const twoWaysPaths = [
     teaser: "Ideal for first-time applicants wanting a structured, guided roadmap.",
     bestFor: "Beginners who want an end-to-end plan to navigate the visa process without stress.",
     bestForColor: "text-teal-700 bg-teal-50 border-teal-100/60",
-    themeColor: "#0d7377",
-    hoverBg: "#f4fbfa",
+    themeColor: "var(--hcf-0d7377)",
+    hoverBg: "var(--hcb-f4fbfa)",
     bulletColor: "text-teal-600",
     bullets: [
       "Move step-by-step through the IR-1 process with clear, trackable chapters.",
@@ -1133,8 +1133,8 @@ export const twoWaysPaths = [
     teaser: "For experienced users wanting immediate help with a specific task.",
     bestFor: "Applicants who already know the IR-1 process well and need targeted help.",
     bestForColor: "text-indigo-700 bg-indigo-50/40 border-indigo-100/60",
-    themeColor: "#1e293b",
-    hoverBg: "#f8fafc",
+    themeColor: "var(--text-strong)",
+    hoverBg: "var(--surface)",
     bulletColor: "text-indigo-600",
     bullets: [
       "Launch directly I-130 Autoform, sponsorship fee calculator, and other tools.",
@@ -1214,26 +1214,26 @@ export function TwoWaysSection() {
           <div className="relative z-10 w-full mx-auto flex flex-col items-center justify-start max-w-[1360px]">
             {/* Header Block */}
             <div className="text-center max-w-2xl mb-6">
-              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#0d7377] mb-1">
+              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[var(--hcf-0d7377)] mb-1">
                 Two Ways to Move Forward
               </p>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-[#162126] tracking-tight leading-tight mb-2">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--hcf-162126)] tracking-tight leading-tight mb-2">
                 How should I use Rahvana?
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xl mx-auto font-medium">
+              <p className="text-xs sm:text-sm text-subtle leading-relaxed max-w-xl mx-auto font-medium">
                 Select the support style that matches your visa experience. Follow our step-by-step
                 roadmap or access advanced tools directly.
               </p>
             </div>
 
             {/* Arrow Split Layout */}
-            <div className="w-full bg-white/70 backdrop-blur-md border border-slate-200/60 rounded-3xl p-6 sm:px-55 sm:py-6 lg:px-5 shadow-xl shadow-slate-100/40 flex flex-col items-center justify-center relative">
+            <div className="w-full bg-surface-raised/70 backdrop-blur-md border border-line/60 rounded-3xl p-6 sm:px-55 sm:py-6 lg:px-5 shadow-xl shadow-slate-100/40 flex flex-col items-center justify-center relative">
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-6 lg:gap-8 items-center lg:items-stretch w-full max-w-7xl">
                 {/* Left Side Option: Follow Roadmap */}
                 <motion.div
                   className={`flex flex-col items-center text-center lg:items-end lg:text-right transition-all duration-300 p-2 sm:p-4 rounded-2xl border ${
                     hoveredSide === "left"
-                      ? "border-[#0d7377] bg-gradient-to-br from-[#0d7377] to-[#14a0a6] shadow-lg shadow-teal-500/20 text-white"
+                      ? "border-[var(--hcl-0d7377)] bg-gradient-to-br from-[var(--hcb-0d7377)] to-[var(--hcb-14a0a6)] shadow-lg shadow-teal-500/20 text-white"
                       : "border-teal-500/30 bg-teal-50/20 shadow-md shadow-teal-500/5"
                   }`}
                   onMouseEnter={() => handleSetHoveredSide("left")}
@@ -1249,22 +1249,22 @@ export function TwoWaysSection() {
                   <span
                     className={`text-[9px] font-extrabold uppercase tracking-widest mb-1.5 px-2 py-0.5 rounded-full border transition-all duration-300 ${
                       hoveredSide === "left"
-                        ? "text-white bg-white/20 border-white/25"
-                        : "text-[#0d7377] bg-teal-50 border-teal-100"
+                        ? "text-white bg-surface-raised/20 border-white/25"
+                        : "text-[var(--hcf-0d7377)] bg-teal-50 border-teal-100"
                     }`}
                   >
                     Beginners
                   </span>
                   <h3
                     className={`text-lg sm:text-xl font-black leading-snug mb-2 transition-all duration-300 ${
-                      hoveredSide === "left" ? "text-white" : "text-slate-900"
+                      hoveredSide === "left" ? "text-white" : "text-strong"
                     }`}
                   >
                     Follow IR-1 Roadmap
                   </h3>
                   <p
                     className={`text-xs leading-relaxed mb-4 max-w-[280px] transition-all duration-300 ${
-                      hoveredSide === "left" ? "text-teal-50/90" : "text-slate-500"
+                      hoveredSide === "left" ? "text-teal-50/90" : "text-subtle"
                     }`}
                   >
                     Ideal for beginners seeking structured, step-by-step guidance and progress
@@ -1274,7 +1274,7 @@ export function TwoWaysSection() {
                     href={ir1journeyHref}
                     className={`inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold transition-all duration-200 no-underline mb-5 ${
                       hoveredSide === "left"
-                        ? "bg-white text-[#0d7377] hover:bg-teal-50 shadow-lg shadow-black/10"
+                        ? "bg-surface-raised text-[var(--hcf-0d7377)] hover:bg-teal-50 shadow-lg shadow-black/10"
                         : "bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/10 hover:shadow-lg hover:shadow-teal-600/20"
                     }`}
                   >
@@ -1328,8 +1328,8 @@ export function TwoWaysSection() {
                       >
                         <defs>
                           <linearGradient id="tealArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#0d7377" />
-                            <stop offset="100%" stopColor="#14a0a6" />
+                            <stop offset="0%" stopColor="var(--hcf-0d7377)" />
+                            <stop offset="100%" stopColor="var(--hcf-14a0a6)" />
                           </linearGradient>
                         </defs>
                         <path
@@ -1347,12 +1347,12 @@ export function TwoWaysSection() {
                           className={`transition-colors duration-300 ${
                             hoveredSide === "left"
                               ? "text-white animate-spin-slow"
-                              : "text-[#0d7377]"
+                              : "text-[var(--hcf-0d7377)]"
                           }`}
                         />
                         <span
                           className={`text-[12px] font-black tracking-widest transition-colors duration-300 ${
-                            hoveredSide === "left" ? "text-white" : "text-[#0d7377]"
+                            hoveredSide === "left" ? "text-white" : "text-[var(--hcf-0d7377)]"
                           }`}
                         >
                           ROADMAP
@@ -1383,8 +1383,8 @@ export function TwoWaysSection() {
                       >
                         <defs>
                           <linearGradient id="orangeArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#b5451b" />
-                            <stop offset="100%" stopColor="#d96b43" />
+                            <stop offset="0%" stopColor="var(--hcf-b5451b)" />
+                            <stop offset="100%" stopColor="var(--hcf-d96b43)" />
                           </linearGradient>
                         </defs>
                         <path
@@ -1399,7 +1399,7 @@ export function TwoWaysSection() {
                       <div className="absolute inset-0 flex items-center justify-center pl-3 pr-7 gap-2">
                         <span
                           className={`text-[12px] font-black tracking-widest transition-colors duration-300 ${
-                            hoveredSide === "right" ? "text-white" : "text-[#b5451b]"
+                            hoveredSide === "right" ? "text-white" : "text-[var(--hcf-b5451b)]"
                           }`}
                         >
                           TOOLS
@@ -1407,7 +1407,7 @@ export function TwoWaysSection() {
                         <PenTool
                           size={16}
                           className={`transition-colors duration-300 ${
-                            hoveredSide === "right" ? "text-white" : "text-[#b5451b]"
+                            hoveredSide === "right" ? "text-white" : "text-[var(--hcf-b5451b)]"
                           }`}
                         />
                       </div>
@@ -1416,21 +1416,21 @@ export function TwoWaysSection() {
 
                   {/* Symmetrical OR Center Badge */}
                   <div
-                    className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-white border-2 shadow-md transition-all duration-300 pointer-events-none select-none ${
+                    className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-surface-raised border-2 shadow-md transition-all duration-300 pointer-events-none select-none ${
                       hoveredSide === "left"
-                        ? "border-[#0d7377] scale-110 shadow-teal-500/10"
+                        ? "border-[var(--hcl-0d7377)] scale-110 shadow-teal-500/10"
                         : hoveredSide === "right"
-                          ? "border-[#b5451b] scale-110 shadow-orange-500/10"
-                          : "border-slate-200"
+                          ? "border-[var(--hcl-b5451b)] scale-110 shadow-orange-500/10"
+                          : "border-line"
                     }`}
                   >
                     <span
                       className={`text-[11px] font-extrabold tracking-wider transition-colors duration-300 ${
                         hoveredSide === "left"
-                          ? "text-[#0d7377]"
+                          ? "text-[var(--hcf-0d7377)]"
                           : hoveredSide === "right"
-                            ? "text-[#b5451b]"
-                            : "text-slate-400"
+                            ? "text-[var(--hcf-b5451b)]"
+                            : "text-faint"
                       }`}
                     >
                       OR
@@ -1442,7 +1442,7 @@ export function TwoWaysSection() {
                 <motion.div
                   className={`flex flex-col items-center text-center lg:items-start lg:text-left transition-all duration-300 p-2 sm:p-4 rounded-2xl border ${
                     hoveredSide === "right"
-                      ? "border-[#b5451b] bg-gradient-to-br from-[#b5451b] to-[#d96b43] shadow-lg shadow-orange-500/20 text-white"
+                      ? "border-[var(--hcl-b5451b)] bg-gradient-to-br from-[var(--hcb-b5451b)] to-[var(--hcb-d96b43)] shadow-lg shadow-orange-500/20 text-white"
                       : "border-orange-500/30 bg-orange-50/10 shadow-md shadow-orange-500/5"
                   }`}
                   onMouseEnter={() => handleSetHoveredSide("right")}
@@ -1458,22 +1458,22 @@ export function TwoWaysSection() {
                   <span
                     className={`text-[9px] font-extrabold uppercase tracking-widest mb-1.5 px-2 py-0.5 rounded-full border transition-all duration-300 ${
                       hoveredSide === "right"
-                        ? "text-white bg-white/20 border-white/25"
-                        : "text-[#b5451b] bg-orange-50 border-orange-100"
+                        ? "text-white bg-surface-raised/20 border-white/25"
+                        : "text-[var(--hcf-b5451b)] bg-orange-50 border-orange-100"
                     }`}
                   >
                     Experienced
                   </span>
                   <h3
                     className={`text-lg sm:text-xl font-black leading-snug mb-2 transition-all duration-300 ${
-                      hoveredSide === "right" ? "text-white" : "text-slate-900"
+                      hoveredSide === "right" ? "text-white" : "text-strong"
                     }`}
                   >
                     Use Independent Tools
                   </h3>
                   <p
                     className={`text-xs leading-relaxed mb-4 max-w-[280px] transition-all duration-300 ${
-                      hoveredSide === "right" ? "text-orange-50/90" : "text-slate-500"
+                      hoveredSide === "right" ? "text-orange-50/90" : "text-subtle"
                     }`}
                   >
                     Suitable for experienced users who prefer flexibility and focused
@@ -1483,7 +1483,7 @@ export function TwoWaysSection() {
                     href={toolsHref}
                     className={`inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold transition-all duration-200 no-underline mb-5 ${
                       hoveredSide === "right"
-                        ? "bg-white text-[#b5451b] hover:bg-orange-50 shadow-lg shadow-black/10"
+                        ? "bg-surface-raised text-[var(--hcf-b5451b)] hover:bg-orange-50 shadow-lg shadow-black/10"
                         : "bg-slate-800 hover:bg-slate-900 text-white shadow-md shadow-slate-800/10 hover:shadow-lg hover:shadow-slate-800/20"
                     }`}
                   >
@@ -1492,13 +1492,13 @@ export function TwoWaysSection() {
                   </Link>
 
                   {/* Style Toggle Pills
-                <div className="flex items-center gap-1.5 mb-4 p-0.5 bg-slate-100 rounded-full border border-slate-200/60 shadow-inner">
+                <div className="flex items-center gap-1.5 mb-4 p-0.5 bg-surface-sunken rounded-full border border-line/60 shadow-inner">
                   <button
                     onClick={() => setSignpostStyle("A")}
                     className={`px-3 py-1 text-[9.5px] font-black uppercase tracking-wider rounded-full transition-all cursor-pointer ${
                       signpostStyle === "A"
-                        ? "bg-white text-slate-800 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
+                        ? "bg-surface-raised text-strong shadow-sm"
+                        : "text-subtle hover:text-strong"
                     }`}
                   >
                     Style A (Scroll)
@@ -1508,7 +1508,7 @@ export function TwoWaysSection() {
                     className={`px-3 py-1 text-[9.5px] font-black uppercase tracking-wider rounded-full transition-all cursor-pointer ${
                       signpostStyle === "B"
                         ? "bg-slate-800 text-white shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
+                        : "text-subtle hover:text-strong"
                     }`}
                   >
                     Style B (3D Spin)
@@ -1542,17 +1542,17 @@ export function TwoWaysScene() {
 export function TwoWaysSupportText({ path }: { path: (typeof twoWaysPaths)[number] }) {
   return (
     <div className="w-full min-w-0">
-      <p className="m-0 text-[11px] font-black uppercase tracking-[0.08em] text-[#0d7377]">
+      <p className="m-0 text-[11px] font-black uppercase tracking-[0.08em] text-[var(--hcf-0d7377)]">
         {path.supportEyebrow}
       </p>
       <h3
-        className="mb-0 mt-1 font-extrabold tracking-tight text-[#162126]"
+        className="mb-0 mt-1 font-extrabold tracking-tight text-[var(--hcf-162126)]"
         style={{ fontSize: "clamp(17px,1.7vw,22px)", lineHeight: 1.18 }}
       >
         {path.supportLead}
       </h3>
       <p
-        className="mt-2 mb-0 text-[#4a5c62]"
+        className="mt-2 mb-0 text-[var(--hcf-4a5c62)]"
         style={{
           fontSize: "clamp(13px,1vw,14.5px)",
           lineHeight: 1.6,
@@ -1593,7 +1593,7 @@ export function TwoWaysMobile({
           fontWeight: 700,
           letterSpacing: "0.14em",
           textTransform: "uppercase",
-          color: "#0d7377",
+          color: "var(--hcf-0d7377)",
           margin: "0 0 16px 0",
         }}
       >
@@ -1604,7 +1604,7 @@ export function TwoWaysMobile({
           fontSize: "clamp(30px,6.5vw,40px)",
           lineHeight: 1.05,
           fontWeight: 800,
-          color: "#162126",
+          color: "var(--hcf-162126)",
           margin: "0 0 14px 0",
         }}
       >
@@ -1614,7 +1614,7 @@ export function TwoWaysMobile({
         style={{
           fontSize: 16,
           lineHeight: 1.65,
-          color: "#4a5c62",
+          color: "var(--hcf-4a5c62)",
           margin: "0 0 32px 0",
         }}
       >
@@ -1631,15 +1631,15 @@ export function TwoWaysMobile({
             aria-current={activeIndex === index ? "true" : undefined}
             className={`flex w-full items-start gap-3 rounded-[18px] border p-4 text-left transition ${
               activeIndex === index
-                ? "border-[#0d7377] bg-[#edf8f6] shadow-[0_12px_28px_rgba(13,115,119,0.12)]"
-                : "border-[#d7e6e2] bg-white/80"
+                ? "border-[var(--hcl-0d7377)] bg-[var(--hcb-edf8f6)] shadow-[0_12px_28px_rgba(13,115,119,0.12)]"
+                : "border-[var(--hcl-d7e6e2)] bg-surface-raised/80"
             }`}
           >
             <span
               className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-black ${
                 activeIndex === index
-                  ? "bg-[#0d7377] text-white"
-                  : "border border-[#c8d5d3] text-[#7f9290]"
+                  ? "bg-[var(--hcb-0d7377)] text-white"
+                  : "border border-[var(--hcl-c8d5d3)] text-[var(--hcf-7f9290)]"
               }`}
             >
               {String(index + 1).padStart(2, "0")}
@@ -1647,18 +1647,18 @@ export function TwoWaysMobile({
             <div>
               <h3
                 className={`text-lg font-black leading-tight ${
-                  activeIndex === index ? "text-[#0d7377]" : "text-[#162126]"
+                  activeIndex === index ? "text-[var(--hcf-0d7377)]" : "text-[var(--hcf-162126)]"
                 }`}
               >
                 {path.title}
               </h3>
-              <p className="mt-1 text-sm leading-6 text-[#4a5c62]">{path.teaser}</p>
+              <p className="mt-1 text-sm leading-6 text-[var(--hcf-4a5c62)]">{path.teaser}</p>
             </div>
           </button>
         ))}
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-[24px] border border-[#d7e6e2] bg-white shadow-[0_14px_40px_rgba(15,23,42,0.07)]">
+      <div className="mt-6 overflow-hidden rounded-[24px] border border-[var(--hcl-d7e6e2)] bg-surface-raised shadow-[0_14px_40px_rgba(15,23,42,0.07)]">
         <div className="p-5 sm:p-6">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -1672,7 +1672,7 @@ export function TwoWaysMobile({
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="relative h-[300px] overflow-hidden border-t border-[#d7e6e2] bg-white sm:h-[380px]">
+        <div className="relative h-[300px] overflow-hidden border-t border-[var(--hcl-d7e6e2)] bg-surface-raised sm:h-[380px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeIndex}
@@ -1694,7 +1694,7 @@ export function TwoWaysMobile({
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           href={ir1journeyHref}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0d7377] px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0d7377]/25"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--hcb-0d7377)] px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hcl-0d7377)]/25"
         >
           Start the Roadmap
           <ArrowRight className="size-4" />
@@ -1702,7 +1702,7 @@ export function TwoWaysMobile({
         <button
           type="button"
           onClick={() => setShowChoiceModal(true)}
-          className="inline-flex min-h-11 items-center rounded-xl border border-[#c8d5d3] bg-white px-5 text-sm font-bold text-[#162126] cursor-pointer hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0d7377]/20"
+          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--hcl-c8d5d3)] bg-surface-raised px-5 text-sm font-bold text-[var(--hcf-162126)] cursor-pointer hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hcl-0d7377)]/20"
         >
           Browse Resources
         </button>
@@ -1787,7 +1787,7 @@ export function GuidedRoadmapScene() {
 
   return (
     <div
-      className="relative flex flex-col overflow-hidden rounded-[32px] border border-[#dde8e6] bg-[#f9fafc]"
+      className="relative flex flex-col overflow-hidden rounded-[32px] border border-[var(--hcl-dde8e6)] bg-[var(--hcb-f9fafc)]"
       style={{
         width: 680,
         height: 560,
@@ -1798,7 +1798,7 @@ export function GuidedRoadmapScene() {
       }}
     >
       {/* Header / Nav */}
-      <div className="flex items-center justify-between border-b border-[#e1ebe8] bg-white px-6 py-4 rounded-t-[32px] shrink-0">
+      <div className="flex items-center justify-between border-b border-[var(--hcl-e1ebe8)] bg-surface-raised px-6 py-4 rounded-t-[32px] shrink-0">
         <div className="flex items-center gap-3">
           {view !== "dashboard" ? (
             <button
@@ -1811,14 +1811,14 @@ export function GuidedRoadmapScene() {
                   setTourIdx(0);
                 }
               }}
-              className="flex size-9 items-center justify-center rounded-full border border-[#dde8e6] text-[#6b8097] hover:bg-slate-50 transition-colors"
+              className="flex size-9 items-center justify-center rounded-full border border-[var(--hcl-dde8e6)] text-[var(--hcf-6b8097)] hover:bg-surface transition-colors"
             >
               <ChevronLeft size={18} strokeWidth={2.5} />
             </button>
           ) : (
             <div className="flex items-center gap-3">
-              <LayoutDashboard size={18} className="text-[#0d7377]" />
-              <span className="text-[14px] font-black uppercase tracking-[0.1em] text-[#162126]">
+              <LayoutDashboard size={18} className="text-[var(--hcf-0d7377)]" />
+              <span className="text-[14px] font-black uppercase tracking-[0.1em] text-[var(--hcf-162126)]">
                 Dashboard
               </span>
             </div>
@@ -1827,9 +1827,9 @@ export function GuidedRoadmapScene() {
 
         {/* Centre guide text — only in step view */}
         {view === "step" && (
-          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-[#d1e7e2] bg-[#f0f9f6] px-3.5 py-1.5">
-            <span className="size-1.5 rounded-full bg-[#0d7377] shrink-0" />
-            <span className="text-[11px] font-normal text-[#0d7377] leading-none whitespace-nowrap">
+          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-[var(--hcl-d1e7e2)] bg-[var(--hcb-f0f9f6)] px-3.5 py-1.5">
+            <span className="size-1.5 rounded-full bg-[var(--hcb-0d7377)] shrink-0" />
+            <span className="text-[11px] font-normal text-[var(--hcf-0d7377)] leading-none whitespace-nowrap">
               Tap each section to answer and confirm your eligibility
             </span>
           </div>
@@ -1838,10 +1838,10 @@ export function GuidedRoadmapScene() {
         <div className="flex items-center gap-4">
           {view === "dashboard" && (
             <div className="flex items-center gap-2">
-              <div className="rounded-full bg-white px-4 py-1.5 text-[11px] font-black text-[#162126] border border-[#dde8e6] shadow-sm uppercase tracking-wider">
+              <div className="rounded-full bg-surface-raised px-4 py-1.5 text-[11px] font-black text-[var(--hcf-162126)] border border-[var(--hcl-dde8e6)] shadow-sm uppercase tracking-wider">
                 IR-1
               </div>
-              <div className="rounded-full bg-[#f0f9f6] px-4 py-1.5 text-[11px] font-black text-[#0d7377] border border-[#d1e7e2] uppercase tracking-wider">
+              <div className="rounded-full bg-[var(--hcb-f0f9f6)] px-4 py-1.5 text-[11px] font-black text-[var(--hcf-0d7377)] border border-[var(--hcl-d1e7e2)] uppercase tracking-wider">
                 Saved
               </div>
             </div>
@@ -1851,10 +1851,10 @@ export function GuidedRoadmapScene() {
             <div className="relative">
               <button
                 onClick={() => setIsBellOpen(!isBellOpen)}
-                className="relative flex size-9 items-center justify-center rounded-full border border-[#dde8e6] text-[#6b8097] hover:bg-slate-50 transition-colors"
+                className="relative flex size-9 items-center justify-center rounded-full border border-[var(--hcl-dde8e6)] text-[var(--hcf-6b8097)] hover:bg-surface transition-colors"
               >
                 <Bell size={18} />
-                <span className="absolute right-2 top-2 size-2 rounded-full bg-[#e34242] ring-2 ring-white" />
+                <span className="absolute right-2 top-2 size-2 rounded-full bg-[var(--hcb-e34242)] ring-2 ring-white" />
               </button>
               <AnimatePresence>
                 {isBellOpen && (
@@ -1862,30 +1862,30 @@ export function GuidedRoadmapScene() {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 top-12 z-[100] w-64 rounded-xl border border-[#dde8e6] bg-white p-4 shadow-xl text-left"
+                    className="absolute right-0 top-12 z-[100] w-64 rounded-xl border border-[var(--hcl-dde8e6)] bg-surface-raised p-4 shadow-xl text-left"
                   >
-                    <div className="text-[11px] font-black uppercase tracking-wider text-[#162126] mb-1">
+                    <div className="text-[11px] font-black uppercase tracking-wider text-[var(--hcf-162126)] mb-1">
                       Notifications Center
                     </div>
-                    <p className="text-[10px] text-[#6b8097] leading-relaxed mb-4">
+                    <p className="text-[10px] text-[var(--hcf-6b8097)] leading-relaxed mb-4">
                       This is where your real-time case updates and automated tracking alerts will
                       appear.
                     </p>
                     <div className="space-y-2">
-                      <div className="rounded-lg bg-[#f0f9f6] p-2.5 border border-[#d1e7e2]">
-                        <div className="text-[10px] font-black text-[#0d7377] uppercase mb-1 flex items-center gap-1.5">
-                          <div className="size-1.5 rounded-full bg-[#0d7377]" />
+                      <div className="rounded-lg bg-[var(--hcb-f0f9f6)] p-2.5 border border-[var(--hcl-d1e7e2)]">
+                        <div className="text-[10px] font-black text-[var(--hcf-0d7377)] uppercase mb-1 flex items-center gap-1.5">
+                          <div className="size-1.5 rounded-full bg-[var(--hcb-0d7377)]" />
                           Case Tracking Center
                         </div>
-                        <div className="text-[11px] leading-snug text-[#4a5c62]">
+                        <div className="text-[11px] leading-snug text-[var(--hcf-4a5c62)]">
                           Automated alerts for USCIS/NVC status changes and priority date movements.
                         </div>
                       </div>
-                      <div className="rounded-lg bg-slate-50 p-2.5 border border-slate-100 opacity-60">
-                        <div className="text-[10px] font-black text-[#6b8097] uppercase mb-1">
+                      <div className="rounded-lg bg-surface p-2.5 border border-slate-100 opacity-60">
+                        <div className="text-[10px] font-black text-[var(--hcf-6b8097)] uppercase mb-1">
                           System Intelligence
                         </div>
-                        <div className="text-[11px] leading-snug text-[#6b8097]">
+                        <div className="text-[11px] leading-snug text-[var(--hcf-6b8097)]">
                           Personalized reminders for upcoming deadlines and document expirations.
                         </div>
                       </div>
@@ -1894,7 +1894,7 @@ export function GuidedRoadmapScene() {
                 )}
               </AnimatePresence>
             </div>
-            <div className="flex size-9 items-center justify-center rounded-full border border-[#dde8e6] bg-[#f0f3f7] text-[#6b8097]">
+            <div className="flex size-9 items-center justify-center rounded-full border border-[var(--hcl-dde8e6)] bg-[var(--hcb-f0f3f7)] text-[var(--hcf-6b8097)]">
               <User size={18} />
             </div>
           </div>
@@ -1915,9 +1915,9 @@ export function GuidedRoadmapScene() {
               className="flex-1 p-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             >
               {/* Next Roadmap Step Card */}
-              <div className="mb-6 rounded-[24px] bg-[#051738] p-6 text-white shadow-lg relative overflow-hidden min-h-[170px] flex flex-col justify-center">
+              <div className="mb-6 rounded-[24px] bg-[var(--hcb-051738)] p-6 text-white shadow-lg relative overflow-hidden min-h-[170px] flex flex-col justify-center">
                 <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
-                <div className="absolute -right-8 -bottom-8 size-48 rounded-full bg-[#0d7377]/10 blur-2xl" />
+                <div className="absolute -right-8 -bottom-8 size-48 rounded-full bg-[var(--hcb-0d7377)]/10 blur-2xl" />
 
                 <div className="relative z-10">
                   <div className="text-[10px] font-black uppercase tracking-[0.1em] text-white/40 mb-1.5">
@@ -1931,7 +1931,7 @@ export function GuidedRoadmapScene() {
                   </p>
                   <button
                     onClick={() => handleSelectChapter(0)}
-                    className="flex w-fit items-center gap-2 rounded-full bg-white px-6 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#051738] hover:bg-white/90 transition-all shadow-md"
+                    className="flex w-fit items-center gap-2 rounded-full bg-surface-raised px-6 py-2.5 text-[11px] font-black uppercase tracking-wider text-[var(--hcf-051738)] hover:bg-surface-raised/90 transition-all shadow-md"
                   >
                     Continue Step <ArrowRight size={14} />
                   </button>
@@ -1945,22 +1945,22 @@ export function GuidedRoadmapScene() {
                   const progress = getChapterProgress(idx);
                   const colors = [
                     {
-                      pillBg: "bg-[#F0F1FB]",
-                      pillText: "text-[#4E518C]",
-                      pillBorder: "border-[#B9BBE2]",
-                      bar: "bg-[#8284BF]",
+                      pillBg: "bg-[var(--hcb-f0f1fb)]",
+                      pillText: "text-[var(--hcf-4e518c)]",
+                      pillBorder: "border-[var(--hcl-b9bbe2)]",
+                      bar: "bg-[var(--hcb-8284bf)]",
                     },
                     {
-                      pillBg: "bg-[#F4E6F3]",
-                      pillText: "text-[#520A50]",
-                      pillBorder: "border-[#8B4388]",
-                      bar: "bg-[#520A50]",
+                      pillBg: "bg-[var(--hcb-f4e6f3)]",
+                      pillText: "text-[var(--hcf-520a50)]",
+                      pillBorder: "border-[var(--hcl-8b4388)]",
+                      bar: "bg-[var(--hcb-520a50)]",
                     },
                     {
-                      pillBg: "bg-[#E8ECF3]",
-                      pillText: "text-[#051738]",
-                      pillBorder: "border-[#31415F]",
-                      bar: "bg-[#051738]",
+                      pillBg: "bg-[var(--hcb-e8ecf3)]",
+                      pillText: "text-[var(--hcf-051738)]",
+                      pillBorder: "border-[var(--hcl-31415f)]",
+                      bar: "bg-[var(--hcb-051738)]",
                     },
                   ][idx];
 
@@ -1968,10 +1968,10 @@ export function GuidedRoadmapScene() {
                     <div
                       key={chapter.name}
                       onClick={() => !isLocked && handleSelectChapter(idx)}
-                      className={`group relative flex flex-col rounded-[20px] border-2 bg-white p-4 transition-all ${
+                      className={`group relative flex flex-col rounded-[20px] border-2 bg-surface-raised p-4 transition-all ${
                         isLocked
-                          ? "border-[#dde8e6]/50 opacity-60 cursor-default"
-                          : "border-[#dde8e6] cursor-pointer hover:border-[#0d7377] hover:shadow-md"
+                          ? "border-[var(--hcl-dde8e6)]/50 opacity-60 cursor-default"
+                          : "border-[var(--hcl-dde8e6)] cursor-pointer hover:border-[var(--hcl-0d7377)] hover:shadow-md"
                       }`}
                     >
                       <div className="flex items-start justify-between mb-4">
@@ -1980,17 +1980,17 @@ export function GuidedRoadmapScene() {
                         >
                           Chapter {idx + 1}
                         </div>
-                        {isLocked && <Lock size={14} className="text-slate-300" />}
+                        {isLocked && <Lock size={14} className="text-faint" />}
                       </div>
 
                       <h4
-                        className={`text-[14px] font-black leading-snug mb-6 ${isLocked ? "text-slate-400" : "text-[#162126]"}`}
+                        className={`text-[14px] font-black leading-snug mb-6 ${isLocked ? "text-faint" : "text-[var(--hcf-162126)]"}`}
                       >
                         {chapter.name}
                       </h4>
 
                       <div className="mt-auto">
-                        <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div className="h-1.5 w-full rounded-full bg-surface-sunken overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${progress}%` }}
@@ -2006,19 +2006,19 @@ export function GuidedRoadmapScene() {
               {/* Case Details & Milestones */}
               <div className="mt-6 space-y-3 pb-6">
                 {/* Case Details */}
-                <div className="overflow-hidden rounded-[20px] border border-[#dde8e6] bg-white shadow-sm">
+                <div className="overflow-hidden rounded-[20px] border border-[var(--hcl-dde8e6)] bg-surface-raised shadow-sm">
                   <button
                     onClick={() => setIsCaseDetailsOpen(!isCaseDetailsOpen)}
-                    className="flex w-full items-center justify-between px-5 py-3.5 transition-colors hover:bg-slate-50"
+                    className="flex w-full items-center justify-between px-5 py-3.5 transition-colors hover:bg-surface"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[12px] font-black uppercase tracking-wider text-[#162126]">
+                      <span className="text-[12px] font-black uppercase tracking-wider text-[var(--hcf-162126)]">
                         Case Details
                       </span>
                     </div>
                     <ChevronDown
                       size={18}
-                      className={`text-[#6b8097] transition-transform duration-300 ${isCaseDetailsOpen ? "rotate-180" : ""}`}
+                      className={`text-[var(--hcf-6b8097)] transition-transform duration-300 ${isCaseDetailsOpen ? "rotate-180" : ""}`}
                     />
                   </button>
                   <AnimatePresence>
@@ -2029,13 +2029,13 @@ export function GuidedRoadmapScene() {
                         exit={{ height: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[#dde8e6] bg-[#f9fafc] p-5">
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[var(--hcl-dde8e6)] bg-[var(--hcb-f9fafc)] p-5">
                           {caseFields.map(([label, value]) => (
                             <div key={label}>
-                              <div className="text-[9px] font-bold uppercase tracking-wider text-[#6b8097]">
+                              <div className="text-[9px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)]">
                                 {label}
                               </div>
-                              <div className="mt-0.5 text-[13px] font-bold text-[#162126]">
+                              <div className="mt-0.5 text-[13px] font-bold text-[var(--hcf-162126)]">
                                 {value}
                               </div>
                             </div>
@@ -2047,19 +2047,19 @@ export function GuidedRoadmapScene() {
                 </div>
 
                 {/* Milestone History */}
-                <div className="overflow-hidden rounded-[20px] border border-[#dde8e6] bg-white shadow-sm">
+                <div className="overflow-hidden rounded-[20px] border border-[var(--hcl-dde8e6)] bg-surface-raised shadow-sm">
                   <button
                     onClick={() => setIsMilestonesOpen(!isMilestonesOpen)}
-                    className="flex w-full items-center justify-between px-5 py-3.5 transition-colors hover:bg-slate-50"
+                    className="flex w-full items-center justify-between px-5 py-3.5 transition-colors hover:bg-surface"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[12px] font-black uppercase tracking-wider text-[#162126]">
+                      <span className="text-[12px] font-black uppercase tracking-wider text-[var(--hcf-162126)]">
                         Milestone History
                       </span>
                     </div>
                     <ChevronDown
                       size={18}
-                      className={`text-[#6b8097] transition-transform duration-300 ${isMilestonesOpen ? "rotate-180" : ""}`}
+                      className={`text-[var(--hcf-6b8097)] transition-transform duration-300 ${isMilestonesOpen ? "rotate-180" : ""}`}
                     />
                   </button>
                   <AnimatePresence>
@@ -2070,16 +2070,16 @@ export function GuidedRoadmapScene() {
                         exit={{ height: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="space-y-3 border-t border-[#dde8e6] bg-[#f9fafc] p-5">
+                        <div className="space-y-3 border-t border-[var(--hcl-dde8e6)] bg-[var(--hcb-f9fafc)] p-5">
                           {milestones.map(([title, completed], idx) => (
                             <div key={idx} className="flex items-center gap-2.5">
                               <div
-                                className={`flex size-4 items-center justify-center rounded-full border ${completed ? "bg-[#0d7377] border-[#0d7377] text-white" : "border-[#dde8e6] bg-white text-transparent"}`}
+                                className={`flex size-4 items-center justify-center rounded-full border ${completed ? "bg-[var(--hcb-0d7377)] border-[var(--hcl-0d7377)] text-white" : "border-[var(--hcl-dde8e6)] bg-surface-raised text-transparent"}`}
                               >
                                 <Check size={10} strokeWidth={4} />
                               </div>
                               <span
-                                className={`text-[12px] font-bold ${completed ? "text-[#162126]" : "text-slate-400"}`}
+                                className={`text-[12px] font-bold ${completed ? "text-[var(--hcf-162126)]" : "text-faint"}`}
                               >
                                 {title}
                               </span>
@@ -2102,39 +2102,39 @@ export function GuidedRoadmapScene() {
               exit={{ opacity: 0, x: -20 }}
               className="flex-1 flex"
             >
-              <div className="w-[240px] shrink-0 border-r border-[#e1ebe8] bg-white p-5 flex flex-col">
-                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#4E518C]">
-                  <div className="size-1.5 rounded-full bg-[#4E518C]" />
+              <div className="w-[240px] shrink-0 border-r border-[var(--hcl-e1ebe8)] bg-surface-raised p-5 flex flex-col">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--hcf-4e518c)]">
+                  <div className="size-1.5 rounded-full bg-[var(--hcb-4e518c)]" />
                   Chapter {activeChapterIdx + 1}
                 </div>
-                <h2 className="mt-2 text-[20px] font-black leading-tight text-[#162126]">
+                <h2 className="mt-2 text-[20px] font-black leading-tight text-[var(--hcf-162126)]">
                   {activeChapter.name}
                 </h2>
-                <p className="mt-3 text-xs leading-relaxed text-[#6b8097]">
+                <p className="mt-3 text-xs leading-relaxed text-[var(--hcf-6b8097)]">
                   {activeChapter.description}
                 </p>
 
                 <div className="mt-auto">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b8097] mb-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)] mb-2">
                     Chapter Progress
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="h-1.5 flex-1 rounded-full bg-slate-100 overflow-hidden">
+                    <div className="h-1.5 flex-1 rounded-full bg-surface-sunken overflow-hidden">
                       <div
-                        className="h-full bg-[#0d7377] transition-all"
+                        className="h-full bg-[var(--hcb-0d7377)] transition-all"
                         style={{
                           width: `${getChapterProgress(activeChapterIdx)}%`,
                         }}
                       />
                     </div>
-                    <span className="text-[11px] font-bold text-[#162126]">
+                    <span className="text-[11px] font-bold text-[var(--hcf-162126)]">
                       {getChapterProgress(activeChapterIdx)}%
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden p-5 bg-[#f9fafb]">
+              <div className="flex-1 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden p-5 bg-[var(--hcb-f9fafb)]">
                 <div className="flex flex-col gap-2">
                   {activeChapter.steps.map((step, idx) => {
                     const isDone = completedSteps.has(step[0]);
@@ -2145,10 +2145,10 @@ export function GuidedRoadmapScene() {
                         onClick={() => !isLocked && handleSelectStep(idx)}
                         className={`group flex items-center justify-between rounded-xl border p-3.5 transition-all ${
                           isLocked
-                            ? "border-transparent bg-white/60 opacity-70 cursor-default"
+                            ? "border-transparent bg-surface-raised/60 opacity-70 cursor-default"
                             : isDone
-                              ? "border-[#0d7377] bg-white cursor-pointer"
-                              : "border-transparent bg-white shadow-sm hover:border-[#dde8e6] cursor-pointer"
+                              ? "border-[var(--hcl-0d7377)] bg-surface-raised cursor-pointer"
+                              : "border-transparent bg-surface-raised shadow-sm hover:border-[var(--hcl-dde8e6)] cursor-pointer"
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -2160,10 +2160,10 @@ export function GuidedRoadmapScene() {
                             }}
                             className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
                               isLocked
-                                ? "border-slate-200 bg-slate-50 text-slate-300"
+                                ? "border-line bg-surface text-faint"
                                 : isDone
-                                  ? "bg-[#0d7377] border-[#0d7377] text-white"
-                                  : "border-[#dde8e6] text-slate-300 group-hover:border-[#0d7377] group-hover:text-[#0d7377]"
+                                  ? "bg-[var(--hcb-0d7377)] border-[var(--hcl-0d7377)] text-white"
+                                  : "border-[var(--hcl-dde8e6)] text-faint group-hover:border-[var(--hcl-0d7377)] group-hover:text-[var(--hcf-0d7377)]"
                             }`}
                           >
                             {isLocked ? (
@@ -2178,21 +2178,21 @@ export function GuidedRoadmapScene() {
                             <div
                               className={`text-[13.5px] font-bold ${
                                 isLocked
-                                  ? "text-slate-400"
+                                  ? "text-faint"
                                   : isDone
-                                    ? "text-[#0d7377]"
-                                    : "text-[#162126]"
+                                    ? "text-[var(--hcf-0d7377)]"
+                                    : "text-[var(--hcf-162126)]"
                               }`}
                             >
                               {step[1]}
                             </div>
-                            <div className="text-[11px] text-[#6b8097]">{step[2]}</div>
+                            <div className="text-[11px] text-[var(--hcf-6b8097)]">{step[2]}</div>
                           </div>
                         </div>
                         {!isLocked && (
                           <ChevronRight
                             size={16}
-                            className="text-slate-300 group-hover:translate-x-1 transition-all"
+                            className="text-faint group-hover:translate-x-1 transition-all"
                           />
                         )}
                       </div>
@@ -2209,7 +2209,7 @@ export function GuidedRoadmapScene() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="flex-1 flex flex-col bg-white overflow-y-auto"
+              className="flex-1 flex flex-col bg-surface-raised overflow-y-auto"
             >
               {activeChapterIdx === 0 && activeStepIdx === 0 ? (
                 <StepQuestDemo
@@ -2238,11 +2238,11 @@ export function GuidedRoadmapScene() {
                 />
               ) : (
                 <div className="flex-1 p-8 flex flex-col items-center justify-center text-center">
-                  <div className="flex size-16 items-center justify-center rounded-2xl bg-[#f0f1fb] text-[#4e518c] mb-6 shadow-sm">
+                  <div className="flex size-16 items-center justify-center rounded-2xl bg-[var(--hcb-f0f1fb)] text-[var(--hcf-4e518c)] mb-6 shadow-sm">
                     <FileText size={32} />
                   </div>
-                  <h2 className="text-2xl font-black text-[#162126] mb-2">{activeStep[1]}</h2>
-                  <p className="max-w-md text-[#6b8097] leading-relaxed mb-8">
+                  <h2 className="text-2xl font-black text-[var(--hcf-162126)] mb-2">{activeStep[1]}</h2>
+                  <p className="max-w-md text-[var(--hcf-6b8097)] leading-relaxed mb-8">
                     In the full app, this step includes interactive guides, Pakistan-specific
                     checklists, and automated tools to help you finish faster.
                   </p>
@@ -2253,7 +2253,7 @@ export function GuidedRoadmapScene() {
                         toggleStep(activeStep[0]);
                         setView("chapter");
                       }}
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#0d7377] py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-lg hover:bg-[#0a5c5f] transition-all"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--hcb-0d7377)] py-4 text-[14px] font-black uppercase tracking-wider text-white shadow-lg hover:bg-[var(--hcb-0a5c5f)] transition-all"
                     >
                       {completedSteps.has(activeStep[0])
                         ? "Mark as Incomplete"
@@ -2262,24 +2262,24 @@ export function GuidedRoadmapScene() {
                     </button>
                     <button
                       onClick={() => setView("chapter")}
-                      className="w-full py-3 text-sm font-bold text-[#6b8097] hover:text-[#162126] transition-colors"
+                      className="w-full py-3 text-sm font-bold text-[var(--hcf-6b8097)] hover:text-[var(--hcf-162126)] transition-colors"
                     >
                       Back to Checklist
                     </button>
                   </div>
 
                   <div className="mt-12 grid grid-cols-2 gap-4 w-full max-w-lg">
-                    <div className="rounded-xl border border-dashed border-[#dde8e6] p-4">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b8097] mb-1">
+                    <div className="rounded-xl border border-dashed border-[var(--hcl-dde8e6)] p-4">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)] mb-1">
                         Free Access
                       </div>
-                      <div className="text-sm font-bold text-[#162126]">Preview Only</div>
+                      <div className="text-sm font-bold text-[var(--hcf-162126)]">Preview Only</div>
                     </div>
-                    <div className="rounded-xl border border-[#d0e4f7] bg-[#f0f7ff] p-4">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0d7377] mb-1">
+                    <div className="rounded-xl border border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f0f7ff)] p-4">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--hcf-0d7377)] mb-1">
                         Pro Tool
                       </div>
-                      <div className="text-sm font-bold text-[#0d7377]">Auto-Fill Ready</div>
+                      <div className="text-sm font-bold text-[var(--hcf-0d7377)]">Auto-Fill Ready</div>
                     </div>
                   </div>
                 </div>
@@ -2301,7 +2301,7 @@ export function GuidedRoadmapScene() {
               position: "absolute",
               inset: 0,
               zIndex: 50,
-              background: "rgba(5,23,56,0.93)",
+              background: "color-mix(in srgb, var(--hcb-051738) 93%, transparent)",
               backdropFilter: "blur(6px)",
               WebkitBackdropFilter: "blur(6px)",
               borderRadius: 32,
@@ -2321,15 +2321,15 @@ export function GuidedRoadmapScene() {
                 width: 56,
                 height: 56,
                 borderRadius: "50%",
-                background: "rgba(13,115,119,0.25)",
-                border: "2px solid #0d7377",
+                background: "color-mix(in srgb, var(--hcb-0d7377) 25%, transparent)",
+                border: "2px solid var(--hcl-0d7377)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 marginBottom: 18,
               }}
             >
-              <Check size={26} color="#0d7377" strokeWidth={3} />
+              <Check size={26} color="var(--hcf-0d7377)" strokeWidth={3} />
             </motion.div>
 
             <motion.h3
@@ -2354,7 +2354,7 @@ export function GuidedRoadmapScene() {
               style={{
                 margin: "0 0 6px",
                 fontSize: 13,
-                color: "rgba(255,255,255,0.72)",
+                color: "color-mix(in srgb, var(--surface-raised) 72%, transparent)",
                 lineHeight: 1.6,
                 maxWidth: 320,
               }}
@@ -2368,7 +2368,7 @@ export function GuidedRoadmapScene() {
               style={{
                 margin: "0 0 28px",
                 fontSize: 13,
-                color: "rgba(255,255,255,0.55)",
+                color: "color-mix(in srgb, var(--surface-raised) 55%, transparent)",
                 lineHeight: 1.6,
                 maxWidth: 300,
               }}
@@ -2395,7 +2395,7 @@ export function GuidedRoadmapScene() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 8,
-                  background: "#0d7377",
+                  background: "var(--hcb-0d7377)",
                   color: "white",
                   borderRadius: 12,
                   padding: "12px 20px",
@@ -2416,8 +2416,8 @@ export function GuidedRoadmapScene() {
                 }}
                 style={{
                   background: "transparent",
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  color: "rgba(255,255,255,0.6)",
+                  border: "1px solid color-mix(in srgb, var(--surface-raised) 18%, transparent)",
+                  color: "color-mix(in srgb, var(--surface-raised) 60%, transparent)",
                   borderRadius: 12,
                   padding: "10px 20px",
                   fontSize: 12,
@@ -2489,7 +2489,7 @@ export function GuidedRoadmapScene() {
                     style={{
                       fontSize: 12,
                       fontWeight: 400,
-                      color: "#0d7377",
+                      color: "var(--hcf-0d7377)",
                       letterSpacing: "0.01em",
                       textShadow: "0 0 6px rgba(255,255,255,1), 0 0 10px rgba(255,255,255,0.9)",
                     }}
@@ -2535,8 +2535,8 @@ export function GuidedRoadmapScene() {
                 width: 20,
                 height: 20,
                 borderRadius: "50%",
-                background: "rgba(13,115,119,0.15)",
-                border: "2px solid #0d7377",
+                background: "color-mix(in srgb, var(--hcb-0d7377) 15%, transparent)",
+                border: "2px solid var(--hcl-0d7377)",
               }}
             >
               <motion.div
@@ -2546,7 +2546,7 @@ export function GuidedRoadmapScene() {
                   position: "absolute",
                   inset: -4,
                   borderRadius: "50%",
-                  border: "1.5px solid rgba(13,115,119,0.4)",
+                  border: "1.5px solid color-mix(in srgb, var(--hcl-0d7377) 40%, transparent)",
                 }}
               />
             </motion.div>
@@ -2555,28 +2555,28 @@ export function GuidedRoadmapScene() {
       )}
 
       {/* Bottom Status Bar */}
-      <div className="grid grid-cols-3 divide-x divide-[#e1ebe8] border-t border-[#e1ebe8] bg-white py-4 text-center shrink-0">
+      <div className="grid grid-cols-3 divide-x divide-[var(--hcl-e1ebe8)] border-t border-[var(--hcl-e1ebe8)] bg-surface-raised py-4 text-center shrink-0">
         <div>
-          <div className="text-[9px] font-bold uppercase tracking-wider text-[#6b8097]">
+          <div className="text-[9px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)]">
             Overall Progress
           </div>
-          <div className="mt-0.5 text-[15px] font-black text-[#162126]">
+          <div className="mt-0.5 text-[15px] font-black text-[var(--hcf-162126)]">
             {Math.round((totalDone / totalSteps) * 100)}%
           </div>
         </div>
         <div>
-          <div className="text-[9px] font-bold uppercase tracking-wider text-[#6b8097]">
+          <div className="text-[9px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)]">
             Steps Done
           </div>
-          <div className="mt-0.5 text-[15px] font-black text-[#162126]">
+          <div className="mt-0.5 text-[15px] font-black text-[var(--hcf-162126)]">
             {totalDone} / {totalSteps}
           </div>
         </div>
         <div>
-          <div className="text-[9px] font-bold uppercase tracking-wider text-[#6b8097]">
+          <div className="text-[9px] font-bold uppercase tracking-wider text-[var(--hcf-6b8097)]">
             Demo Mode
           </div>
-          <div className="mt-0.5 text-[15px] font-black text-[#0d7377]">Free Preview</div>
+          <div className="mt-0.5 text-[15px] font-black text-[var(--hcf-0d7377)]">Free Preview</div>
         </div>
       </div>
     </div>
@@ -2590,9 +2590,9 @@ const featuredTools = [
     icon: Brain,
     iconSize: 20,
     label: "Case Strength Analyzer",
-    bg: "#f5f3ff",
-    fg: "#7c3aed",
-    border: "#ddd6fe",
+    bg: "var(--hcb-f5f3ff)",
+    fg: "var(--hcf-7c3aed)",
+    border: "var(--hcl-ddd6fe)",
     iconSrc: "/icons/case-strength-analyser.svg",
   },
   {
@@ -2600,9 +2600,9 @@ const featuredTools = [
     icon: LifeBuoy,
     iconSize: 20,
     label: "221(g) Action Planner",
-    bg: "#ecfdf5",
-    fg: "#059669",
-    border: "#d1fae5",
+    bg: "var(--hcb-ecfdf5)",
+    fg: "var(--hcf-059669)",
+    border: "var(--hcl-d1fae5)",
     iconSrc: "/icons/221g-action-plan.svg",
   },
   // {
@@ -2610,9 +2610,9 @@ const featuredTools = [
   //   icon: Compass,
   //   iconSize: 18,
   //   label: "Visa Path Finder",
-  //   bg: "#fff7ed",
-  //   fg: "#ea580c",
-  //   border: "#ffedd5",
+  //   bg: "var(--hcb-fff7ed)",
+  //   fg: "var(--hcf-ea580c)",
+  //   border: "var(--hcl-ffedd5)",
   //   iconSrc: "/icons/visa-path-finder.svg",
   // },
   {
@@ -2620,9 +2620,9 @@ const featuredTools = [
     icon: MessageSquare,
     iconSize: 18,
     label: "Interview Prep",
-    bg: "#eff6ff",
-    fg: "#2563eb",
-    border: "#dbeafe",
+    bg: "var(--hcb-eff6ff)",
+    fg: "var(--hcf-2563eb)",
+    border: "var(--hcl-dbeafe)",
     iconSrc: "/icons/interview-prep.svg",
   },
   {
@@ -2630,9 +2630,9 @@ const featuredTools = [
     icon: Calculator,
     iconSize: 20,
     label: "Sponsorship Calculator",
-    bg: "#fff1f2",
-    fg: "#e11d48",
-    border: "#ffe4e6",
+    bg: "var(--hcb-fff1f2)",
+    fg: "var(--hcf-e11d48)",
+    border: "var(--hcl-ffe4e6)",
     iconSrc: "/icons/sponsorship-calculator.svg",
   },
   {
@@ -2640,9 +2640,9 @@ const featuredTools = [
     icon: Clock,
     iconSize: 20,
     label: "DQ Status Check",
-    bg: "#fdf4ff",
-    fg: "#c026d3",
-    border: "#fae8ff",
+    bg: "var(--hcb-fdf4ff)",
+    fg: "var(--hcf-c026d3)",
+    border: "var(--hcl-fae8ff)",
     iconSrc: "/icons/dq-case-tracker.svg",
   },
   // {
@@ -2650,9 +2650,9 @@ const featuredTools = [
   //   icon: Calendar,
   //   iconSize: 19,
   //   label: "Visa Bulletin Monitor",
-  //   bg: "#f0fdfa",
-  //   fg: "#0d9488",
-  //   border: "#ccfbf1",
+  //   bg: "var(--hcb-f0fdfa)",
+  //   fg: "var(--hcf-0d9488)",
+  //   border: "var(--hcl-ccfbf1)",
   //   iconSrc: "/icons/visa-bulletin-monitor.svg",
   // },
   {
@@ -2660,9 +2660,9 @@ const featuredTools = [
     icon: Camera,
     iconSize: 18,
     label: "Photo Booth",
-    bg: "#fefce8",
-    fg: "#ca8a04",
-    border: "#fef9c3",
+    bg: "var(--hcb-fefce8)",
+    fg: "var(--hcf-ca8a04)",
+    border: "var(--hcl-fef9c3)",
     iconSrc: "/icons/photo-booth.svg",
   },
   {
@@ -2670,9 +2670,9 @@ const featuredTools = [
     icon: Files,
     iconSize: 19,
     label: "PDF Tool Kit",
-    bg: "#f0f9ff",
-    fg: "#0369a1",
-    border: "#bae6fd",
+    bg: "var(--hcb-f0f9ff)",
+    fg: "var(--hcf-0369a1)",
+    border: "var(--hcl-bae6fd)",
     iconSrc: "/icons/pdf-toolbox.svg",
   },
   {
@@ -2680,9 +2680,9 @@ const featuredTools = [
     icon: PenTool,
     iconSize: 18,
     label: "Snap & Sign",
-    bg: "#eef2ff",
-    fg: "#4f46e5",
-    border: "#c7d2fe",
+    bg: "var(--hcb-eef2ff)",
+    fg: "var(--hcf-4f46e5)",
+    border: "var(--hcl-c7d2fe)",
     iconSrc: "/icons/snap-and-sign.svg",
   },
   {
@@ -2690,9 +2690,9 @@ const featuredTools = [
     icon: Wand2,
     iconSize: 20,
     label: "Smart Form Filler",
-    bg: "#fff7ed",
-    fg: "#c2410c",
-    border: "#fed7aa",
+    bg: "var(--hcb-fff7ed)",
+    fg: "var(--hcf-c2410c)",
+    border: "var(--hcl-fed7aa)",
     iconSrc: "/icons/smart-form-filler.svg",
   },
 ];
@@ -2848,8 +2848,8 @@ function ToolCarousel({
         width: "100%",
         height: 138,
         overflow: "hidden",
-        borderTop: "1px solid #e8edf2",
-        background: "linear-gradient(to bottom, #ffffff, #f8fafc)",
+        borderTop: "1px solid var(--hcl-e8edf2)",
+        background: "linear-gradient(to bottom, var(--surface-raised), var(--surface))",
       }}
     >
       <div
@@ -2910,7 +2910,7 @@ function ToolCarousel({
                   fontWeight: isActive ? 900 : 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.07em",
-                  color: isActive ? tool.fg : "#5a6a72",
+                  color: isActive ? tool.fg : "var(--hcf-5a6a72)",
                   textAlign: "center",
                   lineHeight: 1.3,
                   width: 90,
@@ -2985,7 +2985,7 @@ export function IndividualToolsScene() {
         height: 460,
         borderRadius: 32,
         background: "white",
-        border: "1px solid #dde8e6",
+        border: "1px solid var(--hcl-dde8e6)",
         boxShadow: "none",
         position: "relative",
         margin: 0,
@@ -3013,7 +3013,7 @@ export function IndividualToolsScene() {
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: "0.1em",
-              color: "rgba(255,255,255,0.65)",
+              color: "color-mix(in srgb, var(--surface-raised) 65%, transparent)",
             }}
           >
             {content.eyebrow}
@@ -3150,7 +3150,7 @@ export function IndividualToolsScene() {
             style={{
               fontSize: 20,
               fontWeight: 900,
-              color: "#0f172a",
+              color: "var(--text-strong)",
               lineHeight: 1.25,
               marginBottom: 12,
               letterSpacing: "-0.01em",
@@ -3163,7 +3163,7 @@ export function IndividualToolsScene() {
           <p
             style={{
               fontSize: 13,
-              color: "#64748b",
+              color: "var(--text-subtle)",
               lineHeight: 1.6,
               marginBottom: 22,
               maxWidth: 320,
@@ -3203,7 +3203,7 @@ export function IndividualToolsScene() {
                   style={{
                     fontSize: 12.5,
                     fontWeight: 600,
-                    color: "#334155",
+                    color: "var(--text-default)",
                     textAlign: "left",
                   }}
                 >
@@ -3326,7 +3326,7 @@ function InteractiveClockWidget() {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] blur-[58px] rounded-full pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, rgba(216, 236, 251, 0.98) 0%, rgba(216, 236, 251, 0.98) 48%, rgba(252, 243, 210, 0.98) 52%, rgba(252, 243, 210, 0.98) 100%)",
+            "linear-gradient(90deg, color-mix(in srgb, var(--hcb-d8ecfb) 98%, transparent) 0%, color-mix(in srgb, var(--hcb-d8ecfb) 98%, transparent) 48%, color-mix(in srgb, var(--hcb-fcf3d2) 98%, transparent) 52%, color-mix(in srgb, var(--hcb-fcf3d2) 98%, transparent) 100%)",
         }}
       />
 
@@ -3335,8 +3335,8 @@ function InteractiveClockWidget() {
           y: isHovered || isDragging ? -6 : 0,
           boxShadow:
             isHovered || isDragging
-              ? "0 48px 96px rgba(8,54,58,0.22), inset 0 1px 2px rgba(255,255,255,0.95), inset 0 -3px 8px rgba(0,0,0,0.08)"
-              : "0 24px 56px rgba(11,102,106,0.16), inset 0 1px 3px rgba(255,255,255,0.8), inset 0 -2px 6px rgba(0,0,0,0.04)",
+              ? "0 48px 96px color-mix(in srgb, var(--hcf-08363a) 22%, transparent), inset 0 1px 2px color-mix(in srgb, var(--surface-raised) 95%, transparent), inset 0 -3px 8px color-mix(in srgb, var(--text-strong) 8%, transparent)"
+              : "0 24px 56px color-mix(in srgb, var(--hcf-0b666a) 16%, transparent), inset 0 1px 3px color-mix(in srgb, var(--surface-raised) 80%, transparent), inset 0 -2px 6px color-mix(in srgb, var(--text-strong) 4%, transparent)",
         }}
         transition={{ duration: 0.4, ease: "easeOut" }}
         ref={clockRef}
@@ -3349,7 +3349,7 @@ function InteractiveClockWidget() {
           setIsHovered(false);
           setIsDragging(false);
         }}
-        className={`relative flex items-center justify-center touch-none bg-gradient-to-b from-white via-[#f8fbfc] to-white/98 backdrop-blur-sm ring-1 ring-[#0B666A]/10 rounded-full group z-20 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+        className={`relative flex items-center justify-center touch-none bg-gradient-to-b from-white via-[var(--hcb-f8fbfc)] to-white/98 backdrop-blur-sm ring-1 ring-[var(--hcl-0b666a)]/10 rounded-full group z-20 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         style={{ width: CLOCK_RADIUS * 2, height: CLOCK_RADIUS * 2 }}
       >
         {/* Shimmer sweep effect on hover */}
@@ -3362,7 +3362,7 @@ function InteractiveClockWidget() {
 
         {/* Inner depth ring */}
         <div className="absolute inset-3 rounded-full border-[1.5px] border-white/50 shadow-[inset_0_6px_20px_rgba(0,0,0,0.05)] pointer-events-none" />
-        <div className="absolute inset-[14px] rounded-full border-[0.5px] border-[#0B666A]/8 pointer-events-none" />
+        <div className="absolute inset-[14px] rounded-full border-[0.5px] border-[var(--hcl-0b666a)]/8 pointer-events-none" />
 
         {/* Premium Dial Markers */}
         {[...Array(12)].map((_, i) => (
@@ -3370,8 +3370,8 @@ function InteractiveClockWidget() {
             key={i}
             className={`absolute rounded-full ${
               i % 3 === 0
-                ? "w-[2.8px] h-5 bg-gradient-to-b from-[#041f23] to-[#082d31] shadow-[0_2px_8px_rgba(8,54,58,0.16),inset_0_1px_1px_rgba(255,255,255,0.4)]"
-                : "w-[1.6px] h-3.5 bg-[#0B666A]/70 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                ? "w-[2.8px] h-5 bg-gradient-to-b from-[var(--hcb-041f23)] to-[var(--hcb-082d31)] shadow-[0_2px_8px_rgba(8,54,58,0.16),inset_0_1px_1px_rgba(255,255,255,0.4)]"
+                : "w-[1.6px] h-3.5 bg-[var(--hcb-0b666a)]/70 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
             }`}
             style={{
               transform: `rotate(${i * 30}deg) translateY(-${CLOCK_RADIUS * 0.72}px)`,
@@ -3386,7 +3386,7 @@ function InteractiveClockWidget() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.96 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-6 left-1/2 -translate-x-1/2 rounded-full border border-[#0B666A]/20 bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B666A] shadow-[0_8px_20px_rgba(11,102,106,0.14)]"
+              className="absolute top-6 left-1/2 -translate-x-1/2 rounded-full border border-[var(--hcl-0b666a)]/20 bg-surface-raised/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--hcf-0b666a)] shadow-[0_8px_20px_rgba(11,102,106,0.14)]"
             >
               Drag to set
             </motion.div>
@@ -3396,7 +3396,7 @@ function InteractiveClockWidget() {
         {/* Hands Container */}
         <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
           <div
-            className="absolute w-[1.5px] rounded-full bg-[#0B666A]/15 origin-bottom shadow-[inset_0_1px_2px_rgba(11,102,106,0.1)]"
+            className="absolute w-[1.5px] rounded-full bg-[var(--hcb-0b666a)]/15 origin-bottom shadow-[inset_0_1px_2px_rgba(11,102,106,0.1)]"
             style={{
               height: CLOCK_RADIUS * 0.6,
               bottom: "50%",
@@ -3413,8 +3413,8 @@ function InteractiveClockWidget() {
               rotate: minuteHandRotate,
             }}
           >
-            <div className="w-[3px] h-full rounded-full bg-gradient-to-t from-[#06292d] via-[#0b7a7f] to-[#0ea5a8] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.2)]" />
-            <div className="absolute -top-1 -left-[1.5px] w-[6px] h-[6px] rounded-full bg-[#f8fdff] border border-[#0a3c40] shadow-[0_2px_6px_rgba(8,54,58,0.24)]" />
+            <div className="w-[3px] h-full rounded-full bg-gradient-to-t from-[var(--hcb-06292d)] via-[var(--hcb-0b7a7f)] to-[var(--hcb-0ea5a8)] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.2)]" />
+            <div className="absolute -top-1 -left-[1.5px] w-[6px] h-[6px] rounded-full bg-[var(--hcb-f8fdff)] border border-[var(--hcl-0a3c40)] shadow-[0_2px_6px_rgba(8,54,58,0.24)]" />
           </motion.div>
 
           {/* Hour Hand */}
@@ -3426,12 +3426,12 @@ function InteractiveClockWidget() {
               rotate: hourHandRotate,
             }}
           >
-            <div className="w-[4.4px] h-full rounded-full bg-gradient-to-t from-[#03181b] via-[#0a4e53] to-[#0b7a7f] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.26)]" />
+            <div className="w-[4.4px] h-full rounded-full bg-gradient-to-t from-[var(--hcb-03181b)] via-[var(--hcb-0a4e53)] to-[var(--hcb-0b7a7f)] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.26)]" />
           </motion.div>
 
           {/* Premium Center Pin Stack */}
-          <div className="absolute w-5 h-5 rounded-full bg-gradient-to-b from-white to-[#f0f8f9] shadow-[0_4px_12px_rgba(0,0,0,0.12),inset_0_2px_4px_rgba(255,255,255,1)] z-20 flex items-center justify-center border-2 border-white">
-            <div className="w-2 h-2 rounded-full bg-gradient-to-b from-[#0B666A] to-[#041f23] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]" />
+          <div className="absolute w-5 h-5 rounded-full bg-gradient-to-b from-white to-[var(--hcb-f0f8f9)] shadow-[0_4px_12px_rgba(0,0,0,0.12),inset_0_2px_4px_rgba(255,255,255,1)] z-20 flex items-center justify-center border-2 border-white">
+            <div className="w-2 h-2 rounded-full bg-gradient-to-b from-[var(--hcb-0b666a)] to-[var(--hcb-041f23)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]" />
           </div>
         </div>
       </motion.div>
@@ -3439,12 +3439,12 @@ function InteractiveClockWidget() {
       {/* Enhanced Floating Time Display */}
       <motion.div
         animate={{ y: isHovered ? -3 : 0, scale: isHovered ? 1.02 : 1 }}
-        className="bg-gradient-to-b from-white via-white to-[#f8fbfc] backdrop-blur-md border border-white/80 px-6 py-4 rounded-[20px] shadow-[0_16px_48px_rgba(11,102,106,0.14),inset_0_1px_2px_rgba(255,255,255,1)] z-20 relative overflow-hidden group"
+        className="bg-gradient-to-b from-white via-white to-[var(--hcb-f8fbfc)] backdrop-blur-md border border-white/80 px-6 py-4 rounded-[20px] shadow-[0_16px_48px_rgba(11,102,106,0.14),inset_0_1px_2px_rgba(255,255,255,1)] z-20 relative overflow-hidden group"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
-        <span className="text-[32px] font-bold text-[#041f23] tracking-tight font-['Inter',sans-serif] select-none">
+        <span className="text-[32px] font-bold text-[var(--hcf-041f23)] tracking-tight font-['Inter',sans-serif] select-none">
           {timeStr}{" "}
-          <span className="text-xs font-semibold text-[#0B666A]/75 uppercase ml-2 tracking-widest">
+          <span className="text-xs font-semibold text-[var(--hcf-0b666a)]/75 uppercase ml-2 tracking-widest">
             EST
           </span>
         </span>
@@ -3472,11 +3472,11 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
       label: "WHAT WE DISCUSS",
       title: "Case clarity",
       description: "Practical guidance on exactly what will move your case forward.",
-      accent: "#0B666A",
-      bg: "rgba(245,250,248,0.96)",
-      pillBg: "rgba(11, 102, 106, 0.08)",
-      textColor: "#0F1F2A",
-      labelColor: "#0B666A",
+      accent: "var(--hcf-0b666a)",
+      bg: "color-mix(in srgb, var(--hcb-f5faf8) 96%, transparent)",
+      pillBg: "color-mix(in srgb, var(--hcb-0b666a) 8%, transparent)",
+      textColor: "var(--hcf-0f1f2a)",
+      labelColor: "var(--hcf-0b666a)",
       number: "01",
       items: helpWith,
       baseDelay: 0.6,
@@ -3485,11 +3485,11 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
       label: "WHAT YOU LEAVE WITH",
       title: "A real next move",
       description: "A clearer decision and a tight plan for the next steps.",
-      accent: "#B07D5B",
-      bg: "rgba(249,248,246,0.96)",
-      pillBg: "rgba(176, 125, 91, 0.10)",
-      textColor: "#0F1F2A",
-      labelColor: "#B07D5B",
+      accent: "var(--hcf-b07d5b)",
+      bg: "color-mix(in srgb, var(--hcb-f9f8f6) 96%, transparent)",
+      pillBg: "color-mix(in srgb, var(--hcb-b07d5b) 10%, transparent)",
+      textColor: "var(--hcf-0f1f2a)",
+      labelColor: "var(--hcf-b07d5b)",
       number: "02",
       items: leaveWith,
       baseDelay: 0.75,
@@ -3528,7 +3528,7 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/50 backdrop-blur-md border border-white/80 mb-8 shadow-[0_4px_12px_rgba(11,102,106,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]"
+              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-surface-raised/50 backdrop-blur-md border border-white/80 mb-8 shadow-[0_4px_12px_rgba(11,102,106,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]"
             >
               <motion.div
                 animate={{ scale: [1, 1.2, 1], opacity: [0.7, 1, 0.7] }}
@@ -3537,9 +3537,9 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="w-1.5 h-1.5 rounded-full bg-[#0B666A]"
+                className="w-1.5 h-1.5 rounded-full bg-[var(--hcb-0b666a)]"
               />
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#0B666A] font-bold">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--hcf-0b666a)] font-bold">
                 One-On-One Guidance
               </span>
             </motion.div>
@@ -3547,14 +3547,14 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
             {/* Animated Title with line-by-line reveal */}
             <h2
               id="consultation-heading"
-              className="mt-4 mb-0 max-w-full font-extrabold text-[#162126] md:max-w-[640px] lg:max-w-none"
+              className="mt-4 mb-0 max-w-full font-extrabold text-[var(--hcf-162126)] md:max-w-[640px] lg:max-w-none"
               style={{
                 fontSize: "clamp(30px,4.2vw,60px)",
                 lineHeight: 1.0,
               }}
             >
               You don&apos;t have to do it{" "}
-              <span className="inline-block text-[#0B666A]">alone.</span>
+              <span className="inline-block text-[var(--hcf-0b666a)]">alone.</span>
             </h2>
 
             <motion.p
@@ -3562,7 +3562,7 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="mt-4 mb-0 max-w-full text-[#4a5c62] md:max-w-[540px] lg:max-w-none"
+              className="mt-4 mb-0 max-w-full text-[var(--hcf-4a5c62)] md:max-w-[540px] lg:max-w-none"
               style={{
                 fontSize: "clamp(14px,1.15vw,17px)",
                 lineHeight: 1.68,
@@ -3684,7 +3684,7 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
           className="flex flex-col items-center justify-center w-full relative"
         >
           {/* Subtle connecting line */}
-          <div className="absolute top-[40%] bottom-[20%] w-[1px] bg-gradient-to-b from-transparent via-[#0B666A]/20 to-transparent -z-10" />
+          <div className="absolute top-[40%] bottom-[20%] w-[1px] bg-gradient-to-b from-transparent via-[var(--hcb-0b666a)]/20 to-transparent -z-10" />
 
           {/* Availability Header */}
           <motion.div
@@ -3694,16 +3694,16 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
             transition={{ duration: 1, delay: 0.6 }}
             className="flex flex-col items-center mb-10 gap-4"
           >
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-[#0B666A]/20 shadow-[0_2px_12px_rgba(11,102,106,0.1),inset_0_1px_0_rgba(255,255,255,0.8)]">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-raised/60 backdrop-blur-md border border-[var(--hcl-0b666a)]/20 shadow-[0_2px_12px_rgba(11,102,106,0.1),inset_0_1px_0_rgba(255,255,255,0.8)]">
               <div className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0B666A] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0B666A]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--hcb-0b666a)] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--hcb-0b666a)]"></span>
               </div>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#2C3E3F] font-bold">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--hcf-2c3e3f)] font-bold">
                 Availability
               </span>
             </div>
-            <p className="text-[13px] text-[#4A5D5E] font-medium text-center max-w-[240px] leading-relaxed">
+            <p className="text-[13px] text-[var(--hcf-4a5d5e)] font-medium text-center max-w-[240px] leading-relaxed">
               Scheduled around your convenience. Choose what works best for you.
             </p>
           </motion.div>
@@ -3714,7 +3714,7 @@ export function ConsultationBanner({ onConsultationClick }: { onConsultationClic
           {/* CTA Button */}
           <button
             onClick={onConsultationClick}
-            className="mt-14 inline-flex min-h-11 w-full max-w-[280px] items-center justify-center gap-2 rounded-[13px] border border-[#0d7377] bg-[#0d7377] px-5 text-sm font-bold text-white shadow-[0_10px_24px_rgba(13,115,119,0.22)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0d7377]/20"
+            className="mt-14 inline-flex min-h-11 w-full max-w-[280px] items-center justify-center gap-2 rounded-[13px] border border-[var(--hcl-0d7377)] bg-[var(--hcb-0d7377)] px-5 text-sm font-bold text-white shadow-[0_10px_24px_rgba(13,115,119,0.22)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--hcl-0d7377)]/20"
           >
             Book a Consultation
             <ArrowRight className="size-4" />
@@ -3741,24 +3741,24 @@ export function ConsultationPreviewVisual() {
 
   return (
     <div className="flex items-center justify-center lg:items-center lg:justify-start lg:grid lg:gap-4 md:grid-cols-[minmax(0,1fr)_254px] md:gap-5 lg:grid-cols-[minmax(0,460px)_254px] mt-6 lg:mt-8">
-      <div className="rounded-[20px] border border-[rgba(40,50,60,0.08)] bg-[rgba(248,245,240,0.95)] p-6 shadow-[0_16px_30px_rgba(37,41,46,0.08)] sm:p-[26px]">
-        <span className="mb-5 inline-flex h-[30px] items-center rounded-full bg-[#cfeee3] px-3.5 text-[11px] font-bold uppercase tracking-[0.03em] text-[#24564c]">
+      <div className="rounded-[20px] border border-[color-mix(in srgb, var(--hcl-28323c) 8%, transparent)] bg-[color-mix(in srgb, var(--hcb-f8f5f0) 95%, transparent)] p-6 shadow-[0_16px_30px_rgba(37,41,46,0.08)] sm:p-[26px]">
+        <span className="mb-5 inline-flex h-[30px] items-center rounded-full bg-[var(--hcb-cfeee3)] px-3.5 text-[11px] font-bold uppercase tracking-[0.03em] text-[var(--hcf-24564c)]">
           One-on-one guidance
         </span>
-        <h3 className="mb-7 text-[30px] font-black leading-none tracking-[-0.035em] text-[#12233a] sm:text-[32px]">
+        <h3 className="mb-7 text-[30px] font-black leading-none tracking-[-0.035em] text-[var(--hcf-12233a)] sm:text-[32px]">
           IR-1 Consultation
         </h3>
         <div className="flex flex-col gap-3">
           {topics.map(({ label, icon: Icon }) => (
             <div
               key={label}
-              className="grid min-h-[64px] grid-cols-[42px_1fr_24px] items-center gap-3 rounded-[14px] border border-[rgba(34,44,55,0.06)] bg-white/50 px-4"
+              className="grid min-h-[64px] grid-cols-[42px_1fr_24px] items-center gap-3 rounded-[14px] border border-[color-mix(in srgb, var(--hcl-222c37) 6%, transparent)] bg-surface-raised/50 px-4"
             >
-              <span className="flex size-[42px] items-center justify-center text-[#154f50]">
+              <span className="flex size-[42px] items-center justify-center text-[var(--hcf-154f50)]">
                 <Icon className="size-8" strokeWidth={1.8} />
               </span>
-              <span className="text-lg font-medium leading-tight text-[#111c29]">{label}</span>
-              <span className="flex size-6 items-center justify-center rounded-full bg-[#4f9a71] text-white">
+              <span className="text-lg font-medium leading-tight text-[var(--hcf-111c29)]">{label}</span>
+              <span className="flex size-6 items-center justify-center rounded-full bg-[var(--hcb-4f9a71)] text-white">
                 <Check className="size-3.5" strokeWidth={3} />
               </span>
             </div>
@@ -3767,21 +3767,21 @@ export function ConsultationPreviewVisual() {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="rounded-[18px] border border-[rgba(40,50,60,0.08)] bg-[rgba(248,245,240,0.95)] p-5 shadow-[0_16px_30px_rgba(37,41,46,0.08)]">
+        <div className="rounded-[18px] border border-[color-mix(in srgb, var(--hcl-28323c) 8%, transparent)] bg-[color-mix(in srgb, var(--hcb-f8f5f0) 95%, transparent)] p-5 shadow-[0_16px_30px_rgba(37,41,46,0.08)]">
           <div className="mb-4 flex items-center gap-2.5">
-            <Calendar className="size-[22px] text-[#154f50]" strokeWidth={1.8} />
-            <h4 className="m-0 text-[17px] font-black uppercase tracking-[-0.01em] text-[#101b27]">
+            <Calendar className="size-[22px] text-[var(--hcf-154f50)]" strokeWidth={1.8} />
+            <h4 className="m-0 text-[17px] font-black uppercase tracking-[-0.01em] text-[var(--hcf-101b27)]">
               Availability
             </h4>
           </div>
-          <p className="mb-3 text-[13px] text-[#6b7785]">
+          <p className="mb-3 text-[13px] text-[var(--hcf-6b7785)]">
             Scheduled around your convenience. Choose what works best for you.
           </p>
           <div className="flex flex-col gap-3">
             {slots.map((slot) => (
               <div
                 key={slot}
-                className="flex h-[44px] items-center rounded-[999px] border border-[rgba(34,44,55,0.04)] bg-[#ebe8e1]/70 px-4 text-[15px] font-medium text-[#111827]"
+                className="flex h-[44px] items-center rounded-[999px] border border-[color-mix(in srgb, var(--hcl-222c37) 4%, transparent)] bg-[var(--hcb-ebe8e1)]/70 px-4 text-[15px] font-medium text-[var(--hcf-111827)]"
               >
                 {slot}
               </div>
@@ -3789,9 +3789,9 @@ export function ConsultationPreviewVisual() {
           </div>
         </div>
 
-        <div className="rounded-[18px] border border-[rgba(40,50,60,0.08)] bg-[rgba(248,245,240,0.95)] p-5 shadow-[0_16px_30px_rgba(37,41,46,0.08)]">
+        <div className="rounded-[18px] border border-[color-mix(in srgb, var(--hcl-28323c) 8%, transparent)] bg-[color-mix(in srgb, var(--hcb-f8f5f0) 95%, transparent)] p-5 shadow-[0_16px_30px_rgba(37,41,46,0.08)]">
           <div className="mb-5 flex items-start justify-between gap-4">
-            <h4 className="m-0 text-[18px] font-black leading-tight tracking-[-0.02em] text-[#111827]">
+            <h4 className="m-0 text-[18px] font-black leading-tight tracking-[-0.02em] text-[var(--hcf-111827)]">
               What you&apos;ll leave with
             </h4>
             <div
@@ -3799,7 +3799,7 @@ export function ConsultationPreviewVisual() {
                 width: 24,
                 height: 24,
                 borderRadius: "50%",
-                background: "#fef3c7",
+                background: "var(--hcb-fef3c7)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -3809,7 +3809,7 @@ export function ConsultationPreviewVisual() {
                 style={{
                   width: 10,
                   height: 10,
-                  background: "#d97706",
+                  background: "var(--hcb-d97706)",
                   borderRadius: 2,
                 }}
               />
@@ -3818,10 +3818,10 @@ export function ConsultationPreviewVisual() {
           <div className="flex flex-col gap-4">
             {outcomes.map(({ label, icon: Icon }) => (
               <div key={label} className="grid grid-cols-[30px_1fr] items-start gap-3">
-                <span className="flex size-[30px] items-center justify-center text-[#154f50]">
+                <span className="flex size-[30px] items-center justify-center text-[var(--hcf-154f50)]">
                   <Icon className="size-7" strokeWidth={1.8} />
                 </span>
-                <span className="text-[15px] font-medium leading-snug text-[#111827]">{label}</span>
+                <span className="text-[15px] font-medium leading-snug text-[var(--hcf-111827)]">{label}</span>
               </div>
             ))}
           </div>
@@ -3877,14 +3877,14 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
   const isAllDone = doneCount === docs.length;
 
   return (
-    <div className="flex-1 p-8 bg-[#f9fafb]">
+    <div className="flex-1 p-8 bg-[var(--hcb-f9fafb)]">
       <div className="flex items-center justify-between mb-2">
-        <h1 className="text-3xl font-black text-[#162126]">Gather Documents</h1>
-        <div className="flex items-center gap-2 text-[12px] font-bold text-[#0d7377] bg-white px-3 py-1 rounded-full border border-[#dde8e6]">
+        <h1 className="text-3xl font-black text-[var(--hcf-162126)]">Gather Documents</h1>
+        <div className="flex items-center gap-2 text-[12px] font-bold text-[var(--hcf-0d7377)] bg-surface-raised px-3 py-1 rounded-full border border-[var(--hcl-dde8e6)]">
           {doneCount} / {docs.length} COLLECTED
         </div>
       </div>
-      <p className="text-[#6b8097] max-w-xl leading-relaxed mb-8">
+      <p className="text-[var(--hcf-6b8097)] max-w-xl leading-relaxed mb-8">
         Prepare the documents needed for your IR-1 spouse petition. In the full app, you get
         Pakistan-specific guides for each.
       </p>
@@ -3896,16 +3896,16 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
             <div
               key={doc.id}
               onClick={() => toggleDoc(doc.id)}
-              className={`group flex items-center justify-between rounded-2xl border-2 p-4 transition-all cursor-pointer bg-white ${
+              className={`group flex items-center justify-between rounded-2xl border-2 p-4 transition-all cursor-pointer bg-surface-raised ${
                 isDone
-                  ? "border-[#0d7377] shadow-sm"
-                  : "border-transparent shadow-sm hover:border-[#dde8e6]"
+                  ? "border-[var(--hcl-0d7377)] shadow-sm"
+                  : "border-transparent shadow-sm hover:border-[var(--hcl-dde8e6)]"
               }`}
             >
               <div className="flex items-center gap-4">
                 <div
                   className={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-all ${
-                    isDone ? "bg-[#0d7377] text-white" : "bg-slate-50 text-slate-400"
+                    isDone ? "bg-[var(--hcb-0d7377)] text-white" : "bg-surface text-faint"
                   }`}
                 >
                   {doc.icon}
@@ -3913,19 +3913,19 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
                 <div>
                   <h4
                     className={`font-black text-[15px] ${
-                      isDone ? "text-[#0d7377]" : "text-[#162126]"
+                      isDone ? "text-[var(--hcf-0d7377)]" : "text-[var(--hcf-162126)]"
                     }`}
                   >
                     {doc.name}
                   </h4>
-                  <p className="text-[12px] text-[#6b8097]">{doc.subtitle}</p>
+                  <p className="text-[12px] text-[var(--hcf-6b8097)]">{doc.subtitle}</p>
                 </div>
               </div>
               <div
                 className={`flex size-8 items-center justify-center rounded-full border-2 transition-all ${
                   isDone
-                    ? "bg-[#0d7377] border-[#0d7377] text-white"
-                    : "border-[#dde8e6] text-transparent group-hover:border-[#0d7377]"
+                    ? "bg-[var(--hcb-0d7377)] border-[var(--hcl-0d7377)] text-white"
+                    : "border-[var(--hcl-dde8e6)] text-transparent group-hover:border-[var(--hcl-0d7377)]"
                 }`}
               >
                 <Check size={16} strokeWidth={4} />
@@ -3935,9 +3935,9 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
         })}
       </div>
 
-      <div className="mt-10 p-5 rounded-2xl bg-[#051738] text-white flex items-center justify-between">
+      <div className="mt-10 p-5 rounded-2xl bg-[var(--hcb-051738)] text-white flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-xl bg-white/10 flex items-center justify-center">
+          <div className="size-10 rounded-xl bg-surface-raised/10 flex items-center justify-center">
             <Lock className="size-5 text-white/60" />
           </div>
           <div>
@@ -3947,7 +3947,7 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
             </div>
           </div>
         </div>
-        <button className="rounded-lg bg-white/10 px-4 py-2 text-[11px] font-black uppercase tracking-wider hover:bg-white/20 transition-all">
+        <button className="rounded-lg bg-surface-raised/10 px-4 py-2 text-[11px] font-black uppercase tracking-wider hover:bg-surface-raised/20 transition-all">
           Upgrade
         </button>
       </div>
@@ -3957,7 +3957,7 @@ export function StepDocsDemo({ onComplete }: { onComplete: () => void }) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           onClick={onComplete}
-          className="mt-8 w-full rounded-2xl bg-[#0d7377] py-5 text-base font-black uppercase tracking-widest text-white shadow-xl hover:bg-[#0a5c5f] transition-all"
+          className="mt-8 w-full rounded-2xl bg-[var(--hcb-0d7377)] py-5 text-base font-black uppercase tracking-widest text-white shadow-xl hover:bg-[var(--hcb-0a5c5f)] transition-all"
         >
           Confirm Documents & Continue
         </motion.button>
@@ -3970,7 +3970,7 @@ export function JourneyConsultationBand({ children }: { children: React.ReactNod
     <div
       className="relative overflow-hidden"
       style={{
-        background: "linear-gradient(155deg, #f5fdf9 0%, #f9fdff 50%, #fffdf7 100%)",
+        background: "linear-gradient(155deg, var(--hcb-f5fdf9) 0%, var(--hcb-f9fdff) 50%, var(--hcb-fffdf7) 100%)",
       }}
     >
       {/* Top hairline */}
@@ -3979,7 +3979,7 @@ export function JourneyConsultationBand({ children }: { children: React.ReactNod
         className="absolute inset-x-0 top-0 h-px"
         style={{
           background:
-            "linear-gradient(90deg, transparent 0%, rgba(13,115,119,0.12) 40%, rgba(13,115,119,0.12) 60%, transparent 100%)",
+            "linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--hcb-0d7377) 12%, transparent) 40%, color-mix(in srgb, var(--hcb-0d7377) 12%, transparent) 60%, transparent 100%)",
         }}
       />
       {/* Centre teal bloom */}
@@ -3990,7 +3990,7 @@ export function JourneyConsultationBand({ children }: { children: React.ReactNod
           width: "60%",
           height: "80%",
           borderRadius: "50%",
-          background: "radial-gradient(ellipse, rgba(13,115,119,0.04) 0%, transparent 65%)",
+          background: "radial-gradient(ellipse, color-mix(in srgb, var(--hcb-0d7377) 4%, transparent) 0%, transparent 65%)",
         }}
       />
       <div className="relative z-10">{children}</div>
@@ -4005,7 +4005,7 @@ const signpostTools = [
     title: "Photo Booth",
     description: "Make a compliant passport/visa photo in minutes.",
     icon: Camera,
-    color: "#F43F5E", // Rose
+    color: "var(--hcf-f43f5e)", // Rose
     href: "/passport",
   },
   {
@@ -4013,7 +4013,7 @@ const signpostTools = [
     title: "PDF Tool Kit",
     description: "Merge • compress • convert • edit, all in one toolkit.",
     icon: Files,
-    color: "#EC4899", // Pink
+    color: "var(--hcf-ec4899)", // Pink
     href: "/pdf-processing",
   },
   {
@@ -4021,7 +4021,7 @@ const signpostTools = [
     title: "221(g) Action Planner",
     description: "Step-by-step next moves after 221(g) or Administrative Processing.",
     icon: LifeBuoy,
-    color: "#6366F1", // Indigo
+    color: "var(--hcf-6366f1)", // Indigo
     href: "/221g-action-planner",
   },
   {
@@ -4029,7 +4029,7 @@ const signpostTools = [
     title: "Smart Form Filler",
     description: "Auto-fills your official form and generates a ready-to-upload PDF.",
     icon: Wand2,
-    color: "#06B6D4", // Cyan
+    color: "var(--hcf-06b6d4)", // Cyan
     href: "/visa-forms",
   },
   {
@@ -4037,7 +4037,7 @@ const signpostTools = [
     title: "Case Strength Analyzer",
     description: "Instant AI case strength score + gaps to fix before NVC/Interview.",
     icon: Brain,
-    color: "#8B5CF6", // Violet
+    color: "var(--hcf-8b5cf6)", // Violet
     href: "/visa-case-strength-checker",
   },
   {
@@ -4045,7 +4045,7 @@ const signpostTools = [
     title: "Interview Prep",
     description: "Prepare smarter and deliver confident answers when it matters most.",
     icon: MessageSquare,
-    color: "#A78BFA", // Violet/Purple
+    color: "var(--hcf-a78bfa)", // Violet/Purple
     href: "/interview-prep",
   },
   {
@@ -4053,7 +4053,7 @@ const signpostTools = [
     title: "Sponsorship Calculator",
     description: "Auto-check income/assets and tell you what you still need.",
     icon: Calculator,
-    color: "#10B981", // Emerald
+    color: "var(--hcf-10b981)", // Emerald
     href: "/affidavit-support-calculator",
   },
   {
@@ -4061,7 +4061,7 @@ const signpostTools = [
     title: "DQ Status Check",
     description: "Track interview scheduling movement and trends by category.",
     icon: Clock,
-    color: "#F59E0B", // Amber
+    color: "var(--hcf-f59e0b)", // Amber
     href: "/iv-tool",
   },
   {
@@ -4069,7 +4069,7 @@ const signpostTools = [
     title: "Snap & Sign",
     description: "Create a clean digital signature for your forms.",
     icon: PenTool,
-    color: "#EF4444", // Red
+    color: "var(--hcf-ef4444)", // Red
     href: "/signature-image-processing",
   },
 ];
@@ -4137,7 +4137,7 @@ export function AnimatedToolsSignpost() {
       <div className="absolute left-[calc(50%-3px)] top-[2px] bottom-[2px] w-[6px] bg-gradient-to-b from-slate-300 via-slate-400 to-slate-300 border-x border-slate-500/20 z-10 shadow-[inset_0.5px_0_0.5px_rgba(255,255,255,0.45)]" />
 
       {/* Cylindrical Top Cap Ellipse (Centered precisely at 50%) */}
-      <div className="absolute left-[calc(50%-6px)] top-0 w-[12px] h-[5px] rounded-full bg-white border-2 border-slate-500 z-20 shadow-[inset_0_0.5px_1px_rgba(0,0,0,0.15)]" />
+      <div className="absolute left-[calc(50%-6px)] top-0 w-[12px] h-[5px] rounded-full bg-surface-raised border-2 border-slate-500 z-20 shadow-[inset_0_0.5px_1px_rgba(0,0,0,0.15)]" />
 
       {/* Cylindrical Bottom Cap Ellipse (Centered precisely at 50%) */}
       <div className="absolute left-[calc(50%-6px)] bottom-0 w-[12px] h-[5px] rounded-full bg-slate-300 border-2 border-slate-500 z-20 shadow-[inset_0_-0.5px_1px_rgba(0,0,0,0.15)]" />
@@ -4203,11 +4203,11 @@ export function AnimatedToolsSignpost() {
                     animate="animate"
                     whileHover="hover"
                     custom={k}
-                    className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-white border-2 z-20 cursor-pointer"
+                    className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-surface-raised border-2 z-20 cursor-pointer"
                     style={{
                       borderColor: tool.color,
                       color: tool.color,
-                      boxShadow: `0 4px 12px ${tool.color}1c, inset 0 1px 2px rgba(255,255,255,0.9)`,
+                      boxShadow: `0 4px 12px ${tool.color}1c, inset 0 1px 2px color-mix(in srgb, var(--surface-raised) 90%, transparent)`,
                       transformOrigin: "top center",
                       WebkitFontSmoothing: "subpixel-antialiased",
                     }}
@@ -4236,14 +4236,14 @@ export function AnimatedToolsSignpost() {
                       backfaceVisibility: "hidden",
                       transform: "translate3d(0, 0, 0)",
                     }}
-                    className="w-full h-[64px] p-2.5 flex flex-col justify-center rounded-xl bg-white border border-slate-200/80 shadow-[0_3px_10px_rgba(0,0,0,0.03)] cursor-pointer text-left transition-all duration-300 hover:border-slate-300 hover:shadow-[0_4px_14px_rgba(0,0,0,0.05)]"
+                    className="w-full h-[64px] p-2.5 flex flex-col justify-center rounded-xl bg-surface-raised border border-line/80 shadow-[0_3px_10px_rgba(0,0,0,0.03)] cursor-pointer text-left transition-all duration-300 hover:border-line-strong hover:shadow-[0_4px_14px_rgba(0,0,0,0.05)]"
                   >
-                    <span className="text-[10px] font-black text-slate-800 leading-snug tracking-tight truncate">
+                    <span className="text-[10px] font-black text-strong leading-snug tracking-tight truncate">
                       {tool.title}
                     </span>
                     <span
                       title={tool.description}
-                      className="text-[8.5px] font-semibold text-slate-500 leading-normal mt-0.5 line-clamp-2"
+                      className="text-[8.5px] font-semibold text-subtle leading-normal mt-0.5 line-clamp-2"
                     >
                       {tool.description}
                     </span>
@@ -4269,12 +4269,12 @@ export function AnimatedToolsSignpost() {
                       backfaceVisibility: "hidden",
                       transform: "translate3d(0, 0, 0)",
                     }}
-                    className="w-full h-[64px] p-2.5 flex flex-col justify-center rounded-xl bg-white border border-slate-200/80 shadow-[0_3px_10px_rgba(0,0,0,0.03)] cursor-pointer text-left transition-all duration-300 hover:border-slate-300 hover:shadow-[0_4px_14px_rgba(0,0,0,0.05)]"
+                    className="w-full h-[64px] p-2.5 flex flex-col justify-center rounded-xl bg-surface-raised border border-line/80 shadow-[0_3px_10px_rgba(0,0,0,0.03)] cursor-pointer text-left transition-all duration-300 hover:border-line-strong hover:shadow-[0_4px_14px_rgba(0,0,0,0.05)]"
                   >
-                    <span className="text-[10px] font-black text-slate-800 leading-snug tracking-tight truncate">
+                    <span className="text-[10px] font-black text-strong leading-snug tracking-tight truncate">
                       {tool.title}
                     </span>
-                    <span className="text-[8.5px] font-semibold text-slate-500 leading-normal mt-0.5 line-clamp-2">
+                    <span className="text-[8.5px] font-semibold text-subtle leading-normal mt-0.5 line-clamp-2">
                       {tool.description}
                     </span>
                   </motion.div>
@@ -4294,11 +4294,11 @@ export function AnimatedToolsSignpost() {
                     animate="animate"
                     whileHover="hover"
                     custom={k}
-                    className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-white border-2 z-20 cursor-pointer"
+                    className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-surface-raised border-2 z-20 cursor-pointer"
                     style={{
                       borderColor: tool.color,
                       color: tool.color,
-                      boxShadow: `0 4px 12px ${tool.color}1c, inset 0 1px 2px rgba(255,255,255,0.9)`,
+                      boxShadow: `0 4px 12px ${tool.color}1c, inset 0 1px 2px color-mix(in srgb, var(--surface-raised) 90%, transparent)`,
                       transformOrigin: "top center",
                       WebkitFontSmoothing: "subpixel-antialiased",
                     }}
@@ -4450,7 +4450,7 @@ function OrbitToolCard({
     >
       {/* Badge */}
       <div className="relative w-14 h-14 flex items-center justify-center">
-        <div className="absolute inset-0 rounded-full bg-white border border-white/60 shadow-sm" />
+        <div className="absolute inset-0 rounded-full bg-surface-raised border border-white/60 shadow-sm" />
         <div
           className={`z-10 flex size-10 items-center justify-center rounded-full ${tool.accentClass ?? "bg-slate-700"} shadow-md text-white`}
         >
@@ -4462,18 +4462,18 @@ function OrbitToolCard({
       <motion.div
         whileHover={{ y: -3, scale: 1.03, boxShadow: "0 10px 20px rgba(0,0,0,0.06)" }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
-        className="mt-3 w-[135px] bg-white border border-slate-100 rounded-xl p-2.5 flex flex-col items-center text-center shadow-[0_4px_10px_rgba(0,0,0,0.04)]"
+        className="mt-3 w-[135px] bg-surface-raised border border-slate-100 rounded-xl p-2.5 flex flex-col items-center text-center shadow-[0_4px_10px_rgba(0,0,0,0.04)]"
       >
-        <h4 className="text-[11px] font-black leading-tight text-slate-800">{tool.title}</h4>
+        <h4 className="text-[11px] font-black leading-tight text-strong">{tool.title}</h4>
         <p
-          className="text-[9.5px] text-slate-500 mt-1 leading-snug overflow-hidden line-clamp-3"
+          className="text-[9.5px] text-subtle mt-1 leading-snug overflow-hidden line-clamp-3"
           title={tool.desc}
         >
           {tool.desc}
         </p>
         <Link
           href={tool.href}
-          className="mt-2 inline-flex items-center gap-1 rounded-full border border-slate-200 px-2.5 py-1 text-[9px] font-black text-slate-700 no-underline hover:bg-slate-50"
+          className="mt-2 inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[9px] font-black text-default no-underline hover:bg-surface"
         >
           Use Tool <ArrowRight size={8} strokeWidth={3} />
         </Link>
@@ -4589,7 +4589,7 @@ export function ToolsBucketDiagram() {
             cy="118"
             rx="30"
             ry="10"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
           />
@@ -4598,7 +4598,7 @@ export function ToolsBucketDiagram() {
             cy="118"
             rx="30"
             ry="10"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
           />
@@ -4607,7 +4607,7 @@ export function ToolsBucketDiagram() {
             cy="283"
             rx="35"
             ry="12"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
           />
@@ -4616,7 +4616,7 @@ export function ToolsBucketDiagram() {
             cy="95"
             rx="55"
             ry="18"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
           />
@@ -4624,14 +4624,14 @@ export function ToolsBucketDiagram() {
           {/* Dotted Arcs connecting Left/Right to Bottom (Smooth continuous lines, no arrows) */}
           <path
             d="M 50,110 C 50,200 100,290 155,290"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
             strokeLinecap="round"
           />
           <path
             d="M 390,110 C 390,200 340,290 285,290"
-            stroke="#cbd5e1"
+            stroke="var(--line-strong)"
             strokeWidth="1.5"
             strokeDasharray="3 3"
             strokeLinecap="round"
@@ -4673,16 +4673,16 @@ export function ToolsBucketDiagram() {
                 ? { scale: 1.02, y: -2, boxShadow: "0 12px 24px rgba(0,0,0,0.08)" }
                 : { scale: 1, y: 0, boxShadow: "0 4px 10px rgba(0,0,0,0.04)" }
             }
-            className="mt-1 w-[220px] bg-white border border-slate-100 rounded-[20px] p-3 flex items-center gap-3 text-left transition-all duration-300 z-20"
+            className="mt-1 w-[220px] bg-surface-raised border border-slate-100 rounded-[20px] p-3 flex items-center gap-3 text-left transition-all duration-300 z-20"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e8f1fe] text-[#1a73e8] border border-blue-100/30">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--hcb-e8f1fe)] text-[var(--hcf-1a73e8)] border border-blue-100/30">
               <FolderOpen size={16} strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
               <h4 className="text-[12px] font-black text-slate-850 leading-none">
                 Everything you need
               </h4>
-              <p className="text-[9.5px] text-slate-500 font-semibold leading-normal mt-1">
+              <p className="text-[9.5px] text-subtle font-semibold leading-normal mt-1">
                 All tools and resources in one place.
               </p>
             </div>
@@ -4754,7 +4754,7 @@ export function SpinningToolsSignpost() {
 
   // Top, middle, and bottom slot positions (Symmetrical 18px top/bottom margins and gaps)
   const slotYCoordinates = [18, 71, 124];
-  const slotColors = ["#f59e0b", "#0d5cb3", "#0f9648"];
+  const slotColors = ["var(--hcf-f59e0b)", "var(--hcf-0d5cb3)", "var(--hcf-0f9648)"];
 
   return (
     <div
@@ -4780,9 +4780,9 @@ export function SpinningToolsSignpost() {
         <div
           className="absolute left-[calc(50%-5px)] top-[3px] bottom-[6px] w-[10px] z-10 shadow-[inset_1px_0_1.5px_rgba(255,255,255,0.35),0_2px_4px_rgba(0,0,0,0.15)]"
           style={{
-            background: "linear-gradient(90deg, #091a2f 0%, #16365f 50%, #091a2f 100%)",
-            borderLeft: "1px solid #071424",
-            borderRight: "1px solid #071424",
+            background: "linear-gradient(90deg, var(--hcb-091a2f) 0%, var(--hcb-16365f) 50%, var(--hcb-091a2f) 100%)",
+            borderLeft: "1px solid var(--hcl-071424)",
+            borderRight: "1px solid var(--hcl-071424)",
           }}
         />
 
@@ -4790,8 +4790,8 @@ export function SpinningToolsSignpost() {
         <div
           className="absolute left-[calc(50%-9px)] top-0 w-[18px] h-[10px] rounded-[3px] z-20 shadow-[0_1.5px_3px_rgba(0,0,0,0.3)]"
           style={{
-            background: "linear-gradient(180deg, #224d80 0%, #0f2747 100%)",
-            border: "1.5px solid #071424",
+            background: "linear-gradient(180deg, var(--hcb-224d80) 0%, var(--hcb-0f2747) 100%)",
+            border: "1.5px solid var(--hcl-071424)",
           }}
         />
 
@@ -4799,8 +4799,8 @@ export function SpinningToolsSignpost() {
         <div
           className="absolute left-[calc(50%-9px)] bottom-[6px] w-[18px] h-[10px] rounded-[3px] z-20 shadow-[0_1.5px_3px_rgba(0,0,0,0.3)]"
           style={{
-            background: "linear-gradient(180deg, #224d80 0%, #0f2747 100%)",
-            border: "1.5px solid #071424",
+            background: "linear-gradient(180deg, var(--hcb-224d80) 0%, var(--hcb-0f2747) 100%)",
+            border: "1.5px solid var(--hcl-071424)",
           }}
         />
 
@@ -4834,7 +4834,7 @@ export function SpinningToolsSignpost() {
                     <motion.div
                       variants={circleVariants}
                       whileHover="hover"
-                      className="w-[42px] h-[42px] absolute z-20 rounded-full border-[2.5px] bg-white flex items-center justify-center shadow-[0_3px_6px_rgba(0,0,0,0.12)] cursor-pointer"
+                      className="w-[42px] h-[42px] absolute z-20 rounded-full border-[2.5px] bg-surface-raised flex items-center justify-center shadow-[0_3px_6px_rgba(0,0,0,0.12)] cursor-pointer"
                       style={{
                         left: "calc(50% - 116px)",
                         top: "1px",
@@ -4890,7 +4890,7 @@ export function SpinningToolsSignpost() {
                     >
                       <RightArrowSvg color={slotColor} />
                       <div
-                        className="absolute left-[20px] right-[20px] top-0 bottom-0 flex items-center justify-center font-extrabold text-[10px] text-[#0f294a] tracking-tight leading-tight text-center"
+                        className="absolute left-[20px] right-[20px] top-0 bottom-0 flex items-center justify-center font-extrabold text-[10px] text-[var(--hcf-0f294a)] tracking-tight leading-tight text-center"
                         style={{ WebkitFontSmoothing: "subpixel-antialiased" }}
                       >
                         {tool.title}
@@ -4920,7 +4920,7 @@ export function SpinningToolsSignpost() {
                     >
                       <LeftArrowSvg color={slotColor} />
                       <div
-                        className="absolute left-[20px] right-[20px] top-0 bottom-0 flex items-center justify-center font-extrabold text-[10px] text-[#0f294a] tracking-tight leading-tight text-center"
+                        className="absolute left-[20px] right-[20px] top-0 bottom-0 flex items-center justify-center font-extrabold text-[10px] text-[var(--hcf-0f294a)] tracking-tight leading-tight text-center"
                         style={{ WebkitFontSmoothing: "subpixel-antialiased" }}
                       >
                         {tool.title}
@@ -4953,7 +4953,7 @@ export function SpinningToolsSignpost() {
                     <motion.div
                       variants={circleVariants}
                       whileHover="hover"
-                      className="w-[42px] h-[42px] absolute z-20 rounded-full border-[2.5px] bg-white flex items-center justify-center shadow-[0_3px_6px_rgba(0,0,0,0.12)] cursor-pointer"
+                      className="w-[42px] h-[42px] absolute z-20 rounded-full border-[2.5px] bg-surface-raised flex items-center justify-center shadow-[0_3px_6px_rgba(0,0,0,0.12)] cursor-pointer"
                       style={{
                         right: "calc(50% - 116px)",
                         top: "1px",

@@ -227,6 +227,20 @@ How to convert a tool on `ToolLayout`:
 3. Rebuild gradients and hero sections from tokens.
 4. Add marketing routes to the list page by page, home page last.
 
+Progress:
+- [x] Pricing (`/pricing`, dark-ready): neutrals to tokens; plan cards (basic / premium / executive)
+  get `dark:` variants from the `--pg-*` vars in `globals.css` `.dark`; the explorer card
+  (`journey-explorer-card.tsx`) is tokenised too.
+- [x] Home hero (`(main)/home-page/herosection.tsx`): inline colours are CSS vars (`--hx-*` in
+  `globals.css`, light values = the old literals). Neutrals use the global tokens.
+- [x] Home (`/`, dark-ready): `app/page.tsx`, `components/home-page/*`, `(main)/home-page/*`, the
+  contact section (`Contact/GetInTouch.tsx`) and the chapter chips in `data/home-page-data.ts`.
+  Neutral literals map to the global tokens. Every other literal became a generated variable
+  `--hc{b|l|f}-<hex>` (fill / line / text) in the "Home page colours" block of `globals.css`: light =
+  the original hex, dark = a navy tint for light fills and lines, a lighter tint for dark text.
+  Shadows, SVG `fill=` / `stroke=` attributes and light text on coloured buttons keep their hex.
+  To retune a dark colour, edit its value in that `.dark` block, not the TSX.
+
 ---
 
 ## Phase 8: Default to system

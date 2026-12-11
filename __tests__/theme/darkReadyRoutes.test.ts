@@ -57,6 +57,8 @@ describe("isDarkReadyRoute", () => {
       "/book-appointment",
       "/police-verification",
       "/document-translation",
+      "/pricing",
+      "/",
     ]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);

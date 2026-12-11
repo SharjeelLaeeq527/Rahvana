@@ -516,9 +516,9 @@ export const chapters = [
       "File Form I-130 with USCIS to begin the IR-1 spouse visa process for your Pakistani spouse.",
     pct: 41,
     color: accent.chapter1,
-    border: "border-[#B9BBE2]",
-    tint: "bg-[#F0F1FB]",
-    text: "text-[#4E518C]",
+    border: "border-[var(--hcl-b9bbe2)]",
+    tint: "bg-[var(--hcb-f0f1fb)]",
+    text: "text-[var(--hcf-4e518c)]",
     steps: [
       ["step_1_1", "Determine Eligibility", "Confirm IR-1 qualification", "done"],
       ["step_1_2", "Gather Required Documents", "Pakistan-specific full checklist", "done"],
@@ -535,9 +535,9 @@ export const chapters = [
       "Pay fees, complete DS-260, prepare civil and financial documents, and track documentary qualification.",
     pct: 28,
     color: accent.chapter2,
-    border: "border-[#8B4388]",
-    tint: "bg-[#F4E6F3]",
-    text: "text-[#520A50]",
+    border: "border-[var(--hcl-8b4388)]",
+    tint: "bg-[var(--hcb-f4e6f3)]",
+    text: "text-[var(--hcf-520a50)]",
     steps: [
       ["step_2_1", "Access CEAC Case", "Secure case details & sign in", "done"],
       ["step_2_2", "Pay NVC Fees", "AOS & IV fee payment", "current"],
@@ -559,9 +559,9 @@ export const chapters = [
       "Prepare medical clearance, courier registration, original documents, interview readiness, and outcome tracking.",
     pct: 9,
     color: accent.chapter3,
-    border: "border-[#31415F]",
-    tint: "bg-[#E8ECF3]",
-    text: "text-[#051738]",
+    border: "border-[var(--hcl-31415f)]",
+    tint: "bg-[var(--hcb-e8ecf3)]",
+    text: "text-[var(--hcf-051738)]",
     steps: [
       ["step_3_1", "Schedule Medical Examination", "Official medical clearance", "current"],
       [
