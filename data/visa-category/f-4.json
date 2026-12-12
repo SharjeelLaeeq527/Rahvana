@@ -7,7 +7,7 @@
     "status": "pending_legal_review",
     "reviewer": null,
     "reviewed_at": null,
-    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 to follow. Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md. Chapters 2 and 3 are still unmodified IR-5 placeholders (copied in commit 54ab86ad) and do not yet carry applicant_scope / per-applicant rules or F-4 copy."
+    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 have since been rewritten for F-4 with applicant_scope / per-applicant rules. Chapter 2 was fact-checked and proofread in Dec 2026 (I-601A vs I-601 for applicants abroad, CSPA age for 21+ derivative children, police certificate rule, passport validity per post, Visa Bulletin 'earlier than' cutoff); Chapter 3 has not had that review yet. Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md."
   },
   "chapters": [
     {
@@ -1611,7 +1611,7 @@
             "wallet_integration": {
               "portal_type": "USCIS"
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Credentials are stored locally for your session only. Manage them in your Portal Wallet."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Case details you save here are stored encrypted in your Rahvana Portal Wallet, where you can view or change them."
           },
           "applicant_scope": "case"
         },
@@ -4430,7 +4430,7 @@
       "chapter_number": 2,
       "chapter_name": "Chapter 2: Priority Date Wait & NVC Processing",
       "chapter_description": "Track your F-4 priority date on the Visa Bulletin, keep family details and documents current during the wait, then pay NVC fees, complete DS-260, and submit civil and financial documents for each applicant.",
-      "estimated_duration_months": "180 - 220",
+      "estimated_duration_months": "120 - 180",
       "display_order": 2,
       "steps": [
         {
@@ -4488,7 +4488,7 @@
             ],
             "notes_list": [
               "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
-              "Applicants born in Pakistan fall under the 'All Chargeability Areas Those Listed' column for the F4 category.",
+              "Applicants born in Pakistan fall under the 'All Chargeability Areas Except Those Listed' column for the F4 category.",
               "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
               "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
               "Once NVC notifies you that a visa is available, INA 203(g) requires you to take action at least once within 1 year or your registration may be terminated."
@@ -4499,9 +4499,9 @@
         {
           "step_key": "step_2_f4_family_updates",
           "step_number": 2,
-          "step_name": "Keep Family Details Current During the Wait",
-          "step_short_description": "Update spouse, children & contact info",
-          "step_description": "During the multi-year F-4 wait, family circumstances can change. Keep your sibling's derivative spouse and unmarried children roster accurate and keep addresses/emails current with USCIS and NVC so you never miss your Welcome Letter.",
+          "step_name": "Add & Update Family Members",
+          "step_short_description": "Who is coming now, who is joining later",
+          "step_description": "List everyone immigrating with your sibling: a husband or wife and unmarried children. Every step that is done once per person uses this list. Keep it current during the wait, and keep addresses and emails current with USCIS and NVC so you never miss your Welcome Letter.",
           "step_type": "tool",
           "who": "Petitioner and principal sibling",
           "where": "Rahvana Roster / NVC Public Inquiry Form",
@@ -4515,7 +4515,7 @@
           "display_order": 2,
           "actions": [
             "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
-            "Mark any derivative child who married as removed (marriage permanently disqualifies a derivative child)",
+            "Mark any derivative child who married as removed (a married child cannot immigrate as a derivative)",
             "Mark any family member planning to follow later as Joining Later",
             "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
           ],
@@ -4532,9 +4532,9 @@
           "tool_data": {
             "id": "step_2_f4_family_updates",
             "type": "f4_family_updates",
-            "eyebrow": "F-4 Wait-Period Roster",
-            "title": "Keep Family Details Current During the Wait",
-            "subtitle": "Manage your sibling's accompanying spouse and unmarried children, and track life events to report to USCIS or NVC.",
+            "eyebrow": "F-4 Family",
+            "title": "Add & Update Family Members",
+            "subtitle": "Add your sibling's husband or wife and unmarried children, set who is coming now or joining later, and see which life events to report to USCIS or NVC.",
             "chips": [
               {
                 "label": "Derivative Roster",
@@ -4562,7 +4562,7 @@
               },
               {
                 "title": "Derivative child marries",
-                "detail": "If a derivative child marries before immigrating, they are permanently disqualified from F-4 derivative status. Remove them from the active roster.",
+                "detail": "A derivative child must be unmarried when the visa is issued and when they enter the U.S. A child who marries cannot immigrate as a derivative while married; remove them from the active roster. If the marriage legally ends first, they may qualify again if still under 21 by CSPA age, so get legal advice before relying on it.",
                 "severity": "warning"
               },
               {
@@ -4633,7 +4633,7 @@
               }
             ],
             "guidelines": [
-              "Immigrant visa issuance requires a passport valid for at least 6 months beyond intended U.S. entry.",
+              "Passport validity rules for immigrant visas are set by each U.S. embassy, so check the U.S. Embassy Islamabad instructions. To be safe, plan for every passport to be valid at least 6 months beyond your expected travel date.",
               "Check that given names, surnames, parents' names, and dates of birth match across passports, CNICs, B-Forms (CRC), and birth certificates.",
               "Wait until NVC opens your case to request Pakistan Police Character Certificates, and wait for your Interview Letter before booking a Panel Physician medical exam."
             ],
@@ -4707,7 +4707,7 @@
             "rules_list": [
               "F-4 CSPA Age = (Child's biological age when visa becomes available under Chart A) minus (I-130 pending time between Filing/Priority Date and Approval Date).",
               "Visa availability date for consular processing is the later of the first day of the Visa Bulletin month in which Final Action Date becomes current or the I-130 Approval Date.",
-              "The child must remain unmarried until admitted to the U.S. as a permanent resident; marriage permanently disqualifies a derivative child.",
+              "The child must be unmarried when the visa is issued and when they are admitted to the U.S.; a married child cannot immigrate as a derivative. A child whose marriage legally ended counts as unmarried again, but should get legal advice.",
               "Once a visa becomes available, the child must seek to acquire LPR status within 1 year (e.g., submit DS-260 or pay IV fee) or CSPA protection is lost."
             ],
             "disclaimer": "Rahvana calculates F-4 CSPA projections from the dates you enter for educational guidance only. Complex age-out, retrogression, or prior-marriage questions should be reviewed by a qualified U.S. immigration attorney."
@@ -4851,7 +4851,7 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nCredentials are stored locally for your session only. Manage them in your Portal Wallet."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nCase details you save here are stored encrypted in your Rahvana Portal Wallet, where you can view or change them."
           }
         },
         {
@@ -4959,7 +4959,7 @@
                 "ss_label": "Case Access",
                 "ss_headline": "Case Number & Invoice ID Required",
                 "ss_desc": "ISL2026XXXXXX, Invoice ID confirmed",
-                "note": "Keep your NVC Welcome Letter accessible. Both numbers are case-sensitive.",
+                "note": "Keep your NVC Welcome Letter accessible. Type both numbers exactly as they appear on it.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/02-case-info.png"
@@ -4998,7 +4998,7 @@
                 "label": "Step 5 of 6, Submit payment",
                 "heading": "Submit payment from a U.S. bank account",
                 "screenTitle": "Submit payment from a U.S. bank account",
-                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; payments typically take 2 to 3 business days to clear from 'In Process' to 'Paid'.",
+                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; payments typically take 2 to 3 business days to clear from 'In Process' to 'Paid'. If the fee still shows unpaid after 10 calendar days, send your Pay.gov receipt to NVC through the Public Inquiry Form.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
@@ -5062,8 +5062,8 @@
               {
                 "id": "prior_overstay",
                 "trigger": "Prior U.S. overstay / unlawful presence declared",
-                "requirement": "Declare any unlawful presence; a provisional waiver (I-601A) or inadmissibility waiver may be needed before the interview.",
-                "source_basis": "9 FAM 504.4; INA 212(a)(9)(B), 8 USC 1182(a)(9)(B) unlawful presence bars"
+                "requirement": "Declare any past overstay or unlawful presence on the DS-260. Unlawful presence can bar a visa for 3 or 10 years from the date the person left the U.S., and the bar may already have run out if they left long ago. Applicants abroad request a waiver on Form I-601 after the interview (the provisional I-601A is only for people inside the U.S.). The waiver needs a U.S. citizen or green card holder spouse or parent who would face extreme hardship; the U.S. citizen sibling petitioner does not count. Speak to an immigration attorney before the interview.",
+                "source_basis": "INA 212(a)(9)(B)(i) and (v), 8 USC 1182(a)(9)(B); 8 CFR 212.7(a) (Form I-601) and 212.7(e) (I-601A, applicants in the U.S. only)"
               }
             ],
             "source_basis": "U.S. Department of State 9 FAM 504.4 (DS-260 adjudication); INA 212(a)(6)(C)."
@@ -5103,15 +5103,15 @@
             "chips": [
               {
                 "label": "Per-Applicant Step",
-                "role": "role"
+                "type": "role"
               },
               {
                 "label": "Rahvana Tool",
-                "tool": "tool"
+                "type": "tool"
               },
               {
                 "label": "CEAC Portal",
-                "uscis": "uscis"
+                "type": "uscis"
               }
             ],
             "alert_note": "Each applicant's DS-260 unlocks in CEAC only after their $325 IV fee posts as Paid. For derivative children under CSPA, submitting DS-260 within 1 year of Final Action visa availability satisfies the sought-to-acquire rule.",
@@ -5134,7 +5134,7 @@
                 "label": "F-4 family DS-260 rules",
                 "items": [
                   "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
-                  "Parents or the petitioner may complete and electronically sign for children under 14 or unable to sign, and must list who assisted",
+                  "A parent or legal guardian completes and signs the DS-260 for a young child, and lists who helped prepare it",
                   "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
@@ -5276,7 +5276,7 @@
           "step_number": 8,
           "step_name": "Prepare Civil Documents",
           "step_short_description": "Gather sibling, spouse, and child civil records",
-          "step_description": "Prepare and scan required civil documents for the principal sibling beneficiary and each accompanying spouse or unmarried child under 21, including birth and marriage records proving common parentage with the U.S. citizen petitioner.",
+          "step_description": "Prepare and scan required civil documents for the principal sibling beneficiary and each accompanying spouse or unmarried child (under 21, or under 21 by CSPA age), including birth and marriage records proving common parentage with the U.S. citizen petitioner.",
           "step_type": "tool",
           "who": "Each immigrating applicant (with petitioner birth and parent records)",
           "where": "Document gathering / Vault",
@@ -5318,7 +5318,7 @@
                       "id": "passport",
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
-                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (at least 6 months validity recommended)",
+                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (check the embassy validity rule; 6+ months recommended)",
                       "tags": [
                         "bene",
                         "govt"
@@ -5338,7 +5338,7 @@
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>Each immigrating family member needs an unexpired passport valid for at least 6 months beyond intended U.S. entry at the time of interview and visa issuance.</p>"
+                          "c": "<p>Each immigrating family member needs an unexpired passport. The minimum validity is set by the U.S. Embassy Islamabad instructions; to be safe, keep at least 6 months of validity beyond your expected U.S. entry at the time of the interview and visa issuance.</p>"
                         },
                         {
                           "t": "Consistency",
@@ -5355,7 +5355,7 @@
                         "bene",
                         "govt"
                       ],
-                      "external_href": "/guides/birth-certificate",
+                      "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
                       "applicant_relations": [
@@ -5387,7 +5387,7 @@
                         "pet",
                         "govt"
                       ],
-                      "external_href": "/guides/birth-certificate",
+                      "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
                       "applicant_relations": [
@@ -5434,7 +5434,7 @@
                       "id": "police",
                       "icon": "police",
                       "title": "Police Certificate (Ages 16+ Only)",
-                      "sub": "Required for applicants aged 16 or older who lived 6+ months in another country or 12+ months in nationality country",
+                      "sub": "Required for applicants aged 16 or older: from the country of nationality or residence (6+ months lived there), any other country (12+ months since age 16), and any country of arrest",
                       "tags": [
                         "bene",
                         "govt"
@@ -5451,7 +5451,7 @@
                       "sections": [
                         {
                           "t": "Age 16+ Rule (9 FAM 504.4-4)",
-                          "c": "<p>Police certificates are required only for applicants aged 16 and older: for countries of nationality or current residence if lived there 6 months or more since turning 16 (and 12 months or more for any other country since age 16).</p>"
+                          "c": "<p>Police certificates are required only for applicants aged 16 and older: from the country of nationality, and the current country of residence, if the applicant lived there more than 6 months; from any other country where they lived 12 months or more since turning 16; and from any country where they were arrested, however short the stay.</p>"
                         },
                         {
                           "t": "Pakistan Reciprocity Note",
@@ -5497,7 +5497,6 @@
                         "bene",
                         "govt"
                       ],
-                      "external_href": "/guides/divorce-certificate",
                       "status": "not-started",
                       "required": false,
                       "applicant_relations": [
@@ -5625,7 +5624,6 @@
                         "Spouse",
                         "Child"
                       ],
-                      "min_age": 16,
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5714,6 +5712,7 @@
                       "id": "relationship-backup",
                       "icon": "relationship",
                       "title": "Sibling and Family Relationship Backup Set",
+                      "external_href": "/guides/frc-guide",
                       "sub": "NADRA Family Registration Certificate (FRC), old B-Forms, and family records linking siblings and derivatives",
                       "tags": [
                         "both"
@@ -5816,7 +5815,7 @@
                 "ss_desc": "Sign in with Case Number and Invoice ID",
                 "ss_highlight": null,
                 "caption": "Use the same shared NVC Case Number for the principal sibling and derivatives.",
-                "note": "In an F-4 petition, the principal sibling, spouse, and qualifying unmarried children under 21 are listed under the same NVC case number.",
+                "note": "In an F-4 petition, the principal sibling, spouse, and qualifying unmarried children (under 21, or under 21 by CSPA age) are listed under the same NVC case number.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step4/01-case-into-ceac.png"
@@ -5904,7 +5903,7 @@
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-status.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-all-req-doc.png"
                 }
               },
               {
@@ -5921,7 +5920,7 @@
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/07-click-submit.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/06-upload-all-req-doc.png"
                 }
               },
               {
@@ -5935,11 +5934,7 @@
                 "ss_desc": "Queued with NVC",
                 "ss_highlight": null,
                 "caption": "Save screenshots of your Submitted screen for your records.",
-                "note": null,
-                "media": {
-                  "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/08-submitted-status.png"
-                }
+                "note": null
               },
               {
                 "label": "Step 9 of 13, Review any NVC feedback",
@@ -5955,7 +5950,7 @@
                 "note": null,
                 "media": {
                   "type": "img",
-                  "src": "/assets/images/ir1-journey/c2_step4/09-see-rejection.png"
+                  "src": "/assets/images/ir1-journey/c2_step4/09-if-civil-doc-rejected.png"
                 }
               },
               {
@@ -6053,7 +6048,7 @@
               "For an F-4 sibling case, the U.S. citizen sponsor must demonstrate household income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
               "The 100% active-duty military exception applies only to petitions for a spouse or minor child; it does not apply to an F-4 sibling petition, and qualifying asset shortfalls use a 5x multiplier.",
               "Household size counts the sponsor, qualifying dependents, the principal sibling beneficiary, every accompanying active spouse or unmarried child immigrating now, certain previously sponsored immigrants, and any household member whose income is included.",
-              "Derivatives marked as following to join later are excluded from household size until they apply to immigrate; if accompanying derivatives are included, Form I-864EZ cannot be used (file Form I-864).",
+              "Count every family member immigrating with the principal or within 6 months of them in the I-864 household size; a derivative joining more than 6 months later needs a new I-864 at that time. If accompanying derivatives are included, Form I-864EZ cannot be used (file Form I-864).",
               "The petitioner must submit a signed Form I-864 even when using a joint sponsor, and each joint sponsor submits a separate Form I-864."
             ],
             "source_basis": "Form I-864 & I-864EZ instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a.2."
@@ -6249,7 +6244,6 @@
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Consult a licensed immigration attorney for case-specific sponsorship decisions."
           },
-          "url": "/affidavit-support/i-864",
           "relevantTools": [
             {
               "label": "Sponsorship Calculator",
@@ -6342,6 +6336,20 @@
                   "Joint Sponsor 1"
                 ],
                 "forms": "I-864 (x2)",
+                "taxYears": 1,
+                "taxEvidenceLabel": "Most recent tax year for each sponsor"
+              },
+              "pet-js2": {
+                "label": "Petitioner + 2 Joint Sponsors",
+                "sponsors": [
+                  "Petitioner"
+                ],
+                "householdMembers": [],
+                "jointSponsors": [
+                  "Joint Sponsor 1",
+                  "Joint Sponsor 2"
+                ],
+                "forms": "I-864 (x3)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
               },
@@ -6838,7 +6846,7 @@
               },
               {
                 "label": "DOS I-864 & Financial Documents Guidance",
-                "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/i-864-affidavit-faqs.html"
+                "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/i-864-affidavit-faqs.html"
               }
             ],
             "disclaimer": "Rahvana provides structured guidance only. Always confirm current Form I-864 instructions and CEAC financial upload requirements before submitting."
@@ -7120,7 +7128,7 @@
             "correctionsNote": "Before you submit: even a single corrected or rejected document returns your entire family case to NVC's review queue -- the clock effectively resets. Double-check every accompanying applicant's files before submitting.",
             "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
             "checklist_items": [
-              "All accompanying applicants' $325 IV fees ($120 AOS case fee) show Paid",
+              "The $120 AOS fee and each accompanying applicant's $325 IV fee show Paid",
               "Every accompanying applicant's Form DS-260 is Submitted (with confirmation numbers saved)",
               "All required files uploaded and assigned to the right family member or sponsor",
               "Certified English translations paired in the same file/slot with non-English originals",
@@ -7291,7 +7299,7 @@
           "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
-          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only when BOTH your DQ date is reached AND your Priority Date is current under Chart A (Final Action Dates).",
+          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only after your case is DQ'd AND your Priority Date is current under Chart A (Final Action Dates).",
           "step_type": "tool",
           "who": "NVC / U.S. Embassy Islamabad",
           "where": "NVC scheduling queue",
@@ -7335,7 +7343,7 @@
               "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
               "Ensure passports for the principal sibling and all accompanying derivatives remain valid beyond the expected travel window",
               "Verify CSPA sought-to-acquire requirements were satisfied within 1 year of Chart A visa availability for any aging-out children",
-              "Keep all civil originals organized (wait until Chapter 3 / after the Interview Letter arrives before taking fresh PCCs and medical exams)",
+              "Keep all civil originals organized. Police certificates are valid for 2 years: get a new one for anyone whose certificate has expired or will expire before the interview, or who has turned 16 since the case was documentarily complete, and bring the originals to the interview (do not send them to NVC). Wait for the Interview Letter before booking medical exams.",
               "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
             "milestones": [
@@ -10205,7 +10213,7 @@
   "household_guide_content": {
     "birth-cert-hh": {
       "title": "Birth Certificate, Household Member",
-      "intro": "Proves the parent–child relationship between the household member and the petitioner.",
+      "intro": "Proves the parent-child relationship between the household member and the petitioner.",
       "sections": [
         {
           "title": "What this is",

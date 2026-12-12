@@ -31,7 +31,7 @@ export const STEP_PRIMARY_FEATURE: Record<string, string | null> = {
 
   // ── Chapter 2 ──────────────────────────────────────────────────────────────
   step_2_f4_pd_wait: "tracker_reminders", // Priority Date Wait & Visa Bulletin tracker
-  step_2_f4_family_updates: "step_guides", // Keep Family Details Current During Wait
+  step_2_f4_family_updates: "step_guides", // Add & Update Family Members
   step_2_f4_wait_docs: "step_guides", // Keep Passports & Civil Docs Valid During Wait
   step_2_f4_cspa_watch: "step_guides", // Child Age Watch (F-4 CSPA)
   step_2_1: "step_guides", // Access CEAC Case — guide locked; credential save OK

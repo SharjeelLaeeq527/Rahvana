@@ -76,9 +76,9 @@ describe("f4Bulletin", () => {
     expect(res.finalAction.isCurrent).toBe(false);
   });
 
-  it("reports final_action_current when on or before Final Action cutoff", () => {
+  it("reports final_action_current when earlier than the Final Action cutoff", () => {
     const res = evaluateF4Bulletin({
-      priorityDate: "2012-10-22",
+      priorityDate: "2012-10-21",
       country: "Pakistan",
       bulletin: SAMPLE_BULLETIN,
     });
@@ -87,6 +87,20 @@ describe("f4Bulletin", () => {
     expect(res.datesForFiling.isCurrent).toBe(true);
     expect(res.finalAction.isCurrent).toBe(true);
     expect(res.finalAction.daysBehind).toBe(0);
+  });
+
+  it("does not treat a priority date equal to the cutoff as current", () => {
+    // Visa Bulletin: numbers go only to priority dates EARLIER than the listed date.
+    const res = evaluateF4Bulletin({
+      priorityDate: "2012-10-22",
+      country: "Pakistan",
+      bulletin: SAMPLE_BULLETIN,
+    });
+
+    expect(res.finalAction.isCurrent).toBe(false);
+    expect(res.finalAction.daysBehind).toBe(0);
+    expect(res.datesForFiling.isCurrent).toBe(true);
+    expect(res.overallStatus).toBe("filing_date_current");
   });
 
   it("reports no_priority_date when priority date is omitted", () => {

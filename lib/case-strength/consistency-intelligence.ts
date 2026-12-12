@@ -830,9 +830,9 @@ export function runCommonPhase2Checks(
       category: "IMMIGRATION",
       title: "Immigration issues disclosed, verify waiver requirements",
       description:
-        "You indicated prior immigration violations, overstays, or removals. These typically require waivers (I-601A or I-212) and must be disclosed on every form.",
+        "You indicated prior immigration violations, overstays, or removals. These must be disclosed on every form. Unlawful presence can bar a visa for 3 or 10 years from the date of departure, and a past removal may need permission to reapply (Form I-212). An applicant outside the U.S. requests an unlawful presence waiver on Form I-601 after the interview; the provisional waiver (Form I-601A) is only for applicants inside the U.S. The unlawful presence waiver requires a U.S. citizen or green card holder spouse or parent who would face extreme hardship.",
       resolution:
-        "Confirm whether a waiver is needed for your situation. Consult with an immigration attorney if unsure. Ensure every form (I-130, DS-260) discloses the issue consistently.",
+        "Check with an immigration attorney whether a bar still applies and whether you have a qualifying spouse or parent for a waiver. Ensure every form (I-130, DS-260) discloses the issue consistently.",
       sources: ["INA 212(a)(9)(B)", "INA 212(a)(6)(C)"],
       actionableStepKey: "step_2_3",
     });

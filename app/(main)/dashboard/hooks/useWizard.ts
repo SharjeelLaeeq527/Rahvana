@@ -12,6 +12,28 @@ import { useCandidate } from "@/app/context/CandidateContext";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
 import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
 import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
+import { getAllActiveSteps as getAllActiveStepsLegacy } from "@/app/components/journey-spouse/journeyHelpers";
+import {
+  applicantProgressErrorMessage,
+  findPendingPrerequisite,
+  pendingPrerequisiteMessage,
+  type OrderedStepLike,
+} from "@/lib/journey/stepOrderRule";
+
+/**
+ * Active steps in journey order for the step-order rule. Chapters-schema roadmaps go
+ * through the engine helper; old stages-schema roadmaps through the spouse helper,
+ * which also reads `stages`.
+ */
+function orderedActiveStepsFor(
+  roadmap: any,
+  state: { metadata: any; filingType: string | null | undefined }
+): OrderedStepLike[] {
+  if (Array.isArray(roadmap?.chapters)) {
+    return getAllActiveSteps(roadmap, state.metadata, state.filingType) as OrderedStepLike[];
+  }
+  return getAllActiveStepsLegacy(roadmap, state.metadata, state.filingType) as OrderedStepLike[];
+}
 
 export interface WizardState {
   currentStage: number;
@@ -439,66 +461,18 @@ export function useWizard(options: UseWizardOptions = {}) {
 
         const isCompleted = currentState.completedSteps.has(stepKey);
 
-        // ENFORCE SEQUENTIAL ORDERING — runs before backendId check so the
-        // toast always fires even if the journey hasn't fully synced yet.
-        if (!isCompleted) {
-          const chapters = activeRoadmap?.chapters || activeRoadmap?.stages || [];
-          const filingMethod =
-            currentState.metadata?.filingMethod || currentState.filingType || "online";
-          const metadata = currentState.metadata;
-
-          const isStepActiveForCurrentFlow = (s: any): boolean => {
-            const visibleWhen = s.visible_when;
-            if (visibleWhen && Object.keys(visibleWhen).length > 0) {
-              let isVisible = true;
-              for (const [key, value] of Object.entries<any>(visibleWhen)) {
-                if (key === "filingMethod") {
-                  if (value !== filingMethod) isVisible = false;
-                } else {
-                  const stateValue = metadata?.[key];
-                  if (Array.isArray(value)) {
-                    if (!(value as any[]).includes(stateValue)) isVisible = false;
-                  } else {
-                    if (stateValue !== value) isVisible = false;
-                  }
-                }
-              }
-              if (!isVisible) return false;
-            }
-            const branch = s.branch;
-            if (!branch || branch === "both") return true;
-            return branch === filingMethod;
-          };
-
-          // Build ordered list of all active steps with their display names
-          const orderedActiveSteps: Array<{ key: string; name: string }> = [];
-          chapters.forEach((chapter: any) => {
-            (chapter.steps || []).forEach((s: any) => {
-              if (isStepActiveForCurrentFlow(s)) {
-                orderedActiveSteps.push({
-                  key: s.step_key || s.id,
-                  name: s.step_name || s.name || s.step_key || s.id,
-                });
-              }
-            });
-          });
-
-          // Block completion if any preceding active step is not yet completed
-          const targetIdx = orderedActiveSteps.findIndex((s) => s.key === stepKey);
-
-          if (targetIdx > 0) {
-            const firstIncomplete = orderedActiveSteps
-              .slice(0, targetIdx)
-              .find((s) => !currentState.completedSteps.has(s.key));
-
-            if (firstIncomplete) {
-              showToast(
-                `Required step pending: "${firstIncomplete.name}"\n Please complete the required preceding step first.`,
-                "error",
-                { duration: 4000 }
-              );
-              return;
-            }
+        // ENFORCE STEP ORDER - runs before the backendId check so the toast always
+        // fires even if the journey hasn't fully synced yet. Visibility comes from the
+        // shared helper (never an inline visible_when check).
+        if (!isCompleted && activeRoadmap) {
+          const blocker = findPendingPrerequisite(
+            orderedActiveStepsFor(activeRoadmap, currentState),
+            stepKey,
+            currentState.completedSteps
+          );
+          if (blocker) {
+            showToast(pendingPrerequisiteMessage(blocker), "error", { duration: 5000 });
+            return;
           }
         }
 
@@ -597,7 +571,12 @@ export function useWizard(options: UseWizardOptions = {}) {
               window.dispatchEvent(new CustomEvent("refresh-reminders"));
               invalidateJourneyCache();
             } else {
-              throw new Error(`Sync failed: HTTP ${res.status}`);
+              const json = await res.json().catch(() => null);
+              const refusal = new Error(json?.error || `Sync failed: HTTP ${res.status}`) as Error & {
+                httpStatus?: number;
+              };
+              refusal.httpStatus = res.status;
+              throw refusal;
             }
           } catch (err) {
             if ((err as any)?.name === "AbortError") {
@@ -606,6 +585,14 @@ export function useWizard(options: UseWizardOptions = {}) {
               return;
             }
             console.error("[useWizard] sync failed:", err);
+            const httpStatus = (err as { httpStatus?: number } | null)?.httpStatus;
+            showToast(
+              httpStatus === 403
+                ? "Your plan does not include saving step progress. Upgrade to mark steps done."
+                : msg(E.DASH_CLOUD_SYNC_FAILED),
+              "error",
+              { duration: 5000 }
+            );
             // Rollback (including the optimistic completed_at stamp)
             setState((prev) => {
               const newCompleted = new Set(prev.completedSteps);
@@ -650,24 +637,15 @@ export function useWizard(options: UseWizardOptions = {}) {
           return null;
         }
 
-        // Same sequential rule as toggleComplete, applied to the PARENT step
+        // Same step-order rule as toggleComplete, applied to the PARENT step
         if (status === "done" && activeRoadmap) {
-          const ordered = getAllActiveSteps(
-            activeRoadmap,
-            currentState.metadata,
-            currentState.filingType
+          const blocker = findPendingPrerequisite(
+            orderedActiveStepsFor(activeRoadmap, currentState),
+            stepKey,
+            currentState.completedSteps
           );
-          const idx = ordered.findIndex((s) => s.step_key === stepKey);
-          const blocker =
-            idx > 0
-              ? ordered.slice(0, idx).find((s) => !currentState.completedSteps.has(s.step_key))
-              : undefined;
           if (blocker) {
-            showToast(
-              `Required step pending: "${blocker.step_name}"\n Please complete the required preceding step first.`,
-              "error",
-              { duration: 4000 }
-            );
+            showToast(pendingPrerequisiteMessage(blocker), "error", { duration: 5000 });
             return null;
           }
         }
@@ -700,7 +678,12 @@ export function useWizard(options: UseWizardOptions = {}) {
           });
           const json = await res.json().catch(() => null);
           if (!res.ok || !json?.success) {
-            throw new Error(json?.error || `Sync failed: HTTP ${res.status}`);
+            // A refusal (4xx with a code) is not a network problem: say what it is.
+            const refusal = new Error(json?.error || `Sync failed: HTTP ${res.status}`) as Error & {
+              code?: string;
+            };
+            refusal.code = typeof json?.code === "string" ? json.code : undefined;
+            throw refusal;
           }
 
           const { applicants, parent } = json.data as {
@@ -747,7 +730,14 @@ export function useWizard(options: UseWizardOptions = {}) {
               applicantProgressByStep: { ...prev.applicantProgressByStep, [stepKey]: stepEntries },
             };
           });
-          showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
+          showToast(
+            applicantProgressErrorMessage(
+              (err as { code?: string } | null)?.code,
+              msg(E.DASH_CLOUD_SYNC_FAILED)
+            ),
+            "error",
+            { duration: 5000 }
+          );
           return null;
         } finally {
           setIsSyncing(false);

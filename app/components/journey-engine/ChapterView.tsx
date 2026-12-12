@@ -2,7 +2,7 @@
 
 import { JOURNEY_VIEW_TOP } from "@/app/components/journey-engine/viewSpacing";
 import React, { useMemo, useState } from "react";
-import { ChevronRight, ChevronDown, AlertTriangle, Lock, Users } from "lucide-react";
+import { ChevronRight, ChevronDown, AlertTriangle, Lock } from "lucide-react";
 import { RoadmapDataV3 } from "./types";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import { getActiveStepsForStage, getStageProgress } from "./journeyHelpers";
@@ -11,10 +11,42 @@ import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { getStepLockStatus, getModalFeatureForTier } from "@/lib/entitlements/hardLockRules";
 import { isPerApplicantStep } from "@/lib/journey/applicantScope";
 import {
+  getApplicantAvatarPalette,
+  getApplicantInitials,
   getApplicantsForStep,
   getApplicantsMissingDobForStep,
   getStepApplicantProgress,
 } from "@/lib/journey/applicantHelpers";
+import { stepKeyOf, type OrderedStepLike } from "@/lib/journey/stepOrderRule";
+import type { JourneyApplicant } from "@/types/applicant";
+
+/** Up to three overlapping initials of the people a per-person step is for. */
+function PeopleInitials({ people, onDark }: { people: JourneyApplicant[]; onDark?: boolean }) {
+  const shown = people.slice(0, 3);
+  return (
+    <span className="flex -space-x-1.5" aria-hidden="true">
+      {shown.map((p, i) => (
+        <span
+          key={p.id}
+          className={`flex h-5 w-5 items-center justify-center rounded-full border text-[8.5px] font-extrabold ${
+            onDark ? "border-white/60" : "border-white"
+          } ${
+            p.status === "joining_later"
+              ? "border-dashed bg-amber-50 text-amber-800"
+              : getApplicantAvatarPalette(i).light
+          }`}
+        >
+          {getApplicantInitials(p.fullName, p.relation)}
+        </span>
+      ))}
+      {people.length > shown.length && (
+        <span className="flex h-5 w-5 items-center justify-center rounded-full border border-white bg-slate-100 text-[8.5px] font-extrabold text-slate-600">
+          +{people.length - shown.length}
+        </span>
+      )}
+    </span>
+  );
+}
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
 import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
 // import Image from "next/image";
@@ -57,6 +89,18 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
     () => getActiveStepsForStage(data, chapterIdx, state.metadata, state.filingType),
     [data, chapterIdx, state.metadata, state.filingType]
   );
+
+  const stepMeta = (step: (typeof activeSteps)[number]) => {
+    const idx = activeSteps.indexOf(step);
+    const isCompleted = state.completedSteps.has(stepKeyOf(step as OrderedStepLike));
+    // Current = first open step, with every earlier step complete
+    const isCurrent =
+      !isCompleted &&
+      activeSteps
+        .slice(0, Math.max(idx, 0))
+        .every((s) => state.completedSteps.has(stepKeyOf(s as OrderedStepLike)));
+    return { isCurrent, lockIdx: idx, displayNum: idx + 1 };
+  };
 
   const prog = useMemo(() => getStageProgress(data, chapterIdx, state), [data, chapterIdx, state]);
 
@@ -248,19 +292,16 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             }`}
           />
 
-          {activeSteps.map((step, idx) => {
+          {activeSteps.map((step) => {
             const sId = step.step_key || (step as any).id;
             const isCompleted = state.completedSteps.has(sId);
-            const isCurrent =
-              !isCompleted &&
-              activeSteps
-                .slice(0, idx)
-                .every((s) => state.completedSteps.has(s.step_key || (s as any).id));
+            const meta = stepMeta(step);
+            const { isCurrent } = meta;
             const fullStepIdx = chapter.steps.findIndex(
               (s) => (s.step_key || (s as any).id) === sId
             );
 
-            const lockStatus = getStepLockStatusLocal(idx, sId);
+            const lockStatus = getStepLockStatusLocal(meta.lockIdx, sId);
             const isStepLocked = lockStatus.isLocked;
             const accessTier = lockStatus.requiredPlan || "basic";
             const accessTierLabel =
@@ -288,8 +329,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                 : "bg-[#8284bf]/10 text-[#8284bf] border-[#8284bf]/20";
 
             return (
+              <React.Fragment key={`mobile-${sId}`}>
               <div
-                key={`mobile-${sId}`}
                 onClick={() => {
                   if (isStepLocked) {
                     const feat = lockStatus.feature || getModalFeatureForTier(lockStatus.requiredPlan!, sId);
@@ -312,7 +353,13 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                           : "border-2 border-slate-300 bg-white text-slate-600"
                   }`}
                 >
-                  {isCompleted ? "✓" : isStepLocked ? <Lock size={10} /> : idx + 1}
+                  {isCompleted ? (
+                    "✓"
+                  ) : isStepLocked ? (
+                    <Lock size={10} />
+                  ) : (
+                    meta.displayNum
+                  )}
                 </div>
 
                 {/* Content Box */}
@@ -399,9 +446,9 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                           aria-expanded={isSubtasksExpanded}
                           className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100"
                         >
-                          <Users className="h-3 w-3 text-[#0A4F49]" />
+                          <PeopleInitials people={getApplicantsForStep(step, activeApplicants)} />
                           <span>
-                            {summary.done}/{summary.counted} Applicants
+                            {summary.done} of {summary.counted} people
                           </span>
                           <ChevronDown
                             className={`h-3 w-3 text-slate-500 transition-transform duration-200 ${
@@ -426,6 +473,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     );
                   })()}
               </div>
+              </React.Fragment>
             );
           })}
         </div>
@@ -435,17 +483,14 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
           {activeSteps.map((step, idx) => {
             const sId = step.step_key || (step as any).id;
             const isCompleted = state.completedSteps.has(sId);
-            const isCurrent =
-              !isCompleted &&
-              activeSteps
-                .slice(0, idx)
-                .every((s) => state.completedSteps.has(s.step_key || (s as any).id));
+            const meta = stepMeta(step);
+            const { isCurrent } = meta;
             const fullStepIdx = chapter.steps.findIndex(
               (s) => (s.step_key || (s as any).id) === sId
             );
 
             // Check if step is locked
-            const lockStatus = getStepLockStatusLocal(idx, sId);
+            const lockStatus = getStepLockStatusLocal(meta.lockIdx, sId);
             const isStepLocked = lockStatus.isLocked;
             const accessTier = lockStatus.requiredPlan || "basic";
             const accessTierLabel =
@@ -537,8 +582,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
               : null;
 
             return (
+              <React.Fragment key={sId}>
               <div
-                key={sId}
                 onClick={() => {
                   if (isStepLocked) {
                     const feat = lockStatus.feature || getModalFeatureForTier(lockStatus.requiredPlan!, sId);
@@ -559,7 +604,11 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     <div
                       className={`flex items-center justify-center rounded-full border-2 text-[10px] font-bold tracking-[0.04em] transition-all ${iconBg} ${iconBorder} ${iconText} h-7 w-7 shadow-[0_1.5px_6px_rgba(36,42,66,0.10)]`}
                     >
-                      {isCompleted ? "✓" : idx + 1}
+                      {isCompleted ? (
+                        "✓"
+                      ) : (
+                        meta.displayNum
+                      )}
                     </div>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -583,9 +632,12 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                           : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                       }`}
                     >
-                      <Users className="h-3 w-3" />
+                      <PeopleInitials
+                        people={getApplicantsForStep(step, activeApplicants)}
+                        onDark={isCompleted}
+                      />
                       <span>
-                        {applicantSummary.done}/{applicantSummary.counted}
+                        {applicantSummary.done} of {applicantSummary.counted} people
                       </span>
                       <ChevronDown
                         className={`h-3 w-3 transition-transform duration-200 ${
@@ -638,6 +690,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   </div>
                 )}
               </div>
+              </React.Fragment>
             );
           })}
         </div>

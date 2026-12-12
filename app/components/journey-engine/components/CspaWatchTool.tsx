@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowRight, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
+import { ApplicantStepActions } from "../ApplicantStepActions";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import { calculateF4Cspa, type F4CspaInput, type F4CspaStatus } from "@/lib/tools/cspa/f4Cspa";
@@ -179,22 +180,15 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
     [dob, maritalStatus, priorityDate, i130ApprovalDate, visaAvailableDate, soughtToAcquireDate]
   );
 
-  const nextChild = useMemo(() => {
-    const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
-    if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
-    const remaining = visibleApplicants.find(
-      (a, i) =>
-        i !== idx &&
-        a.status !== "joining_later" &&
-        stepMeta[a.id]?.status !== "joining_later" &&
-        stepMeta[a.id]?.status !== "done"
-    );
-    return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
+  const childName = applicant.fullName || "this child";
 
-  const handleSave = async (markDone: boolean) => {
-    if (guard && !guard()) return;
+  /** Saves the check; with markDone also marks this child done. */
+  const handleSave = async (markDone: boolean): Promise<boolean> => {
+    if (markDone && !dob) {
+      setErrorMsg(`Add ${childName}'s date of birth in Family Members before marking the check done.`);
+      return false;
+    }
+    if (guard && !guard()) return false;
     setPendingAction(markDone ? "complete" : "save");
     setSavedMsg(null);
     setErrorMsg(null);
@@ -222,21 +216,23 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
         const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
         if (!res) {
           setErrorMsg(
-            "CSPA watch saved, but step completion could not sync yet. Please try again."
+            `Age check saved, but ${childName} was not marked done. The message at the top of the screen says why.`
           );
-          return;
+          return false;
         }
       }
 
       setSavedMsg(
-        markDone
-          ? `CSPA watch saved and marked complete for ${applicant.fullName || "child"}.`
-          : `CSPA watch saved for ${applicant.fullName || "child"}.`
+        markDone ? `Age check saved and ${childName} marked done.` : `Age check saved for ${childName}.`
       );
+      return true;
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Could not save CSPA watch. Please try again."
+        err instanceof Error && err.message
+          ? `Could not save the age check: ${err.message}`
+          : "Could not save the age check. Please try again."
       );
+      return false;
     } finally {
       setPendingAction(null);
     }
@@ -444,36 +440,30 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
+        <div className="mt-5 flex justify-end">
           <button
             type="button"
             onClick={() => handleSave(false)}
             disabled={pendingAction !== null}
             className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
           >
-            {pendingAction === "save" ? "Saving..." : "Save Check"}
+            {pendingAction === "save" ? "Saving..." : "Save check"}
           </button>
-          <button
-            type="button"
-            onClick={() => handleSave(true)}
-            disabled={pendingAction !== null || !dob}
-            className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-4 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
-          >
-            {pendingAction === "complete"
-              ? "Saving..."
-              : `Mark ${applicant.fullName || "Child"} Checked`}
-          </button>
-          {nextChild && onSelectApplicant && (
-            <button
-              type="button"
-              onClick={() => onSelectApplicant(nextChild.id)}
-              className="inline-flex items-center gap-1 rounded-[10px] border border-[#2f6fd4] bg-[#e8f1fb] px-3.5 py-2 text-[13px] font-bold text-[#1d4ed8] hover:bg-[#dce9f9]"
-            >
-              <span>Next: {nextChild.fullName || "Child"}</span>
-              <ArrowRight size={14} />
-            </button>
-          )}
         </div>
+
+        <ApplicantStepActions
+          step={currentStep}
+          applicant={applicant}
+          applicants={visibleApplicants}
+          progress={state.applicantProgressByStep?.[stepKey]}
+          onSelectApplicant={onSelectApplicant}
+          onMarkDone={() => handleSave(true)}
+          onReopen={async () => {
+            if (!actions.setApplicantStepStatus) return false;
+            return !!(await actions.setApplicantStepStatus(stepKey, applicant.id, "todo"));
+          }}
+          hint={!dob ? "Add a date of birth in Family Members first." : undefined}
+        />
 
         {errorMsg && (
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">

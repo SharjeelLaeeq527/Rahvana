@@ -3,6 +3,7 @@ import {
     buildApplicantRoster,
     calculateUtcAge,
     getApplicantsForStep,
+    getApplicantStepState,
     getApplicantsMissingDobForStep,
     getNextTodoApplicantForStep,
     getStepApplicantProgress,
@@ -138,6 +139,15 @@ import {
       expect(p).toMatchObject({ counted: 0, isComplete: false, pct: 0 });
     });
   
+    it("completes when everyone matching is joining later (nothing left to do now)", () => {
+      const p = getStepApplicantProgress(
+        step,
+        { applicants: { "drv-a": { status: "joining_later" }, "drv-b": { status: "joining_later" } } },
+        roster
+      );
+      expect(p).toMatchObject({ counted: 0, joiningLater: 3, isComplete: true, pct: 100 });
+    });
+  
     it("adding a person reopens; removing keeps history but stops counting", () => {
       const done = { applicants: { "drv-a": { status: "done" as const }, "drv-b": { status: "done" as const } } };
       expect(getStepApplicantProgress(step, done, roster).isComplete).toBe(true);
@@ -150,6 +160,11 @@ import {
       );
       const p = getStepApplicantProgress(step, done, withRemoved);
       expect(p).toMatchObject({ counted: 1, done: 1, isComplete: true });
+    });
+  
+    it("an old saved joining_later on the main applicant reads as todo", () => {
+      expect(getApplicantStepState({ principal: { status: "joining_later" } }, "principal").status).toBe("todo");
+      expect(getApplicantStepState({ "drv-a": { status: "joining_later" } }, "drv-a").status).toBe("joining_later");
     });
   
     it("next todo person wraps around the same parent", () => {

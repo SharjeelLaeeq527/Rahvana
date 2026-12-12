@@ -96,6 +96,13 @@ export async function PATCH(
     ) {
       return fail(400, "UNKNOWN_APPLICANT", "Applicant not found or removed on this journey.");
     }
+    if (status === "joining_later" && applicant.relation === "Principal") {
+      return fail(
+        400,
+        "PRINCIPAL_CANNOT_JOIN_LATER",
+        "The main applicant cannot be marked as joining later."
+      );
+    }
     if (!applicantMatchesRule(applicant, rules.applicantVisibleWhen)) {
       return fail(400, "APPLICANT_NOT_ON_STEP", "This step does not apply to that applicant.");
     }

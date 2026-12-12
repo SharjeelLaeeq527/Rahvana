@@ -122,7 +122,7 @@ export function validateAndNormalizeDerivatives(
 
       if (relation === "Child" && (item.isMarried === true || maritalStatus === "married")) {
         errors.push(
-          `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative if married. Marriage permanently disqualifies a derivative child; mark them as removed.`
+          `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative while married; mark them as removed. If the marriage legally ends before the visa is issued, they may qualify again (get legal advice).`
         );
       }
 
@@ -130,7 +130,7 @@ export function validateAndNormalizeDerivatives(
         const age = computeAgeYears(dateOfBirth, now);
         if (age !== null && age >= 21) {
           warnings.push(
-            `${fullName || `Child #${i + 1}`} is currently ${age} years old. Check CSPA eligibility before assuming they remain covered.`
+            `${fullName || `Child #${i + 1}`} is currently ${age} years old. They may still qualify if their CSPA age is under 21: use the Child Age Watch (CSPA) step to check before relying on it.`
           );
         }
       }

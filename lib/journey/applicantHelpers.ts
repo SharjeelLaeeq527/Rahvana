@@ -127,13 +127,21 @@ export function getApplicantsMissingDobForStep(
   );
 }
 
-/** Absent entry -> "todo". */
+/**
+ * Absent entry -> "todo". The main applicant (sibling) can never be joining later: an old
+ * saved "joining_later" for them (written before the server refused it) reads as "todo".
+ */
 export function getApplicantStepState(
   progress: Record<string, ApplicantStepState> | undefined | null,
   applicantId: string
 ): ApplicantStepState {
   const entry = progress?.[applicantId];
-  if (entry && APPLICANT_STEP_STATUSES.includes(entry.status)) return entry;
+  if (entry && APPLICANT_STEP_STATUSES.includes(entry.status)) {
+    if (applicantId === PRINCIPAL_APPLICANT_ID && entry.status === "joining_later") {
+      return { status: "todo", completedAt: null };
+    }
+    return entry;
+  }
   return { status: "todo", completedAt: null };
 }
 
@@ -146,9 +154,13 @@ export interface StepApplicantProgress {
   todo: number;
   /** Matching people excluded because roster or step status is joining_later. */
   joiningLater: number;
-  /** counted > 0 && done === counted. Never true for an empty set. */
+  /**
+   * Everyone counted is done. When nobody is counted but someone is joining later,
+   * there is nothing left to do now, so the step is complete too (otherwise it could
+   * never be finished). A step with no matching people at all never completes.
+   */
   isComplete: boolean;
-  /** round(done / counted * 100); 0 when counted is 0. */
+  /** round(done / counted * 100); 100 when only joining-later people match, else 0 when counted is 0. */
   pct: number;
 }
 
@@ -184,8 +196,8 @@ export function getStepApplicantProgress(
     counted,
     todo: counted - done,
     joiningLater,
-    isComplete: counted > 0 && done === counted,
-    pct: counted === 0 ? 0 : Math.round((done / counted) * 100),
+    isComplete: counted > 0 ? done === counted : joiningLater > 0,
+    pct: counted > 0 ? Math.round((done / counted) * 100) : joiningLater > 0 ? 100 : 0,
   };
 }
 

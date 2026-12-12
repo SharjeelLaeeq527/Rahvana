@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AlertTriangle, ArrowRight, CheckCircle2, FileCheck2, ShieldAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileCheck2, ShieldAlert } from "lucide-react";
+import { ApplicantStepActions } from "../ApplicantStepActions";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { RoadmapStepV3 } from "@/app/components/journey-engine/types";
 import type { ApplicantStepStatus, JourneyApplicant } from "@/types/applicant";
@@ -95,7 +96,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
   const [birthCertVerified, setBirthCertVerified] = useState<boolean>(
     Boolean(savedWaitDocs.birthCertVerified)
   );
-  const [pendingAction, setPendingAction] = useState<"save" | "complete" | "joining_later" | null>(
+  const [pendingAction, setPendingAction] = useState<"save" | "complete" | null>(
     null
   );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
@@ -131,30 +132,11 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
     [passportExpiryDate]
   );
 
-  const nextApplicant = useMemo(() => {
-    const idx = visibleApplicants.findIndex((a) => a.id === applicant.id);
-    if (idx === -1 || visibleApplicants.length <= 1) return null;
-    const stepMeta = state.applicantProgressByStep?.[stepKey] || {};
-    const remaining = visibleApplicants.find(
-      (a, i) =>
-        i !== idx &&
-        a.status !== "joining_later" &&
-        stepMeta[a.id]?.status !== "joining_later" &&
-        stepMeta[a.id]?.status !== "done"
-    );
-    return remaining || visibleApplicants[(idx + 1) % visibleApplicants.length];
-  }, [visibleApplicants, applicant.id, state.applicantProgressByStep, stepKey]);
+  const personName = applicant.fullName || applicant.relation;
 
-  const currentSubStatus =
-    applicant.status === "joining_later" ||
-    state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "joining_later"
-      ? "joining_later"
-      : state.applicantProgressByStep?.[stepKey]?.[applicant.id]?.status === "done"
-        ? "done"
-        : "todo";
-
-  const persistWaitDocs = async (markDone: boolean) => {
-    if (guard && !guard()) return;
+  /** Saves the record; with markDone also marks this person done. */
+  const persistWaitDocs = async (markDone: boolean): Promise<boolean> => {
+    if (guard && !guard()) return false;
     setPendingAction(markDone ? "complete" : "save");
     setSavedMsg(null);
     setErrorMsg(null);
@@ -175,47 +157,25 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
         const res = await actions.setApplicantStepStatus(stepKey, applicant.id, "done");
         if (!res) {
           setErrorMsg(
-            "Record notes saved, but marking this applicant complete failed to sync to the cloud. Try again."
+            `Document status saved, but ${personName} was not marked done. The message at the top of the screen says why.`
           );
-          return;
+          return false;
         }
       }
 
       setSavedMsg(
         markDone
-          ? `Saved and marked complete for ${applicant.fullName || applicant.relation}.`
-          : `Saved document status for ${applicant.fullName || applicant.relation}.`
+          ? `Saved and ${personName} marked done.`
+          : `Document status saved for ${personName}.`
       );
+      return true;
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Could not save changes. Please try again.");
-    } finally {
-      setPendingAction(null);
-    }
-  };
-
-  const handleJoiningLater = async () => {
-    if (guard && !guard()) return;
-    if (!actions.setApplicantStepStatus) return;
-    setPendingAction("joining_later");
-    setSavedMsg(null);
-    setErrorMsg(null);
-    try {
-      const res = await actions.setApplicantStepStatus(
-        stepKey,
-        applicant.id,
-        currentSubStatus === "joining_later" ? "todo" : "joining_later"
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? `Could not save the document status: ${err.message}`
+          : "Could not save the document status. Please try again."
       );
-      if (!res) {
-        setErrorMsg("Could not update applicant status. Please try again.");
-        return;
-      }
-      setSavedMsg(
-        currentSubStatus === "joining_later"
-          ? `${applicant.fullName || applicant.relation} marked as accompanying.`
-          : `${applicant.fullName || applicant.relation} marked as joining later.`
-      );
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Could not update status. Please try again.");
+      return false;
     } finally {
       setPendingAction(null);
     }
@@ -301,7 +261,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             <span>
               {monthsLeft < 0
                 ? "This passport has expired. Renew it before NVC opens your case."
-                : `This passport expires in ~${monthsLeft} months. Immigrant visa issuance typically requires at least 6 months validity beyond travel.`}
+                : `This passport expires in ~${monthsLeft} months. The U.S. Embassy sets the minimum validity; to be safe, keep at least 6 months beyond your travel date.`}
             </span>
           </div>
         )}
@@ -345,57 +305,29 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
           </label>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {applicant.relation !== "Principal" && (
-              <button
-                type="button"
-                onClick={handleJoiningLater}
-                disabled={pendingAction !== null}
-                className="rounded-[10px] border border-[#d0e4f7] bg-[#fafcff] px-3.5 py-2 text-[12.5px] font-semibold text-[#3a4f63] hover:bg-[#eef4ff] disabled:opacity-50"
-              >
-                {pendingAction === "joining_later"
-                  ? "Saving..."
-                  : currentSubStatus === "joining_later"
-                    ? "Mark Accompanying"
-                    : `${applicant.fullName || applicant.relation} will join later`}
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => persistWaitDocs(false)}
-              disabled={pendingAction !== null}
-              className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
-            >
-              {pendingAction === "save" ? "Saving..." : "Save Notes"}
-            </button>
-            <button
-              type="button"
-              onClick={() => persistWaitDocs(true)}
-              disabled={pendingAction !== null}
-              className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-4 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
-            >
-              {pendingAction === "complete"
-                ? "Saving..."
-                : currentSubStatus === "done"
-                  ? "Update & Keep Complete"
-                  : `Mark ${applicant.fullName || applicant.relation} Done`}
-            </button>
-            {nextApplicant && onSelectApplicant && (
-              <button
-                type="button"
-                onClick={() => onSelectApplicant(nextApplicant.id)}
-                className="inline-flex items-center gap-1 rounded-[10px] border border-[#2f6fd4] bg-[#e8f1fb] px-3.5 py-2 text-[13px] font-bold text-[#1d4ed8] hover:bg-[#dce9f9]"
-              >
-                <span>Next: {nextApplicant.fullName || nextApplicant.relation}</span>
-                <ArrowRight size={14} />
-              </button>
-            )}
-          </div>
+        <div className="mt-5 flex justify-end">
+          <button
+            type="button"
+            onClick={() => persistWaitDocs(false)}
+            disabled={pendingAction !== null}
+            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
+          >
+            {pendingAction === "save" ? "Saving..." : "Save status"}
+          </button>
         </div>
+
+        <ApplicantStepActions
+          step={currentStep}
+          applicant={applicant}
+          applicants={visibleApplicants}
+          progress={state.applicantProgressByStep?.[stepKey]}
+          onSelectApplicant={onSelectApplicant}
+          onMarkDone={() => persistWaitDocs(true)}
+          onReopen={async () => {
+            if (!actions.setApplicantStepStatus) return false;
+            return !!(await actions.setApplicantStepStatus(stepKey, applicant.id, "todo"));
+          }}
+        />
 
         {errorMsg && (
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
