@@ -216,14 +216,14 @@ export function DocCaseStrengthMeter({
                           <button
                             type="button"
                             onClick={() => onOpenGuide(m.guideUrl!)}
-                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 hover:underline cursor-pointer text-left"
+                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer text-left"
                           >
                             How to get this <ExternalLink size={9} />
                           </button>
                         ) : (
                           <Link
                             href={m.guideUrl}
-                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 hover:underline"
+                            className="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold text-blue-700 dark:text-blue-400 hover:underline"
                           >
                             How to get this <ExternalLink size={9} />
                           </Link>
@@ -238,17 +238,17 @@ export function DocCaseStrengthMeter({
 
           {/* 🟡 Consistency mismatches */}
           {consistencyIssues.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 overflow-hidden">
-              <div className="px-3 py-2 bg-amber-100/60 border-b border-amber-200 flex items-center gap-2">
-                <CircleAlert size={13} className="text-amber-600" />
-                <span className="text-[11.5px] font-bold text-amber-800">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-800/50 dark:bg-amber-950/30 overflow-hidden">
+              <div className="px-3 py-2 bg-amber-100/60 border-b border-amber-200 dark:bg-amber-900/30 dark:border-amber-800/50 flex items-center gap-2">
+                <CircleAlert size={13} className="text-amber-600 dark:text-amber-400" />
+                <span className="text-[11.5px] font-bold text-amber-800 dark:text-amber-200">
                   Things don&apos;t match up
                 </span>
               </div>
               <ul className="p-3 flex flex-col gap-2">
                 {consistencyIssues.map((c) => (
                   <li key={c.id} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400 shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
                       <div className="text-[12px] font-semibold text-foreground leading-snug">
                         {c.label}
