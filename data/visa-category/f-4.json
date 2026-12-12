@@ -4532,11 +4532,11 @@
               }
             ],
             "notes_list": [
-              "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
+              "Your Priority Date is generally the date USCIS properly received your Form I-130 for filing. You can find it on your Form I-797 Receipt Notice or Approval Notice.",
               "Applicants born in Pakistan fall under the 'All Chargeability Areas Except Those Listed' column for the F4 category.",
-              "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
-              "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
-              "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control."
+              "Dates for Filing (Chart B) indicates when applicants may begin submitting their required immigrant visa documents to NVC, provided their Priority Date is earlier than the listed date and NVC has sent instructions.",
+              "Final Action Dates (Chart A) indicates when an immigrant visa number is available for final action. Your Priority Date must be earlier than the listed date (or the category must be marked 'C') for a visa number to be available. Interview scheduling also depends on NVC processing and appointment availability at the Embassy or Consulate.",
+              "INA 203(g): If you fail to apply for an immigrant visa within one year after NVC notifies you that a visa is available, your registration (petition) may be terminated. Reinstatement may be possible if, within two years of the notice, you establish that your failure to apply was due to circumstances beyond your control."
             ],
             "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
           }
@@ -4546,10 +4546,10 @@
           "step_number": 2,
           "step_name": "Add & Update Family Members",
           "step_short_description": "Who is coming now, who is joining later",
-          "step_description": "List everyone immigrating with your sibling: a husband or wife and unmarried children. Every step that is done once per person uses this list. Keep it current during the wait, and keep addresses and emails current with USCIS and NVC so you never miss your Welcome Letter.",
+          "step_description": "Keep a record of the principal sibling's spouse and qualifying unmarried children who may immigrate as derivatives under the F-4 petition. Track who plans to immigrate with the principal sibling and who plans to follow later. Update the roster when family circumstances change. Keep contact information current with USCIS while the petition is pending and with NVC once the immigrant visa case is created. A Rahvana roster update does not automatically update USCIS or NVC records.",
           "step_type": "tool",
           "who": "Petitioner and principal sibling",
-          "where": "Rahvana Roster / NVC Public Inquiry Form",
+          "where": "Rahvana Family Roster / CEAC / NVC Public Inquiry Form",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
@@ -4557,7 +4557,7 @@
           "is_required": true,
           "display_order": 2,
           "actions": [
-            "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
+            "Add the principal sibling's spouse and all potentially qualifying unmarried children to the Rahvana family roster",
             "Mark any derivative child who married as removed (a derivative child who marries no longer qualifies)",
             "Mark any family member planning to follow later as Joining Later",
             "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
@@ -4577,7 +4577,7 @@
             "type": "f4_family_updates",
             "eyebrow": "F-4 Family",
             "title": "Add & Update Family Members",
-            "subtitle": "Add your sibling's husband or wife and unmarried children, set who is coming now or joining later, and see which life events to report to USCIS or NVC.",
+            "subtitle": "Track the principal sibling's spouse and qualifying unmarried children, record who will immigrate now or follow later, and review family changes that may affect derivative eligibility.",
             "chips": [
               {
                 "label": "Derivative Roster",
@@ -4592,25 +4592,26 @@
                 "type": "role"
               }
             ],
+
             "life_events": [
               {
                 "title": "Principal sibling marries or divorces",
-                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A spouse from a marriage that takes place before the principal sibling is admitted to the U.S. can be added as a derivative; report it to NVC once the case is open.",
+                "detail": "The F-4 principal sibling may already be married or may marry during the wait. A spouse acquired before the principal sibling is admitted to the United States as a permanent resident may qualify as a derivative, even if the marriage takes place after I-130 filing. Report the marriage to NVC once the case is available for processing. If the principal sibling divorces, the former spouse generally loses eligibility as a spouse derivative. Review the eligibility of any children separately.",
                 "severity": "info"
               },
               {
-                "title": "New child born during the wait",
-                "detail": "Unmarried children born (or adopted under qualifying rules) after I-130 filing can be added as derivatives, as long as the child relationship exists before the principal sibling is admitted to the U.S.",
+                "title": "A child is born or adopted during the wait",
+                "detail": "A child born to or qualifyingly adopted by the principal sibling before the principal sibling is admitted to the United States may qualify as a derivative, provided the child meets the applicable immigration definition of a child. Certain stepchildren may also qualify if the marriage creating the step-relationship occurred before the child turned 18. Report qualifying children to NVC when the case is available for processing. Adoption and stepchild relationships have specific legal requirements, so seek advice if the relationship is not straightforward.",
                 "severity": "info"
               },
               {
-                "title": "Derivative child marries",
-                "detail": "A derivative child must be unmarried when the visa is issued and when they enter the U.S. A child who marries cannot immigrate as a derivative while married; remove them from the active roster. If the marriage legally ends first, they may qualify again if still under 21 by CSPA age, so get legal advice before relying on it.",
+                "title": "A derivative child marries",
+                "detail": "A derivative child must remain unmarried to qualify as a child for immigration purposes, even if CSPA protects the child's age. If the child marries, they generally lose derivative child status. A divorce before an immigrant visa becomes available may restore eligibility if the child's CSPA age is under 21 and all other requirements are met. A divorce after a visa becomes available generally does not restore child status. Do not permanently delete the family member from your records; mark the case for eligibility review.",
                 "severity": "warning"
               },
               {
-                "title": "Address, email, or death of petitioner/principal",
-                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner dies, an approved I-130 is automatically revoked. INA 204(l) helps only a beneficiary who was living in the U.S. at the time of death; a beneficiary abroad must ask USCIS for humanitarian reinstatement, and a substitute sponsor must file a new Form I-864. If the principal sibling dies, the derivatives usually lose their basis to immigrate. Get qualified legal advice in either case.",
+                "title": "Petitioner or principal sibling dies",
+                "detail": "A death can seriously affect the petition, but the outcome depends on who died and where the beneficiaries were residing. If the petitioner dies, an approved I-130 is generally automatically revoked. INA 204(l) may allow the case to continue if at least one beneficiary, including a derivative, was residing in the United States when the petitioner died and continues to reside there. If the petition was approved before the petitioner's death and INA 204(l) does not apply, the principal beneficiary may request discretionary humanitarian reinstatement; this is not available when the petitioner dies while the I-130 is pending. If the principal sibling dies, surviving derivatives may also qualify for INA 204(l) relief if its requirements are met. A required Form I-864 may need a substitute sponsor. Seek qualified immigration legal advice immediately.",
                 "severity": "warning"
               }
             ],
@@ -4683,7 +4684,7 @@
           "step_number": 4,
           "step_name": "Child Age Watch (CSPA)",
           "step_short_description": "Monitor derivative children under 21",
-          "step_description": "Unlike immediate relatives, an F-4 child's age does not freeze when the I-130 is filed. Track each derivative child's CSPA age using I-130 pending time, the Final Action Date cutoff, and the 1-year sought-to-acquire rule.",
+          "step_description": "F-4 derivative children do not have their age frozen when the I-130 is filed. Monitor each child's CSPA age by subtracting the I-130 pending time from their age when an immigrant visa becomes available under the Final Action Dates chart. Track the one-year sought-to-acquire requirement, marital status, and any Visa Bulletin retrogression that may affect eligibility.",
           "step_type": "tool",
           "who": "Petitioner and sibling parent",
           "where": "Rahvana F-4 CSPA Watch",
@@ -4700,10 +4701,12 @@
           "is_required": true,
           "display_order": 4,
           "actions": [
-            "Record each derivative child's date of birth and confirm unmarried status",
-            "Enter the I-130 Priority Date and Approval Date to calculate I-130 pending time credit",
-            "Track the CSPA protected-until date during the Visa Bulletin wait",
-            "Submit DS-260 or pay the IV fee within 1 year once the Final Action Date becomes current"
+            "Record each derivative child's date of birth and monitor their unmarried status",
+            "Enter the I-130 Priority Date (proper filing date) and Approval Date to calculate the petition's pending-time credit",
+            "Monitor the F-4 Final Action Dates chart using the case's applicable country of chargeability to identify the CSPA visa-availability date",
+            "Review each child's estimated CSPA age when a visa becomes available and track the applicable one-year sought-to-acquire period",
+            "Ensure each child individually completes a qualifying sought-to-acquire action, such as submitting their own completed DS-260 Part I or paying their own immigrant visa fee, within the applicable period",
+            "Reassess the CSPA calculation if the Final Action Date retrogresses, becomes unavailable, or becomes current again"
           ],
           "citations": [
             {
@@ -4720,7 +4723,7 @@
             "type": "f4_cspa_watch",
             "eyebrow": "F-4 Derivative Child Age Watch (CSPA)",
             "title": "Child Age Watch (CSPA)",
-            "subtitle": "Calculate each child's CSPA pending-time credit and 1-year sought-to-acquire deadline.",
+            "subtitle": "Estimate each child's CSPA age using the I-130 pending-time credit, monitor visa availability under the Final Action Dates chart, and track the sought-to-acquire requirement.",
             "chips": [
               {
                 "label": "Children Only",
@@ -5336,10 +5339,7 @@
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
                       "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (check the embassy validity rule; 6+ months recommended)",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
@@ -5364,10 +5364,7 @@
                       "icon": "birth",
                       "title": "Applicant Birth Certificate",
                       "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5392,10 +5389,7 @@
                       "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
-                      "tags": [
-                        "pet",
-                        "govt"
-                      ],
+                      "tags": ["pet", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5483,10 +5477,7 @@
                       "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "applicant_relations": ["Principal", "Spouse", "Child"],
@@ -6240,14 +6231,9 @@
               },
               "pet-js2": {
                 "label": "Petitioner + 2 Joint Sponsors",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
-                "jointSponsors": [
-                  "Joint Sponsor 1",
-                  "Joint Sponsor 2"
-                ],
+                "jointSponsors": ["Joint Sponsor 1", "Joint Sponsor 2"],
                 "forms": "I-864 (x3)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
