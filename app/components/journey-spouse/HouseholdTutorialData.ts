@@ -37,7 +37,7 @@ export const HOUSEHOLD_TUTORIAL_STEPS: HouseholdTutorialStep[] = [
       <div class="mock-card">
         <div class="mock-title">Your CEAC Case</div>
         <div class="mock-row">DS-260 Application <span class="mock-badge">Complete</span></div>
-        <div class="mock-row" style="background:rgba(47,111,212,0.12);border-radius:6px;padding:7px 10px;font-weight:600;color:#2f6fd4;border-color:transparent">→ Affidavit of Support / Sponsorship</div>
+        <div class="mock-row bg-primary/10 rounded-[6px] px-[10px] py-[7px] font-semibold text-primary border-transparent">→ Affidavit of Support / Sponsorship</div>
         <div class="mock-row">Documents</div>
         <div class="mock-row">Interview Appointment</div>
       </div>`,
@@ -52,9 +52,9 @@ export const HOUSEHOLD_TUTORIAL_STEPS: HouseholdTutorialStep[] = [
     visual: `
       <div class="mock-card">
         <div class="mock-title">Add Sponsorship Participant</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
-          <div style="padding:10px 14px;border:1.5px solid #d0e4f7;border-radius:10px;font-size:13px;color:#3a4f63">Add a Joint Sponsor</div>
-          <div style="padding:10px 14px;background:rgba(47,111,212,0.12);border:1.5px solid rgba(47,111,212,0.22);border-radius:10px;font-size:13px;font-weight:600;color:#2f6fd4">Add a Household Member</div>
+        <div class="flex flex-col gap-2 mt-2">
+          <div class="px-3.5 py-2.5 border-[1.5px] border-border rounded-[10px] text-[13px] text-foreground/80">Add a Joint Sponsor</div>
+          <div class="px-3.5 py-2.5 bg-primary/10 border-[1.5px] border-primary/25 rounded-[10px] text-[13px] font-semibold text-primary">Add a Household Member</div>
         </div>
       </div>`,
   },
@@ -69,9 +69,9 @@ export const HOUSEHOLD_TUTORIAL_STEPS: HouseholdTutorialStep[] = [
     visual: `
       <div class="mock-card">
         <div class="mock-title">Participant Information</div>
-        <div class="mock-field"><div class="mock-field-label">Full Legal Name</div><div class="mock-field-input" style="color:#6b8097">Enter name</div></div>
-        <div class="mock-field"><div class="mock-field-label">Date of Birth</div><div class="mock-field-input" style="color:#6b8097">MM / DD / YYYY</div></div>
-        <div class="mock-field"><div class="mock-field-label">Relationship to Petitioner</div><div class="mock-field-input" style="color:#6b8097">Select relationship</div></div>
+        <div class="mock-field"><div class="mock-field-label">Full Legal Name</div><div class="mock-field-input text-muted-foreground">Enter name</div></div>
+        <div class="mock-field"><div class="mock-field-label">Date of Birth</div><div class="mock-field-input text-muted-foreground">MM / DD / YYYY</div></div>
+        <div class="mock-field"><div class="mock-field-label">Relationship to Petitioner</div><div class="mock-field-input text-muted-foreground">Select relationship</div></div>
         <div class="mock-btn">Save Participant</div>
       </div>`,
   },
@@ -99,13 +99,13 @@ export const HOUSEHOLD_TUTORIAL_STEPS: HouseholdTutorialStep[] = [
     media: { type: "img", src: "/assets/images/ir1-journey/c2_step7/back_to_rahvana.png" },
     vlabel: "Return to Rahvana",
     visual: `
-      <div style="background:#e8f5ef;border:1px solid #a8d9be;border-radius:10px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px">
-        <div style="width:30px;height:30px;border-radius:50%;background:#15744f;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-[10px] p-4 flex items-start gap-3">
+        <div class="w-[30px] h-[30px] rounded-full bg-emerald-700 flex items-center justify-center shrink-0">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <div>
-          <div style="font-size:13px;font-weight:600;color:#15744f;margin-bottom:3px">CEAC participant added</div>
-          <div style="font-size:12px;color:#3a4f63;line-height:1.5">Return to the scenario builder on this page. Select each household member's relationship to generate the proof checklist.</div>
+          <div class="text-[13px] font-semibold text-emerald-700 dark:text-emerald-300 mb-[3px]">CEAC participant added</div>
+          <div class="text-[12px] text-foreground/80 leading-[1.5]">Return to the scenario builder on this page. Select each household member's relationship to generate the proof checklist.</div>
         </div>
       </div>`,
   },

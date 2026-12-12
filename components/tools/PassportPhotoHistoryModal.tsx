@@ -45,29 +45,29 @@ export function PassportPhotoHistoryModal({
 }: PassportPhotoHistoryModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl w-[95%] bg-background overflow-hidden rounded-2xl sm:rounded-3xl p-0 border border-slate-200/80 shadow-2xl">
+      <DialogContent className="max-w-3xl w-[95%] bg-background overflow-hidden rounded-2xl sm:rounded-3xl p-0 border border-line/80 shadow-2xl">
       <div className="relative w-full min-w-0 overflow-hidden p-3 sm:p-6">
         
 {/* Header */}
-<div className="flex items-start justify-between gap-2 pb-4 border-b border-slate-100">
+<div className="flex items-start justify-between gap-2 pb-4 border-b border-line">
   {/* Title */}
   <div className="flex min-w-0 flex-1 items-start gap-2">
-    <div className="shrink-0 rounded-xl bg-[#0d7377]/10 p-2 text-[#0d7377]">
+    <div className="shrink-0 rounded-xl bg-primary/10 p-2 text-brand-text">
       <Clock className="h-5 w-5" />
     </div>
 
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-1.5">
-        <DialogTitle className="text-base font-bold text-slate-900 sm:text-xl">
+        <DialogTitle className="text-base font-bold text-strong sm:text-xl">
           My Photo Album
         </DialogTitle>
 
-        <span className="shrink-0 rounded-full border border-[#0d7377]/20 bg-[#0d7377]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0d7377] sm:px-2.5 sm:text-xs">
+        <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-brand-text sm:px-2.5 sm:text-xs">
           {history.length} {history.length === 1 ? "photo" : "photos"}
         </span>
       </div>
 
-      <DialogDescription className="mt-1 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
+      <DialogDescription className="mt-1 text-[11px] leading-relaxed text-subtle sm:text-xs">
         {isJourney
           ? "Photos generated in this candidate journey are saved here."
           : "Your generated passport photos are saved here for quick preview and re-download."}
@@ -81,7 +81,7 @@ export function PassportPhotoHistoryModal({
       <button
         type="button"
         onClick={onRequestClearAll}
-        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-200 px-2 py-1.5 text-[10px] font-semibold text-rose-600 transition hover:bg-rose-50 hover:text-rose-700 sm:px-3 sm:text-xs"
+        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-danger/25 px-2 py-1.5 text-[10px] font-semibold text-danger transition hover:bg-danger-soft hover:text-danger sm:px-3 sm:text-xs"
         title="Clear all saved history"
       >
         <RotateCcw className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -92,7 +92,7 @@ export function PassportPhotoHistoryModal({
     <button
       type="button"
       onClick={() => onOpenChange(false)}
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-faint transition hover:bg-surface-sunken hover:text-default"
       title="Close modal"
       aria-label="Close modal"
     >
@@ -106,11 +106,11 @@ export function PassportPhotoHistoryModal({
           <div className="mt-4">
             {history.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3 border border-slate-200">
+                <div className="w-16 h-16 rounded-2xl bg-surface-sunken flex items-center justify-center text-faint mb-3 border border-line">
                   <Camera className="w-8 h-8 stroke-[1.5]" />
                 </div>
-                <h4 className="text-base font-semibold text-slate-800">No saved photos yet</h4>
-                <p className="text-xs text-slate-500 max-w-sm mt-1">
+                <h4 className="text-base font-semibold text-strong">No saved photos yet</h4>
+                <p className="text-xs text-subtle max-w-sm mt-1">
                   When you generate photos, they will be preserved here so you can download and reuse them at any time.
                 </p>
               </div>
@@ -133,8 +133,8 @@ export function PassportPhotoHistoryModal({
                       key={photo.id}
                       className={`group relative flex flex-col rounded-xl border p-3 transition-all ${
                         isSelected
-                          ? "border-[#0d7377] bg-teal-50/40 shadow-md ring-2 ring-[#0d7377]/20"
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
+                          ? "border-primary bg-brand-soft/40 shadow-md ring-2 ring-primary/20"
+                          : "border-line bg-surface-raised hover:border-line-strong hover:shadow-sm"
                       }`}
                     >
                       {/* Photo Thumbnail */}
@@ -143,7 +143,7 @@ export function PassportPhotoHistoryModal({
                           onSelectPhoto(photo);
                           onOpenChange(false);
                         }}
-                        className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg bg-slate-100"
+                        className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg bg-surface-sunken"
                         title="Click to preview this photo in main view"
                       >
                         <NextImage
@@ -154,7 +154,7 @@ export function PassportPhotoHistoryModal({
                           unoptimized
                         />
                         {isSelected && (
-                          <div className="absolute top-2 right-2 rounded-full bg-[#0d7377] p-1 text-white shadow-md">
+                          <div className="absolute top-2 right-2 rounded-full bg-primary p-1 text-primary-foreground shadow-md">
                             <CheckCircle className="h-3.5 w-3.5" />
                           </div>
                         )}
@@ -163,24 +163,24 @@ export function PassportPhotoHistoryModal({
                       {/* Photo Details */}
                       <div className="mt-2.5 flex flex-col gap-0.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-slate-800 truncate" title={photo.presetName}>
+                          <span className="font-bold text-strong truncate" title={photo.presetName}>
                             {photo.presetName}
                           </span>
-                          <span className="text-[11px] text-slate-500 font-medium shrink-0">
+                          <span className="text-[11px] text-subtle font-medium shrink-0">
                             {photo.width}×{photo.height}
                           </span>
                         </div>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-faint">
                           {dateLabel} · {timeLabel}
                         </span>
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="mt-3 flex items-center gap-2 pt-2 border-t border-slate-100">
+                      <div className="mt-3 flex items-center gap-2 pt-2 border-t border-line">
                         <button
                           type="button"
                           onClick={() => onDownloadPhoto(photo)}
-                          className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-[#0d7377]/10 hover:bg-[#0d7377] hover:text-white py-1.5 text-xs font-semibold text-[#0d7377] transition-colors cursor-pointer"
+                          className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-primary/10 hover:bg-primary hover:text-primary-foreground py-1.5 text-xs font-semibold text-brand-text transition-colors cursor-pointer"
                           title="Download photo"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -189,7 +189,7 @@ export function PassportPhotoHistoryModal({
                         <button
                           type="button"
                           onClick={() => onRequestDeletePhoto(photo)}
-                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-line text-faint hover:border-danger/40 hover:bg-danger-soft hover:text-danger transition-colors cursor-pointer"
                           title="Delete photo"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -203,11 +203,11 @@ export function PassportPhotoHistoryModal({
           </div>
 
           {/* Footer */}
-          <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-end">
+          <div className="mt-5 pt-3 border-t border-line flex items-center justify-end">
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-surface-sunken hover:bg-line text-xs font-semibold text-default transition cursor-pointer"
             >
               Close
             </button>

@@ -270,7 +270,7 @@ export function OrganizePagesModal({ isOpen, onClose }: OrganizePagesModalProps)
           if (!open) onClose();
         }}
       >
-        <DialogContent className="max-w-6xl w-[95vw] md:w-full max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 bg-white border-none shadow-2xl">
+        <DialogContent className="theme-light max-w-6xl w-[95vw] md:w-full max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 bg-white border-none shadow-2xl">
           {/* Header */}
           <div className="flex items-center justify-between border-b px-6 py-4 bg-linear-to-r from-primary to-primary text-white shrink-0">
             <DialogTitle className="text-2xl font-bold">

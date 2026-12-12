@@ -66,6 +66,7 @@ function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeI
       formsFilledBy: d.formsFilledBy,
       status: d.status,
       isMarried: d.isMarried,
+      hasArrestRecord: d.hasArrestRecord,
       notes: d.statusReason,
     }));
 }
@@ -112,6 +113,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const [newName, setNewName] = useState("");
   const [newDob, setNewDob] = useState("");
   const [newStatus, setNewStatus] = useState<JourneyApplicantStatus>("active");
+  const [newArrest, setNewArrest] = useState(false);
   const [contactConfirmed, setContactConfirmed] = useState<boolean>(
     Boolean(savedCheckpoint?.contactConfirmed)
   );
@@ -230,13 +232,27 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       dateOfBirth: newDob || undefined,
       status: newStatus,
       removed: false,
+      ...(newArrest ? { hasArrestRecord: true } : {}),
     } as JourneyApplicant;
     const ok = await persist([...derivatives, added], "add", `${name} added and saved.`);
     if (ok) {
       setNewName("");
       setNewDob("");
       setNewStatus("active");
+      setNewArrest(false);
     }
+  };
+
+  const handleSetArrest = (person: JourneyApplicant, arrested: boolean) => {
+    void persist(
+      derivatives.map((d) =>
+        d.id === person.id ? { ...d, hasArrestRecord: arrested ? true : undefined } : d
+      ),
+      person.id,
+      arrested
+        ? `Saved. ${person.fullName} now needs a police certificate at any age.`
+        : `Saved. ${person.fullName} is no longer marked as ever arrested.`
+    );
   };
 
   const handleSetComing = (person: JourneyApplicant, status: "active" | "joining_later") => {
@@ -402,6 +418,16 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                           : ""}
                       </div>
                     )}
+                    <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-[#3a4f63]">
+                      <input
+                        type="checkbox"
+                        checked={!!person.hasArrestRecord}
+                        disabled={busy}
+                        onChange={(e) => handleSetArrest(person, e.target.checked)}
+                        className="h-4 w-4 accent-[#520a50]"
+                      />
+                      <span>Has ever been arrested (police certificate needed at any age)</span>
+                    </label>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -606,6 +632,15 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 className="h-4 w-4 accent-[#520a50]"
               />
               <span>Joining later (will not travel with your sibling at first)</span>
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
+              <input
+                type="checkbox"
+                checked={newArrest}
+                onChange={(e) => setNewArrest(e.target.checked)}
+                className="h-4 w-4 accent-[#520a50]"
+              />
+              <span>Has ever been arrested</span>
             </label>
 
             <button

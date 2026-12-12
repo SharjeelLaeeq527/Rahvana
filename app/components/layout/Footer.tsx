@@ -40,7 +40,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="overflow-hidden bg-slate-900 py-16 pb-12 text-slate-200 sm:py-24">
+    <footer className="overflow-hidden bg-slate-900 py-16 pb-12 text-slate-200 sm:py-24 dark:border-t dark:border-line">
       <div className="site-main-px w-full">
         <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:mb-16 sm:grid-cols-2 sm:gap-12 lg:grid-cols-5">
           {/* Brand Column */}

@@ -270,41 +270,43 @@ export const HouseholdMemberTool: React.FC<HouseholdMemberToolProps> = ({
     return (
       <div
         key={item.id}
-        className={`w-full group bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[17px_20px] flex items-center gap-[15px] text-left transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] ${
+        className={`w-full group border-[1.5px] rounded-[16px] p-[17px_20px] flex items-center gap-[15px] text-left transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] ${
           st === "reviewed"
-            ? "bg-[#e8f5ef] border-[#a8d9be]"
+            ? "bg-emerald-500/10 border-emerald-500/30"
             : st === "in-progress"
-              ? "bg-[#fef8e8] border-[#f0d98a]"
-              : ""
+              ? "bg-amber-500/10 border-amber-500/30"
+              : "bg-card border-border"
         }`}
       >
         <div
-          className={`w-[38px] h-[38px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] flex items-center justify-center shrink-0 text-[16px] transition-all group-hover:bg-primary/10 group-hover:border-primary/30 ${
-            st === "reviewed" ? "bg-[#e8f5ef] border-[#a8d9be]" : ""
+          className={`w-[38px] h-[38px] rounded-[9px] border flex items-center justify-center shrink-0 text-[16px] transition-all group-hover:bg-primary/10 group-hover:border-primary/30 ${
+            st === "reviewed"
+              ? "bg-emerald-500/10 border-emerald-500/30"
+              : "bg-primary/10 border-primary/20"
           }`}
         >
           {getStepIcon(item.icon)}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold text-[#0c1b33] mb-0.5 leading-tight">
+          <div className="text-[14px] font-semibold text-foreground mb-0.5 leading-tight">
             {item.title}
           </div>
-          <div className="text-[12px] text-[#6b8097] leading-tight">{item.sub}</div>
+          <div className="text-[12px] text-muted-foreground leading-tight">{item.sub}</div>
           <div className="flex gap-[5px] mt-[6px] flex-wrap">
             {item.tags.map((tag: any, idx: number) => {
               const tagMap: Record<string, string> = {
-                "tag-hh": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]",
-                "tag-js": "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]",
-                "tag-rel": "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]",
-                "tag-res": "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]",
-                "tag-id": "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7]",
-                "tag-gov": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]",
+                "tag-hh": "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30",
+                "tag-js": "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30",
+                "tag-rel": "bg-primary/10 text-primary border-primary/20",
+                "tag-res": "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30",
+                "tag-id": "bg-muted text-foreground/80 border-border",
+                "tag-gov": "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30",
               };
               return (
                 <span
                   key={idx}
                   className={`text-[10px] font-semibold px-2 py-[2px] rounded-full tracking-wider border ${
-                    tagMap[tag.cls] || "bg-[#f4f7fb] text-[#6b8097]"
+                    tagMap[tag.cls] || "bg-muted text-muted-foreground border-border"
                   }`}
                 >
                   {tag.label}
@@ -323,7 +325,7 @@ export const HouseholdMemberTool: React.FC<HouseholdMemberToolProps> = ({
               setActiveUploadType("hh");
               openUploadModal(defId);
             }}
-            className="rounded-full bg-white px-[11px] py-[5px] border border-[#d0e4f7] text-[12px] font-medium flex items-center justify-center gap-1 text-[#6b8097] hover:border-primary hover:text-primary transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
+            className="rounded-full bg-card px-[11px] py-[5px] border border-border text-[12px] font-medium flex items-center justify-center gap-1 text-muted-foreground hover:border-primary hover:text-primary transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
           >
             <Upload size={14} strokeWidth={2.5} />
             <span>Vault</span>
@@ -345,10 +347,10 @@ export const HouseholdMemberTool: React.FC<HouseholdMemberToolProps> = ({
             }}
             className={`text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 transition-all border ${
               st === "reviewed"
-                ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
                 : st === "in-progress"
-                  ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                  : "bg-[#f4f7fb] text-[#6b8097] border-[#d0e4f7]"
+                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                  : "bg-muted text-muted-foreground border-border"
             }`}
           >
             {stLabel}

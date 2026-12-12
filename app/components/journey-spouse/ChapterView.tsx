@@ -63,6 +63,42 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const isChapter2 = chapterIdx === 1;
   const isChapter3 = chapterIdx === 2;
 
+  const chSolidBg = isChapter3
+    ? "bg-primary"
+    : isChapter2
+      ? "bg-[var(--rv-ch2)] dark:bg-purple-800"
+      : "bg-[var(--rv-ch1)]";
+  const chBarBefore = isChapter3
+    ? 'before:bg-primary before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
+    : isChapter2
+      ? 'before:bg-[var(--rv-ch2-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
+      : 'before:bg-[var(--rv-ch1-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full';
+  const chBorder = isChapter3
+    ? "border-primary"
+    : isChapter2
+      ? "border-[var(--rv-ch2-accent)]"
+      : "border-[var(--rv-ch1-accent)]";
+  const chTitleText = isChapter3
+    ? "text-primary"
+    : isChapter2
+      ? "text-[var(--rv-ch2-accent)]"
+      : "text-[var(--rv-ch1-accent)]";
+  const chRing = isChapter3
+    ? "ring-primary/15"
+    : isChapter2
+      ? "ring-purple-500/15"
+      : "ring-indigo-500/15";
+  const chBadgeCls = isChapter3
+    ? "border-primary/30 bg-primary/10 text-primary"
+    : isChapter2
+      ? "border-[var(--rv-ch2-chip-border)] bg-[var(--rv-ch2-chip-bg)] text-[var(--rv-ch2-chip-text)]"
+      : "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]";
+  const chSoftBorder = isChapter3
+    ? "border-primary/25"
+    : isChapter2
+      ? "border-[var(--rv-ch2-chip-border)]"
+      : "border-[var(--rv-ch1-chip-border)]";
+
   // Determine if a step is selected (for substep background)
   const isChapter1Step =
     isChapter1 && typeof state.currentStep === "number" && state.currentStep >= 0;
@@ -128,53 +164,34 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
         </button> */}
 
         <div
-          className={`mb-7 rounded-3xl border-[1.5px] border-solid bg-gradient-to-br from-white via-white/95 to-neutral-50 p-6 shadow-[0_8px_40px_rgba(36,42,66,0.18),0_3px_16px_rgba(44,62,80,0.13)] transition-all duration-300 hover:scale-[1.018] hover:shadow-[0_16px_56px_rgba(36,42,66,0.22),0_6px_24px_rgba(44,62,80,0.18)] sm:p-8 ${isChapter3 ? "border-[#051738]" : isChapter2 ? "border-[#520a50]" : "border-[#8284bf]"} `}
+          className={`mb-7 rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:shadow-md sm:p-8`}
         >
           <div
             className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-[13px] py-[4px] text-[11px] font-bold tracking-[0.07em] uppercase ${
-              isDone
-                ? isChapter3
-                  ? "border-[#051738] bg-[#e8ecf3] text-[#051738]"
-                  : isChapter2
-                    ? "border-[#520a50] bg-[#f4e6f3] text-[#520a50]"
-                    : "border-[#8284bf] bg-[#f0f1fb] text-[#8284bf]"
-                : isInProgress
-                  ? isChapter3
-                    ? "border-[#051738] bg-[#e8ecf3] text-[#051738]"
-                    : isChapter2
-                      ? "border-[#520a50] bg-[#f4e6f3] text-[#520a50]"
-                      : "border-[#8284bf] bg-[#f0f1fb] text-[#8284bf]"
-                  : isChapter3
-                    ? "border-[#051738] bg-[#e8ecf3] text-[#051738]"
-                    : isChapter2
-                      ? "border-[#520a50] bg-[#f4e6f3] text-[#520a50]"
-                      : "border-[#8284bf] bg-[#f0f1fb] text-[#8284bf]"
+              isDone || isInProgress
+                ? chBadgeCls
+                : "border-border bg-muted text-muted-foreground"
             }`}
           >
             {isDone ? "✓ Completed" : isInProgress ? "In Progress" : "Not Started"}
           </div>
-          <h1 className="mb-1 text-[clamp(22px,3vw,28px)] font-extrabold tracking-tight text-[#1a2236]">
+          <h1 className="mb-1 text-[clamp(22px,3vw,28px)] font-extrabold tracking-tight text-foreground">
             {(chapter.chapter_name || (chapter as any).name).replace(/^Stage\s[IVX]+:\s/, "")}
           </h1>
-          <p className="mb-4 text-[14px] leading-[1.7] text-[#3a4f63]">
+          <p className="mb-4 text-[14px] leading-[1.7] text-muted-foreground">
             {chapter.chapter_description || chapter.description}
           </p>
 
           <div className="flex items-center gap-2.5">
-            <div
-              className={`h-[7px] flex-1 overflow-hidden rounded-[13px] ${isChapter3 ? "bg-[#e8ecf3]" : isChapter2 ? "bg-[#f4e6f3]" : "bg-[#f0f1fb]"}`}
-            >
+            <div className="h-[7px] flex-1 overflow-hidden rounded-[13px] bg-muted">
               <div
-                className="h-full rounded-[13px] shadow-[0_2.5px_12px_rgba(36,42,66,0.18)] transition-all duration-500"
+                className={`h-full rounded-[13px] ${chSolidBg} transition-all duration-500`}
                 style={{
                   width: `${prog.pct}%`,
-                  background: isChapter3 ? "#051738" : isChapter2 ? "#520a50" : "#8284bf",
                 }}
               />
             </div>
-            <div
-              className={`text-[12px] font-bold ${isChapter3 ? "text-[#051738]" : isChapter2 ? "text-[#2f062e]" : "text-[#4e518c]"}`}
-            >
+            <div className="text-[12px] font-bold text-foreground">
               {prog.pct}%
             </div>
           </div>
@@ -182,7 +199,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
 
         {/* Branch Warning (Chapter 1 specific) */}
         {isChapter1 && !filingMethod && (
-          <div className="animate-in slide-in-from-top-2 mb-3 flex items-start gap-2 rounded-[10px] border border-[#f7c6c6] bg-[#fff6f6] p-[11px_14px] text-[12.5px] text-[#c85a5a] duration-500">
+          <div className="animate-in slide-in-from-top-2 mb-3 flex items-start gap-2 rounded-[10px] border border-destructive/30 bg-destructive/10 p-[11px_14px] text-[12.5px] text-destructive duration-500">
             <AlertTriangle size={16} className="mt-0.5 shrink-0" />
             <div>
               <strong className="mb-0.5 block font-bold">
@@ -197,28 +214,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
         )}
 
         {/* Plan Card */}
-        <div
-          className={`mb-4 flex flex-col gap-3 rounded-2xl border-[1.5px] bg-white px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-4 ${
-            effectiveTier === "free"
-              ? "border-[#a8c4e0]"
-              : effectiveTier === "basic"
-                ? "border-[#7fbfba]"
-                : effectiveTier === "premium"
-                  ? "border-[#b399d8]"
-                  : "border-[#d4a855]"
-          }`}
-        >
-          <div
-            className={`flex flex-shrink-0 items-center justify-center rounded-full border-2 shadow-[0_2px_8px_rgba(0,0,0,0.09)] transition-all ${
-              effectiveTier === "free"
-                ? "h-10 w-10 border-[#8fa8d4] bg-[#f0f4fb] sm:h-12 sm:w-12"
-                : effectiveTier === "basic"
-                  ? "h-10 w-10 border-[#bfe5e2] bg-[#eef9f8] sm:h-12 sm:w-12"
-                  : effectiveTier === "premium"
-                    ? "h-10 w-10 border-[#a088d8] bg-[#faf7fe] sm:h-12 sm:w-12"
-                    : "h-10 w-10 border-[#c9a855] bg-[#fef9f0] sm:h-12 sm:w-12"
-            }`}
-          >
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm transition-all duration-300 hover:shadow-md sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-4">
+          <div className="flex flex-shrink-0 items-center justify-center rounded-full border border-border bg-muted h-10 w-10 sm:h-12 sm:w-12 shadow-sm transition-all">
             <span
               className={`plan-icon ${
                 effectiveTier === "free"
@@ -230,25 +227,14 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                       : "plan-icon--executive"
               }`}
               style={{
-                fontSize: effectiveTier === "executive" ? 23 : effectiveTier === "basic" ? 23 : 23,
-                color: effectiveTier === "basic" ? "#296d6c" : undefined,
+                fontSize: 23,
                 fontWeight: 600,
               }}
               aria-hidden="true"
             />
           </div>
 
-          <p
-            className={`m-0 flex-1 text-[12px] leading-relaxed font-semibold sm:text-[13px] ${
-              effectiveTier === "free"
-                ? "text-[#2e4f72]"
-                : effectiveTier === "basic"
-                  ? "text-[#0f6f6d]"
-                  : effectiveTier === "premium"
-                    ? "text-[#332d80]"
-                    : "text-[#6b4a0d]"
-            }`}
-          >
+          <p className="m-0 flex-1 text-[12px] leading-relaxed font-semibold text-foreground/90 sm:text-[13px]">
             {effectiveTier === "free"
               ? "Upgrade to unlock the full roadmap, step-by-step guidance, and tools for your next steps."
               : effectiveTier === "basic"
@@ -261,15 +247,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
           {effectiveTier !== "executive" && (
             <button
               onClick={() => setUpgradeModalFeature("checklist_engine")}
-              className={`group relative inline-flex flex-shrink-0 items-center gap-1 overflow-hidden rounded-xl border border-white/15 px-4 py-2 text-[11px] font-bold whitespace-nowrap text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.96] sm:gap-1.5 sm:px-5.5 sm:py-2.75 sm:text-[12.5px] ${
-                effectiveTier === "free"
-                  ? "bg-[#7fa8d8] hover:bg-[#6f98cc]"
-                  : effectiveTier === "basic"
-                    ? "bg-[#2f9a95] hover:bg-[#257e7a]"
-                    : "bg-[#9b7dd8] hover:bg-[#8b6dcf]"
-              }`}
+              className="group relative inline-flex flex-shrink-0 items-center gap-1 overflow-hidden rounded-xl border border-primary/20 bg-primary px-4 py-2 text-[11px] font-bold whitespace-nowrap text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:scale-[0.96] sm:gap-1.5 sm:px-5.5 sm:py-2.75 sm:text-[12.5px]"
             >
-              <span className="pointer-events-none absolute inset-0 translate-x-[-100%] bg-white/10 transition-transform duration-700 group-hover:translate-x-[100%]" />
               <span className="relative">Upgrade Plan</span>
               <ChevronRight
                 size={14}
@@ -283,11 +262,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
         {/* Mobile Vertical Timeline Stepper View (< sm) */}
         <div className="relative flex flex-col gap-6 pl-10 sm:hidden">
           {/* Vertical Connecting Track Line */}
-          <div
-            className={`absolute top-3 bottom-3 left-[14px] w-[2px] ${
-              isChapter3 ? "bg-[#051738]/25" : isChapter2 ? "bg-[#520a50]/25" : "bg-[#8284bf]/25"
-            }`}
-          />
+          <div className="absolute top-3 bottom-3 left-[14px] w-[2px] bg-border" />
 
           {activeSteps.map((step, idx) => {
             const sId = step.step_key || (step as any).id;
@@ -307,26 +282,8 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             const accessTierLabel =
               accessTier === "basic" ? "Basic" : accessTier === "premium" ? "Premium" : "Executive";
 
-            const chapterBg = isChapter3
-              ? "bg-[#051738]"
-              : isChapter2
-                ? "bg-[#520a50]"
-                : "bg-[#8284bf]";
-            const chapterText = isChapter3
-              ? "text-[#051738]"
-              : isChapter2
-                ? "text-[#520a50]"
-                : "text-[#8284bf]";
-            const chapterBorder = isChapter3
-              ? "border-[#051738]"
-              : isChapter2
-                ? "border-[#520a50]"
-                : "border-[#8284bf]";
-            const chapterSoftBg = isChapter3
-              ? "bg-[#051738]/10 text-[#051738] border-[#051738]/20"
-              : isChapter2
-                ? "bg-[#520a50]/10 text-[#520a50] border-[#520a50]/20"
-                : "bg-[#8284bf]/10 text-[#8284bf] border-[#8284bf]/20";
+            const chapterBg = chSolidBg;
+            const chapterBorder = chBorder;
 
             return (
               <div
@@ -347,10 +304,10 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     isCompleted
                       ? `${chapterBg} text-white`
                       : isCurrent
-                        ? `${chapterBg} scale-105 text-white ring-4 ring-purple-900/15`
+                        ? `${chapterBg} scale-105 text-white ring-4 ${chRing}`
                         : isStepLocked
-                          ? "border border-slate-300 bg-slate-200 text-slate-400"
-                          : "border-2 border-slate-300 bg-white text-slate-600"
+                          ? "border border-border bg-muted text-muted-foreground/60"
+                          : "border-2 border-border bg-card text-muted-foreground"
                   }`}
                 >
                   {isCompleted ? "✓" : isStepLocked ? <Lock size={10} /> : idx + 1}
@@ -358,12 +315,12 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
 
                 {/* Content Box */}
                 {isCurrent ? (
-                  <div className={`rounded-2xl border-2 ${chapterBorder} bg-white p-3.5 shadow-md`}>
-                    <h4 className={`text-[14.5px] font-extrabold ${chapterText}`}>
+                  <div className={`rounded-2xl border-2 ${chapterBorder} bg-card p-3.5 shadow-md`}>
+                    <h4 className="text-[14.5px] font-extrabold text-foreground">
                       {step.step_name || (step as any).name}
                     </h4>
                     {step.step_short_description && (
-                      <p className="mt-0.5 text-[12px] leading-relaxed font-semibold text-slate-600">
+                      <p className="mt-0.5 text-[12px] leading-relaxed font-semibold text-muted-foreground">
                         {step.step_short_description}
                       </p>
                     )}
@@ -378,14 +335,12 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                 ) : (
                   <div className="pt-0.5">
                     <h4
-                      className={`text-[14px] leading-snug font-bold ${isCompleted ? "text-slate-900" : isStepLocked ? "text-slate-400" : "text-slate-800"}`}
+                      className={`text-[14px] leading-snug font-bold ${isCompleted ? "text-muted-foreground" : isStepLocked ? "text-muted-foreground/60" : "text-foreground"}`}
                     >
                       {step.step_name || (step as any).name}
                     </h4>
                     {step.step_short_description && (
-                      <p
-                        className={`mt-0.5 text-[11.5px] leading-normal font-semibold ${isCompleted ? "text-slate-500" : isStepLocked ? "text-slate-400" : "text-slate-500"}`}
-                      >
+                      <p className="mt-0.5 text-[11.5px] leading-normal font-semibold text-muted-foreground">
                         {step.step_short_description}
                       </p>
                     )}
@@ -393,7 +348,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                     {isCompleted && (
                       <div className="mt-1.5 flex items-center">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-md border ${chapterSoftBg} px-2 py-0.5 text-[10px] font-bold`}
+                          className={`inline-flex items-center gap-1 rounded-md border ${chBadgeCls} px-2 py-0.5 text-[10px] font-bold`}
                         >
                           Completed
                         </span>
@@ -405,10 +360,10 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
                             accessTier === "basic"
-                              ? "border-[#7ecfc6] bg-[#e7f7f5] text-[#166b62]"
+                              ? "border-teal-500/30 bg-teal-500/10 text-teal-600 dark:text-teal-400"
                               : accessTier === "premium"
-                                ? "border-[#c5b9ff] bg-[#f0ebff] text-[#4b3587]"
-                                : "border-[#d8b95d] bg-[#fff4cf] text-[#7a560f]"
+                                ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                                : "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
                           }`}
                         >
                           <Lock size={10} />
@@ -444,78 +399,46 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
             const accessTierLabel =
               accessTier === "basic" ? "Basic" : accessTier === "premium" ? "Premium" : "Executive";
 
-            // Accent and border colors to match screenshot
-            // Updated to a nicer shade of purple for Chapter 2, blue for Chapter 3
-            // --- Enhanced accent color palette and depth for step cards ---
-            // Harmonized, premium step card colors
-            let borderColor = isChapter3
-              ? "border-[#051738]"
-              : isChapter2
-                ? "border-[#520a50]"
-                : "border-[#8284bf]";
-            let bgColor = "bg-gradient-to-br from-white via-white/95 to-neutral-50";
-            let textColor = isChapter3
-              ? "text-[#051738]"
-              : isChapter2
-                ? "text-[#520a50]"
-                : "text-[#8284bf]";
-            let iconBg = "bg-white";
-            let iconBorder = borderColor;
-            let iconText = textColor;
+            let borderColor = "border-border";
+            let bgColor = "bg-card";
+            let textColor = "text-foreground";
+            let descColor = "text-muted-foreground";
+            let iconBg = "bg-muted";
+            let iconBorder = "border-border";
+            let iconText = "text-muted-foreground";
 
-            // If step is locked, keep content legible while indicating locked state
             if (isStepLocked) {
-              borderColor = "border-[#d0d7e0]";
-              bgColor = "bg-[#f7f8fa]";
-              textColor = "text-[#8b94a5]"; // darker title for legibility
-              iconBg = "bg-[#e5eaef]";
-              iconBorder = "border-[#c5cfd9]";
-              iconText = "text-[#8b94a5]";
+              borderColor = "border-border";
+              bgColor = "bg-muted/30";
+              textColor = "text-muted-foreground/60";
+              descColor = "text-muted-foreground/60";
+              iconBg = "bg-muted";
+              iconBorder = "border-border";
+              iconText = "text-muted-foreground/40";
             } else if (isCompleted) {
-              borderColor = isChapter3
-                ? "border-[#051738]"
-                : isChapter2
-                  ? "border-[#520a50]"
-                  : "border-[#8284bf]";
-              bgColor = isChapter3 ? "bg-[#051738]" : isChapter2 ? "bg-[#520a50]" : "bg-[#8284bf]";
+              borderColor = chBorder;
+              bgColor = chSolidBg;
               textColor = "text-white";
-              iconBg = "bg-white/20";
-              iconBorder = isChapter3
-                ? "border-[#b7c2d4]"
-                : isChapter2
-                  ? "border-[#d5abd2]"
-                  : "border-[#c6c8ea]";
+              descColor = "text-white/80";
+              iconBg = "bg-zinc-50/20";
+              iconBorder = "border-zinc-50/50";
               iconText = "text-white";
             } else if (isCurrent) {
-              borderColor = isChapter3
-                ? "border-[#051738]"
-                : isChapter2
-                  ? "border-[#520a50]"
-                  : "border-[#8284bf]";
-              bgColor = "bg-white/80 backdrop-blur-sm"; // softly transparent for all chapters
-              textColor = isChapter3
-                ? "text-[#051738]" // deep blue accent
-                : isChapter2
-                  ? "text-[#520a50]" // deep purple accent
-                  : "text-[#8284bf]"; // purple accent
-              iconBg = "bg-white";
-              iconBorder = borderColor;
-              iconText = textColor;
+              borderColor = chBorder;
+              bgColor = `bg-card shadow-md ring-2 ${chRing}`;
+              textColor = chTitleText;
+              descColor = "text-muted-foreground";
+              iconBg = "bg-card border-2";
+              iconBorder = chBorder;
+              iconText = chTitleText;
             } else {
-              borderColor = isChapter3
-                ? "border-[#b7c2d4]"
-                : isChapter2
-                  ? "border-[#d5abd2]"
-                  : "border-[#c6c8ea]";
-              bgColor = "bg-white";
-              textColor = isChapter3
-                ? "text-[#051738]"
-                : isChapter2
-                  ? "text-[#520a50]"
-                  : "text-[#8284bf]";
-              iconBg = "bg-white";
-              iconBorder = borderColor;
-              iconText = textColor;
+              borderColor = chSoftBorder;
+              bgColor = "bg-card hover:bg-muted/20";
+              textColor = chTitleText;
+              descColor = "text-muted-foreground";
+              iconBg = "bg-card border-2";
+              iconBorder = chSoftBorder;
+              iconText = chTitleText;
             }
 
             return (
@@ -531,16 +454,14 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   // Step is accessible — open it normally
                   onSelectStep(chapterIdx, fullStepIdx);
                 }}
-                className={`group animate-in fade-in slide-in-from-right-2 flex cursor-pointer items-center gap-5 rounded-[13px] border-[1.5px] px-5 py-3.5 transition-all duration-500 ${borderColor} ${bgColor} relative ${
-                  isCompleted
-                    ? "shadow-[0_8px_32px_rgba(36,42,66,0.18),0_3px_16px_rgba(44,62,80,0.13)]"
-                    : "shadow-[0_4px_20px_rgba(36,42,66,0.13),0_2px_8px_rgba(44,62,80,0.10)] hover:shadow-[0_8px_32px_rgba(36,42,66,0.18),0_3px_16px_rgba(44,62,80,0.13)]"
-                } active:scale-[0.98] ${!isStepLocked && isCurrent ? (isChapter3 ? "before:bg-[#051738]" : isChapter2 ? "before:bg-[#520a50]" : "before:bg-[#8284bf]") + ' before:content-[" "] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full' : ""} `}
+                className={`group animate-in fade-in slide-in-from-right-2 flex cursor-pointer items-center gap-5 rounded-[13px] border px-5 py-3.5 transition-all duration-300 ${borderColor} ${bgColor} relative shadow-sm hover:shadow-md active:scale-[0.98] ${
+                  !isStepLocked && isCurrent ? chBarBefore : ""
+                }`}
                 style={{ animationDelay: `${idx * 40}ms` }}
               >
                 <div className="relative flex shrink-0 items-center">
                   <div
-                    className={`flex items-center justify-center rounded-full border-2 text-[10px] font-bold tracking-[0.04em] transition-all ${iconBg} ${iconBorder} ${iconText} h-7 w-7 shadow-[0_1.5px_6px_rgba(36,42,66,0.10)]`}
+                    className={`flex items-center justify-center rounded-full border text-[10px] font-bold tracking-[0.04em] transition-all ${iconBg} ${iconBorder} ${iconText} h-7 w-7 shadow-xs`}
                   >
                     {isCompleted ? "✓" : idx + 1}
                   </div>
@@ -549,9 +470,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   <div className={`text-[14px] leading-[1.3] font-semibold ${textColor}`}>
                     {step.step_name || (step as any).name}
                   </div>
-                  <div
-                    className={`mt-0.25 text-[11.5px] font-semibold ${isStepLocked ? "text-[#a8b5c0]" : isCompleted ? "text-white" : "text-[#23232b]"}`}
-                  >
+                  <div className={`mt-0.25 text-[11.5px] font-semibold ${descColor}`}>
                     {step.step_short_description || ""}
                   </div>
                 </div>
@@ -559,10 +478,10 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   <div
                     className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.03em] ${
                       accessTier === "basic"
-                        ? "border-[#7ecfc6] bg-[#e7f7f5] text-[#166b62]"
+                        ? "border-teal-500/30 bg-teal-500/10 text-teal-600 dark:text-teal-400"
                         : accessTier === "premium"
-                          ? "border-[#c5b9ff] bg-[#f0ebff] text-[#4b3587]"
-                          : "border-[#d8b95d] bg-[#fff4cf] text-[#7a560f]"
+                          ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                          : "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
                     }`}
                   >
                     <Lock size={10} strokeWidth={2.5} />
@@ -570,7 +489,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                   </div>
                 ) : (
                   <ChevronRight
-                    className="shrink-0 text-[#b3a6b3] opacity-30"
+                    className={`shrink-0 ${isCompleted ? "text-white/70" : "text-muted-foreground/40"}`}
                     size={14}
                     strokeWidth={3}
                   />

@@ -236,7 +236,7 @@ export function JourneyLine({
           }
           return (
             <g key={c.index} opacity={dim}>
-              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#d3dde0" strokeWidth={9 * z} strokeLinecap="round" />
+              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="var(--locked-a)" strokeWidth={9 * z} strokeLinecap="round" />
               {doneTo && <line x1={a[0]} y1={a[1]} x2={doneTo[0]} y2={doneTo[1]} stroke={col} strokeWidth={9 * z} strokeLinecap="round" />}
             </g>
           );
@@ -245,7 +245,7 @@ export function JourneyLine({
         {placed.map((p) => {
           if (p === current) return null;
           const inFocus = zoomed && p.seg === focus;
-          const col = p.state === "next" ? "#8ea3ab" : CHAPTER_COLORS[p.seg % CHAPTER_COLORS.length].col;
+          const col = p.state === "next" ? "var(--mute)" : CHAPTER_COLORS[p.seg % CHAPTER_COLORS.length].col;
           const dim = zoomed && !inFocus ? 0.15 : 1;
           return (
             <g
@@ -264,8 +264,8 @@ export function JourneyLine({
               <circle r={10} fill="transparent" />
               {inFocus && settled ? (
                 <>
-                  <circle r={7.5} fill={p.state === "done" ? col : "#fff"} stroke={col} strokeWidth={1.6} />
-                  <text className="sn" y={2.6} textAnchor="middle" fontSize={7.5} fontWeight={700} fill={p.state === "done" ? "#fff" : "#5c7080"}>
+                  <circle r={7.5} fill={p.state === "done" ? col : "var(--surface)"} stroke={col} strokeWidth={1.6} />
+                  <text className="sn" y={2.6} textAnchor="middle" fontSize={7.5} fontWeight={700} fill={p.state === "done" ? "var(--surface)" : "var(--mute)"}>
                     {p.number}
                   </text>
                 </>
@@ -284,11 +284,11 @@ export function JourneyLine({
                 <circle r={8} fill={CHAPTER_COLORS[0].col} stroke="#fff" strokeWidth={3.5} />
               ) : i === K.length - 1 ? (
                 <>
-                  <circle r={11} fill="#14263a" stroke="#fff" strokeWidth={3} />
-                  <path d="M-3 -5V5M-3 -5h7l-2 2.5 2 2.5h-7" stroke="#fff" strokeWidth={1.7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle r={11} fill="var(--ink)" stroke="var(--surface)" strokeWidth={3} />
+                  <path d="M-3 -5V5M-3 -5h7l-2 2.5 2 2.5h-7" stroke="var(--surface)" strokeWidth={1.7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
                 </>
               ) : (
-                <circle r={9.5} fill="#fff" stroke="#14263a" strokeWidth={3.6} />
+                <circle r={9.5} fill="var(--surface)" stroke="var(--ink)" strokeWidth={3.6} />
               )}
             </g>
           );

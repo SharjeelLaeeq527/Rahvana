@@ -1913,7 +1913,7 @@ export function MultiStepForm({
               whileHover={{ x: isSidebarCollapsed ? 0 : 2 }}
               className="group relative w-full cursor-pointer rounded-xl text-left transition-colors"
               style={{
-                backgroundColor: isActive && !isSidebarCollapsed ? "#e8f6f6" : "transparent",
+                backgroundColor: isActive && !isSidebarCollapsed ? "var(--rahvana-primary-pale)" : "transparent",
                 boxShadow:
                   isActive && !isSidebarCollapsed
                     ? "inset 0 0 0 1px rgba(13, 115, 119, 0.1)"
@@ -1931,11 +1931,11 @@ export function MultiStepForm({
                     width: 32,
                     height: 32,
                     background: isDone
-                      ? "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)"
+                      ? "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)"
                       : isActive
-                        ? "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)"
-                        : "#e8f6f6",
-                    color: isDone || isActive ? "#fff" : "#0a5a5d",
+                        ? "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)"
+                        : "var(--rahvana-primary-pale)",
+                    color: isDone || isActive ? "#fff" : "var(--brand-text)",
                     boxShadow:
                       isActive || isDone ? "0 4px 10px -2px rgba(13, 115, 119, 0.4)" : "none",
                   }}
@@ -1948,18 +1948,18 @@ export function MultiStepForm({
                     <p
                       className="truncate text-sm font-semibold"
                       style={{
-                        color: isActive ? "#0a5a5d" : "#374151",
+                        color: isActive ? "var(--brand-text)" : "var(--text-default)",
                       }}
                     >
                       {label}
                     </p>
                     <p className="truncate text-[11px]">
                       {isCompleted ? (
-                        <span className="font-medium text-emerald-600">✓ Completed</span>
+                        <span className="font-medium text-success">✓ Completed</span>
                       ) : isSkipped || isUnansweredSkipped ? (
-                        <span className="font-medium text-amber-600">Skipped</span>
+                        <span className="font-medium text-warning">Skipped</span>
                       ) : isActive ? (
-                        <span className="font-medium text-sky-600">In Progress</span>
+                        <span className="font-medium text-info">In Progress</span>
                       ) : (
                         ""
                       )}
@@ -1976,8 +1976,8 @@ export function MultiStepForm({
                       e.stopPropagation();
                       toggleSectionExpanded(section.title);
                     }}
-                    className="shrink-0 rounded p-1 transition-colors hover:bg-[#d4edee]"
-                    style={{ color: "#0a5a5d" }}
+                    className="shrink-0 rounded p-1 transition-colors hover:bg-rahvana-primary/15"
+                    style={{ color: "var(--brand-text)" }}
                   >
                     <ChevronRight className="h-4 w-4" />
                   </motion.button>
@@ -1994,7 +1994,7 @@ export function MultiStepForm({
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="space-y-1 border-t border-[#e8f6f6] bg-[#f9fdfb] px-3 py-2">
+                    <div className="space-y-1 border-t border-rahvana-primary-pale bg-surface px-3 py-2">
                       {visibleSectionFields.map((field, vIdx) => {
                         // Remove numbering from label
                         const cleanLabel = field.label.replace(/^\d+[a-z]?\.\s*/, "");
@@ -2019,19 +2019,19 @@ export function MultiStepForm({
                             }}
                             className={`group flex w-full items-center gap-2 rounded p-2 text-left text-xs transition-colors ${
                               isActiveQuestion
-                                ? "bg-[#0d7377]/10 pl-1.5 font-semibold"
-                                : "hover:bg-[#e8f6f6]"
+                                ? "bg-rahvana-primary/10 pl-1.5 font-semibold"
+                                : "hover:bg-rahvana-primary-pale"
                             }`}
                             style={{
                               color: isActiveQuestion
-                                ? "#0d7377"
+                                ? "var(--brand-text)"
                                 : fieldAnswered
-                                  ? "#0a5a5d"
-                                  : "#6b7280",
+                                  ? "var(--brand-text)"
+                                  : "var(--text-subtle)",
                             }}
                           >
                             {fieldAnswered && (
-                              <Check className="h-3 w-3" style={{ color: "#0d7377" }} />
+                              <Check className="h-3 w-3" style={{ color: "var(--brand-text)" }} />
                             )}
                             <span className="line-clamp-1 truncate">
                               {cleanLabel.substring(0, 35)}
@@ -2069,7 +2069,7 @@ export function MultiStepForm({
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4">
         <Loader size="lg" />
-        <p className="mt-2 text-sm font-medium text-[#0d7377]">
+        <p className="mt-2 text-sm font-medium text-brand-text">
           {user && !draftLoaded
             ? `Restoring your draft for ${formCode.toUpperCase()}...`
             : `Loading ${formCode.toUpperCase()} Form...`}
@@ -2080,25 +2080,25 @@ export function MultiStepForm({
 
   if (!config) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7fbfb]">
-        <div className="max-w-md rounded-2xl border border-red-200 bg-red-50 p-10 text-center shadow-sm">
-          <h2 className="mb-3 text-2xl font-bold text-red-800">Form Not Found</h2>
-          <p className="text-red-700">
+      <div className="flex min-h-screen items-center justify-center bg-surface">
+        <div className="max-w-md rounded-2xl border border-danger/25 bg-danger-soft p-10 text-center shadow-sm">
+          <h2 className="mb-3 text-2xl font-bold text-danger">Form Not Found</h2>
+          <p className="text-danger">
             Sorry, the form &quot;<strong>{formCode.toUpperCase()}</strong>
             &quot; is not available yet.
           </p>
-          <p className="mt-4 text-sm text-gray-600">Available: I-130, I-130A, I-864, DS-260</p>
+          <p className="mt-4 text-sm text-subtle">Available: I-130, I-130A, I-864, DS-260</p>
         </div>
       </div>
     );
   }
 
   if (totalSteps === 0) {
-    return <div className="py-20 text-center text-gray-500">No questions in this form.</div>;
+    return <div className="py-20 text-center text-subtle">No questions in this form.</div>;
   }
 
   return (
-    <div className={`flex w-full flex-col ${isEmbedded ? "min-h-[calc(100vh-160px)]" : "min-h-screen"}`} style={{ backgroundColor: "#f7fbfb" }}>
+    <div className={`flex w-full flex-col ${isEmbedded ? "min-h-[calc(100vh-160px)]" : "min-h-screen"}`} style={{ backgroundColor: "var(--surface)" }}>
       {/* Sticky Header */}
       {shouldShowHeader && (
         <Header
@@ -2157,8 +2157,8 @@ export function MultiStepForm({
                   isSidebarCollapsed ? "" : "rounded-r-2xl border border-l-0 p-4",
                 ].join(" ")}
                 style={{
-                  backgroundColor: isSidebarCollapsed ? "transparent" : "rgba(255, 255, 255, 0.97)",
-                  borderColor: isSidebarCollapsed ? "transparent" : "#e8f6f6",
+                  backgroundColor: isSidebarCollapsed ? "transparent" : "color-mix(in srgb, var(--surface-raised) 97%, transparent)",
+                  borderColor: isSidebarCollapsed ? "transparent" : "var(--rahvana-primary-pale)",
                   backdropFilter: isSidebarCollapsed ? "none" : "blur(10px)",
                   boxShadow: isSidebarCollapsed
                     ? "none"
@@ -2171,7 +2171,7 @@ export function MultiStepForm({
                     <div className="mb-4 flex items-center justify-between px-1">
                       <h3
                         className="text-[11px] font-bold tracking-[0.14em] uppercase"
-                        style={{ color: "#0a5a5d" }}
+                        style={{ color: "var(--brand-text)" }}
                       >
                         Sections
                       </h3>
@@ -2190,7 +2190,7 @@ export function MultiStepForm({
                   style={{
                     width: 28,
                     height: 64,
-                    background: "#0d7377",
+                    background: "var(--rahvana-primary)",
                     color: "#fff",
                     borderTopRightRadius: 12,
                     borderBottomRightRadius: 12,
@@ -2223,19 +2223,19 @@ export function MultiStepForm({
                         className="flex min-h-[60vh] items-center justify-center px-4"
                       >
                         <div className="w-full max-w-2xl">
-                          <div className="rounded-2xl border-2 border-[#14a0a6] bg-white p-8 shadow-xl md:p-10">
+                          <div className="rounded-2xl border-2 border-rahvana-primary-light bg-surface-raised p-8 shadow-xl md:p-10">
                             {/* Top Label */}
-                            <p className="rounded-full border border-white/20 bg-white/10 text-center text-xs font-semibold tracking-[0.2em] text-[#14a0a6] uppercase sm:text-sm">
+                            <p className="rounded-full border border-white/20 bg-surface-raised/10 text-center text-xs font-semibold tracking-[0.2em] text-rahvana-primary-light dark:text-brand-text uppercase sm:text-sm">
                               Moving on to {currentSection?.title || "Next Section"}
                             </p>
 
                             {/* Greeting */}
-                            {/* <h3 className="mt-4 text-lg font-semibold text-gray-800">
+                            {/* <h3 className="mt-4 text-lg font-semibold text-strong">
             {getSectionIntroMessage(currentSection.title).greeting}
           </h3> */}
 
                             {/* Message */}
-                            <p className="mt-2 text-center text-xs leading-relaxed font-semibold text-gray-600 sm:text-sm">
+                            <p className="mt-2 text-center text-xs leading-relaxed font-semibold text-subtle sm:text-sm">
                               {getSectionIntroMessage(currentSection.title).message}
                             </p>
 
@@ -2251,19 +2251,19 @@ export function MultiStepForm({
 
                             {/* Progress */}
                             <div className="mt-6">
-                              <div className="mb-2 flex justify-between text-xs text-gray-500">
+                              <div className="mb-2 flex justify-between text-xs text-subtle">
                                 <span>Section Progress</span>
                                 <span>
                                   {currentStep}/{totalSteps}
                                 </span>
                               </div>
-                              <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                              <div className="h-2 overflow-hidden rounded-full bg-surface-sunken">
                                 <motion.div
                                   initial={{ width: 0 }}
                                   animate={{
                                     width: `${(currentStep / totalSteps) * 100}%`,
                                   }}
-                                  className="h-full bg-linear-to-r from-[#0d7377] to-[#32e0c4]"
+                                  className="h-full bg-linear-to-r from-rahvana-primary to-rahvana-secondary"
                                 />
                               </div>
                             </div>
@@ -2279,7 +2279,7 @@ export function MultiStepForm({
                               whileTap={{ scale: 0.98 }}
                               className="mt-8 w-full rounded-xl py-3 font-semibold text-white shadow-md"
                               style={{
-                                background: "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)",
+                                background: "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)",
                               }}
                             >
                               Continue →
@@ -2302,17 +2302,17 @@ export function MultiStepForm({
                           <motion.div
                             initial={{ opacity: 0, y: -8 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="flex items-start justify-between gap-3 rounded-xl border border-teal-200 bg-linear-to-r from-teal-50 to-emerald-50/50 p-3.5 shadow-xs"
+                            className="flex items-start justify-between gap-3 rounded-xl border border-brand/30 bg-linear-to-r from-brand-soft to-success-soft/50 p-3.5 shadow-xs"
                           >
                             <div className="flex items-start gap-2.5">
-                              <div className="rounded-lg bg-teal-100 p-1.5 text-teal-800 shrink-0 mt-0.5">
+                              <div className="rounded-lg bg-brand-soft p-1.5 text-brand-text shrink-0 mt-0.5">
                                 <FileText className="h-4 w-4" />
                               </div>
                               <div>
-                                <p className="text-xs font-bold text-teal-950">
+                                <p className="text-xs font-bold text-strong">
                                   Smart Pre-Fill Active ({inheritedInfo.count} fields copied)
                                 </p>
-                                <p className="text-[11px] text-teal-800 leading-relaxed mt-0.5">
+                                <p className="text-[11px] text-brand-text leading-relaxed mt-0.5">
                                   Shared petitioner and household answers were automatically populated from{" "}
                                   <strong>{inheritedInfo.sourceName}</strong>. Candidate-distinct details (Name, DOB,
                                   Passport #) are marked with caution badges for individual review.
@@ -2322,7 +2322,7 @@ export function MultiStepForm({
                             <button
                               type="button"
                               onClick={() => setInheritedInfo(null)}
-                              className="text-xs font-semibold text-teal-700 hover:text-teal-900 shrink-0 px-2 py-1 rounded hover:bg-teal-100/60"
+                              className="text-xs font-semibold text-brand-text hover:text-strong shrink-0 px-2 py-1 rounded hover:bg-brand-soft"
                             >
                               Dismiss
                             </button>
@@ -2347,15 +2347,15 @@ export function MultiStepForm({
                         />
 
                         {/* Navigation Buttons */}
-                        <div className="mt-10 flex flex-row items-center justify-between gap-3 border-t border-[#e8f6f6] pt-6">
+                        <div className="mt-10 flex flex-row items-center justify-between gap-3 border-t border-rahvana-primary-pale pt-6">
                           <button
                             onClick={handlePrevious}
                             disabled={currentStep === 1 && currentQuestionIndex === 0}
-                            className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-medium whitespace-nowrap transition-all hover:border-[#0d7377] hover:text-[#0d7377] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-medium whitespace-nowrap transition-all hover:border-rahvana-primary dark:hover:border-brand hover:text-brand-text disabled:cursor-not-allowed disabled:opacity-40"
                             style={{
                               background: "transparent",
-                              color: "#8C8C85",
-                              border: "1px solid #E0DDD8",
+                              color: "var(--text-subtle)",
+                              border: "1px solid var(--line)",
                               letterSpacing: "0.01em",
                             }}
                           >
@@ -2367,14 +2367,14 @@ export function MultiStepForm({
                             onClick={handleNext}
                             className="w-full rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all md:px-8"
                             style={{
-                              background: "#0d7377",
+                              background: "var(--rahvana-primary)",
                               letterSpacing: "0.02em",
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.background = "#0a5a5d";
+                              e.currentTarget.style.background = "var(--rahvana-primary-dark)";
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.background = "#0d7377";
+                              e.currentTarget.style.background = "var(--rahvana-primary)";
                             }}
                           >
                             {(() => {
@@ -2396,7 +2396,7 @@ export function MultiStepForm({
 
               {view === "review" && (
                 <div
-                  className="animated-border rounded-2xl border-2 bg-white px-4 py-5 md:px-8 md:py-7 -mx-2 md:-mx-8 lg:-mx-16"
+                  className="animated-border rounded-2xl border-2 bg-surface-raised px-4 py-5 md:px-8 md:py-7 -mx-2 md:-mx-8 lg:-mx-16"
                   style={{
                     boxShadow:
                       "0 1px 3px rgba(0,0,0,0.03), 0 12px 40px -16px rgba(13,115,119,0.12)",
@@ -2430,9 +2430,9 @@ export function MultiStepForm({
 
       {saveError && (
         <div className="px-4 pt-1 pb-4 md:px-8">
-          <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
-            <p className="text-xs text-red-600">{saveError}</p>
+          <div className="flex items-center gap-2 rounded-lg border border-danger/25 bg-danger-soft px-3 py-2">
+            <AlertCircle className="h-4 w-4 shrink-0 text-danger" />
+            <p className="text-xs text-danger">{saveError}</p>
           </div>
         </div>
       )}

@@ -90,11 +90,16 @@ export function applicantMatchesRule(
   const allowedStatuses = rule?.status?.length ? rule.status : ["active", "joining_later"];
   if (!allowedStatuses.includes(applicant.status as "active" | "joining_later")) return false;
   if (rule?.relation?.length && !rule.relation.includes(applicant.relation)) return false;
-  if (typeof rule?.minAge === "number") {
+  if (typeof rule?.minAge === "number" && !skipsAgeRule(applicant, rule)) {
     const age = calculateUtcAge(applicant.dateOfBirth, now);
     if (age === null || age < rule.minAge) return false;
   }
   return true;
+}
+
+/** True when an arrest record lifts this rule's minimum age for the applicant. */
+function skipsAgeRule(applicant: JourneyApplicant, rule: ApplicantVisibleWhen | undefined): boolean {
+  return rule?.anyAgeIfArrested === true && applicant.hasArrestRecord === true;
 }
 
 /**
@@ -123,7 +128,10 @@ export function getApplicantsMissingDobForStep(
   if (scope !== "per_applicant" || typeof applicantVisibleWhen?.minAge !== "number") return [];
   const ruleWithoutAge: ApplicantVisibleWhen = { ...applicantVisibleWhen, minAge: undefined };
   return applicants.filter(
-    (a) => applicantMatchesRule(a, ruleWithoutAge) && calculateUtcAge(a.dateOfBirth) === null
+    (a) =>
+      applicantMatchesRule(a, ruleWithoutAge) &&
+      !skipsAgeRule(a, applicantVisibleWhen) &&
+      calculateUtcAge(a.dateOfBirth) === null
   );
 }
 

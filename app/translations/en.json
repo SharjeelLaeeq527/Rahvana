@@ -4429,6 +4429,7 @@
       "relationLabel": "Relationship",
       "dateOfBirth": "Date of birth",
       "isMarried": "Married",
+      "hasArrestRecord": "Has ever been arrested (police certificate needed at any age)",
       "statusLabel": "Status",
       "empty": "No family members added yet.",
       "saved": "Family members updated",

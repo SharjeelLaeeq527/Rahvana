@@ -24,10 +24,10 @@ const SafeInput = (props: ThemedInputProps) => {
     <input
       {...rest}
       value={value ?? ""}
-      className={`w-full px-4 py-3 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-150 ${
+      className={`w-full px-4 py-3 rounded-lg bg-surface-raised text-strong placeholder:text-faint outline-none transition-all duration-150 ${
         isCerulean
-          ? "border-2 border-sky-400 focus:border-[#0284c7] focus:ring-4 focus:ring-sky-100 text-slate-900 font-normal"
-          : "border border-[#d0e8e9] focus:border-[#0d7377] focus:ring-3 focus:ring-[#0d7377]/20"
+          ? "border-2 border-sky-400 focus:border-sky-600 focus:ring-4 focus:ring-info/20 text-strong font-normal"
+          : "border border-rahvana-primary/20 focus:border-rahvana-primary dark:focus:border-brand focus:ring-3 focus:ring-rahvana-primary/20"
       } ${className || ""}`}
     />
   );
@@ -41,10 +41,10 @@ const DateInput = (props: ThemedInputProps) => {
       {...rest}
       type="date"
       value={value ?? ""}
-      className={`w-full px-4 py-3 rounded-lg bg-white text-gray-900 outline-none transition-all duration-150 ${
+      className={`w-full px-4 py-3 rounded-lg bg-surface-raised text-strong outline-none transition-all duration-150 ${
         isCerulean
-          ? "border-2 border-sky-400 focus:border-[#0284c7] focus:ring-4 focus:ring-sky-100 text-slate-900 font-normal"
-          : "border border-[#d0e8e9] focus:border-[#0d7377] focus:ring-3 focus:ring-[#0d7377]/20"
+          ? "border-2 border-sky-400 focus:border-sky-600 focus:ring-4 focus:ring-info/20 text-strong font-normal"
+          : "border border-rahvana-primary/20 focus:border-rahvana-primary dark:focus:border-brand focus:ring-3 focus:ring-rahvana-primary/20"
       } ${className || ""}`}
     />
   );
@@ -60,10 +60,10 @@ const Textarea = (props: ThemedTextareaProps) => {
   return (
     <textarea
       {...rest}
-      className={`w-full px-4 py-3 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 outline-none transition-all duration-150 resize-none ${
+      className={`w-full px-4 py-3 rounded-lg bg-surface-raised text-strong placeholder:text-faint outline-none transition-all duration-150 resize-none ${
         isCerulean
-          ? "border-2 border-sky-400 focus:border-[#0284c7] focus:ring-4 focus:ring-sky-100 text-slate-900 font-normal"
-          : "border border-[#d0e8e9] focus:border-[#0d7377] focus:ring-3 focus:ring-[#0d7377]/20"
+          ? "border-2 border-sky-400 focus:border-sky-600 focus:ring-4 focus:ring-info/20 text-strong font-normal"
+          : "border border-rahvana-primary/20 focus:border-rahvana-primary dark:focus:border-brand focus:ring-3 focus:ring-rahvana-primary/20"
       } ${className || ""}`}
     />
   );
@@ -81,10 +81,12 @@ interface RadioGroupProps {
 
 const RadioGroup = ({ name, options, value, onChange, theme = "teal" }: RadioGroupProps) => {
   const isCerulean = theme === "cerulean";
-  const primaryColor = isCerulean ? "#0284c7" : "#0d7377";
-  const bgSelected = isCerulean ? "#f0f9ff" : "#e8f6f6";
-  const textSelected = isCerulean ? "#0369a1" : "#0a5a5d";
-  const borderDefault = isCerulean ? "#bae6fd" : "#d0e8e9";
+  const primaryColor = isCerulean ? "#0284c7" : "var(--rahvana-primary)";
+  const bgSelected = isCerulean ? "var(--info-soft)" : "var(--rahvana-primary-pale)";
+  const textSelected = isCerulean ? "var(--info)" : "var(--brand-text)";
+  const borderDefault = isCerulean
+    ? "color-mix(in srgb, var(--info) 30%, transparent)"
+    : "color-mix(in srgb, var(--rahvana-primary) 20%, transparent)";
 
   const cols =
     options.length >= 4
@@ -115,7 +117,7 @@ const RadioGroup = ({ name, options, value, onChange, theme = "teal" }: RadioGro
               className="p-4 rounded-lg border-2 transition-all duration-150 text-left"
               style={{
                 borderColor: selected ? primaryColor : borderDefault,
-                backgroundColor: selected ? bgSelected : "#ffffff",
+                backgroundColor: selected ? bgSelected : "var(--surface-raised)",
                 boxShadow: selected ? "0 2px 8px rgba(2, 132, 199, 0.12)" : "0 1px 2px rgba(0,0,0,0.04)",
               }}
             >
@@ -123,7 +125,7 @@ const RadioGroup = ({ name, options, value, onChange, theme = "teal" }: RadioGro
                 <div
                   className="mt-1 flex items-center justify-center w-5 h-5 rounded-full border-2 shrink-0 transition-all"
                   style={{
-                    borderColor: selected ? primaryColor : "#cbd5d5",
+                    borderColor: selected ? primaryColor : "var(--line-strong)",
                     backgroundColor: selected ? primaryColor : "transparent",
                   }}
                 >
@@ -131,13 +133,13 @@ const RadioGroup = ({ name, options, value, onChange, theme = "teal" }: RadioGro
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      className="w-2.5 h-2.5 rounded-full bg-white"
+                      className="w-2.5 h-2.5 rounded-full bg-surface-raised"
                     />
                   )}
                 </div>
                 <span
                   className="text-sm font-medium leading-snug"
-                  style={{ color: selected ? textSelected : "#1f2937" }}
+                  style={{ color: selected ? textSelected : "var(--text-strong)" }}
                 >
                   {opt.label}
                 </span>
@@ -160,10 +162,12 @@ interface CheckboxCardProps {
 
 const CheckboxCard = ({ name, label, checked, onChange, theme = "teal" }: CheckboxCardProps) => {
   const isCerulean = theme === "cerulean";
-  const primaryColor = isCerulean ? "#0284c7" : "#0d7377";
-  const bgSelected = isCerulean ? "#f0f9ff" : "#e8f6f6";
-  const textSelected = isCerulean ? "#0369a1" : "#0a5a5d";
-  const borderDefault = isCerulean ? "#bae6fd" : "#d0e8e9";
+  const primaryColor = isCerulean ? "#0284c7" : "var(--rahvana-primary)";
+  const bgSelected = isCerulean ? "var(--info-soft)" : "var(--rahvana-primary-pale)";
+  const textSelected = isCerulean ? "var(--info)" : "var(--brand-text)";
+  const borderDefault = isCerulean
+    ? "color-mix(in srgb, var(--info) 30%, transparent)"
+    : "color-mix(in srgb, var(--rahvana-primary) 20%, transparent)";
 
   return (
     <label className="block cursor-pointer">
@@ -174,20 +178,20 @@ const CheckboxCard = ({ name, label, checked, onChange, theme = "teal" }: Checkb
         className="p-4 rounded-lg border-2 transition-all duration-150 flex items-center gap-3"
         style={{
           borderColor: checked ? primaryColor : borderDefault,
-          backgroundColor: checked ? bgSelected : "#ffffff",
+          backgroundColor: checked ? bgSelected : "var(--surface-raised)",
           boxShadow: checked ? "0 2px 8px rgba(2, 132, 199, 0.12)" : "0 1px 2px rgba(0,0,0,0.04)",
         }}
       >
         <div
           className="flex items-center justify-center w-5 h-5 rounded-md border-2 shrink-0 transition-all"
           style={{
-            borderColor: checked ? primaryColor : "#cbd5d5",
+            borderColor: checked ? primaryColor : "var(--line-strong)",
             backgroundColor: checked ? primaryColor : "transparent",
           }}
         >
           {checked && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
         </div>
-        <span className="text-sm font-medium" style={{ color: checked ? textSelected : "#1f2937" }}>
+        <span className="text-sm font-medium" style={{ color: checked ? textSelected : "var(--text-strong)" }}>
           {label}
         </span>
       </motion.div>
@@ -234,14 +238,14 @@ export function FormStep({
   if (!isClient) {
     return (
       <div className="space-y-4 animate-pulse">
-        <div className="h-6 bg-gray-200 rounded w-1/3" />
-        <div className="h-32 bg-gray-200 rounded-lg" />
+        <div className="h-6 bg-line rounded w-1/3" />
+        <div className="h-32 bg-line rounded-lg" />
       </div>
     );
   }
 
   if (!fields.length) {
-    return <div className="py-12 text-center text-gray-500">No questions in this section.</div>;
+    return <div className="py-12 text-center text-subtle">No questions in this section.</div>;
   }
 
   const activeIdx =
@@ -357,13 +361,13 @@ export function FormStep({
   const renderFindExample = (field: FormField) => (
     <>
       {field.find && (
-        <div className="rounded-lg border border-[#d0e8e9] bg-[#f2fafa] px-3 py-2.5 text-sm leading-relaxed text-[#0a5a5d]">
+        <div className="rounded-lg border border-rahvana-primary/20 bg-rahvana-primary-pale/50 px-3 py-2.5 text-sm leading-relaxed text-brand-text">
           <span className="font-semibold">Where to find this: </span>
           {field.find}
         </div>
       )}
       {field.example && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm leading-relaxed text-emerald-900">
+        <div className="rounded-lg border border-success/30 bg-success-soft px-3 py-2.5 text-sm leading-relaxed text-success">
           <span className="font-semibold">Example: </span>
           {field.example}
         </div>
@@ -399,10 +403,10 @@ export function FormStep({
             transition={{ duration: 0.25 }}
             className="space-y-2"
           >
-            <label className="text-[20px] md:text-[24px] font-semibold leading-[1.35] tracking-[-0.02em] text-gray-900">
+            <label className="text-[20px] md:text-[24px] font-semibold leading-[1.35] tracking-[-0.02em] text-strong">
               {subQ.label}
             </label>
-            {subQ.hint && <p className="text-sm text-gray-600">{subQ.hint}</p>}
+            {subQ.hint && <p className="text-sm text-subtle">{subQ.hint}</p>}
             {(subQ.tooltip || subQ.help) && (
               <ExpandableTooltip
                 icon="?"
@@ -562,7 +566,7 @@ export function FormStep({
           }}
           options={options}
           placeholder={field.placeholder || `Select an option`}
-          className="w-full [&_button]:border-[#d0e8e9] [&_button]:focus:border-[#0d7377]"
+          className="w-full [&_button]:border-rahvana-primary/20 [&_button]:focus:border-rahvana-primary dark:[&_button]:focus:border-brand"
         />
       );
     }
@@ -575,13 +579,13 @@ export function FormStep({
       <div
         className="mb-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg backdrop-blur-md"
         style={{
-          background: "rgba(232, 246, 246, 0.6)",
+          background: "color-mix(in srgb, var(--rahvana-primary-pale) 60%, transparent)",
           border: "1px solid rgba(13, 115, 119, 0.2)",
         }}
       >
         <p
           className="text-[10px] font-semibold uppercase tracking-[0.12em]"
-          style={{ color: "#0d7377" }}
+          style={{ color: "var(--brand-text)" }}
         >
           {cleanSection}
         </p>
@@ -615,26 +619,26 @@ export function FormStep({
         >
           {/* Subtle Beneficiary Indicator */}
           {isCandidateDistinct && (
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[#e8f6f6]/60 border border-[#0d7377]/20 text-slate-800">
+            <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-rahvana-primary-pale/60 border border-rahvana-primary/20 dark:border-brand/20 text-strong">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-6 w-6 rounded-md bg-[#0d7377] text-white flex items-center justify-center shrink-0">
+                <div className="h-6 w-6 rounded-md bg-rahvana-primary text-white flex items-center justify-center shrink-0">
                   <User className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-800">
+                  <p className="text-xs font-semibold text-strong">
                     {fieldCriticalMeta.isCritical && fieldCriticalMeta.title
                       ? `${fieldCriticalMeta.title} · For ${candidateName}`
                       : `For ${candidateName} (Beneficiary)`}
                   </p>
                   {fieldCriticalMeta.isCritical && fieldCriticalMeta.reason && (
-                    <p className="text-[11px] text-slate-500 font-normal leading-relaxed">
+                    <p className="text-[11px] text-subtle font-normal leading-relaxed">
                       {fieldCriticalMeta.reason}
                     </p>
                   )}
                 </div>
               </div>
               {candidateRelationLabel && (
-                <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-white text-[#0d7377] border border-[#0d7377]/20">
+                <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-raised text-brand-text border border-rahvana-primary/20 dark:border-brand/20">
                   {candidateRelationLabel}
                 </span>
               )}
@@ -643,12 +647,12 @@ export function FormStep({
 
           {/* Question Heading */}
           <div>
-            <h2 className="text-[20px] md:text-[24px] font-bold leading-[1.35] tracking-[-0.02em] text-slate-900 mb-1.5">
+            <h2 className="text-[20px] md:text-[24px] font-bold leading-[1.35] tracking-[-0.02em] text-strong mb-1.5">
               {mainQuestion}
             </h2>
 
             {!isInfoField && topHint && (
-              <p className="text-sm text-slate-600">{topHint}</p>
+              <p className="text-sm text-subtle">{topHint}</p>
             )}
           </div>
 
@@ -659,26 +663,26 @@ export function FormStep({
 
           {/* Info Lines */}
           {infoLines.length > 0 && (
-            <div className="rounded-xl border border-[#d0e8e9] bg-[#f2fafa] p-4 sm:p-5 space-y-3">
+            <div className="rounded-xl border border-rahvana-primary/20 bg-rahvana-primary-pale/50 p-4 sm:p-5 space-y-3">
               {infoLines.map((line, i) => {
                 if (line.endsWith(":")) {
                   return (
-                    <p key={i} className="text-sm sm:text-[15px] font-medium leading-relaxed text-gray-800">
+                    <p key={i} className="text-sm sm:text-[15px] font-medium leading-relaxed text-strong">
                       {line}
                     </p>
                   );
                 }
                 if (/^note\b/i.test(line)) {
                   return (
-                    <div key={i} className="mt-1 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2.5 text-sm leading-relaxed text-teal-950">
+                    <div key={i} className="mt-1 rounded-lg border border-brand/30 bg-brand-soft px-3 py-2.5 text-sm leading-relaxed text-strong">
                       {line}
                     </div>
                   );
                 }
                 return (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d7377]" />
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-gray-700">{line}</p>
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rahvana-primary" />
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-default">{line}</p>
                   </div>
                 );
               })}

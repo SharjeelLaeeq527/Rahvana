@@ -96,7 +96,7 @@ function ResetPasswordContent() {
   // Loading State
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <Loader size="md" text="Verifying your link..." />
       </div>
     );
@@ -105,14 +105,14 @@ function ResetPasswordContent() {
   // Invalid/Expired Link State
   if (!isValidToken) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="bg-background flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-md">
-          <div className="bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+          <div className="bg-card border-border overflow-hidden rounded-2xl border shadow-xl">
             <div className="px-8 py-12 text-center">
               {/* Error Icon */}
-              <div className="mx-auto w-20 h-20 bg-linear-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-red-200">
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-red-400 to-red-600 shadow-lg shadow-red-200">
                 <svg
-                  className="w-10 h-10 text-white"
+                  className="h-10 w-10 text-white"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -126,24 +126,24 @@ function ResetPasswordContent() {
                 </svg>
               </div>
 
-              <h1 className="text-2xl font-semibold text-foreground mb-2">
+              <h1 className="text-foreground mb-2 text-2xl font-semibold">
                 Link expired or invalid
               </h1>
-              <p className="text-muted-foreground text-[15px] leading-relaxed mb-8">
+              <p className="text-muted-foreground mb-8 text-[15px] leading-relaxed">
                 This password reset link has expired or is invalid. Please request a new one to
                 continue.
               </p>
 
               <div className="space-y-3">
-                <Link href="/forgot-password">
-                  <Button className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-medium rounded-xl shadow-lg shadow-primary/10">
+                <Link href="/forgot-password" className="mb-3">
+                  <Button className="bg-primary hover:bg-primary/90 shadow-primary/10 h-12 w-full rounded-xl font-medium text-white shadow-lg">
                     Request new link
                   </Button>
                 </Link>
                 <Link href="/login">
                   <Button
                     variant="outline"
-                    className="w-full h-12 rounded-xl border-border text-muted-foreground font-medium hover:bg-muted"
+                    className="border-border text-muted-foreground hover:bg-muted h-12 w-full rounded-xl font-medium"
                   >
                     Back to login
                   </Button>
@@ -159,14 +159,14 @@ function ResetPasswordContent() {
   // Success State
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="bg-background flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-md">
-          <div className="bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+          <div className="bg-card border-border overflow-hidden rounded-2xl border shadow-xl">
             <div className="px-8 py-12 text-center">
               {/* Success Icon */}
-              <div className="mx-auto w-20 h-20 bg-linear-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-200">
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-200">
                 <svg
-                  className="w-10 h-10 text-white"
+                  className="h-10 w-10 text-white"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -180,15 +180,15 @@ function ResetPasswordContent() {
                 </svg>
               </div>
 
-              <h1 className="text-2xl font-semibold text-foreground mb-2">Password updated!</h1>
-              <p className="text-muted-foreground text-[15px] leading-relaxed mb-8">
+              <h1 className="text-foreground mb-2 text-2xl font-semibold">Password updated!</h1>
+              <p className="text-muted-foreground mb-8 text-[15px] leading-relaxed">
                 Your password has been successfully reset. You can now sign in with your new
                 password.
               </p>
 
               <Button
                 onClick={() => router.push("/login")}
-                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-medium rounded-xl shadow-lg shadow-primary/10"
+                className="bg-primary hover:bg-primary/90 shadow-primary/10 h-12 w-full rounded-xl font-medium text-white shadow-lg"
               >
                 Continue to login
               </Button>
@@ -196,11 +196,11 @@ function ResetPasswordContent() {
           </div>
 
           {/* Security Tip */}
-          <div className="mt-6 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+          <div className="bg-primary/10 border-primary/20 mt-6 rounded-xl border p-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+              <div className="bg-primary/20 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
                 <svg
-                  className="w-4 h-4 text-blue-600"
+                  className="text-primary h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -214,8 +214,8 @@ function ResetPasswordContent() {
                 </svg>
               </div>
               <div>
-                <p className="text-sm font-medium text-blue-900">Security tip</p>
-                <p className="text-sm text-blue-700 mt-0.5">
+                <p className="text-foreground text-sm font-medium">Security tip</p>
+                <p className="text-muted-foreground mt-0.5 text-sm">
                   If you didn&apos;t request this change, please contact support immediately.
                 </p>
               </div>
@@ -228,14 +228,14 @@ function ResetPasswordContent() {
 
   // Reset Password Form
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="bg-background flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-120">
         {/* Logo */}
-        <div className="flex justify-center mb-6">
+        <div className="mb-6 flex justify-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="152 220 710 215"
-            className="h-12 w-auto text-primary fill-current"
+            className="text-primary h-12 w-auto fill-current"
           >
             <path d="M194.478302,411.482117C188.648972,398.666321 181.184067,387.211884 174.078979,375.556946C161.946335,355.654999 154.218430,334.429535 152.466766,310.927032C150.965759,290.787415 151.490814,271.069061 158.657028,251.953415C161.906097,243.286591 167.372574,236.333282 175.068100,231.098938C187.972153,222.321823 212.377777,222.515015 222.031631,242.165817C226.003326,250.250381 232.154404,254.994858 241.386230,255.103607C240.874603,257.700470 239.210571,257.303253 238.057617,257.539734C214.604111,262.350281 200.098267,276.975067 192.363480,299.065857C184.921768,320.319672 187.555267,352.132874 198.628662,372.172211C195.346085,360.736084 194.548477,349.072571 194.585556,337.231354C194.686203,305.091156 209.071442,282.030487 237.587112,267.388245C252.463837,259.749298 268.363953,254.738281 283.791870,248.515182C300.024750,241.967392 315.867065,234.607849 330.889893,225.571030C331.848022,224.994675 332.727417,224.133804 334.330139,224.642090C334.086884,229.016586 332.356110,232.995224 331.110291,237.029678C325.877838,253.974487 319.356995,270.258270 307.731262,284.109070C295.584656,298.580475 279.797791,306.307983 261.751282,310.259583C255.743668,311.575104 249.729248,312.898682 243.795959,314.506500C229.390137,318.410126 220.388382,329.212219 218.286926,343.947327C216.575470,355.947906 217.905655,367.798737 218.737152,379.737518C219.623474,392.463135 221.756760,405.206818 219.303925,418.003387C217.963852,424.994537 214.710114,430.344635 207.688766,433.006439C204.303909,434.289673 202.544754,433.679260 201.368622,430.074707C199.358749,423.914886 196.908096,417.898895 194.478302,411.482117z"></path>
             <path d="M347.022308,320.000671C347.016052,314.839264 347.105347,310.174835 346.965759,305.517273C346.865234,302.162506 348.128204,300.629364 351.628418,300.734467C356.786560,300.889313 361.960175,300.922363 367.113922,300.699646C370.973633,300.532806 372.427643,301.928192 372.368347,305.879303C372.186157,318.023376 372.301971,330.171936 372.301971,342.083649C373.283447,342.867767 373.819183,342.426117 374.318726,342.006836C383.782745,334.063324 394.575775,332.615875 406.196838,335.633057C415.899536,338.152130 422.744904,346.587646 423.310516,356.622040C424.267090,373.593201 423.737030,390.584991 423.953217,407.566589C423.995270,410.868988 423.022247,412.495087 419.405853,412.347473C414.084778,412.130249 408.740967,412.096069 403.421997,412.329346C399.633331,412.495514 398.561127,410.970825 398.606415,407.354187C398.766998,394.531891 398.675171,381.706299 398.663269,368.881958C398.653717,358.575378 395.399567,354.366302 387.286011,354.116821C377.843262,353.826508 372.628845,358.719452 372.391693,368.828339C372.122253,380.313904 372.349670,391.810638 372.318054,403.302399C372.289795,413.578827 373.113983,412.175079 363.109467,412.274994C359.445770,412.311584 355.772827,412.113037 352.119568,412.309662C348.129639,412.524414 346.894379,410.660309 346.908722,406.924530C346.998840,383.444702 346.970551,359.964386 346.985443,336.484253C346.988831,331.156372 347.007996,325.828522 347.022308,320.000671z"></path>
@@ -247,12 +247,12 @@ function ResetPasswordContent() {
           </svg>
         </div>
 
-        <div className="bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+        <div className="bg-card border-border overflow-hidden rounded-2xl border shadow-xl">
           {/* Header */}
           <div className="px-8 pt-6 pb-2 text-center">
-            <div className="mx-auto w-20 h-20 bg-linear-to-br from-primary/80 to-primary rounded-full flex items-center justify-center mb-6 shadow-lg shadow-primary/30">
+            <div className="from-primary/80 to-primary shadow-primary/30 mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br shadow-lg">
               <svg
-                className="w-10 h-10 text-white"
+                className="h-10 w-10 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -266,7 +266,7 @@ function ResetPasswordContent() {
               </svg>
             </div>
 
-            <h1 className="text-2xl font-semibold text-foreground mb-2">Create new password</h1>
+            <h1 className="text-foreground mb-2 text-2xl font-semibold">Create new password</h1>
             <p className="text-muted-foreground text-[15px] leading-relaxed">
               Your new password must be different from previously used passwords.
             </p>
@@ -277,7 +277,7 @@ function ResetPasswordContent() {
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* New Password */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-foreground">New password</label>
+                <label className="text-foreground block text-sm font-medium">New password</label>
                 <div className="relative">
                   <Input
                     type={showPassword ? "text" : "password"}
@@ -287,16 +287,16 @@ function ResetPasswordContent() {
                     required
                     disabled={isSubmitting}
                     autoFocus
-                    className="w-full h-12 pl-4 pr-12 rounded-xl border border-border bg-muted/20 focus:bg-card focus:border-border focus:ring-2 focus:ring-primary transition-all"
+                    className="border-border bg-muted/20 focus:bg-card focus:border-border focus:ring-primary h-12 w-full rounded-xl border pr-12 pl-4 transition-all focus:ring-2"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:text-foreground absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
                   >
                     {showPassword ? (
                       <svg
-                        className="w-5 h-5"
+                        className="h-5 w-5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -316,7 +316,7 @@ function ResetPasswordContent() {
                       </svg>
                     ) : (
                       <svg
-                        className="w-5 h-5"
+                        className="h-5 w-5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -361,7 +361,7 @@ function ResetPasswordContent() {
                         className={`flex items-center gap-2 text-xs ${hasMinLength ? "text-emerald-600" : "text-muted-foreground"}`}
                       >
                         {hasMinLength ? (
-                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
                             <path
                               fillRule="evenodd"
                               d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -370,7 +370,7 @@ function ResetPasswordContent() {
                           </svg>
                         ) : (
                           <svg
-                            className="w-3.5 h-3.5"
+                            className="h-3.5 w-3.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -384,7 +384,7 @@ function ResetPasswordContent() {
                         className={`flex items-center gap-2 text-xs ${hasUppercase ? "text-emerald-600" : "text-muted-foreground"}`}
                       >
                         {hasUppercase ? (
-                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
                             <path
                               fillRule="evenodd"
                               d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -393,7 +393,7 @@ function ResetPasswordContent() {
                           </svg>
                         ) : (
                           <svg
-                            className="w-3.5 h-3.5"
+                            className="h-3.5 w-3.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -407,7 +407,7 @@ function ResetPasswordContent() {
                         className={`flex items-center gap-2 text-xs ${hasLowercase ? "text-emerald-600" : "text-muted-foreground"}`}
                       >
                         {hasLowercase ? (
-                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
                             <path
                               fillRule="evenodd"
                               d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -416,7 +416,7 @@ function ResetPasswordContent() {
                           </svg>
                         ) : (
                           <svg
-                            className="w-3.5 h-3.5"
+                            className="h-3.5 w-3.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -430,7 +430,7 @@ function ResetPasswordContent() {
                         className={`flex items-center gap-2 text-xs ${hasNumber ? "text-emerald-600" : "text-muted-foreground"}`}
                       >
                         {hasNumber ? (
-                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
                             <path
                               fillRule="evenodd"
                               d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -439,7 +439,7 @@ function ResetPasswordContent() {
                           </svg>
                         ) : (
                           <svg
-                            className="w-3.5 h-3.5"
+                            className="h-3.5 w-3.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -456,7 +456,7 @@ function ResetPasswordContent() {
 
               {/* Confirm Password */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-foreground">
+                <label className="text-foreground block text-sm font-medium">
                   Confirm new password
                 </label>
                 <div className="relative">
@@ -467,7 +467,7 @@ function ResetPasswordContent() {
                     placeholder="Confirm new password"
                     required
                     disabled={isSubmitting}
-                    className={`w-full h-12 pl-4 pr-12 rounded-xl border border-border bg-muted/20 focus:bg-card focus:border-border focus:ring-2 focus:ring-primary transition-all ${
+                    className={`border-border bg-muted/20 focus:bg-card focus:border-border focus:ring-primary h-12 w-full rounded-xl border pr-12 pl-4 transition-all focus:ring-2 ${
                       confirmPassword.length > 0
                         ? passwordsMatch
                           ? "border-emerald-300 focus:border-emerald-400"
@@ -478,11 +478,11 @@ function ResetPasswordContent() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:text-foreground absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
                   >
                     {showConfirmPassword ? (
                       <svg
-                        className="w-5 h-5"
+                        className="h-5 w-5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -502,7 +502,7 @@ function ResetPasswordContent() {
                       </svg>
                     ) : (
                       <svg
-                        className="w-5 h-5"
+                        className="h-5 w-5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -518,9 +518,9 @@ function ResetPasswordContent() {
                   </button>
                 </div>
                 {confirmPassword.length > 0 && !passwordsMatch && (
-                  <p className="text-xs text-red-500 flex items-center gap-1">
+                  <p className="flex items-center gap-1 text-xs text-red-500">
                     <svg
-                      className="w-3.5 h-3.5"
+                      className="h-3.5 w-3.5"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -536,8 +536,8 @@ function ResetPasswordContent() {
                   </p>
                 )}
                 {passwordsMatch && (
-                  <p className="text-xs text-emerald-600 flex items-center gap-1">
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <p className="flex items-center gap-1 text-xs text-emerald-600">
+                    <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
                       <path
                         fillRule="evenodd"
                         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -551,10 +551,10 @@ function ResetPasswordContent() {
 
               {/* Error Message */}
               {error && (
-                <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-100 rounded-xl">
-                  <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                <div className="bg-destructive/10 border-destructive/20 flex items-center gap-3 rounded-xl border p-4">
+                  <div className="bg-destructive/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                     <svg
-                      className="w-5 h-5 text-red-600"
+                      className="text-destructive h-5 w-5"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -568,8 +568,8 @@ function ResetPasswordContent() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-red-800">Error</p>
-                    <p className="text-sm text-red-600 mt-0.5">{error}</p>
+                    <p className="text-destructive text-sm font-medium">Error</p>
+                    <p className="text-destructive mt-0.5 text-sm">{error}</p>
                   </div>
                 </div>
               )}
@@ -578,7 +578,7 @@ function ResetPasswordContent() {
               <Button
                 type="submit"
                 disabled={isSubmitting || !passwordsMatch || passwordStrength < 2}
-                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-medium rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/10"
+                className="bg-primary hover:bg-primary/90 shadow-primary/10 h-12 w-full rounded-xl font-medium text-white shadow-lg transition-all disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? "Updating password..." : "Reset password"}
               </Button>
@@ -586,15 +586,15 @@ function ResetPasswordContent() {
           </div>
 
           {/* Divider */}
-          <div className="border-t border-border" />
+          <div className="border-border border-t" />
 
           {/* Footer */}
-          <div className="px-8 py-5 bg-muted/20">
+          <div className="bg-muted/20 px-8 py-5">
             <Link
               href="/login"
-              className="flex items-center justify-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-foreground flex items-center justify-center gap-2 text-sm font-medium transition-colors"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -608,8 +608,8 @@ function ResetPasswordContent() {
         </div>
 
         {/* Security Note */}
-        <div className="flex items-center justify-center gap-2 mt-6 text-sm text-muted-foreground">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="text-muted-foreground mt-6 flex items-center justify-center gap-2 text-sm">
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -628,7 +628,7 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="bg-background flex min-h-screen items-center justify-center">
           <Loader size="md" />
         </div>
       }

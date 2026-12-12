@@ -556,7 +556,11 @@ set ONLY in `FamilyUpdatesTool` (Add & Update Family Members, `step_2_f4_family_
 every add / coming-now switch / remove-with-reason saves straight away through
 `POST /api/candidate/derivatives`), never per step. The footer Next appears only when the
 parent step is complete. `useApplicantScopedWizard` (tools in a
-per-applicant step read/write the selected person). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+per-applicant step read/write the selected person). A derivative can carry `hasArrestRecord`
+(set with the "Has ever been arrested" checkbox in `FamilyUpdatesTool`); an
+`applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
+the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),
@@ -1068,6 +1072,33 @@ into `user_profiles.profile_details`** so tools share one profile.
   - **UserProfileContext** — loads `MasterProfile` once ("fill once, use everywhere"),
     optimistic merge + debounced save to `/api/profile/complete` (server-side encryption).
   - **LanguageContext** — `en` / `ur` i18n with `t()`/`tRaw()`, persisted to localStorage.
+- **Theme (dark mode, in rollout; plan `docs/dark-mode-implementation-plan.md`, palette
+  `docs/dark-mode-palette.md`).** `app/components/theme/AppThemeProvider.tsx` (next-themes,
+  `attribute="class"`, default `light`, storage key `rahvana-theme`) wraps everything in
+  `app/layout.tsx`. A route renders dark only when `DARK_MODE_ENABLED` (`lib/feature-flags.ts`,
+  env `NEXT_PUBLIC_ENABLE_DARK_MODE`, off on production by default) AND it is listed in
+  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`; an entry is a prefix, or an exact path
+  when it starts with `=`, e.g. `=/visa-forms`); every other route is `forcedTheme` light, and
+  `/admin` never goes dark. **Light islands:** an element with `.theme-light` re-applies the light
+  tokens to its subtree and turns off `dark:` variants inside it (the custom `dark` variant
+  excludes `.theme-light`); the PDF editor overlay and its portalled dialogs / menus use it, so
+  paper-like UI stays light on a dark route. Colours come from tokens in `app/globals.css` (`:root`
+  light, `.dark` dark) exposed as classes `bg-surface` / `-raised` / `-sunken`, `text-strong` /
+  `-default` / `-subtle` / `-faint`, `border-line`, `text-brand-text`, `bg-brand-soft`,
+  `bg-success-soft text-success` (also warning / danger / info), `bg-overlay`; the shadcn
+  variables map onto them in `.dark`. A plain `bg-brand` / `text-brand` class also exists (added
+  in Phase 3), so the old vault classes with those names now render teal. **Shared tool layout
+  (Phase 6):** `ToolLayout` / `ToolDrawer` / `ToolBottomBar` use tool tokens (`bg-tool-paper`,
+  `bg-tool-card`, `text-tool-ink`, `text-tool-muted`, `border-tool-line`, `text-tool-link`,
+  `bg-tool-btn text-tool-btn-text` = the solid "ink" button, inverted in dark). The layout root
+  carries `.tool-surface`, which adds `--tool-accent-ink` (accent safe for TEXT: accent-dark in
+  light, a light mix in dark; use it instead of `var(--tool-accent-dark)` for text) and turns
+  `--tool-accent-tint` into a dark wash in dark. `--tool-accent-dark` is unchanged in dark because
+  it is also a button / band background with white text. Toggle:
+  `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
+  `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
+  when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above
+  `scripts/color-baseline.json`; re-run with `-- --update` after converting a screen.
 - **Server cache:** SWR for reads; 30s cache on `journeys/initialize`.
 - **Client stores (Zustand):** document vault (`lib/document-vault/store.ts`), PDF editor
   (`usePDFStore`) + a roadmap `useStore` (both in `lib/store.ts`), progress tree
@@ -1599,7 +1630,7 @@ Permissions-Policy, XSS) are applied globally via `next.config.mjs` `headers()`.
   secret, `RESEND_*`, `GEMINI_API_KEY`, `EASYPOST_*`, `USCIS_*` (Torch API), GA4 creds,
   `GOOGLE_SERVICE_ACCOUNT_JSON` (Sheets), `UPSTASH_REDIS_*` (optional), `ADMIN_EMAILS`,
   `SECURITY_ALERT_EMAIL`, `PORTAL_WALLET_SECRET` / profile encryption key,
-  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_IR5` /
+  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_F4_SALES` (F-4 plans on sale), `NEXT_PUBLIC_ENABLE_IR5` /
   `NEXT_PUBLIC_ENVIRONMENT` (IR-5 flag), `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`,
   `NEXT_PUBLIC_SITE_URL`, `EMAIL_FROM`, `OCR_SPACE_API_KEY`, `NEXT_PUBLIC_PROPERTY_ID` (GA4),
   `PYTHON_API_URL`, `COMPRESSION_API_URL`, `PDF_FILL_INTERNAL_TOKEN` (shared secret, set on the

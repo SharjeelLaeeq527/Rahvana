@@ -307,17 +307,17 @@ export default function ConsultationSection({ onConsultationClick }: Consultatio
 
       <style jsx global>{`
         .consult-container {
-          --ink: #152925;
-          --teal: #1b6b57;
-          --teal-deep: #0f3d33;
-          --clay: #c1794c;
-          --sub: #5c6d67;
-          --line: rgba(21, 41, 37, 0.1);
+          --ink: var(--hcf-152925);
+          --teal: var(--hcf-1b6b57);
+          --teal-deep: var(--hcf-0f3d33);
+          --clay: var(--hcf-c1794c);
+          --sub: var(--hcf-5c6d67);
+          --line: color-mix(in srgb, var(--hcf-152925) 10%, transparent);
           --cream: #f5f8f3;
           --cream-deep: #eaf1e8;
-          --card: rgba(255, 255, 255, 0.72);
-          --card-border: rgba(255, 255, 255, 0.9);
-          --fill-tint: rgba(27, 107, 87, 0.15);
+          --card: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+          --card-border: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+          --fill-tint: color-mix(in srgb, var(--hcf-1b6b57) 15%, transparent);
         }
 
         @keyframes fadeInUp {
@@ -369,7 +369,7 @@ export default function ConsultationSection({ onConsultationClick }: Consultatio
           inset: -1.5rem;
           border-radius: 2.5rem;
           filter: blur(28px);
-          background: radial-gradient(60% 60% at 50% 30%, rgba(27, 107, 87, 0.18), transparent);
+          background: radial-gradient(60% 60% at 50% 30%, color-mix(in srgb, var(--hcb-1b6b57) 18%, transparent), transparent);
           animation: breathe 5s ease-in-out infinite;
         }
 

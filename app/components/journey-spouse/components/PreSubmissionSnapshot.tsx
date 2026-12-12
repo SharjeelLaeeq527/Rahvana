@@ -43,48 +43,40 @@ interface ChecklistRow {
 const SEV_STYLE: Record<
   RiskFlag["severity"],
   {
-    rowBg: string;
-    rowBorder: string;
-    titleColor: string;
-    fg: string;
-    chipBg: string;
-    chipFg: string;
+    rowCls: string;
+    titleCls: string;
+    fgCls: string;
+    chipCls: string;
     label: string;
-    iconColor: string;
-    Icon: React.ComponentType<{ size?: number }>;
+    iconCls: string;
+    Icon: React.ComponentType<{ size?: number; className?: string }>;
   }
 > = {
   critical: {
-    rowBg: "#fff8f8",
-    rowBorder: "#fecaca",
-    titleColor: "#991b1b",
-    fg: "#7f1d1d",
-    chipBg: "#fee2e2",
-    chipFg: "#7f1d1d",
+    rowCls: "border-destructive/30 bg-destructive/10",
+    titleCls: "text-destructive",
+    fgCls: "text-destructive/90",
+    chipCls: "bg-destructive/15 text-destructive",
     label: "Critical",
-    iconColor: "#dc2626",
+    iconCls: "text-destructive",
     Icon: ShieldAlert,
   },
   warning: {
-    rowBg: "#fffdf5",
-    rowBorder: "#fde68a",
-    titleColor: "#92400e",
-    fg: "#78350f",
-    chipBg: "#fef3c7",
-    chipFg: "#78350f",
+    rowCls: "border-amber-500/30 bg-amber-500/10",
+    titleCls: "text-amber-700 dark:text-amber-300",
+    fgCls: "text-amber-700/90 dark:text-amber-300/90",
+    chipCls: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
     label: "Warning",
-    iconColor: "#d97706",
+    iconCls: "text-amber-600 dark:text-amber-400",
     Icon: AlertTriangle,
   },
   advisory: {
-    rowBg: "#f8fbff",
-    rowBorder: "#bfdbfe",
-    titleColor: "#1e40af",
-    fg: "#1e3a8a",
-    chipBg: "#dbeafe",
-    chipFg: "#1e3a8a",
+    rowCls: "border-blue-500/30 bg-blue-500/10",
+    titleCls: "text-blue-700 dark:text-blue-300",
+    fgCls: "text-blue-700/90 dark:text-blue-300/90",
+    chipCls: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
     label: "Note",
-    iconColor: "#3b82f6",
+    iconCls: "text-blue-600 dark:text-blue-400",
     Icon: Info,
   },
 };
@@ -94,44 +86,36 @@ function FlagRow({ flag, defaultOpen }: { flag: RiskFlag; defaultOpen: boolean }
   const s = SEV_STYLE[flag.severity];
   const Icon = s.Icon;
   return (
-    <div
-      className="rounded-[8px] border overflow-hidden"
-      style={{ borderColor: s.rowBorder, background: s.rowBg }}
-    >
+    <div className={`rounded-[8px] border overflow-hidden ${s.rowCls}`}>
       <button
         className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Icon size={14} style={{ color: s.iconColor }} />
-        <span
-          className="flex-1 text-[12.5px] font-semibold leading-snug"
-          style={{ color: s.titleColor }}
-        >
+        <Icon size={14} className={s.iconCls} />
+        <span className={`flex-1 text-[12.5px] font-semibold leading-snug ${s.titleCls}`}>
           {flag.title}
         </span>
         <span
-          className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0"
-          style={{ background: s.chipBg, color: s.chipFg }}
+          className={`text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 ${s.chipCls}`}
         >
           {s.label}
         </span>
         <ChevronDown
           size={13}
           style={{
-            color: s.iconColor,
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 0.2s",
           }}
-          className="shrink-0"
+          className={`shrink-0 ${s.iconCls}`}
         />
       </button>
       {open && (
-        <div className="px-3 pb-2.5 pt-0.5 border-t" style={{ borderColor: s.rowBorder }}>
-          <p className="text-[11.5px] leading-relaxed" style={{ color: s.fg }}>
+        <div className="px-3 pb-2.5 pt-0.5 border-t border-border/50">
+          <p className={`text-[11.5px] leading-relaxed ${s.fgCls}`}>
             {flag.advisory}
           </p>
-          <p className="text-[10px] text-[#a8a29e] mt-1 leading-snug">{flag.source_basis}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 leading-snug">{flag.source_basis}</p>
         </div>
       )}
     </div>
@@ -216,43 +200,40 @@ export function PreSubmissionSnapshot({
 
   return (
     <div className="mt-3" role="region" aria-label="Pre-submission snapshot">
-      <div
-        className="rounded-[12px] border-[1.5px] overflow-hidden"
-        style={{ borderColor: "#e7e5e4" }}
-      >
+      <div className="rounded-[12px] border-[1.5px] border-border overflow-hidden">
         {/* Header strip */}
-        <div
-          className="flex items-center gap-3 px-4 py-3"
-          style={{ background: "#fafaf9", borderBottom: "1px solid #f0ece8" }}
-        >
-          <ClipboardCheck size={15} color="#1e40af" className="shrink-0" />
-          <span className="text-[13px] font-semibold text-[#1c1917] flex-1">
+        <div className="flex items-center gap-3 px-4 py-3 bg-muted/40 border-b border-border">
+          <ClipboardCheck size={15} className="shrink-0 text-blue-600 dark:text-blue-400" />
+          <span className="text-[13px] font-semibold text-foreground flex-1">
             Pre-submission snapshot
           </span>
           {filingMethod && (
-            <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#eff6ff] text-[#1e40af] border border-[#bfdbfe]">
+            <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30">
               {filingMethod}
             </span>
           )}
         </div>
 
-        <div className="p-3 sm:p-4 flex flex-col gap-4" style={{ background: "#fefefe" }}>
+        <div className="p-3 sm:p-4 flex flex-col gap-4 bg-card">
           {/* Risk flags — only when present */}
           {allFlags.length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <ShieldAlert size={13} color={criticalCount > 0 ? "#dc2626" : "#d97706"} />
-                <span className="text-[11.5px] font-bold text-[#1c1917] flex-1">
+                <ShieldAlert
+                  size={13}
+                  className={criticalCount > 0 ? "text-destructive" : "text-amber-600 dark:text-amber-400"}
+                />
+                <span className="text-[11.5px] font-bold text-foreground flex-1">
                   Outstanding risk signals
                 </span>
                 <div className="flex items-center gap-1">
                   {criticalCount > 0 && (
-                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fee2e2] text-[#7f1d1d]">
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-destructive/15 text-destructive">
                       {criticalCount} critical
                     </span>
                   )}
                   {warningCount > 0 && (
-                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#78350f]">
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
                       {warningCount} warning
                     </span>
                   )}
@@ -269,34 +250,34 @@ export function PreSubmissionSnapshot({
           {/* Key dates */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Calendar size={13} color="#1e40af" />
-              <span className="text-[11.5px] font-bold text-[#1c1917] flex-1">
+              <Calendar size={13} className="text-blue-600 dark:text-blue-400" />
+              <span className="text-[11.5px] font-bold text-foreground flex-1">
                 Key dates, I-130
               </span>
               {missingDates > 0 && (
-                <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#78350f]">
+                <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
                   {missingDates} missing
                 </span>
               )}
             </div>
-            <div className="rounded-[8px] border bg-white" style={{ borderColor: "#e7e5e4" }}>
-              {dateRows.map((row, i) => (
+            <div className="rounded-[8px] border border-border bg-background divide-y divide-border/60">
+              {dateRows.map((row) => (
                 <div
                   key={row.label}
                   className="flex items-center justify-between px-3 py-2.5"
-                  style={{ borderBottom: i < dateRows.length - 1 ? "1px solid #f5f5f4" : "none" }}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {row.captured ? (
-                      <CircleCheck size={13} color="#16a34a" className="shrink-0" />
+                      <CircleCheck size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <CircleDashed size={13} color="#a8a29e" className="shrink-0" />
+                      <CircleDashed size={13} className="shrink-0 text-muted-foreground/60" />
                     )}
-                    <span className="text-[12px] text-[#3a4f63] truncate">{row.label}</span>
+                    <span className="text-[12px] text-muted-foreground truncate">{row.label}</span>
                   </div>
                   <span
-                    className="text-[12px] font-semibold whitespace-nowrap"
-                    style={{ color: row.captured ? "#1c1917" : "#a8a29e" }}
+                    className={`text-[12px] font-semibold whitespace-nowrap ${
+                      row.captured ? "text-foreground" : "text-muted-foreground/60"
+                    }`}
                   >
                     {row.value}
                   </span>
@@ -308,36 +289,34 @@ export function PreSubmissionSnapshot({
           {/* Beneficiary residence */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Globe size={13} color="#155e75" />
-              <span className="text-[11.5px] font-bold text-[#1c1917] flex-1">
+              <Globe size={13} className="text-teal-700 dark:text-teal-400" />
+              <span className="text-[11.5px] font-bold text-foreground flex-1">
                 Beneficiary residence, I-130A
               </span>
               {missingResidence > 0 && (
-                <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#78350f]">
+                <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
                   {missingResidence} missing
                 </span>
               )}
             </div>
-            <div className="rounded-[8px] border bg-white" style={{ borderColor: "#e7e5e4" }}>
-              {residenceRows.map((row, i) => (
+            <div className="rounded-[8px] border border-border bg-background divide-y divide-border/60">
+              {residenceRows.map((row) => (
                 <div
                   key={row.label}
                   className="flex items-center justify-between px-3 py-2.5 gap-3"
-                  style={{
-                    borderBottom: i < residenceRows.length - 1 ? "1px solid #f5f5f4" : "none",
-                  }}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {row.captured ? (
-                      <CircleCheck size={13} color="#16a34a" className="shrink-0" />
+                      <CircleCheck size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <CircleDashed size={13} color="#a8a29e" className="shrink-0" />
+                      <CircleDashed size={13} className="shrink-0 text-muted-foreground/60" />
                     )}
-                    <span className="text-[12px] text-[#3a4f63] truncate">{row.label}</span>
+                    <span className="text-[12px] text-muted-foreground truncate">{row.label}</span>
                   </div>
                   <span
-                    className="text-[12px] font-semibold text-right max-w-[55%]"
-                    style={{ color: row.captured ? "#1c1917" : "#a8a29e" }}
+                    className={`text-[12px] font-semibold text-right max-w-[55%] ${
+                      row.captured ? "text-foreground" : "text-muted-foreground/60"
+                    }`}
                   >
                     {row.value}
                   </span>
@@ -347,21 +326,15 @@ export function PreSubmissionSnapshot({
           </div>
 
           {/* Submit reminder */}
-          <div
-            className="rounded-[8px] border p-3 text-[11.5px] leading-relaxed"
-            style={{ background: "#eff6ff", borderColor: "#bfdbfe", color: "#1e40af" }}
-          >
+          <div className="rounded-[8px] border border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300 p-3 text-[11.5px] leading-relaxed">
             <strong>Before clicking Submit on USCIS:</strong> confirm names, dates, and addresses on
             the portal review screen match the values above.
           </div>
         </div>
 
         {/* Footer */}
-        <div
-          className="px-4 py-2.5 border-t"
-          style={{ borderColor: "#f0ece8", background: "#fafaf9" }}
-        >
-          <p className="text-[10.5px] text-[#a8a29e] leading-snug">
+        <div className="px-4 py-2.5 border-t border-border bg-muted/40">
+          <p className="text-[10.5px] text-muted-foreground leading-snug">
             Advisory only, not legal advice. Values reflect only what you captured in Rahvana.
           </p>
         </div>

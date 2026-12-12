@@ -46,15 +46,6 @@ export function useUndoNote(personal: DashboardPersonal) {
   return { remove, toast };
 }
 
-/** Light marker colour per note colour; the text stays ink-dark on top of it. */
-const HIGHLIGHT: Record<string, string> = {
-  "#0d9488": "#c3ece6",
-  "#3b62a0": "#d3e2f8",
-  "#6b4f93": "#e2d8f3",
-  "#b4405a": "#f8d3db",
-  "#d89a45": "#fbe3b4",
-};
-
 /** Category chip: coloured dot + label, text stays dark for legibility. */
 function CatChip({ color, small }: { color: string; small?: boolean }) {
   return (
@@ -144,7 +135,7 @@ export function NotesTab({
                 className="qn-r"
                 role="button"
                 tabIndex={0}
-                style={{ ["--h" as string]: HIGHLIGHT[note.color] || "#c3ece6" }}
+                style={{ ["--h" as string]: `color-mix(in srgb, ${note.color} 24%, var(--surface))` }}
                 onClick={() => onOpenAll(note.id)}
                 onKeyDown={(e) => e.key === "Enter" && onOpenAll(note.id)}
               >

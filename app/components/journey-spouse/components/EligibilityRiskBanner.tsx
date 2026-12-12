@@ -15,48 +15,44 @@ const SEV: Record<
   RiskFlag["severity"],
   {
     dot: string;
-    rowBg: string;
-    rowBorder: string;
-    titleColor: string;
-    chipBg: string;
-    chipFg: string;
+    rowClass: string;
+    borderClass: string;
+    titleClass: string;
+    chipClass: string;
     label: string;
     Icon: React.ComponentType<{ size?: number; className?: string }>;
-    iconColor: string;
+    iconClass: string;
   }
 > = {
   critical: {
     dot: "bg-red-500",
-    rowBg: "#fff8f8",
-    rowBorder: "#fecaca",
-    titleColor: "#991b1b",
-    chipBg: "#fee2e2",
-    chipFg: "#7f1d1d",
+    rowClass: "border-destructive/30 bg-destructive/5 dark:bg-destructive/10",
+    borderClass: "border-destructive/20",
+    titleClass: "text-destructive",
+    chipClass: "bg-destructive/15 text-destructive",
     label: "Important",
     Icon: ShieldAlert,
-    iconColor: "#dc2626",
+    iconClass: "text-destructive",
   },
   warning: {
     dot: "bg-amber-400",
-    rowBg: "#fffdf5",
-    rowBorder: "#fde68a",
-    titleColor: "#92400e",
-    chipBg: "#fef3c7",
-    chipFg: "#78350f",
+    rowClass: "border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10",
+    borderClass: "border-amber-500/20",
+    titleClass: "text-amber-800 dark:text-amber-300",
+    chipClass: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
     label: "Be careful",
     Icon: AlertTriangle,
-    iconColor: "#d97706",
+    iconClass: "text-amber-600 dark:text-amber-400",
   },
   advisory: {
     dot: "bg-blue-400",
-    rowBg: "#f8fbff",
-    rowBorder: "#bfdbfe",
-    titleColor: "#1e40af",
-    chipBg: "#dbeafe",
-    chipFg: "#1e3a8a",
+    rowClass: "border-primary/30 bg-primary/5 dark:bg-primary/10",
+    borderClass: "border-primary/20",
+    titleClass: "text-primary",
+    chipClass: "bg-primary/15 text-primary",
     label: "FYI",
     Icon: Info,
-    iconColor: "#3b82f6",
+    iconClass: "text-primary",
   },
 };
 
@@ -66,37 +62,29 @@ function FlagRow({ flag, defaultOpen }: { flag: RiskFlag; defaultOpen: boolean }
   const Icon = s.Icon;
 
   return (
-    <div
-      className="rounded-[10px] border overflow-hidden"
-      style={{ borderColor: s.rowBorder, background: s.rowBg }}
-    >
+    <div className={`rounded-[10px] border overflow-hidden ${s.rowClass}`}>
       {/* Header row — always visible */}
       <button
         className="w-full flex items-center gap-3 px-3.5 py-3 text-left"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Icon size={15} style={{ color: s.iconColor }} className="shrink-0" />
+        <Icon size={15} className={`shrink-0 ${s.iconClass}`} />
 
-        <span
-          className="flex-1 text-[13px] font-semibold leading-snug"
-          style={{ color: s.titleColor }}
-        >
+        <span className={`flex-1 text-[13px] font-semibold leading-snug ${s.titleClass}`}>
           {flag.title}
         </span>
 
         <span
-          className="text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0"
-          style={{ background: s.chipBg, color: s.chipFg }}
+          className={`text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 ${s.chipClass}`}
         >
           {s.label}
         </span>
 
         <ChevronDown
           size={14}
-          className="shrink-0 transition-transform duration-200"
+          className={`shrink-0 transition-transform duration-200 ${s.iconClass}`}
           style={{
-            color: s.iconColor,
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
           }}
         />
@@ -104,11 +92,8 @@ function FlagRow({ flag, defaultOpen }: { flag: RiskFlag; defaultOpen: boolean }
 
       {/* Expanded detail — simple advisory only, source hidden */}
       {open && (
-        <div className="px-3.5 pb-2.5 pt-0.5 border-t" style={{ borderColor: s.rowBorder }}>
-          <p
-            className="text-[11.5px] leading-relaxed"
-            style={{ color: s.titleColor, opacity: 0.85 }}
-          >
+        <div className={`px-3.5 pb-2.5 pt-0.5 border-t ${s.borderClass}`}>
+          <p className={`text-[11.5px] leading-relaxed opacity-85 ${s.titleClass}`}>
             {flag.advisory}
           </p>
         </div>
@@ -132,45 +117,40 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
     <div
       className={
         compact
-          ? "rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden"
-          : "mt-6 rounded-[14px] border-[1.5px] overflow-hidden"
+          ? "rounded-2xl border border-border bg-card shadow-sm overflow-hidden"
+          : "mt-6 rounded-[14px] border-[1.5px] border-border bg-card overflow-hidden"
       }
-      style={compact ? undefined : { borderColor: "#e7e5e4" }}
       role="region"
       aria-label="Eligibility risk advisories"
     >
       {/* Header strip */}
       <div
-        className={`flex items-center gap-2 ${compact ? "px-3 py-2.5" : "px-4 py-3 gap-3"}`}
-        style={{ background: "#fafaf9", borderBottom: "1px solid #f0ece8" }}
+        className={`flex items-center gap-2 border-b border-border bg-muted/40 ${compact ? "px-3 py-2.5" : "px-4 py-3 gap-3"}`}
       >
-        <ShieldAlert size={compact ? 13 : 15} color="#991b1b" className="shrink-0" />
+        <ShieldAlert size={compact ? 13 : 15} className="shrink-0 text-destructive" />
         <span
-          className={`font-semibold text-[#1c1917] flex-1 ${compact ? "text-[11.5px]" : "text-[13px]"}`}
+          className={`font-semibold text-foreground flex-1 ${compact ? "text-[11.5px]" : "text-[13px]"}`}
         >
           {flags.length} thing{flags.length === 1 ? "" : "s"} to check
         </span>
         <div className="flex items-center gap-1">
           {criticalCount > 0 && (
             <span
-              className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full"
-              style={{ background: SEV.critical.chipBg, color: SEV.critical.chipFg }}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.critical.chipClass}`}
             >
               {criticalCount}c
             </span>
           )}
           {warningCount > 0 && (
             <span
-              className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full"
-              style={{ background: SEV.warning.chipBg, color: SEV.warning.chipFg }}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.warning.chipClass}`}
             >
               {warningCount}w
             </span>
           )}
           {advisoryCount > 0 && (
             <span
-              className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full"
-              style={{ background: SEV.advisory.chipBg, color: SEV.advisory.chipFg }}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.advisory.chipClass}`}
             >
               {advisoryCount}n
             </span>
@@ -180,8 +160,7 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
 
       {/* Flag rows — collapsed by default */}
       <div
-        className={`flex flex-col ${compact ? "gap-1.5 p-2" : "gap-2 p-3"}`}
-        style={{ background: "#fefefe" }}
+        className={`flex flex-col bg-card ${compact ? "gap-1.5 p-2" : "gap-2 p-3"}`}
       >
         {sorted.map((flag) => (
           <FlagRow key={flag.id} flag={flag} defaultOpen={false} />
@@ -190,11 +169,8 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
 
       {/* Footer disclaimer — full banner only */}
       {!compact && (
-        <div
-          className="px-4 py-2.5 border-t"
-          style={{ borderColor: "#f0ece8", background: "#fafaf9" }}
-        >
-          <p className="text-[10.5px] text-[#a8a29e] leading-snug">
+        <div className="px-4 py-2.5 border-t border-border bg-muted/40">
+          <p className="text-[10.5px] text-muted-foreground leading-snug">
             Follow the steps shown above to fix these. Rahvana will guide you through each one.
           </p>
         </div>

@@ -78,26 +78,26 @@ function CollapsibleSection({
   children,
 }: CollapsibleSectionProps) {
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
+    <section className="overflow-hidden rounded-xl border border-line bg-surface-sunken/50">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
         aria-controls={`${id}-content`}
-        className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-slate-100/70 sm:p-5"
+        className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-surface-sunken sm:p-5"
       >
         <div className="flex min-w-0 items-start gap-3">
-          <span className="mt-0.5 shrink-0 text-[#0d7377]">{icon}</span>
+          <span className="mt-0.5 shrink-0 text-brand-text">{icon}</span>
 
           <div className="min-w-0">
-            <h4 className="text-sm font-bold text-slate-900">{title}</h4>
-            <p className="mt-1 text-sm text-slate-500">{description}</p>
+            <h4 className="text-sm font-bold text-strong">{title}</h4>
+            <p className="mt-1 text-sm text-subtle">{description}</p>
           </div>
         </div>
 
         <ChevronDown
           aria-hidden="true"
-          className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-300 ease-in-out ${
+          className={`h-5 w-5 shrink-0 text-subtle transition-transform duration-300 ease-in-out ${
             expanded ? "rotate-180" : "rotate-0"
           }`}
         />
@@ -112,7 +112,7 @@ function CollapsibleSection({
       >
         <div className="min-h-0 overflow-hidden">
           <div
-            className={`border-t border-slate-200 px-4 pt-3 pb-4 transition-transform duration-300 ease-in-out motion-reduce:transition-none sm:px-5 sm:pb-5 ${
+            className={`border-t border-line px-4 pt-3 pb-4 transition-transform duration-300 ease-in-out motion-reduce:transition-none sm:px-5 sm:pb-5 ${
               expanded ? "translate-y-0" : "-translate-y-2"
             }`}
           >
@@ -300,15 +300,15 @@ export function SecuritySessionsPanel() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_24px_rgba(15,61,63,0.04)] sm:p-6">
+    <div className="rounded-2xl border border-line/80 bg-surface-raised p-4 shadow-[0_4px_24px_rgba(15,61,63,0.04)] sm:p-6">
       {/* Main container header */}
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#0d7377]" />
+          <Shield className="mt-0.5 h-5 w-5 shrink-0 text-brand-text" />
 
           <div>
-            <h3 className="text-base font-bold text-slate-900">Security &amp; Sessions</h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <h3 className="text-base font-bold text-strong">Security &amp; Sessions</h3>
+            <p className="mt-1 text-sm text-subtle">
               Manage devices and review recent account activity.
             </p>
           </div>
@@ -319,7 +319,7 @@ export function SecuritySessionsPanel() {
           onClick={refresh}
           aria-label="Refresh security information"
           title="Refresh"
-          className="shrink-0 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+          className="shrink-0 rounded-lg p-2 text-subtle transition-colors hover:bg-surface-sunken hover:text-strong"
         >
           <RefreshCw
             className={`h-4 w-4 ${sessionsLoading || eventsLoading ? "animate-spin" : ""}`}
@@ -338,12 +338,12 @@ export function SecuritySessionsPanel() {
           onToggle={() => setSessionsExpanded((value) => !value)}
         >
           {sessionsLoading ? (
-            <p className="flex items-center gap-2 text-sm text-slate-500">
+            <p className="flex items-center gap-2 text-sm text-subtle">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading sessions…
             </p>
           ) : sessionsError ? (
-            <div role="alert" className="text-sm text-rose-600">
+            <div role="alert" className="text-sm text-danger">
               <p>{sessionsError}</p>
               <button
                 type="button"
@@ -354,28 +354,28 @@ export function SecuritySessionsPanel() {
               </button>
             </div>
           ) : sessions.length === 0 ? (
-            <p className="text-sm text-slate-500">No active sessions are registered.</p>
+            <p className="text-sm text-subtle">No active sessions are registered.</p>
           ) : (
-            <ul className="divide-y divide-slate-200">
+            <ul className="divide-y divide-line">
               {sessions.map((session) => (
                 <li
                   key={session.id}
                   className="flex flex-col gap-3 py-4 first:pt-1 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-start gap-3">
-                    <Shield className="mt-1 h-5 w-5 shrink-0 text-[#0d7377]" />
+                    <Shield className="mt-1 h-5 w-5 shrink-0 text-brand-text" />
 
                     <div>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-strong">
                         {session.deviceName} · {session.browser}
                         {session.isCurrent && (
-                          <span className="ml-2 inline-block rounded-full bg-[#0d7377]/10 px-2 py-0.5 text-xs font-bold text-[#0d7377]">
+                          <span className="ml-2 inline-block rounded-full bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-text">
                             This device
                           </span>
                         )}
                       </p>
 
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-subtle">
                         Last active {formatDate(session.lastActiveAt)} · Signed in{" "}
                         {formatDate(session.createdAt)}
                       </p>
@@ -385,7 +385,7 @@ export function SecuritySessionsPanel() {
                   <button
                     type="button"
                     onClick={() => setSelectedSession(session)}
-                    className="self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-50 sm:self-auto"
+                    className="self-start rounded-lg border border-line px-3 py-2 text-xs font-bold text-danger transition-colors hover:bg-danger-soft sm:self-auto"
                   >
                     Sign out
                   </button>
@@ -395,18 +395,18 @@ export function SecuritySessionsPanel() {
           )}
 
           {/* Sign out all devices uses the existing /api/auth/signout route */}
-          <div className="mt-4 border-t border-slate-200 pt-4">
+          <div className="mt-4 border-t border-line pt-4">
             <button
               type="button"
               onClick={() => setSignOutAllOpen(true)}
               disabled={signingOutAll || sessionsLoading}
-              className="inline-flex items-center gap-2 rounded-lg border border-rose-200 px-3 py-2 text-sm font-bold text-rose-600 transition-colors hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-danger/25 px-3 py-2 text-sm font-bold text-danger transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50"
             >
               <LogOut className="h-4 w-4" />
               Sign out all devices
             </button>
 
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-subtle">
               This will sign you out on this device and all other devices.
             </p>
           </div>
@@ -422,7 +422,7 @@ export function SecuritySessionsPanel() {
           onToggle={() => setActivityExpanded((value) => !value)}
         >
           {eventsError && (
-            <div role="alert" className="mb-3 text-sm text-rose-600">
+            <div role="alert" className="mb-3 text-sm text-danger">
               <p>{eventsError}</p>
               <button
                 type="button"
@@ -438,26 +438,26 @@ export function SecuritySessionsPanel() {
           )}
 
 {eventsLoading && events.length > 0 && (
-  <p className="mb-3 flex items-center gap-2 text-xs text-slate-500">
+  <p className="mb-3 flex items-center gap-2 text-xs text-subtle">
     <Loader2 className="h-3.5 w-3.5 animate-spin" />
     Refreshing activity…
   </p>
 )}
 
           {events.length === 0 && eventsLoading ? (
-            <p className="flex items-center gap-2 text-sm text-slate-500">
+            <p className="flex items-center gap-2 text-sm text-subtle">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading activity…
             </p>
           ) : events.length === 0 && !eventsError ? (
-            <p className="text-sm text-slate-500">No recent activity.</p>
+            <p className="text-sm text-subtle">No recent activity.</p>
           ) : (
-            <ul className="divide-y divide-slate-200">
+            <ul className="divide-y divide-line">
               {events.map((event) => (
                 <li key={event.id} className="py-3 first:pt-1">
-                  <p className="text-sm font-semibold text-slate-800">{eventLabel(event)}</p>
+                  <p className="text-sm font-semibold text-strong">{eventLabel(event)}</p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-subtle">
                     {event.deviceName} · {event.browser} · {formatDate(event.createdAt)}
                   </p>
                 </li>

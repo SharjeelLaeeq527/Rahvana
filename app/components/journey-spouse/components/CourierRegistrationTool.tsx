@@ -37,10 +37,10 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
             key={i}
             className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase ${
               i === 0
-                ? "border-[#d0e4f7] bg-[#e8f1fb] text-[#2d4a6e]"
+                ? "border-[var(--rv-ch3-chip-border)] bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)]"
                 : i === 1
-                  ? "border-[#c9bef2] bg-[#f3f0fb] text-[#4a2d8a]"
-                  : "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
+                  ? "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]"
+                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
             }`}
           >
             {label}
@@ -49,11 +49,11 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
       </div>
 
       {/* Launch Module */}
-      <div className="relative mb-[16px] overflow-hidden rounded-[16px] border border-white/7 bg-[#0e1e38] shadow-[0_20px_60px_rgba(12,27,51,0.18),0_4px_16px_rgba(12,27,51,0.12)]">
-        <div className="absolute top-0 right-0 left-0 h-[2px] bg-linear-to-r from-[#2f6fd4] via-[#6aa8f0] to-transparent opacity-70" />
+      <div className="relative mb-[16px] overflow-hidden rounded-[16px] border border-white/10 bg-[var(--rv-launch-navy)] shadow-[0_20px_60px_rgba(12,27,51,0.18),0_4px_16px_rgba(12,27,51,0.12)]">
+        <div className="absolute top-0 right-0 left-0 h-[2px] bg-linear-to-r from-[var(--rv-blue)] via-[var(--rv-launch-blue)] to-transparent opacity-70" />
         <div className="p-[30px_32px_26px]">
           <div className="mb-5 flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-white/75">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-zinc-50/10 text-white/75">
               <Truck size={21} strokeWidth={1.6} />
             </div>
             <div>
@@ -65,7 +65,7 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
               </h2>
             </div>
           </div>
-          <div className="mb-[18px] h-px bg-white/9" />
+          <div className="mb-[18px] h-px bg-zinc-50/10" />
           <div className="mb-[22px] grid grid-cols-1 gap-2 sm:grid-cols-2">
             {[
               "Register at usvisascheduling.com",
@@ -76,11 +76,11 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
               <div
                 key={i}
                 onClick={i === 1 ? () => setShowPassportDeliveryModal(true) : undefined}
-                className={`flex items-start gap-2 rounded-lg border border-white/10 bg-white/6 p-[10px_12px] ${
-                  i === 1 ? "cursor-pointer transition-colors hover:bg-white/10" : ""
+                className={`flex items-start gap-2 rounded-lg border border-white/10 bg-zinc-50/5 p-[10px_12px] ${
+                  i === 1 ? "cursor-pointer transition-colors hover:bg-zinc-50/10" : ""
                 }`}
               >
-                <div className="mt-[5.5px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#6aa8f0]/70" />
+                <div className="mt-[5.5px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--rv-launch-blue)]/70" />
 
                 <span className="text-[13px] leading-[1.4] text-white/55">{cue}</span>
               </div>
@@ -91,7 +91,7 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
               if (guard && !guard()) return;
               window.open("https://www.usvisascheduling.com/", "_blank", "noopener,noreferrer");
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3b7dd8] p-4 font-bold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[#3b7dd8] active:translate-y-0"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 p-4 font-bold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-0.5 hover:bg-blue-700 active:translate-y-0"
           >
             <span>Open Courier Registration</span>
             <ArrowRight size={16} />
@@ -113,17 +113,17 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
             setCourierGuideIdx(0);
             setIsCourierGuideOpen(true);
           }}
-          className="hover:border-primary group flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 text-left transition-all hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
+          className="hover:border-primary group flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-border bg-card p-5 text-left transition-all hover:-translate-y-px hover:shadow-md"
         >
           <div className="mb-3">
-            <div className="flex h-[36px] w-[36px] items-center justify-center rounded-[9px] border border-[#c9bef2] bg-[#f3f0fb] text-[#4a2d8a]">
+            <div className="flex h-[36px] w-[36px] items-center justify-center rounded-[9px] border border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]">
               <Monitor size={17} />
             </div>
           </div>
-          <div className="mb-1 text-[14px] font-bold text-[#0c1b33]">
+          <div className="mb-1 text-[14px] font-bold text-foreground">
             Step-by-Step Sign-Up Guide
           </div>
-          <div className="mb-3 text-[12px] leading-[1.5] text-[#6b8097]">
+          <div className="mb-3 text-[12px] leading-[1.5] text-muted-foreground">
             Walkthrough of the courier registration sign-up process, account creation, selection,
             and confirmation.
           </div>
@@ -145,27 +145,29 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
               setIsWalletFormOpen(true);
             }
           }}
-          className={`hover:border-primary group flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 text-left transition-all hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] ${courierCredentials ? "border-[#a8d9be] bg-[#e8f5ef]/30" : ""}`}
+          className={`hover:border-primary group flex cursor-pointer flex-col rounded-[16px] border-[1.5px] p-5 text-left transition-all hover:-translate-y-px hover:shadow-md ${
+            courierCredentials
+              ? "border-emerald-500/30 bg-emerald-500/10"
+              : "border-border bg-card"
+          }`}
         >
           <div className="mb-3">
-            <div
-              className={`h-[36px] w-[36px] rounded-[9px] ${courierCredentials ? "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]" : "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"} flex items-center justify-center`}
-            >
+            <div className="h-[36px] w-[36px] rounded-[9px] border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
               <Lock size={17} />
             </div>
           </div>
           <div
-            className={`text-[14px] font-bold ${courierCredentials ? "text-[#15744f]" : "text-[#0c1b33]"} mb-1`}
+            className={`text-[14px] font-bold ${courierCredentials ? "text-emerald-700 dark:text-emerald-400" : "text-foreground"} mb-1`}
           >
             {courierCredentials ? "✓ Credentials Saved" : "Save Courier Credentials"}
           </div>
-          <div className="mb-3 text-[12px] leading-[1.5] text-[#6b8097]">
+          <div className="mb-3 text-[12px] leading-[1.5] text-muted-foreground">
             {courierCredentials
               ? "Courier account details stored in Portal Wallet."
               : "Store your courier account login securely in Rahvana's Portal Wallet."}
           </div>
           <div
-            className={`mt-auto text-[12px] font-bold ${courierCredentials ? "text-[#15744f]" : "text-primary"} flex items-center gap-1 transition-all group-hover:gap-2`}
+            className={`mt-auto text-[12px] font-bold ${courierCredentials ? "text-emerald-700 dark:text-emerald-400" : "text-primary"} flex items-center gap-1 transition-all group-hover:gap-2`}
           >
             <span>{courierCredentials ? "View saved credentials" : "Open credential vault"}</span>
             <ArrowRight size={11} strokeWidth={2.5} />
@@ -175,19 +177,19 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
 
       {/* Saved Credentials View (Specific) */}
       {courierCredentials && (
-        <div className="animate-in fade-in slide-in-from-top-1 mb-5 rounded-[10px] border-[1.5px] border-[#a8d9be] bg-[#e8f5ef] p-[16px_18px]">
-          <div className="mb-[10px] text-[10px] font-bold tracking-[0.08em] text-[#15744f] uppercase">
+        <div className="animate-in fade-in slide-in-from-top-1 mb-5 rounded-[10px] border-[1.5px] border-emerald-500/30 bg-emerald-500/10 p-[16px_18px]">
+          <div className="mb-[10px] text-[10px] font-bold tracking-[0.08em] text-emerald-700 dark:text-emerald-400 uppercase">
             ✓ Credentials Saved, Courier Account
           </div>
-          <div className="flex items-center justify-between border-b border-[#a8d9be]/50 py-1.5">
-            <span className="text-[12px] font-medium text-[#3a4f63]">Email</span>
-            <span className="font-mono text-[12px] font-bold text-[#0c1b33]">
+          <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
+            <span className="text-[12px] font-medium text-muted-foreground">Email</span>
+            <span className="font-mono text-[12px] font-bold text-foreground">
               {courierCredentials.username}
             </span>
           </div>
-          <div className="flex items-center justify-between border-b border-[#a8d9be]/50 py-1.5 last:border-none">
-            <span className="text-[12px] font-medium text-[#3a4f63]">Password</span>
-            <span className="font-mono text-[12px] font-bold text-[#0c1b33]">••••••••</span>
+          <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5 last:border-none">
+            <span className="text-[12px] font-medium text-muted-foreground">Password</span>
+            <span className="font-mono text-[12px] font-bold text-foreground">••••••••</span>
           </div>
           <div className="mt-3 flex flex-col gap-2.5">
             <button
@@ -205,7 +207,7 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
               href="/document-vault"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#15744f] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[12px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
             >
               <Upload size={12} strokeWidth={2.5} />
               Save confirmation page to Document Vault →
@@ -220,14 +222,14 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
           onClick={() => setShowPassportDeliveryModal(false)}
         >
           <div
-            className="animate-in fade-in zoom-in-95 relative w-full max-w-[660px] rounded-[20px] border border-[#d0e4f7] bg-[#fafcff] p-5 shadow-xl duration-200 sm:p-6 md:p-8"
+            className="animate-in fade-in zoom-in-95 relative w-full max-w-[660px] rounded-[20px] border border-border bg-card p-5 shadow-xl duration-200 sm:p-6 md:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close */}
             <button
               type="button"
               onClick={() => setShowPassportDeliveryModal(false)}
-              className="absolute top-4 right-4 rounded-full p-1.5 text-[#6b8097] transition-colors hover:bg-[#eef5fb] hover:text-[#3a4f63]"
+              className="absolute top-4 right-4 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Close"
             >
               <X className="h-5 w-5" strokeWidth={2} />
@@ -235,11 +237,11 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
 
             {/* Header */}
             <div className="pr-8">
-              <h3 className="text-[18px] font-bold text-[#263b4d] sm:text-[20px]">
+              <h3 className="text-[18px] font-bold text-foreground sm:text-[20px]">
                 How would you like to receive your passport?
               </h3>
 
-              <p className="mt-2 text-[13px] leading-relaxed text-[#6b8097]">
+              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
                 Choose the passport delivery option that best suits you when registering through the
                 visa scheduling portal.
               </p>
@@ -247,18 +249,18 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
 
             {/* Options */}
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-[16px] border border-[#d0e4f7] bg-white p-4">
-                <h4 className="text-[14px] font-bold text-[#3a4f63]">Avari Tower</h4>
+              <div className="rounded-[16px] border border-border bg-muted/40 p-4">
+                <h4 className="text-[14px] font-bold text-foreground">Avari Tower</h4>
 
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[#6b8097]">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
                   Pick up your passport from the designated collection location at Avari Tower.
                 </p>
               </div>
 
-              <div className="rounded-[16px] border border-[#d0e4f7] bg-white p-4">
-                <h4 className="text-[14px] font-bold text-[#3a4f63]">Delivered at your home</h4>
+              <div className="rounded-[16px] border border-border bg-muted/40 p-4">
+                <h4 className="text-[14px] font-bold text-foreground">Delivered at your home</h4>
 
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[#6b8097]">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
                   Have your passport delivered directly to your home address.
                 </p>
               </div>
@@ -268,7 +270,7 @@ export const CourierRegistrationTool: React.FC<CourierRegistrationToolProps> = (
       )}
 
       {tool.disclaimer && (
-        <p className="mt-1 pt-[4px] text-center text-[11.5px] leading-[1.65] text-[#6b8097]">
+        <p className="mt-1 pt-[4px] text-center text-[11.5px] leading-[1.65] text-muted-foreground">
           {tool.disclaimer}
         </p>
       )}

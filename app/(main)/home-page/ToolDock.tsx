@@ -46,9 +46,9 @@ const tools: Tool[] = [
     tag: "Executive Tool",
     category: "diy",
     Icon: ShieldCheck,
-    tint: "bg-violet-50",
-    accent: "text-violet-600",
-    glow: "rgba(167,139,250,0.35)",
+    tint: "bg-violet-50 dark:bg-violet-950/40",
+    accent: "text-violet-600 dark:text-violet-400",
+    glow: "color-mix(in srgb, var(--hcf-a78bfa) 35%, transparent)",
     scenario: {
       title: "Got a 221(g) and feeling lost?",
       body: "We turn that scary blue slip into a simple checklist of what to send, where, and when, so you can move forward today.",
@@ -62,9 +62,9 @@ const tools: Tool[] = [
     tag: "AI Coach",
     category: "diy",
     Icon: MessagesSquare,
-    tint: "bg-rose-50",
-    accent: "text-rose-600",
-    glow: "rgba(251,113,133,0.35)",
+    tint: "bg-rose-50 dark:bg-rose-950/40",
+    accent: "text-rose-600 dark:text-rose-400",
+    glow: "color-mix(in srgb, var(--hcf-fb7185) 35%, transparent)",
     scenario: {
       title: "Interview in a few days?",
       body: "Practice with realistic questions, get instant feedback on your answers, and walk in calm and ready.",
@@ -78,9 +78,9 @@ const tools: Tool[] = [
     tag: "All-in-One",
     category: "diy",
     Icon: FileText,
-    tint: "bg-sky-50",
-    accent: "text-sky-600",
-    glow: "rgba(56,189,248,0.35)",
+    tint: "bg-sky-50 dark:bg-sky-950/40",
+    accent: "text-sky-600 dark:text-sky-400",
+    glow: "color-mix(in srgb, var(--hcf-38bdf8) 35%, transparent)",
     scenario: {
       title: "Files too big to upload?",
       body: "Merge, shrink and rearrange your documents into the exact format the portal accepts. No tech skills needed.",
@@ -94,9 +94,9 @@ const tools: Tool[] = [
     tag: "Studio Quality",
     category: "diy",
     Icon: Camera,
-    tint: "bg-amber-50",
-    accent: "text-amber-600",
-    glow: "rgba(251,191,36,0.35)",
+    tint: "bg-amber-50 dark:bg-amber-950/40",
+    accent: "text-amber-600 dark:text-amber-400",
+    glow: "color-mix(in srgb, var(--hcf-fbbf24) 35%, transparent)",
     scenario: {
       title: "Need a passport photo tonight?",
       body: "Snap one with your phone. We auto-fix the background, size, and lighting so it passes on the first try.",
@@ -110,9 +110,9 @@ const tools: Tool[] = [
     tag: "Automation",
     category: "diy",
     Icon: FormInput,
-    tint: "bg-emerald-50",
-    accent: "text-emerald-600",
-    glow: "rgba(52,211,153,0.35)",
+    tint: "bg-emerald-50 dark:bg-emerald-950/40",
+    accent: "text-emerald-600 dark:text-emerald-400",
+    glow: "color-mix(in srgb, var(--hcf-34d399) 35%, transparent)",
     scenario: {
       title: "Tired of typing the same info?",
       body: "Fill it once. We auto-fill every USCIS form for you and hand back a ready-to-upload PDF.",
@@ -126,9 +126,9 @@ const tools: Tool[] = [
     tag: "Clean Signatures",
     category: "diy",
     Icon: PenLine,
-    tint: "bg-pink-50",
-    accent: "text-pink-600",
-    glow: "rgba(244,114,182,0.35)",
+    tint: "bg-pink-50 dark:bg-pink-950/40",
+    accent: "text-pink-600 dark:text-pink-400",
+    glow: "color-mix(in srgb, var(--hcf-f472b6) 35%, transparent)",
     scenario: {
       title: "Signature looks messy on scans?",
       body: "Take a photo of your handwritten signature, we give you a clean, background-free version ready to drop on any form.",
@@ -142,9 +142,9 @@ const tools: Tool[] = [
     tag: "Financial Rules",
     category: "diy",
     Icon: Calculator,
-    tint: "bg-emerald-50",
-    accent: "text-emerald-700",
-    glow: "rgba(16,185,129,0.35)",
+    tint: "bg-emerald-50 dark:bg-emerald-950/40",
+    accent: "text-emerald-700 dark:text-emerald-400",
+    glow: "color-mix(in srgb, var(--hcf-10b981) 35%, transparent)",
     scenario: {
       title: "Not sure if you earn enough?",
       body: "Tell us your income and household. We check it against the I-864 rules and say exactly where you stand.",
@@ -158,9 +158,9 @@ const tools: Tool[] = [
     tag: "Done-For-You",
     category: "services",
     Icon: Stethoscope,
-    tint: "bg-rose-50",
-    accent: "text-rose-700",
-    glow: "rgba(225,29,72,0.30)",
+    tint: "bg-rose-50 dark:bg-rose-950/40",
+    accent: "text-rose-700 dark:text-rose-400",
+    glow: "color-mix(in srgb, var(--hcf-e11d48) 30%, transparent)",
     scenario: {
       title: "Don't know which panel doctor to call?",
       body: "We book your panel physician medical exam and coordinate the schedule for you. You just show up.",
@@ -174,9 +174,9 @@ const tools: Tool[] = [
     tag: "Certified",
     category: "services",
     Icon: Languages,
-    tint: "bg-amber-50",
-    accent: "text-amber-700",
-    glow: "rgba(217,119,6,0.30)",
+    tint: "bg-amber-50 dark:bg-amber-950/40",
+    accent: "text-amber-700 dark:text-amber-400",
+    glow: "color-mix(in srgb, var(--hcf-d97706) 30%, transparent)",
     scenario: {
       title: "Documents in the wrong language?",
       body: "Get certified, embassy-ready translations for your CNIC, birth certificate, and other civil documents.",
@@ -190,9 +190,9 @@ const tools: Tool[] = [
     tag: "1-on-1 Expert",
     category: "services",
     Icon: Users,
-    tint: "bg-sky-50",
-    accent: "text-sky-700",
-    glow: "rgba(2,132,199,0.30)",
+    tint: "bg-sky-50 dark:bg-sky-950/40",
+    accent: "text-sky-700 dark:text-sky-400",
+    glow: "color-mix(in srgb, var(--hcf-0284c7) 30%, transparent)",
     scenario: {
       title: "Need someone who's seen your case before?",
       body: "Book a focused 30-minute video session with a specialist for clear, situation-specific guidance.",
@@ -206,9 +206,9 @@ const tools: Tool[] = [
     tag: "Done-For-You",
     category: "services",
     Icon: FileCheck2,
-    tint: "bg-emerald-50",
-    accent: "text-emerald-700",
-    glow: "rgba(5,150,105,0.30)",
+    tint: "bg-emerald-50 dark:bg-emerald-950/40",
+    accent: "text-emerald-700 dark:text-emerald-400",
+    glow: "color-mix(in srgb, var(--hcf-059669) 30%, transparent)",
     scenario: {
       title: "PCC process making your head spin?",
       body: "We handle the police character certificate filing in Sindh end-to-end on your behalf.",
@@ -222,9 +222,9 @@ const tools: Tool[] = [
     tag: "Complete Hub",
     category: "guides",
     Icon: BookOpen,
-    tint: "bg-teal-50",
-    accent: "text-teal-700",
-    glow: "rgba(13,148,136,0.35)",
+    tint: "bg-teal-50 dark:bg-teal-950/40",
+    accent: "text-teal-700 dark:text-teal-400",
+    glow: "color-mix(in srgb, var(--hcf-0d9488) 35%, transparent)",
     scenario: {
       title: "Confused by NADRA, Union Council, or Embassy rules?",
       body: "Step-by-step official roadmaps for CNIC, FRC, Birth Certificates, Marriage Registration, Passports, and Police Clearance.",
@@ -300,18 +300,18 @@ export function ToolsDock() {
   }, []);
 
   return (
-    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-slate-50/50 px-6 pt-10 pb-10 md:pt-14 md:pb-16">
+    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-surface/50 px-6 pt-10 pb-10 md:pt-14 md:pb-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col justify-center">
         {/* Eyebrow + headline */}
         <div className="mx-auto mb-6 md:mb-8 max-w-2xl text-center shrink-0">
-          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-600">
+          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.22em] text-default">
             Do it yourself
           </span>
-          <h2 className="text-balance text-2xl md:text-4xl font-medium leading-[1.1] tracking-tight text-zinc-400">
+          <h2 className="text-balance text-2xl md:text-4xl font-medium leading-[1.1] tracking-tight text-faint">
             Already know what you&apos;re doing?{" "}
-            <span className="text-zinc-900">You just need the right tools.</span>
+            <span className="text-strong">You just need the right tools.</span>
           </h2>
-          <p className="mx-auto mt-2 md:mt-3 max-w-lg text-[13px] md:text-[15px] leading-relaxed text-zinc-500">
+          <p className="mx-auto mt-2 md:mt-3 max-w-lg text-[13px] md:text-[15px] leading-relaxed text-subtle">
             Tools, expert services, and Pakistan-specific guides, all in one place.
           </p>
         </div>
@@ -329,24 +329,24 @@ export function ToolsDock() {
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
               animate={{
-                background: `radial-gradient(circle, ${active.glow} 0%, rgba(255,255,255,0) 65%)`,
+                background: `radial-gradient(circle, ${active.glow} 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 65%)`,
               }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
 
             {/* Segmented View Switcher with Sliding Active Pill */}
-            <div className="relative z-20 mb-5 flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/80 p-1 backdrop-blur-xl shadow-md">
+            <div className="relative z-20 mb-5 flex items-center gap-1 rounded-full border border-black/[0.08] dark:border-white/10 bg-surface-raised/80 p-1 backdrop-blur-xl shadow-md">
               <button
                 type="button"
                 onClick={() => setIconInFront(true)}
                 className={`relative flex items-center justify-center rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
-                  iconInFront ? "text-white" : "text-zinc-500 hover:text-zinc-900"
+                  iconInFront ? "text-white" : "text-subtle hover:text-strong"
                 }`}
               >
                 {iconInFront && (
                   <motion.div
                     layoutId="activeTabPill"
-                    className="absolute inset-0 rounded-full bg-zinc-900 shadow-md"
+                    className="absolute inset-0 rounded-full bg-zinc-900 dark:bg-rahvana-primary shadow-md"
                     transition={{ type: "spring", stiffness: 450, damping: 30 }}
                   />
                 )}
@@ -356,13 +356,13 @@ export function ToolsDock() {
                 type="button"
                 onClick={() => setIconInFront(false)}
                 className={`relative flex items-center justify-center rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
-                  !iconInFront ? "text-white" : "text-zinc-500 hover:text-zinc-900"
+                  !iconInFront ? "text-white" : "text-subtle hover:text-strong"
                 }`}
               >
                 {!iconInFront && (
                   <motion.div
                     layoutId="activeTabPill"
-                    className="absolute inset-0 rounded-full bg-zinc-900 shadow-md"
+                    className="absolute inset-0 rounded-full bg-zinc-900 dark:bg-rahvana-primary shadow-md"
                     transition={{ type: "spring", stiffness: 450, damping: 30 }}
                   />
                 )}
@@ -382,8 +382,8 @@ export function ToolsDock() {
                 >
                   <Link href={active.href} className="block group">
                     <div
-                      className={`relative flex h-[240px] w-full flex-col justify-between overflow-hidden rounded-[28px] border border-black/[0.08] ${
-                        iconInFront ? active.tint : "bg-white"
+                      className={`relative flex h-[240px] w-full flex-col justify-between overflow-hidden rounded-[28px] border border-black/[0.08] dark:border-white/10 ${
+                        iconInFront ? active.tint : "bg-surface-raised"
                       } p-5 shadow-[0_22px_50px_-15px_rgba(0,0,0,0.18)] transition-transform duration-200 active:scale-[0.99]`}
                     >
                       {iconInFront ? (
@@ -401,21 +401,21 @@ export function ToolsDock() {
                                   style={{ backgroundColor: active.glow.replace("0.35)", "1)").replace("0.30)", "1)") }}
                                 />
                               </span>
-                              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 font-medium">
+                              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-subtle font-medium">
                                 {active.tag}
                               </span>
                             </div>
-                            <span className="font-mono text-[10px] text-zinc-400">
+                            <span className="font-mono text-[10px] text-faint">
                               {index + 1} / {tools.length}
                             </span>
                           </div>
 
                           <div className="flex flex-1 items-center justify-between gap-4 my-2">
                             <div className="flex-1 text-left">
-                              <h3 className="text-lg font-bold text-zinc-800 tracking-tight leading-snug">
+                              <h3 className="text-lg font-bold text-strong tracking-tight leading-snug">
                                 {active.name}
                               </h3>
-                              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 line-clamp-2">
+                              <p className="mt-1 text-[11px] leading-relaxed text-subtle line-clamp-2">
                                 {active.scenario.title}
                               </p>
                             </div>
@@ -423,7 +423,7 @@ export function ToolsDock() {
                               initial={{ scale: 0.85, rotate: -6 }}
                               animate={{ scale: 1, rotate: 0 }}
                               transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                              className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-[0_10px_25px_-8px_rgba(0,0,0,0.10)] border border-black/5 backdrop-blur-sm"
+                              className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-surface-raised/90 shadow-[0_10px_25px_-8px_rgba(0,0,0,0.10)] border border-black/5 dark:border-white/10 backdrop-blur-sm"
                             >
                               <active.Icon
                                 className={`h-9 w-9 ${active.accent}`}
@@ -432,11 +432,11 @@ export function ToolsDock() {
                             </motion.div>
                           </div>
 
-                          <div className="flex items-center justify-between border-t border-black/[0.07] pt-3">
-                            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+                          <div className="flex items-center justify-between border-t border-black/[0.07] dark:border-white/10 pt-3">
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-faint">
                               {active.category === "guides" ? "Official Guide" : "Interactive Tool"}
                             </span>
-                            <div className="flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-800 shadow-sm backdrop-blur-sm transition-transform group-active:scale-95">
+                            <div className="flex items-center gap-1.5 rounded-full bg-surface-raised/90 px-3.5 py-1.5 text-[11px] font-semibold text-strong shadow-sm backdrop-blur-sm transition-transform group-active:scale-95">
                               <span>{active.ctaText || "Open Tool"}</span>
                               <ArrowRight className={`h-3 w-3 ${active.accent}`} strokeWidth={2.5} />
                             </div>
@@ -446,32 +446,32 @@ export function ToolsDock() {
                         /* Scenario Mode Content */
                         <>
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-zinc-100 px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-widest text-zinc-700 font-semibold">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 dark:border-white/10 bg-surface-sunken px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-widest text-default font-semibold">
                               <span
                                 className="h-1.5 w-1.5 rounded-full"
                                 style={{ backgroundColor: active.glow.replace("0.35)", "1)").replace("0.30)", "1)") }}
                               />
                               How you use it
                             </span>
-                            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500">
+                            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-subtle">
                               {active.name}
                             </span>
                           </div>
 
                           <div className="mt-2 flex-1 flex flex-col justify-center">
-                            <h4 className="text-[15px] font-semibold leading-snug text-zinc-800">
+                            <h4 className="text-[15px] font-semibold leading-snug text-strong">
                               {active.scenario.title}
                             </h4>
-                            <p className="mt-1.5 text-[12px] leading-relaxed text-zinc-600 line-clamp-3">
+                            <p className="mt-1.5 text-[12px] leading-relaxed text-default line-clamp-3">
                               {active.scenario.body}
                             </p>
                           </div>
 
-                          <div className="flex items-center justify-between border-t border-black/[0.07] pt-3">
-                            <span className="text-[11px] text-zinc-500 font-mono">
+                          <div className="flex items-center justify-between border-t border-black/[0.07] dark:border-white/10 pt-3">
+                            <span className="text-[11px] text-subtle font-mono">
                               {index + 1} / {tools.length}
                             </span>
-                            <div className="flex items-center gap-1.5 rounded-full bg-zinc-900 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-transform group-active:scale-95">
+                            <div className="flex items-center gap-1.5 rounded-full bg-zinc-900 dark:bg-rahvana-primary px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-transform group-active:scale-95">
                               <span>{active.ctaText || "Open Tool"}</span>
                               <ArrowRight className="h-3 w-3" strokeWidth={2.5} />
                             </div>
@@ -494,7 +494,7 @@ export function ToolsDock() {
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
               animate={{
-                background: `radial-gradient(circle, ${active.glow} 0%, rgba(255,255,255,0) 65%)`,
+                background: `radial-gradient(circle, ${active.glow} 0%, color-mix(in srgb, var(--surface-raised) 0%, transparent) 65%)`,
               }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
@@ -522,7 +522,7 @@ export function ToolsDock() {
                 {iconInFront ? (
                   <Link href={active.href} className="block">
                     <div
-                      className={`group relative flex h-[240px] w-[190px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] ${active.tint} shadow-[0_20px_45px_-15px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:scale-[1.02]`}
+                      className={`group relative flex h-[240px] w-[190px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] dark:border-white/10 ${active.tint} shadow-[0_20px_45px_-15px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:scale-[1.02]`}
                     >
                       {/* Big icon fills the card */}
                       <motion.div
@@ -538,17 +538,17 @@ export function ToolsDock() {
                         />
                       </motion.div>
                       {/* Label strip at bottom */}
-                      <div className="border-t border-black/5 bg-white/70 px-3 py-2 backdrop-blur-sm">
-                        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-zinc-500">
+                      <div className="border-t border-black/5 dark:border-white/10 bg-surface-raised/70 px-3 py-2 backdrop-blur-sm">
+                        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-subtle">
                           {active.tag}
                         </span>
-                        <h3 className="mt-0.5 text-[13px] font-medium leading-tight tracking-tight text-zinc-900 truncate">
+                        <h3 className="mt-0.5 text-[13px] font-medium leading-tight tracking-tight text-strong truncate">
                           {active.name}
                         </h3>
                       </div>
                       {/* Glassmorphic Hover Overlay */}
-                      <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px] rounded-[24px]">
-                        <div className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-zinc-950 shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      <div className="absolute inset-0 bg-black/5 dark:bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px] rounded-[24px]">
+                        <div className="rounded-full bg-surface-raised/95 px-3 py-1.5 text-[11px] font-semibold text-strong shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                           <span>{active.ctaText || "Open Tool"}</span>
                           <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </div>
@@ -557,7 +557,7 @@ export function ToolsDock() {
                   </Link>
                 ) : (
                   <div
-                    className={`relative flex h-[240px] w-[190px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] ${active.tint} shadow-[0_20px_45px_-15px_rgba(0,0,0,0.25)]`}
+                    className={`relative flex h-[240px] w-[190px] flex-col overflow-hidden rounded-[24px] border border-black/[0.06] dark:border-white/10 ${active.tint} shadow-[0_20px_45px_-15px_rgba(0,0,0,0.25)]`}
                   >
                     {/* Big icon fills the card */}
                     <motion.div
@@ -573,11 +573,11 @@ export function ToolsDock() {
                       />
                     </motion.div>
                     {/* Label strip at bottom */}
-                    <div className="border-t border-black/5 bg-white/70 px-3 py-2 backdrop-blur-sm">
-                      <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-zinc-500">
+                    <div className="border-t border-black/5 dark:border-white/10 bg-surface-raised/70 px-3 py-2 backdrop-blur-sm">
+                      <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-subtle">
                         {active.tag}
                       </span>
-                      <h3 className="mt-0.5 text-[13px] font-medium leading-tight tracking-tight text-zinc-900 truncate">
+                      <h3 className="mt-0.5 text-[13px] font-medium leading-tight tracking-tight text-strong truncate">
                         {active.name}
                       </h3>
                     </div>
@@ -605,9 +605,9 @@ export function ToolsDock() {
               >
                 {!iconInFront ? (
                   <Link href={active.href} className="block">
-                    <div className="group relative flex h-[240px] w-[250px] flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.22)]">
+                    <div className="group relative flex h-[240px] w-[250px] flex-col justify-between rounded-[24px] border border-black/[0.06] dark:border-white/10 bg-surface-raised p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.22)]">
                       <div className="flex-1 flex flex-col justify-center">
-                        <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-zinc-50 px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 font-medium">
+                        <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 dark:border-white/10 bg-surface px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-subtle font-medium">
                           <span
                             className={`h-1.5 w-1.5 rounded-full ${active.accent.replace("text-", "bg-")}`}
                           />
@@ -620,16 +620,16 @@ export function ToolsDock() {
                           transition={{ duration: 0.45, ease: "easeOut" }}
                           className="mt-3"
                         >
-                          <h4 className="text-pretty text-[16px] font-medium leading-snug tracking-tight text-zinc-900">
+                          <h4 className="text-pretty text-[16px] font-medium leading-snug tracking-tight text-strong">
                             {active.scenario.title}
                           </h4>
-                          <p className="mt-2 text-[12px] leading-relaxed text-zinc-500 text-left line-clamp-4">
+                          <p className="mt-2 text-[12px] leading-relaxed text-subtle text-left line-clamp-4">
                             {active.scenario.body}
                           </p>
                         </motion.div>
                       </div>
                       {/* Always visible CTA at bottom of card text */}
-                      <div className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-zinc-950 group-hover:text-zinc-700 transition-colors">
+                      <div className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-strong group-hover:text-default transition-colors">
                         <span>{active.ctaText || "Open Tool"}</span>
                         <ArrowRight
                           className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -639,8 +639,8 @@ export function ToolsDock() {
                     </div>
                   </Link>
                 ) : (
-                  <div className="relative flex h-[240px] w-[250px] flex-col justify-center rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)]">
-                    <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-zinc-50 px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-zinc-500 font-medium">
+                  <div className="relative flex h-[240px] w-[250px] flex-col justify-center rounded-[24px] border border-black/[0.06] dark:border-white/10 bg-surface-raised p-5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)]">
+                    <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-black/5 dark:border-white/10 bg-surface px-2 py-0.5 font-mono text-[8px] uppercase tracking-widest text-subtle font-medium">
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${active.accent.replace("text-", "bg-")}`}
                       />
@@ -653,10 +653,10 @@ export function ToolsDock() {
                       transition={{ duration: 0.45, ease: "easeOut" }}
                       className="mt-3"
                     >
-                      <h4 className="text-pretty text-[16px] font-medium leading-snug tracking-tight text-zinc-900">
+                      <h4 className="text-pretty text-[16px] font-medium leading-snug tracking-tight text-strong">
                         {active.scenario.title}
                       </h4>
-                      <p className="mt-2 text-[12px] leading-relaxed text-zinc-500 text-left line-clamp-4">
+                      <p className="mt-2 text-[12px] leading-relaxed text-subtle text-left line-clamp-4">
                         {active.scenario.body}
                       </p>
                     </motion.div>
@@ -724,13 +724,13 @@ function MobileDock({
         onClick={prev}
         aria-label="Previous tool"
         whileTap={{ scale: 0.85 }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-white active:bg-zinc-100 touch-manipulation"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 dark:border-white/10 bg-surface-raised/90 text-default shadow-md backdrop-blur-md transition-shadow hover:bg-surface-raised active:bg-surface-sunken touch-manipulation"
       >
         <ChevronLeft className="h-4 w-4" strokeWidth={2.2} />
       </motion.button>
 
       {/* Track Container with Glass Border */}
-      <div className="relative flex-1 overflow-hidden rounded-full border border-black/10 bg-white/60 p-1.5 backdrop-blur-xl shadow-inner">
+      <div className="relative flex-1 overflow-hidden rounded-full border border-black/10 dark:border-white/10 bg-surface-raised/60 p-1.5 backdrop-blur-xl shadow-inner">
         <div
           ref={scrollRef}
           className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none snap-x select-none px-1"
@@ -750,7 +750,7 @@ function MobileDock({
                 {isActive && (
                   <motion.div
                     layoutId="activeMobileIconRing"
-                    className={`absolute inset-0 rounded-full border border-black/10 ${tool.tint} shadow-md`}
+                    className={`absolute inset-0 rounded-full border border-black/10 dark:border-white/10 ${tool.tint} shadow-md`}
                     style={{
                       boxShadow: `0 8px 20px -4px ${tool.glow}`,
                     }}
@@ -759,7 +759,7 @@ function MobileDock({
                 )}
                 <tool.Icon
                   className={`relative z-10 h-5 w-5 transition-transform duration-200 ${
-                    isActive ? `${tool.accent} scale-110` : "text-zinc-400 hover:text-zinc-700"
+                    isActive ? `${tool.accent} scale-110` : "text-faint hover:text-default"
                   }`}
                   strokeWidth={isActive ? 2 : 1.6}
                 />
@@ -775,7 +775,7 @@ function MobileDock({
         onClick={next}
         aria-label="Next tool"
         whileTap={{ scale: 0.85 }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-700 shadow-md backdrop-blur-md transition-shadow hover:bg-white active:bg-zinc-100 touch-manipulation"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 dark:border-white/10 bg-surface-raised/90 text-default shadow-md backdrop-blur-md transition-shadow hover:bg-surface-raised active:bg-surface-sunken touch-manipulation"
       >
         <ChevronRight className="h-4 w-4" strokeWidth={2.2} />
       </motion.button>
@@ -861,7 +861,7 @@ function CurvedDock({
       <button
         onClick={prev}
         aria-label="Previous"
-        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
+        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 dark:border-white/10 bg-surface-raised text-subtle shadow-sm transition hover:text-strong active:scale-95 touch-manipulation"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -878,7 +878,7 @@ function CurvedDock({
               cy - Math.sqrt(r * r - (cx - (width - 40)) * (cx - (width - 40)))
             }`}
             fill="none"
-            stroke="rgba(0,0,0,0.06)"
+            stroke="color-mix(in srgb, var(--text-strong) 6%, transparent)"
             strokeWidth={1}
           />
         </svg>
@@ -916,7 +916,7 @@ function CurvedDock({
                   className="group absolute touch-manipulation p-1"
                 >
                   <div
-                    className={`flex items-center justify-center border border-black/[0.05] ${
+                    className={`flex items-center justify-center border border-black/[0.05] dark:border-white/10 ${
                       tool.tint
                     } transition-all duration-300 ${
                       isActive
@@ -932,7 +932,7 @@ function CurvedDock({
                       }`}
                     />
                   </div>
-                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 dark:bg-rahvana-primary px-2 py-1 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                     {tool.name}
                   </span>
                 </motion.button>
@@ -945,7 +945,7 @@ function CurvedDock({
       <button
         onClick={next}
         aria-label="Next"
-        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-zinc-500 shadow-sm transition hover:text-zinc-900 active:scale-95 touch-manipulation"
+        className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/5 dark:border-white/10 bg-surface-raised text-subtle shadow-sm transition hover:text-strong active:scale-95 touch-manipulation"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

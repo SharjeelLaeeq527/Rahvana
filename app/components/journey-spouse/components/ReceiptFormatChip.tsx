@@ -32,14 +32,9 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
     return (
       <div
         className={
-          "mt-1 inline-flex items-start gap-2 rounded-md px-2.5 py-1.5 text-[12px] leading-snug " +
+          "mt-1 inline-flex items-start gap-2 rounded-md border border-border bg-muted px-2.5 py-1.5 text-[12px] leading-snug text-muted-foreground " +
           (className ?? "")
         }
-        style={{
-          background: "#f8fafc",
-          border: "1px solid #e2e8f0",
-          color: "#475569",
-        }}
         role="status"
         aria-live="polite"
       >
@@ -54,22 +49,17 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
   // Full-length input — validate
   const result = validateReceiptNumber(trimmed);
 
-  let bg = "#fef2f2";
-  let border = "#fecaca";
-  let fg = "#991b1b";
+  let statusClass = "border-destructive/30 bg-destructive/10 text-destructive";
   let Icon = AlertCircle;
   let text = result.message ?? "Invalid format";
 
   if (result.valid && result.service_center) {
-    bg = "#ecfdf5";
-    border = "#a7f3d0";
-    fg = "#065f46";
+    statusClass =
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
     Icon = CheckCircle2;
     text = `Format OK · ${result.service_center}`;
   } else if (result.valid && !result.service_center) {
-    bg = "#fffbeb";
-    border = "#fde68a";
-    fg = "#92400e";
+    statusClass = "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
     Icon = AlertTriangle;
     text = result.message ?? "Format OK, but service center prefix is unrecognized.";
   }
@@ -77,10 +67,9 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
   return (
     <div
       className={
-        "mt-1 inline-flex items-start gap-2 rounded-md px-2.5 py-1.5 text-[12px] leading-snug " +
+        `mt-1 inline-flex items-start gap-2 rounded-md border px-2.5 py-1.5 text-[12px] leading-snug ${statusClass} ` +
         (className ?? "")
       }
-      style={{ background: bg, border: `1px solid ${border}`, color: fg }}
       role="status"
       aria-live="polite"
     >

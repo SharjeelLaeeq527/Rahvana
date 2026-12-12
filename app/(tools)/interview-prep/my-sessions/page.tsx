@@ -102,17 +102,17 @@ const formatCreatedDate = (dateString: string): string => {
 const CompletionBadge = ({ status }: { status: SessionStatus }) => {
   const statusConfig: Record<SessionStatus, { color: string; icon: ElementType; label: string }> = {
     COMPLETED: {
-      color: "bg-green-100 text-green-800",
+      color: "bg-success-soft text-success",
       icon: CheckCircle,
       label: "Completed",
     },
     IN_PROGRESS: {
-      color: "bg-[var(--tool-accent-tint,#dbeafe)] text-[var(--tool-accent-dark,#1e40af)]",
+      color: "bg-[var(--tool-accent-tint)] text-tool-accent-ink",
       icon: BarChart3,
       label: "In Progress",
     },
     NOT_STARTED: {
-      color: "bg-gray-100 text-gray-800",
+      color: "bg-surface-sunken text-strong",
       icon: CheckCircle,
       label: "Not Started",
     },
@@ -426,15 +426,15 @@ export default function MyInterviewSessions({
 
         return (
           <div className="flex items-center">
-            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-transparent sm:bg-[var(--tool-accent-tint,#ccfbf1)]">
-              {Icon && <Icon className="h-5 w-5 text-[var(--tool-accent,#0d9488)]" />}
+            <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-full bg-transparent sm:bg-[var(--tool-accent-tint)]">
+              {Icon && <Icon className="h-5 w-5 text-[var(--tool-accent)] dark:text-tool-accent-ink" />}
             </div>
 
             <div className="flex flex-col">
-              <div className="flex flex-wrap items-center gap-2 text-base font-semibold text-slate-900">
+              <div className="flex flex-wrap items-center gap-2 text-base font-semibold text-strong">
                 <span>{getCategoryLabel(session.category_slug)}</span>
                 {candidateLabel && (
-                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-[var(--tool-accent-tint,#f0fdfa)] px-2 py-0.5 text-xs font-medium text-[var(--tool-accent-dark,#0f766e)]">
+                  <span className="inline-flex items-center rounded-full border border-line bg-[var(--tool-accent-tint)] px-2 py-0.5 text-xs font-medium text-tool-accent-ink">
                     {candidateLabel}
                     {candidateProfile?.relation ? ` (${candidateProfile.relation})` : ""}
                   </span>
@@ -451,10 +451,10 @@ export default function MyInterviewSessions({
       width: "25%",
       render: (session) => (
         <div className="flex flex-col">
-          <div className="text-base font-medium text-slate-900">
+          <div className="text-base font-medium text-strong">
             {formatCreatedDate(session.created_at)}
           </div>
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-subtle">
             Last active {getRelativeTime(session.updated_at)}
           </div>
         </div>
@@ -477,7 +477,7 @@ export default function MyInterviewSessions({
           <Button
             size="sm"
             onClick={() => handleOpenSession(session)}
-            className="bg-[var(--tool-accent,#0d7377)] text-white hover:bg-[var(--tool-accent-dark,#0a5a5d)]"
+            className="bg-[var(--tool-accent)] text-white hover:bg-[var(--tool-accent-dark)]"
           >
             {isCompleted ? "View Results" : "Resume Session"}
           </Button>
@@ -487,20 +487,20 @@ export default function MyInterviewSessions({
   ];
 
   const emptyState = (
-    <div className="rounded-2xl border border-dashed border-slate-200 text-center">
+    <div className="rounded-2xl border border-dashed border-line text-center">
       <div className="mx-auto flex max-w-2xl flex-col items-center px-6 py-14 sm:px-10">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--tool-accent-tint,#e6f4f4)] text-[var(--tool-accent,#0d7377)]">
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--tool-accent-tint)] text-[var(--tool-accent)] dark:text-tool-accent-ink">
           <FileText className="h-8 w-8" />
         </div>
-        <h3 className="text-2xl font-semibold tracking-tight text-slate-950">No sessions found</h3>
-        <p className="mt-3 max-w-lg text-base leading-7 text-slate-500">
+        <h3 className="text-2xl font-semibold tracking-tight text-strong">No sessions found</h3>
+        <p className="mt-3 max-w-lg text-base leading-7 text-subtle">
           {isEmbedded && targetCategorySlug
             ? `You haven't created any interview preparation sessions for ${getCategoryLabel(targetCategorySlug)} yet. Start one to begin.`
             : "You haven't created any interview preparation sessions yet. Start one and Rahvana will guide you through the process."}
         </p>
         <Button
           onClick={handleStartNewSession}
-          className="mt-8 h-11 rounded-full bg-[var(--tool-accent,#0d7377)] px-5 text-white shadow-sm hover:bg-[var(--tool-accent-dark,#0a5a5d)]"
+          className="mt-8 h-11 rounded-full bg-[var(--tool-accent)] px-5 text-white shadow-sm hover:bg-[var(--tool-accent-dark)]"
         >
           <Plus className="mr-2 h-5 w-5" />
           Start Your First Session
@@ -516,7 +516,7 @@ export default function MyInterviewSessions({
       <div
         className={`mb-6 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between`}
       >
-        <h2 className="text-xl font-bold text-slate-800">
+        <h2 className="text-xl font-bold text-strong">
           {isEmbedded ? "Session History" : "All Sessions"}
         </h2>
 
@@ -601,7 +601,7 @@ export default function MyInterviewSessions({
 
           <Button
             onClick={handleStartNewSession}
-            className="h-9 rounded-full bg-[var(--tool-accent,#0d7377)] px-3.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[var(--tool-accent-dark,#0a5a5d)]"
+            className="h-9 rounded-full bg-[var(--tool-accent)] px-3.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[var(--tool-accent-dark)]"
           >
             <Plus className="h-4 w-4" />
             New Session
@@ -614,13 +614,13 @@ export default function MyInterviewSessions({
           <Loader size="md" />
         </div>
       ) : error ? (
-        <div className="overflow-hidden rounded-xl bg-white py-16 text-center shadow-lg">
-          <AlertTriangle className="mx-auto mb-6 h-16 w-16 text-red-500" />
-          <h3 className="mb-2 text-2xl font-bold text-gray-900">Error Loading Sessions</h3>
-          <p className="mb-6 text-lg text-gray-500">{error}</p>
+        <div className="overflow-hidden rounded-xl bg-surface-raised py-16 text-center shadow-lg">
+          <AlertTriangle className="mx-auto mb-6 h-16 w-16 text-danger" />
+          <h3 className="mb-2 text-2xl font-bold text-strong">Error Loading Sessions</h3>
+          <p className="mb-6 text-lg text-subtle">{error}</p>
           <Button
             onClick={() => fetchUserSessions(false)}
-            className="bg-[var(--tool-accent,#0d7377)] px-6 py-4 text-lg text-white hover:bg-[var(--tool-accent-dark,#0a5a5d)]"
+            className="bg-[var(--tool-accent)] px-6 py-4 text-lg text-white hover:bg-[var(--tool-accent-dark)]"
           >
             Try Again
           </Button>

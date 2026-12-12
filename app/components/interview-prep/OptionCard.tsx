@@ -28,7 +28,7 @@ export const OptionCard = ({
       onClick={() => onSelect(value)}
       className={cn(
         "cursor-pointer rounded-lg border-2 p-4 min-h-[80px] flex items-center justify-center transition-all duration-200",
-        !isSelected && "border-gray-200 hover:border-slate-300 hover:bg-slate-50",
+        !isSelected && "border-line hover:border-line-strong hover:bg-surface",
         className
       )}
       style={

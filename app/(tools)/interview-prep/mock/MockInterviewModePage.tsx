@@ -767,15 +767,15 @@ export function MockInterviewModePage({
     return (
       <div className="relative flex min-h-screen items-start justify-center overflow-hidden px-4 pt-4 pb-4 sm:pt-6 sm:pb-6">
         <div className="relative w-full max-w-2xl">
-          <div className="relative overflow-hidden rounded-3xl border border-[rgba(13,115,119,0.08)] bg-white/90 p-8 shadow-[0_30px_80px_-30px_rgba(13,115,119,0.2)] backdrop-blur-xl sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-[rgba(13,115,119,0.08)] bg-surface-raised/90 p-8 shadow-[0_30px_80px_-30px_rgba(13,115,119,0.2)] backdrop-blur-xl sm:p-10">
             {/* Decorative radial glow */}
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#afdbdb]/12 blur-3xl" />
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-brand/7 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-[#cdadcc]/10 blur-3xl" />
             <div className="relative z-10 mb-8 text-center">
-              <h2 className="mb-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+              <h2 className="mb-4 text-4xl font-semibold tracking-tight text-strong sm:text-5xl">
                 Mock Interview Mode
               </h2>
-              <p className="mx-auto max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mx-auto max-w-md text-base leading-relaxed text-default sm:text-lg">
                 {isFullMockExperience
                   ? "Step into a focused, distraction-free environment and rehearse with realistic pacing and live voice transcription."
                   : "Try a short mock interview preview before you upgrade to the full executive experience."}
@@ -790,21 +790,21 @@ export function MockInterviewModePage({
                       title: "15-Minute Session",
                       desc: "Realistic interview pacing",
                       color: "#0d7377",
-                      bg: "#e8f6f6",
+                      bg: "color-mix(in srgb, #0d7377 12%, transparent)",
                     },
                     {
                       icon: Mic,
                       title: "Voice Answering",
                       desc: "Live, accurate transcription",
                       color: "#6b5b7b",
-                      bg: "#f3eff5",
+                      bg: "color-mix(in srgb, #6b5b7b 12%, transparent)",
                     },
                     {
                       icon: ShieldCheck,
                       title: "Focus Tracked",
                       desc: "Stay present, stay sharp",
                       color: "#9e4a5a",
-                      bg: "#fceef1",
+                      bg: "color-mix(in srgb, #9e4a5a 12%, transparent)",
                     },
                   ]
                 : [
@@ -813,27 +813,27 @@ export function MockInterviewModePage({
                       title: `${interviewQuestions.length} Practice Questions`,
                       desc: "Free preview of the interview flow",
                       color: "#0d7377",
-                      bg: "#e8f6f6",
+                      bg: "color-mix(in srgb, #0d7377 12%, transparent)",
                     },
                     {
                       icon: ShieldCheck,
                       title: `${formatTime(sessionDurationSeconds)} Timer`,
                       desc: "Short preview session",
                       color: "#6b5b7b",
-                      bg: "#f3eff5",
+                      bg: "color-mix(in srgb, #6b5b7b 12%, transparent)",
                     },
                     {
                       icon: Mic,
                       title: "Upgrade to Executive",
                       desc: "Unlock full analytics and recommendations",
                       color: "#9e4a5a",
-                      bg: "#fceef1",
+                      bg: "color-mix(in srgb, #9e4a5a 12%, transparent)",
                     },
                   ]
               ).map((item) => (
                 <div
                   key={item.title}
-                  className="group cursor-default rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:shadow-[0_8px_24px_-12px_rgba(13,115,119,0.2)]"
+                  className="group cursor-default rounded-2xl border border-line bg-surface-raised p-4 transition-all duration-200 hover:shadow-[0_8px_24px_-12px_rgba(13,115,119,0.2)]"
                   style={{ "--hover-bg": item.bg } as React.CSSProperties}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = item.bg;
@@ -846,17 +846,20 @@ export function MockInterviewModePage({
                     className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg transition group-hover:opacity-90"
                     style={{ background: item.bg, border: `1px solid ${item.color}20` }}
                   >
-                    <item.icon className="h-4.5 w-4.5 transition" style={{ color: item.color }} />
+                    <item.icon
+                      className="h-4.5 w-4.5 transition"
+                      style={{ color: `light-dark(${item.color}, color-mix(in srgb, ${item.color} 45%, white))` }}
+                    />
                   </div>
-                  <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+                  <div className="text-sm font-semibold text-strong">{item.title}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-subtle">{item.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mb-8 rounded-xl border border-[#0d7377]/15 bg-[#e8f6f6]/60 p-4">
-              <p className="text-sm leading-relaxed text-slate-700">
-                <span className="font-semibold text-[#0d7377]">
+            <div className="mb-8 rounded-xl border border-brand/15 bg-rahvana-primary-pale/60 p-4">
+              <p className="text-sm leading-relaxed text-default">
+                <span className="font-semibold text-brand-text">
                   {isFullMockExperience ? "Heads up, " : "Preview note, "}{" "}
                 </span>
                 {isFullMockExperience
@@ -868,7 +871,7 @@ export function MockInterviewModePage({
             <div className="mx-auto flex items-center justify-center">
               <Button
                 onClick={handleBeginInterviewClick}
-                className="h-14 rounded-2xl bg-[#0d7377] px-10 text-lg font-semibold text-white shadow-[0_8px_30px_-8px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d] hover:shadow-[0_12px_36px_-8px_rgba(13,115,119,0.6)]"
+                className="h-14 rounded-2xl bg-rahvana-primary px-10 text-lg font-semibold text-white shadow-[0_8px_30px_-8px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark hover:shadow-[0_12px_36px_-8px_rgba(13,115,119,0.6)]"
               >
                 <Play className="mr-2 h-5 w-5" />
                 Begin Interview
@@ -880,15 +883,15 @@ export function MockInterviewModePage({
             typeof document !== "undefined" &&
             createPortal(
               <div
-                className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm"
+                className="fixed inset-0 z-[99999] flex items-center justify-center bg-overlay px-4 backdrop-blur-sm"
                 style={{ zIndex: 99999 }}
               >
-                <div className="w-full max-w-lg rounded-3xl border border-[#f0d6dc] bg-[#fffdfd] p-6 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)] sm:p-8">
+                <div className="w-full max-w-lg rounded-3xl border border-[#db8090]/30 bg-surface-raised p-6 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)] sm:p-8">
                   <div className="mb-6 text-center">
-                    <h3 className="text-2xl font-semibold text-slate-900">
+                    <h3 className="text-2xl font-semibold text-strong">
                       Choose your answering flow
                     </h3>
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-2 text-sm text-subtle">
                       Pick the control style you want before entering fullscreen.
                     </p>
                   </div>
@@ -899,8 +902,8 @@ export function MockInterviewModePage({
                       onClick={() => setAnsweringFlowMode("pushToTalk")}
                       className={`w-full rounded-2xl border p-4 text-left transition ${
                         answeringFlowMode === "pushToTalk"
-                          ? "border-[#db8090] bg-[#fff7f8] shadow-[0_4px_16px_-8px_rgba(219,128,144,0.25)]"
-                          : "border-[#f0d6dc] bg-white hover:border-[#db8090]/40 hover:bg-[#fffafb]"
+                          ? "border-[#db8090] bg-[#db8090]/6 shadow-[0_4px_16px_-8px_rgba(219,128,144,0.25)]"
+                          : "border-[#db8090]/30 bg-surface-raised hover:border-[#db8090]/40 hover:bg-[#db8090]/4"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -912,14 +915,14 @@ export function MockInterviewModePage({
                           />
                         </span>
                         <div>
-                          <div className="font-semibold text-[#4b3b46]">
+                          <div className="font-semibold text-default">
                             Flow 1: Hold Space to Talk
                           </div>
-                          <p className="mt-1 text-sm text-[#8b7280]">
+                          <p className="mt-1 text-sm text-subtle">
                             Hold Space to speak and release to stop, while the answer button still
                             works.
                           </p>
-                          <span className="mt-2 inline-flex rounded-full bg-[#f3ede7] px-2.5 py-1 text-xs font-medium text-[#9c6f38]">
+                          <span className="mt-2 inline-flex rounded-full bg-[#9c6f38]/12 px-2.5 py-1 text-xs font-medium text-[#9c6f38] dark:text-[#d9ad74]">
                             Most Popular
                           </span>
                         </div>
@@ -931,8 +934,8 @@ export function MockInterviewModePage({
                       onClick={() => setAnsweringFlowMode("toggle")}
                       className={`w-full rounded-2xl border p-4 text-left transition ${
                         answeringFlowMode === "toggle"
-                          ? "border-[#db8090] bg-[#fff7f8] shadow-[0_4px_16px_-8px_rgba(219,128,144,0.25)]"
-                          : "border-[#f0d6dc] bg-white hover:border-[#db8090]/40 hover:bg-[#fffafb]"
+                          ? "border-[#db8090] bg-[#db8090]/6 shadow-[0_4px_16px_-8px_rgba(219,128,144,0.25)]"
+                          : "border-[#db8090]/30 bg-surface-raised hover:border-[#db8090]/40 hover:bg-[#db8090]/4"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -944,10 +947,10 @@ export function MockInterviewModePage({
                           />
                         </span>
                         <div>
-                          <div className="font-semibold text-[#4b3b46]">
+                          <div className="font-semibold text-default">
                             Flow 2: Button or Space Toggle
                           </div>
-                          <p className="mt-1 text-sm text-[#8b7280]">
+                          <p className="mt-1 text-sm text-subtle">
                             Use the answer button or press Space to start and stop.
                           </p>
                         </div>
@@ -958,7 +961,7 @@ export function MockInterviewModePage({
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
                       variant="outline"
-                      className="h-12 flex-1 border-[#f0d6dc] text-slate-700 hover:bg-[#fff7f8]"
+                      className="h-12 flex-1 border-[#db8090]/30 text-default hover:bg-[#db8090]/6"
                       onClick={() => setShowAnsweringFlowModal(false)}
                     >
                       Cancel
@@ -1022,20 +1025,20 @@ export function MockInterviewModePage({
     const { metrics, insights, validity } = report;
 
     return (
-      <div className="interview-dots-bg relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50 px-4 py-12 sm:py-16">
-        <div className="pointer-events-none absolute -top-40 -left-40 h-112 w-md rounded-full bg-[#afdbdb]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -right-40 -bottom-40 h-112 w-md rounded-full bg-[#0d7377]/10 blur-3xl" />
+      <div className="interview-dots-bg relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface px-4 py-12 sm:py-16">
+        <div className="pointer-events-none absolute -top-40 -left-40 h-112 w-md rounded-full bg-brand/8 blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -bottom-40 h-112 w-md rounded-full bg-rahvana-primary/10 blur-3xl" />
 
         <div className="relative w-full max-w-3xl">
-          <div className="rounded-3xl border border-slate-200/80 bg-white/90 p-8 shadow-[0_30px_80px_-30px_rgba(13,115,119,0.25)] backdrop-blur-xl sm:p-10">
+          <div className="rounded-3xl border border-line/80 bg-surface-raised/90 p-8 shadow-[0_30px_80px_-30px_rgba(13,115,119,0.25)] backdrop-blur-xl sm:p-10">
             <div className="mb-10 text-center">
-              <div className="mx-auto mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[#0d7377]/20 bg-[#e8f6f6]">
-                <CheckCircle2 className="h-8 w-8 text-[#0d7377]" />
+              <div className="mx-auto mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-brand/20 bg-rahvana-primary-pale">
+                <CheckCircle2 className="h-8 w-8 text-brand-text" />
               </div>
-              <h2 className="mb-2 text-4xl font-semibold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-4xl font-semibold tracking-tight text-strong">
                 Session Complete
               </h2>
-              <p className="text-slate-500">
+              <p className="text-subtle">
                 {report.sessionEndReason === "completed"
                   ? "Your performance analysis"
                   : "Session Summary"}
@@ -1043,8 +1046,8 @@ export function MockInterviewModePage({
             </div>
 
             {/* Session Snapshot */}
-            <div className="mb-6 rounded-2xl border border-[#0d7377]/15 bg-[#e8f6f6]/50 p-5">
-              <p className="text-sm leading-relaxed text-slate-800">{insights.snapshot}</p>
+            <div className="mb-6 rounded-2xl border border-brand/15 bg-rahvana-primary-pale/50 p-5">
+              <p className="text-sm leading-relaxed text-strong">{insights.snapshot}</p>
             </div>
 
             {/* Key Metrics */}
@@ -1068,13 +1071,13 @@ export function MockInterviewModePage({
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-4 text-center transition-shadow duration-200 hover:shadow-[0_4px_16px_-8px_rgba(13,115,119,0.15)]"
+                  className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-4 text-center transition-shadow duration-200 hover:shadow-[0_4px_16px_-8px_rgba(13,115,119,0.15)]"
                 >
-                  <div className="pointer-events-none absolute -top-8 -right-8 h-24 w-24 rounded-full bg-[#afdbdb]/8 blur-xl" />
-                  <div className="relative z-10 text-3xl font-semibold tracking-tight text-slate-900">
+                  <div className="pointer-events-none absolute -top-8 -right-8 h-24 w-24 rounded-full bg-brand/5 blur-xl" />
+                  <div className="relative z-10 text-3xl font-semibold tracking-tight text-strong">
                     {stat.value}
                   </div>
-                  <p className="relative z-10 mt-1.5 text-[11px] tracking-wider text-slate-500 uppercase">
+                  <p className="relative z-10 mt-1.5 text-[11px] tracking-wider text-subtle uppercase">
                     {stat.label}
                   </p>
                 </div>
@@ -1084,7 +1087,7 @@ export function MockInterviewModePage({
             {/* Validity Notice (for partial sessions) */}
             {!validity.isFullSession && (
               <div className="mb-6 rounded-xl border border-[#db8090]/25 bg-[#db8090]/8 p-4">
-                <p className="text-sm text-[#9e4a5a]">
+                <p className="text-sm text-[#9e4a5a] dark:text-[#e3a1ad]">
                   <span className="font-semibold">Note:</span> This analysis is based on a
                   {report.sessionEndReason === "aborted_focus"
                     ? " focus-limited"
@@ -1099,14 +1102,14 @@ export function MockInterviewModePage({
             {/* Strengths */}
             {insights.strengths.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-slate-900 uppercase">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-strong uppercase">
                   Your Strengths
                 </h3>
                 <div className="space-y-2">
                   {insights.strengths.map((strength, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg border border-emerald-200/60 bg-emerald-50/40 p-3 text-sm text-emerald-800"
+                      className="rounded-lg border border-success/25 bg-success-soft/40 p-3 text-sm text-success"
                     >
                       {strength}
                     </div>
@@ -1118,14 +1121,14 @@ export function MockInterviewModePage({
             {/* Needs Improvement */}
             {insights.improvements.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-slate-900 uppercase">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-strong uppercase">
                   Areas to Improve
                 </h3>
                 <div className="space-y-2">
                   {insights.improvements.map((improvement, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg border border-[#db8090]/25 bg-[#db8090]/8 p-3 text-sm text-[#9e4a5a]"
+                      className="rounded-lg border border-[#db8090]/25 bg-[#db8090]/8 p-3 text-sm text-[#9e4a5a] dark:text-[#e3a1ad]"
                     >
                       {improvement}
                     </div>
@@ -1137,16 +1140,16 @@ export function MockInterviewModePage({
             {/* Next Practice Focus */}
             {insights.nextFocus.length > 0 && (
               <div className="mb-8">
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-slate-900 uppercase">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-strong uppercase">
                   Next Practice Focus
                 </h3>
                 <div className="space-y-2">
                   {insights.nextFocus.map((focus, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2 rounded-lg border border-[#afdbdb]/50 bg-[#afdbdb]/20 p-3 text-sm text-[#0d7377]"
+                      className="flex items-start gap-2 rounded-lg border border-brand/20 bg-brand/10 p-3 text-sm text-brand-text"
                     >
-                      <span className="mt-0.5 font-semibold text-[#0d7377]">•</span>
+                      <span className="mt-0.5 font-semibold text-brand-text">•</span>
                       <span>{focus}</span>
                     </div>
                   ))}
@@ -1161,13 +1164,13 @@ export function MockInterviewModePage({
                   setSessionEndReason(null);
                 }}
                 variant="outline"
-                className="h-12 flex-1 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                className="h-12 flex-1 border-line bg-surface-raised text-default hover:bg-surface hover:text-strong"
               >
                 Try Again
               </Button>
               <Button
                 onClick={onExit}
-                className="h-12 flex-1 bg-[#0d7377] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(13,115,119,0.6)] hover:bg-[#0a5a5d]"
+                className="h-12 flex-1 bg-rahvana-primary font-semibold text-white shadow-[0_10px_30px_-12px_rgba(13,115,119,0.6)] hover:bg-rahvana-primary-dark"
               >
                 Back to Prep
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -1200,31 +1203,31 @@ export function MockInterviewModePage({
 
   return (
     <div
-      className="fixed inset-0 z-[99999] flex flex-col overflow-hidden bg-linear-to-br from-[#e8f6f6] via-white to-slate-50 text-slate-900"
+      className="fixed inset-0 z-[99999] flex flex-col overflow-hidden bg-linear-to-br from-rahvana-primary-pale via-surface-raised to-surface text-strong"
       style={{ zIndex: 99999 }}
     >
       {/* ambient color */}
-      <div className="pointer-events-none absolute -top-40 left-1/3 h-120 w-120 rounded-full bg-[#afdbdb]/10 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 -bottom-40 h-104 w-104 rounded-full bg-[#0d7377]/5 blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 left-1/3 h-120 w-120 rounded-full bg-brand/6 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 -bottom-40 h-104 w-104 rounded-full bg-rahvana-primary/5 blur-3xl" />
 
       {/* Alerts */}
       <div className="pointer-events-none fixed right-6 bottom-6 z-60 flex max-w-sm flex-col items-end gap-2">
         {focusWarningMessage && (
           <div className="animate-in slide-in-from-right-5 fade-in pointer-events-auto flex w-full items-start gap-3 rounded-xl border border-[#db8090]/30 bg-[#db8090]/10 p-3 shadow-lg backdrop-blur-md duration-300">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#db8090]" />
-            <p className="text-sm text-[#9e4a5a]">{focusWarningMessage}</p>
+            <p className="text-sm text-[#9e4a5a] dark:text-[#e3a1ad]">{focusWarningMessage}</p>
           </div>
         )}
         {micError && (
-          <div className="animate-in slide-in-from-right-5 fade-in pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border border-red-200 bg-red-50/95 p-3 shadow-lg backdrop-blur-md duration-300">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
-            <p className="text-sm text-red-900">{micError}</p>
+          <div className="animate-in slide-in-from-right-5 fade-in pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border border-danger/25 bg-danger-soft/95 p-3 shadow-lg backdrop-blur-md duration-300">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+            <p className="text-sm text-danger">{micError}</p>
           </div>
         )}
       </div>
 
       {/* HEADER */}
-      <header className="relative shrink-0 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+      <header className="relative shrink-0 border-b border-line/70 bg-surface-raised/80 backdrop-blur-xl">
         <div className="flex items-center gap-4 px-4 py-3.5 sm:px-8">
           {/* Left: exit */}
           <div className="flex items-center gap-3">
@@ -1234,7 +1237,7 @@ export function MockInterviewModePage({
                 showExitModalRef.current = true;
                 setShowExitModal(true);
               }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-raised text-default transition hover:border-line-strong hover:bg-surface hover:text-strong"
               aria-label="Exit interview"
             >
               <X className="h-5 w-5" />
@@ -1244,10 +1247,10 @@ export function MockInterviewModePage({
           {/* Center: title */}
           <div className="flex flex-1 justify-center">
             <div className="text-center">
-              <h2 className="text-sm font-semibold text-slate-900 md:text-lg">
+              <h2 className="text-sm font-semibold text-strong md:text-lg">
                 Mock Interview Mode
               </h2>
-              <p className="mt-1 text-[9px] tracking-[0.18em] text-slate-500 uppercase md:text-[11px]">
+              <p className="mt-1 text-[9px] tracking-[0.18em] text-subtle uppercase md:text-[11px]">
                 {isFullMockExperience
                   ? `Full session • ${interviewQuestions.length} questions`
                   : `Preview session • ${interviewQuestions.length} questions`}
@@ -1261,12 +1264,12 @@ export function MockInterviewModePage({
               className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 transition duration-200 sm:px-4 ${
                 secondsRemaining < 60
                   ? "border-[#db8090]/30 bg-[#db8090]/10"
-                  : "border-[#0d7377]/15 bg-[#e8f6f6]"
+                  : "border-brand/15 bg-rahvana-primary-pale"
               }`}
             >
               <Timer
                 className={`h-4 w-4 ${
-                  secondsRemaining < 60 ? "animate-pulse text-[#db8090]" : "text-[#0d7377]"
+                  secondsRemaining < 60 ? "animate-pulse text-[#db8090]" : "text-brand-text"
                 }`}
               />
 
@@ -1276,7 +1279,7 @@ export function MockInterviewModePage({
 
               <div
                 className={`text-xl font-semibold tracking-tight tabular-nums sm:text-2xl ${
-                  secondsRemaining < 60 ? "text-[#db8090]" : "text-slate-900"
+                  secondsRemaining < 60 ? "text-[#db8090]" : "text-strong"
                 }`}
               >
                 {formatTime(secondsRemaining)}
@@ -1286,9 +1289,9 @@ export function MockInterviewModePage({
         </div>
 
         {/* progress bar */}
-        <div className="absolute right-0 bottom-0 left-0 h-0.5 bg-slate-100">
+        <div className="absolute right-0 bottom-0 left-0 h-0.5 bg-surface-sunken">
           <div
-            className="h-full bg-linear-to-r from-[#0d7377] to-[#afdbdb] transition-all duration-300"
+            className="h-full bg-linear-to-r from-rahvana-primary to-brand/30 transition-all duration-300"
             style={{
               width: `${Math.max(progressPercent, timeProgressPercent)}%`,
             }}
@@ -1306,14 +1309,14 @@ export function MockInterviewModePage({
           {isPhaseOpening && (
             <div className="flex min-h-[70vh] items-center justify-center px-4">
               <div className="w-full max-w-2xl">
-                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] md:p-10">
+                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] md:p-10">
                   {/* Soft radial glow */}
-                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#afdbdb]/12 blur-3xl" />
-                  <p className="relative z-10 text-center text-sm font-semibold tracking-[0.2em] text-[#0d7377] uppercase">
+                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-brand/7 blur-3xl" />
+                  <p className="relative z-10 text-center text-sm font-semibold tracking-[0.2em] text-brand-text uppercase">
                     Mock Interview Intro
                   </p>
 
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed font-medium text-gray-700">
+                  <div className="mt-4 space-y-4 text-sm leading-relaxed font-medium text-default">
                     <p>Greetings, and welcome to your mock immigrant visa interview.</p>
                     <p>
                       My name is Officer Alexa, and I will be conducting your interview today.
@@ -1340,7 +1343,7 @@ export function MockInterviewModePage({
                       // console.log("About to call proceedToRun");
                       void proceedToRun();
                     }}
-                    className="mt-8 w-full rounded-xl bg-[#0d7377] py-3.5 font-semibold text-white shadow-[0_6px_24px_-6px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d]"
+                    className="mt-8 w-full rounded-xl bg-rahvana-primary py-3.5 font-semibold text-white shadow-[0_6px_24px_-6px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark"
                   >
                     Continue
                   </button>
@@ -1352,14 +1355,14 @@ export function MockInterviewModePage({
           {isPhaseClosing && (
             <div className="flex min-h-[70vh] items-center justify-center px-4">
               <div className="w-full max-w-2xl">
-                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] md:p-10">
+                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-8 shadow-[0_8px_30px_rgba(13,115,119,0.1)] md:p-10">
                   {/* Soft radial glow */}
-                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#afdbdb]/12 blur-3xl" />
-                  <p className="relative z-10 text-center text-sm font-semibold tracking-[0.2em] text-[#0d7377] uppercase">
+                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-brand/7 blur-3xl" />
+                  <p className="relative z-10 text-center text-sm font-semibold tracking-[0.2em] text-brand-text uppercase">
                     Interview Complete
                   </p>
 
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed font-medium text-gray-700">
+                  <div className="mt-4 space-y-4 text-sm leading-relaxed font-medium text-default">
                     <p>Thank you. That concludes your interview.</p>
                     <p>
                       Your responses have been recorded for performance evaluation. You may now
@@ -1374,7 +1377,7 @@ export function MockInterviewModePage({
                       setPhase("completed");
                       clearTranscript();
                     }}
-                    className="mt-8 w-full rounded-xl bg-[#0d7377] py-3.5 font-semibold text-white shadow-[0_6px_24px_-6px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d]"
+                    className="mt-8 w-full rounded-xl bg-rahvana-primary py-3.5 font-semibold text-white shadow-[0_6px_24px_-6px_rgba(13,115,119,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark"
                   >
                     Continue to Summary
                   </button>
@@ -1387,23 +1390,23 @@ export function MockInterviewModePage({
             <div className="flex flex-col items-start gap-6 lg:flex-row">
               {/* LEFT: Stats column */}
               <aside className="flex w-full shrink-0 flex-col gap-3 lg:mt-4 lg:w-72">
-                <div className="rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.1)]">
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#0d7377] uppercase">
+                <div className="rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.1)]">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-brand-text uppercase">
                     Progress
                   </p>
                   <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                    <span className="text-3xl font-semibold tracking-tight text-strong tabular-nums">
                       {currentQuestionIndex + 1}
                     </span>
-                    <span className="text-sm text-slate-400">/ {interviewQuestions.length}</span>
+                    <span className="text-sm text-faint">/ {interviewQuestions.length}</span>
                   </div>
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#afdbdb]/30">
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-brand/15">
                     <div
-                      className="h-full bg-linear-to-r from-[#0d7377] to-[#afdbdb] transition-all duration-500"
+                      className="h-full bg-linear-to-r from-rahvana-primary to-brand/30 transition-all duration-500"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-subtle">
                     Questions remaining: {interviewQuestions.length - (currentQuestionIndex + 1)}
                   </p>
                 </div>
@@ -1411,37 +1414,37 @@ export function MockInterviewModePage({
                 {sidebarStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="flex items-center gap-3 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.08)] transition-colors duration-200 hover:border-[#0d7377]/20"
+                    className="flex items-center gap-3 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.08)] transition-colors duration-200 hover:border-brand/20"
                   >
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f6f6] text-[#0d7377]">
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rahvana-primary-pale text-brand-text">
                       <stat.icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+                      <p className="text-[10px] font-semibold tracking-wider text-subtle uppercase">
                         {stat.label}
                       </p>
-                      <p className="truncate text-base font-semibold text-slate-900">
+                      <p className="truncate text-base font-semibold text-strong">
                         {stat.value}
                       </p>
-                      <p className="truncate text-[11px] text-slate-400">{stat.hint}</p>
+                      <p className="truncate text-[11px] text-faint">{stat.hint}</p>
                     </div>
                   </div>
                 ))}
 
                 {/* Avg response card */}
-                <div className="flex items-center gap-3 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.08)] transition-colors duration-200 hover:border-[#0d7377]/20">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f6f6] text-[#0d7377]">
+                <div className="flex items-center gap-3 rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-5 shadow-[0_4px_20px_-12px_rgba(13,115,119,0.08)] transition-colors duration-200 hover:border-brand/20">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rahvana-primary-pale text-brand-text">
                     <TrendingUp className="h-5 w-5" />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+                    <p className="text-[10px] font-semibold tracking-wider text-subtle uppercase">
                       Avg Response
                     </p>
 
-                    <p className="text-base font-semibold text-slate-900">{averageResponseTime}s</p>
+                    <p className="text-base font-semibold text-strong">{averageResponseTime}s</p>
 
-                    <p className="text-[11px] text-slate-400">per question</p>
+                    <p className="text-[11px] text-faint">per question</p>
                   </div>
                 </div>
               </aside>
@@ -1449,17 +1452,17 @@ export function MockInterviewModePage({
               {/* RIGHT: Question + transcript */}
               <section className="flex w-full min-w-0 flex-1 flex-col">
                 <div className="-mt-4 mb-2 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0d7377]/15 bg-[#e8f6f6] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#0d7377] uppercase">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/15 bg-rahvana-primary-pale px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-text uppercase">
                     {currentQuestion.category}
                   </span>
                 </div>
 
-                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white p-6 shadow-[0_8px_30px_-16px_rgba(13,115,119,0.18)] sm:p-7">
+                <div className="relative overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised p-6 shadow-[0_8px_30px_-16px_rgba(13,115,119,0.18)] sm:p-7">
                   {/* Soft radial glow */}
-                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#afdbdb]/12 blur-2xl" />
+                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/7 blur-2xl" />
                   {/* Decorative watermark */}
                   <div className="pointer-events-none absolute right-4 bottom-4 opacity-[0.035]">
-                    <Mic className="h-24 w-24 text-[#0d7377]" strokeWidth={1} />
+                    <Mic className="h-24 w-24 text-brand-text" strokeWidth={1} />
                   </div>
                   <div className="relative z-10 mb-3 flex items-center justify-between">
                     <p className="text-[10px] font-semibold tracking-[0.2em] text-[#89a4a0] uppercase">
@@ -1468,24 +1471,24 @@ export function MockInterviewModePage({
                     <button
                       onClick={handleReplayQuestion}
                       disabled={isQuestionSpeaking || isListening}
-                      className="mr-16 inline-flex items-center gap-1.5 rounded-lg border border-[#0d7377]/15 bg-[#e8f6f6] px-3 py-1.5 text-[11px] font-semibold text-[#0d7377] transition-all hover:border-[#0d7377]/30 hover:bg-[#d6f0f0] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="mr-16 inline-flex items-center gap-1.5 rounded-lg border border-brand/15 bg-rahvana-primary-pale px-3 py-1.5 text-[11px] font-semibold text-brand-text transition-all hover:border-brand/30 hover:bg-brand/15 disabled:cursor-not-allowed disabled:opacity-40"
                       title="Listen to question again"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                       Replay
                     </button>
                   </div>
-                  <h3 className="relative z-10 text-2xl leading-snug font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                  <h3 className="relative z-10 text-2xl leading-snug font-semibold tracking-tight text-strong sm:text-3xl">
                     {currentQuestion.selectedQuestion || currentQuestion.question}
                   </h3>
                 </div>
 
                 {/* Transcript card */}
-                <div className="mt-5 flex h-80 flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-white shadow-[0_12px_40px_-20px_rgba(13,115,119,0.15)]">
-                  <div className="flex shrink-0 items-center justify-between border-b border-[rgba(13,115,119,0.06)] bg-[#f0faf9]/60 px-5 py-3.5">
+                <div className="mt-5 flex h-80 flex-col overflow-hidden rounded-2xl border border-[rgba(13,115,119,0.08)] bg-surface-raised shadow-[0_12px_40px_-20px_rgba(13,115,119,0.15)]">
+                  <div className="flex shrink-0 items-center justify-between border-b border-[rgba(13,115,119,0.06)] bg-brand-soft/60 px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-2">
-                        <p className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                        <p className="text-xs font-semibold tracking-wider text-default uppercase">
                           {voiceStatusLabel}
                         </p>
 
@@ -1513,8 +1516,8 @@ export function MockInterviewModePage({
                           }}
                           className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
                             isEditingTranscript
-                              ? "bg-[#0d7377] text-white"
-                              : "bg-[#e8f6f6] text-[#0d7377] hover:bg-[#d6f0f0]"
+                              ? "bg-rahvana-primary text-white"
+                              : "bg-rahvana-primary-pale text-brand-text hover:bg-brand/15"
                           }`}
                         >
                           {isEditingTranscript ? (
@@ -1530,7 +1533,7 @@ export function MockInterviewModePage({
                           )}
                         </button>
                       )}
-                      <p className="hidden text-[11px] tracking-wider text-slate-400 uppercase sm:block">
+                      <p className="hidden text-[11px] tracking-wider text-faint uppercase sm:block">
                         {isEditingTranscript ? "Editing" : "Live Transcript"}
                       </p>
                     </div>
@@ -1542,15 +1545,15 @@ export function MockInterviewModePage({
                         <textarea
                           value={editedTranscript}
                           onChange={(e) => setEditedTranscript(e.target.value)}
-                          className="h-full min-h-[200px] w-full resize-none border-0 bg-transparent p-0 text-base leading-relaxed text-slate-800 outline-none focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
+                          className="h-full min-h-[200px] w-full resize-none border-0 bg-transparent p-0 text-base leading-relaxed text-strong outline-none focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
                           placeholder="Type your answer here..."
                         />
                       ) : editedTranscript || currentTranscript ? (
-                        <p className="text-base leading-relaxed text-slate-800">
+                        <p className="text-base leading-relaxed text-strong">
                           {editedTranscript || currentTranscript}
                         </p>
                       ) : (
-                        <p className="text-sm text-slate-400 italic">
+                        <p className="text-sm text-faint italic">
                           {isListening
                             ? answeringFlowMode === "pushToTalk"
                               ? "Hold Space and speak naturally, your answer will appear here as you talk..."
@@ -1561,12 +1564,12 @@ export function MockInterviewModePage({
                         </p>
                       )}
                       {interimTranscript && !isEditingTranscript && (
-                        <p className="text-base leading-relaxed text-slate-400 italic">
+                        <p className="text-base leading-relaxed text-faint italic">
                           {interimTranscript}
                         </p>
                       )}
                       {silenceNotice && isListening && (
-                        <p className="pt-1 text-xs text-slate-500">
+                        <p className="pt-1 text-xs text-subtle">
                           Still recording. Continue speaking or press Next.
                         </p>
                       )}
@@ -1593,7 +1596,7 @@ export function MockInterviewModePage({
                     className={`h-12 flex-1 font-semibold transition-all ${
                       isListening
                         ? "bg-red-600 text-white shadow-[0_10px_30px_-12px_rgba(220,38,38,0.5)] hover:bg-red-500"
-                        : "bg-[#0d7377] text-white shadow-[0_10px_30px_-12px_rgba(13,115,119,0.55)] hover:bg-[#0a5a5d]"
+                        : "bg-rahvana-primary text-white shadow-[0_10px_30px_-12px_rgba(13,115,119,0.55)] hover:bg-rahvana-primary-dark"
                     }`}
                   >
                     {isListening ? (
@@ -1615,7 +1618,7 @@ export function MockInterviewModePage({
                       advanceQuestion();
                     }}
                     disabled={isListening || isQuestionSpeaking}
-                    className="h-12 flex-1 border border-slate-200 bg-white font-semibold text-slate-900 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="h-12 flex-1 border border-line bg-surface-raised font-semibold text-strong hover:border-line-strong hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50"
                     title={isListening ? "Stop Answering to advance" : "Move to the next question"}
                   >
                     {currentQuestionIndex + 1 >= interviewQuestions.length
@@ -1626,7 +1629,7 @@ export function MockInterviewModePage({
                 </div>
 
                 {isListening && (
-                  <p className="mt-2 text-center text-[11px] text-slate-400 sm:text-right">
+                  <p className="mt-2 text-center text-[11px] text-faint sm:text-right">
                     {answeringFlowMode === "pushToTalk"
                       ? "Release Space or Stop Answering to enable the Next button."
                       : "Stop Answering to enable the Next button."}

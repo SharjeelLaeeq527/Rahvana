@@ -6,20 +6,13 @@ import crypto from "crypto";
 import { checkRateLimit, rateLimitResponse } from "@/lib/security/rate-limit";
 import { auditLog, auditBlocked } from "@/lib/security/audit-log";
 import { validateStrongPassword } from "@/lib/security/password";
+import { safeCompare, isTokenExpired, findAuthUserByEmail } from "@/lib/security/auth-helpers";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!,
   { auth: { autoRefreshToken: false, persistSession: false } }
 );
-
-// Constant-time comparison
-function safeCompare(a: string, b: string) {
-  const hashA = crypto.createHash("sha256").update(a).digest();
-  const hashB = crypto.createHash("sha256").update(b).digest();
-  if (hashA.length !== hashB.length) return false;
-  return crypto.timingSafeEqual(hashA, hashB);
-}
 
 export async function POST(request: NextRequest) {
   // ── Rate Limit ──
@@ -32,7 +25,14 @@ export async function POST(request: NextRequest) {
   try {
     const { token, email, password } = await request.json();
 
-    if (!token || !email || !password) {
+    if (
+      typeof token !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !token ||
+      !email ||
+      !password
+    ) {
       console.warn("reset-password invalid request");
       return NextResponse.json({ error: msg(E.AUTH_RESET_LINK_INVALID) }, { status: 400 });
     }
@@ -42,18 +42,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: msg(E.AUTH_PASSWORD_TOO_WEAK) }, { status: 400 });
     }
 
-    // Find user by email
-    const { data: users, error: userError } = await supabaseAdmin.auth.admin.listUsers({
-      page: 1,
-      perPage: 100,
-    });
+    // Find user by email (indexed profile lookup + paginated fallback)
+    const { user, error: userError } = await findAuthUserByEmail(supabaseAdmin, email);
 
     if (userError) {
-      console.error("Error listing users:", userError);
+      console.error("Error finding user:", userError);
       return NextResponse.json({ error: msg(E.AUTH_PASSWORD_UPDATE_GENERIC) }, { status: 500 });
     }
-
-    const user = users.users.find((u) => u.email?.toLowerCase() === email.toLowerCase());
 
     if (!user) {
       console.warn("reset-password user not found");
@@ -64,11 +59,15 @@ export async function POST(request: NextRequest) {
     const storedTokenHash = user.user_metadata?.reset_token_hash;
     const tokenExpiry = user.user_metadata?.reset_token_expiry;
 
-    if (!storedTokenHash || !tokenExpiry || !safeCompare(tokenHash, storedTokenHash)) {
+    if (
+      typeof storedTokenHash !== "string" ||
+      !tokenExpiry ||
+      !safeCompare(tokenHash, storedTokenHash)
+    ) {
       return NextResponse.json({ error: "Invalid or expired reset link" }, { status: 400 });
     }
 
-    if (new Date() > new Date(tokenExpiry)) {
+    if (isTokenExpired(tokenExpiry)) {
       console.warn("reset-password token expired");
       return NextResponse.json(
         { error: "Reset link has expired. Please request a new one." },

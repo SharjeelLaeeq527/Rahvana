@@ -13,38 +13,38 @@ export const GuideTutorialOverlay: React.FC<TutorialOverlayProps> = (props) => {
       <div className="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-primary mb-3">
         {props.title || s.label}
       </div>
-      <h2 className="text-[clamp(18px,3.2vw,26px)] text-[#0c1b33] leading-tight mb-2">
+      <h2 className="text-[clamp(18px,3.2vw,26px)] text-foreground leading-tight mb-2">
         {s.heading}
       </h2>
       <SafeHtml
   as="p"
-  className="text-[13px] sm:text-[14px] text-[#3a4f63] leading-relaxed mb-4 sm:mb-[18px]"
+  className="text-[13px] sm:text-[14px] text-foreground/80 leading-relaxed mb-4 sm:mb-[18px]"
   html={s.instruction || ""}
 />
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[10px] overflow-hidden mb-4 sm:mb-[18px] shadow-[0_2px_12px_rgba(12,27,51,0.06)]">
+      <div className="bg-card border-[1.5px] border-border rounded-[10px] overflow-hidden mb-4 sm:mb-[18px] shadow-[0_2px_12px_rgba(12,27,51,0.06)]">
         {showBrowserHeader && (
-          <div className="bg-[#eef3fa] border-b border-[#d0e4f7] p-[8px_10px] sm:p-[10px_14px] flex items-center gap-1.5 min-w-0">
-            <div className="w-[9px] h-[9px] rounded-full bg-[#f87171]" />
-            <div className="w-[9px] h-[9px] rounded-full bg-[#fbbf24]" />
-            <div className="w-[9px] h-[9px] rounded-full bg-[#34d399]" />
-            <div className="text-[9px] sm:text-[10px] font-semibold tracking-[0.07em] uppercase text-[#6b8097] ml-auto truncate min-w-0">
+          <div className="bg-muted/60 border-b border-border p-[8px_10px] sm:p-[10px_14px] flex items-center gap-1.5 min-w-0">
+            <div className="w-[9px] h-[9px] rounded-full bg-red-400" />
+            <div className="w-[9px] h-[9px] rounded-full bg-amber-400" />
+            <div className="w-[9px] h-[9px] rounded-full bg-emerald-400" />
+            <div className="text-[9px] sm:text-[10px] font-semibold tracking-[0.07em] uppercase text-muted-foreground ml-auto truncate min-w-0">
               {s.url}
             </div>
           </div>
         )}
         <div className="p-[14px] sm:p-[18px] leading-relaxed">
           {(s.ssLabel || s.kicker) && (
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase text-[#2f6fd4] mb-1">
+            <div className="text-[9px] sm:text-[10px] font-bold uppercase text-primary mb-1">
               {s.ssLabel || s.kicker}
             </div>
           )}
           {(s.ssHeadline || s.head) && (
-            <div className="text-[14px] sm:text-[15px] font-bold text-[#0c1b33] mb-1">
+            <div className="text-[14px] sm:text-[15px] font-bold text-foreground mb-1">
               {s.ssHeadline || s.head}
             </div>
           )}
           {(s.ssDesc || s.copy) && (
-            <div className="text-[12px] sm:text-[13px] text-[#3a4f63] mb-2">
+            <div className="text-[12px] sm:text-[13px] text-foreground/80 mb-2">
               {s.ssDesc || s.copy}
             </div>
           )}
@@ -52,7 +52,7 @@ export const GuideTutorialOverlay: React.FC<TutorialOverlayProps> = (props) => {
             const imgSrc = hasImageVisual ? s.visual.match(/src=["']([^"']+)["']/i)?.[1] : null;
             if (imgSrc) {
               return (
-                <div className="relative w-full min-h-[200px] flex items-center justify-center overflow-hidden bg-[#f8f9fb] rounded-lg border border-[#d0e4f7] mb-3">
+                <div className="relative w-full min-h-[200px] flex items-center justify-center overflow-hidden bg-muted/40 rounded-lg border border-border mb-3">
                   <ZoomableGuideImage
                     src={imgSrc}
                     alt={s.heading || s.label || "Guide step visual"}
@@ -70,7 +70,7 @@ export const GuideTutorialOverlay: React.FC<TutorialOverlayProps> = (props) => {
             );
           })()}
           {(s.ssHighlight || s.highlight) && (
-            <div className="text-[12px] sm:text-[13px] font-semibold text-[#2f6fd4] px-3 py-2 bg-[#2f6fd4]/10 border border-[#2f6fd4]/20 rounded-lg mb-2">
+            <div className="text-[12px] sm:text-[13px] font-semibold text-primary px-3 py-2 bg-primary/10 border border-primary/20 rounded-lg mb-2">
               {s.ssHighlight || s.highlight}
             </div>
           )}
@@ -79,7 +79,7 @@ export const GuideTutorialOverlay: React.FC<TutorialOverlayProps> = (props) => {
               {s.pills.map((p: string, i: number) => (
                 <span
                   key={i}
-                  className="inline-block px-2.5 py-1 rounded-full bg-[#f4f7fb] border border-[#d0e4f7] text-[#6b8097] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap"
+                  className="inline-block px-2.5 py-1 rounded-full bg-muted border border-border text-muted-foreground text-[10px] sm:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap"
                 >
                   {p}
                 </span>
@@ -89,7 +89,7 @@ export const GuideTutorialOverlay: React.FC<TutorialOverlayProps> = (props) => {
         </div>
       </div>
       {s.note && (
-        <div className="bg-[#fef8e8] border border-[#f0d98a] rounded-[10px] px-3 py-2 sm:px-[14px] sm:py-[11px] text-[12px] sm:text-[13px] text-[#8a6200] leading-relaxed mb-5 sm:mb-[24px]">
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] px-3 py-2 sm:px-[14px] sm:py-[11px] text-[12px] sm:text-[13px] text-amber-800 dark:text-amber-200 leading-relaxed mb-5 sm:mb-[24px]">
           {s.note}
         </div>
       )}
@@ -155,19 +155,19 @@ const TutorialShell: React.FC<TutorialOverlayProps & { children: React.ReactNode
   const isLast = index === total - 1;
 
   return (
-    <div className="fixed inset-0 z-500 flex flex-col overflow-hidden animate-in slide-in-from-bottom-[18px] duration-[0.28s] ease-in-out font-sans bg-white">
+    <div className="fixed inset-0 z-500 flex flex-col overflow-hidden animate-in slide-in-from-bottom-[18px] duration-[0.28s] ease-in-out font-sans bg-background">
       {/* ── Progress bar header ── */}
-      <div className="flex items-center px-5 sm:px-8 py-4 sm:py-5 border-b border-[#d0e4f7] gap-4 shrink-0 bg-white">
-          <button onClick={onClose} className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f4f7fb] transition-colors">
-            <X size={16} strokeWidth={2} className="text-[#3a4f63]" />
+      <div className="flex items-center px-5 sm:px-8 py-4 sm:py-5 border-b border-border gap-4 shrink-0 bg-background">
+          <button onClick={onClose} className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
+            <X size={16} strokeWidth={2} className="text-foreground/80" />
           </button>
-          <div className="flex-1 h-[6px] bg-[#d0e4f7] rounded-full overflow-hidden">
+          <div className="flex-1 h-[6px] bg-border rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-400 ease-in-out rounded-full"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="text-[13px] font-semibold text-[#6b8097] whitespace-nowrap shrink-0">
+          <div className="text-[13px] font-semibold text-muted-foreground whitespace-nowrap shrink-0">
             {index + 1} / {total}
           </div>
         </div>
@@ -179,7 +179,7 @@ const TutorialShell: React.FC<TutorialOverlayProps & { children: React.ReactNode
             {!isFirst && (
               <button
                 onClick={() => setIndex(index - 1)}
-                className="shrink-0 px-6 py-3.5 bg-transparent text-[#3a4f63] border-[1.5px] border-[#d0e4f7] rounded-[10px] font-sans text-[14px] font-medium cursor-pointer transition-all hover:border-[#3a4f63] hover:text-[#1c2b3a]"
+                className="shrink-0 px-6 py-3.5 bg-transparent text-foreground/80 border-[1.5px] border-border rounded-[10px] font-sans text-[14px] font-medium cursor-pointer transition-all hover:border-foreground/50 hover:text-foreground"
               >
                 ← Back
               </button>
@@ -190,14 +190,14 @@ const TutorialShell: React.FC<TutorialOverlayProps & { children: React.ReactNode
                   setIndex(0);
                   onClose();
                 }}
-                className="flex-1 py-3.5 bg-[#15744f] text-white border-none rounded-[10px] font-sans text-[14px] font-semibold cursor-pointer transition-all hover:bg-[#0e5c3c] hover:-translate-y-px text-center"
+                className="flex-1 py-3.5 bg-emerald-700 text-white border-none rounded-[10px] font-sans text-[14px] font-semibold cursor-pointer transition-all hover:bg-emerald-800 hover:-translate-y-px text-center"
               >
                 Done, return to step
               </button>
             ) : (
               <button
                 onClick={() => setIndex(index + 1)}
-                className="flex-1 py-3.5 bg-primary text-white border-none rounded-[10px] font-sans text-[14px] font-semibold cursor-pointer transition-all hover:bg-primary/80 hover:-translate-y-px active:translate-y-0 text-center"
+                className="flex-1 py-3.5 bg-primary text-primary-foreground border-none rounded-[10px] font-sans text-[14px] font-semibold cursor-pointer transition-all hover:bg-primary/90 hover:-translate-y-px active:translate-y-0 text-center"
               >
                 Next →
               </button>
@@ -216,23 +216,23 @@ export const MedicalTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
       <div className="text-[11px] font-semibold tracking-widest uppercase text-primary mb-3.5">
         Medical Exam Guide · {s.label}
       </div>
-      <h2 className="text-[clamp(20px,3.2vw,26px)] text-[#0c1b33] leading-tight mb-2">
+      <h2 className="text-[clamp(20px,3.2vw,26px)] text-foreground leading-tight mb-2">
         {s.heading}
       </h2>
-      <p className="text-[14px] text-[#3a4f63] leading-relaxed mb-[18px]">{s.instruction}</p>
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[10px] overflow-hidden mb-[18px] shadow-[0_2px_12px_rgba(12,27,51,0.06)]">
-        <div className="bg-[#eef3fa] border-b border-[#d0e4f7] p-[10px_14px] flex items-center gap-1.5">
-          <div className="w-[9px] h-[9px] rounded-full bg-[#f87171]" />
-          <div className="w-[9px] h-[9px] rounded-full bg-[#fbbf24]" />
-          <div className="w-[9px] h-[9px] rounded-full bg-[#34d399]" />
-          <div className="text-[10px] font-semibold tracking-[0.07em] uppercase text-[#6b8097] ml-auto">
+      <p className="text-[14px] text-foreground/80 leading-relaxed mb-[18px]">{s.instruction}</p>
+      <div className="bg-card border-[1.5px] border-border rounded-[10px] overflow-hidden mb-[18px] shadow-[0_2px_12px_rgba(12,27,51,0.06)]">
+        <div className="bg-muted/60 border-b border-border p-[10px_14px] flex items-center gap-1.5">
+          <div className="w-[9px] h-[9px] rounded-full bg-red-400" />
+          <div className="w-[9px] h-[9px] rounded-full bg-amber-400" />
+          <div className="w-[9px] h-[9px] rounded-full bg-emerald-400" />
+          <div className="text-[10px] font-semibold tracking-[0.07em] uppercase text-muted-foreground ml-auto">
             {s.vlabel}
           </div>
         </div>
         <SafeHtml className="p-[18px] leading-relaxed" html={s.visual || ""} />
       </div>
       {s.note && (
-        <div className="bg-[#fef8e8] border border-[#f0d98a] rounded-[10px] p-[11px_14px] text-[13px] text-[#8a6200] leading-relaxed mb-[24px]">
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-[11px_14px] text-[13px] text-amber-800 dark:text-amber-200 leading-relaxed mb-[24px]">
           {s.note}
         </div>
       )}
@@ -247,12 +247,12 @@ export const InterviewDayTutOverlay: React.FC<TutorialOverlayProps> = (props) =>
       <div className="text-[11px] font-semibold tracking-widest uppercase text-primary mb-3.5">
         Interview Day Guide · {s.label}
       </div>
-      <h2 className="text-[clamp(20px,3.2vw,26px)] text-[#0c1b33] leading-tight mb-2">
+      <h2 className="text-[clamp(20px,3.2vw,26px)] text-foreground leading-tight mb-2">
         {s.heading}
       </h2>
-      <p className="text-[14px] text-[#3a4f63] leading-relaxed mb-[18px]">{s.instruction}</p>
+      <p className="text-[14px] text-foreground/80 leading-relaxed mb-[18px]">{s.instruction}</p>
       {s.media?.type === "img" && s.media.src ? (
-        <div className="mb-[18px] w-full relative rounded-[10px] overflow-hidden border border-[#d0e4f7]" style={{ aspectRatio: "4/3" }}>
+        <div className="mb-[18px] w-full relative rounded-[10px] overflow-hidden border border-border" style={{ aspectRatio: "4/3" }}>
           <ZoomableGuideImage
             src={s.media.src}
             alt={s.heading || "Interview day guide image"}
@@ -265,34 +265,13 @@ export const InterviewDayTutOverlay: React.FC<TutorialOverlayProps> = (props) =>
         <SafeHtml className="mb-[18px] leading-relaxed" html={s.visual || ""} />
       )}
       {s.note && (
-        <div className="bg-[#fef8e8] border border-[#f0d98a] rounded-[10px] p-[11px_14px] text-[13px] text-[#8a6200] leading-relaxed mb-[24px]">
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-[11px_14px] text-[13px] text-amber-800 dark:text-amber-200 leading-relaxed mb-[24px]">
           {s.note}
         </div>
       )}
     </TutorialShell>
   );
 };
-
-/*
-export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
-  const s = props.tutorial[props.index];
-  return (
-    <TutorialShell {...props} title="Courier Registration Guide">
-      <div className="text-[11px] font-semibold tracking-widest uppercase text-primary mb-3.5">Courier Registration Guide · {s.label}</div>
-      <h2 className="text-[clamp(20px,3.2vw,26px)] text-[#0c1b33] leading-tight mb-2">{s.heading}</h2>
-      <p className="text-[14px] text-[#3a4f63] leading-relaxed mb-[18px]">{s.instruction}</p>
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[10px] overflow-hidden mb-[18px] shadow-[0_2px_12px_rgba(12,27,51,0.06)]">
-        <div className="bg-[#eef3fa] border-b border-[#d0e4f7] p-[10px_14px] flex items-center gap-1.5">
-          <div className="w-[9px] h-[9px] rounded-full bg-[#f87171]" /><div className="w-[9px] h-[9px] rounded-full bg-[#fbbf24]" /><div className="w-[9px] h-[9px] rounded-full bg-[#34d399]" />
-          <div className="text-[10px] font-semibold tracking-[0.07em] uppercase text-[#6b8097] ml-auto">{s.vlabel}</div>
-        </div>
-        <div className="p-[18px] leading-relaxed courier-mock-visual" dangerouslySetInnerHTML={{ __html: s.visual || "" }} />
-      </div>
-      {s.note && <div className="bg-[#fef8e8] border border-[#f0d98a] rounded-[10px] p-[11px_14px] text-[13px] text-[#8a6200] leading-relaxed mb-[24px]">{s.note}</div>}
-    </TutorialShell>
-  );
-};
-*/
 
 export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
   const { t } = useLanguage();
@@ -567,10 +546,10 @@ export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
         <div className="text-[11px] font-semibold tracking-widest uppercase text-primary mb-3.5">
           Step 3.6 · {currentStage.title}
         </div>
-        <h2 className="text-[clamp(22px,3.5vw,28px)] font-black text-[#0c1b33] mb-2 leading-tight">
+        <h2 className="text-[clamp(22px,3.5vw,28px)] font-black text-foreground mb-2 leading-tight">
           {currentStage.label}
         </h2>
-        <p className="text-[14px] text-[#3a4f63] leading-relaxed mb-8 max-w-[600px]">
+        <p className="text-[14px] text-foreground/80 leading-relaxed mb-8 max-w-[600px]">
           {currentStage.desc}
         </p>
 
@@ -579,9 +558,9 @@ export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
           {currentStage.steps.map((step, idx) => (
             <div
               key={step.id}
-              className="bg-[#f4f7fb] border border-[#d0e4f7] rounded-[16px] p-[20px_22px] transition-all"
+              className="bg-muted/40 border border-border rounded-[16px] p-[20px_22px] transition-all"
             >
-              <div className="text-[12px] font-semibold text-[#6b8097] uppercase tracking-[0.05em] mb-[10px] flex items-center justify-end">
+              <div className="text-[12px] font-semibold text-muted-foreground uppercase tracking-[0.05em] mb-[10px] flex items-center justify-end">
                 {/* <span>WHAT THIS IS — {idx + 1}</span> */}
                 {step.link && (
                   <a
@@ -595,19 +574,19 @@ export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
                 )}
               </div>
               <div className="space-y-3">
-                <div className="text-[15px] font-bold text-[#0c1b33]">{step.title}</div>
-                <div className="text-sm text-[#3a4f63] leading-[1.7]">{step.desc}</div>
+                <div className="text-[15px] font-bold text-foreground">{step.title}</div>
+                <div className="text-sm text-foreground/80 leading-[1.7]">{step.desc}</div>
                 {step.bullets && (
                   <ul className="mt-3 space-y-2.5">
                     {step.bullets.map((b, i) => (
                       <li
                         key={i}
-                        className="flex gap-2.5 text-[13px] text-[#4a5f73] leading-relaxed"
+                        className="flex gap-2.5 text-[13px] text-muted-foreground leading-relaxed"
                       >
                         <span className="text-primary/60 font-bold shrink-0">•</span>
                         <div>
                           {b.label && (
-                            <span className="font-bold text-[#0c1b33] mr-1">{b.label}</span>
+                            <span className="font-bold text-foreground mr-1">{b.label}</span>
                           )}
                           <span>{b.value}</span>
                         </div>
@@ -616,7 +595,7 @@ export const CourierTutOverlay: React.FC<TutorialOverlayProps> = (props) => {
                   </ul>
                 )}
                 {step.note && (
-                  <div className="mt-4 bg-[#fef8e8] border border-[#f0d98a] rounded-[10px] p-[11px_14px] text-[13px] text-[#8a6200] leading-relaxed">
+                  <div className="mt-4 bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-[11px_14px] text-[13px] text-amber-800 dark:text-amber-200 leading-relaxed">
                     {step.note}
                   </div>
                 )}

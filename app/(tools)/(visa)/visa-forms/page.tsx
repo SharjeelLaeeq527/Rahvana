@@ -803,7 +803,7 @@ export default function VisaFormSelector({
             e.stopPropagation();
             setIsCfrModalOpen(true);
           }}
-          className="mx-0.5 inline-flex cursor-pointer items-center gap-0.5 font-bold text-blue-600 underline transition-colors hover:text-blue-800"
+          className="mx-0.5 inline-flex cursor-pointer items-center gap-0.5 font-bold text-info underline transition-colors hover:text-info/80"
           title="Click to view explanation of 31 C.F.R. Part 208"
         >
           31 C.F.R. Part 208
@@ -1029,7 +1029,7 @@ export default function VisaFormSelector({
         <div className="mb-8 md:mb-10">
           <div className="mb-6 flex flex-row gap-4">
             <div className="relative flex-1">
-              <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">
+              <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-faint">
                 <Search className="h-4 w-4" />
               </div>
               <input
@@ -1037,7 +1037,7 @@ export default function VisaFormSelector({
                 suppressHydrationWarning
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="focus:border-primary focus:ring-primary/10 w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-sm shadow-sm transition-all outline-none focus:ring-2 sm:py-4"
+                className="focus:border-primary focus:ring-primary/10 w-full rounded-xl border border-line py-3 pr-4 pl-10 text-sm shadow-sm transition-all outline-none focus:ring-2 sm:py-4"
                 placeholder="Search forms..."
               />
             </div>
@@ -1045,7 +1045,7 @@ export default function VisaFormSelector({
               <button
                 ref={filterButtonRef}
                 onClick={() => setIsFilterPopoverOpen(!isFilterPopoverOpen)}
-                className="hover:border-primary hover:text-primary flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm transition-all sm:px-6 sm:py-4"
+                className="hover:border-primary hover:text-primary flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-raised px-4 py-3 text-sm font-semibold text-default shadow-sm transition-all sm:px-6 sm:py-4"
               >
                 <Filter className="h-4 w-4" />
 
@@ -1055,7 +1055,7 @@ export default function VisaFormSelector({
                 {(activeFilters.agency.length > 0 ||
                   activeFilters.category.length > 0 ||
                   currentJourney) && (
-                  <span className="bg-primary ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span className="bg-primary ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
                     {activeFilters.agency.length +
                       activeFilters.category.length +
                       (currentJourney ? 1 : 0)}
@@ -1075,14 +1075,14 @@ export default function VisaFormSelector({
                 >
                   <div
                     ref={filterPopoverRef}
-                    className="flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl sm:max-h-[500px] sm:w-80 sm:shadow-xl"
+                    className="flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-xl border border-line bg-surface-raised shadow-2xl sm:max-h-[500px] sm:w-80 sm:shadow-xl"
                   >
                     {/* Header */}
-                    <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white p-4">
-                      <h3 className="font-semibold text-gray-900">Filter Forms</h3>
+                    <div className="flex shrink-0 items-center justify-between border-b border-line bg-surface-raised p-4">
+                      <h3 className="font-semibold text-strong">Filter Forms</h3>
                       <button
                         onClick={() => setIsFilterPopoverOpen(false)}
-                        className="text-gray-600 transition-colors hover:text-gray-900"
+                        className="text-subtle transition-colors hover:text-strong"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -1092,7 +1092,7 @@ export default function VisaFormSelector({
                     <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
                       {/* Journey Filter */}
                       <div>
-                        <label className="mb-2 block text-xs font-semibold tracking-wide text-gray-900 uppercase">
+                        <label className="mb-2 block text-xs font-semibold tracking-wide text-strong uppercase">
                           Visa Journey
                         </label>
                         <div className="flex flex-col gap-2">
@@ -1119,8 +1119,8 @@ export default function VisaFormSelector({
                               }}
                               className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-all duration-200 ${
                                 currentJourney === journey.id
-                                  ? "border-primary bg-primary text-white"
-                                  : "hover:border-primary hover:text-primary border-gray-200 bg-white text-gray-600"
+                                  ? "border-primary bg-primary text-primary-foreground"
+                                  : "hover:border-primary hover:text-primary border-line bg-surface-raised text-subtle"
                               }`}
                             >
                               {journey.label}
@@ -1130,8 +1130,8 @@ export default function VisaFormSelector({
                       </div>
 
                       {/* Agency Filter */}
-                      <div className="border-t border-gray-100 pt-4">
-                        <label className="mb-2 block text-xs font-semibold tracking-wide text-gray-900 uppercase">
+                      <div className="border-t border-line pt-4">
+                        <label className="mb-2 block text-xs font-semibold tracking-wide text-strong uppercase">
                           Agency
                         </label>
                         <div className="flex flex-col gap-2">
@@ -1141,8 +1141,8 @@ export default function VisaFormSelector({
                               onClick={() => toggleFilter("agency", agency)}
                               className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-all duration-200 ${
                                 activeFilters.agency.includes(agency)
-                                  ? "border-primary bg-primary text-white"
-                                  : "hover:border-primary hover:text-primary border-gray-200 bg-white text-gray-600"
+                                  ? "border-primary bg-primary text-primary-foreground"
+                                  : "hover:border-primary hover:text-primary border-line bg-surface-raised text-subtle"
                               }`}
                             >
                               {agency}
@@ -1152,8 +1152,8 @@ export default function VisaFormSelector({
                       </div>
 
                       {/* Category Filter */}
-                      <div className="border-t border-gray-100 pt-4">
-                        <label className="mb-2 block text-xs font-semibold tracking-wide text-gray-900 uppercase">
+                      <div className="border-t border-line pt-4">
+                        <label className="mb-2 block text-xs font-semibold tracking-wide text-strong uppercase">
                           Category
                         </label>
                         <div className="flex flex-col gap-2">
@@ -1163,8 +1163,8 @@ export default function VisaFormSelector({
                               onClick={() => toggleFilter("category", category)}
                               className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition-all duration-200 ${
                                 activeFilters.category.includes(category)
-                                  ? "border-primary bg-primary text-white"
-                                  : "hover:border-primary hover:text-primary border-gray-200 bg-white text-gray-600"
+                                  ? "border-primary bg-primary text-primary-foreground"
+                                  : "hover:border-primary hover:text-primary border-line bg-surface-raised text-subtle"
                               }`}
                             >
                               {category}
@@ -1175,7 +1175,7 @@ export default function VisaFormSelector({
                     </div>
 
                     {/* Footer */}
-                    <div className="shrink-0 space-y-3 border-t border-gray-100 bg-gray-50 px-4 py-3">
+                    <div className="shrink-0 space-y-3 border-t border-line bg-surface-sunken px-4 py-3">
                       <div className="flex gap-2">
                         {(activeFilters.agency.length > 0 ||
                           activeFilters.category.length > 0 ||
@@ -1185,22 +1185,22 @@ export default function VisaFormSelector({
                               clearFilters();
                               setCurrentJourney("");
                             }}
-                            className="bg-primary flex-1 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0a5a5d]"
+                            className="bg-primary flex-1 rounded-lg px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-hover"
                           >
                             Reset
                           </button>
                         )}
                         <button
                           onClick={() => setIsFilterPopoverOpen(false)}
-                          className="flex-1 rounded-lg bg-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-300"
+                          className="flex-1 rounded-lg bg-line px-3 py-2 text-sm font-medium text-default transition-colors hover:bg-line-strong"
                         >
                           Done
                         </button>
                       </div>
-                      <div className="text-center text-xs text-gray-600">
+                      <div className="text-center text-xs text-subtle">
                         Showing{" "}
-                        <span className="font-semibold text-gray-900">{filteredForms.length}</span>{" "}
-                        of <span className="font-semibold text-gray-900">{VISA_FORMS.length}</span>
+                        <span className="font-semibold text-strong">{filteredForms.length}</span>{" "}
+                        of <span className="font-semibold text-strong">{VISA_FORMS.length}</span>
                       </div>
                     </div>
                   </div>
@@ -1214,8 +1214,8 @@ export default function VisaFormSelector({
               suppressHydrationWarning
               className={`flex-1 rounded-lg border-2 px-4 py-2.5 text-sm font-semibold transition-all sm:px-6 sm:py-3 ${
                 currentView === "journey"
-                  ? "border-primary bg-primary text-white"
-                  : "hover:border-primary hover:text-primary border-gray-200 bg-white text-gray-500"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "hover:border-primary hover:text-primary border-line bg-surface-raised text-subtle"
               }`}
             >
               Journey View
@@ -1225,8 +1225,8 @@ export default function VisaFormSelector({
               suppressHydrationWarning
               className={`flex-1 rounded-lg border-2 px-4 py-2.5 text-sm font-semibold transition-all sm:px-6 sm:py-3 ${
                 currentView === "all"
-                  ? "border-primary bg-primary text-white"
-                  : "hover:border-primary hover:text-primary border-gray-200 bg-white text-gray-500"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "hover:border-primary hover:text-primary border-line bg-surface-raised text-subtle"
               }`}
             >
               All Forms
@@ -1242,7 +1242,7 @@ export default function VisaFormSelector({
               <div className="min-w-[600px] px-4 md:min-w-175">
                 <div className="relative flex justify-between pt-4">
                   {/* Connection Line */}
-                  <div className="absolute top-[26px] right-0 left-0 h-1 w-full rounded-full bg-gray-200" />
+                  <div className="absolute top-[26px] right-0 left-0 h-1 w-full rounded-full bg-line" />
 
                   {[
                     {
@@ -1291,20 +1291,20 @@ export default function VisaFormSelector({
                           className={`z-10 mb-3 h-6 w-6 rounded-full border-4 transition-all duration-300 ${
                             isActive
                               ? "border-primary bg-primary scale-125"
-                              : "group-hover:border-primary border-gray-200 bg-white"
+                              : "group-hover:border-primary border-line bg-surface-raised"
                           }`}
                         />
 
                         <div className="flex flex-col items-center text-center">
                           <div
                             className={`mb-0.5 text-sm font-bold ${
-                              isActive ? "text-gray-900" : "text-gray-500 group-hover:text-gray-700"
+                              isActive ? "text-strong" : "text-subtle group-hover:text-default"
                             }`}
                           >
                             {stage.label}
                           </div>
-                          <div className="mb-2 text-xs text-gray-400">{stage.desc}</div>
-                          <div className="rounded-md bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+                          <div className="mb-2 text-xs text-faint">{stage.desc}</div>
+                          <div className="rounded-md bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-text">
                             {count} forms
                           </div>
                         </div>
@@ -1324,7 +1324,7 @@ export default function VisaFormSelector({
               return (
                 <div
                   key={form.code}
-                  className="group relative flex h-auto min-h-[370px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/5 lg:h-[340px] lg:min-h-0"
+                  className="group relative flex h-auto min-h-[370px] flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/5 lg:h-[340px] lg:min-h-0"
                 >
                   {/* Top Accent Line */}
                   <div className="from-primary absolute top-0 right-10 left-0 h-1 origin-left scale-x-0 transform bg-linear-to-r to-teal-400 transition-transform duration-500 group-hover:scale-x-100" />
@@ -1339,10 +1339,10 @@ export default function VisaFormSelector({
                     {/* Header */}
                     <div className="mr-8 mb-5 flex items-start justify-between">
                       <div>
-                        <h2 className="group-hover:text-primary text-3xl font-extrabold tracking-tight text-gray-900 transition-colors">
+                        <h2 className="group-hover:text-primary text-3xl font-extrabold tracking-tight text-strong transition-colors">
                           {form.code}
                         </h2>
-                        <span className="mt-1 inline-block rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-gray-600 uppercase">
+                        <span className="mt-1 inline-block rounded-md bg-surface-sunken px-2 py-0.5 text-[10px] font-bold tracking-wider text-subtle uppercase">
                           {form.agency}
                         </span>
                       </div>
@@ -1351,8 +1351,8 @@ export default function VisaFormSelector({
                       <div
                         className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase ${
                           form.type === "online"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-teal-50 text-teal-700"
+                            ? "bg-info-soft text-info"
+                            : "bg-brand-soft text-brand-text"
                         }`}
                       >
                         {form.type === "online" ? "Online" : "PDF"}
@@ -1362,41 +1362,41 @@ export default function VisaFormSelector({
                     {/* Content */}
                     <div className="min-h-0 flex-1">
                       <h3
-                        className="group-hover:text-primary mb-3 line-clamp-2 text-lg leading-snug font-bold text-gray-800 transition-colors lg:line-clamp-1 lg:truncate"
+                        className="group-hover:text-primary mb-3 line-clamp-2 text-lg leading-snug font-bold text-strong transition-colors lg:line-clamp-1 lg:truncate"
                         title={form.name}
                       >
                         {form.name}
                       </h3>
                       <p
-                        className="text-sm leading-relaxed text-gray-500 lg:line-clamp-2"
+                        className="text-sm leading-relaxed text-subtle lg:line-clamp-2"
                         title={form.description}
                       >
                         {form.description}
                       </p>
                       {form.expiryDate && (
-                        <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-amber-200/50 bg-amber-50/70 px-2.5 py-1 text-xs font-medium text-amber-600">
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500"></span>
+                        <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-warning/20 bg-warning-soft/70 px-2.5 py-1 text-xs font-medium text-warning">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning"></span>
                           Valid till {form.expiryDate}
                         </div>
                       )}
                     </div>
 
                     {/* Footer (Static) */}
-                    <div className="mt-4 hidden items-center justify-between border-t border-gray-50 pt-4 text-xs font-medium text-gray-400 transition-opacity delay-100 duration-200 group-hover:opacity-0 lg:flex">
+                    <div className="mt-4 hidden items-center justify-between border-t border-line pt-4 text-xs font-medium text-faint transition-opacity delay-100 duration-200 group-hover:opacity-0 lg:flex">
                       <span className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-gray-300"></span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-line-strong"></span>
                         {form.stage}
                       </span>
                       {form.category && form.category[0] && <span>{form.category[0]}</span>}
                     </div>
 
                     {/* Hover Overlay Actions */}
-                    <div className="relative z-10 mx-[-1.75rem] mt-auto mb-[-1.75rem] flex translate-y-0 flex-col gap-3 border-t border-gray-100 bg-white/95 p-4 transition-transform duration-300 ease-out lg:absolute lg:inset-x-0 lg:bottom-0 lg:mx-0 lg:mb-0 lg:translate-y-full lg:p-6 lg:backdrop-blur-[2px] lg:group-hover:translate-y-0">
+                    <div className="relative z-10 mx-[-1.75rem] mt-auto mb-[-1.75rem] flex translate-y-0 flex-col gap-3 border-t border-line bg-surface-raised/95 p-4 transition-transform duration-300 ease-out lg:absolute lg:inset-x-0 lg:bottom-0 lg:mx-0 lg:mb-0 lg:translate-y-full lg:p-6 lg:backdrop-blur-[2px] lg:group-hover:translate-y-0">
                       <div className="flex gap-3">
                         <button
                           onClick={() => setSelectedForm(form)}
                           suppressHydrationWarning
-                          className="bg-primary flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0a5a5d] hover:shadow-lg active:scale-95"
+                          className="bg-primary flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-brand-hover hover:shadow-lg active:scale-95"
                         >
                           View Sample
                         </button>
@@ -1405,8 +1405,8 @@ export default function VisaFormSelector({
                           suppressHydrationWarning
                           className={`flex flex-1 items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold shadow-sm transition-all active:scale-95 ${
                             isFormLocked(form.code)
-                              ? "border-amber-200 bg-white text-amber-700 hover:border-amber-400 hover:text-amber-800"
-                              : "hover:border-primary hover:text-primary border-gray-100 bg-white text-gray-700 hover:shadow-md"
+                              ? "border-warning/30 bg-surface-raised text-warning hover:border-warning/60 hover:text-warning"
+                              : "hover:border-primary hover:text-primary border-line bg-surface-raised text-default hover:shadow-md"
                           }`}
                         >
                           {isFormLocked(form.code) ? (
@@ -1430,10 +1430,10 @@ export default function VisaFormSelector({
           ) : (
             <div className="col-span-full py-16 text-center">
               <div className="mb-4 flex justify-center">
-                <FileText className="h-12 w-12 text-gray-300" />
+                <FileText className="h-12 w-12 text-faint" />
               </div>
-              <h3 className="mb-1 text-lg font-semibold text-gray-900">No forms found</h3>
-              <p className="text-gray-500">Try adjusting your filters to see more results</p>
+              <h3 className="mb-1 text-lg font-semibold text-strong">No forms found</h3>
+              <p className="text-subtle">Try adjusting your filters to see more results</p>
               <button
                 onClick={clearFilters}
                 className="text-primary mt-4 font-medium hover:underline"
@@ -1448,27 +1448,27 @@ export default function VisaFormSelector({
         <div className="grid gap-6 md:grid-cols-1">
           {/* Process Guide */}
           {/* Process Guide */}
-          {/* <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          {/* <div className="bg-surface-raised rounded-xl shadow-sm border border-line overflow-hidden">
                 <button
                   onClick={() => setIsGuideOpen(!isGuideOpen)}
                   className="w-full flex items-center justify-between p-6 text-left"
                 >
-                  <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                    <CheckCircle className="w-6 h-6 text-green-600" />
+                  <h3 className="text-xl font-bold text-strong flex items-center gap-2">
+                    <CheckCircle className="w-6 h-6 text-success" />
                     Need Help Choosing?
                   </h3>
                   <ChevronDown
-                    className={`w-5 h-5 text-gray-400 transition-transform ${
+                    className={`w-5 h-5 text-faint transition-transform ${
                       isGuideOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
                 {isGuideOpen && (
                   <div className="px-6 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
-                    <p className="font-semibold text-gray-900">
+                    <p className="font-semibold text-strong">
                       For Spouse Immigration:
                     </p>
-                    <ol className="space-y-2 text-gray-700">
+                    <ol className="space-y-2 text-default">
                       <li className="flex items-start gap-2">
                         <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary/90 text-sm font-semibold shrink-0">
                           1
@@ -1515,11 +1515,11 @@ export default function VisaFormSelector({
                   onClick={() => setIsFeaturesOpen(!isFeaturesOpen)}
                   className="w-full flex items-center justify-between p-6 text-left"
                 >
-                  <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-strong flex items-center gap-2">
                     Features
                   </h3>
                   <ChevronDown
-                    className={`w-5 h-5 text-gray-500 transition-transform ${
+                    className={`w-5 h-5 text-subtle transition-transform ${
                       isFeaturesOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -1529,31 +1529,31 @@ export default function VisaFormSelector({
                     <ul className="space-y-3">
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-primary/90 shrink-0 mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-default">
                           Automatic progress saving
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-primary/90 shrink-0 mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-default">
                           Helpful tips for every question
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-primary/90 shrink-0 mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-default">
                           Examples for guidance
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-primary/90 shrink-0 mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-default">
                           Edit anytime before final PDF
                         </span>
                       </li>
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-primary/90 shrink-0 mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-default">
                           Download filled official form
                         </span>
                       </li>
@@ -1568,18 +1568,18 @@ export default function VisaFormSelector({
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-2.5 sm:p-6 md:p-8">
           {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+            className="absolute inset-0 bg-overlay backdrop-blur-sm transition-opacity"
             onClick={() => setSelectedForm(null)}
           />
 
           {/* Modal */}
-          <div className="animate-in fade-in zoom-in-95 relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl duration-200 sm:max-h-[90vh]">
+          <div className="animate-in fade-in zoom-in-95 relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-surface-raised shadow-2xl duration-200 sm:max-h-[90vh]">
             {/* Header */}
-            <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-gray-200 bg-white/95 px-4 py-3.5 backdrop-blur-md sm:px-8 sm:py-6">
-              <h2 className="text-lg font-bold text-gray-900 sm:text-2xl">Form Details</h2>
+            <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-line bg-surface-raised/95 px-4 py-3.5 backdrop-blur-md sm:px-8 sm:py-6">
+              <h2 className="text-lg font-bold text-strong sm:text-2xl">Form Details</h2>
               <button
                 onClick={() => setSelectedForm(null)}
-                className="cursor-pointer rounded-full p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                className="cursor-pointer rounded-full p-1.5 text-subtle transition-colors hover:bg-surface-sunken hover:text-strong"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -1592,7 +1592,7 @@ export default function VisaFormSelector({
                 {/* Basic Info */}
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
                   <div>
-                    <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                    <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                       Form Code
                     </div>
                     <div className="text-primary font-mono text-2xl font-bold sm:text-3xl">
@@ -1600,38 +1600,38 @@ export default function VisaFormSelector({
                     </div>
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                    <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                       Agency
                     </div>
-                    <div className="text-lg font-medium text-gray-900 sm:text-xl">
+                    <div className="text-lg font-medium text-strong sm:text-xl">
                       {selectedForm.agency}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                  <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                     Full Title
                   </div>
-                  <div className="text-lg leading-relaxed text-gray-900 sm:text-xl">
+                  <div className="text-lg leading-relaxed text-strong sm:text-xl">
                     {selectedForm.name}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
                   <div>
-                    <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                    <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                       Journey Stage
                     </div>
-                    <div className="text-base text-gray-900 sm:text-lg">{selectedForm.stage}</div>
+                    <div className="text-base text-strong sm:text-lg">{selectedForm.stage}</div>
                   </div>
                   {selectedForm.expiryDate && (
                     <div>
-                      <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                      <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                         Validation Status
                       </div>
-                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200/50 bg-amber-50/70 px-3 py-1.5 text-sm font-semibold text-amber-600">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
+                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-warning/20 bg-warning-soft/70 px-3 py-1.5 text-sm font-semibold text-warning">
+                        <span className="h-2 w-2 animate-pulse rounded-full bg-warning"></span>
                         Valid till {selectedForm.expiryDate}
                       </div>
                     </div>
@@ -1640,14 +1640,14 @@ export default function VisaFormSelector({
 
                 {/* Categories & Keywords */}
                 <div>
-                  <div className="mb-2 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-3 sm:text-sm">
+                  <div className="mb-2 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-3 sm:text-sm">
                     Categories
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {selectedForm.category?.map((cat) => (
                       <span
                         key={cat}
-                        className="rounded-md bg-[#e8f6f6] px-3 py-1 text-sm font-medium text-[#0a5a5d]"
+                        className="rounded-md bg-brand-soft px-3 py-1 text-sm font-medium text-brand-text"
                       >
                         {cat}
                       </span>
@@ -1656,14 +1656,14 @@ export default function VisaFormSelector({
                 </div>
 
                 <div>
-                  <div className="mb-2 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-3 sm:text-sm">
+                  <div className="mb-2 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-3 sm:text-sm">
                     Keywords
                   </div>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {selectedForm.keywords?.map((kw) => (
                       <span
                         key={kw}
-                        className="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-600 sm:px-3 sm:text-sm"
+                        className="rounded-md bg-surface-sunken px-2 py-1 text-xs text-subtle sm:px-3 sm:text-sm"
                       >
                         {kw}
                       </span>
@@ -1672,13 +1672,13 @@ export default function VisaFormSelector({
                 </div>
 
                 <div>
-                  <div className="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase sm:mb-2 sm:text-sm">
+                  <div className="mb-1 text-xs font-bold tracking-wider text-subtle uppercase sm:mb-2 sm:text-sm">
                     Description & Notes
                   </div>
-                  <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm leading-relaxed text-gray-700 sm:p-6 sm:text-base">
+                  <div className="rounded-xl border border-line bg-surface-sunken p-4 text-sm leading-relaxed text-default sm:p-6 sm:text-base">
                     {renderFormDescription(selectedForm.description)}
                     {selectedForm.notes && (
-                      <p className="mt-4 border-t border-gray-200 pt-4 text-gray-600 italic">
+                      <p className="mt-4 border-t border-line pt-4 text-subtle italic">
                         {selectedForm.notes}
                       </p>
                     )}
@@ -1686,16 +1686,16 @@ export default function VisaFormSelector({
 
                   {/* 31 C.F.R. Part 208 Special Callout for Form G-1651 */}
                   {selectedForm.code === "G-1651" && (
-                    <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-blue-200/70 bg-blue-50/70 p-3.5 sm:flex-row sm:items-center sm:p-4">
+                    <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-info/25 bg-info-soft/70 p-3.5 sm:flex-row sm:items-center sm:p-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-info/15 text-info">
                           <Scale className="h-4 w-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-blue-950">
+                          <div className="text-xs font-bold text-strong">
                             31 C.F.R. Part 208 Undue Hardship Regulation
                           </div>
-                          <div className="text-[11.5px] leading-normal text-blue-800">
+                          <div className="text-[11.5px] leading-normal text-info">
                             Learn what qualifies as an infrastructure or personal barrier under
                             Treasury rules
                           </div>
@@ -1714,7 +1714,7 @@ export default function VisaFormSelector({
                           href="https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/pdf/CFR-2025-title31-vol2-sec208-1.pdf"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-info/30 bg-surface-raised px-3 py-1.5 text-xs font-semibold text-info transition-all hover:bg-info-soft"
                         >
                           <span>GovInfo Citation</span>
                           <ExternalLink className="h-3 w-3" />
@@ -1726,19 +1726,19 @@ export default function VisaFormSelector({
 
                 {/* Hand-sign callout -> Snap & Sign tool */}
                 {selectedForm.requiresHandSign && (
-                  <div className="border-primary/20 flex items-start gap-4 rounded-xl border bg-[#e8f6f6] p-4 sm:p-6">
+                  <div className="border-primary/20 flex items-start gap-4 rounded-xl border bg-brand-soft p-4 sm:p-6">
                     <PenLine className="text-primary mt-1 h-6 w-6 shrink-0" />
                     <div>
-                      <h4 className="mb-1 text-base font-bold text-[#0a5a5d] sm:text-lg">
+                      <h4 className="mb-1 text-base font-bold text-brand-text sm:text-lg">
                         This form needs a handwritten signature
                       </h4>
-                      <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+                      <p className="text-sm leading-relaxed text-default sm:text-base">
                         Print the form, sign it by hand, then capture your signature with our Snap
                         and Sign tool to add a clean digital copy to your document.
                       </p>
                       <a
                         href="/signature-image-processing"
-                        className="bg-primary mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0a5a5d]"
+                        className="bg-primary mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-brand-hover"
                       >
                         <PenLine className="h-4 w-4 shrink-0" />
                         Open Snap and Sign
@@ -1749,11 +1749,11 @@ export default function VisaFormSelector({
 
                 {/* Sample form (blank official PDF) or Online callout */}
                 {selectedForm.type === "online" ? (
-                  <div className="flex items-start gap-4 rounded-xl border border-blue-100 bg-blue-50 p-6">
-                    <ExternalLink className="mt-1 h-6 w-6 shrink-0 text-blue-600" />
+                  <div className="flex items-start gap-4 rounded-xl border border-info/20 bg-info-soft p-6">
+                    <ExternalLink className="mt-1 h-6 w-6 shrink-0 text-info" />
                     <div>
-                      <h4 className="mb-2 text-lg font-bold text-blue-900">Online Form</h4>
-                      <p className="text-blue-800">
+                      <h4 className="mb-2 text-lg font-bold text-info">Online Form</h4>
+                      <p className="text-info">
                         This form must be completed online and cannot be downloaded as a PDF. Visit
                         the official government website to access and submit this form.
                       </p>
@@ -1761,10 +1761,10 @@ export default function VisaFormSelector({
                   </div>
                 ) : selectedForm.officialLink ? (
                   <div>
-                    <div className="mb-3 text-sm font-bold tracking-wider text-gray-500 uppercase">
+                    <div className="mb-3 text-sm font-bold tracking-wider text-subtle uppercase">
                       Sample Form (Preview)
                     </div>
-                    <div className="h-[800px] overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm">
+                    <div className="h-[800px] overflow-hidden rounded-xl border border-line bg-surface-sunken shadow-sm">
                       <iframe
                         src={selectedForm.officialLink}
                         className="h-full w-full"
@@ -1775,9 +1775,9 @@ export default function VisaFormSelector({
                 ) : null}
               </div>
               {/* Actions Footer */}
-              <div className="shrink-0 border-t border-gray-200 bg-gray-50 p-3.5 sm:p-6">
+              <div className="shrink-0 border-t border-line bg-surface-sunken p-3.5 sm:p-6">
                 <div className="mx-auto flex max-w-5xl flex-col gap-2.5 sm:flex-row sm:gap-3">
-                  <button className="bg-primary flex w-full flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0a5a5d] hover:shadow-md sm:py-3.5 lg:text-base">
+                  <button className="bg-primary flex w-full flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-brand-hover hover:shadow-md sm:py-3.5 lg:text-base">
                     <Plus className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                     <span className="truncate">Add to AutoFill Queue</span>
                   </button>
@@ -1785,7 +1785,7 @@ export default function VisaFormSelector({
                   {selectedForm.officialLink && selectedForm.type !== "online" && (
                     <button
                       onClick={() => window.open(selectedForm.officialLink, "_blank")}
-                      className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-3.5 lg:text-base"
+                      className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface-raised py-3 text-sm font-bold text-default shadow-sm transition-all hover:border-brand hover:bg-surface-sunken hover:text-brand-text sm:py-3.5 lg:text-base"
                     >
                       <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                       <span className="truncate">Download PDF</span>
@@ -1801,7 +1801,7 @@ export default function VisaFormSelector({
                       });
                       setTimeout(() => setToast(null), 3000);
                     }}
-                    className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:border-teal-600 hover:bg-gray-50 hover:text-teal-700 sm:py-3.5 lg:text-base"
+                    className="flex w-full flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface-raised py-3 text-sm font-bold text-default shadow-sm transition-all hover:border-brand hover:bg-surface-sunken hover:text-brand-text sm:py-3.5 lg:text-base"
                   >
                     <Copy className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                     <span className="truncate">Copy Form Code</span>
@@ -1819,7 +1819,7 @@ export default function VisaFormSelector({
         <div className="animate-in slide-in-from-bottom-5 fade-in fixed right-8 bottom-8 z-200 duration-300">
           <div
             className={`flex transform items-center gap-2 rounded-xl px-6 py-4 font-semibold text-white shadow-2xl transition-all ${
-              toast.type === "success" ? "bg-primary" : "bg-blue-600"
+              toast.type === "success" ? "bg-rahvana-primary" : "bg-blue-600"
             }`}
           >
             <CheckCircle className="h-5 w-5" />

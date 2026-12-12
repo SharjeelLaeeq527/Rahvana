@@ -18,12 +18,12 @@ interface TickerItem {
 }
 
 const DOT_COLORS: Record<DotColor, string> = {
-  blue: "#97C9E3",
-  green: "#85D4C3",
-  amber: "#E0C28D",
-  red: "#E69A9A",
-  purple: "#B1B1E6",
-  gray: "rgba(255, 255, 255, 0.2)",
+  blue: "var(--hcf-97c9e3)",
+  green: "var(--hcf-85d4c3)",
+  amber: "var(--hcf-e0c28d)",
+  red: "var(--hcf-e69a9a)",
+  purple: "var(--hcf-b1b1e6)",
+  gray: "color-mix(in srgb, var(--surface-raised) 20%, transparent)",
 };
 
 // ─── Item builder ─────────────────────────────────────────────────────────────
@@ -143,8 +143,8 @@ export default function VisaTicker({
       <div
         className={className}
         style={{
-          background: "linear-gradient(90deg, #1E3840 0%, #2C4A52 40%, #2C4A52 100%)",
-          border: "1px solid #3E6472",
+          background: "linear-gradient(90deg, var(--hcb-1e3840) 0%, var(--hcb-2c4a52) 40%, var(--hcb-2c4a52) 100%)",
+          border: "1px solid var(--hcl-3e6472)",
           borderRadius: 10,
           minHeight: 44,
           display: "flex",
@@ -162,8 +162,8 @@ export default function VisaTicker({
             alignItems: "center",
             gap: 9,
             flexShrink: 0,
-            background: "#1A323C",
-            borderRight: "1px solid #3E6472",
+            background: "var(--hcb-1a323c)",
+            borderRight: "1px solid var(--hcl-3e6472)",
           }}
         >
           <span
@@ -171,7 +171,7 @@ export default function VisaTicker({
               width: 7,
               height: 7,
               borderRadius: "50%",
-              background: "#ffffff",
+              background: "var(--surface-raised)",
               flexShrink: 0,
               animation: "ir1-blink 2.5s ease-in-out infinite",
             }}
@@ -207,7 +207,7 @@ export default function VisaTicker({
               top: 0,
               bottom: 0,
               width: 64,
-              background: "linear-gradient(to left, #2C4A52, transparent)",
+              background: "linear-gradient(to left, var(--hcb-2c4a52), transparent)",
               pointerEvents: "none",
               zIndex: 1,
             }}
@@ -242,7 +242,7 @@ export default function VisaTicker({
                           display: "inline-block",
                           width: 1,
                           height: 13,
-                          background: "#3E6472",
+                          background: "var(--hcb-3e6472)",
                           flexShrink: 0,
                           margin: "0 24px",
                         }}
@@ -297,7 +297,7 @@ function TickerItemEl({ item }: { item: TickerItem }) {
           fontSize: 10,
           fontWeight: 700,
           letterSpacing: "0.09em",
-          color: isAlert ? "#E69A9A" : "#A1C6D4",
+          color: isAlert ? "var(--hcf-e69a9a)" : "var(--hcf-a1c6d4)",
           textTransform: "uppercase",
           marginRight: 1,
           WebkitFontSmoothing: "antialiased",
@@ -312,7 +312,7 @@ function TickerItemEl({ item }: { item: TickerItem }) {
           fontSize: 12.5,
           fontWeight: isEstimate || isStatus || isAlert ? 600 : 500,
           letterSpacing: "0.01em",
-          color: isAction ? "#F0DEB8" : isStatus ? "#85D4C3" : isAlert ? "#FFBCBC" : "#ffffff",
+          color: isAction ? "#F0DEB8" : isStatus ? "var(--hcf-85d4c3)" : isAlert ? "#FFBCBC" : "#ffffff",
           lineHeight: 1.4,
           WebkitFontSmoothing: "antialiased",
         }}

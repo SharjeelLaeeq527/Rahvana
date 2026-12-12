@@ -39,51 +39,51 @@ function getStatusMeta(res: any, iconSize = 14) {
   if (!res)
     return {
       label: "Not started",
-      color: "text-[#6b8097]",
+      color: "text-[var(--hcf-6b8097)]",
       icon: <Circle size={iconSize} className="opacity-40" />,
       bg: "bg-white",
-      border: "border-[#d0e4f7]",
-      btnSolid: "bg-[#8284bf] text-white",
-      btnOutline: "bg-white text-[#6b8097] border border-[#d0e4f7]",
-      cardBg: "bg-[#f7f6f3]",
-      cardBorder: "border-[#e2e0db]",
-      iconBg: "bg-[#e2e0db]",
-      iconBorder: "border-[#e2e0db]",
-      iconText: "text-[#7a7a7a]",
-      badge: "bg-[#e2e0db] border-[#b0b0b0] text-[#7a7a7a]",
+      border: "border-[var(--hcl-d0e4f7)]",
+      btnSolid: "bg-[var(--hcb-8284bf)] text-white",
+      btnOutline: "bg-white text-[var(--hcf-6b8097)] border border-[var(--hcl-d0e4f7)]",
+      cardBg: "bg-[var(--hcb-f7f6f3)]",
+      cardBorder: "border-[var(--hcl-e2e0db)]",
+      iconBg: "bg-[var(--hcb-e2e0db)]",
+      iconBorder: "border-[var(--hcl-e2e0db)]",
+      iconText: "text-[var(--hcf-7a7a7a)]",
+      badge: "bg-[var(--hcb-e2e0db)] border-[var(--hcl-b0b0b0)] text-[var(--hcf-7a7a7a)]",
     };
   switch (res.state) {
     case "pass":
       return {
         label: "Passed",
-        color: "text-[#2e7d32]",
+        color: "text-[var(--hcf-2e7d32)]",
         icon: <CheckCircle2 size={iconSize} />,
-        bg: "bg-[#eaf7ed]",
-        border: "border-[#b7e2c1]",
-        btnSolid: "bg-[#2e7d32] text-white",
-        btnOutline: "bg-[#eaf7ed] text-[#2e7d32] border border-[#2e7d32]",
-        cardBg: "bg-[#eaf7ed]",
-        cardBorder: "border-[#b7e2c1]",
-        iconBg: "bg-[#b7e2c1]",
-        iconBorder: "border-[#b7e2c1]",
-        iconText: "text-[#2e7d32]",
-        badge: "bg-[#b7e2c1] text-[#2e7d32] border-[#b7e2c1]",
+        bg: "bg-[var(--hcb-eaf7ed)]",
+        border: "border-[var(--hcl-b7e2c1)]",
+        btnSolid: "bg-[var(--hcb-2e7d32)] text-white",
+        btnOutline: "bg-[var(--hcb-eaf7ed)] text-[var(--hcf-2e7d32)] border border-[var(--hcl-2e7d32)]",
+        cardBg: "bg-[var(--hcb-eaf7ed)]",
+        cardBorder: "border-[var(--hcl-b7e2c1)]",
+        iconBg: "bg-[var(--hcb-b7e2c1)]",
+        iconBorder: "border-[var(--hcl-b7e2c1)]",
+        iconText: "text-[var(--hcf-2e7d32)]",
+        badge: "bg-[var(--hcb-b7e2c1)] text-[var(--hcf-2e7d32)] border-[var(--hcl-b7e2c1)]",
       };
     case "caution":
       return {
         label: "Caution",
-        color: "text-[#a97c50]",
+        color: "text-[var(--hcf-a97c50)]",
         icon: <AlertTriangle size={iconSize} />,
-        bg: "bg-[#f3e7d7]",
-        border: "border-[#a97c50]",
-        btnSolid: "bg-[#a97c50] text-white",
-        btnOutline: "bg-[#f3e7d7] text-[#a97c50] border border-[#a97c50]",
-        cardBg: "bg-[#f3e7d7]",
-        cardBorder: "border-[#a97c50]",
-        iconBg: "bg-[#a97c50]/10",
-        iconBorder: "border-[#a97c50]",
-        iconText: "text-[#a97c50]",
-        badge: "bg-[#a97c50]/10 text-[#a97c50] border-[#a97c50]",
+        bg: "bg-[var(--hcb-f3e7d7)]",
+        border: "border-[var(--hcl-a97c50)]",
+        btnSolid: "bg-[var(--hcb-a97c50)] text-white",
+        btnOutline: "bg-[var(--hcb-f3e7d7)] text-[var(--hcf-a97c50)] border border-[var(--hcl-a97c50)]",
+        cardBg: "bg-[var(--hcb-f3e7d7)]",
+        cardBorder: "border-[var(--hcl-a97c50)]",
+        iconBg: "bg-[var(--hcb-a97c50)]/10",
+        iconBorder: "border-[var(--hcl-a97c50)]",
+        iconText: "text-[var(--hcf-a97c50)]",
+        badge: "bg-[var(--hcb-a97c50)]/10 text-[var(--hcf-a97c50)] border-[var(--hcl-a97c50)]",
       };
     case "review":
       return {
@@ -94,12 +94,12 @@ function getStatusMeta(res: any, iconSize = 14) {
         border: "border-orange-200",
         btnSolid: "bg-orange-600 text-white",
         btnOutline: "bg-white text-orange-600 border border-orange-600",
-        cardBg: "bg-[#fff6ed]",
-        cardBorder: "border-[#ffd8b5]",
-        iconBg: "bg-[#ffd8b5]",
-        iconBorder: "border-[#ffd8b5]",
-        iconText: "text-[#b26a00]",
-        badge: "bg-[#ffd8b5] text-[#b26a00] border-[#ffd8b5]",
+        cardBg: "bg-[var(--hcb-fff6ed)]",
+        cardBorder: "border-[var(--hcl-ffd8b5)]",
+        iconBg: "bg-[var(--hcb-ffd8b5)]",
+        iconBorder: "border-[var(--hcl-ffd8b5)]",
+        iconText: "text-[var(--hcf-b26a00)]",
+        badge: "bg-[var(--hcb-ffd8b5)] text-[var(--hcf-b26a00)] border-[var(--hcl-ffd8b5)]",
       };
     case "stop":
       return {
@@ -110,28 +110,28 @@ function getStatusMeta(res: any, iconSize = 14) {
         border: "border-red-200",
         btnSolid: "bg-red-600 text-white",
         btnOutline: "bg-white text-red-600 border border-red-600",
-        cardBg: "bg-[#fbeaea]",
-        cardBorder: "border-[#f7b8b8]",
-        iconBg: "bg-[#f7b8b8]",
-        iconBorder: "border-[#f7b8b8]",
-        iconText: "text-[#b71c1c]",
-        badge: "bg-[#f7b8b8] text-[#b71c1c] border-[#f7b8b8]",
+        cardBg: "bg-[var(--hcb-fbeaea)]",
+        cardBorder: "border-[var(--hcl-f7b8b8)]",
+        iconBg: "bg-[var(--hcb-f7b8b8)]",
+        iconBorder: "border-[var(--hcl-f7b8b8)]",
+        iconText: "text-[var(--hcf-b71c1c)]",
+        badge: "bg-[var(--hcb-f7b8b8)] text-[var(--hcf-b71c1c)] border-[var(--hcl-f7b8b8)]",
       };
     default:
       return {
         label: "Completed",
-        color: "text-[#2e7d32]",
+        color: "text-[var(--hcf-2e7d32)]",
         icon: <CheckCircle2 size={iconSize} />,
-        bg: "bg-[#eaf7ed]",
-        border: "border-[#b7e2c1]",
-        btnSolid: "bg-[#2e7d32] text-white",
-        btnOutline: "bg-[#eaf7ed] text-[#2e7d32] border border-[#2e7d32]",
-        cardBg: "bg-[#eaf7ed]",
-        cardBorder: "border-[#b7e2c1]",
-        iconBg: "bg-[#b7e2c1]",
-        iconBorder: "border-[#b7e2c1]",
-        iconText: "text-[#2e7d32]",
-        badge: "bg-[#b7e2c1] text-[#2e7d32] border-[#b7e2c1]",
+        bg: "bg-[var(--hcb-eaf7ed)]",
+        border: "border-[var(--hcl-b7e2c1)]",
+        btnSolid: "bg-[var(--hcb-2e7d32)] text-white",
+        btnOutline: "bg-[var(--hcb-eaf7ed)] text-[var(--hcf-2e7d32)] border border-[var(--hcl-2e7d32)]",
+        cardBg: "bg-[var(--hcb-eaf7ed)]",
+        cardBorder: "border-[var(--hcl-b7e2c1)]",
+        iconBg: "bg-[var(--hcb-b7e2c1)]",
+        iconBorder: "border-[var(--hcl-b7e2c1)]",
+        iconText: "text-[var(--hcf-2e7d32)]",
+        badge: "bg-[var(--hcb-b7e2c1)] text-[var(--hcf-2e7d32)] border-[var(--hcl-b7e2c1)]",
       };
   }
 }
@@ -205,12 +205,12 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
           <h1 className="text-2xl sm:text-3xl font-black mb-2 accent-brown leading-tight">
             {suiteData.title}
           </h1>
-          <p className="text-sm text-[#8284bf] leading-relaxed">{suiteData.subtitle}</p>
+          <p className="text-sm text-[var(--hcf-8284bf)] leading-relaxed">{suiteData.subtitle}</p>
         </div>
         <div className="mb-6">
-          <div className="w-full h-[5px] rounded-full bg-[#f3f0fb] overflow-hidden">
+          <div className="w-full h-[5px] rounded-full bg-[var(--hcb-f3f0fb)] overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#8284bf] transition-all duration-700"
+              className="h-full rounded-full bg-[var(--hcb-8284bf)] transition-all duration-700"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -238,7 +238,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
                   <h3 className="text-sm sm:text-[15px] font-semibold leading-snug accent-brown">
                     {q.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#8284bf] mt-0.5">{q.subtitle}</p>
+                  <p className="text-xs sm:text-[13px] text-[var(--hcf-8284bf)] mt-0.5">{q.subtitle}</p>
                 </div>
                 <div
                   className={`hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold whitespace-nowrap shrink-0 ${meta.badge}`}
@@ -251,7 +251,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
             );
           })}
         </div>
-        <div className="mt-8 px-4 py-3 rounded-[9px] text-[11px] text-center text-[#8284bf] bg-[#f3f0fb]">
+        <div className="mt-8 px-4 py-3 rounded-[9px] text-[11px] text-center text-[var(--hcf-8284bf)] bg-[var(--hcb-f3f0fb)]">
           Rahvana provides structured guidance only. This is not legal advice.
         </div>
         {allDone && (
@@ -259,7 +259,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             onClick={onComplete}
-            className="mt-6 w-full rounded-2xl bg-[#8284bf] py-4 text-base font-black uppercase tracking-widest text-white shadow-xl hover:bg-[#6b6fa8] transition-all"
+            className="mt-6 w-full rounded-2xl bg-[var(--hcb-8284bf)] py-4 text-base font-black uppercase tracking-widest text-white shadow-xl hover:bg-[var(--hcb-6b6fa8)] transition-all"
           >
             Finish Step 1 & Continue
           </motion.button>
@@ -290,7 +290,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
           >
             {result?.title}
           </h2>
-          <p className="mb-8 leading-relaxed max-w-[400px] mx-auto text-[14px] sm:text-[16px] text-[#8284bf]">
+          <p className="mb-8 leading-relaxed max-w-[400px] mx-auto text-[14px] sm:text-[16px] text-[var(--hcf-8284bf)]">
             {result?.body}
           </p>
           <div className="flex flex-col gap-3 w-full max-w-[280px] mx-auto">
@@ -327,24 +327,24 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
     return (
       <div className="w-full flex flex-col">
         {/* Topbar */}
-        <div className="flex items-center gap-2 shrink-0 border-b border-[#8284bf]/40 px-4 h-10">
+        <div className="flex items-center gap-2 shrink-0 border-b border-[var(--hcl-8284bf)]/40 px-4 h-10">
           <button
             onClick={() => setView("landing")}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#f3f0fb] hover:bg-[#e6d6f5] transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--hcb-f3f0fb)] hover:bg-[var(--hcb-e6d6f5)] transition-colors"
             aria-label="Close"
           >
             <svg
               viewBox="0 0 24 24"
-              className="w-4 h-4 fill-none stroke-[#8284bf] stroke-2"
+              className="w-4 h-4 fill-none stroke-[var(--hcf-8284bf)] stroke-2"
               style={{ strokeLinecap: "round" } as React.CSSProperties}
             >
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
-          <div className="flex-1 h-[3px] rounded-full bg-[#f3f0fb] overflow-hidden">
+          <div className="flex-1 h-[3px] rounded-full bg-[var(--hcb-f3f0fb)] overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#8284bf] transition-all duration-300"
+              className="h-full rounded-full bg-[var(--hcb-8284bf)] transition-all duration-300"
               style={{ width: `${progressPctQ}%` }}
             />
           </div>
@@ -363,7 +363,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
               {screen.question}
             </h2>
             {screen.helper && (
-              <p className="text-sm text-[#8284bf] mb-6 leading-relaxed">{screen.helper}</p>
+              <p className="text-sm text-[var(--hcf-8284bf)] mb-6 leading-relaxed">{screen.helper}</p>
             )}
 
             {/* Hint */}
@@ -390,13 +390,13 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
                   Examples
                 </button>
                 {showHint && (
-                  <div className="mt-3 p-4 rounded-[14px] bg-[#f7ede5] border border-[#a97c50]/40">
+                  <div className="mt-3 p-4 rounded-[14px] bg-[var(--hcb-f7ede5)] border border-[var(--hcl-a97c50)]/40">
                     {screen.hint.intro && (
                       <p className="text-[13px] font-bold accent-brown mb-2">{screen.hint.intro}</p>
                     )}
                     <ul className="space-y-1.5">
                       {screen.hint.items.map((it: string, i: number) => (
-                        <li key={i} className="flex gap-2 text-[13px] text-[#8284bf]">
+                        <li key={i} className="flex gap-2 text-[13px] text-[var(--hcf-8284bf)]">
                           <span className="accent-brown">•</span>
                           {it}
                         </li>
@@ -417,10 +417,10 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
                   <button
                     key={opt.value}
                     onClick={() => handleOptionSelect(screen.id, opt.value, screen.type)}
-                    className={`w-full flex items-start gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] text-left transition-all duration-200 ${isSelected ? "border-[#8284bf] bg-[#f0f1fb] shadow-[0_0_0_3px_rgba(130,132,191,0.10)]" : "border-[#8284bf]/40 bg-white hover:border-[#8284bf] hover:bg-[#f0f1fb]"}`}
+                    className={`w-full flex items-start gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] text-left transition-all duration-200 ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-f0f1fb)] shadow-[0_0_0_3px_rgba(130,132,191,0.10)]" : "border-[var(--hcl-8284bf)]/40 bg-white hover:border-[var(--hcl-8284bf)] hover:bg-[var(--hcb-f0f1fb)]"}`}
                   >
                     <div
-                      className={`w-5 h-5 ${isMulti ? "rounded-md" : "rounded-full"} border-2 flex items-center justify-center mt-0.5 shrink-0 transition-all ${isSelected ? "border-[#8284bf] bg-[#8284bf]" : "border-[#8284bf]/40 bg-white"}`}
+                      className={`w-5 h-5 ${isMulti ? "rounded-md" : "rounded-full"} border-2 flex items-center justify-center mt-0.5 shrink-0 transition-all ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-8284bf)]" : "border-[var(--hcl-8284bf)]/40 bg-white"}`}
                     >
                       {isSelected && (
                         <div
@@ -434,7 +434,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
                       >
                         {opt.label}
                       </div>
-                      {opt.sub && <div className="text-xs text-[#8284bf] mt-0.5">{opt.sub}</div>}
+                      {opt.sub && <div className="text-xs text-[var(--hcf-8284bf)] mt-0.5">{opt.sub}</div>}
                     </div>
                   </button>
                 );
@@ -446,7 +446,7 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
               <button
                 disabled={!isAnswered}
                 onClick={handleNext}
-                className={`w-full py-3.5 rounded-lg font-bold text-[15px] transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed ${isAnswered ? "bg-[#8284bf] text-white hover:bg-[#6b6fa8]" : "bg-[#8284bf]/40 text-white"}`}
+                className={`w-full py-3.5 rounded-lg font-bold text-[15px] transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed ${isAnswered ? "bg-[var(--hcb-8284bf)] text-white hover:bg-[var(--hcb-6b6fa8)]" : "bg-[var(--hcb-8284bf)]/40 text-white"}`}
               >
                 {currentScreenIdx === activeQuest.screens.length - 1 ? "Get Results" : "Continue"}
                 <ChevronRight size={18} />

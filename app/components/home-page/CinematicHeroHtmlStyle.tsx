@@ -108,7 +108,7 @@ export function CinematicHeroHtmlStyle() {
           overflow: hidden;
           cursor: default;
           font-family: 'Inter', sans-serif;
-          background: #0D1B2A;
+          background: var(--hcb-0d1b2a);
           margin-top: 0 !important;
           padding-top: 0 !important;
         }
@@ -124,29 +124,29 @@ export function CinematicHeroHtmlStyle() {
         .p1-photo { position: absolute; inset: 0; background-image: url('${heroBg}'); background-size: cover; background-position: center; transition: transform 1.4s cubic-bezier(0.25,0.46,0.45,0.94); }
         #p1:hover .p1-photo { transform: scale(1.03); }
         .p1-photo:hover { transform: scale(1.03); }
-        .p1-veil { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,27,42,0.78) 0%, rgba(13,27,42,0.45) 50%, rgba(13,27,42,0.15) 100%); }
+        .p1-veil { position: absolute; inset: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--hcb-0d1b2a) 78%, transparent) 0%, color-mix(in srgb, var(--hcb-0d1b2a) 45%, transparent) 50%, color-mix(in srgb, var(--hcb-0d1b2a) 15%, transparent) 100%); }
         .p1-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 6% 5% 7%; margin-top: 90px; }
         .eyebrow-row { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s; }
         .eyebrow-row.in { opacity: 1; transform: translateY(0); }
-        .e-line { width: 32px; height: 1px; background: #7ECEC4; }
-        .e-text { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #7ECEC4; }
+        .e-line { width: 32px; height: 1px; background: var(--hcb-7ecec4); }
+        .e-text { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hcf-7ecec4); }
         .p1-h1 { font-family: 'Cormorant Garamond', serif; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(38px, 6vw, 68px); font-weight: 300; line-height: 1.08; color: #fff; letter-spacing: -0.02em; margin-bottom: 22px; opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s; }
         .p1-h1.in { opacity: 1; transform: translateY(0); }
-        .p1-h1 em { font-style: italic; color: #6ba59f; }
-        .p1-sub { font-size: 15px; font-weight: 300; line-height: 1.72; color: rgba(255,255,255,0.68); max-width: 420px; margin-bottom: 40px; opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s; }
+        .p1-h1 em { font-style: italic; color: var(--hcf-6ba59f); }
+        .p1-sub { font-size: 15px; font-weight: 300; line-height: 1.72; color: color-mix(in srgb, var(--surface-raised) 68%, transparent); max-width: 420px; margin-bottom: 40px; opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s; }
         .p1-sub.in { opacity: 1; transform: translateY(0); }
         .scroll-cta { display: flex; align-items: center; gap: 14px; cursor: pointer; opacity: 0; transform: translateY(14px); transition: opacity 0.8s ease 0.55s, transform 0.8s ease 0.55s; }
         .scroll-cta.in { opacity: 1; transform: translateY(0); }
-        .scroll-ring { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, transform 0.3s; animation: pulse-ring 2.5s ease-in-out infinite; }
-        .scroll-cta:hover .scroll-ring { border-color: #7ECEC4; transform: scale(1.1); }
-        @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(126,206,196,0.4); } 50% { box-shadow: 0 0 0 8px rgba(126,206,196,0); } }
-        .scroll-label { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); transition: color 0.3s; }
-        .scroll-cta:hover .scroll-label { color: #7ECEC4; }
+        .scroll-ring { width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--surface-raised) 40%, transparent); display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, transform 0.3s; animation: pulse-ring 2.5s ease-in-out infinite; }
+        .scroll-cta:hover .scroll-ring { border-color: var(--hcf-7ecec4); transform: scale(1.1); }
+        @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hcl-7ecec4) 40%, transparent); } 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--hcl-7ecec4) 0%, transparent); } }
+        .scroll-label { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--surface-raised) 55%, transparent); transition: color 0.3s; }
+        .scroll-cta:hover .scroll-label { color: var(--hcf-7ecec4); }
         .chevron-down { width: 16px; height: 16px; animation: bounce 1.8s ease-in-out infinite; }
         @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
         #p2 {
           z-index: 1;
-          background: #F2EDE8;
+          background: var(--hcb-f2ede8);
           display: grid;
           grid-template-columns: 1.2fr 1.8fr;
           position: absolute;
@@ -172,13 +172,13 @@ export function CinematicHeroHtmlStyle() {
           inset: 0;
           width: 100%;
           height: 100%;
-          background-color: #0D1B2A;
+          background-color: var(--hcf-0d1b2a);
           background-image: url('${heroBg}');
           background-size: cover;
           background-position: right center;
           clip-path: path('M 0 0 Q 8% 50% 0 100% L 100% 100% L 100% 0 Z');
           transition: transform 0.8s ease;
-          box-shadow: -24px 0 48px -16px rgba(13,27,42,0.10);
+          box-shadow: -24px 0 48px -16px color-mix(in srgb, var(--hcf-0d1b2a) 10%, transparent);
         }
         .p2-img:hover { transform: scale(1.03); }
         .p2-veil {
@@ -186,7 +186,7 @@ export function CinematicHeroHtmlStyle() {
           inset: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(135deg, rgba(13,27,42,0.78) 0%, rgba(13,27,42,0.45) 50%, rgba(13,27,42,0.15) 100%);
+          background: linear-gradient(135deg, color-mix(in srgb, var(--hcb-0d1b2a) 78%, transparent) 0%, color-mix(in srgb, var(--hcb-0d1b2a) 45%, transparent) 50%, color-mix(in srgb, var(--hcb-0d1b2a) 15%, transparent) 100%);
           z-index: 2;
           pointer-events: none;
         }
@@ -195,32 +195,32 @@ export function CinematicHeroHtmlStyle() {
           inset: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(90deg, #F2EDE8 0%, rgba(242,237,232,0.92) 10%, rgba(242,237,232,0.7) 22%, rgba(242,237,232,0.3) 38%, transparent 65%);
+          background: linear-gradient(90deg, var(--hcb-f2ede8) 0%, color-mix(in srgb, var(--hcb-f2ede8) 92%, transparent) 10%, color-mix(in srgb, var(--hcb-f2ede8) 70%, transparent) 22%, color-mix(in srgb, var(--hcb-f2ede8) 30%, transparent) 38%, transparent 65%);
           z-index: 3;
           pointer-events: none;
         }
-        .p2-accent { width: 40px; height: 2px; background: #6B5B7B; margin-bottom: 20px; }
-        .p2-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5B7B; margin-bottom: 18px; }
-        .p2-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4.5vw, 56px); font-weight: 300; line-height: 1.1; color: #1A2530; letter-spacing: -0.02em; margin-bottom: 20px; }
-        .p2-h2 em { font-style: italic; color: #6B5B7B; }
-        .p2-sub { font-size: 14.5px; font-weight: 300; line-height: 1.74; color: #4A5568; max-width: 380px; margin-bottom: 36px; }
+        .p2-accent { width: 40px; height: 2px; background: var(--hcb-6b5b7b); margin-bottom: 20px; }
+        .p2-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hcf-6b5b7b); margin-bottom: 18px; }
+        .p2-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4.5vw, 56px); font-weight: 300; line-height: 1.1; color: var(--hcf-1a2530); letter-spacing: -0.02em; margin-bottom: 20px; }
+        .p2-h2 em { font-style: italic; color: var(--hcf-6b5b7b); }
+        .p2-sub { font-size: 14.5px; font-weight: 300; line-height: 1.74; color: var(--hcf-4a5568); max-width: 380px; margin-bottom: 36px; }
         .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-        .btn-dark { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; background: #2a4549; color: #fff; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em; border: none; border-radius: 3px; cursor: pointer; transition: background 0.25s, transform 0.15s; white-space: nowrap; }
-        .btn-dark:hover { background: #2a3d52; }
+        .btn-dark { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; background: var(--hcb-2a4549); color: #fff; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em; border: none; border-radius: 3px; cursor: pointer; transition: background 0.25s, transform 0.15s; white-space: nowrap; }
+        .btn-dark:hover { background: var(--hcb-2a3d52); }
         .btn-dark:active { transform: scale(0.98); }
-        .btn-ghost { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; background: transparent; color: #1A2530; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em; border: 1px solid rgba(26,37,48,0.3); border-radius: 3px; cursor: pointer; transition: border-color 0.25s, background 0.25s, transform 0.15s; white-space: nowrap; }
-        .btn-ghost:hover { border-color: rgba(26,37,48,0.7); background: rgba(26,37,48,0.05); }
+        .btn-ghost { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; background: transparent; color: var(--hcf-1a2530); font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.05em; border: 1px solid color-mix(in srgb, var(--hcl-1a2530) 30%, transparent); border-radius: 3px; cursor: pointer; transition: border-color 0.25s, background 0.25s, transform 0.15s; white-space: nowrap; }
+        .btn-ghost:hover { border-color: color-mix(in srgb, var(--hcf-1a2530) 70%, transparent); background: color-mix(in srgb, var(--hcb-1a2530) 5%, transparent); }
         .btn-ghost:active { transform: scale(0.98); }
         .btn-arrow { width:14px; height:14px; flex-shrink:0; }
         .back-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; cursor: pointer; z-index: 10; opacity: ${panel === 1 ? 1 : 0}; transition: opacity 0.5s ease 0.8s; }
-        .back-hint span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(26,37,48,0.4); font-weight: 500; }
-        .back-hint:hover span { color: #6B5B7B; }
+        .back-hint span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--hcf-1a2530) 40%, transparent); font-weight: 500; }
+        .back-hint:hover span { color: var(--hcf-6b5b7b); }
         /* Nav-dots (navbar) in p1 is now transparent */
         .nav-dots { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 20; background: transparent !important; padding: 0; }
-        .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: background 0.3s, transform 0.3s; }
-        .dot.active { background: #7ECEC4; transform: scale(1.4); }
-        .dot.dark { background: rgba(26,37,48,0.25); }
-        .dot.dark.active { background: #6B5B7B; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--surface-raised) 35%, transparent); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .dot.active { background: var(--hcb-7ecec4); transform: scale(1.4); }
+        .dot.dark { background: color-mix(in srgb, var(--hcb-1a2530) 25%, transparent); }
+        .dot.dark.active { background: var(--hcb-6b5b7b); }
       `}</style>
       <div className="stage" ref={stageRef}>
         {/* Nav dots for panel navigation */}
@@ -296,8 +296,8 @@ export function CinematicHeroHtmlStyle() {
                 <Link href="/user-dashboard" className="btn-ghost">
                   {t("homePage.resumeJourney") || "Resume my journey"}
                   <svg className="btn-arrow" viewBox="0 0 14 14" fill="none">
-                    <circle cx="7" cy="7" r="5.5" stroke="#1A2530" strokeWidth="1.2" />
-                    <path d="M5.5 5v4l4-2z" fill="#1A2530" />
+                    <circle cx="7" cy="7" r="5.5" stroke="#1a2530" strokeWidth="1.2" />
+                    <path d="M5.5 5v4l4-2z" fill="#1a2530" />
                   </svg>
                 </Link>
               )}
