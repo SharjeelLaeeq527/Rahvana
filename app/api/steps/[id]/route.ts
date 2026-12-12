@@ -6,7 +6,7 @@ import { stepCompletionEngine } from "@/lib/journey/service";
 import { resolveServerStepRules } from "@/lib/journey/applicantStepRules";
 import { aggregateForStep } from "@/lib/journey/applicantStepProgressService";
 import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
-import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { createClient } from "@/lib/supabase/server";
 import type { CandidateProfile } from "@/types/candidate";
 import { E, msg, normalizeError } from "@/lib/errors";
@@ -28,7 +28,7 @@ async function perApplicantGate(step: { step_key: string; metadata?: any }, jour
     .maybeSingle();
   const details = (profileRow?.profile_details || {}) as { candidates?: unknown };
   const roster = Array.isArray(details.candidates) ? (details.candidates as CandidateProfile[]) : [];
-  const candidate = findCandidateForJourneyKey(roster, journeyType);
+  const candidate = findApplicantOwnerForJourneyKey(roster, journeyType);
   const progress = aggregateForStep(rules, step.metadata, buildApplicantRoster(candidate));
   return { perApplicant: true as const, isComplete: progress.isComplete };
 }

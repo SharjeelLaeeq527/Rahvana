@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
 import { resolveOwnedJourney } from "@/lib/journey/resolveOwnedJourney";
-import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
 import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
 import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
@@ -31,7 +31,10 @@ export async function PATCH(request: Request) {
       (!body.journeyId && !body.journeyKey)
     ) {
       return NextResponse.json(
-        { error: "journeyId (or journeyKey), applicantId, and patch object are required." },
+        {
+          error: "journeyId (or journeyKey), applicantId, and patch object are required.",
+          code: "BAD_REQUEST",
+        },
         { status: 400 }
       );
     }
@@ -47,7 +50,7 @@ export async function PATCH(request: Request) {
         journeyId: body.journeyId,
         journeyKey: body.journeyKey,
       });
-      return NextResponse.json({ error: "Journey not found." }, { status: 404 });
+      return NextResponse.json({ error: "Journey not found.", code: "NOT_FOUND" }, { status: 404 });
     }
 
     const { data: profileRow, error: profileError } = await supabaseAdmin
@@ -68,10 +71,20 @@ export async function PATCH(request: Request) {
           .candidates as CandidateProfile[])
       : [];
 
-    const candidate = findCandidateForJourneyKey(roster, resolved.journey_type);
-    if (!candidate || !isF4JourneyType(resolved.journey_type)) {
+    if (!isF4JourneyType(resolved.journey_type)) {
       return NextResponse.json(
-        { error: "Applicant-scoped case data requires an owning F-4 candidate." },
+        { error: "Applicant-scoped case data is only used on F-4 journeys.", code: "NOT_F4" },
+        { status: 400 }
+      );
+    }
+    const candidate = findApplicantOwnerForJourneyKey(roster, resolved.journey_type);
+    if (!candidate) {
+      console.warn("[api/case_data/applicant] No roster candidate for journey", {
+        userId: user.id,
+        journeyType: resolved.journey_type,
+      });
+      return NextResponse.json(
+        { error: "No sibling candidate owns this F-4 journey.", code: "NO_CANDIDATE" },
         { status: 400 }
       );
     }
@@ -85,7 +98,10 @@ export async function PATCH(request: Request) {
       !/^(principal|drv-[a-zA-Z0-9_-]{4,64})$/.test(body.applicantId)
     ) {
       return NextResponse.json(
-        { error: "Applicant not found or removed on this F-4 candidate." },
+        {
+          error: "Applicant not found or removed on this F-4 candidate.",
+          code: "UNKNOWN_APPLICANT",
+        },
         { status: 400 }
       );
     }

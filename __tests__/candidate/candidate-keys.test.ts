@@ -11,6 +11,7 @@ import type { CandidateProfile } from "@/types/candidate";
 import {
   candidateIdForJourneyKey,
   canonicalJourneyKey,
+  findApplicantOwnerForJourneyKey,
   findCandidateForJourneyKey,
   formatCandidateLabel,
   getCandidateSlot,
@@ -255,5 +256,30 @@ describe("journey page alignment (resolveJourneyCandidate)", () => {
 
   it("an empty category resolves to no candidate (load the base journey, create nothing)", () => {
     expect(resolveJourneyCandidate({ category: "ir-1", roster, activeCandidateId: "candidate-1" })).toBeNull();
+  });
+});
+
+describe("findApplicantOwnerForJourneyKey (F-4 person data owner)", () => {
+  const f4 = (id: string, extra: Partial<CandidateProfile> = {}) =>
+    ({ id, visaCategory: "F-4", ...extra }) as CandidateProfile;
+  const ir5 = (id: string) => ({ id, visaCategory: "IR-5" }) as CandidateProfile;
+
+  it("uses the exact owner when there is one", () => {
+    const roster = [f4("candidate-1"), f4("candidate-2")];
+    expect(findApplicantOwnerForJourneyKey(roster, "f4_candidate2")?.id).toBe("candidate-2");
+    expect(findApplicantOwnerForJourneyKey(roster, "f4")?.id).toBe("candidate-1");
+  });
+
+  it("gives a base key to the pool's only candidate saved before slots", () => {
+    const roster = [ir5("candidate-1"), f4("candidate-2")];
+    expect(findCandidateForJourneyKey(roster, "f4")).toBeNull();
+    expect(findApplicantOwnerForJourneyKey(roster, "f4")?.id).toBe("candidate-2");
+  });
+
+  it("never guesses between several candidates or for a slot 2+ key", () => {
+    const roster = [ir5("candidate-1"), f4("candidate-2"), f4("candidate-3")];
+    expect(findApplicantOwnerForJourneyKey(roster, "f4")).toBeNull();
+    expect(findApplicantOwnerForJourneyKey([f4("candidate-1")], "f4_candidate2")).toBeNull();
+    expect(findApplicantOwnerForJourneyKey([ir5("candidate-1")], "f4")).toBeNull();
   });
 });

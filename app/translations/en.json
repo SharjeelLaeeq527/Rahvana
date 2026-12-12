@@ -4390,8 +4390,6 @@
     "progressWithLater": "{done} of {counted} done, {later} joining later (not counted)",
     "whoThisStepIsFor": "Who this step is for",
     "markDone": "Mark {name} done",
-    "thenPerson": "Then {name}",
-    "lastPerson": "Last person on this step",
     "goToPerson": "Go to {name}",
     "personDone": "{name} is done",
     "allDone": "All {count} done",

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
-import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
 import { resolveServerStepRules } from "@/lib/journey/applicantStepRules";
@@ -80,7 +80,7 @@ export async function PATCH(
     if (profileErr) return fail(500, "SERVER_ERROR", profileErr.message);
     const details = (profileRow?.profile_details || {}) as { candidates?: unknown };
     const roster = Array.isArray(details.candidates) ? (details.candidates as CandidateProfile[]) : [];
-    const candidate = findCandidateForJourneyKey(roster, journey.journey_type);
+    const candidate = findApplicantOwnerForJourneyKey(roster, journey.journey_type);
     if (!candidate) return fail(400, "NO_CANDIDATE", "No F-4 candidate owns this journey.");
 
     // 4. Scope + applicant validation

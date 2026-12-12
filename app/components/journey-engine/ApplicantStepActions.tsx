@@ -112,7 +112,6 @@ export function ApplicantStepActions({
   }
 
   if (!isDone) {
-    const after = nextAfter(progress);
     return (
       <div className={shell}>
         <div className="min-w-0">
@@ -135,11 +134,6 @@ export function ApplicantStepActions({
           </button>
           {hint && <div className="mt-1.5 text-[11.5px] text-[#6b8097]">{hint}</div>}
         </div>
-        <span className="text-[12px] font-medium text-[#6b8097]">
-          {after
-            ? t("journeyApplicants.thenPerson", { name: nameOf(after) })
-            : t("journeyApplicants.lastPerson")}
-        </span>
       </div>
     );
   }

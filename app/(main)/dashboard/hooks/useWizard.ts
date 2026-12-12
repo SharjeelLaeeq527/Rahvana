@@ -772,13 +772,23 @@ export function useWizard(options: UseWizardOptions = {}) {
         });
         const json = await res.json().catch(() => null);
         if (!res.ok || !json?.success) {
-          console.error("[useWizard] updateApplicantData failed:", res.status, json);
+          // Log strings, not the object: the Next.js dev overlay prints objects as "{}".
+          const serverError = typeof json?.error === "string" ? json.error : "";
+          const serverCode = typeof json?.code === "string" ? json.code : "";
+          console.error(
+            `[useWizard] updateApplicantData failed: HTTP ${res.status} ${serverCode} ${serverError}`.trim(),
+            { applicantId, journeyId: currentState.backendId }
+          );
           setState((prev) => ({
             ...prev,
             metadata: { ...prev.metadata, applicants: prevApplicants },
           }));
-          showToast(msg(E.DASH_CLOUD_SYNC_FAILED), "error");
-          throw new Error(json?.error || `Applicant data sync failed: HTTP ${res.status}`);
+          const userMessage = applicantProgressErrorMessage(
+            serverCode,
+            msg(E.DASH_CLOUD_SYNC_FAILED)
+          );
+          showToast(userMessage, "error");
+          throw new Error(userMessage);
         }
         // Server value is authoritative (it includes other people's concurrent edits)
         setState((prev) => ({

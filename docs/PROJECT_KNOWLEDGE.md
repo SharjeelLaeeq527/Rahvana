@@ -543,7 +543,11 @@ with `PRINCIPAL_CANNOT_JOIN_LATER`, and `getApplicantStepState` reads an old sav
 `joining_later` on `principal` as `todo`; refusal codes are turned into plain messages by
 `applicantProgressErrorMessage` in `lib/journey/stepOrderRule.ts`), `updateApplicantData` (`PATCH
 /api/case_data/applicant`, person-specific tool values under case_data `applicants[id]`),
-`refreshProgress` (silent re-initialize after a roster change). `completedSteps` and all
+`refreshProgress` (silent re-initialize after a roster change). The server finds the sibling that owns
+the journey row with `findApplicantOwnerForJourneyKey` (`lib/candidate/candidateKeys.ts`; used by
+`initialize`, `steps/[id]`, `applicant-progress`, `case_data/applicant`): the exact key owner, else,
+for a base `f4` key, the pool's only F-4 candidate (a roster saved before category slots can hold it
+as `candidate-2` with no `categorySlot`, which reads as slot 2). Never use it for tiers or access. `completedSteps` and all
 totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView; person strip
 with a To do / Done / Joining later status under each avatar),
 `RoadmapLayoutEngine.selectedApplicantId` (StepView keeps it on a person the step is for and

@@ -4429,8 +4429,6 @@
     "progressWithLater": "{counted} میں سے {done} مکمل، {later} بعد میں شامل ہوں گے (شمار نہیں)",
     "whoThisStepIsFor": "یہ مرحلہ کس کے لیے ہے",
     "markDone": "{name} کو مکمل نشان زد کریں",
-    "thenPerson": "پھر {name}",
-    "lastPerson": "اس مرحلے پر آخری فرد",
     "goToPerson": "{name} پر جائیں",
     "personDone": "{name} مکمل ہے",
     "allDone": "تمام {count} مکمل",
