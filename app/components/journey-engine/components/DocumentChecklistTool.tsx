@@ -406,10 +406,10 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
       <span
         className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-semibold ${
           expired
-            ? "bg-[#FDEBEC] text-[#B4232D]"
+            ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300"
             : soon
-              ? "bg-[#FFF1E8] text-[#9A5700]"
-              : "bg-[#E7F6F0] text-[#167056]"
+              ? "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+              : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
         }`}
       >
         {expired || soon ? <Clock size={10} /> : <CheckCircle2 size={10} />}
@@ -431,14 +431,14 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         label: `${items.length} ${
           items.length === 1 ? "Item Requiring" : "Items Requiring"
         } Action`,
-        className: "bg-[#FDE3E5] text-[#A92E3B]",
+        className: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300",
       };
     }
 
     if (config.key === "post_appointment") {
       return {
         label: `${items.length} ${items.length === 1 ? "item" : "items"} to prepare`,
-        className: "bg-[#E9F3FA] text-[#315C76]",
+        className: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
       };
     }
 
@@ -447,7 +447,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         items.length - uploaded,
         0
       )} remaining)`,
-      className: "bg-[#DDF7F6] text-[#0D7377]",
+      className: "bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300",
     };
   };
 
@@ -469,12 +469,14 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24 }}
         onClick={() => openSection(config.key)}
-        className="group ml-0 w-full rounded-[12px] border border-[#E3EAF1] bg-white p-4 text-left shadow-[0_6px_22px_rgba(23,45,65,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#AFDBDB] hover:shadow-[0_12px_30px_rgba(13,115,119,0.09)] focus-visible:ring-2 focus-visible:ring-[#0D7377]/25 focus-visible:outline-none sm:p-5 md:-ml-7"
+        className="group border-border bg-card hover:border-primary/40 focus-visible:ring-primary/25 ml-0 w-full rounded-[12px] border p-4 text-left shadow-[0_6px_22px_rgba(23,45,65,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(13,115,119,0.09)] focus-visible:ring-2 focus-visible:outline-none sm:p-5 md:-ml-7"
       >
         <div className="flex items-center gap-3 sm:gap-4">
           <div
             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] ${
-              attention ? "bg-[#FDEBEC] text-[#C43E4B]" : "bg-[#E8F1FC] text-[#0D7377]"
+              attention
+                ? "bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400"
+                : "bg-primary/10 text-primary"
             }`}
           >
             {config.icon}
@@ -482,7 +484,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-[14px] leading-tight font-bold text-[#10233C] sm:text-[15px]">
+              <h3 className="text-foreground text-[14px] leading-tight font-bold sm:text-[15px]">
                 {config.title}
               </h3>
 
@@ -495,7 +497,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
 
             <p
               className={`mt-1 text-[11px] leading-[1.55] sm:text-[12px] ${
-                attention ? "text-[#B4232D]" : "text-[#526579]"
+                attention ? "text-red-700 dark:text-red-300" : "text-muted-foreground"
               }`}
             >
               {config.description}
@@ -505,8 +507,8 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
           <div
             className={`hidden h-9 shrink-0 items-center gap-2 rounded-[8px] px-3.5 text-[11px] font-semibold transition-colors sm:flex ${
               attention
-                ? "bg-[#0D7377] text-white group-hover:bg-[#096468]"
-                : "bg-[#EEF4FD] text-[#0D6370] group-hover:bg-[#E3EDF9]"
+                ? "bg-primary text-primary-foreground group-hover:bg-primary/90"
+                : "bg-primary/10 text-primary group-hover:bg-primary/15"
             }`}
           >
             {attention
@@ -516,7 +518,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
             <ChevronRight size={14} />
           </div>
 
-          <ChevronRight size={18} className="shrink-0 text-[#7890A3] sm:hidden" />
+          <ChevronRight size={18} className="text-muted-foreground shrink-0 sm:hidden" />
         </div>
       </motion.button>
     );
@@ -539,22 +541,22 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
             aria-expanded={isActive}
             data-guidance-trigger="true"
             onClick={(event) => handleGuidanceClick(event, item)}
-            className="flex h-6 w-6 items-center justify-center rounded-full text-[#7A8FA2] transition-colors hover:bg-[#EAF4F5] hover:text-[#0D7377] focus-visible:bg-[#EAF4F5] focus-visible:text-[#0D7377] focus-visible:outline-none"
+            className="text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:bg-primary/10 focus-visible:text-primary flex h-6 w-6 items-center justify-center rounded-full transition-colors focus-visible:outline-none"
           >
             <Info size={14} strokeWidth={2} />
           </button>
 
           {/* Desktop tooltip — original UI preserved */}
-          <div className="pointer-events-none absolute top-full right-0 z-[100] mt-2 hidden max-h-[180px] w-[min(280px,calc(100vw-48px))] overflow-y-auto rounded-[10px] border border-gray-700 bg-gradient-to-br from-gray-900 to-gray-800 p-3 text-white opacity-0 shadow-[0_14px_35px_rgba(17,34,52,0.25)] transition-all duration-150 group-focus-within/guidance:pointer-events-auto group-focus-within/guidance:translate-y-0 group-focus-within/guidance:opacity-100 group-hover/guidance:pointer-events-auto group-hover/guidance:translate-y-0 group-hover/guidance:opacity-100 md:block">
+          <div className="border-border bg-popover text-popover-foreground pointer-events-none absolute top-full right-0 z-[100] mt-2 hidden max-h-[180px] w-[min(280px,calc(100vw-48px))] overflow-y-auto rounded-[10px] border p-3 opacity-0 shadow-[0_14px_35px_rgba(17,34,52,0.25)] transition-all duration-150 group-focus-within/guidance:pointer-events-auto group-focus-within/guidance:translate-y-0 group-focus-within/guidance:opacity-100 group-hover/guidance:pointer-events-auto group-hover/guidance:translate-y-0 group-hover/guidance:opacity-100 md:block">
             <div className="mb-1.5 flex items-center gap-1.5">
-              <Info size={12} className="shrink-0 text-[#AFDBDB]" />
+              <Info size={12} className="text-primary shrink-0" />
 
-              <span className="text-[10px] font-bold text-white">Guidance</span>
+              <span className="text-foreground text-[10px] font-bold">Guidance</span>
             </div>
 
-            <p className="text-[10px] leading-[1.55] text-gray-200">{item.notes}</p>
+            <p className="text-muted-foreground text-[10px] leading-[1.55]">{item.notes}</p>
 
-            <div className="absolute -top-1 right-2 h-2 w-2 rotate-45 border-t border-l border-gray-700 bg-gray-900" />
+            <div className="border-border bg-popover absolute -top-1 right-2 h-2 w-2 rotate-45 border-t border-l" />
           </div>
         </div>
 
@@ -562,7 +564,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         {isActive && (
           <div
             ref={guidanceTooltipRef}
-            className="fixed z-[9999] max-h-[180px] w-[280px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[10px] border border-gray-700 bg-gradient-to-br from-gray-900 to-gray-800 p-3 text-white shadow-[0_14px_35px_rgba(17,34,52,0.25)] md:hidden"
+            className="border-border bg-popover text-popover-foreground fixed z-[9999] max-h-[180px] w-[280px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[10px] border p-3 shadow-[0_14px_35px_rgba(17,34,52,0.25)] md:hidden"
             style={{
               top: `${guidancePosition.top}px`,
               left: `${guidancePosition.left}px`,
@@ -570,12 +572,12 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-1.5 flex items-center gap-1.5">
-              <Info size={12} className="shrink-0 text-[#AFDBDB]" />
+              <Info size={12} className="text-primary shrink-0" />
 
-              <span className="text-[10px] font-bold text-white">Guidance</span>
+              <span className="text-foreground text-[10px] font-bold">Guidance</span>
             </div>
 
-            <p className="text-[10px] leading-[1.55] text-gray-200">{item.notes}</p>
+            <p className="text-muted-foreground text-[10px] leading-[1.55]">{item.notes}</p>
           </div>
         )}
       </>
@@ -592,17 +594,19 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
         className={`flex min-h-[190px] w-full flex-col rounded-[11px] border p-3.5 shadow-[0_3px_12px_rgba(22,45,65,0.035)] transition-colors ${
-          isUploaded ? "border-[#CFE8DC] bg-[#F8FCFA]" : "border-[#DCE7EF] bg-white"
+          isUploaded
+            ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-800/50 dark:bg-emerald-950/20"
+            : "border-border bg-card"
         }`}
       >
         <div className="flex items-start justify-between gap-2">
           <div
             className={`flex h-8 w-8 items-center justify-center rounded-[7px] ${
               item.needs_attention
-                ? "bg-[#FDEBEC] text-[#BE3542]"
+                ? "bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400"
                 : isUploaded
-                  ? "bg-[#E5F5EE] text-[#15704F]"
-                  : "bg-[#E7F2F7] text-[#0D7377]"
+                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                  : "bg-primary/10 text-primary"
             }`}
           >
             {getStepIcon(item.icon || "file-text", 15)}
@@ -610,13 +614,13 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
 
           <div className="flex flex-wrap justify-end gap-1">
             {item.is_required && (
-              <span className="rounded-full bg-[#FDEBEC] px-2 py-1 text-[8px] font-semibold text-[#B4232D]">
+              <span className="rounded-full bg-red-50 px-2 py-1 text-[8px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">
                 Required
               </span>
             )}
 
             {item.visibility_note && (
-              <span className="rounded-full bg-[#FFF4E5] px-2 py-1 text-[8px] font-semibold text-[#B15A0F]">
+              <span className="rounded-full bg-amber-50 px-2 py-1 text-[8px] font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
                 Conditional
               </span>
             )}
@@ -626,7 +630,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         </div>
 
         <div className="relative mt-3 flex items-start justify-between gap-2">
-          <h3 className="min-w-0 flex-1 text-[12px] leading-[1.35] font-bold text-[#10233C]">
+          <h3 className="text-foreground min-w-0 flex-1 text-[12px] leading-[1.35] font-bold">
             {item.title}
           </h3>
 
@@ -634,27 +638,29 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         </div>
 
         {item.subtitle && (
-          <p className="mt-1.5 line-clamp-3 text-[10px] leading-[1.45] text-[#536779]">
+          <p className="text-muted-foreground mt-1.5 line-clamp-3 text-[10px] leading-[1.45]">
             {item.subtitle}
           </p>
         )}
 
         {item.visibility_note && (
-          <p className="mt-1.5 text-[10px] leading-[1.45] text-[#B15A0F]">{item.visibility_note}</p>
+          <p className="mt-1.5 text-[10px] leading-[1.45] text-amber-700 dark:text-amber-300">
+            {item.visibility_note}
+          </p>
         )}
 
-        <div className="mt-auto border-t border-[#EBF0F4] pt-2.5">
+        <div className="border-border mt-auto border-t pt-2.5">
           <div className="mb-2 flex items-center justify-between gap-2 text-[9px]">
-            <span className="font-medium text-[#526579]">Status</span>
+            <span className="text-muted-foreground font-medium">Status</span>
 
             {isUploaded ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#E5F5EE] px-2 py-1 font-semibold text-[#15704F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#36A269]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Uploaded
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF4E5] px-2 py-1 font-semibold text-[#A15C00]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E09A2D]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                 Not Uploaded
               </span>
             )}
@@ -663,10 +669,10 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
           <button
             type="button"
             onClick={(event) => handleUploadClick(event, item)}
-            className={`flex h-9 w-full items-center justify-center gap-2 rounded-[7px] px-3 text-[10px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-[#0D7377]/30 focus-visible:outline-none ${
+            className={`focus-visible:ring-primary/30 flex h-9 w-full items-center justify-center gap-2 rounded-[7px] px-3 text-[10px] font-bold transition-colors focus-visible:ring-2 focus-visible:outline-none ${
               isUploaded
-                ? "border border-[#BFDCCD] bg-white text-[#15704F] hover:border-[#8FC6AA] hover:bg-[#F1FAF5]"
-                : "bg-[#006B6E] text-white hover:bg-[#075A5E]"
+                ? "bg-card border border-emerald-300 text-emerald-700 hover:border-emerald-400 hover:bg-emerald-50/60 dark:border-emerald-800/60 dark:text-emerald-300 dark:hover:bg-emerald-950/30"
+                : "bg-primary text-primary-foreground hover:bg-primary/90"
             }`}
           >
             {isUploaded ? (
@@ -692,20 +698,20 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
     const isExpired = item.expiration_status === "expired";
     const isExpiringSoon = item.expiration_status === "expiring_soon";
 
-    let borderClass = "border-[#D5E0E7] bg-white";
-    let iconClass = "bg-[#E7F2F7] text-[#0D7377]";
-    let statusClass = "text-[#7890A3]";
+    let borderClass = "border-border bg-card";
+    let iconClass = "bg-primary/10 text-primary";
+    let statusClass = "text-muted-foreground";
     let statusLabel = "Optional";
 
     if (isExpired) {
-      borderClass = "border-[#D98B94] bg-[#FFF7F8]";
-      iconClass = "bg-[#FDEBEC] text-[#B4232D]";
-      statusClass = "text-[#B4232D]";
+      borderClass = "border-red-300 bg-red-50/70 dark:border-red-800/60 dark:bg-red-950/30";
+      iconClass = "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300";
+      statusClass = "text-red-700 dark:text-red-300";
       statusLabel = "Expired";
     } else if (isExpiringSoon) {
-      borderClass = "border-[#E7C27A] bg-[#FFFBF2]";
-      iconClass = "bg-[#FFF1D8] text-[#A15C00]";
-      statusClass = "text-[#A15C00]";
+      borderClass = "border-amber-300 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30";
+      iconClass = "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300";
+      statusClass = "text-amber-700 dark:text-amber-300";
 
       if (item.days_until_expiry === 0) {
         statusLabel = "Expires today";
@@ -717,20 +723,21 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         statusLabel = "Expiring Soon";
       }
     } else if (isUploaded) {
-      borderClass = "border-[#A8D8BE] bg-[#F7FCF9]";
-      iconClass = "bg-[#E5F5EE] text-[#15704F]";
-      statusClass = "text-[#15704F]";
+      borderClass =
+        "border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/60 dark:bg-emerald-950/25";
+      iconClass = "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300";
+      statusClass = "text-emerald-700 dark:text-emerald-300";
       statusLabel = "Uploaded";
     } else if (isRequired) {
-      borderClass = "border-[#E0A3A8] bg-[#FFF9F9]";
-      iconClass = "bg-[#FDEBEC] text-[#BE3542]";
-      statusClass = "text-[#B4232D]";
+      borderClass = "border-red-200 bg-red-50/40 dark:border-red-800/50 dark:bg-red-950/20";
+      iconClass = "bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300";
+      statusClass = "text-red-700 dark:text-red-300";
       statusLabel = "Required";
     }
 
     // A conditional row is not the same as "Optional".
     if (!isUploaded && !isRequired && item.visibility_note) {
-      statusClass = "text-[#A15C00]";
+      statusClass = "text-amber-700 dark:text-amber-300";
       statusLabel = "Confirm if required";
     }
 
@@ -757,7 +764,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         </div>
 
         {/* Document name */}
-        <span className="mt-2 line-clamp-2 w-full text-[10px] leading-[1.3] font-semibold text-[#10233C]">
+        <span className="text-foreground mt-2 line-clamp-2 w-full text-[10px] leading-[1.3] font-semibold">
           {item.title}
         </span>
 
@@ -770,9 +777,9 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
   if (isLoading) {
     return (
       <div className="flex min-h-[180px] flex-col items-center justify-center text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#AFDBDB] border-t-[#0D7377]" />
+        <div className="border-primary/30 border-t-primary h-8 w-8 animate-spin rounded-full border-2" />
 
-        <p className="mt-3 text-[12px] font-medium text-[#526579]">
+        <p className="text-muted-foreground mt-3 text-[12px] font-medium">
           Preparing your document checklist…
         </p>
       </div>
@@ -782,15 +789,15 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
   if (!documents) {
     return (
       <div className="flex min-h-[220px] flex-col items-center justify-center px-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E8D7D9] bg-[#FFF7F8] text-[#B4232D]">
+        <div className="border-destructive/30 bg-destructive/10 text-destructive flex h-12 w-12 items-center justify-center rounded-full border">
           <AlertTriangle size={20} strokeWidth={1.9} />
         </div>
 
-        <h3 className="mt-4 text-[13px] font-bold text-[#10233C]">
+        <h3 className="text-foreground mt-4 text-[13px] font-bold">
           We couldn’t load your document checklist
         </h3>
 
-        <p className="mt-1.5 max-w-[420px] text-[11px] leading-[1.6] text-[#607487]">
+        <p className="text-muted-foreground mt-1.5 max-w-[420px] text-[11px] leading-[1.6]">
           Something went wrong while retrieving your document information. Please try again in a
           moment.
         </p>
@@ -798,7 +805,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
         <button
           type="button"
           onClick={loadDocuments}
-          className="mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-[8px] bg-[#0D7377] px-4 text-[10px] font-semibold text-white transition-colors hover:bg-[#096468] focus-visible:ring-2 focus-visible:ring-[#0D7377]/30 focus-visible:outline-none"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/30 mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-[8px] px-4 text-[10px] font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
           Try Again
         </button>
@@ -839,14 +846,14 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
 
   return (
     <>
-      <section className="rounded-[16px] bg-[#F5F7FC] px-4 py-1 sm:px-6">
+      <section className="rounded-[16px] px-4 py-1 sm:px-6">
         <div className="flex flex-col gap-3">{SECTION_CONFIGS.map(renderSummaryCard)}</div>
       </section>
 
       <AnimatePresence>
         {modalType === "section" && activeConfig && (
           <motion.div
-            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#122033]/40 p-3 backdrop-blur-[2px] sm:p-5"
+            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/50 p-3 backdrop-blur-[2px] sm:p-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -879,15 +886,15 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                 duration: 0.22,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex max-h-[calc(100vh-24px)] w-full max-w-[1180px] flex-col overflow-hidden rounded-[15px] border border-[#DCE5ED] bg-white shadow-[0_24px_80px_rgba(17,34,52,0.24)] sm:max-h-[calc(100vh-48px)]"
+              className="border-border bg-card flex max-h-[calc(100vh-24px)] w-full max-w-[1180px] flex-col overflow-hidden rounded-[15px] border shadow-[0_24px_80px_rgba(17,34,52,0.24)] sm:max-h-[calc(100vh-48px)]"
             >
-              <header className="shrink-0 border-b border-[#E8EEF3] px-4 py-4 sm:px-7 sm:py-5">
+              <header className="border-border shrink-0 border-b px-4 py-4 sm:px-7 sm:py-5">
                 <div className="flex items-start gap-3">
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] ${
                       activeConfig.tone === "attention"
-                        ? "bg-[#FDEBEC] text-[#BE3542]"
-                        : "bg-[#E8F2FA] text-[#0D7377]"
+                        ? "bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400"
+                        : "bg-primary/10 text-primary"
                     }`}
                   >
                     {activeConfig.icon}
@@ -897,12 +904,12 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                     <div className="flex flex-wrap items-center gap-2">
                       <h2
                         id="document-section-title"
-                        className="text-[16px] font-bold text-[#10233C] sm:text-[18px]"
+                        className="text-foreground text-[16px] font-bold sm:text-[18px]"
                       >
                         {activeConfig.title}
                       </h2>
 
-                      <span className="rounded-full bg-[#E7F3F7] px-2 py-1 text-[9px] font-semibold text-[#315C76]">
+                      <span className="rounded-full bg-blue-50 px-2 py-1 text-[9px] font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                         {activeItems.length} {activeItems.length === 1 ? "Document" : "Documents"}
                       </span>
                     </div>
@@ -914,11 +921,11 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                       onClick={handleExport}
                       disabled={isExporting || !activeItems.length}
                       aria-label="Export document checklist"
-                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-[7px] border border-[#C8D7DF] bg-white px-3 text-[10px] font-semibold text-[#315C76] transition-colors hover:border-[#AFDBDB] hover:bg-[#F1F8F8] hover:text-[#0D7377] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="border-border bg-card text-foreground hover:border-primary/40 hover:bg-primary/10 hover:text-primary inline-flex h-8 items-center justify-center gap-1.5 rounded-[7px] border px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isExporting ? (
                         <>
-                          <span className="h-3 w-3 animate-spin rounded-full border-2 border-[#AFDBDB] border-t-[#0D7377]" />
+                          <span className="border-primary/30 border-t-primary h-3 w-3 animate-spin rounded-full border-2" />
                           Exporting...
                         </>
                       ) : (
@@ -933,7 +940,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                       type="button"
                       onClick={closeModal}
                       aria-label="Close document list"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] text-[#526579] transition-colors hover:bg-[#F0F4F7] hover:text-[#10233C]"
+                      className="text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] transition-colors"
                     >
                       <X size={17} />
                     </button>
@@ -950,7 +957,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                 </div>
               </header>
 
-              <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#FBFCFE] px-4 py-5 sm:px-7 sm:py-7">
+              <div className="bg-background min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-7 sm:py-7">
                 {activeItems.length ? (
                   <>
                     {/* Desktop / tablet document grid */}
@@ -967,39 +974,39 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                   </>
                 ) : (
                   <div className="flex min-h-[220px] flex-col items-center justify-center text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E7F6F0] text-[#167056]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       <CheckCircle2 size={22} />
                     </div>
 
                     {selectedSection === "needs_attention" ? (
                       <>
-                        <p className="mt-3 text-[13px] font-bold text-[#10233C]">
+                        <p className="text-foreground mt-3 text-[13px] font-bold">
                           All documents are up to date
                         </p>
 
-                        <p className="mt-1 max-w-[360px] text-[11px] leading-[1.5] text-[#607487]">
+                        <p className="text-muted-foreground mt-1 max-w-[360px] text-[11px] leading-[1.5]">
                           There are currently no expired or soon-to-expire documents requiring
                           action.
                         </p>
                       </>
                     ) : selectedSection === "post_appointment" ? (
                       <>
-                        <p className="mt-3 text-[13px] font-bold text-[#10233C]">
+                        <p className="text-foreground mt-3 text-[13px] font-bold">
                           No documents to prepare yet
                         </p>
 
-                        <p className="mt-1 max-w-[360px] text-[11px] leading-[1.5] text-[#607487]">
+                        <p className="text-muted-foreground mt-1 max-w-[360px] text-[11px] leading-[1.5]">
                           Your post-appointment interview documents will appear here when
                           applicable.
                         </p>
                       </>
                     ) : (
                       <>
-                        <p className="mt-3 text-[13px] font-bold text-[#10233C]">
+                        <p className="text-foreground mt-3 text-[13px] font-bold">
                           No CEAC documents found
                         </p>
 
-                        <p className="mt-1 max-w-[360px] text-[11px] leading-[1.5] text-[#607487]">
+                        <p className="text-muted-foreground mt-1 max-w-[360px] text-[11px] leading-[1.5]">
                           There are currently no CEAC documents in this checklist.
                         </p>
                       </>
@@ -1008,16 +1015,16 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
                 )}
               </div>
 
-              <footer className="flex shrink-0 flex-col gap-3 border-t border-[#E8EEF3] bg-[#F8FAFC] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                <div className="flex items-center gap-2 text-[9px] font-medium tracking-[0.04em] text-[#526579]">
-                  <ShieldAlert size={13} className="text-[#0D7377]" />
+              <footer className="border-border bg-muted/40 flex shrink-0 flex-col gap-3 border-t px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                <div className="text-muted-foreground flex items-center gap-2 text-[9px] font-medium tracking-[0.04em]">
+                  <ShieldAlert size={13} className="text-primary" />
                   256-bit encrypted document vault
                 </div>
 
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="h-9 rounded-[7px] border border-[#BFCBD5] bg-white px-5 text-[10px] font-semibold text-[#354B5F] transition-colors hover:bg-[#F1F5F8]"
+                  className="border-border bg-card text-foreground hover:bg-muted h-9 rounded-[7px] border px-5 text-[10px] font-semibold transition-colors"
                 >
                   Close
                 </button>

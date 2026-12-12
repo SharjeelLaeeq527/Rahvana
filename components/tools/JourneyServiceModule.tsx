@@ -165,7 +165,7 @@ export const JourneyServiceModule: React.FC<JourneyServiceModuleProps> = ({
               <button
                 type="button"
                 onClick={onOpen}
-                className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-teal-700 hover:underline"
+                className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-primary hover:underline"
               >
                 Start a new request <ArrowRight size={13} />
               </button>

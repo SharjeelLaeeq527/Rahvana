@@ -421,14 +421,14 @@
   --mu:    #94a3b8;       /* was #6f7a79 */
 
   /* Surfaces */
-  --surface: #111f20;
-  --surface-glass: rgba(17, 31, 32, 0.85);
+  --surface: #111a2e;
+  --surface-glass: rgba(17, 26, 46, 0.85);
 
   /* Brand teal */
   --teal:  #2dd4bf;       /* was #0e5a5e */
   --teald: #14b8a6;       /* was #093f43 */
-  --tl:    #0f2a2a;       /* was #e1edec */
-  --tm:    #134040;       /* was #c3dad7 */
+  --tl:    #13263d;       /* was #e1edec */
+  --tm:    #1d3854;       /* was #c3dad7 */
 
   /* Semantic */
   --sand:  #3d2a0a;       /* was #ece2cb — amber-tinted dark */
@@ -438,7 +438,7 @@
   --brickl:#3b1a1f;       /* was #f1dcd8 */
 
   /* Page bg */
-  --bg:    #0d1717;       /* was #f1efea */
+  --bg:    #0b1220;       /* was #f1efea */
 
   /* Shadow */
   --sh: 0 0 0 1px rgba(255,255,255,0.05), 0 4px 16px rgba(0,0,0,0.3);
@@ -446,19 +446,19 @@
 
 /* ── Structural backgrounds ─────────────────────────────────────────────── */
 .dark .rvm .card {
-  background: #111f20;
+  background: #111a2e;
 }
 
 /* Hero gradient — dark, with subtle dot pattern retained */
 .dark .rvm .hero {
   background:
     radial-gradient(rgba(45, 212, 191, 0.07) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    linear-gradient(160deg, #0f2a2a, #0d1717);
+    linear-gradient(160deg, #13223b, #0b1220);
 }
 
 /* Lock screen overlay */
 .dark .rvm .csk {
-  background: rgba(13, 23, 23, 0.86);
+  background: rgba(11, 18, 32, 0.86);
 }
 
 /* Upcoming list separator */
@@ -468,7 +468,7 @@
 
 /* Calendar nav buttons */
 .dark .rvm .cal .nb button {
-  background: #1a2e30;
+  background: #1e293b;
   color: var(--teal);
 }
 
@@ -495,10 +495,10 @@
 }
 .dark .rvm .c3 .cur {
   background: var(--teal);
-  color: #0d1717;
+  color: #0b1220;
 }
 .dark .rvm .nav {
-  background: rgba(17, 31, 32, 0.92);
+  background: rgba(17, 26, 46, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .dark .rvm .rs.n i {
@@ -506,7 +506,7 @@
   box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 2.5px rgba(255, 255, 255, 0.2);
 }
 .dark .rvm .fm input {
-  background: #1a2e30;
+  background: #1e293b;
   border-color: rgba(255, 255, 255, 0.12);
   color: var(--ink);
 }
