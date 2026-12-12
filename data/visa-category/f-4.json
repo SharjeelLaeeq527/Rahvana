@@ -295,7 +295,7 @@
                     "id": "q2s2b",
                     "label": "Father's Earlier Marriages",
                     "question": "If the father or either mother had an earlier marriage, did each earlier marriage legally end before the later marriage took place?",
-                    "helper": "For paternal half-siblings, USCIS requires the father's marriage certificate to each mother and evidence that any prior marriages of the father or either mother legally ended. U.S. immigration law does not recognize polygamous marriages. If an earlier marriage overlapped with a later marriage, the later marriage was invalid and the sibling relationship through that marriage does not qualify.",
+                    "helper": "For paternal half-siblings, USCIS requires the father's marriage certificate to each mother and evidence that any prior marriages of the father or either mother legally ended. U.S. immigration law does not recognize polygamous marriages. If an earlier marriage overlapped with a later one, the later marriage may not be valid, so a sibling born from it is treated as born outside marriage. The relationship can then still qualify through legitimation or a genuine father-child relationship; get legal review.",
                     "type": "single",
                     "options": [
                       {
@@ -766,7 +766,7 @@
                     ]
                   }
                 ],
-                "result_logic": "(function() { var p = answers['q3s1'] || []; var s = answers['q3s3'] || []; var relType = answers['q2s1']; var nameMatch = answers['q3s2']; if (!p.includes('petitioner_birth') || !p.includes('beneficiary_birth')) return { state: \"stop\", title: \"Both siblings' birth certificates are required\", body: \"For any sibling relationship, you must have both the petitioner's and beneficiary's birth certificates showing the shared parent's name. Without both birth certificates, the F-4 petition cannot be filed.\" }; if (p.includes('none') && (s.includes('none') || s.length === 0)) return { state: \"review\", title: \"Sibling relationship evidence is currently insufficient\", body: \"No primary or credible secondary evidence was identified beyond the two birth certificates. Do not file until both siblings' records have been obtained or their unavailability is properly documented.\" }; if (relType === 'half_father' && !p.includes('parents_marriage')) return { state: \"stop\", title: \"Paternal half-sibling evidence is missing critical documents\", body: \"For a half-sibling relationship through the father, you must provide the father's marriage certificate to each mother. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'step' && !p.includes('step_marriage')) return { state: \"stop\", title: \"Step-sibling evidence is missing critical documents\", body: \"For a step-sibling relationship, you must provide the marriage certificate that created the step-relationship. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'adopted' && !p.includes('adoption')) return { state: \"stop\", title: \"Adoption evidence is missing critical documents\", body: \"For adopted siblings, you must provide the final adoption decree with evidence of custody and residence. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'half_father' && answers['q2s2'] === 'no') { if (!p.includes('legitimation') && !p.includes('father_child_evidence')) return { state: \"stop\", title: \"Evidence of legitimation or father-child relationship is required\", body: \"For a half-sibling born to unmarried parents, you must provide either legitimation records (issued before the sibling turned 18) OR evidence of a genuine father-child relationship (financial support, school records, correspondence, parental involvement) established while the sibling was unmarried and under 21. Without one of these, the relationship does not qualify.\" }; } if (nameMatch !== 'match' && nameMatch !== 'diff_proof') { if (!s.includes('frc') && nameMatch === 'diff_no_proof') return { state: \"caution\", title: \"Name difference evidence is weak without an FRC\", body: \"When birth certificates show different names for the shared parent, a NADRA Family Registration Certificate (FRC) is valuable evidence. Try to obtain an FRC to strengthen the case.\" }; } if (p.includes('none') || s.includes('none') || ['diff_no_proof','unsure'].includes(nameMatch) || answers['q3s4'] === 'can_get' || answers['q3s4'] === 'no') return { state: \"caution\", title: \"The relationship may qualify, evidence preparation is incomplete\", body: \"Some birth records, name-difference evidence, secondary evidence, or translations still need to be gathered. Address these gaps before filing to reduce the risk of a request for evidence or a denial.\" }; return { state: \"pass\", title: \"The sibling relationship appears documentable\", body: \"Both siblings' birth certificates and the required relationship-specific evidence are identifiable, and translation needs appear manageable.\" }; })()"
+                "result_logic": "(function() { var p = answers['q3s1'] || []; var s = answers['q3s3'] || []; var relType = answers['q2s1']; var nameMatch = answers['q3s2']; if (!p.includes('petitioner_birth') || !p.includes('beneficiary_birth')) { if (s.includes('unavailability') && (s.includes('frc') || s.includes('early_records') || s.includes('affidavits'))) return { state: \"caution\", title: \"A birth certificate is missing, secondary evidence is needed\", body: \"USCIS expects both siblings' birth certificates. When one truly cannot be obtained, submit an official statement that the record is unavailable plus secondary evidence such as the NADRA FRC, early school or medical records, and affidavits. USCIS may still ask for more.\" }; return { state: \"stop\", title: \"Both siblings' birth certificates are required\", body: \"USCIS expects both siblings' birth certificates showing the shared parent. If one cannot be obtained, you need an official statement that it is unavailable plus secondary evidence (FRC, early records, affidavits). Do not file until you have one of these.\" }; } if (p.includes('none') && (s.includes('none') || s.length === 0)) return { state: \"review\", title: \"Sibling relationship evidence is currently insufficient\", body: \"No primary or credible secondary evidence was identified beyond the two birth certificates. Do not file until both siblings' records have been obtained or their unavailability is properly documented.\" }; if (relType === 'half_father' && answers['q2s2'] !== 'no' && !p.includes('parents_marriage')) return { state: \"stop\", title: \"Paternal half-sibling evidence is missing critical documents\", body: \"For a half-sibling relationship through the father, you must provide the father's marriage certificate to each mother. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'step' && !p.includes('step_marriage')) return { state: \"stop\", title: \"Step-sibling evidence is missing critical documents\", body: \"For a step-sibling relationship, you must provide the marriage certificate that created the step-relationship. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'adopted' && !p.includes('adoption')) return { state: \"stop\", title: \"Adoption evidence is missing critical documents\", body: \"For adopted siblings, you must provide the final adoption decree with evidence of custody and residence. This is a required document and cannot be substituted with secondary evidence alone.\" }; if (relType === 'half_father' && answers['q2s2'] === 'no') { if (!p.includes('legitimation') && !p.includes('father_child_evidence')) return { state: \"stop\", title: \"Evidence of legitimation or father-child relationship is required\", body: \"For a half-sibling born to unmarried parents, you must provide either legitimation records (issued before the sibling turned 18) OR evidence of a genuine father-child relationship (financial support, school records, correspondence, parental involvement) established while the sibling was unmarried and under 21. Without one of these, the relationship does not qualify.\" }; } if (nameMatch !== 'match' && nameMatch !== 'diff_proof') { if (!s.includes('frc') && nameMatch === 'diff_no_proof') return { state: \"caution\", title: \"Name difference evidence is weak without an FRC\", body: \"When birth certificates show different names for the shared parent, a NADRA Family Registration Certificate (FRC) is valuable evidence. Try to obtain an FRC to strengthen the case.\" }; } if (p.includes('none') || s.includes('none') || ['diff_no_proof','unsure'].includes(nameMatch) || answers['q3s4'] === 'can_get' || answers['q3s4'] === 'no') return { state: \"caution\", title: \"The relationship may qualify, evidence preparation is incomplete\", body: \"Some birth records, name-difference evidence, secondary evidence, or translations still need to be gathered. Address these gaps before filing to reduce the risk of a request for evidence or a denial.\" }; return { state: \"pass\", title: \"The sibling relationship appears documentable\", body: \"Both siblings' birth certificates and the required relationship-specific evidence are identifiable, and translation needs appear manageable.\" }; })()"
               },
               {
                 "id": "q4",
@@ -1575,7 +1575,7 @@
             "Complete Part 2: Petitioner Information, including personal details, parents, address history, marital history, and employment.",
             "Complete Part 3: Petitioner Biographic Information.",
             "Complete Part 4: Beneficiary Information, including personal details, address and employment history, marital history, and information about their spouse and children.",
-            "In Part 4, select the appropriate option for immigrant visa processing abroad (Question 62). Select only one of Questions 61 or 62.",
+            "In Part 4, answer the question about where the beneficiary will apply: choose immigrant visa processing at a U.S. Embassy or Consulate abroad (Islamabad), not adjustment of status in the U.S.",
             "Complete Part 5: Other Information, including details of any previous petitions, if applicable.",
             "Complete Part 6: Petitioner's Statement, Contact Information, Declaration, and Signature.",
             "Complete Part 7 if an interpreter helped and Part 8 if someone else prepared the petition.",
@@ -1619,7 +1619,7 @@
             ],
             "launch_module": {
               "icon": "form",
-              "eyebrow": "Autoform Filler · USCIS Form I-130",
+              "eyebrow": "Autoform Filler - USCIS Form I-130",
               "heading": "Guided completion, start to finish",
               "features": [
                 "Question-by-question guided flow",
@@ -1697,7 +1697,7 @@
             ],
             "launch_module": {
               "icon": "shield",
-              "eyebrow": "Official USCIS · myUSCIS Portal",
+              "eyebrow": "Official USCIS - myUSCIS Portal",
               "heading": "Create your secure USCIS online account",
               "features": [
                 "Free USCIS online account at myaccount.uscis.gov",
@@ -1734,7 +1734,7 @@
             "wallet_integration": {
               "portal_type": "USCIS"
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Credentials are stored locally for your session only. Manage them in your Portal Wallet."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Credentials you choose to save are kept encrypted in your Rahvana Portal Wallet."
           },
           "applicant_scope": "case"
         },
@@ -1776,13 +1776,13 @@
             ],
             "launch_module": {
               "icon": "portal",
-              "eyebrow": "USCIS Portal · myaccount.uscis.gov",
+              "eyebrow": "USCIS Portal - myaccount.uscis.gov",
               "heading": "Start the online I-130 petition on USCIS",
               "features": [
                 "Sign in at myaccount.uscis.gov",
                 "Click \"File a Form Online\" on the dashboard",
                 "Select Form I-130 and begin the draft",
-                "You can save your draft and return to it; USCIS generally keeps drafts for 30 days after your last activity."
+                "You can save your draft and return to it; USCIS can delete unsubmitted drafts after a period of inactivity, so finish and submit without long gaps."
               ],
               "button_label": "Go to USCIS Portal",
               "button_launched_label": "Portal Opened",
@@ -1939,7 +1939,7 @@
                     "label": "Start Form"
                   }
                 ],
-                "note": "You can save your draft and return later. USCIS generally keeps drafts for 30 days after your last activity."
+                "note": "You can save your draft and return later. USCIS can delete unsubmitted drafts after a period of inactivity, so finish and submit without long gaps."
               },
               {
                 "label": "Step 8 of 8, Fill Required Fields",
@@ -2003,7 +2003,7 @@
             ],
             "launch_module": {
               "icon": "upload",
-              "eyebrow": "USCIS Portal · Evidence Upload Phase",
+              "eyebrow": "USCIS Portal - Evidence Upload Phase",
               "heading": "Attach your evidence files to the I-130 filing",
               "features": [
                 "Sign in and open your I-130 draft",
@@ -2161,7 +2161,7 @@
               "icon": "submit",
               "stripe_variant": "green",
               "bg_color": "#101e35",
-              "eyebrow": "USCIS Portal · Review Phase",
+              "eyebrow": "USCIS Portal - Review Phase",
               "heading": "Review your filing and sign it",
               "features": [
                 "Review the full filing summary in the portal",
@@ -2285,7 +2285,7 @@
           "step_key": "step_1_9",
           "step_number": 9,
           "step_name": "Pay Fee & Submit",
-          "step_short_description": "$625 online · non-refundable",
+          "step_short_description": "$625 online - non-refundable",
           "step_type": "tool",
           "branch": "online",
           "visible_when": {
@@ -2322,7 +2322,7 @@
               "icon": "payment",
               "stripe_variant": "gold",
               "bg_color": "#121c2e",
-              "eyebrow": "USCIS Portal · Payment Phase",
+              "eyebrow": "USCIS Portal - Payment Phase",
               "heading": "Pay the filing fee and submit the I-130",
               "features": [
                 "Payment follows the review and signature stage",
@@ -2334,7 +2334,7 @@
             "fee_block": {
               "label": "Current online fee",
               "amount": "$625",
-              "note": "Form I-130 · online filing",
+              "note": "Form I-130 - online filing",
               "details": [
                 "Confirm the exact amount shown in your USCIS account",
                 "Fees are confirmed non-refundable once submitted",
@@ -2406,7 +2406,7 @@
             "filingMethod": "paper"
           },
           "display_number_override": 5,
-          "step_description": "Before mailing your petition to USCIS, download and print the completed Form I-130 generated through Rahvana's Autoform Filler. Print every page single-sided on US Letter-size paper (8.5 × 11 inches), and make sure the form is complete and readable.",
+          "step_description": "Before mailing your petition to USCIS, download and print the completed Form I-130 generated through Rahvana's Autoform Filler. Print every page single-sided on US Letter-size paper (8.5 x 11 inches), and make sure the form is complete and readable.",
           "who": "Petitioner",
           "where": "uscis.gov/i-130",
           "timeline": "1-2 hours",
@@ -2419,7 +2419,7 @@
             "hero_description": "Use the completed Form I-130 generated through Rahvana's Autoform Filler. Print every page single-sided on US Letter-size paper, keep the pages in order, and make sure the edition date and page numbers are visible.",
             "badge": "Paper-only step",
             "action_tips": [
-              "Print every page single-sided on US Letter-size paper (8.5 × 11 inches).",
+              "Print every page single-sided on US Letter-size paper (8.5 x 11 inches).",
               "Use the same current Form I-130 edition for every page, with page numbers and edition date visible.",
               "Check that all pages are complete, clear, and readable before assembling your filing packet."
             ],
@@ -2459,12 +2459,12 @@
               },
               {
                 "title": "Check print settings",
-                "description": "Use single-sided US Letter-size paper (8.5 × 11 inches) and keep the edition date and page numbers visible."
+                "description": "Use single-sided US Letter-size paper (8.5 x 11 inches) and keep the edition date and page numbers visible."
               }
             ],
             "guide_steps": [
               {
-                "label": "Print guide · Step 1",
+                "label": "Print guide - Step 1",
                 "title": "Navigate to the Print Hard Copy step",
                 "text": "In USCIS Petition Filing, navigate to the <strong>Print Hard Copy of the Form</strong> step, and click on <strong>Print I-130</strong> button.",
                 "url": "uscis-petition",
@@ -2472,7 +2472,7 @@
                 "note": "Rahvana requires the completed Form I-130 to be available in your Document Vault before you can use the print option. Upload it there first if it is missing."
               },
               {
-                "label": "Print guide · Step 2",
+                "label": "Print guide - Step 2",
                 "title": "Open the preview modal and click Print",
                 "text": "After clicking the button, the preview modal will open. Look for the <strong>Print icon</strong> in the top toolbar and click it to open your system's print dialog.",
                 "url": "preview-modal",
@@ -2480,7 +2480,7 @@
                 "note": "The print icon typically appears as a printer symbol in the document toolbar."
               },
               {
-                "label": "Print guide · Step 3",
+                "label": "Print guide - Step 3",
                 "title": "Select destination and pages",
                 "text": "In the print dialog, select your printer destination from the available options. Choose which pages you want to print or keep the default to print all pages.",
                 "url": "print-options",
@@ -2488,15 +2488,15 @@
                 "note": "Make sure you have a compatible printer connected and selected."
               },
               {
-                "label": "Print guide · Step 4",
+                "label": "Print guide - Step 4",
                 "title": "Set paper size and orientation",
-                "text": "Select <strong>US Letter size (8.5 × 11 inches)</strong> and print on one side of each page. Adjust the scale and margins as needed to ensure the form's page numbers and edition date remain visible.",
+                "text": "Select <strong>US Letter size (8.5 x 11 inches)</strong> and print on one side of each page. Adjust the scale and margins as needed to ensure the form's page numbers and edition date remain visible.",
                 "url": "paper-setup",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step11/4-select-paper-size.png\" alt=\"Set paper size\" style=\"width:100%; \" />",
                 "note": "USCIS requires standard US Letter-size pages printed single-sided. Do not use A4 paper for your paper filing."
               },
               {
-                "label": "Print guide · Step 5",
+                "label": "Print guide - Step 5",
                 "title": "Click Print and wait for completion",
                 "text": "Click the <strong>Print</strong> button and wait for your printer to complete the print job. Don't close the preview or dialog until printing is finished.",
                 "url": "final-print",
@@ -2504,7 +2504,7 @@
                 "note": "Check that all pages printed clearly and are not faded or cut off before proceeding."
               },
               {
-                "label": "Download guide · Step 1",
+                "label": "Download guide - Step 1",
                 "title": "Navigate to the Print Hard Copy step",
                 "text": "In USCIS Petition Filing, navigate to the <strong>Print Hard Copy of the Form</strong> step, and click the <strong>Print I-130</strong> button.",
                 "url": "uscis-petition",
@@ -2512,7 +2512,7 @@
                 "note": "If you have not added this document in the Document Vault yet, you will get an error. First upload the document there, then try again."
               },
               {
-                "label": "Download guide · Step 2",
+                "label": "Download guide - Step 2",
                 "title": "Open preview modal and click Download",
                 "text": "After clicking the button, the preview modal will open. Look for the <strong>Download icon</strong> in the top toolbar and click it to download the document to your computer.",
                 "url": "preview-modal",
@@ -2520,7 +2520,7 @@
                 "note": "The download icon typically appears as a downward arrow or download symbol in the document toolbar."
               },
               {
-                "label": "Download guide · Step 3",
+                "label": "Download guide - Step 3",
                 "title": "Choose save location and filename",
                 "text": "When the save dialog appears, select the destination folder on your computer where you want to store the file. Give it a clear name like <strong>I-130_Final.pdf</strong> and click <strong>Save</strong>.",
                 "url": "save-location",
@@ -2623,7 +2623,7 @@
             },
             "guide_steps": [
               {
-                "label": "Payment guide · Step 1",
+                "label": "Payment guide - Step 1",
                 "title": "Go to the official USCIS fee schedule page",
                 "text": "Open the official USCIS fee schedule at <strong>uscis.gov/g-1055</strong> and select <strong>I-130, Petition for Alien Relative</strong> from the form dropdown to see the current filing fees. This is the only place you should confirm the fee amount, do not rely on any saved screenshot or old amount.",
                 "url": "uscis.gov/g-1055?form=i-130",
@@ -2631,7 +2631,7 @@
                 "note": "Type 'I-13' in the search field and select 'I-130, Petition for Alien Relative' from the dropdown that appears."
               },
               {
-                "label": "Payment guide · Step 2",
+                "label": "Payment guide - Step 2",
                 "title": "Check the current I-130 filing fees",
                 "text": "After selecting I-130, the page shows the current filing fees for Form I-130. Review the fee for <strong>Paper Filing</strong> before preparing your payment. Have the exact amount ready before assembling the final mailing packet.",
                 "url": "uscis.gov/g-1055?form=i-130",
@@ -2639,15 +2639,15 @@
                 "note": "You are filing by paper, so the applicable fee is the Paper Filing Fee. Prepare payment for this exact amount before packet assembly."
               },
               {
-                "label": "Payment guide · Step 3",
+                "label": "Payment guide - Step 3",
                 "title": "Choose your paper-filing payment method",
-                "text": "USCIS no longer accepts personal/business checks, money orders, or cashier's checks. You must use one of the approved payment options:<ul style=\"margin-top: 8px; margin-bottom: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;\"><li><strong>Option A:</strong> Pay by credit, debit, or prepaid card using <strong>Form G-1450</strong> (Authorization for Credit Card Transactions).</li><li><strong>Option B:</strong> Pay from a U.S. bank account (ACH) using <strong>Form G-1650</strong>.</li><li><strong>Option C:</strong> If you cannot pay electronically, request an exemption from the electronic payment requirement with <strong>Form G-1651</strong> (Exemption for Paper Fee Payment). This is not a fee waiver: the filing fee still has to be paid.</li></ul><div style=\"margin-top: 14px; padding: 12px 14px; background: #f0f7ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px;\"><div style=\"font-weight: 700; font-size: 13px; color: #1e3a8a; margin-bottom: 4px;\">USCIS Form G-1651 Exemption Requirements</div><div style=\"font-size: 12.5px; line-height: 1.5; color: #1e293b; margin-bottom: 6px;\">To request an exemption, you must certify that electronic payment and collection methods are not possible and you meet 1 or more of the following requirements:</div><ul style=\"margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #334155; display: flex; flex-direction: column; gap: 4px;\"><li>You do not have access to banking services or electronic payment systems;</li><li>Electronic disbursement would cause you undue hardship (infrastructure barriers in remote/foreign areas or personal limitations), as discussed in <a href=\"https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/pdf/CFR-2025-title31-vol2-sec208-1.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2563eb; font-weight: 600; text-decoration: underline;\">31 C.F.R. Part 208 (GovInfo Official Citation ↗)</a>;</li><li>Non-electronic transactions are necessary or desirable for national security or law enforcement reasons; or</li><li>There are other circumstances as determined by the secretary of the treasury, as reflected in regulations or other guidance.</li></ul><div style=\"margin-top: 8px; padding: 6px 10px; background: #e0f2fe; border-radius: 6px; font-size: 11.5px; color: #0369a1;\"><strong>Hardship categories under 31 C.F.R. Sec. 208.4:</strong> Infrastructure barriers (foreign/remote regions lacking U.S. digital banking) and personal barriers (financial, physical, or technical inability to manage online banking).</div></div>",
+                "text": "USCIS no longer accepts personal/business checks, money orders, or cashier's checks. You must use one of the approved payment options:<ul style=\"margin-top: 8px; margin-bottom: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;\"><li><strong>Option A:</strong> Pay by credit, debit, or prepaid card using <strong>Form G-1450</strong> (Authorization for Credit Card Transactions).</li><li><strong>Option B:</strong> Pay from a U.S. bank account (ACH) using <strong>Form G-1650</strong>.</li><li><strong>Option C:</strong> If you cannot pay electronically, request an exemption from the electronic payment requirement with <strong>Form G-1651</strong> (Exemption for Paper Fee Payment). This is not a fee waiver: the filing fee still has to be paid.</li></ul><div style=\"margin-top: 14px; padding: 12px 14px; background: #f0f7ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px;\"><div style=\"font-weight: 700; font-size: 13px; color: #1e3a8a; margin-bottom: 4px;\">USCIS Form G-1651 Exemption Requirements</div><div style=\"font-size: 12.5px; line-height: 1.5; color: #1e293b; margin-bottom: 6px;\">To request an exemption, you must certify that electronic payment and collection methods are not possible and you meet 1 or more of the following requirements:</div><ul style=\"margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #334155; display: flex; flex-direction: column; gap: 4px;\"><li>You do not have access to banking services or electronic payment systems;</li><li>Electronic disbursement would cause you undue hardship (infrastructure barriers in remote/foreign areas or personal limitations), as discussed in <a href=\"https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/pdf/CFR-2025-title31-vol2-sec208-1.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2563eb; font-weight: 600; text-decoration: underline;\">31 C.F.R. Part 208 (GovInfo Official Citation)</a>;</li><li>Non-electronic transactions are necessary or desirable for national security or law enforcement reasons; or</li><li>There are other circumstances as determined by the secretary of the treasury, as reflected in regulations or other guidance.</li></ul><div style=\"margin-top: 8px; padding: 6px 10px; background: #e0f2fe; border-radius: 6px; font-size: 11.5px; color: #0369a1;\"><strong>Hardship categories under 31 C.F.R. Sec. 208.4:</strong> Infrastructure barriers (foreign/remote regions lacking U.S. digital banking) and personal barriers (financial, physical, or technical inability to manage online banking).</div></div>",
                 "url": "uscis.gov/forms/all-forms",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1-step7(mailing)/peyment method.png\" alt=\"Payment Methods\" style=\"width:100%; border-radius: 8px; border: 1px solid #e2e8f0;\" />",
                 "note": "Download and print Form G-1450, Form G-1650, or Form G-1651 from uscis.gov and fill it out completely before placing it in the packet."
               },
               {
-                "label": "Payment guide · Step 4",
+                "label": "Payment guide - Step 4",
                 "title": "Place payment at the front of the packet",
                 "text": "Once the payment item is ready, whether it is a completed Form G-1450 (card), Form G-1650 (ACH), or Form G-1651 (exemption from electronic payment), place it at the very front of the mailing packet. The payment form should be the first thing USCIS sees when they open the envelope.",
                 "url": "paper packet",
@@ -2655,7 +2655,7 @@
                 "note": "Keep the payment form separate and easy to reach so packet assembly in the next step stays quick and organized."
               },
               {
-                "label": "Payment guide · Step 5",
+                "label": "Payment guide - Step 5",
                 "title": "Save your payment method in Rahvana and continue",
                 "text": "Once your payment item is ready, go back to the step card and select your payment method from the dropdown shown in the video above. Saving your selection in Rahvana confirms this step is complete and unlocks the next stage of packet assembly.",
                 "url": "rahvana.com/visa-category/f4-journey",
@@ -2746,35 +2746,35 @@
             ],
             "guide_steps": [
               {
-                "label": "Assembly guide · Step 1",
+                "label": "Assembly guide - Step 1",
                 "title": "Start with the payment section",
                 "text": "Keep the prepared filing fee item at the front so the packet is easy to review before mailing.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step8_mail/step1.png\" alt=\"Navigate to print forms\" style=\"width:100%; \" />",
                 "note": "Only move on after the fee has already been prepared and confirmed."
               },
               {
-                "label": "Assembly guide · Step 2",
+                "label": "Assembly guide - Step 2",
                 "title": "Place the forms next",
                 "text": "Put the completed I-130 right behind the payment section as the main filing form.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step8_mail/step2a.png\" alt=\"Place the forms next\" style=\"width:100%; \" />",
                 "note": "Keep the pages complete and in order. Do not mix the form pages into the evidence stack."
               },
               {
-                "label": "Assembly guide · Step 3",
+                "label": "Assembly guide - Step 3",
                 "title": "Add core supporting evidence",
                 "text": "After the forms, add the documents that support the petition, including citizenship proof and relationship evidence.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step8_mail/step3.png\" alt=\"Add core supporting evidence\" style=\"width:100%; \" />",
                 "note": "This is Rahvana's recommended assembly order for clarity. Make sure all required evidence is included."
               },
               {
-                "label": "Assembly guide · Step 4",
+                "label": "Assembly guide - Step 4",
                 "title": "Add translations and relationship evidence",
                 "text": "Place translations and any additional relationship evidence behind the core civil documents.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step8_mail/step4.png\" alt=\"Add translations and relationship evidence\" style=\"width:100%; \" />",
                 "note": "Keep translated copies with the document they support whenever that makes the packet easier to review."
               },
               {
-                "label": "Assembly guide · Step 5",
+                "label": "Assembly guide - Step 5",
                 "title": "Do one final packet check",
                 "text": "Before mailing, confirm the packet is complete, legible, and arranged the way you intend to send it.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step8_mail/step5c.png\" alt=\"Do one final packet check\" style=\"width:100%; \" />",
@@ -2883,7 +2883,7 @@
             "second_card_subtitle": "Store the carrier and tracking number now so the paper branch can rejoin receipt tracking cleanly.",
             "action_button_label": "Save delivery details",
             "action_button_status_heading": "Delivery details saved",
-            "action_button_status_message": "Saved {carrier} · {tracking}",
+            "action_button_status_message": "Saved {carrier} - {tracking}",
             "guide_button_label": "View mailing guide",
             "guide_card": {
               "title": "Mailing guide",
@@ -2926,29 +2926,29 @@
             ],
             "guide_steps": [
               {
-                "label": "Mailing guide · Step 1",
+                "label": "Mailing guide - Step 1",
                 "title": "Assemble Filing Packet",
                 "text": "Organize the completed paper filing into one final mailing packet before shipment. Place the payment and completed forms at the front, then add supporting evidence and translations behind them in a clean review order. Once everything is stacked, flip through the full packet one more time to confirm nothing is missing and every page is readable before sealing it.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step4.jpg\" alt=\"Assemble Filing Packet\" style=\"width:100%;\" />",
                 "note": "Order matters. Payment first, forms next, then supporting documents and translations at the back. A quick final flip-through takes one minute and prevents a missing document from causing a rejection."
               },
               {
-                "label": "Mailing guide · Step 2",
+                "label": "Mailing guide - Step 2",
                 "title": "Confirm the current USCIS filing address",
-                "text": "Open the official USCIS Direct Filing Addresses for Form I-130 page. Because this is an F-4 sibling petition, use the address for a petitioner who lives outside the United States. Choose the address that matches your delivery service: the USPS P.O. Box for USPS, or the street address for FedEx, UPS, or DHL.",
+                "text": "Open the official USCIS Direct Filing Addresses for Form I-130 page. Use the address that matches where the petitioner lives (the petitioner's U.S. state, or the address for petitioners living outside the United States). Choose the address that matches your delivery service: the USPS P.O. Box for USPS, or the street address for FedEx, UPS, or DHL.",
                 "url": "uscis.gov/i-130-addresses",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step1.jpg\" alt=\"Confirm USCIS filing address\" style=\"width:100%;\" />",
                 "note": "USCIS changed its Form I-130 filing locations on December 1, 2026. Always recheck the official address immediately before mailing. The limited embassy-filing exception for certain immediate-relative petitions does not apply to an F-4 sibling petition."
               },
               {
-                "label": "Mailing guide · Step 3",
+                "label": "Mailing guide - Step 3",
                 "title": "Choose a trackable mailing service",
                 "text": "Choose USPS, FedEx, DHL, or UPS and select a service that provides a tracking number. Make sure you use the USCIS address intended for that specific delivery service.",
                 "visual": "<img src=\"/assets/images/ir1-journey/c1_step9(mailing)/step5.jpg\" alt=\"Choose a trackable mailing service\" style=\"width:100%;\" />",
                 "note": "Keep the courier receipt and tracking number. If using FedEx, do not select its Adult Signature Required option; USCIS lockboxes cannot accept those deliveries."
               },
               {
-                "label": "Mailing guide · Step 4",
+                "label": "Mailing guide - Step 4",
                 "title": "Mail the packet and save the tracking details",
                 "text": "As soon as the packet is mailed, save the carrier and tracking number in Rahvana.",
                 "url": "rahvana.com/visa-category/f4-journey",
@@ -2956,7 +2956,7 @@
                 "note": "Do not wait until later to record the tracking number. Save it the same day you mail the packet."
               },
               {
-                "label": "Mailing guide · Step 5",
+                "label": "Mailing guide - Step 5",
                 "title": "Watch for delivery, then wait for the USCIS receipt notice",
                 "text": "After the carrier confirms delivery, keep the delivery record and watch for USCIS to process the filing. If accepted, USCIS will issue a receipt notice. If the package is rejected, USCIS will return it with information about the rejection.",
                 "url": "rahvana.com/visa-category/f4-journey",
@@ -3023,7 +3023,7 @@
               "Receipt numbers use 3 letters followed by 10 numbers.",
               "Save the priority date as soon as it appears on the receipt. For F-4, it decides when your sibling can get a visa.",
               "Upload and manual entry are both supported.",
-              "Tracking should be treated as monitored status lookup rather than a live USCIS feed.",
+              "Rahvana checks the official USCIS status for you; it is not a live feed from USCIS.",
               "If the priority date is missing or wrong on the notice, contact USCIS to request a corrected notice. For F-4, the priority date sets your place in line."
             ],
             "cards": [
@@ -3122,7 +3122,7 @@
                 "sub": "Initial placeholder status stored as the baseline for future comparisons."
               }
             ],
-            "footer_note": "Rahvana can monitor for status changes and notify the user, but this should be presented as managed monitoring around USCIS status tools, not as a guaranteed official USCIS API stream.",
+            "footer_note": "Rahvana checks your case on the official USCIS status tools and tells you when something changes. Always treat your USCIS account and notices as the official record.",
             "tutorial_steps": [
               {
                 "label": "Step 1 of 4, Watch for USCIS acceptance",
@@ -3445,7 +3445,7 @@
               },
               {
                 "type": "rfe",
-                "label": "RFE(Request for Evidence)",
+                "label": "RFE (Request for Evidence)",
                 "icon": "document",
                 "description": "USCIS needs additional evidence or information before it can decide your petition. This is the most common notice. Receiving an RFE does not mean your petition has been denied.",
                 "severity": "standard",
@@ -3453,7 +3453,7 @@
               },
               {
                 "type": "rfi",
-                "label": "RFI(Request for Additional Information)",
+                "label": "RFI (Request for Additional Information)",
                 "icon": "info",
                 "description": "USCIS is asking for clarifying information. Similar in nature to an RFE but typically more limited in scope.",
                 "severity": "standard",
@@ -3461,7 +3461,7 @@
               },
               {
                 "type": "rfo",
-                "label": "RFO(Request for Original Document)",
+                "label": "RFO (Request for Original Document)",
                 "icon": "folder",
                 "description": "USCIS is requesting an original document. You may have submitted a copy where an original is required.",
                 "severity": "standard",
@@ -3469,7 +3469,7 @@
               },
               {
                 "type": "noid",
-                "label": "NOID(Notice of Intent to Deny)",
+                "label": "NOID (Notice of Intent to Deny)",
                 "icon": "alert",
                 "description": "USCIS is considering denying your petition and is giving you a chance to respond. This is more serious than an RFE. Consider consulting a qualified immigration attorney.",
                 "severity": "serious",
@@ -3527,7 +3527,7 @@
           "step_key": "step_1_19",
           "step_number": 19,
           "step_name": "Respond to RFE",
-          "step_short_description": "Request for Evidence · Prepare & submit response",
+          "step_short_description": "Request for Evidence - Prepare & submit response",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "rfe"
@@ -3625,49 +3625,49 @@
             },
             "guide_steps": [
               {
-                "label": "RFE Response · Step 1",
+                "label": "RFE Response - Step 1",
                 "title": "Don't panic, read your RFE first",
                 "text": "An RFE does not mean your petition is denied. USCIS is asking for additional evidence before making a decision. Your first task is to obtain the actual RFE notice and read it carefully, every word of it.",
                 "note": "Get the notice from your USCIS online account at my.uscis.gov or from physical mail. The online account is the recommended first place to check."
               },
               {
-                "label": "RFE Response · Step 2",
+                "label": "RFE Response - Step 2",
                 "title": "Identify exactly what USCIS is requesting",
                 "text": "Do not randomly gather documents. The RFE will specifically identify what is deficient and what USCIS needs. Your response must directly address the specific issue identified in the RFE, nothing more, nothing less.",
                 "note": "For example: 'Submit evidence demonstrating the sibling relationship between petitioner and beneficiary' is different from 'Submit a certified English translation of the birth certificate.' Each requires a different response."
               },
               {
-                "label": "RFE Response · Step 3",
+                "label": "RFE Response - Step 3",
                 "title": "Check the deadline printed on your notice",
                 "text": "The response deadline is printed on your RFE notice. Do not assume you have a specific number of days, the actual notice controls your deadline. USCIS policy states that extensions beyond the permitted response period are generally not granted.",
                 "note": "Mark the deadline in your calendar immediately. Build in time to organize, review, and submit your response well before the deadline."
               },
               {
-                "label": "RFE Response · Step 4",
+                "label": "RFE Response - Step 4",
                 "title": "Organize your evidence by RFE request",
                 "text": "Structure your evidence to match each item USCIS requested. Group documents under the specific request they address. For example, USCIS Request: Proof of sibling relationship: Exhibit A, petitioner's birth certificate, Exhibit B, beneficiary's Birth Registration Certificate, Exhibit C, parents' Nikah Nama & MRC, Exhibit D, Family Registration Certificate (FRC). This structure makes it easy for the USCIS officer to match your response to their request.",
                 "note": "Clear organization significantly helps the reviewing officer understand your response and reduces the chance of important evidence being overlooked."
               },
               {
-                "label": "RFE Response · Step 5",
+                "label": "RFE Response - Step 5",
                 "title": "Write a cover letter",
                 "text": "Prepare a brief cover letter that explains: (1) what USCIS requested, (2) how your response addresses each specific request, and (3) what evidence is included and how it is organized. The cover letter is the roadmap for your response package.",
                 "note": "The cover letter does not need to be lengthy. It should clearly summarize the response contents and make it easy for the officer to navigate your package."
               },
               {
-                "label": "RFE Response · Step 6",
+                "label": "RFE Response - Step 6",
                 "title": "Assemble one complete response package",
                 "text": "Gather your cover letter and all evidence together into one complete response package before submitting. USCIS policy states that when responding to an RFE, materials should generally be submitted together. A partial response is treated as a request for a decision on the record, USCIS does not wait for additional packages or issue another RFE.",
                 "note": "Double-check that every document is included, every translation is certified, and the cover letter is accurate before you submit."
               },
               {
-                "label": "RFE Response · Step 7",
+                "label": "RFE Response - Step 7",
                 "title": "Choose the correct submission method",
                 "text": "Check whether your USCIS online account provides an RFE response portal for your case. If it does, follow the online submission instructions. If your case requires a mailed response, use the address and instructions specified in your RFE notice.",
                 "note": "USCIS has specifically stated that users who respond online should NOT also mail a duplicate response. Follow the method indicated on your notice or in your USCIS account."
               },
               {
-                "label": "RFE Response · Step 8",
+                "label": "RFE Response - Step 8",
                 "title": "Keep a complete copy of everything you submit",
                 "text": "Before submitting, make copies of your complete response package, including the cover letter and all evidence. If submitting by mail, use a trackable carrier and save the tracking number. If submitting online, save a copy of the confirmation.",
                 "note": "Your copy of the response is important if questions arise later about what was submitted and when."
@@ -3703,7 +3703,7 @@
           "step_key": "step_1_20",
           "step_number": 20,
           "step_name": "Respond to RFI",
-          "step_short_description": "Request for Additional Information · Prepare & submit response",
+          "step_short_description": "Request for Additional Information - Prepare & submit response",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "rfi"
@@ -3740,25 +3740,25 @@
             },
             "guide_steps": [
               {
-                "label": "RFI Response · Step 1",
+                "label": "RFI Response - Step 1",
                 "title": "Obtain and read the RFI notice",
                 "text": "Check your USCIS online account at my.uscis.gov or your physical mail for the RFI notice. Read the notice carefully to understand exactly what information USCIS is requesting.",
                 "note": "Read the actual notice to see exactly what USCIS requires and the deadline. Do not assume an RFI is smaller or less serious than an RFE."
               },
               {
-                "label": "RFI Response · Step 2",
+                "label": "RFI Response - Step 2",
                 "title": "Check the response deadline",
                 "text": "The deadline is printed on your RFI notice. Note it immediately and plan your response with enough time to review everything before submitting.",
                 "note": "USCIS generally does not grant extensions beyond the permitted response period. Missing the deadline can result in a denial."
               },
               {
-                "label": "RFI Response · Step 3",
+                "label": "RFI Response - Step 3",
                 "title": "Prepare a clear, direct response",
                 "text": "Respond directly to the information USCIS requested. Provide only what is asked, clear, focused, and accurate. Include a brief cover letter that identifies what was requested and how your response addresses it.",
                 "note": "Clarity is key. A focused response that directly answers the question is more effective than a large unorganized package."
               },
               {
-                "label": "RFI Response · Step 4",
+                "label": "RFI Response - Step 4",
                 "title": "Submit one complete response",
                 "text": "Assemble your complete response into a single submission. Do not submit in pieces. Use the submission method specified in your RFI notice, online portal if available in your USCIS account, or mail if instructed.",
                 "note": "If submitting online, do not also mail a duplicate response. Keep a copy of everything you submit."
@@ -3772,7 +3772,7 @@
           "step_key": "step_1_21",
           "step_number": 21,
           "step_name": "Respond to RFO",
-          "step_short_description": "Request for Original Document · Locate & submit original",
+          "step_short_description": "Request for Original Document - Locate & submit original",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "rfo"
@@ -3809,25 +3809,25 @@
             },
             "guide_steps": [
               {
-                "label": "RFO Response · Step 1",
+                "label": "RFO Response - Step 1",
                 "title": "Identify the specific document requested",
                 "text": "Read your RFO notice carefully. USCIS will identify the specific document it is requesting in original form. Common examples include original birth certificates, original marriage certificates/Nikah Namas, or other original civil documents.",
                 "note": "If you are unsure whether your document is truly the original versus a certified copy, contact the issuing authority to clarify."
               },
               {
-                "label": "RFO Response · Step 2",
+                "label": "RFO Response - Step 2",
                 "title": "Check the response deadline",
                 "text": "The deadline is printed on your RFO notice. Mark it immediately. Plan enough time to locate the document, make a copy for your records, and prepare your submission.",
                 "note": "Do not wait until close to the deadline. Locating original documents, especially civil documents from Pakistan, may take time."
               },
               {
-                "label": "RFO Response · Step 3",
+                "label": "RFO Response - Step 3",
                 "title": "Make a copy before submitting the original",
                 "text": "Before sending any original document to USCIS, make a clear copy for your own records. USCIS receives many documents and originals are not always returned promptly, or may take significant time to be returned.",
                 "note": "Keep your copy in a safe place. If the original is irreplaceable, consider consulting an immigration attorney about the best approach."
               },
               {
-                "label": "RFO Response · Step 4",
+                "label": "RFO Response - Step 4",
                 "title": "Submit using a secure, trackable method",
                 "text": "Send the original document using a secure and trackable shipping method. Include a cover letter identifying the case receipt number, the RFO reference, and what document is enclosed. Follow the submission instructions in your RFO notice.",
                 "note": "Keep the tracking number and delivery confirmation. Once the carrier shows delivered, save that proof."
@@ -3841,7 +3841,7 @@
           "step_key": "step_1_22",
           "step_number": 22,
           "step_name": "Respond to NOID",
-          "step_short_description": "Notice of Intent to Deny · Respond carefully before deadline",
+          "step_short_description": "Notice of Intent to Deny - Respond carefully before deadline",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "noid"
@@ -3889,31 +3889,31 @@
             },
             "guide_steps": [
               {
-                "label": "NOID Response · Step 1",
+                "label": "NOID Response - Step 1",
                 "title": "Obtain and read the NOID notice immediately",
                 "text": "Obtain the NOID notice from your USCIS online account at my.uscis.gov or from physical mail. Read the entire notice carefully. USCIS is required to identify the intended reasons for denial, explain deficiencies, and identify potentially missing evidence.",
                 "note": "Understanding exactly what USCIS says is wrong is the foundation of your response. Do not skip or skim any part of the notice."
               },
               {
-                "label": "NOID Response · Step 2",
+                "label": "NOID Response - Step 2",
                 "title": "Check the response deadline immediately",
                 "text": "The response deadline is printed on your NOID notice. Note it immediately and treat it as your hard deadline. For a NOID the maximum response period is 30 days (up to 33 days if USCIS mailed the notice), much shorter than the 12-week maximum for an RFE, and the date on your notice controls. Do not count on an extension.",
                 "note": "Given the seriousness of a NOID, you should begin working on your response immediately, do not wait until close to the deadline."
               },
               {
-                "label": "NOID Response · Step 3",
+                "label": "NOID Response - Step 3",
                 "title": "Strongly consider consulting a qualified immigration attorney",
                 "text": "Because a NOID response may require legal analysis and argumentation, not just evidence submission, strongly consider consulting a qualified immigration attorney before preparing your response. An attorney can assess the specific deficiencies USCIS identified and advise on the best response strategy.",
                 "note": "This is Rahvana's strongest recommendation for NOID situations. The consequences of a denial are significant, the response deserves careful legal attention."
               },
               {
-                "label": "NOID Response · Step 4",
+                "label": "NOID Response - Step 4",
                 "title": "Address each stated reason for the proposed denial",
                 "text": "Your response must directly address each reason USCIS stated in the NOID. For each issue identified, explain why that reason does not support denial and provide evidence that counters or clarifies the issue.",
                 "note": "A NOID response is not just an evidence package, it should include a legal argument explaining why, based on the law and facts, the petition should be approved."
               },
               {
-                "label": "NOID Response · Step 5",
+                "label": "NOID Response - Step 5",
                 "title": "Submit one complete response before the deadline",
                 "text": "Assemble your complete response, cover letter, legal arguments, and all supporting evidence, into a single submission. Follow the submission instructions on your NOID notice. Do not send documents in pieces.",
                 "note": "Keep a complete copy of everything you submit, with proof of submission (tracking number or online confirmation)."
@@ -3949,7 +3949,7 @@
           "step_key": "step_1_23",
           "step_number": 23,
           "step_name": "Await USCIS Decision After Response",
-          "step_short_description": "Response submitted · awaiting USCIS decision",
+          "step_short_description": "Response submitted - awaiting USCIS decision",
           "step_type": "tool",
           "visible_when": {
             "uscisNoticeResponseSubmitted": true
@@ -4016,7 +4016,7 @@
           "step_key": "step_1_24",
           "step_number": 24,
           "step_name": "I-130 Denied, Review Options",
-          "step_short_description": "Denial received · understand your options",
+          "step_short_description": "Denial received - understand your options",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "denied"
@@ -4088,25 +4088,25 @@
             },
             "guide_steps": [
               {
-                "label": "After Denial · Step 1",
+                "label": "After Denial - Step 1",
                 "title": "Read the denial notice completely",
                 "text": "The denial notice contains the specific reasons USCIS denied the petition and explains what appeal or motion rights are available. Read it completely before deciding on any next step.",
                 "note": "The denial notice is the most important document at this stage. Every option you consider must be evaluated against the specific reasons stated in the notice."
               },
               {
-                "label": "After Denial · Step 2",
+                "label": "After Denial - Step 2",
                 "title": "Note any deadlines for appeal or motion",
                 "text": "If the denial notice indicates appeal or motion rights, it will also state the deadlines for filing. These deadlines are strict, missing them can eliminate certain options.",
                 "note": "Do not delay in reviewing the notice and understanding the available deadlines. Begin consulting an attorney as soon as possible if you are considering an appeal or motion."
               },
               {
-                "label": "After Denial · Step 3",
+                "label": "After Denial - Step 3",
                 "title": "Consult a qualified immigration attorney",
                 "text": "Given the complexity of determining the right post-denial strategy, consulting a qualified immigration attorney is strongly recommended. An attorney can review the denial notice, assess the options, and advise on the best course of action specific to your case.",
                 "note": "Do not treat this as optional. The stakes of an I-130 denial are high, and the correct path forward requires professional evaluation."
               },
               {
-                "label": "After Denial · Step 4",
+                "label": "After Denial - Step 4",
                 "title": "Evaluate and act on the appropriate option",
                 "text": "Based on the denial reasons and legal advice, determine whether an appeal (Form EOIR-29 to the BIA), a motion to reopen, a motion to reconsider, or another strategy is appropriate. Act within the applicable deadlines.",
                 "note": "Rahvana can guide you through general information about each option, but the final decision on which path to take should be made with qualified legal assistance."
@@ -4130,7 +4130,7 @@
           "step_key": "step_1_25",
           "step_number": 25,
           "step_name": "Respond to Other USCIS Notice",
-          "step_short_description": "General notice guidance · Biometrics, interview, or appointment",
+          "step_short_description": "General notice guidance - Biometrics, interview, or appointment",
           "step_type": "guide",
           "visible_when": {
             "uscisNoticeType": "other"
@@ -4217,25 +4217,25 @@
             },
             "guide_steps": [
               {
-                "label": "General Notice · Step 1",
+                "label": "General Notice - Step 1",
                 "title": "Read the entire notice thoroughly",
                 "text": "Check the notice type in the header, read all instructions, and verify whether USCIS requires a response, an appearance, or if the notice is purely informational.",
                 "note": "Look for specific keywords such as 'Action Required', 'Notice of Action', or 'Appointment Scheduled'."
               },
               {
-                "label": "General Notice · Step 2",
+                "label": "General Notice - Step 2",
                 "title": "Check your USCIS online account",
                 "text": "Log in to my.uscis.gov and check the 'Documents' tab for an electronic PDF copy of the notice. Online notices are often available days before physical mail arrives.",
                 "note": "Ensure your mailing address in your USCIS account is completely accurate and up to date."
               },
               {
-                "label": "General Notice · Step 3",
+                "label": "General Notice - Step 3",
                 "title": "Note any deadlines or appointment dates",
                 "text": "If the notice specifies an appointment date, time, and location, or gives a deadline to submit documents, mark it on your calendar immediately.",
                 "note": "Never wait until the last week. If rescheduling is needed, USCIS generally requires requests to be submitted well ahead of the appointment date."
               },
               {
-                "label": "General Notice · Step 4",
+                "label": "General Notice - Step 4",
                 "title": "Comply with the exact instructions and retain proof",
                 "text": "Attend the appointment or submit the requested documentation according to the exact mailing or online upload instructions. Keep copies of everything submitted, along with delivery tracking numbers or stamped appointment notices.",
                 "note": "Save your stamped biometrics confirmation sheet or mailing receipt in your immigration records binder."
@@ -4289,7 +4289,7 @@
           "dependencies": ["step_1_16", "step_1_18"],
           "tool_data": {
             "eyebrow": {
-              "chapter": "Chapter 1 · USCIS Petition Filing",
+              "chapter": "Chapter 1 - USCIS Petition Filing",
               "step": "Receive Approval Notice (I-797)"
             },
             "title": "Receive Approval Notice (I-797)",
@@ -4309,7 +4309,7 @@
               }
             ],
             "launchModule": {
-              "eyebrow": "USCIS milestone · petition approved",
+              "eyebrow": "USCIS milestone - petition approved",
               "heading": "Your petition has moved past the USCIS stage",
               "copy": "After USCIS approves the I-130, the approved petition is sent to the National Visa Center. For F-4, NVC holds the case until the priority date is close to current. Counted from the filing date, the whole F-4 wait is usually more than a decade. This page helps you save the approval notice and the priority date.",
               "badge": "Approved"
@@ -4533,10 +4533,10 @@
             ],
             "notes_list": [
               "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
-              "Applicants born in Pakistan fall under the 'All Chargeability Areas Those Listed' column for the F4 category.",
+              "Applicants born in Pakistan fall under the 'All Chargeability Areas Except Those Listed' column for the F4 category.",
               "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
               "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
-              "Once NVC notifies you that a visa is available, INA 203(g) requires you to take action at least once within 1 year or your registration may be terminated."
+              "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control."
             ],
             "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
           }
@@ -4558,7 +4558,7 @@
           "display_order": 2,
           "actions": [
             "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
-            "Mark any derivative child who married as removed (marriage permanently disqualifies a derivative child)",
+            "Mark any derivative child who married as removed (a derivative child who marries no longer qualifies)",
             "Mark any family member planning to follow later as Joining Later",
             "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
           ],
@@ -4595,22 +4595,22 @@
             "life_events": [
               {
                 "title": "Principal sibling marries or divorces",
-                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A new spouse can be added as a derivative once the case reaches NVC.",
+                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A spouse from a marriage that takes place before the principal sibling is admitted to the U.S. can be added as a derivative; report it to NVC once the case is open.",
                 "severity": "info"
               },
               {
                 "title": "New child born during the wait",
-                "detail": "Unmarried biological or qualifying adopted children born after I-130 filing can be added as derivatives before visa issuance.",
+                "detail": "Unmarried children born (or adopted under qualifying rules) after I-130 filing can be added as derivatives, as long as the child relationship exists before the principal sibling is admitted to the U.S.",
                 "severity": "info"
               },
               {
                 "title": "Derivative child marries",
-                "detail": "If a derivative child marries before immigrating, they are permanently disqualified from F-4 derivative status. Remove them from the active roster.",
+                "detail": "If a derivative child marries before immigrating, they no longer qualify as an F-4 derivative. Remove them from the active roster.",
                 "severity": "warning"
               },
               {
                 "title": "Address, email, or death of petitioner/principal",
-                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner or principal passes away during the wait, seek qualified legal advice regarding INA 204(l) or humanitarian reinstatement.",
+                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner dies, an approved I-130 is automatically revoked. INA 204(l) helps only a beneficiary who was living in the U.S. at the time of death; a beneficiary abroad must ask USCIS for humanitarian reinstatement, and a substitute sponsor must file a new Form I-864. If the principal sibling dies, the derivatives usually lose their basis to immigrate. Get qualified legal advice in either case.",
                 "severity": "warning"
               }
             ],
@@ -4738,8 +4738,8 @@
             "rules_list": [
               "F-4 CSPA Age = (Child's biological age when visa becomes available under Chart A) minus (I-130 pending time between Filing/Priority Date and Approval Date).",
               "Visa availability date for consular processing is the later of the first day of the Visa Bulletin month in which Final Action Date becomes current or the I-130 Approval Date.",
-              "The child must remain unmarried until admitted to the U.S. as a permanent resident; marriage permanently disqualifies a derivative child.",
-              "Once a visa becomes available, the child must seek to acquire LPR status within 1 year (e.g., submit DS-260 or pay IV fee) or CSPA protection is lost."
+              "The child must remain unmarried until admitted to the U.S. as a permanent resident; a derivative child who marries no longer qualifies.",
+              "Once a visa becomes available, the child must seek to acquire LPR status within 1 year (for example, submit the child's own DS-260 Part I or pay the child's own IV fee) or CSPA protection is lost. The principal sibling's DS-260 does not count for the child. If the date retrogresses before the year ends, a new 1-year period starts when it becomes current again."
             ],
             "disclaimer": "Rahvana calculates F-4 CSPA projections from the dates you enter for educational guidance only. Complex age-out, retrogression, or prior-marriage questions should be reviewed by a qualified U.S. immigration attorney."
           }
@@ -4749,7 +4749,7 @@
           "step_number": 5,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
-          "step_description": "Once your F-4 priority date opens for filing, NVC sends a Welcome Letter with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
+          "step_description": "After USCIS sends the approved petition, NVC creates your case. For F-4, NVC contacts you to begin processing when a visa is available or expected within the next several months, with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
           "step_type": "tool",
           "who": "Petitioner",
           "where": "NVC Welcome Letter / ceac.state.gov",
@@ -4779,7 +4779,7 @@
             "id": "step_2_1",
             "title": "Access CEAC Case",
             "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
-            "alert_note": "INA 203(g) 1-Year Rule: Once NVC notifies you that your case is open / a visa is available, take action in CEAC or contact NVC at least once within 12 months so the petition is not terminated.",
+            "alert_note": "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -4803,7 +4803,7 @@
                 "One NVC Case Number covers principal sibling + derivatives",
                 "Find your Invoice ID Number in the Welcome Letter",
                 "Confirm address details in CEAC (if prompted)",
-                "Take action within 1 year under INA 203(g)"
+                "Apply within 1 year of the visa-available notice (INA 203(g))"
               ],
               "button_label": "Open CEAC Portal",
               "href": "https://ceac.state.gov/IV/Login.aspx",
@@ -4869,7 +4869,7 @@
               {
                 "label": "Step 5 of 5, Return and save your details",
                 "heading": "Return here and save your details",
-                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. Remember INA 203(g): stay active at least once every 12 months so NVC does not terminate your case.",
+                "instruction": "Once you have located your case number and invoice ID and accessed CEAC, return to this Rahvana step and save both details in the Portal Wallet. Remember INA 203(g): once NVC says a visa is available, apply within 1 year or the registration can be terminated.",
                 "url": "Save to Portal Wallet",
                 "ss_label": "Save to Portal Wallet",
                 "ss_headline": "CEAC accessed successfully",
@@ -4880,7 +4880,7 @@
                 }
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nCredentials are stored locally for your session only. Manage them in your Portal Wallet."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice.\nCredentials you choose to save are kept encrypted in your Rahvana Portal Wallet."
           }
         },
         {
@@ -4923,7 +4923,7 @@
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
             "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
-            "alert_note": "CSPA Tip: For derivative children near 21, paying the IV fee (or submitting DS-260) within 1 year of Final Action visa availability helps satisfy the CSPA sought-to-acquire rule.",
+            "alert_note": "CSPA Tip: For derivative children near 21, paying that child's own IV fee (or submitting that child's own DS-260) within 1 year of Final Action visa availability satisfies the CSPA sought-to-acquire rule. The principal's payment or DS-260 does not count for the child.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -4986,7 +4986,7 @@
                 "ss_label": "Case Access",
                 "ss_headline": "Case Number & Invoice ID Required",
                 "ss_desc": "ISL2026XXXXXX, Invoice ID confirmed",
-                "note": "Keep your NVC Welcome Letter accessible. Both numbers are case-sensitive.",
+                "note": "Keep your NVC Welcome Letter accessible and enter both numbers exactly as printed.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/02-case-info.png"
@@ -5025,7 +5025,7 @@
                 "label": "Step 5 of 6, Submit payment",
                 "heading": "Submit payment from a U.S. bank account",
                 "screenTitle": "Submit payment from a U.S. bank account",
-                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; payments typically take 2 to 3 business days to clear from 'In Process' to 'Paid'.",
+                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; CEAC asks for the AOS and IV fees one at a time, and NVC says to allow about 10 calendar days for a payment to process before the next step unlocks.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
@@ -5125,18 +5125,18 @@
             "chips": [
               {
                 "label": "Per-Applicant Step",
-                "role": "role"
+                "type": "role"
               },
               {
                 "label": "Rahvana Tool",
-                "tool": "tool"
+                "type": "tool"
               },
               {
                 "label": "CEAC Portal",
-                "uscis": "uscis"
+                "type": "uscis"
               }
             ],
-            "alert_note": "Each applicant's DS-260 unlocks in CEAC only after their $325 IV fee posts as Paid. For derivative children under CSPA, submitting DS-260 within 1 year of Final Action visa availability satisfies the sought-to-acquire rule.",
+            "alert_note": "Each applicant's DS-260 unlocks in CEAC only after their $325 IV fee posts as Paid. For derivative children under CSPA, submitting the child's own DS-260 within 1 year of Final Action visa availability satisfies the sought-to-acquire rule (the principal's DS-260 does not count for the child).",
             "launch_module": {
               "icon": "file",
               "eyebrow": "Autoform Filler - DS-260",
@@ -5156,7 +5156,7 @@
                 "label": "F-4 family DS-260 rules",
                 "items": [
                   "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
-                  "Parents or the petitioner may complete and electronically sign for children under 14 or unable to sign, and must list who assisted",
+                  "A parent or legal guardian usually completes a young child's DS-260; anyone who helps fill it in must be listed as the preparer",
                   "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
@@ -5369,7 +5369,7 @@
                       "sections": [
                         {
                           "t": "Requirement",
-                          "c": "<p>Every immigrant visa applicant (the principal sibling, accompanying spouse, and each unmarried derivative child) must upload their own official birth certificate issued by the Union Council, Municipality, or NADRA civil authority.</p>"
+                          "c": "<p>Every immigrant visa applicant (the principal sibling, accompanying spouse, and each unmarried derivative child) must upload their own official birth certificate issued by the Union Council, Municipal Corporation, Capital Development Authority (CDA), or Cantonment Board. A NADRA Child Registration Certificate (CRC / B-Form) or Family Registration Certificate (FRC) can be used in place of a birth certificate.</p>"
                         },
                         {
                           "t": "F-4 Sibling Proof",
@@ -5427,7 +5427,7 @@
                       "id": "police",
                       "icon": "police",
                       "title": "Police Certificate (Ages 16+ Only)",
-                      "sub": "Required for applicants aged 16 or older who lived 6+ months in another country or 12+ months in nationality country",
+                      "sub": "Age 16+: country of nationality or current residence if lived there more than 6 months, any other country lived in more than 12 months; any country of arrest at any age",
                       "tags": ["bene", "govt"],
                       "external_href": "/guides/police-certificate",
                       "status": "not-started",
@@ -5436,8 +5436,8 @@
                       "min_age": 16,
                       "sections": [
                         {
-                          "t": "Age 16+ Rule (9 FAM 504.4-4)",
-                          "c": "<p>Police certificates are required only for applicants aged 16 and older: for countries of nationality or current residence if lived there 6 months or more since turning 16 (and 12 months or more for any other country since age 16).</p>"
+                          "t": "Age 16+ Rule",
+                          "c": "<p>Police certificates are required only for applicants aged 16 and older: from the country of nationality and the country of current residence if they lived there more than 6 months, and from any other country where they lived more than 12 months since turning 16. An applicant of any age who was ever arrested needs a police certificate from the country of the arrest.</p>"
                         },
                         {
                           "t": "Pakistan Reciprocity Note",
@@ -5567,7 +5567,6 @@
                       "status": "not-started",
                       "required": false,
                       "applicant_relations": ["Principal", "Spouse", "Child"],
-                      "min_age": 16,
                       "sections": [
                         {
                           "t": "Requirement",
@@ -5604,7 +5603,7 @@
                       "sections": [
                         {
                           "t": "Translation Standard",
-                          "c": "<p>Every document not in English (such as an Urdu Nikah Nama or Urdu birth record) must include a full word-for-word English translation accompanied by a signed statement from the translator certifying accuracy and competence to translate.</p>"
+                          "c": "<p>Every document not in English (such as an Urdu Nikah Nama or Urdu birth record) must include a full English translation accompanied by a signed statement from the translator certifying accuracy and competence to translate.</p>"
                         }
                       ]
                     },
@@ -5951,8 +5950,8 @@
             "guidance": [
               "For an F-4 sibling case, the U.S. citizen sponsor must demonstrate household income at or above 125% of the applicable HHS Poverty Guideline for the sponsor's household size.",
               "The 100% active-duty military exception applies only to petitions for a spouse or minor child; it does not apply to an F-4 sibling petition, and qualifying asset shortfalls use a 5x multiplier.",
-              "Household size counts the sponsor, qualifying dependents, the principal sibling beneficiary, every accompanying active spouse or unmarried child immigrating now, certain previously sponsored immigrants, and any household member whose income is included.",
-              "Derivatives marked as following to join later are excluded from household size until they apply to immigrate; if accompanying derivatives are included, Form I-864EZ cannot be used (file Form I-864).",
+              "Household size counts the sponsor, qualifying dependents, the principal sibling beneficiary, every accompanying active spouse or unmarried child immigrating now, people the sponsor still supports under an earlier I-864, and any non-dependent relative living with the sponsor who signs Form I-864A. Do not count anyone twice.",
+              "Count derivatives who immigrate with the principal or within 6 months of the principal's arrival. Derivatives following to join more than 6 months later are not listed on this I-864; if any derivative is included, Form I-864EZ cannot be used (file Form I-864).",
               "The petitioner must submit a signed Form I-864 even when using a joint sponsor, and each joint sponsor submits a separate Form I-864."
             ],
             "source_basis": "Form I-864 & I-864EZ instructions; HHS Poverty Guidelines; INA 213A, 8 CFR 213a.2."
@@ -5996,10 +5995,10 @@
             },
             "tutorial_steps": [
               {
-                "label": "Step 1 of 8, Pay Affidavit of Support fee",
-                "heading": "Pay the AOS sponsorship fee",
-                "screenTitle": "Pay the AOS sponsorship fee",
-                "instruction": "In CEAC, navigate to the fee section and pay the Affidavit of Support fee ($120 as of 2026). This fee is required before financial documentation can be submitted. Use your CEAC account to complete the payment.",
+                "label": "Step 1 of 8, Confirm Affidavit of Support fee",
+                "heading": "Confirm the AOS fee is Paid",
+                "screenTitle": "Confirm the AOS fee is Paid",
+                "instruction": "The $120 Affidavit of Support fee is paid in step 2.2. In CEAC, confirm it shows Paid before you upload financial documents. If it is not paid yet, go back to step 2.2 first.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Payment",
                 "ss_headline": "Affidavit of Support Fee",
@@ -6440,7 +6439,7 @@
                     "sections": [
                       {
                         "title": "Current Income Proof",
-                        "body": "Provide consecutive pay stubs covering the last 6 months. Pay stubs must show the employer's name, employee name, gross wages, pay period, and year-to-date earnings. This is crucial if the sponsor's income has increased since their last tax filing or if they recently started a new job."
+                        "body": "Recent pay stubs help (Rahvana suggests about the last 6 months; NVC does not set a fixed number). Pay stubs must show the employer's name, employee name, gross wages, pay period, and year-to-date earnings. This is crucial if the sponsor's income has increased since their last tax filing or if they recently started a new job."
                       }
                     ]
                   }
@@ -6465,7 +6464,7 @@
                     "sections": [
                       {
                         "title": "Letter Specifications",
-                        "body": "The letter must be printed on official company letterhead, dated within the last 60 days, and signed by an authorized supervisor or HR manager. It must state: <ul><li>Dates of employment and job title.</li><li>Employment status (full-time, part-time, permanent).</li><li>Annual salary or hourly wage rate and average weekly hours.</li></ul>"
+                        "body": "A strong letter is printed on company letterhead, recently dated, and signed by an authorized supervisor or HR manager. It must state: <ul><li>Dates of employment and job title.</li><li>Employment status (full-time, part-time, permanent).</li><li>Annual salary or hourly wage rate and average weekly hours.</li></ul>"
                       }
                     ]
                   }
@@ -6490,7 +6489,7 @@
                     "sections": [
                       {
                         "title": "Asset Valuation Requirements",
-                        "body": "Provide proof of ownership, current valuation, and evidence that the asset can be converted to cash within 12 months. For real estate, submit the deed, a professional appraisal, and a mortgage statement showing current equity. For bank accounts, submit 12 months of consecutive monthly statements."
+                        "body": "Provide proof of ownership, current valuation, and evidence that the asset can be converted to cash within 12 months. For real estate, submit the deed, a professional appraisal, and a mortgage statement showing current equity. For bank accounts, submit statements showing the date opened and current balance (several months of history is helpful)."
                       },
                       {
                         "title": "Five-Times Rule for Siblings (Family Preference)",
@@ -6636,7 +6635,7 @@
                     "sections": [
                       {
                         "title": "Establishing Household Linkage",
-                        "body": "If the household member is the sponsor's spouse, sibling, child, or parent, submit birth certificates, marriage certificates, or adoption decrees. Also submit lease agreements, tax filings, or utility bills showing they share the same physical residence."
+                        "body": "A spouse proves only the marriage (no shared-residence proof needed). A person listed as a dependent on the sponsor's most recent federal tax return needs no relationship or residence proof beyond that return. Any other relative (parent, sibling, adult child) must prove both the relationship (birth, marriage, or adoption records) and that they share the sponsor's principal residence (lease, deed, utility bills, or tax records at the same address)."
                       }
                     ]
                   }
@@ -6994,10 +6993,10 @@
               ],
               "button_label": "Start Submission Guide"
             },
-            "correctionsNote": "Before you submit: even a single corrected or rejected document returns your entire family case to NVC's review queue -- the clock effectively resets. Double-check every accompanying applicant's files before submitting.",
+            "correctionsNote": "Before you submit: if NVC rejects a document, you must fix it and press Submit Documents again, and the case goes back into NVC's review queue. Double-check every accompanying applicant's files before submitting.",
             "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
             "checklist_items": [
-              "All accompanying applicants' $325 IV fees ($120 AOS case fee) show Paid",
+              "The $120 AOS case fee and every accompanying applicant's $325 IV fee show Paid",
               "Every accompanying applicant's Form DS-260 is Submitted (with confirmation numbers saved)",
               "All required files uploaded and assigned to the right family member or sponsor",
               "Certified English translations paired in the same file/slot with non-English originals",
@@ -7014,6 +7013,7 @@
           "step_number": 13,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
+          "step_description": "Your documents are submitted. NVC reviews every applicant's DS-260, the Affidavit of Support package, and civil documents, then emails you when the case is documentarily complete or posts a message in CEAC if something must be corrected. Check the NVC Timeframes page for current review times.",
           "step_type": "tool",
           "who": "NVC",
           "where": "NVC Review",
@@ -7061,7 +7061,7 @@
                 },
                 {
                   "label": "Next event",
-                  "value": "DQ notice or FE checklist message"
+                  "value": "Documentarily complete email or a CEAC message asking for corrections"
                 }
               ]
             },
@@ -7079,7 +7079,7 @@
               "title": "While you wait",
               "items": [
                 "Monitor the email address registered with CEAC for both petitioner and principal sibling",
-                "Check CEAC messages per applicant -- NVC can reject one derivative's civil document while accepting everyone else's",
+                "Check CEAC messages per applicant: NVC can reject one derivative's civil document while accepting everyone else's",
                 "Keep organized copies of everything submitted in both AOS and Civil Documents tabs",
                 "Keep passports valid and watch INA 203(g) / CSPA messages; avoid re-uploading files unless NVC specifically asks"
               ]
@@ -7112,13 +7112,13 @@
             "correctionsAlert": {
               "title": "If NVC requests corrections or additional documents",
               "items": [
-                "Read the FE (Further Evidence) message carefully to see which specific applicant or sponsor slot NVC flagged",
+                "Read the NVC message in CEAC and the Response Note next to the rejected document carefully to see which specific applicant or sponsor slot NVC flagged",
                 "Replace only the specific document(s) flagged; do not re-upload accepted documents for other family members",
                 "Upload the corrected file under the exact same person and document type slot",
                 "Resubmit promptly and click Submit Documents again so NVC places the correction in the review queue"
               ]
             },
-            "correctionsNote": "Note: Even a single corrected or replaced document returns your family case to NVC's review queue -- the clock effectively resets. Take the time to get each correction right before resubmitting.",
+            "correctionsNote": "Note: After you correct documents and press Submit Documents again, your case goes back into NVC's review queue. Take the time to get each correction right before resubmitting.",
             "disclaimer": "Rahvana provides structured guidance only. NVC review timelines vary. Monitor your registered email and CEAC messages directly.",
             "id": "step_2_9",
             "type": "awaiting_review"
@@ -7141,7 +7141,7 @@
           "display_order": 14,
           "actions": [
             "Receive DQ confirmation email from NVC",
-            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show Accepted with no open FE requests",
+            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show as reviewed with no open correction requests (CEAC shows status Paid and document status Complete when NVC is done)",
             "Record your DQ date below",
             "Monitor the F-4 Final Action Date and prepare for interview"
           ],
@@ -7150,8 +7150,8 @@
             "type": "dq_recording",
             "title": "Record Documentary Qualification",
             "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. Interview scheduling depends on BOTH Documentary Qualification (all accompanying applicants accepted) AND a current F-4 Final Action Date, plus U.S. embassy capacity. Rahvana tracking is informational only.",
-            "subtitle": "Confirm all accompanying applicants show Accepted/DQ status in CEAC, then record your DQ date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
-            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents -- your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
+            "subtitle": "Confirm NVC has emailed that your case is documentarily complete (CEAC shows Paid and document status Complete), then record that date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
+            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents; your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
           },
           "applicant_scope": "case",
           "dependencies": ["step_2_9"],
