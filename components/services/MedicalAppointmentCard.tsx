@@ -27,31 +27,31 @@ export interface MedicalAppointmentRow {
 
 export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAppointmentRow }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4 transition hover:bg-gray-50">
+    <div className="rounded-xl border border-line bg-surface-sunken/50 p-4 transition hover:bg-surface-sunken">
       <div className="mb-2 flex items-start justify-between">
         <div>
-          <span className="font-semibold text-gray-900">
+          <span className="font-semibold text-strong">
             {appointment.medical_website || "Medical Examination"}
           </span>
-          <p className="mt-0.5 text-xs text-gray-500 capitalize">
+          <p className="mt-0.5 text-xs text-subtle capitalize">
             Location: {appointment.location}
           </p>
         </div>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
             appointment.status === "completed"
-              ? "bg-green-100 text-green-700"
+              ? "bg-success-soft text-success"
               : appointment.status === "in_progress"
-                ? "bg-blue-100 text-blue-700"
+                ? "bg-info-soft text-info"
                 : appointment.status === "cancelled"
-                  ? "bg-gray-100 text-gray-700"
-                  : "bg-amber-100 text-amber-700"
+                  ? "bg-surface-sunken text-default"
+                  : "bg-warning-soft text-warning"
           }`}
         >
           {appointment.status || "Pending"}
         </span>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-gray-500">
+      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-2 text-xs text-subtle">
         <div>
           <span className="font-medium">Applicant:</span> {appointment.full_name}
         </div>
@@ -83,7 +83,7 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         </div>
       </div>
       {appointment.notes && (
-        <div className="mt-2 rounded bg-gray-100/50 p-2 text-xs text-gray-600">
+        <div className="mt-2 rounded bg-surface-sunken/50 p-2 text-xs text-subtle">
           <span className="font-semibold">Note:</span> {appointment.notes}
         </div>
       )}
