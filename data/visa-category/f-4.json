@@ -4752,9 +4752,9 @@
           "step_number": 5,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
-          "step_description": "After USCIS sends the approved petition, NVC creates your case. For F-4, NVC contacts you to begin processing when a visa is available or expected within the next several months, with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
+          "step_description": "After USCIS approves your I-130 petition and sends it to the National Visa Center (NVC), NVC creates an immigrant visa case and sends a Welcome Letter containing your NVC Case Number and Invoice ID. This can happen before your F-4 Priority Date becomes current. NVC will notify you when you can begin paying fees and submitting documents. The principal sibling and eligible derivatives are processed under the same NVC case, but each applicant has separate application and document requirements.",
           "step_type": "tool",
-          "who": "Petitioner",
+          "who": "Petitioner and principal sibling",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
@@ -4781,7 +4781,7 @@
           "tool_data": {
             "id": "step_2_1",
             "title": "Access CEAC Case",
-            "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
+            "subtitle": "Use your NVC Case Number and Invoice ID to access your immigrant visa case in CEAC, review listed applicants, and monitor NVC instructions.",
             "alert_note": "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control.",
             "chips": [
               {
@@ -4817,12 +4817,12 @@
                 "label": "Step 1 of 5, Find your NVC Welcome Letter",
                 "heading": "Find your NVC Welcome Letter",
                 "screenTitle": "Find your NVC Welcome Letter",
-                "instruction": "After your I-130 is approved and your F-4 priority date reaches the Dates for Filing window, the National Visa Center (NVC) sends a Welcome Letter or email to the petitioner. One Welcome Letter covers the principal sibling and all eligible derivative family members on the case.",
+                "instruction": "After USCIS approves your I-130 and transfers the petition to NVC, NVC creates your immigrant visa case and sends a Welcome Letter by mail or email. You may receive this letter before your F-4 Priority Date becomes current. Keep it safe because it contains the information needed to access CEAC.",
                 "url": "NVC Welcome Communication",
                 "ss_label": "NVC Welcome Communication",
                 "ss_headline": "Notice of NVC Receipt",
-                "ss_desc": "Check both physical mail and email (including spam folders). Keep your email updated with NVC so you do not miss this notice.",
-                "note": "Check both physical mail and email. The subject line typically references your NVC Case Number.",
+                "ss_desc": "Check both physical mail and email, including spam folders. NVC sends the Welcome Letter after creating your case.",
+                "note": "Receiving the Welcome Letter does not necessarily mean you can immediately pay fees or submit documents. Follow NVC's instructions about when processing can begin.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step1/01-nvc-welcome-letter.png"
@@ -4926,7 +4926,7 @@
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
             "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
-            "alert_note": "CSPA Tip: For derivative children near 21, paying that child's own IV fee (or submitting that child's own DS-260) within 1 year of Final Action visa availability satisfies the CSPA sought-to-acquire rule. The principal's payment or DS-260 does not count for the child.",
+            "alert_note": "CSPA Tip: A derivative child who may qualify under CSPA must individually satisfy the sought-to-acquire requirement within the applicable one-year period. Qualifying actions include submitting that child's completed DS-260 Part I, paying that child's IV fee, or paying the AOS review fee if the child is listed on the Form I-864. The principal sibling's IV fee payment or DS-260 submission alone does not satisfy the child's requirement. CSPA eligibility and any applicable exceptions should be reviewed individually.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -5026,14 +5026,14 @@
               },
               {
                 "label": "Step 5 of 6, Submit payment",
-                "heading": "Submit payment from a U.S. bank account",
-                "screenTitle": "Submit payment from a U.S. bank account",
-                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; CEAC asks for the AOS and IV fees one at a time, and NVC says to allow about 10 calendar days for a payment to process before the next step unlocks. If the fee still shows unpaid after that, send your Pay.gov receipt to NVC through the Public Inquiry Form.",
+                "heading": "Submit payment using a U.S. bank account",
+                "screenTitle": "Submit payment using a U.S. bank account",
+                "instruction": "CEAC payments must be made in U.S. dollars using a checking or savings account held at a U.S. bank. Enter the required routing and account numbers and complete the payment process. The AOS and IV fees must be paid in separate transactions. After submitting payment, allow up to 10 calendar days for NVC to process it. You can print or email the payment receipt from CEAC. If the payment remains pending after 10 calendar days, send the receipt to NVC through the Public Inquiry Form.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
                 "ss_desc": "Submit Payment",
-                "note": "Do not close the browser tab during payment processing. DS-260 unlocks only after status shows Paid.",
+                "note": "Wait until the relevant fee status shows Paid before proceeding. Do not submit another payment simply because the first payment is still processing.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/05-payment-confirmation.png"
@@ -5101,7 +5101,7 @@
           "step_number": 7,
           "step_name": "Complete Form DS-260",
           "step_short_description": "Immigrant visa application for each applicant",
-          "step_description": "Every person immigrating on this F-4 petition files their own DS-260 in CEAC once their IV fee shows Paid. Prepare answers with the Autoform Filler for each applicant, submit in CEAC, and save the confirmation number.",
+          "step_description": "Each person applying for an immigrant visa under this F-4 case must complete a separate Form DS-260 in CEAC after that applicant's IV fee status shows Paid. This includes the principal sibling and each derivative who is ready to immigrate. Prepare the answers using Rahvana's DS-260 Autoform Filler, review them carefully, submit each application in CEAC, and save that applicant's confirmation page.",
           "step_type": "tool",
           "who": "Each applicant (parents/petitioner may assist minor children)",
           "where": "CEAC Portal",
@@ -5158,8 +5158,8 @@
               {
                 "label": "F-4 family DS-260 rules",
                 "items": [
-                  "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
-                  "A parent or legal guardian usually completes a young child's DS-260; anyone who helps fill it in must be listed as the preparer",
+                  "Principal sibling, spouse, and each derivative applying for an immigrant visa must submit a separate DS-260",
+                  "A parent or legal guardian may execute the DS-260 for a child under 14, or for an applicant physically incapable of completing it. Other people who assist with preparation should be identified as required by the form.",
                   "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
@@ -6955,7 +6955,7 @@
           "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
-          "step_description": "Your final quality check before sending documents to NVC. Confirm every accompanying applicant's IV fee and DS-260, verify every file is assigned to the right family member or sponsor, and submit both CEAC tabs.",
+          "step_description": "Complete a final review before submitting your case to NVC. Confirm that each applicant's required IV fee is Paid and DS-260 is Submitted, verify that all required civil documents are uploaded for the correct applicant, and check that every financial sponsor's Affidavit of Support and supporting evidence are complete. Then press Submit Documents separately in the CEAC Affidavit of Support Documents and Civil Documents sections.",
           "step_type": "tool",
           "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "CEAC Portal / Rahvana",
