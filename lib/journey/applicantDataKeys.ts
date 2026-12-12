@@ -48,6 +48,7 @@ export const SERVER_OWNED_CASE_DATA_KEYS: ReadonlySet<string> = new Set([
   "has_derivative_children",
   "derivative_count",
   "has_applicant_age_16_plus",
+  "has_applicant_needing_pcc",
 ]);
 
 export function isApplicantScopedKey(key: string): boolean {

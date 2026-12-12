@@ -131,7 +131,7 @@ export function calculateF4Cspa(input: F4CspaInput, todayIso?: string): F4CspaRe
         {
           id: "marital_disqualified",
           state: "problem",
-          text: "Derivative child is married, which permanently ends derivative eligibility under F-4.",
+          text: "Derivative child is married, so they cannot immigrate as an F-4 derivative while married. If the marriage legally ends before visa issuance, they may qualify again if their CSPA age is still under 21; get legal advice.",
         },
       ],
       errors: [],

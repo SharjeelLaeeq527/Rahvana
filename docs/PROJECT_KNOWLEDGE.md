@@ -111,7 +111,7 @@ errors do **not** fail the build (run `npx tsc --noEmit` manually to check types
 | `app/`          | Next.js App Router. Route groups `(auth)`, `(main)`, `(tools)` (with nested `(tools)/(visa)` and `(tools)/(courier-registration)`), plus `admin/` and `book-consultation/`; `app/api/*` route handlers (~165 `route.ts` across ~45 groups); `app/components/*` (feature components, incl. `journey-engine/`, `journey-spouse/`, `case-health/`, `candidate/`, `payment/`, `followup/`, `visa-checker/`, `chat/`, `seo/`, `Contact/`; `journey-v3/` is a leftover holding only `RegisterReceiptStep.tsx`); `app/context/*` (global providers); `app/constants/`, `app/routes/ProtectedRoute.tsx`; `app/translations/*` (i18n JSON). |
 | `components/`   | Shared/reusable UI: `ui/` (shadcn primitives), `magicui/`, `pricing/`, `resources/`, `tools/`, `chat/`, `blog/`, `policy/`, `seo/`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `lib/`          | **The business-logic core.** Engines and services: journey, entitlements, autoFill, case-strength, ir1-engine, document-vault, document-ocr, notifications/reminders, ceac-tracking, security, guides, plan, usage, supabase clients, stripe, payments, email, interview-prep, questionnaire, visa-checker, profile, api (route guards), easypost, blog, policies, etc. (see 14).                                                                                                                                                                                                                                                  |
-| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk; `f-4` is in progress: routed at `/visa-category/f4-journey` behind `F4_ENABLED`, only Chapter 1 is F-4 content (Chapters 2-3 are IR-5 placeholders), plan in `docs/f4-implementation-tasks.md`). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
+| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk; `f-4` is in progress: routed at `/visa-category/f4-journey` behind `F4_ENABLED`, all three chapters are F-4 content with per-applicant steps (Chapter 2 fact-checked Dec 2026, Chapter 3 not yet reviewed), plan in `docs/f4-implementation-tasks.md`). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
 | `types/`        | Shared TypeScript types (`profile.ts` = MasterProfile, `journey-support.ts`, `roadmap.ts`, `notifications.ts`, etc.).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `backend/`      | Python FastAPI service: `app/api/v1/*` endpoints, `app/services/*`, `app/core/form_configs/*` (USCIS form field maps), `data/` (visa bulletin + `iv_data.json`), `modnet/` (git submodule, background-removal model).                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `supabase/`     | `migrations/*` SQL (~97 files) — the database schema, RLS policies, triggers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -523,6 +523,13 @@ The **client-side single source of truth** for the active journey. `WizardState`
 `updateMetadata`, `updateAnswers`, `setStage`, `setCurrentStep`, `setRole`,
 `setFilingType`, `setScenario`, `uploadDocument`, `resetProgress`, `startJourney`.
 
+**Step order rule.** Before a step (or a person on a per-person step) is marked done,
+`toggleComplete` and `setApplicantStepStatus` call `findPendingPrerequisite`
+(`lib/journey/stepOrderRule.ts`) on the active steps from `getAllActiveSteps` (engine helper
+for chapters-schema, spouse helper for old `stages`), so `visible_when` is evaluated in one
+place. Steps complete STRICTLY in order: every earlier active step must be complete (optional
+steps included). The toast names the step to finish first.
+
 **F-4 per-applicant steps (sibling + derivatives).** A step with `applicant_scope:
 "per_applicant"` (in the JSON, copied to `steps.metadata`) is ONE parent row with a
 sub-task per matching person (`principal` + `drv-<uuid>` derivatives of the active
@@ -530,13 +537,34 @@ sibling candidate; `CandidateContext.activeApplicants`). `WizardState.applicantP
 (stepKey -> applicantId -> `{status: todo|done|joining_later, completedAt}`) is hydrated from
 `steps[].metadata.applicants`. Actions: `setApplicantStepStatus` (`PATCH
 /api/steps/{uuid}/applicant-progress`; the server merges one person atomically and completes
-the parent only when every counted person is done), `updateApplicantData` (`PATCH
+the parent only when every counted person is done, or when nobody is counted but someone is
+joining later, so a step can never get stuck; it refuses `joining_later` for `principal`
+with `PRINCIPAL_CANNOT_JOIN_LATER`, and `getApplicantStepState` reads an old saved
+`joining_later` on `principal` as `todo`; refusal codes are turned into plain messages by
+`applicantProgressErrorMessage` in `lib/journey/stepOrderRule.ts`), `updateApplicantData` (`PATCH
 /api/case_data/applicant`, person-specific tool values under case_data `applicants[id]`),
-`refreshProgress` (silent re-initialize after a roster change). `completedSteps` and all
-totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView),
-`RoadmapLayoutEngine.selectedApplicantId`, `useApplicantScopedWizard` (tools in a
-per-applicant step read/write the selected person), `FamilyRosterTool` (roster editor via
-`POST /api/candidate/derivatives`). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+`refreshProgress` (silent re-initialize after a roster change). The server finds the sibling that owns
+the journey row with `findApplicantOwnerForJourneyKey` (`lib/candidate/candidateKeys.ts`; used by
+`initialize`, `steps/[id]`, `applicant-progress`, `case_data/applicant`): the exact key owner, else,
+for a base `f4` key, the pool's only F-4 candidate (a roster saved before category slots can hold it
+as `candidate-2` with no `categorySlot`, which reads as slot 2). Never use it for tiers or access. `completedSteps` and all
+totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView; person strip
+with a To do / Done / Joining later status under each avatar),
+`RoadmapLayoutEngine.selectedApplicantId` (StepView keeps it on a person the step is for and
+resets it to the next person still to do on every step change; the header shows
+"N of M people done" instead of a Complete button on per-person steps),
+`ApplicantStepActions` (the ONE "Mark {name} done" control: then moves to the next person,
+"Go to {next}" / "All N done" + Undo; used by the DS-260, civil documents, wait-docs and CSPA
+cards and by the generic StepView panel for every other per-person step). Joining later is
+set ONLY in `FamilyUpdatesTool` (Add & Update Family Members, `step_2_f4_family_updates`;
+every add / coming-now switch / remove-with-reason saves straight away through
+`POST /api/candidate/derivatives`), never per step. The footer Next appears only when the
+parent step is complete. `useApplicantScopedWizard` (tools in a
+per-applicant step read/write the selected person). A derivative can carry `hasArrestRecord`
+(set with the "Has ever been arrested" checkbox in `FamilyUpdatesTool`); an
+`applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
+the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),
@@ -1070,7 +1098,23 @@ into `user_profiles.profile_details`** so tools share one profile.
   carries `.tool-surface`, which adds `--tool-accent-ink` (accent safe for TEXT: accent-dark in
   light, a light mix in dark; use it instead of `var(--tool-accent-dark)` for text) and turns
   `--tool-accent-tint` into a dark wash in dark. `--tool-accent-dark` is unchanged in dark because
-  it is also a button / band background with white text. Toggle:
+  it is also a button / band background with white text. `.tool-surface` also adds
+  `--tool-accent-btn` (`bg-tool-accent-btn`, a solid accent button with white text: accent-dark in
+  light, the brighter accent in dark). A dialog portalled out of `ToolLayout` needs
+  `tool-surface` + the theme's accent variables on its content to use tool tokens (Case Status
+  history dialog). Dark-ready tools so far: DQ Status, Photo Booth, Snap & Sign, CSPA, Case
+  Status. **Guides (Phase 6):** the 10 wizard guides (Passport, PCC, CNIC, Birth, FRC,
+  Marriage, Polio, Step-Parent, Adoptive, Child Citizenship) and their shared shell
+  (`app/components/guides/*`) use the GLOBAL tokens (they are not on `ToolLayout`); each
+  `/guides/<slug>` is listed separately in `darkReadyRoutes.ts`, so unconverted guides stay
+  light. **Exact-only routes:** `DARK_READY_EXACT` lists pages that are
+  dark-ready without their children (`/visa-category` explorer, `/resources`, `/tools`,
+  `/guides`, `/services`); journey detail slugs (`/visa-category/ir-1` ...) and `/about` are
+  prefixes. The resources catalog cards carry `.catalog-palette` (`--cat-accent-ink` for text,
+  darker tint in dark); the About page uses scoped `--about-*` variables (`bg-about-paper`,
+  `text-about-ink`, ...) on `.about-page`. Text on `bg-primary` uses `text-primary-foreground` (bright teal
+  in dark); solid teal with white text uses `bg-rahvana-primary`. Fixed in both themes: the
+  teal `WizardHeader` band and `WhatsThisModal`. Toggle:
   `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.
   `npm run check:colors` (`scripts/check-hardcoded-colors.mjs`, CI workflow `colors.yml`) fails
   when a folder's hardcoded colour count (neutral Tailwind classes + hex) rises above

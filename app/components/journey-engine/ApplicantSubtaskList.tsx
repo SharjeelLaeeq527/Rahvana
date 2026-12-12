@@ -51,7 +51,13 @@ export function ApplicantSubtaskList({
   return (
     <div className="mt-2 w-full" onClick={(e) => e.stopPropagation()}>
       <div className="mb-2 text-[11px] font-bold text-slate-500">
-        {t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
+        {summary.joiningLater > 0
+          ? t("journeyApplicants.progressWithLater", {
+              done: summary.done,
+              counted: summary.counted,
+              later: summary.joiningLater,
+            })
+          : t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
       </div>
 
       {variant === "circles" ? (
@@ -78,9 +84,11 @@ export function ApplicantSubtaskList({
                 <div className="relative">
                   <div
                     className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
-                      isSelected
+                        isSelected
                         ? `scale-105 border-white shadow-[0_0_0_2.5px_#0A4F49] ${palette.solid}`
-                        : `${palette.light} opacity-90 group-hover:opacity-100`
+                        : joiningLater
+                          ? "border-dashed border-amber-300 bg-amber-50 text-amber-800 opacity-80 group-hover:opacity-100"
+                          : `${palette.light} opacity-90 group-hover:opacity-100`
                     }`}
                   >
                     {initials}
@@ -104,6 +112,21 @@ export function ApplicantSubtaskList({
                 </span>
                 <span className="max-w-[76px] truncate text-[9.5px] leading-none text-slate-500">
                   {relationLabel}
+                </span>
+                <span
+                  className={`mt-0.5 rounded-full px-1.5 py-px text-[9.5px] leading-tight font-bold ${
+                    isDone
+                      ? "bg-emerald-100 text-emerald-800"
+                      : joiningLater
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  {isDone
+                    ? t("journeyApplicants.statusDone")
+                    : joiningLater
+                      ? t("journeyApplicants.statusJoiningLater")
+                      : t("journeyApplicants.statusTodo")}
                 </span>
               </button>
             );

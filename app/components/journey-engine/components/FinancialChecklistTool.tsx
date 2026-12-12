@@ -379,8 +379,10 @@ export const getFinancialDocs = (scKey: string, toolData?: any) => {
       }
     });
 
+    // Driven only by the scenario's own `forms`: a category whose JSON says "I-864" for
+    // "pet-only" (F-4 with accompanying derivatives, IR-5) must not get I-864EZ forced in.
+    // DEFAULT_SCENARIOS (IR-1) still lists "I-864EZ" for "pet-only", so IR-1 is unchanged.
     const isEzScenario =
-      scKey === "pet-only" ||
       (typeof sc.forms === "string" && sc.forms.includes("I-864EZ")) ||
       (Array.isArray(sc.forms) && sc.forms.some((f: any) => String(f).includes("I-864EZ")));
 

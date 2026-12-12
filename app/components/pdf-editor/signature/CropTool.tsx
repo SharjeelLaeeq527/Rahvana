@@ -670,8 +670,8 @@ export default function CropTool({
         </div>
       </div>
 
-      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#cde6e7] bg-[#EAF1FF] px-4 py-3.5 text-[12px] leading-relaxed text-[#645961]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0d7377]" />
+      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-info/20 bg-info-soft px-4 py-3.5 text-[12px] leading-relaxed text-default">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-info" />
 
         <p>
           Adjust the crop box to include only your signature. Drag to reposition and use the corner

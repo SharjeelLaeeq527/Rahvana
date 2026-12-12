@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   ExternalLink,
+  Loader2,
   Plus,
   Trash2,
   UserCheck,
@@ -23,8 +24,8 @@ import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
 import FieldLabel from "../../shared/FieldLabel";
 
 const RELATION_OPTIONS = [
-  { value: "Spouse", label: "Spouse" },
-  { value: "Child", label: "Unmarried Child" },
+  { value: "Spouse", label: "Husband or wife" },
+  { value: "Child", label: "Unmarried child" },
 ];
 
 interface FamilyUpdatesToolProps {
@@ -40,13 +41,17 @@ interface FamilyUpdatesToolProps {
   guard?: () => boolean;
 }
 
-const REMOVAL_REASONS = [
-  "Child married (ineligible as derivative)",
-  "Aged out (not CSPA protected)",
-  "No longer immigrating",
-  "Deceased",
-  "Added in error",
-];
+/** Reasons offered when someone leaves the case; they depend on who the person is. */
+export const REMOVAL_REASONS: Record<"Spouse" | "Child", string[]> = {
+  Spouse: ["No longer immigrating", "Divorced or separated", "Passed away", "Added by mistake"],
+  Child: [
+    "Married (no longer eligible)",
+    "Aged out (CSPA does not protect them)",
+    "No longer immigrating",
+    "Passed away",
+    "Added by mistake",
+  ],
+};
 
 function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeInput[] {
   return items
@@ -61,8 +66,16 @@ function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeI
       formsFilledBy: d.formsFilledBy,
       status: d.status,
       isMarried: d.isMarried,
+      hasArrestRecord: d.hasArrestRecord,
       notes: d.statusReason,
     }));
+}
+
+function formatDob(dob?: string): string | null {
+  if (!dob) return null;
+  const d = new Date(`${dob}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return dob;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
@@ -100,121 +113,52 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   const [newName, setNewName] = useState("");
   const [newDob, setNewDob] = useState("");
   const [newStatus, setNewStatus] = useState<JourneyApplicantStatus>("active");
+  const [newArrest, setNewArrest] = useState(false);
   const [contactConfirmed, setContactConfirmed] = useState<boolean>(
     Boolean(savedCheckpoint?.contactConfirmed)
   );
+  const [contactSavedAt, setContactSavedAt] = useState<string | null>(
+    typeof savedCheckpoint?.updatedAt === "string" ? (savedCheckpoint.updatedAt as string) : null
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [saving, setSaving] = useState(false);
-  const [savedBanner, setSavedBanner] = useState(false);
+  /** What is saving right now: "add", "contact", or a person id. */
+  const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [savedNote, setSavedNote] = useState<string | null>(null);
+  /** Person whose "Remove" question is open, and the reason picked so far. */
+  const [removing, setRemoving] = useState<{ id: string; reason: string | null } | null>(null);
 
   const visibleDerivatives = derivatives.filter((d) => d.status !== "removed");
   const removedDerivatives = derivatives.filter((d) => d.status === "removed");
+  const comingNow = visibleDerivatives.filter((d) => d.status !== "joining_later").length + 1;
+  const joiningLater = visibleDerivatives.filter((d) => d.status === "joining_later").length;
   const flags = deriveDerivativeCaseFlags(derivatives);
-  const now = new Date();
-  const todayMax = now.toISOString().split("T")[0];
-  // Strictly under 21 years old: earliest allowed DOB is 21 years ago + 1 UTC day.
-  const childDobMin = new Date(
-    Date.UTC(now.getUTCFullYear() - 21, now.getUTCMonth(), now.getUTCDate() + 1)
-  )
-    .toISOString()
-    .split("T")[0];
+  const todayMax = new Date().toISOString().split("T")[0];
+  const busy = savingKey !== null;
+  // No minimum child DOB: under CSPA (INA 203(h)) a child who is 21+ by actual age can still
+  // qualify if their CSPA age is under 21. validateAndNormalizeDerivatives returns a
+  // non-blocking warning for 21+ children; the Child Age Watch (CSPA) step does the math.
 
-  const handleAddDerivative = () => {
+  const principalName =
+    candidateCtx?.activeCandidate?.fullName ||
+    candidateCtx?.activeCandidate?.label ||
+    "Your sibling";
+
+  /**
+   * Validates and saves the whole list straight away (every change saves on its own).
+   * Returns true when saved.
+   */
+  const persist = async (next: JourneyApplicant[], key: string, note: string): Promise<boolean> => {
+    if (guard && !guard()) return false;
     setErrorMsg(null);
-    setSavedBanner(false);
-
-    if (newRelation === "Child") {
-      const trimmedDob = newDob.trim();
-      if (!trimmedDob) {
-        setErrorMsg("Date of birth is required when adding an unmarried child.");
-        return;
-      }
-      const childAge = calculateUtcAge(trimmedDob);
-      if (childAge === null || trimmedDob > todayMax) {
-        setErrorMsg("Please enter a valid date of birth that is not in the future.");
-        return;
-      }
-      if (childAge >= 21) {
-        setErrorMsg("Derivative child must be under 21 years old.");
-        return;
-      }
-    }
-
-    const candidateList: DerivativeInput[] = [
-      ...toDerivativeInputs(derivatives),
-      {
-        relation: newRelation,
-        fullName: newName,
-        dateOfBirth: newDob || undefined,
-        status: newStatus,
-        maritalStatus: newRelation === "Child" ? "unmarried" : undefined,
-      },
-    ];
-
-    const check = validateAndNormalizeDerivatives(candidateList);
+    setSavedNote(null);
+    const check = validateAndNormalizeDerivatives(toDerivativeInputs(next));
     if (!check.valid) {
-      setErrorMsg(check.errors[0] || "Could not add family member.");
-      return;
+      setErrorMsg(check.errors[0] || "Please check the family member details.");
+      return false;
     }
-
-    setDerivatives(check.derivatives);
-    setWarnings(check.warnings);
-    setNewName("");
-    setNewDob("");
-  };
-
-  const handleToggleJoiningLater = (id: string) => {
-    setSavedBanner(false);
-    setDerivatives((prev) =>
-      prev.map((d) =>
-        d.id === id
-          ? { ...d, status: d.status === "joining_later" ? "active" : "joining_later" }
-          : d
-      )
-    );
-  };
-
-  const handleSoftRemove = (id: string, reason: string) => {
-    setSavedBanner(false);
-    setDerivatives((prev) =>
-      prev.map((d) =>
-        d.id === id ? { ...d, status: "removed", removed: true, statusReason: reason } : d
-      )
-    );
-  };
-
-  const handleRestore = (id: string) => {
-    setErrorMsg(null);
-    setSavedBanner(false);
-    const nextList: DerivativeInput[] = toDerivativeInputs(
-      derivatives.map((d) =>
-        d.id === id ? { ...d, status: "active" as const, removed: false } : d
-      )
-    );
-    const check = validateAndNormalizeDerivatives(nextList);
-    if (!check.valid) {
-      setErrorMsg(check.errors[0] || "Cannot restore this person.");
-      return;
-    }
-    setDerivatives(check.derivatives);
-    setWarnings(check.warnings);
-  };
-
-  const handleSaveRoster = async () => {
-    if (guard && !guard()) return;
-    setErrorMsg(null);
-    setSaving(true);
-    setSavedBanner(false);
-
+    setSavingKey(key);
     try {
-      const normalizedInputs = toDerivativeInputs(derivatives);
-      const check = validateAndNormalizeDerivatives(normalizedInputs);
-      if (!check.valid) {
-        setErrorMsg(check.errors[0] || "Please fix derivative entries before saving.");
-        return;
-      }
-
       let finalDerivatives = check.derivatives;
       let finalFlags = check.flags;
       let finalWarnings = check.warnings;
@@ -233,35 +177,145 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       }
 
       await actions.updateMetadata({
-        ...(savedViaServerRoute
-          ? {}
-          : {
-              f4Derivatives: finalDerivatives,
-            }),
+        ...(savedViaServerRoute ? {} : { f4Derivatives: finalDerivatives }),
         f4FamilyUpdates: {
           contactConfirmed,
           updatedAt: new Date().toISOString(),
           derivativeCount: finalFlags?.derivative_count ?? check.flags.derivative_count,
         },
       });
+      // Per-person steps (DS-260, civil documents, ...) recount who they are for
       if (savedViaServerRoute && actions.refreshProgress) {
         await actions.refreshProgress();
       }
 
       setDerivatives(finalDerivatives);
       setWarnings(finalWarnings);
-      setSavedBanner(true);
+      setSavedNote(note);
+      return true;
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to save family roster.");
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? `Not saved: ${err.message}`
+          : "Not saved. Check your connection and try again."
+      );
+      return false;
     } finally {
-      setSaving(false);
+      setSavingKey(null);
     }
   };
 
-  const principalName =
-    candidateCtx?.activeCandidate?.fullName ||
-    candidateCtx?.activeCandidate?.label ||
-    "Principal Sibling";
+  const handleAddDerivative = async () => {
+    setErrorMsg(null);
+    const name = newName.trim();
+    if (!name) {
+      setErrorMsg("Enter the person's full name.");
+      return;
+    }
+    if (newRelation === "Child") {
+      const trimmedDob = newDob.trim();
+      if (!trimmedDob) {
+        setErrorMsg("A date of birth is needed for a child (it decides age-based tasks).");
+        return;
+      }
+      const childAge = calculateUtcAge(trimmedDob);
+      if (childAge === null || trimmedDob > todayMax) {
+        setErrorMsg("Enter a valid date of birth that is not in the future.");
+        return;
+      }
+    }
+
+    const added: JourneyApplicant = {
+      id: "",
+      relation: newRelation,
+      fullName: name,
+      dateOfBirth: newDob || undefined,
+      status: newStatus,
+      removed: false,
+      ...(newArrest ? { hasArrestRecord: true } : {}),
+    } as JourneyApplicant;
+    const ok = await persist([...derivatives, added], "add", `${name} added and saved.`);
+    if (ok) {
+      setNewName("");
+      setNewDob("");
+      setNewStatus("active");
+      setNewArrest(false);
+    }
+  };
+
+  const handleSetArrest = (person: JourneyApplicant, arrested: boolean) => {
+    void persist(
+      derivatives.map((d) =>
+        d.id === person.id ? { ...d, hasArrestRecord: arrested ? true : undefined } : d
+      ),
+      person.id,
+      arrested
+        ? `Saved. ${person.fullName} now needs a police certificate at any age.`
+        : `Saved. ${person.fullName} is no longer marked as ever arrested.`
+    );
+  };
+
+  const handleSetComing = (person: JourneyApplicant, status: "active" | "joining_later") => {
+    if (person.status === status) return;
+    void persist(
+      derivatives.map((d) => (d.id === person.id ? { ...d, status } : d)),
+      person.id,
+      status === "joining_later"
+        ? `${person.fullName} is joining later. Steps done per person no longer count them.`
+        : `${person.fullName} is coming now. Steps done per person now include them.`
+    );
+  };
+
+  const handleConfirmRemove = async (person: JourneyApplicant) => {
+    if (!removing?.reason) return;
+    const ok = await persist(
+      derivatives.map((d) =>
+        d.id === person.id
+          ? { ...d, status: "removed" as const, removed: true, statusReason: removing.reason! }
+          : d
+      ),
+      person.id,
+      `${person.fullName} removed from this case. You can restore them below.`
+    );
+    if (ok) setRemoving(null);
+  };
+
+  const handleRestore = (person: JourneyApplicant) => {
+    void persist(
+      derivatives.map((d) =>
+        d.id === person.id ? { ...d, status: "active" as const, removed: false } : d
+      ),
+      person.id,
+      `${person.fullName} restored to this case.`
+    );
+  };
+
+  const handleContactChange = async (checked: boolean) => {
+    if (guard && !guard()) return;
+    const previous = contactConfirmed;
+    setContactConfirmed(checked);
+    setErrorMsg(null);
+    setSavingKey("contact");
+    try {
+      const updatedAt = new Date().toISOString();
+      await actions.updateMetadata({
+        f4FamilyUpdates: {
+          ...(savedCheckpoint || {}),
+          contactConfirmed: checked,
+          updatedAt,
+          derivativeCount: flags.derivative_count,
+        },
+      });
+      setContactSavedAt(updatedAt);
+    } catch (err) {
+      setContactConfirmed(previous);
+      setErrorMsg(
+        err instanceof Error && err.message ? `Not saved: ${err.message}` : "Not saved. Try again."
+      );
+    } finally {
+      setSavingKey(null);
+    }
+  };
 
   return (
     <div className="mt-4 flex flex-col gap-5">
@@ -269,148 +323,339 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
       <div className="relative overflow-hidden rounded-[16px] border border-[var(--rv-ch2)]/40 bg-[var(--rv-ch2-module-bg)] p-6 shadow-[0_20px_60px_rgba(12,27,51,0.18),0_4px_16px_rgba(12,27,51,0.12)]">
         <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-[var(--rv-ch2)] via-[#d99bc4] to-transparent opacity-80" />
         <div className="mb-1.5 text-[10px] font-bold tracking-[0.12em] text-white/45 uppercase">
-          {tool?.eyebrow || "F-4 Wait-Period Roster"}
+          {tool?.eyebrow || "F-4 Family"}
         </div>
         <div className="mb-2 flex items-center gap-2 text-[20px] font-bold text-white/95">
           <Users size={18} className="shrink-0 text-[#e4a6cf]" />
-          <span>People Covered on {principalName}&apos;s F-4 Case</span>
+          <span>People on {principalName}&apos;s F-4 Case</span>
         </div>
         <p className="mb-4 text-[13px] leading-[1.6] text-white/70">
-          Keep your sibling&apos;s spouse and unmarried children under 21 accurate during the
-          multi-year priority-date wait so DS-260, NVC fees, civil documents, and CSPA checks stay
-          in sync.
+          Your sibling&apos;s husband or wife and unmarried children (under 21, or under 21 by CSPA
+          age) can immigrate on this petition. Every step that is done once per person uses this
+          list. Changes save straight away.
         </p>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
             <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
-              Principal
-            </div>
-            <div className="mt-1 truncate text-[14px] font-bold text-white">{principalName}</div>
-          </div>
-          <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
-            <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
-              Spouse
+              Coming now
             </div>
             <div className="mt-1 text-[14px] font-bold text-white">
-              {flags.has_derivative_spouse ? "Listed" : "None"}
+              {comingNow} {comingNow === 1 ? "person" : "people"}
             </div>
           </div>
           <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
             <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
-              Derivatives
+              Joining later
             </div>
-            <div className="mt-1 text-[14px] font-bold text-white">{flags.derivative_count}</div>
+            <div className="mt-1 text-[14px] font-bold text-white">
+              {joiningLater} {joiningLater === 1 ? "person" : "people"}
+            </div>
+          </div>
+          <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
+            <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
+              Removed
+            </div>
+            <div className="mt-1 text-[14px] font-bold text-white">
+              {removedDerivatives.length} {removedDerivatives.length === 1 ? "person" : "people"}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Add Family Member Form */}
       <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
-        <div className="mb-4 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb]">
-            <UserCheck size={17} className="text-[#2f6fd4]" />
-          </div>
-          <div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33]">Add Spouse or Unmarried Child</h3>
-            <p className="text-[12px] text-[#6b8097]">
-              Unlike F-1 or F-2B, an F-4 sibling may marry and include a spouse and children.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-          <div className="flex flex-col gap-1">
-            <label
-              htmlFor="f4-new-relation"
-              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
-            >
-              Relation
-            </label>
-            <CustomDropdown
-              id="f4-new-relation"
-              value={newRelation}
-              onChange={(val) => {
-                const nextRelation = val as "Spouse" | "Child";
-                setNewRelation(nextRelation);
-                setErrorMsg(null);
-                if (
-                  nextRelation === "Child" &&
-                  newDob &&
-                  (newDob < childDobMin || newDob > todayMax)
-                ) {
-                  setNewDob("");
-                }
-              }}
-              options={RELATION_OPTIONS}
-              maxLabelWidth="max-w-full"
-              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
-            />
+        {/* Family list */}
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#d0e4f7] bg-[#f8fbff] p-3.5">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[14px] font-bold text-[#0c1b33]">{principalName}</span>
+                <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+                  Sibling, main applicant
+                </span>
+              </div>
+            </div>
+            <span className="text-[12px] font-semibold text-[#6b8097]">Always coming now</span>
           </div>
 
-          <div className="flex flex-col gap-1 sm:col-span-2">
-            <FieldLabel
-              htmlFor="f4-new-name"
-              title="Full Name"
-              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
-            />
-            <input
-              id="f4-new-name"
-              type="text"
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder="e.g. Sara Ahmed"
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
-            />
-          </div>
+          {visibleDerivatives.length === 0 && (
+            <div className="rounded-[10px] border border-dashed border-[#d0e4f7] bg-[#fafcff] p-4 text-center text-[13px] text-[#6b8097]">
+              No husband, wife or children added. If your sibling is immigrating alone, there is
+              nothing to add.
+            </div>
+          )}
 
-          <div className="flex flex-col gap-1">
-            <FieldLabel
-              htmlFor="f4-new-dob"
-              title="Date of Birth"
-              required={newRelation === "Child"}
-              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
-            />
-            <input
-              id="f4-new-dob"
-              type="date"
-              value={newDob}
-              required={newRelation === "Child"}
-              min={newRelation === "Child" ? childDobMin : undefined}
-              max={todayMax}
-              onChange={(e) => setNewDob(e.target.value)}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
-            />
-            {newRelation === "Child" && (
-              <span
-                title="Must be under 21 years old"
-                className="truncate text-[11px] text-[#6b8097]"
+          {visibleDerivatives.map((person) => {
+            const age = calculateUtcAge(person.dateOfBirth);
+            const isLater = person.status === "joining_later";
+            const rel = person.relation === "Spouse" ? "Spouse" : "Child";
+            const isRemoving = removing?.id === person.id;
+            const rowBusy = savingKey === person.id;
+            return (
+              <div
+                key={person.id}
+                className="rounded-[12px] border border-[#d0e4f7] bg-[#fafcff] p-3.5"
               >
-                Must be under 21 years old
-              </span>
-            )}
-          </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[14px] font-bold text-[#0c1b33]">
+                        {person.fullName}
+                      </span>
+                      <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+                        {rel}
+                        {rel === "Child" && age !== null ? `, ${age}` : ""}
+                      </span>
+                      {rowBusy && (
+                        <Loader2 size={14} className="animate-spin text-[#6b8097]" aria-label="Saving" />
+                      )}
+                    </div>
+                    {person.dateOfBirth && (
+                      <div className="mt-0.5 text-[12px] text-[#6b8097]">
+                        Born {formatDob(person.dateOfBirth)}
+                        {rel === "Child" && age !== null && age >= 18
+                          ? " - check them in Child Age Watch"
+                          : ""}
+                      </div>
+                    )}
+                    <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-[#3a4f63]">
+                      <input
+                        type="checkbox"
+                        checked={!!person.hasArrestRecord}
+                        disabled={busy}
+                        onChange={(e) => handleSetArrest(person, e.target.checked)}
+                        className="h-4 w-4 accent-[#520a50]"
+                      />
+                      <span>Has ever been arrested (police certificate needed at any age)</span>
+                    </label>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      role="group"
+                      aria-label={`Is ${person.fullName} coming now or joining later?`}
+                      className="inline-flex overflow-hidden rounded-[8px] border border-[#d0e4f7] bg-white text-[12px] font-semibold"
+                    >
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-pressed={!isLater}
+                        onClick={() => handleSetComing(person, "active")}
+                        className={`px-2.5 py-1.5 transition-colors disabled:opacity-60 ${
+                          !isLater ? "bg-[#e8f5ef] text-[#15744f]" : "text-[#3a4f63] hover:bg-[#f0f5fb]"
+                        }`}
+                      >
+                        Coming now
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-pressed={isLater}
+                        onClick={() => handleSetComing(person, "joining_later")}
+                        className={`border-l border-[#d0e4f7] px-2.5 py-1.5 transition-colors disabled:opacity-60 ${
+                          isLater ? "bg-[#fef8e8] text-[#8a6200]" : "text-[#3a4f63] hover:bg-[#f0f5fb]"
+                        }`}
+                      >
+                        Joining later
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => setRemoving(isRemoving ? null : { id: person.id, reason: null })}
+                      className="inline-flex items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"
+                    >
+                      <Trash2 size={13} />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+
+                {isRemoving && (
+                  <div className="mt-3 rounded-[10px] border border-red-200 bg-white p-3">
+                    <div className="mb-2 text-[13px] font-bold text-[#0c1b33]">
+                      Why is {person.fullName} leaving this case?
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      {REMOVAL_REASONS[rel].map((reason) => (
+                        <label
+                          key={reason}
+                          className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]"
+                        >
+                          <input
+                            type="radio"
+                            name={`remove-reason-${person.id}`}
+                            checked={removing?.reason === reason}
+                            onChange={() => setRemoving({ id: person.id, reason })}
+                            className="h-4 w-4 accent-red-600"
+                          />
+                          {reason}
+                        </label>
+                      ))}
+                    </div>
+                    <div className="mt-3 flex flex-wrap justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setRemoving(null)}
+                        className="rounded-[8px] border border-[#d0e4f7] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#3a4f63] hover:bg-[#f0f5fb]"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!removing?.reason || busy}
+                        onClick={() => handleConfirmRemove(person)}
+                        className="rounded-[8px] bg-red-600 px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                      >
+                        Remove {person.fullName}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
-            <input
-              type="checkbox"
-              checked={newStatus === "joining_later"}
-              onChange={(e) => setNewStatus(e.target.checked ? "joining_later" : "active")}
-              className="h-4 w-4 accent-[#520a50]"
-            />
-            <span>Following to join later (will not travel with principal right away)</span>
-          </label>
+        {/* Removed people (history kept) */}
+        {removedDerivatives.length > 0 && (
+          <div className="mt-4 rounded-[10px] border border-slate-200 bg-slate-50 p-3">
+            <div className="mb-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+              Removed from this case
+            </div>
+            <div className="flex flex-col gap-1.5">
+              {removedDerivatives.map((person) => (
+                <div
+                  key={person.id}
+                  className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-slate-600"
+                >
+                  <span>
+                    {person.fullName} ({person.relation}) - {person.statusReason || "Removed"}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => handleRestore(person)}
+                    className="font-semibold text-[#2f6fd4] hover:underline disabled:opacity-60"
+                  >
+                    Restore
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
-          <button
-            type="button"
-            onClick={handleAddDerivative}
-            className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#2f6fd4] bg-[#e8f1fb] px-3.5 py-2 text-[13px] font-bold text-[#1d4ed8] hover:bg-[#dce9f9]"
-          >
-            <Plus size={15} />
-            <span>Add to Roster</span>
-          </button>
+        {/* Add a family member */}
+        <div className="mt-5 rounded-[12px] border border-[#d0e4f7] p-4">
+          <div className="mb-3 flex items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb]">
+              <UserCheck size={17} className="text-[#2f6fd4]" />
+            </div>
+            <h3 className="text-[14px] font-bold text-[#0c1b33]">Add husband, wife or child</h3>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="f4-new-relation"
+                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+              >
+                Relation
+              </label>
+              <CustomDropdown
+                id="f4-new-relation"
+                value={newRelation}
+                onChange={(val) => {
+                  const nextRelation = val as "Spouse" | "Child";
+                  setNewRelation(nextRelation);
+                  setErrorMsg(null);
+                  if (nextRelation === "Child" && newDob && newDob > todayMax) {
+                    setNewDob("");
+                  }
+                }}
+                options={RELATION_OPTIONS}
+                maxLabelWidth="max-w-full"
+                triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1 sm:col-span-2">
+              <FieldLabel
+                htmlFor="f4-new-name"
+                title="Full Name"
+                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+              />
+              <input
+                id="f4-new-name"
+                type="text"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="e.g. Sara Ahmed"
+                className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <FieldLabel
+                htmlFor="f4-new-dob"
+                title="Date of Birth"
+                required={newRelation === "Child"}
+                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+              />
+              <input
+                id="f4-new-dob"
+                type="date"
+                value={newDob}
+                required={newRelation === "Child"}
+                max={todayMax}
+                onChange={(e) => setNewDob(e.target.value)}
+                className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              />
+              {newRelation === "Child" && (
+                <span
+                  title="Under 21, or 21 and over if CSPA may protect them. Check the Child Age Watch (CSPA) step."
+                  className="truncate text-[11px] text-[#6b8097]"
+                >
+                  Under 21, or 21+ if CSPA may apply
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
+              <input
+                type="checkbox"
+                checked={newStatus === "joining_later"}
+                onChange={(e) => setNewStatus(e.target.checked ? "joining_later" : "active")}
+                className="h-4 w-4 accent-[#520a50]"
+              />
+              <span>Joining later (will not travel with your sibling at first)</span>
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
+              <input
+                type="checkbox"
+                checked={newArrest}
+                onChange={(e) => setNewArrest(e.target.checked)}
+                className="h-4 w-4 accent-[#520a50]"
+              />
+              <span>Has ever been arrested</span>
+            </label>
+
+            <button
+              type="button"
+              onClick={handleAddDerivative}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-3.5 py-2 text-[13px] font-bold text-white hover:opacity-90 disabled:opacity-50"
+            >
+              {savingKey === "add" ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
+              <span>{savingKey === "add" ? "Saving..." : "Add and save"}</span>
+            </button>
+          </div>
+          <p className="mt-2 text-[11.5px] text-[#6b8097]">
+            Adds them to DS-260, Civil Documents and the passport checks.
+          </p>
         </div>
 
         {errorMsg && (
@@ -431,107 +676,34 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           </div>
         )}
 
-        {/* Active / Joining Later Derivatives List */}
-        <div className="mt-5 flex flex-col gap-2.5">
-          {visibleDerivatives.length === 0 ? (
-            <div className="rounded-[10px] border border-dashed border-[#d0e4f7] bg-[#fafcff] p-4 text-center text-[13px] text-[#6b8097]">
-              No derivative spouse or children listed yet. If your sibling is immigrating alone,
-              confirm contact details below and save.
-            </div>
-          ) : (
-            visibleDerivatives.map((person) => (
-              <div
-                key={person.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#d0e4f7] bg-[#fafcff] p-3.5"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-bold text-[#0c1b33]">{person.fullName}</span>
-                    <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
-                      {person.relation}
-                    </span>
-                    {person.status === "joining_later" && (
-                      <span className="rounded-full bg-[#fef8e8] px-2 py-0.5 text-[11px] font-semibold text-[#8a6200]">
-                        Joining Later
-                      </span>
-                    )}
-                  </div>
-                  {person.dateOfBirth && (
-                    <div className="mt-0.5 text-[12px] text-[#6b8097]">
-                      DOB: {person.dateOfBirth}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleToggleJoiningLater(person.id)}
-                    className="rounded-[8px] border border-[#d0e4f7] bg-white px-2.5 py-1.5 text-[12px] font-semibold text-[#3a4f63] hover:bg-[#f0f5fb]"
-                  >
-                    {person.status === "joining_later" ? "Mark Accompanying" : "Mark Joining Later"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSoftRemove(person.id, REMOVAL_REASONS[0])}
-                    className="inline-flex items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-red-600 hover:bg-red-50"
-                    title="Soft remove while preserving history"
-                  >
-                    <Trash2 size={13} />
-                    <span>Remove</span>
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        {/* Soft-removed history */}
-        {removedDerivatives.length > 0 && (
-          <div className="mt-4 rounded-[10px] border border-slate-200 bg-slate-50 p-3">
-            <div className="mb-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              Removed from Active Case (History Preserved)
-            </div>
-            <div className="flex flex-col gap-1.5">
-              {removedDerivatives.map((person) => (
-                <div
-                  key={person.id}
-                  className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-slate-600"
-                >
-                  <span>
-                    {person.fullName} ({person.relation}) - {person.statusReason || "Removed"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleRestore(person.id)}
-                    className="font-semibold text-[#2f6fd4] hover:underline"
-                  >
-                    Restore
-                  </button>
-                </div>
-              ))}
-            </div>
+        {savedNote && (
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
+            <CheckCircle2 size={16} className="shrink-0" />
+            <span>{savedNote}</span>
           </div>
         )}
 
-        {/* Contact Confirmation + Save */}
+        {/* Contact details (saves on its own) */}
         <label className="mt-5 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] p-3">
           <input
             type="checkbox"
             checked={contactConfirmed}
-            onChange={(e) => {
-              setContactConfirmed(e.target.checked);
-              setSavedBanner(false);
-            }}
+            disabled={savingKey === "contact"}
+            onChange={(e) => handleContactChange(e.target.checked)}
             className="mt-0.5 h-4 w-4 accent-[#520a50]"
           />
           <span className="text-[13px] leading-[1.45] text-[#1c2b3a]">
-            Petitioner and beneficiary email/mailing addresses are current with USCIS and NVC so the
-            Welcome Letter will not be missed.
+            Petitioner and beneficiary email and mailing addresses are current with USCIS and NVC,
+            so the Welcome Letter will not be missed.
+            {contactConfirmed && contactSavedAt && (
+              <span className="ml-1 text-[12px] text-[#15744f]">
+                Saved {formatDob(contactSavedAt.slice(0, 10))}
+              </span>
+            )}
           </span>
         </label>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-3">
           <a
             href="https://travel.state.gov/content/travel/en/us-visas/immigrate/national-visa-center/nvc-contact-information.html"
             target="_blank"
@@ -541,23 +713,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
             <span>Open NVC Public Inquiry Form</span>
             <ExternalLink size={13} />
           </a>
-
-          <button
-            type="button"
-            onClick={handleSaveRoster}
-            disabled={saving}
-            className="rounded-[10px] bg-[var(--rv-ch2,#520a50)] px-5 py-2.5 text-[13.5px] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-          >
-            {saving ? "Saving..." : "Save Family Roster & Updates"}
-          </button>
         </div>
-
-        {savedBanner && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
-            <CheckCircle2 size={16} className="shrink-0" />
-            <span>Family roster saved and synced to your journey.</span>
-          </div>
-        )}
       </div>
 
       {/* Life Events Reference Cards */}

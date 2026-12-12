@@ -37,7 +37,7 @@ export function ExplorerJourneyCard({
       transition={{ duration: 0.18, ease: "easeOut" }}
       className={`group flex h-full flex-col overflow-hidden rounded-[1.35rem] border bg-surface-raised transition-all duration-200 ${
         isSelected
-          ? "border-transparent shadow-[0_12px_36px_rgba(13,122,92,0.18)] ring-2 ring-[#0d7a5c] ring-offset-2 ring-offset-background"
+          ? "border-transparent shadow-[0_12px_36px_rgba(13,122,92,0.18)] ring-2 ring-primary ring-offset-2 ring-offset-surface"
           : "border-[var(--rv-line)] shadow-[0_20px_46px_-34px_rgba(12,27,51,0.48)]"
       } ${className}`}
     >
@@ -83,7 +83,7 @@ export function ExplorerJourneyCard({
           <>
             {/* <div className="flex flex-col gap-2 rounded-2xl border border-teal-200/90 bg-teal-50/80 p-3.5 text-xs text-teal-900 dark:border-teal-900/50 dark:bg-teal-950/40 dark:text-teal-200"> */}
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" />
               <span className="leading-snug text-[13px]">
                 You already have a <strong>{card.title}</strong> journey (<strong>Executive</strong>{" "}
                 plan).
@@ -112,7 +112,7 @@ export function ExplorerJourneyCard({
             {showStartJourney && (
               <Link
               href={getJourneyHrefByType(card.code) || "/visa-category/ir1-journey"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--rahvana-primary)] bg-surface-raised px-5 py-3 text-xs font-semibold text-[var(--rahvana-primary)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
               >
                 Start Journey
                 <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ function ComingSoonJourneyCard() {
       transition={{ duration: 0.18, ease: "easeOut" }}
       className="guide-grid-bg relative flex h-full min-h-[341px] flex-col overflow-hidden rounded-[1.35rem] border border-[var(--rv-line)] bg-surface-raised p-6 text-center shadow-[0_20px_46px_-34px_rgba(12,27,51,0.48)]"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(232,241,251,0.72))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--surface-raised)_88%,transparent),color-mix(in_srgb,var(--rv-sky)_72%,transparent))]" />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center">
         <motion.div
@@ -162,12 +162,12 @@ function ComingSoonJourneyCard() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-[var(--rahvana-primary)]"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-brand-text"
         >
           <Hourglass className="h-7 w-7" />
         </motion.div>
 
-        <p className="mt-6 text-xs font-bold tracking-[0.22em] text-[var(--rahvana-primary)] uppercase">
+        <p className="mt-6 text-xs font-bold tracking-[0.22em] text-brand-text uppercase">
           COMING SOON
         </p>
 

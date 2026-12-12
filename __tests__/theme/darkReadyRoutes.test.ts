@@ -1,4 +1,4 @@
-import { isDarkReadyRoute, DARK_READY_PREFIXES } from "@/lib/theme/darkReadyRoutes";
+import { isDarkReadyRoute, DARK_READY_PREFIXES, DARK_READY_EXACT } from "@/lib/theme/darkReadyRoutes";
 
 describe("isDarkReadyRoute", () => {
   const ready = ["/login", "/settings", "/"];
@@ -48,6 +48,25 @@ describe("isDarkReadyRoute", () => {
       "/profile",
       "/iv-tool",
       "/passport",
+      "/signature-image-processing",
+      "/cspa-age-checker",
+      "/case-status",
+      "/guides/passport-guide",
+      "/guides/police-verification-guide",
+      "/guides/cnic-guide",
+      "/guides/birth-certificate-guide",
+      "/guides/frc-guide",
+      "/guides/nikah-nama-guide",
+      "/guides/polio-vaccination-guide",
+      "/guides/step-parent-guide",
+      "/guides/adoptive-parent-guide",
+      "/guides/child-citizenship-guide",
+      "/visa-category/ir-1",
+      "/visa-category/ir-5",
+      "/visa-category/ir-2",
+      "/visa-category/cr-2",
+      "/visa-category/f-4",
+      "/about",
       "/interview-prep",
       "/221g-action-planner",
       "/pdf-processing",
@@ -61,11 +80,20 @@ describe("isDarkReadyRoute", () => {
       "/",
       "/visa-category/ir1-journey",
     ]);
+    expect(DARK_READY_EXACT).toEqual(["/visa-category", "/resources", "/tools", "/guides", "/services"]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
     expect(isDarkReadyRoute("/settings")).toBe(true);
     expect(isDarkReadyRoute("/profile")).toBe(true);
     expect(isDarkReadyRoute("/iv-tool")).toBe(true);
+    expect(isDarkReadyRoute("/signature-image-processing")).toBe(true);
+    expect(isDarkReadyRoute("/cspa-age-checker")).toBe(true);
+    expect(isDarkReadyRoute("/case-status")).toBe(true);
+    expect(isDarkReadyRoute("/guides/passport-guide")).toBe(true);
+    expect(isDarkReadyRoute("/guides/child-citizenship-guide")).toBe(true);
+    // The guides index is exact-only: unconverted guides under it stay light.
+    expect(isDarkReadyRoute("/guides/")).toBe(true);
+    expect(isDarkReadyRoute("/guides/asset-document-guide")).toBe(false);
     expect(isDarkReadyRoute("/interview-prep/my-sessions")).toBe(true);
     expect(isDarkReadyRoute("/visa-forms")).toBe(true);
     expect(isDarkReadyRoute("/visa-forms/i-130/wizard")).toBe(true);
@@ -73,5 +101,20 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/document-translation/request/abc")).toBe(true);
     expect(isDarkReadyRoute("/police-verification/apply")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
+  });
+
+  it("matches exact-only routes without the routes under them", () => {
+    expect(isDarkReadyRoute("/visa-category")).toBe(true);
+    expect(isDarkReadyRoute("/resources")).toBe(true);
+    expect(isDarkReadyRoute("/tools")).toBe(true);
+    expect(isDarkReadyRoute("/guides")).toBe(true);
+    expect(isDarkReadyRoute("/services")).toBe(true);
+    // Journey dashboards share /visa-category/<slug> with the detail pages.
+    expect(isDarkReadyRoute("/visa-category/ir-1")).toBe(true);
+    expect(isDarkReadyRoute("/visa-category/f-4")).toBe(true);
+    expect(isDarkReadyRoute("/visa-category/ir1-journey")).toBe(false);
+    expect(isDarkReadyRoute("/visa-category/f4-journey")).toBe(false);
+    expect(isDarkReadyRoute("/resources/pcc-sindh")).toBe(false);
+    expect(isDarkReadyRoute("/about")).toBe(true);
   });
 });

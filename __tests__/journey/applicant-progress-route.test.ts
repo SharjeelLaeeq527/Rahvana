@@ -106,6 +106,14 @@ describe("PATCH /api/steps/[id]/applicant-progress", () => {
     expect((await call({ applicantId: DRV, status: "done" })).status).toBe(400);
   });
 
+  it("refuses joining_later for the main applicant with a clear code", async () => {
+    setup();
+    const res = await call({ applicantId: "principal", status: "joining_later" });
+    expect(res.status).toBe(400);
+    expect((await res.json()).code).toBe("PRINCIPAL_CANNOT_JOIN_LATER");
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
   it("rejects free journeys", async () => {
     setup({ tier: "free" });
     expect((await call({ applicantId: DRV, status: "done" })).status).toBe(403);

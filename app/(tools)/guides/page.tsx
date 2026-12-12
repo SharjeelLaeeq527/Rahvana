@@ -321,7 +321,7 @@ export default function GuidesPage({ isEmbedded = false }: { isEmbedded?: boolea
                   setSelectedSessionId(session.id);
                   setShowConfirmDelete(true);
                 }}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#16302C]/40 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-tool-ink/40 transition-colors hover:bg-danger-soft hover:text-danger"
                 title="Delete this progress"
                 aria-label="Delete this progress"
               >
@@ -359,10 +359,10 @@ export default function GuidesPage({ isEmbedded = false }: { isEmbedded?: boolea
         >
           <div className="mt-5">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-[11px] font-semibold tracking-wider text-[#16302C]/50 uppercase">
+              <span className="text-[11px] font-semibold tracking-wider text-tool-ink/50 uppercase">
                 Progress
               </span>
-              <span className="text-xs font-bold text-[var(--cat-accent-dark)] tabular-nums">
+              <span className="text-xs font-bold text-[var(--cat-accent-ink)] tabular-nums">
                 {session.progress_percent}%
               </span>
             </div>
@@ -423,7 +423,7 @@ export default function GuidesPage({ isEmbedded = false }: { isEmbedded?: boolea
   // ── Embedded in My Resources: the page band and tabs come from ResourcesContent ──
   if (isEmbedded) {
     return (
-      <div className="text-[#16302C]">
+      <div className="text-tool-ink">
         {modals}
         <CatalogSection
           title="My Guides"
@@ -597,14 +597,14 @@ function GuideCard({
           <button
             type="button"
             onClick={() => guide.entitlementFeature && onLockedClick(guide.entitlementFeature)}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-dark)] underline-offset-2 hover:underline"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-ink)] underline-offset-2 hover:underline"
           >
             <Lock size={14} /> Unlock
           </button>
         ) : isNavigable ? (
           <CatalogOpenCue label="Read Guide" />
         ) : (
-          <span className="text-sm font-semibold text-[#16302C]/40">
+          <span className="text-sm font-semibold text-tool-ink/40">
             {guide.comingSoon ? "Coming Soon" : "Unavailable"}
           </span>
         )}

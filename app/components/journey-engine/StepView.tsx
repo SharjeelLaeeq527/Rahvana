@@ -16,8 +16,19 @@ import {
   getNextTodoApplicantForStep,
 } from "@/lib/journey/applicantHelpers";
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
+import { ApplicantStepActions } from "./ApplicantStepActions";
+
+/**
+ * Per-person tools that render their own "Mark {name} done" card (so the generic
+ * per-person panel only shows the strip for them).
+ */
+function toolHasOwnPersonActions(tool: any, stepKey: string): boolean {
+  if (!tool) return false;
+  if (tool.type === "f4_wait_docs" || tool.type === "f4_cspa_watch") return true;
+  if (stepKey === "step_2_4" && tool.doc_list) return true;
+  return false;
+}
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
-import { FamilyRosterTool } from "./components/FamilyRosterTool";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import {
   ArrowLeft,
@@ -369,11 +380,25 @@ export const StepView: React.FC<StepViewProps> = ({
     () => (isPerApplicant ? getApplicantsForStep(rawStep, activeApplicants) : []),
     [isPerApplicant, rawStep, activeApplicants]
   );
+  // The selected person must be someone this step is for. Otherwise (no selection, or a
+  // person carried over from another step who is not on this one) start with the next
+  // person still to do, then the first person on the step.
+  const rawStepKey = (rawStep as any)?.step_key || (rawStep as any)?.id || "";
   const selectedApplicant = isPerApplicant
-    ? (activeApplicants.find((a) => a.id === selectedApplicantId) ??
+    ? (visibleStepApplicants.find((a) => a.id === selectedApplicantId) ??
+      getNextTodoApplicantForStep(
+        rawStep,
+        { applicants: rawState.applicantProgressByStep?.[rawStepKey] },
+        activeApplicants
+      ) ??
       visibleStepApplicants[0] ??
       null)
     : null;
+  // Keep the layout (header, chapter list) on the same person StepView shows.
+  useEffect(() => {
+    if (!isPerApplicant || !selectedApplicant || !onSelectApplicant) return;
+    if (selectedApplicant.id !== selectedApplicantId) onSelectApplicant(selectedApplicant.id);
+  }, [isPerApplicant, selectedApplicant, selectedApplicantId, onSelectApplicant]);
   // Tools inside a per-applicant step read/write only the selected person's data.
   // Everything below keeps using `state` / `actions`.
   const { state, actions } = useApplicantScopedWizard(
@@ -714,11 +739,9 @@ export const StepView: React.FC<StepViewProps> = ({
       // Readiness", which is weeks before the interview, so the fallback sits on step_3_9
       // ("Attend Visa Interview"), where today really is the interview date.
       step_3_9: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
-      step_2_1: {
-        key: "nvcCaseNum",
-        value: () => "NVC2026-" + Math.floor(Math.random() * 1000000),
-      },
-      step_2_2: { key: "nvcInvoice", value: () => "INVC-" + Math.floor(Math.random() * 1000000) },
+      // No milestone for step_2_1 / step_2_2: the NVC case number and invoice ID are only
+      // ever saved from what the user enters (a made-up value used to show on the
+      // dashboard ticket and hid the "no NVC case number" check).
       step_3_7b: { key: "interviewEmbassy", value: () => "Islamabad" },
     };
 
@@ -859,10 +882,16 @@ export const StepView: React.FC<StepViewProps> = ({
   } = useSponsorship({ metadata: state.metadata });
 
   // --- 2. Remaining Local State ---
-  const [isLaunched, setIsLaunched] = useState(false);
+  // "Launched" (the return-note banner) is remembered per step, and per PERSON on a
+  // per-person step, so opening the DS-260 for one person does not mark it for everyone.
+  const [launchedKeys, setLaunchedKeys] = useState<Set<string>>(() => new Set());
+  const launchKey = isPerApplicant && selectedApplicant ? `${sId}:${selectedApplicant.id}` : sId;
+  const isLaunched = launchedKeys.has(launchKey);
+  const markLaunched = () =>
+    setLaunchedKeys((prev) => (prev.has(launchKey) ? prev : new Set(prev).add(launchKey)));
 
   useEffect(() => {
-    setIsLaunched(false);
+    setLaunchedKeys(new Set());
   }, [sId]);
 
   // Guarded upload — checks entitlement before opening the vault upload modal
@@ -1413,6 +1442,8 @@ export const StepView: React.FC<StepViewProps> = ({
         (s: any) => (s.step_key || s.id) === stepId
       );
       if (spIdx !== -1) {
+        // A new step starts with its next person still to do (picked in render).
+        onSelectApplicant?.(null);
         actions.setStage(sIdx);
         actions.setCurrentStep(spIdx);
         return;
@@ -1481,16 +1512,6 @@ export const StepView: React.FC<StepViewProps> = ({
   const renderToolStep = () => {
     const tool = currentStep.tool_data as any;
     if (!tool) return null;
-
-    // F-4 case-scoped roster step ("Who is coming with you?")
-    if (tool.id === "f4_family_roster") {
-      return (
-        <FamilyRosterTool
-          onRosterSaved={() => actions.refreshProgress?.()}
-          guard={stepEntitlement.guard}
-        />
-      );
-    }
 
     if (tool.type === "awaiting_review") {
       return <AwaitingReviewStep data={tool} />;
@@ -1577,11 +1598,15 @@ export const StepView: React.FC<StepViewProps> = ({
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
 
-          {/* F-4 per-applicant step: who this step is being completed for (step_2_3 embeds this in its launch module) */}
+          {/* F-4 per-applicant step: who this step is for, with each person's status
+              (step_2_3 embeds its own picker in the launch module). Steps whose tool has
+              its own per-person card (wait docs, CSPA, civil docs) mark people done there;
+              every other per-person step marks them done here. Joining later is set only
+              in Family Members, never per step. */}
           {isPerApplicant && !(sId === "step_2_3" && tool?.launch_module) && (
             <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">
-                {t("journeyApplicants.workingOnFor")}
+                {t("journeyApplicants.whoThisStepIsFor")}
               </p>
               <ApplicantSubtaskList
                 step={currentStep}
@@ -1591,22 +1616,23 @@ export const StepView: React.FC<StepViewProps> = ({
                 onSelectApplicant={(id) => onSelectApplicant?.(id)}
                 variant="circles"
               />
-              {selectedApplicant && actions.setApplicantStepStatus && (
-                <button
-                  type="button"
-                  className="mt-3 min-h-11 w-full rounded-xl border border-amber-300 bg-amber-50 px-3 text-[13px] font-bold text-amber-800"
-                  onClick={() =>
-                    actions.setApplicantStepStatus!(
-                      sId,
-                      selectedApplicant.id,
-                      selectedPersonState?.status === "joining_later" ? "todo" : "joining_later"
-                    )
+              {selectedApplicant &&
+                actions.setApplicantStepStatus &&
+                !toolHasOwnPersonActions(tool, sId) && (
+                <ApplicantStepActions
+                  step={currentStep}
+                  applicant={selectedApplicant}
+                  applicants={activeApplicants}
+                  progress={state.applicantProgressByStep[sId]}
+                  onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                  onMarkDone={async () => {
+                    if (!stepEntitlement.guard()) return false;
+                    return !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "done"));
+                  }}
+                  onReopen={async () =>
+                    !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "todo"))
                   }
-                >
-                  {selectedPersonState?.status === "joining_later"
-                    ? t("journeyApplicants.resumeApplicant", { name: selectedApplicant.fullName })
-                    : t("journeyApplicants.markJoiningLater", { name: selectedApplicant.fullName })}
-                </button>
+                />
               )}
             </div>
           )}
@@ -2529,48 +2555,45 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   )}
 
-                  {/* Compact circular applicant selector inside step_2_3 launch module */}
-                  {isPerApplicant && sId === "step_2_3" && activeApplicants.length > 0 && (
+                  {/* Who this step is for (DS-260): same people and statuses as every other per-person step */}
+                  {isPerApplicant && sId === "step_2_3" && visibleStepApplicants.length > 0 && (
                     <div className="mb-4 sm:mb-5">
+                      <div className="mb-2 text-[10px] font-bold tracking-[0.12em] text-[var(--rv-ch2-text)]/60 uppercase">
+                        {t("journeyApplicants.whoThisStepIsFor")}
+                      </div>
                       <div className="flex flex-wrap items-start gap-3 sm:gap-4">
-                        {activeApplicants.map((app, index) => {
+                        {visibleStepApplicants.map((app, index) => {
                           const appState = getApplicantStepState(
                             state.applicantProgressByStep[sId],
                             app.id
                           );
                           const isSelected = selectedApplicant?.id === app.id;
-                          const isDone = appState.status === "done";
-                          const isLater = appState.status === "joining_later";
+                          const isLater =
+                            app.status === "joining_later" || appState.status === "joining_later";
+                          const isDone = !isLater && appState.status === "done";
                           const palette = getApplicantAvatarPalette(index);
                           const initials = getApplicantInitials(app.fullName, app.relation);
+                          const relationLabel = t(`journeyApplicants.relation.${app.relation}`);
 
                           return (
                             <button
                               key={app.id}
                               type="button"
                               onClick={() => onSelectApplicant?.(app.id)}
-                              className="group flex flex-col items-center gap-1.5 text-center focus:outline-none"
-                              title={`${app.fullName || app.relation} (${app.relation})`}
+                              aria-pressed={isSelected}
+                              className="group flex flex-col items-center gap-1 text-center focus:outline-none"
+                              title={`${app.fullName || relationLabel} (${relationLabel})`}
                             >
-                              <div className="relative">
-                                <div
-                                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
-                                    isSelected
-                                      ? `scale-105 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.28)] ${palette.solid}`
+                              <div
+                                className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
+                                  isSelected
+                                    ? `scale-105 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.28)] ${palette.solid}`
+                                    : isLater
+                                      ? "border-dashed border-amber-300 bg-amber-50 text-amber-800 opacity-80 group-hover:opacity-100"
                                       : `${palette.light} opacity-90 group-hover:opacity-100`
-                                  }`}
-                                >
-                                  {initials}
-                                </div>
-                                {(isDone || isLater) && (
-                                  <span
-                                    className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--rv-ch2-module-bg)] text-[9px] font-bold text-white ${
-                                      isDone ? "bg-emerald-500" : "bg-amber-500"
-                                    }`}
-                                  >
-                                    {isDone ? "✓" : "…"}
-                                  </span>
-                                )}
+                                }`}
+                              >
+                                {initials}
                               </div>
                               <span
                                 className={`max-w-[76px] truncate text-[11px] leading-tight ${
@@ -2579,7 +2602,22 @@ export const StepView: React.FC<StepViewProps> = ({
                                     : "font-medium text-[var(--rv-ch2-text)]/75"
                                 }`}
                               >
-                                {app.fullName || app.relation}
+                                {app.fullName || relationLabel}
+                              </span>
+                              <span
+                                className={`rounded-full px-1.5 py-px text-[9.5px] leading-tight font-bold ${
+                                  isDone
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : isLater
+                                      ? "bg-amber-100 text-amber-800"
+                                      : "bg-white/15 text-white/80"
+                                }`}
+                              >
+                                {isDone
+                                  ? t("journeyApplicants.statusDone")
+                                  : isLater
+                                    ? t("journeyApplicants.statusJoiningLater")
+                                    : t("journeyApplicants.statusTodo")}
                               </span>
                             </button>
                           );
@@ -2691,7 +2729,7 @@ export const StepView: React.FC<StepViewProps> = ({
                               )}&applicantId=${encodeURIComponent(selectedApplicant.id)}`;
                             }
                             openToolHref(targetHref);
-                            setIsLaunched(true);
+                            markLaunched();
                           }
                         }}
                         className={`group inline-flex w-full cursor-pointer items-center justify-center gap-[10px] rounded-[12px] p-[14px_16px] font-sans text-[14px] font-semibold tracking-[0.01em] transition-all duration-200 sm:p-[16px_28px] sm:text-[15px] ${
@@ -4845,8 +4883,9 @@ export const StepView: React.FC<StepViewProps> = ({
           </span>
         </div>
 
-        {/* Next */}
-        {nextStep && isCompleted && (
+        {/* Next: only once this step is complete. On a per-person step that means
+            everyone counted on it is done, not just the person shown. */}
+        {nextStep && state.completedSteps.has(sId) && (
           <button
             onClick={() => {
               if (nextStepLock.isLocked) {

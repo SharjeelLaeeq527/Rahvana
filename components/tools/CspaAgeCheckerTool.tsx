@@ -60,46 +60,46 @@ const EMPTY: CspaInput = {
 const STATUS_STYLE: Record<CspaStatus, { label: string; accent: string; text: string }> = {
   protected: {
     label: "Protected",
-    accent: "bg-emerald-600",
-    text: "text-emerald-700 dark:text-emerald-400",
+    accent: "bg-success",
+    text: "text-success",
   },
   not_filed: {
     label: "Not filed yet",
-    accent: "bg-[var(--tool-accent,#0d7377)]",
-    text: "text-[var(--tool-accent,#0d7377)] dark:text-teal-300",
+    accent: "bg-[var(--tool-accent)]",
+    text: "text-[var(--tool-accent)] dark:text-tool-accent-ink",
   },
   file_soon: {
     label: "File soon",
-    accent: "bg-amber-500",
-    text: "text-amber-700 dark:text-amber-400",
+    accent: "bg-warning",
+    text: "text-warning",
   },
   aged_out: {
     label: "Over the age limit",
-    accent: "bg-rose-600",
-    text: "text-rose-700 dark:text-rose-400",
+    accent: "bg-danger",
+    text: "text-danger",
   },
   not_a_child: {
     label: "Does not qualify",
-    accent: "bg-rose-600",
-    text: "text-rose-700 dark:text-rose-400",
+    accent: "bg-danger",
+    text: "text-danger",
   },
   needs_review: {
     label: "Talk to a lawyer",
-    accent: "bg-amber-500",
-    text: "text-amber-700 dark:text-amber-400",
+    accent: "bg-warning",
+    text: "text-warning",
   },
   invalid: {
     label: "Check the dates",
-    accent: "bg-slate-400",
-    text: "text-slate-600 dark:text-slate-400",
+    accent: "bg-tool-muted",
+    text: "text-tool-muted",
   },
 };
 
 const CHECK_MARK: Record<CspaCheckState, string> = {
-  ok: "bg-emerald-600",
-  problem: "bg-rose-600",
-  review: "bg-amber-500",
-  info: "bg-slate-400",
+  ok: "bg-success",
+  problem: "bg-danger",
+  review: "bg-warning",
+  info: "bg-tool-muted",
 };
 
 const QUESTIONS: { q: string; a: string }[] = [
@@ -138,9 +138,9 @@ function Field({
 }) {
   return (
     <div>
-      <div className="mb-2 text-sm font-medium text-slate-900 dark:text-slate-100">{label}</div>
+      <div className="mb-2 text-sm font-medium text-tool-ink">{label}</div>
       {children}
-      {hint && <p className="mt-1.5 text-[13px] text-slate-500 dark:text-slate-400">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[13px] text-tool-muted">{hint}</p>}
     </div>
   );
 }
@@ -172,21 +172,21 @@ function Choice<T extends string>({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-[var(--tool-accent,#0d7377)]/30 focus-visible:outline-none ${
+            className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-[var(--tool-accent)]/30 focus-visible:outline-none ${
               active
-                ? "border-[var(--tool-accent,#0d7377)] bg-[var(--tool-accent,#0d7377)]/[0.04] font-medium text-slate-900 dark:bg-teal-400/10 dark:text-slate-100"
-                : "border-slate-200 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600"
+                ? "border-[var(--tool-accent)] bg-[var(--tool-accent-tint)] font-medium text-tool-ink"
+                : "border-tool-line text-tool-ink/85 hover:border-tool-ink/30"
             }`}
           >
             <span
               aria-hidden
               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                 active
-                  ? "border-[var(--tool-accent,#0d7377)]"
-                  : "border-slate-300 dark:border-slate-600"
+                  ? "border-[var(--tool-accent)]"
+                  : "border-tool-ink/30"
               }`}
             >
-              {active && <span className="h-2 w-2 rounded-full bg-[var(--tool-accent,#0d7377)]" />}
+              {active && <span className="h-2 w-2 rounded-full bg-[var(--tool-accent)]" />}
             </span>
             {o.label}
           </button>
@@ -214,7 +214,7 @@ function DateInput({
       max={max}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 transition-colors focus:border-[var(--tool-accent,#0d7377)] focus:ring-2 focus:ring-[var(--tool-accent,#0d7377)]/15 focus:outline-none sm:max-w-[260px] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      className="h-11 w-full rounded-lg border border-tool-line bg-tool-card px-3.5 text-sm text-tool-ink transition-colors focus:border-[var(--tool-accent)] focus:ring-2 focus:ring-[var(--tool-accent-tint)] focus:outline-none sm:max-w-[260px]"
     />
   );
 }
@@ -222,7 +222,7 @@ function DateInput({
 /** A follow-up question that depends on the answer above it. */
 function FollowUp({ children }: { children: React.ReactNode }) {
   return (
-    <div className="space-y-6 rounded-lg bg-slate-50 p-4 sm:p-5 dark:bg-slate-800/50">
+    <div className="space-y-6 rounded-lg bg-tool-paper p-4 sm:p-5">
       {children}
     </div>
   );
@@ -232,7 +232,7 @@ function FormSection({ title, children }: { title: string; children: React.React
   return (
     <fieldset className="p-5 sm:p-8">
       <legend className="sr-only">{title}</legend>
-      <h2 className="mb-6 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+      <h2 className="mb-6 text-lg font-semibold tracking-tight text-tool-ink">
         {title}
       </h2>
       <div className="space-y-7">{children}</div>
@@ -270,44 +270,44 @@ function AgeTimeline({ dob, result, accent }: { dob: string; result: CspaResult;
 
   return (
     <div>
-      <div className="relative h-1.5 rounded-full bg-slate-100 dark:bg-slate-800">
+      <div className="relative h-1.5 rounded-full bg-tool-ink/10">
         <div
           className={`absolute inset-y-0 left-0 rounded-full ${accent}`}
           style={{ width: `${todayPct}%` }}
         />
         <span
-          className="absolute -top-1.5 h-[18px] w-px bg-slate-400 dark:bg-slate-500"
+          className="absolute -top-1.5 h-[18px] w-px bg-tool-muted"
           style={{ left: `${twentyOnePct}%` }}
         />
         {lockPct !== null && (
           <span
-            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-white bg-slate-900 dark:border-slate-900 dark:bg-white"
+            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-tool-card bg-tool-ink"
             style={{ left: `${lockPct}%` }}
           />
         )}
         <span
-          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-slate-900 shadow-sm dark:border-slate-900 dark:bg-white"
+          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-tool-card bg-tool-ink shadow-sm"
           style={{ left: `${todayPct}%` }}
         />
       </div>
-      <div className="relative mt-2 h-4 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+      <div className="relative mt-2 h-4 text-xs text-tool-muted tabular-nums">
         <span className="absolute left-0">Age {startAge}</span>
         <span
-          className="absolute -translate-x-1/2 font-medium text-slate-700 dark:text-slate-200"
+          className="absolute -translate-x-1/2 font-medium text-tool-ink"
           style={{ left: `${twentyOnePct}%` }}
         >
           21
         </span>
         <span className="absolute right-0">22</span>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-tool-ink/80">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-slate-900 dark:bg-white" />
+          <span className="h-2.5 w-2.5 rounded-full bg-tool-ink" />
           Today
         </span>
         {lockPct !== null && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rotate-45 bg-slate-900 dark:bg-white" />
+            <span className="h-2.5 w-2.5 rotate-45 bg-tool-ink" />
             Age locked
           </span>
         )}
@@ -319,8 +319,8 @@ function AgeTimeline({ dob, result, accent }: { dob: string; result: CspaResult;
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2.5">
-      <dt className="text-sm text-slate-500 dark:text-slate-400">{label}</dt>
-      <dd className="text-right text-sm font-medium text-slate-900 tabular-nums dark:text-slate-100">
+      <dt className="text-sm text-tool-muted">{label}</dt>
+      <dd className="text-right text-sm font-medium text-tool-ink tabular-nums">
         {value}
       </dd>
     </div>
@@ -329,7 +329,7 @@ function Row({ label, value }: { label: string; value: string }) {
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h4 className="mb-3 text-[13px] font-semibold text-slate-900 dark:text-slate-100">
+    <h4 className="mb-3 text-[13px] font-semibold text-tool-ink">
       {children}
     </h4>
   );
@@ -353,7 +353,7 @@ const MORE: { q: string; a: React.ReactNode }[] = [
   {
     q: "What you will need",
     a: (
-      <ul className="list-disc space-y-1.5 pl-5 marker:text-slate-400">
+      <ul className="list-disc space-y-1.5 pl-5 marker:text-tool-muted">
         {NEEDED.map((n) => (
           <li key={n}>{n}</li>
         ))}
@@ -375,8 +375,8 @@ const HELPS: string[] = [
 function IntroBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-      <div className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <h3 className="text-[15px] font-semibold text-tool-ink">{title}</h3>
+      <div className="mt-1.5 text-sm leading-relaxed text-tool-ink/80">
         {children}
       </div>
     </div>
@@ -398,10 +398,10 @@ function IntroCard({
       className={
         bare
           ? "max-w-4xl"
-          : "max-w-4xl rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+          : "max-w-4xl rounded-xl border border-tool-line bg-tool-card p-6 sm:p-8"
       }
     >
-      <h2 className="text-xl leading-snug font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+      <h2 className="text-xl leading-snug font-semibold tracking-tight text-tool-ink sm:text-2xl">
         Will your child turn 21 before getting the visa?
       </h2>
 
@@ -417,7 +417,7 @@ function IntroCard({
         <IntroBlock title="How it helps">
           A law called the Child Status Protection Act (CSPA) locks your child&apos;s age on the day
           USCIS receives the I-130. The checker tells you:
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-slate-400">
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-tool-muted">
             {HELPS.map((h) => (
               <li key={h}>{h}</li>
             ))}
@@ -426,35 +426,35 @@ function IntroCard({
       </div>
 
       {/* On phones the button sticks to the bottom of the screen so it is always in view. */}
-      <div className="sticky bottom-0 z-10 -mx-6 mt-6 flex flex-col gap-2 border-t border-slate-100 bg-white/95 px-6 py-3 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none dark:border-slate-800 dark:bg-slate-900/95 sm:dark:bg-transparent">
+      <div className="sticky bottom-0 z-10 -mx-6 mt-6 flex flex-col gap-2 border-t border-tool-line bg-tool-card/95 px-6 py-3 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <button
           type="button"
           onClick={onContinue}
-          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--tool-accent,#0d7377)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--tool-accent-dark,#0a5f62)] focus-visible:ring-2 focus-visible:ring-[var(--tool-accent,#0d7377)] focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--tool-accent)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--tool-accent-dark)] focus-visible:ring-2 focus-visible:ring-[var(--tool-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-tool-card focus-visible:outline-none"
         >
           Continue
           <ChevronRight className="h-4 w-4" />
         </button>
-        <span className="text-[13px] text-slate-500 dark:text-slate-400">
+        <span className="text-[13px] text-tool-muted">
           Takes about 2 minutes.{isJourney && " You can save the result to this journey."}
         </span>
       </div>
 
-      <div className="mt-7 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+      <div className="mt-7 divide-y divide-tool-line border-y border-tool-line">
         {MORE.map(({ q, a }) => (
           <details key={q} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-sm font-medium text-slate-800 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-sm font-medium text-tool-ink [&::-webkit-details-marker]:hidden">
               {q}
-              <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-tool-muted transition-transform group-open:rotate-180" />
             </summary>
-            <div className="-mt-1 pr-8 pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <div className="-mt-1 pr-8 pb-4 text-sm leading-relaxed text-tool-ink/80">
               {a}
             </div>
           </details>
         ))}
       </div>
 
-      <p className="mt-5 text-[12.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="mt-5 text-[12.5px] leading-relaxed text-tool-muted">
         Based on USCIS guidance:{" "}
         {(["cspa", "policyManual"] as CspaSourceId[]).map((id, i) => (
           <React.Fragment key={id}>
@@ -463,7 +463,7 @@ function IntroCard({
               href={CSPA_SOURCES[id].url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-slate-300 underline-offset-4 hover:text-slate-900 dark:decoration-slate-600 dark:hover:text-slate-200"
+              className="underline decoration-tool-line underline-offset-4 hover:text-tool-ink"
             >
               {CSPA_SOURCES[id].label}
             </a>
@@ -500,22 +500,22 @@ function ResultView({
       result.status === "not_filed" ||
       result.status === "file_soon");
   const section = card
-    ? "border-t border-slate-100 p-5 sm:p-6 dark:border-slate-800"
-    : "border-t border-[#16302C]/10 pt-5";
+    ? "border-t border-tool-line p-5 sm:p-6"
+    : "border-t border-tool-ink/10 pt-5";
 
   if (!result || !style) {
     return (
       <div
         className={
           card
-            ? "rounded-xl border border-dashed border-slate-300 bg-white/60 p-6 dark:border-slate-700 dark:bg-slate-900/60"
+            ? "rounded-xl border border-dashed border-tool-line bg-tool-card/60 p-6"
             : ""
         }
       >
-        <h3 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="text-[15px] font-semibold text-tool-ink">
           Your result will show here
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className="mt-1.5 text-sm leading-relaxed text-tool-muted">
           Start with your child&apos;s date of birth. The result updates as you answer, and shows
           the 21st birthday, whether the age is locked, and what to do next.
         </p>
@@ -527,7 +527,7 @@ function ResultView({
     <div
       className={
         card
-          ? "overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+          ? "overflow-hidden rounded-xl border border-tool-line bg-tool-card"
           : "flex flex-col gap-5"
       }
     >
@@ -539,17 +539,17 @@ function ResultView({
           {style.label}
         </div>
         <h3
-          className={`mt-2 leading-snug font-semibold tracking-tight text-slate-900 dark:text-slate-50 ${
+          className={`mt-2 leading-snug font-semibold tracking-tight text-tool-ink ${
             card ? "text-xl" : "font-serif text-2xl"
           }`}
         >
           {result.headline}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm leading-relaxed text-tool-ink/80">
           {result.body}
         </p>
         {result.errors.length > 1 && (
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-tool-ink/80">
             {result.errors.slice(1).map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -567,8 +567,8 @@ function ResultView({
         <dl
           className={
             card
-              ? "divide-y divide-slate-100 border-t border-slate-100 px-5 py-1.5 sm:px-6 dark:divide-slate-800 dark:border-slate-800"
-              : "divide-y divide-[#16302C]/10 border-t border-[#16302C]/10"
+              ? "divide-y divide-tool-line border-t border-tool-line px-5 py-1.5 sm:px-6"
+              : "divide-y divide-tool-ink/10 border-t border-tool-ink/10"
           }
         >
           {result.ageToday && <Row label="Age today" value={formatAge(result.ageToday)} />}
@@ -587,7 +587,7 @@ function ResultView({
             {result.checks.map((c) => (
               <li
                 key={c.id}
-                className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                className="flex gap-3 text-sm leading-relaxed text-tool-ink/80"
               >
                 <span
                   className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${CHECK_MARK[c.state]}`}
@@ -606,9 +606,9 @@ function ResultView({
             {result.nextSteps.map((s, i) => (
               <li
                 key={s}
-                className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                className="flex gap-3 text-sm leading-relaxed text-tool-ink/80"
               >
-                <span className="w-4 shrink-0 text-right font-medium text-slate-400 tabular-nums">
+                <span className="w-4 shrink-0 text-right font-medium text-tool-muted tabular-nums">
                   {i + 1}.
                 </span>
                 <span>{s}</span>
@@ -692,12 +692,12 @@ export default function CspaAgeCheckerTool({
 
   const saveButton =
     isJourney && onSave && result && result.status !== "invalid" ? (
-      <div className="border-t border-slate-100 bg-slate-50/70 p-5 sm:px-6 dark:border-slate-800 dark:bg-slate-800/40">
+      <div className="border-t border-tool-line bg-tool-paper/70 p-5 sm:px-6">
         <button
           type="button"
           onClick={handleSave}
           disabled={saved}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--tool-accent,#0d7377)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--tool-accent-dark,#0a5f62)] disabled:cursor-default disabled:bg-white disabled:text-emerald-700 disabled:ring-1 disabled:ring-emerald-200"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--tool-accent)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--tool-accent-dark)] disabled:cursor-default disabled:bg-tool-card disabled:text-success disabled:ring-1 disabled:ring-success/30"
         >
           {saved && <Check className="h-4 w-4" />}
           {saved ? "Saved to this journey" : "Save to this journey"}
@@ -709,7 +709,7 @@ export default function CspaAgeCheckerTool({
     <button
       type="button"
       onClick={() => goTo(false)}
-      className="inline-flex items-center gap-1 text-[13px] font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+      className="inline-flex items-center gap-1 text-[13px] font-medium text-tool-muted hover:text-tool-ink"
     >
       <ChevronRight className="h-3.5 w-3.5 rotate-180" />
       What is CSPA?
@@ -902,7 +902,7 @@ export default function CspaAgeCheckerTool({
       {!started ? (
         <IntroCard bare isJourney={isJourney} onContinue={() => goTo(true)} />
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-tool-line">
           <div className="px-5 pt-5 sm:px-8 sm:pt-6">{backToIntro}</div>
           {form}
         </div>

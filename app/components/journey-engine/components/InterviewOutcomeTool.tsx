@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { CheckCircle2, Clipboard, HelpCircle, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle2, Clipboard, HelpCircle, ArrowRight, Sparkles, XCircle } from "lucide-react";
 
 interface InterviewOutcomeToolProps {
   tool: any;
@@ -165,6 +165,7 @@ export const InterviewOutcomeTool: React.FC<InterviewOutcomeToolProps> = ({
                 {outcome.icon === "check-circle" && <CheckCircle2 size={20} />}
                 {outcome.icon === "clipboard" && <Clipboard size={20} />}
                 {outcome.icon === "help-circle" && <HelpCircle size={20} />}
+                {outcome.icon === "x-circle" && <XCircle size={20} />}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">

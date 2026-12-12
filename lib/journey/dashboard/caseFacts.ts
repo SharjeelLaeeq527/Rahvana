@@ -22,6 +22,16 @@ type Meta = Record<string, unknown>;
 
 const rec = (v: unknown): Meta => (v && typeof v === "object" && !Array.isArray(v) ? (v as Meta) : {});
 const str = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+/**
+ * Placeholder NVC values older StepView builds wrote on completing the NVC steps
+ * ("NVC2026-123456", "INVC-123456"). Real NVC case numbers / invoice IDs never use
+ * this shape, so they are treated as "not entered".
+ */
+export const isPlaceholderNvcValue = (v: unknown): boolean =>
+  typeof v === "string" && /^(NVC2026|INVC)-\d{1,6}$/.test(v.trim());
+
+const realNvc = (v: unknown): unknown => (isPlaceholderNvcValue(v) ? undefined : v);
+
 const firstStr = (...v: unknown[]): string | undefined => {
   for (const x of v) {
     const s = str(x);
@@ -177,8 +187,8 @@ export function readCaseFacts(metadata: Meta, receiptRecord?: ReceiptRecord | nu
     uscisCheckedAt: firstDay(liveForReceipt?.checkedAt, rr?.lastCheckedAt, receiptObj.lastCheckedAt),
     trackingEnabled: !!rr?.trackingEnabled || yes(receiptObj.trackingEnabled) || yes(md.uscis_tracking_enabled),
 
-    nvcCaseNum: firstStr(nvc?.caseNum, md.nvcCaseNum, md.nvc_case_number),
-    nvcInvoice: firstStr(nvc?.invoice, md.nvcInvoice),
+    nvcCaseNum: firstStr(realNvc(nvc?.caseNum), realNvc(md.nvcCaseNum), md.nvc_case_number),
+    nvcInvoice: firstStr(realNvc(nvc?.invoice), realNvc(md.nvcInvoice)),
     nvcReceivedDate: firstDay(md.nvcReceivedDate, md.nvc_received_date),
     feesPaid,
     feesPaidDate,

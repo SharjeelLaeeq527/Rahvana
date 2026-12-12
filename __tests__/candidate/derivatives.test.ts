@@ -37,6 +37,7 @@ describe("F-4 derivatives roster validation", () => {
       has_derivative_children: true,
       derivative_count: 2,
       has_applicant_age_16_plus: true,
+      has_applicant_needing_pcc: true,
     });
   });
 
@@ -67,7 +68,7 @@ describe("F-4 derivatives roster validation", () => {
       fixedNow
     );
     expect(activeMarried.valid).toBe(false);
-    expect(activeMarried.errors[0]).toMatch(/permanently disqualifies/i);
+    expect(activeMarried.errors[0]).toMatch(/cannot remain an active F-4 derivative while married/i);
 
     const removedMarried = validateAndNormalizeDerivatives(
       [
@@ -88,6 +89,7 @@ describe("F-4 derivatives roster validation", () => {
       has_derivative_children: false,
       derivative_count: 0,
       has_applicant_age_16_plus: true,
+      has_applicant_needing_pcc: true,
     });
   });
 

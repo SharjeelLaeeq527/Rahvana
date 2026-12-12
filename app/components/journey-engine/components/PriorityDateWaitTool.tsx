@@ -27,9 +27,12 @@ const CHARGEABILITY_OPTIONS: { value: F4ChargeabilityArea; label: string }[] = [
 ];
 
 function formatBehindDuration(days: number | null): string {
-  if (days === null || days <= 0) return "Current";
+  // Only called when the chart is NOT current for this priority date.
+  if (days === null) return "Cutoff unavailable this month";
+  // A priority date equal to the cutoff is not current: the bulletin covers EARLIER dates.
+  if (days <= 0) return "On the cutoff date, not yet current";
   const years = Math.floor(days / 365);
-  const months = Math.floor((days % 365) / 30);
+  const months = Math.min(11, Math.floor((days % 365) / 30));
   if (years > 0) return `~${years}y ${months}m behind cutoff`;
   if (months > 0) return `~${months} months behind cutoff`;
   return `${days} days behind cutoff`;

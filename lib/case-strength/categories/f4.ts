@@ -7,6 +7,7 @@
  * `F4_STEP_CHECKERS` as each step is implemented.
  */
 
+import { isPlaceholderNvcValue } from "@/lib/journey/dashboard/caseFacts";
 import {
   COMMON_STEP_CHECKERS,
   COMMON_LOOK_AHEAD,
@@ -592,7 +593,7 @@ const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
 const step_2_1: StepChecker = ({ state }) => {
   const checks: StepCheck[] = [];
   const md = (state.metadata || {}) as Record<string, unknown>;
-  if (!md.nvcCaseNum) {
+  if (!md.nvcCaseNum || isPlaceholderNvcValue(md.nvcCaseNum)) {
     checks.push({
       level: "info",
       title: "Save your NVC Case Number and watch the 1-year INA 203(g) rule",

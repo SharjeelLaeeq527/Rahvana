@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from "react";
 import {
   Search,
   FileText,
@@ -25,8 +25,17 @@ import { useLanguage } from "@/app/context/LanguageContext";
 import { E, msg } from "@/lib/errors";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { SafeHtml } from "@/app/components/shared/SafeHTML";
-import { ToolLayout } from "@/components/tools/layout";
+import { ToolLayout, resolveToolTheme } from "@/components/tools/layout";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+
+/* The history dialog renders in a portal outside ToolLayout, so it carries the same
+   tool-surface class and accent variables to use the tool tokens. */
+const USCIS_PALETTE = resolveToolTheme("uscis");
+const DIALOG_TOOL_THEME = {
+  "--tool-accent": USCIS_PALETTE.accent,
+  "--tool-accent-dark": USCIS_PALETTE.accentDark,
+  "--tool-accent-tint": USCIS_PALETTE.accentTint,
+} as CSSProperties;
 
 /* ─── USCIS API Response Structure ──────────────────────────── */
 export interface USCISCaseStatus {
@@ -109,10 +118,10 @@ export const getStatusTheme = (status: string | null | undefined): StatusTheme =
   ) {
     return {
       label: "Approved / Complete",
-      color: "text-[#2e7d32]",
-      bg: "bg-[#e8f5e9]",
-      border: "border-[#c8e6c9]",
-      dot: "bg-[#2e7d32]",
+      color: "text-success",
+      bg: "bg-success-soft",
+      border: "border-success/20",
+      dot: "bg-success",
     };
   }
 
@@ -124,10 +133,10 @@ export const getStatusTheme = (status: string | null | undefined): StatusTheme =
   ) {
     return {
       label: "In Progress",
-      color: "text-[#3D5A80]",
-      bg: "bg-[#E5EBF3]",
-      border: "border-[#3D5A80]/20",
-      dot: "bg-[#3D5A80]",
+      color: "text-[var(--tool-accent)] dark:text-tool-accent-ink",
+      bg: "bg-[var(--tool-accent-tint)]",
+      border: "border-[var(--tool-accent)]/20",
+      dot: "bg-[var(--tool-accent)]",
     };
   }
 
@@ -139,10 +148,10 @@ export const getStatusTheme = (status: string | null | undefined): StatusTheme =
   ) {
     return {
       label: "Action Required",
-      color: "text-[#ed6c02]",
-      bg: "bg-[#fff3e0]",
-      border: "border-[#ffe0b2]",
-      dot: "bg-[#ed6c02]",
+      color: "text-warning",
+      bg: "bg-warning-soft",
+      border: "border-warning/20",
+      dot: "bg-warning",
     };
   }
 
@@ -154,19 +163,19 @@ export const getStatusTheme = (status: string | null | undefined): StatusTheme =
   ) {
     return {
       label: "Denied / Closed",
-      color: "text-[#d32f2f]",
-      bg: "bg-[#ffebee]",
-      border: "border-[#ffcdd2]",
-      dot: "bg-[#d32f2f]",
+      color: "text-danger",
+      bg: "bg-danger-soft",
+      border: "border-danger/20",
+      dot: "bg-danger",
     };
   }
 
   return {
     label: "Case Update",
-    color: "text-[#3D5A80]",
-    bg: "bg-[#E5EBF3]",
-    border: "border-[#3D5A80]/20",
-    dot: "bg-[#3D5A80]",
+    color: "text-[var(--tool-accent)] dark:text-tool-accent-ink",
+    bg: "bg-[var(--tool-accent-tint)]",
+    border: "border-[var(--tool-accent)]/20",
+    dot: "bg-[var(--tool-accent)]",
   };
 };
 
@@ -437,23 +446,23 @@ export default function USCISCaseStatusPage() {
     <div className="flex h-full flex-col">
       {/* Kicker & Title */}
       <div className="mb-6">
-        <div className="text-xs font-bold tracking-wider text-[#3D5A80] uppercase">
+        <div className="text-xs font-bold tracking-wider text-[var(--tool-accent)] dark:text-tool-accent-ink uppercase">
           Your receipt
         </div>
-        <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#16302C] sm:text-3xl">
+        <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-tool-ink sm:text-3xl">
           Check your case with USCIS
         </h2>
       </div>
 
       {/* Input Field and Action */}
       <div className="space-y-3">
-        <label htmlFor="receipt" className="block text-sm font-semibold text-[#183b3b]">
-          Receipt number <span className="text-[#db8090]">*</span>
+        <label htmlFor="receipt" className="block text-sm font-semibold text-tool-ink">
+          Receipt number <span className="text-danger">*</span>
         </label>
 
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative flex-1">
-            <FileText className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <FileText className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-tool-muted" />
             <input
               id="receipt"
               ref={inputRef}
@@ -467,13 +476,13 @@ export default function USCISCaseStatusPage() {
               placeholder="e.g. IOE0912345678"
               maxLength={13}
               autoComplete="off"
-              className="w-full rounded-xl border border-[#c9dddd] bg-white py-3 pr-14 pl-10 font-mono text-sm font-semibold tracking-wider text-[#16302C] uppercase transition-all outline-none placeholder:font-sans placeholder:text-slate-400 placeholder:normal-case focus:border-[#3D5A80] focus:ring-3 focus:ring-[#3D5A80]/15 sm:text-base"
+              className="w-full rounded-xl border border-tool-line bg-tool-card py-3 pr-14 pl-10 font-mono text-sm font-semibold tracking-wider text-tool-ink uppercase transition-all outline-none placeholder:font-sans placeholder:text-tool-muted placeholder:normal-case focus:border-[var(--tool-accent)] focus:ring-3 focus:ring-[var(--tool-accent-tint)] sm:text-base"
             />
             <span
               className={`absolute top-1/2 right-3 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
                 receipt.length === 13
-                  ? "bg-emerald-50 font-bold text-emerald-700"
-                  : "text-slate-400"
+                  ? "bg-success-soft font-bold text-success"
+                  : "text-tool-muted"
               }`}
             >
               {receipt.length}/13
@@ -484,7 +493,7 @@ export default function USCISCaseStatusPage() {
             type="button"
             onClick={handleCheck}
             disabled={loading || receipt.length < 13}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B2B44] px-6 py-3 text-sm font-bold text-white shadow transition-all hover:bg-[#121e30] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-tool-accent-btn px-6 py-3 text-sm font-bold text-white shadow transition-all hover:bg-tool-accent-btn/90 disabled:cursor-not-allowed disabled:bg-tool-line disabled:text-tool-muted"
           >
             {loading ? (
               <>
@@ -500,35 +509,35 @@ export default function USCISCaseStatusPage() {
           </button>
         </div>
 
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-tool-muted">
           13 characters, printed at the top left of your Form I-797 notice
         </p>
 
         {/* Prefix Decoder Badge */}
         {decoded && receipt.length >= 3 && (
-          <div className="mt-2 flex w-fit items-center gap-2 rounded-lg border border-[#3D5A80]/20 bg-[#E5EBF3] px-3 py-1.5 text-xs text-[#1B2B44]">
-            <Building2 className="h-3.5 w-3.5 text-[#3D5A80]" />
+          <div className="mt-2 flex w-fit items-center gap-2 rounded-lg border border-[var(--tool-accent)]/20 bg-[var(--tool-accent-tint)] px-3 py-1.5 text-xs text-tool-accent-ink">
+            <Building2 className="h-3.5 w-3.5 text-[var(--tool-accent)] dark:text-tool-accent-ink" />
             <span className="font-semibold">{decoded.center}</span>
-            {decoded.year && <span className="font-normal text-slate-500">({decoded.year})</span>}
+            {decoded.year && <span className="font-normal text-tool-muted">({decoded.year})</span>}
           </div>
         )}
       </div>
 
       {/* Error Banner */}
       {error && (
-        <div className="mt-5 rounded-2xl border border-[#BE211A]/20 bg-[#FBECEB] p-4 text-xs text-[#183b3b] sm:text-sm">
+        <div className="mt-5 rounded-2xl border border-danger/20 bg-danger-soft p-4 text-xs text-tool-ink sm:text-sm">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#BE211A]" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
               <div>
-                <p className="font-bold text-[#BE211A]">USCIS Query Notice</p>
-                <p className="mt-1 leading-relaxed text-slate-700">{error.message}</p>
+                <p className="font-bold text-danger">USCIS Query Notice</p>
+                <p className="mt-1 leading-relaxed text-tool-ink">{error.message}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setError(null)}
-              className="p-1 text-slate-400 hover:text-slate-700"
+              className="p-1 text-tool-muted hover:text-tool-ink"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -538,9 +547,9 @@ export default function USCISCaseStatusPage() {
 
       {/* Loading Skeleton */}
       {loading && (
-        <div className="mt-6 animate-pulse rounded-2xl border border-dashed border-[#DDD9CE] bg-[#F6F4EF]/50 p-6 text-center">
-          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#3D5A80]" />
-          <p className="mt-3 text-xs font-semibold text-slate-600">
+        <div className="mt-6 animate-pulse rounded-2xl border border-dashed border-tool-line bg-tool-paper/50 p-6 text-center">
+          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[var(--tool-accent)] dark:text-tool-accent-ink" />
+          <p className="mt-3 text-xs font-semibold text-tool-muted">
             Querying official USCIS servers in real time...
           </p>
         </div>
@@ -551,23 +560,23 @@ export default function USCISCaseStatusPage() {
         <div className="mt-8 space-y-6">
           {/* Case History (Completed events from USCIS) */}
           {result.caseHistory.length > 0 && (
-            <div className="rounded-2xl border border-[#DDD9CE] bg-[#F6F4EF]/40 p-5">
-              <h4 className="mb-4 flex items-center gap-2 text-xs font-bold tracking-wider text-[#1B2B44] uppercase">
-                <History className="h-4 w-4 text-[#3D5A80]" /> Completed Case Milestones
+            <div className="rounded-2xl border border-tool-line bg-tool-paper/40 p-5">
+              <h4 className="mb-4 flex items-center gap-2 text-xs font-bold tracking-wider text-tool-accent-ink uppercase">
+                <History className="h-4 w-4 text-[var(--tool-accent)] dark:text-tool-accent-ink" /> Completed Case Milestones
               </h4>
-              <ol className="relative ml-2 space-y-3 border-l border-[#3D5A80]/25 pl-5">
+              <ol className="relative ml-2 space-y-3 border-l border-[var(--tool-accent)]/25 pl-5">
                 {result.caseHistory.map((event, i) => (
                   <li key={i} className="relative">
-                    <span className="absolute top-2 -left-[1.65rem] flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#3D5A80] text-white">
+                    <span className="absolute top-2 -left-[1.65rem] flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[var(--tool-accent)] text-white">
                       <Check className="h-2 w-2" strokeWidth={3} />
                     </span>
-                    <div className="rounded-xl border border-[#DDD9CE]/80 bg-white p-3 shadow-2xs">
+                    <div className="rounded-xl border border-tool-line/80 bg-tool-card p-3 shadow-2xs">
                       {event.date && (
-                        <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                        <p className="text-[11px] font-bold tracking-wider text-tool-muted uppercase">
                           {event.date}
                         </p>
                       )}
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#183b3b] sm:text-sm">
+                      <p className="mt-0.5 text-xs leading-relaxed text-tool-ink sm:text-sm">
                         {event.text}
                       </p>
                     </div>
@@ -579,23 +588,23 @@ export default function USCISCaseStatusPage() {
 
           {/* Next Steps (Roadmap Ahead) */}
           {result.nextSteps.length > 0 && (
-            <div className="rounded-2xl border border-[#DDD9CE] bg-white p-5 shadow-2xs">
-              <h4 className="mb-4 flex items-center gap-2 text-xs font-bold tracking-wider text-[#1B2B44] uppercase">
-                <ArrowUpCircle className="h-4 w-4 text-emerald-700" /> Roadmap Ahead
+            <div className="rounded-2xl border border-tool-line bg-tool-card p-5 shadow-2xs">
+              <h4 className="mb-4 flex items-center gap-2 text-xs font-bold tracking-wider text-tool-accent-ink uppercase">
+                <ArrowUpCircle className="h-4 w-4 text-success" /> Roadmap Ahead
               </h4>
-              <ol className="relative ml-2 space-y-3 border-l border-dashed border-emerald-600/30 pl-5">
+              <ol className="relative ml-2 space-y-3 border-l border-dashed border-success/30 pl-5">
                 {result.nextSteps.map((step, i) => (
                   <li key={i} className="relative">
-                    <span className="absolute top-2 -left-[1.65rem] flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-700 text-white">
+                    <span className="absolute top-2 -left-[1.65rem] flex h-3.5 w-3.5 items-center justify-center rounded-full bg-success text-tool-card">
                       <CheckCircle2 className="h-2.5 w-2.5" />
                     </span>
-                    <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
+                    <div className="rounded-xl border border-success/15 bg-success-soft/40 p-3">
                       {step.date && (
-                        <p className="text-[11px] font-bold tracking-wider text-emerald-800 uppercase">
+                        <p className="text-[11px] font-bold tracking-wider text-success uppercase">
                           {step.date}
                         </p>
                       )}
-                      <p className="mt-0.5 text-xs leading-relaxed font-medium text-emerald-950 sm:text-sm">
+                      <p className="mt-0.5 text-xs leading-relaxed font-medium text-tool-ink sm:text-sm">
                         {step.text}
                       </p>
                     </div>
@@ -608,16 +617,16 @@ export default function USCISCaseStatusPage() {
       )}
 
       {/* Earlier Checks Section (Option C mockup lines 417-421: 2 items limit) */}
-      <div id="earlier-checks" className="mt-8 border-t border-[#DDD9CE] pt-6">
+      <div id="earlier-checks" className="mt-8 border-t border-tool-line pt-6">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-serif text-base font-semibold text-[#16302C] italic">
+          <h3 className="font-serif text-base font-semibold text-tool-ink italic">
             Earlier checks
           </h3>
           {history.length > 2 && (
             <button
               type="button"
               onClick={() => setShowHistoryModal(true)}
-              className="text-xs font-semibold text-[#3D5A80] hover:underline"
+              className="text-xs font-semibold text-[var(--tool-accent)] dark:text-tool-accent-ink hover:underline"
             >
               View all ({history.length})
             </button>
@@ -625,9 +634,9 @@ export default function USCISCaseStatusPage() {
         </div>
 
         {history.length === 0 ? (
-          <p className="text-xs text-slate-400 italic">No previous searches yet.</p>
+          <p className="text-xs text-tool-muted italic">No previous searches yet.</p>
         ) : (
-          <div className="divide-y divide-[#DDD9CE]/70 border-t border-b border-[#DDD9CE]/70">
+          <div className="divide-y divide-tool-line/70 border-t border-b border-tool-line/70">
             {history.slice(0, 2).map((h, idx) => {
               const ht = getStatusTheme(h.status);
               return (
@@ -635,18 +644,18 @@ export default function USCISCaseStatusPage() {
                   key={`${h.receiptNumber}-${h.checkedAt || idx}`}
                   type="button"
                   onClick={() => loadHistory(h)}
-                  className="group flex w-full items-center justify-between px-1 py-2.5 text-left text-xs transition-colors hover:bg-[#F6F4EF]/70 sm:text-sm"
+                  className="group flex w-full items-center justify-between px-1 py-2.5 text-left text-xs transition-colors hover:bg-tool-paper/70 sm:text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <span className={`h-2 w-2 shrink-0 rounded-full ${ht.dot}`} />
-                    <span className="font-mono font-semibold text-[#1B2B44] group-hover:text-[#3D5A80]">
+                    <span className="font-mono font-semibold text-tool-accent-ink group-hover:text-[var(--tool-accent)] dark:group-hover:text-tool-ink">
                       {h.receiptNumber}
                     </span>
-                    <span className="hidden text-xs text-slate-400 sm:inline">
+                    <span className="hidden text-xs text-tool-muted sm:inline">
                       {new Date(h.checkedAt).toLocaleDateString()}
                     </span>
                   </div>
-                  <b className="max-w-[180px] truncate text-right font-medium text-slate-700 sm:max-w-[240px]">
+                  <b className="max-w-[180px] truncate text-right font-medium text-tool-ink sm:max-w-[240px]">
                     {h.status || "Status Unavailable"}
                   </b>
                 </button>
@@ -659,7 +668,7 @@ export default function USCISCaseStatusPage() {
           <button
             type="button"
             onClick={() => setShowHistoryModal(true)}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3D5A80] hover:text-[#1B2B44] hover:underline"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--tool-accent)] dark:text-tool-accent-ink hover:text-tool-accent-ink hover:underline"
           >
             <Clock className="h-3.5 w-3.5" />
             See all {history.length} searches in history &rarr;
@@ -674,9 +683,9 @@ export default function USCISCaseStatusPage() {
     <div className="flex h-full flex-col justify-between gap-6" aria-live="polite">
       {loading ? (
         <div className="flex min-h-[300px] flex-col items-center justify-center p-8 text-center">
-          <Loader2 className="h-8 w-8 animate-spin text-[#3D5A80]" />
-          <h3 className="mt-4 text-base font-semibold text-[#16302C]">Retrieving case info...</h3>
-          <p className="mt-1 max-w-xs text-xs text-slate-500">
+          <Loader2 className="h-8 w-8 animate-spin text-[var(--tool-accent)] dark:text-tool-accent-ink" />
+          <h3 className="mt-4 text-base font-semibold text-tool-ink">Retrieving case info...</h3>
+          <p className="mt-1 max-w-xs text-xs text-tool-muted">
             Querying official USCIS terminal records in real-time.
           </p>
         </div>
@@ -685,7 +694,7 @@ export default function USCISCaseStatusPage() {
           {/* Verdict Header (Option C line 424) */}
           <div>
             <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+              <div className="text-xs font-bold tracking-wider text-tool-muted uppercase">
                 Status from USCIS
               </div>
               <span
@@ -695,40 +704,40 @@ export default function USCISCaseStatusPage() {
                 {theme.label}
               </span>
             </div>
-            <h3 className="mt-2 text-2xl leading-snug font-extrabold tracking-tight text-[#16302C] sm:text-3xl">
+            <h3 className="mt-2 text-2xl leading-snug font-extrabold tracking-tight text-tool-ink sm:text-3xl">
               {result.status || "Status Unavailable"}
             </h3>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-tool-muted">
               Last updated on{" "}
               {new Date(result.modifiedDate || result.checkedAt).toLocaleDateString()}
             </p>
           </div>
 
           {/* Status Breakdown Rows (Option C lines 425-429 #u-rows) */}
-          <div className="divide-y divide-[#16302C]/10 border-t border-b border-[#16302C]/10 text-sm">
+          <div className="divide-y divide-tool-ink/10 border-t border-b border-tool-ink/10 text-sm">
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Receipt</span>
-              <b className="font-mono font-semibold tracking-wider text-slate-800">
+              <span className="text-tool-muted">Receipt</span>
+              <b className="font-mono font-semibold tracking-wider text-tool-ink">
                 {result.receiptNumber}
               </b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Form</span>
-              <b className="font-semibold text-slate-800">
+              <span className="text-tool-muted">Form</span>
+              <b className="font-semibold text-tool-ink">
                 {result.formType || "Immigration Petition"}
               </b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">What happens next</span>
-              <b className="font-semibold text-slate-800">
+              <span className="text-tool-muted">What happens next</span>
+              <b className="font-semibold text-tool-ink">
                 NVC sends a welcome letter
                 {/* {decodePrefix(result.receiptNumber)?.center || "USCIS Center"} */}
               </b>
             </div>
             {result.nextSteps.length > 0 && (
-              <div className="flex items-baseline justify-between py-2.5 text-emerald-800">
-                <span className="text-slate-600">What happens next</span>
-                <b className="max-w-[60%] text-right font-semibold text-emerald-700">
+              <div className="flex items-baseline justify-between py-2.5 text-success">
+                <span className="text-tool-muted">What happens next</span>
+                <b className="max-w-[60%] text-right font-semibold text-success">
                   {result.nextSteps[0].text}
                 </b>
               </div>
@@ -737,14 +746,14 @@ export default function USCISCaseStatusPage() {
 
           {/* Official Description */}
           {result.description && (
-            <div className="rounded-xl border border-[#3D5A80]/15 bg-white/75 p-4 text-xs leading-relaxed text-slate-700 shadow-2xs sm:text-sm">
-              <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-                <Info className="h-3 w-3 text-[#3D5A80]" /> Official Case Update
+            <div className="rounded-xl border border-[var(--tool-accent)]/15 bg-tool-card/75 p-4 text-xs leading-relaxed text-tool-ink shadow-2xs sm:text-sm">
+              <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-tool-muted uppercase">
+                <Info className="h-3 w-3 text-[var(--tool-accent)] dark:text-tool-accent-ink" /> Official Case Update
               </div>
               <SafeHtml
                 as="div"
                 html={result.description}
-                className="font-medium [&_a]:text-[#3D5A80] [&_a]:underline"
+                className="font-medium [&_a]:text-[var(--tool-accent)] dark:[&_a]:text-tool-accent-ink [&_a]:underline"
               />
             </div>
           )}
@@ -754,7 +763,7 @@ export default function USCISCaseStatusPage() {
             <button
               type="button"
               onClick={reset}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1B2B44] px-5 py-3 text-sm font-bold text-white shadow transition-colors hover:bg-[#121e30]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-tool-accent-btn px-5 py-3 text-sm font-bold text-white shadow transition-colors hover:bg-tool-accent-btn/90"
             >
               <RefreshCcw className="h-4 w-4" />
               Check another receipt
@@ -763,7 +772,7 @@ export default function USCISCaseStatusPage() {
               href="https://egov.uscis.gov/casestatus/landing.do"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DDD9CE] bg-white/80 px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-slate-400 hover:bg-white sm:text-sm"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-tool-line bg-tool-card/80 px-5 py-2.5 text-xs font-semibold text-tool-ink shadow-2xs transition-colors hover:border-tool-ink/30 hover:bg-tool-card sm:text-sm"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               View on official USCIS.gov
@@ -774,35 +783,35 @@ export default function USCISCaseStatusPage() {
         /* Empty / Initial State before search */
         <div className="space-y-6">
           <div>
-            <div className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            <div className="text-xs font-bold tracking-wider text-tool-muted uppercase">
               Status from USCIS
             </div>
-            <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-[#16302C] sm:text-3xl">
+            <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-tool-ink sm:text-3xl">
               Awaiting receipt
             </h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-tool-muted">
               Enter your 13-character receipt number on the left to check case status directly with
               USCIS.
             </p>
           </div>
 
-          <div className="divide-y divide-[#16302C]/10 border-t border-b border-[#16302C]/10 text-sm">
+          <div className="divide-y divide-tool-ink/10 border-t border-b border-tool-ink/10 text-sm">
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Source</span>
-              <b className="font-semibold text-slate-800">Official USCIS Portal</b>
+              <span className="text-tool-muted">Source</span>
+              <b className="font-semibold text-tool-ink">Official USCIS Portal</b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Query Mode</span>
-              <b className="font-semibold text-slate-800">Real-time lookup</b>
+              <span className="text-tool-muted">Query Mode</span>
+              <b className="font-semibold text-tool-ink">Real-time lookup</b>
             </div>
             <div className="flex items-baseline justify-between py-2.5">
-              <span className="text-slate-600">Receipt format</span>
-              <b className="font-semibold text-slate-800">3 letters + 10 digits</b>
+              <span className="text-tool-muted">Receipt format</span>
+              <b className="font-semibold text-tool-ink">3 letters + 10 digits</b>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#3D5A80]/15 bg-white/70 p-4 text-xs leading-relaxed text-slate-700 shadow-2xs sm:text-sm">
-            <strong className="font-bold text-[#1B2B44]">Where to find it:</strong> Look at the top
+          <div className="rounded-xl border border-[var(--tool-accent)]/15 bg-tool-card/70 p-4 text-xs leading-relaxed text-tool-ink shadow-2xs sm:text-sm">
+            <strong className="font-bold text-tool-accent-ink">Where to find it:</strong> Look at the top
             left of your Form I-797C Notice of Action receipt notice. Common prefixes include{" "}
             <code>IOE</code>, <code>MSC</code>, <code>EAC</code>, <code>WAC</code>, <code>LIN</code>
             , and <code>SRC</code>.
@@ -813,7 +822,7 @@ export default function USCISCaseStatusPage() {
               href="https://egov.uscis.gov/casestatus/landing.do"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DDD9CE] bg-white/80 px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-slate-400 hover:bg-white sm:text-sm"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-tool-line bg-tool-card/80 px-5 py-2.5 text-xs font-semibold text-tool-ink shadow-2xs transition-colors hover:border-tool-ink/30 hover:bg-tool-card sm:text-sm"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               USCIS.gov Case Status Portal
@@ -892,15 +901,18 @@ export default function USCISCaseStatusPage() {
 
       {/* Search History Modal */}
       <Dialog open={showHistoryModal} onOpenChange={setShowHistoryModal}>
-        <DialogContent className="w-[95%] max-w-xl bg-white p-0 overflow-hidden rounded-2xl border border-[#DDD9CE] shadow-2xl">
+        <DialogContent
+          className="tool-surface w-[95%] max-w-xl bg-tool-card text-tool-ink p-0 overflow-hidden rounded-2xl border border-tool-line shadow-2xl"
+          style={DIALOG_TOOL_THEME}
+        >
           {/* Modal Header */}
-          <div className="flex items-start justify-between gap-3 border-b border-[#DDD9CE] px-4 py-3.5 sm:px-6 sm:py-4 bg-[#F6F4EF]/70">
+          <div className="flex items-start justify-between gap-3 border-b border-tool-line px-4 py-3.5 sm:px-6 sm:py-4 bg-tool-paper/70">
             {/* Left: Title & Subtitle */}
             <div className="min-w-0 flex-1">
-              <DialogTitle className="font-serif text-base sm:text-lg font-bold text-[#16302C]">
+              <DialogTitle className="font-serif text-base sm:text-lg font-bold text-tool-ink">
                 Search History
               </DialogTitle>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              <p className="text-[11px] sm:text-xs text-tool-muted mt-0.5">
                 {history.length} {history.length === 1 ? "lookup" : "lookups"} saved across your sessions
               </p>
             </div>
@@ -910,7 +922,7 @@ export default function USCISCaseStatusPage() {
               <button
                 type="button"
                 onClick={() => setShowHistoryModal(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 transition-colors"
+                className="p-1 rounded-full text-tool-muted hover:text-tool-ink hover:bg-tool-ink/5 transition-colors"
                 aria-label="Close history modal"
               >
                 <X className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -920,7 +932,7 @@ export default function USCISCaseStatusPage() {
                 <button
                   type="button"
                   onClick={handleClearHistory}
-                  className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#BE211A] hover:underline px-1 py-0.5 whitespace-nowrap transition-colors"
+                  className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-danger hover:underline px-1 py-0.5 whitespace-nowrap transition-colors"
                 >
                   <Trash2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   <span>Clear All</span>
@@ -930,9 +942,9 @@ export default function USCISCaseStatusPage() {
           </div>
 
           {/* Modal List of all history items */}
-          <div className="custom-scrollbar max-h-[60vh] overflow-y-auto divide-y divide-[#DDD9CE]/60 p-2">
+          <div className="custom-scrollbar max-h-[60vh] overflow-y-auto divide-y divide-tool-line/60 p-2">
             {history.length === 0 ? (
-              <div className="py-12 text-center text-xs text-slate-400 italic">
+              <div className="py-12 text-center text-xs text-tool-muted italic">
                 No search history found.
               </div>
             ) : (
@@ -946,7 +958,7 @@ export default function USCISCaseStatusPage() {
                       loadHistory(h);
                       setShowHistoryModal(false);
                     }}
-                    className="group flex w-full flex-col gap-1.5 rounded-xl p-3 text-left transition-colors hover:bg-[#F6F4EF] sm:flex-row sm:items-center sm:justify-between sm:p-3.5"
+                    className="group flex w-full flex-col gap-1.5 rounded-xl p-3 text-left transition-colors hover:bg-tool-paper sm:flex-row sm:items-center sm:justify-between sm:p-3.5"
                   >
                     {/* Left Column / Mobile Row 1 */}
                     <div className="flex items-center justify-between sm:justify-start sm:gap-3">
@@ -954,16 +966,16 @@ export default function USCISCaseStatusPage() {
                         <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${ht.dot}`} />
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm font-bold tracking-wider text-[#1B2B44] group-hover:text-[#3D5A80]">
+                            <span className="font-mono text-sm font-bold tracking-wider text-tool-accent-ink group-hover:text-[var(--tool-accent)] dark:group-hover:text-tool-ink">
                               {h.receiptNumber}
                             </span>
                             {h.formType && (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 whitespace-nowrap">
+                              <span className="rounded bg-tool-paper px-1.5 py-0.5 text-[10px] font-semibold text-tool-muted whitespace-nowrap">
                                 {h.formType}
                               </span>
                             )}
                           </div>
-                          <p className="hidden sm:block text-xs text-slate-500 mt-0.5">
+                          <p className="hidden sm:block text-xs text-tool-muted mt-0.5">
                             Checked {new Date(h.checkedAt).toLocaleDateString()}
                           </p>
                         </div>
@@ -979,7 +991,7 @@ export default function USCISCaseStatusPage() {
 
                     {/* Right Column / Mobile Row 2 */}
                     <div className="flex items-center justify-between sm:flex-col sm:items-end sm:text-right pl-5 sm:pl-0 sm:max-w-[45%]">
-                      <p className="sm:hidden text-[11px] text-slate-500">
+                      <p className="sm:hidden text-[11px] text-tool-muted">
                         Checked {new Date(h.checkedAt).toLocaleDateString()}
                       </p>
 
@@ -990,7 +1002,7 @@ export default function USCISCaseStatusPage() {
                         {ht.label}
                       </span>
 
-                      <p className="text-xs font-semibold text-slate-700 truncate max-w-[170px] sm:max-w-full sm:mt-1">
+                      <p className="text-xs font-semibold text-tool-ink truncate max-w-[170px] sm:max-w-full sm:mt-1">
                         {h.status || "Status Unavailable"}
                       </p>
                     </div>

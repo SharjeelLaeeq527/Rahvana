@@ -143,6 +143,26 @@ export function findCandidateForJourneyKey<T extends CandidateLike>(
   );
 }
 
+/**
+ * The candidate whose person-level data (F-4 derivatives) lives on a journey row.
+ * Same as findCandidateForJourneyKey, plus one fallback for rosters saved before
+ * category slots: a base key ("f4") with no exact owner belongs to the pool's only
+ * candidate, even when its id number ("candidate-2") reads as slot 2. Use this only
+ * to scope applicant data on a row the user already owns, never to grant access or a
+ * tier (those must keep the exact match).
+ */
+export function findApplicantOwnerForJourneyKey<T extends CandidateLike>(
+  roster: ReadonlyArray<T>,
+  journeyType?: string | null
+): T | null {
+  const exact = findCandidateForJourneyKey(roster, journeyType);
+  if (exact) return exact;
+  const parsed = parseJourneyKey(journeyType);
+  if (!parsed.key || parsed.slot !== 1) return null;
+  const pool = poolMembers(roster, parsed.base);
+  return pool.length === 1 ? pool[0] : null;
+}
+
 /** The pool's slot-1 candidate, if any. */
 export function categoryPrimaryOf<T extends CandidateLike>(
   roster: ReadonlyArray<T>,
