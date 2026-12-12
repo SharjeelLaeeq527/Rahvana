@@ -1396,6 +1396,24 @@ html {
   border-color: #1d4ed8;
 }
 
+.dark .choice-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.dark .choice-card--household {
+  --choice-bg: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+.dark .choice-card--household:hover {
+  border-color: rgba(52, 211, 153, 0.75);
+}
+.dark .choice-card--joint {
+  --choice-bg: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+.dark .choice-card--joint:hover {
+  border-color: rgba(96, 165, 250, 0.75);
+}
+
 .resource-fcard.is-added {
   border-color: #0d7a5c;
   background: #f4faf8;

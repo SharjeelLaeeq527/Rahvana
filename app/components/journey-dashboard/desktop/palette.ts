@@ -1,9 +1,9 @@
-/** Chapter colours from the desktop design (line colour + liquid fill stops). */
+/** Chapter colours from the desktop design (line colour + liquid fill stops), backed by desktop.css tokens. */
 export const CHAPTER_COLORS = [
-  { col: "#0d9488", la: "#4aa596", lm: "#38917f", lb: "#2a7769" },
-  { col: "#3b62a0", la: "#7096d4", lm: "#5a80c0", lb: "#4268a8" },
-  { col: "#6b4f93", la: "#a58fd6", lm: "#8c76c2", lb: "#715ba8" },
-  { col: "#b4405a", la: "#d85973", lm: "#ba435c", lb: "#9c3147" },
+  { col: "var(--rvd-ch0-col)", la: "var(--rvd-ch0-la)", lm: "var(--rvd-ch0-lm)", lb: "var(--rvd-ch0-lb)" },
+  { col: "var(--rvd-ch1-col)", la: "var(--rvd-ch1-la)", lm: "var(--rvd-ch1-lm)", lb: "var(--rvd-ch1-lb)" },
+  { col: "var(--rvd-ch2-col)", la: "var(--rvd-ch2-la)", lm: "var(--rvd-ch2-lm)", lb: "var(--rvd-ch2-lb)" },
+  { col: "var(--rvd-ch3-col)", la: "var(--rvd-ch3-la)", lm: "var(--rvd-ch3-lm)", lb: "var(--rvd-ch3-lb)" },
 ] as const;
 
 export const MONTHS_LONG = [

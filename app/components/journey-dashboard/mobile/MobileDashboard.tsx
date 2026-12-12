@@ -86,14 +86,14 @@ function Journey({ total, current, marks }: { total: number; current: number; ma
   const offsets: [number, number][] = [[0, -15], [16, 4], [0, -15], [16, 4]];
   return (
     <svg className="jl" viewBox="0 0 340 150" role="img" aria-label={`Journey progress: step ${Math.min(total, current + 1)} of ${total}`}>
-      <path id="rvm-jp" d={PATH_D} fill="none" stroke="#0e5a5e1f" strokeWidth={10} strokeLinecap="round" />
-      <path d={PATH_D} pathLength={1000} fill="none" stroke="#0e5a5e" strokeWidth={10} strokeLinecap="round" strokeDasharray={`${f * 1000} 2000`} />
+      <path id="rvm-jp" d={PATH_D} fill="none" stroke="var(--tm)" strokeWidth={10} strokeLinecap="round" />
+      <path d={PATH_D} pathLength={1000} fill="none" stroke="var(--teal)" strokeWidth={10} strokeLinecap="round" strokeDasharray={`${f * 1000} 2000`} />
       {Array.from({ length: total }, (_, k) => {
         if (k === current) return null;
         const q = pathPoint((k + 0.5) / total);
-        return <circle key={k} cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r={1.9} fill={k < current ? "#ffffff" : "#0e5a5e45"} />;
+        return <circle key={k} cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r={1.9} fill={k < current ? "var(--surface)" : "var(--tm)"} />;
       })}
-      <circle r={3.2} fill="#fff">
+      <circle r={3.2} fill="var(--surface)">
         <animateMotion dur="3.6s" repeatCount="indefinite" keyPoints={`0;${f}`} keyTimes="0;1" calcMode="linear">
           <mpath href="#rvm-jp" />
         </animateMotion>
@@ -103,11 +103,11 @@ function Journey({ total, current, marks }: { total: number; current: number; ma
         const [dx, dy] = offsets[i % offsets.length];
         return (
           <g key={`${m.label}${i}`}>
-            <circle cx={q.x} cy={q.y} r={8.5} fill="#fff" stroke="#0e5a5e" strokeWidth={2.2} />
+            <circle cx={q.x} cy={q.y} r={8.5} fill="var(--surface)" stroke="var(--teal)" strokeWidth={2.2} />
             {m.done && (
-              <path d="M-3.2 0l2.4 2.4 4-4.6" transform={`translate(${q.x} ${q.y})`} stroke="#0e5a5e" strokeWidth={1.9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M-3.2 0l2.4 2.4 4-4.6" transform={`translate(${q.x} ${q.y})`} stroke="var(--teal)" strokeWidth={1.9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
             )}
-            <text x={q.x + dx} y={q.y + dy} textAnchor={dx ? "start" : "middle"} fill="#13201fb3" fontSize={10} fontWeight={600}>
+            <text x={q.x + dx} y={q.y + dy} textAnchor={dx ? "start" : "middle"} fill="var(--ink)" fillOpacity={0.7} fontSize={10} fontWeight={600}>
               {m.label}
             </text>
           </g>
@@ -115,13 +115,13 @@ function Journey({ total, current, marks }: { total: number; current: number; ma
       })}
       {current < total && (
         <>
-          <circle cx={here.x} cy={here.y} r={12} fill="#fff" stroke="#0e5a5e" strokeWidth={3.2} />
-          <circle cx={here.x} cy={here.y} r={4.5} fill="#0e5a5e" />
+          <circle cx={here.x} cy={here.y} r={12} fill="var(--surface)" stroke="var(--teal)" strokeWidth={3.2} />
+          <circle cx={here.x} cy={here.y} r={4.5} fill="var(--teal)" />
         </>
       )}
-      <path d={`M${end.x} ${end.y}V${end.y - 26}`} stroke="#0e5a5e" strokeWidth={2.2} strokeLinecap="round" />
-      <path d={`M${end.x} ${end.y - 26}l13 4.5-13 4.5z`} fill="#0e5a5e" />
-      <circle cx={end.x} cy={end.y} r={6} fill="#0e5a5e" stroke="#fff" strokeWidth={2.6} />
+      <path d={`M${end.x} ${end.y}V${end.y - 26}`} stroke="var(--teal)" strokeWidth={2.2} strokeLinecap="round" />
+      <path d={`M${end.x} ${end.y - 26}l13 4.5-13 4.5z`} fill="var(--teal)" />
+      <circle cx={end.x} cy={end.y} r={6} fill="var(--teal)" stroke="var(--surface)" strokeWidth={2.6} />
     </svg>
   );
 }
@@ -130,9 +130,9 @@ function Journey({ total, current, marks }: { total: number; current: number; ma
 function Gauge({ score, empty, className, label }: { score: number; empty: boolean; className?: string; label: string }) {
   // Real score bands: Weak 0-40, Moderate 40-70, Strong 70-100.
   const bands: [string, number, number][] = [
-    ["#d9a9a1", 39, 0],
-    ["#e3c68f", 29, -41],
-    ["#0e5a5e", 29, -71],
+    ["color-mix(in srgb, var(--brick) 45%, var(--surface))", 39, 0],
+    ["color-mix(in srgb, var(--clay) 45%, var(--surface))", 29, -41],
+    ["var(--teal)", 29, -71],
   ];
   return (
     <svg className={className} viewBox="0 0 220 124" role="img" aria-label={label}>
@@ -143,11 +143,11 @@ function Gauge({ score, empty, className, label }: { score: number; empty: boole
       </g>
       {!empty && (
         <g className="nd" style={{ "--a": `${Math.round(score * 1.8)}deg` } as CSSProperties}>
-          <path d="M110 110L50 110" stroke="#13201f" strokeWidth={5} strokeLinecap="round" />
+          <path d="M110 110L50 110" stroke="var(--ink)" strokeWidth={5} strokeLinecap="round" />
         </g>
       )}
-      <circle cx={110} cy={110} r={10} fill="#13201f" />
-      <circle cx={110} cy={110} r={4} fill="#fff" />
+      <circle cx={110} cy={110} r={10} fill="var(--ink)" />
+      <circle cx={110} cy={110} r={4} fill="var(--surface)" />
     </svg>
   );
 }
@@ -334,7 +334,7 @@ export function MobileDashboard(props: DashboardSkinProps) {
   };
 
   /* ── Pages ── */
-  const factorColor: Record<string, string> = { evidence: "#0e5a5e", consistency: "#0e5a5e", completeness: "#a8691f", risk: "#a8453d" };
+  const factorColor: Record<string, string> = { evidence: "var(--teal)", consistency: "var(--teal)", completeness: "var(--clay)", risk: "var(--brick)" };
   const healthPage = (
     <>
       <div className={`card sc2${ch.locked ? " lkd" : ""}`}>
@@ -378,7 +378,7 @@ export function MobileDashboard(props: DashboardSkinProps) {
           <button key={f.key} type="button" className="fc" tabIndex={ch.locked ? -1 : undefined} onClick={() => (ch.locked ? actions.onOpenCaseAnalysis() : open({ k: "strength" }))}>
             <span className="rg">
               <svg viewBox="0 0 44 44">
-                <circle cx={22} cy={22} r={18} fill="none" stroke="#13201f12" strokeWidth={5} />
+                <circle cx={22} cy={22} r={18} fill="none" stroke="var(--tl)" strokeWidth={5} />
                 <circle cx={22} cy={22} r={18} fill="none" stroke={factorColor[f.key]} strokeWidth={5} strokeLinecap="round" pathLength={100} strokeDasharray={`${ch.notStarted ? 0 : f.value} 100`} transform="rotate(-90 22 22)" />
               </svg>
               <b>{ch.notStarted ? "--" : f.value}</b>
@@ -943,7 +943,7 @@ function SheetBody({
                   <span className="mu">{ch.notStarted ? "--" : `${f.value} / 100`}</span>
                 </div>
                 <div className="bar">
-                  <i style={{ width: `${ch.notStarted ? 0 : f.value}%`, background: f.key === "risk" ? "#c98a82" : "#0e5a5e" }} />
+                  <i style={{ width: `${ch.notStarted ? 0 : f.value}%`, background: f.key === "risk" ? "var(--brick)" : "var(--teal)" }} />
                 </div>
               </div>
             </div>

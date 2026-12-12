@@ -83,7 +83,7 @@ const DEFAULT_LAYOUT: Layout = {
   trackPos: "auto",
 };
 /** Liquid colours for a locked chapter (grey, so it never reads as progress). */
-const LOCKED_FILL = { a: "#d5dade", m: "#c3c9ce", b: "#b0b7bd" };
+const LOCKED_FILL = { a: "var(--locked-a)", m: "var(--locked-m)", b: "var(--locked-b)" };
 const ROW_HEIGHT: Record<RowId, string> = { strength: "208px", mid: "1fr", toolbox: "112px" };
 const ROW_HEIGHT_COMPACT: Record<RowId, string> = { strength: "168px", mid: "1fr", toolbox: "92px" };
 const ROW_HEIGHT_TIGHT: Record<RowId, string> = { strength: "150px", mid: "1fr", toolbox: "80px" };
@@ -360,20 +360,20 @@ export function DesktopDashboard(props: DashboardSkinProps) {
 
   const groupCount = (id: string) => groups.find((g) => g.id === id)?.items.length ?? 0;
   const quick: { label: string; icon: IconName; color: string; onClick: () => void }[] = [
-    { label: "My requests", icon: "chat", color: "#b4405a", onClick: nav.openRequests },
-    { label: "Favourites", icon: "heart", color: "#d89a45", onClick: nav.openFavourites },
-    { label: "Doc Vault", icon: "vault", color: "#0a5a5d", onClick: nav.openVault },
-    { label: "Portal wallet", icon: "wallet", color: "#3b62a0", onClick: nav.openWallet },
+    { label: "My requests", icon: "chat", color: "var(--roseD)", onClick: nav.openRequests },
+    { label: "Favourites", icon: "heart", color: "var(--sand)", onClick: nav.openFavourites },
+    { label: "Doc Vault", icon: "vault", color: "var(--t3)", onClick: nav.openVault },
+    { label: "Portal wallet", icon: "wallet", color: "var(--blueD)", onClick: nav.openWallet },
   ];
 
   const ch = caseHealth;
   const zoneIdx = ch.band === "weak" ? 0 : ch.band === "moderate" ? 1 : 2;
   const meter = [
-    { w: 40, fill: ch.notStarted ? 0 : Math.min(100, (ch.score / 40) * 100), c: "#e9a3b2" },
-    { w: 30, fill: ch.notStarted ? 0 : Math.max(0, Math.min(100, ((ch.score - 40) / 30) * 100)), c: "#f2c9a0" },
+    { w: 40, fill: ch.notStarted ? 0 : Math.min(100, (ch.score / 40) * 100), c: "color-mix(in srgb, var(--roseD) 60%, var(--surface))" },
+    { w: 30, fill: ch.notStarted ? 0 : Math.max(0, Math.min(100, ((ch.score - 40) / 30) * 100)), c: "color-mix(in srgb, var(--sand) 60%, var(--surface))" },
     { w: 30, fill: ch.notStarted ? 0 : Math.max(0, Math.min(100, ((ch.score - 70) / 30) * 100)), c: "var(--t2)" },
   ];
-  const factorColor: Record<string, string> = { evidence: "#0d9488", consistency: "#3b62a0", completeness: "#6b4f93", risk: "#b4405a" };
+  const factorColor: Record<string, string> = { evidence: "var(--rvd-ch0-col)", consistency: "var(--rvd-ch1-col)", completeness: "var(--rvd-ch2-col)", risk: "var(--rvd-ch3-col)" };
 
   const rowEl: Record<RowId, React.ReactNode> = {
     strength: (
@@ -509,9 +509,9 @@ export function DesktopDashboard(props: DashboardSkinProps) {
       <section key="toolbox" className={`card tb u${hintClass("toolbox")}`} {...dragProps("row", "toolbox")}>
         {handle("row", "toolbox")}
         {groups.map((g, i) => (
-          <button key={g.id} type="button" className="fd" style={{ background: ["#e4f3f1", "#e6eefa", "#eee8f6"][i % 3] }} onClick={() => nav.openGroup(g.id)}>
+          <button key={g.id} type="button" className="fd" style={{ background: ["var(--tint)", "var(--blue)", "color-mix(in srgb, var(--rvd-ch2-col) 14%, var(--surface))"][i % 3] }} onClick={() => nav.openGroup(g.id)}>
             <div className="r1">
-              <span style={{ color: ["#0d7377", "#3b62a0", "#6b4f93"][i % 3] }}>
+              <span style={{ color: ["var(--t1)", "var(--blueD)", "var(--rvd-ch2-col)"][i % 3] }}>
                 <Icon n={GROUP_ICON[g.id] || "grid"} size={20} />
               </span>
               <span className="bd">{groupCount(g.id)}</span>
@@ -865,10 +865,10 @@ function CommunityModal({ url, from, onClose }: { url: string; from: DOMRect | n
           </button>
           <div className="cph">
             <div className="chb">
-              <GroupIcon size={30} color="#0d7377" />
+              <GroupIcon size={30} color="var(--t1)" />
             </div>
             <svg className="w" viewBox="0 0 330 40" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 22c40-22 80 14 125 2s80-20 130-4c30 10 55 6 75-4v24H0z" fill="#fff" />
+              <path d="M0 22c40-22 80 14 125 2s80-20 130-4c30 10 55 6 75-4v24H0z" fill="var(--surface)" />
             </svg>
           </div>
           <div className="cpb">

@@ -1563,7 +1563,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {/* Guide Card */}
             <div
               style={{
-                background: "#fff",
+                background: "var(--card)",
                 border: `1px solid ${COLORS.line}`,
                 borderRadius: "20px",
                 padding: isMobile ? "14px" : "18px",
@@ -1631,7 +1631,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {actionData.dropdown_card && (
               <div
                 style={{
-                  background: "#fff",
+                  background: "var(--card)",
                   border: `1px solid ${COLORS.line}`,
                   borderRadius: "20px",
                   padding: isMobile ? "14px" : "18px",
@@ -1774,7 +1774,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {actionData.mailing_card && !actionData.dropdown_card && (
               <div
                 style={{
-                  background: "#fff",
+                  background: "var(--card)",
                   border: `1px solid ${COLORS.line}`,
                   borderRadius: "20px",
                   padding: isMobile ? "14px" : "18px",
@@ -2089,7 +2089,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                                 height: "28px",
                                 borderRadius: "50%",
                                 border: "1px solid rgba(21, 116, 79, 0.2)",
-                                background: "#fff",
+                                background: "var(--card)",
                                 cursor: "pointer",
                                 transition: "all 0.2s",
                               }}
