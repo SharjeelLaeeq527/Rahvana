@@ -95,43 +95,43 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
   return (
     <div className="flex flex-col mt-4">
       {/* Launcher Card (Large) */}
-      <div className="relative bg-[#0e1e38] rounded-[16px] border border-white/10 overflow-hidden mb-[16px] shadow-[0_20px_60px_rgba(12,27,51,0.18),0_4px_16px_rgba(12,27,51,0.12)]">
-        <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-linear-to-r from-[#4a2d8a] via-[#6aa8f0] to-transparent opacity-80" />
+      <div className="relative bg-[rgb(14,30,56)] rounded-[16px] border border-zinc-50/10 overflow-hidden mb-[16px] shadow-[0_20px_60px_rgba(12,27,51,0.18),0_4px_16px_rgba(12,27,51,0.12)]">
+        <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-linear-to-r from-[rgb(74,45,138)] via-[rgb(106,168,240)] to-transparent opacity-80" />
 
         <div className="p-7 sm:p-8">
           <div className="flex flex-col gap-2 mb-5">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-3">
-                <div className="w-[44px] h-[44px] rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                  <MessageSquare className="text-white/75" size={21} strokeWidth={1.6} />
+                <div className="w-[44px] h-[44px] rounded-xl bg-zinc-50/5 border border-zinc-50/10 flex items-center justify-center shrink-0">
+                  <MessageSquare className="text-zinc-50/75" size={21} strokeWidth={1.6} />
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/35">
+                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-50/35">
                   {launchModule.title}
                 </div>
               </div>
               {isMultiCandidate && activeCandidate && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#6aa8f0]/15 text-[#93c5fd] border border-[#6aa8f0]/30 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6aa8f0]" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30 shadow-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
                   Preparing for: {activeCandidate.fullName || activeCandidate.label}
                   {activeCandidate.relation ? ` (${activeCandidate.relation})` : ""}
                 </span>
               )}
             </div>
-            <h3 className="w-full text-[20px] sm:text-[22px] text-white/95 leading-tight">
+            <h3 className="w-full text-[20px] sm:text-[22px] text-zinc-50/95 leading-tight">
               {launchModule.heading}
             </h3>
           </div>
 
-          <div className="h-px bg-white/10 mb-[18px]" />
+          <div className="h-px bg-zinc-50/10 mb-[18px]" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
             {launchModule?.cues?.map((cue: string, i: number) => (
               <div
                 key={i}
-                className="bg-white/5 border border-white/10 rounded-[10px] p-2.5 flex items-start gap-2"
+                className="bg-zinc-50/5 border border-zinc-50/10 rounded-[10px] p-2.5 flex items-start gap-2"
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#6aa8f0]/60 mt-[5.5px] shrink-0" />
-                <span className="text-[13px] text-white/55 leading-tight">{cue}</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-sky-400/60 mt-[5.5px] shrink-0" />
+                <span className="text-[13px] text-zinc-50/55 leading-tight">{cue}</span>
               </div>
             ))}
           </div>
@@ -149,7 +149,7 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
               const url = `${baseUrl}?${qs}`;
               setToolHref(url);
             }}
-            className="w-full p-4 bg-[#3b7dd8] text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#3b7dd8] transition-all shadow-[0_4px_20px_rgba(47,111,212,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="w-full p-4 bg-primary text-primary-foreground rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-[0_4px_20px_rgba(47,111,212,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
             <span>Launch Interview Prep Tool</span>
             <ExternalLink size={15} strokeWidth={2.5} />
@@ -157,9 +157,9 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
         </div>
       </div>
       {isPrepLaunched && (
-        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] rounded-[10px] p-[16px_18px] mb-5 animate-in fade-in slide-in-from-top-1">
-          <div className="text-[13px] font-bold text-[#15744f] mb-1">✓ Prep tool opened</div>
-          <div className="text-[12px] text-[#3a4f63] leading-relaxed">
+        <div className="bg-emerald-500/10 border-[1.5px] border-emerald-500/30 rounded-[10px] p-[16px_18px] mb-5 animate-in fade-in slide-in-from-top-1">
+          <div className="text-[13px] font-bold text-emerald-700 dark:text-emerald-300 mb-1">✓ Prep tool opened</div>
+          <div className="text-[12px] text-foreground/80 leading-relaxed">
             Return here after your prep session. Review the readiness checklist below regularly
             before interview day.
           </div>
@@ -172,16 +172,16 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
           {readinessGrid.map((card: any, idx: number) => (
             <div
               key={idx}
-              className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-4.5"
+              className="bg-card border-[1.5px] border-border rounded-[16px] p-4.5"
             >
-              <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b8097] mb-2.5 border-b border-[#f1f5f9] pb-2">
+              <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground mb-2.5 border-b border-border/60 pb-2">
                 {card.title}
               </div>
               <div className="flex flex-col gap-2">
                 {card.items.map((item: string, i: number) => (
                   <div key={i} className="flex items-start gap-2.5">
-                    <div className="w-[5px] h-[5px] rounded-full bg-purple-600 mt-[6.5px] shrink-0 opacity-70" />
-                    <span className="text-[13px] text-[#3a4f63] leading-snug">{item}</span>
+                    <div className="w-[5px] h-[5px] rounded-full bg-purple-600 dark:bg-purple-400 mt-[6.5px] shrink-0 opacity-70" />
+                    <span className="text-[13px] text-foreground/80 leading-snug">{item}</span>
                   </div>
                 ))}
               </div>

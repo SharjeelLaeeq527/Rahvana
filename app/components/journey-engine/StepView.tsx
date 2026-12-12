@@ -9,10 +9,26 @@ import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
 import { E, msg } from "@/lib/errors";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { getStepApplicantRules } from "@/lib/journey/applicantScope";
-import { getApplicantStepState, getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
+import {
+  getApplicantAvatarPalette,
+  getApplicantInitials,
+  getApplicantStepState,
+  getNextTodoApplicantForStep,
+} from "@/lib/journey/applicantHelpers";
 import { ApplicantSubtaskList } from "./ApplicantSubtaskList";
+import { ApplicantStepActions } from "./ApplicantStepActions";
+
+/**
+ * Per-person tools that render their own "Mark {name} done" card (so the generic
+ * per-person panel only shows the strip for them).
+ */
+function toolHasOwnPersonActions(tool: any, stepKey: string): boolean {
+  if (!tool) return false;
+  if (tool.type === "f4_wait_docs" || tool.type === "f4_cspa_watch") return true;
+  if (stepKey === "step_2_4" && tool.doc_list) return true;
+  return false;
+}
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
-import { FamilyRosterTool } from "./components/FamilyRosterTool";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import {
   ArrowLeft,
@@ -94,6 +110,10 @@ import { useInitDocumentVault } from "@/lib/document-vault/useInitDocumentVault"
 import { DocumentUploadModal } from "@/app/components/document-vault/DocumentUploadModal";
 import { MultipleDocumentUploadModal } from "@/app/components/document-vault/MultipleDocumentUploadModal";
 import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
+import {
+  doesUploadedDocMatchApplicant,
+  isVaultDefinitionCaseShared,
+} from "@/lib/document-vault/personalization-engine";
 import { useAuth } from "@/app/context/AuthContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { usePortalWallet } from "./hooks/usePortalWallet";
@@ -191,6 +211,7 @@ import {
   type JourneyServiceRecord,
 } from "@/lib/journey/toolModeGuards";
 import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJourneyServiceStatus";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
 
 /**
  * Find a vault document that matches an item, considering dynamic categories.
@@ -199,13 +220,22 @@ import { useJourneyServiceStatus, patchPccReceived } from "@/lib/journey/useJour
  * (e.g. "passport-petitioner" for "U.S. passport") or a dynamic slot ID.
  * This function checks all those possibilities so the status badge shows "Uploaded".
  */
-function findVaultDocForItem<T extends { documentDefId: string }>(
+function findVaultDocForItem<T extends { documentDefId: string; applicantId?: string | null }>(
   itemTitle: string,
   mappedId: string,
-  uploadedDocs: T[]
+  uploadedDocs: T[],
+  applicantId?: string | null
 ): T | undefined {
+  const matchesApplicant = (d: T, defId: string) => {
+    if (!applicantId) return true;
+    const def = ALL_DOCUMENTS.find((x) => x.id === defId);
+    return doesUploadedDocMatchApplicant(d as any, def, applicantId);
+  };
+
   // 1. Direct exact match
-  const direct = uploadedDocs.find((d) => d.documentDefId === mappedId);
+  const direct = uploadedDocs.find(
+    (d) => d.documentDefId === mappedId && matchesApplicant(d, mappedId)
+  );
   if (direct) return direct;
 
   // 2. Check if the mapped ID is a dynamic-category parent
@@ -219,7 +249,7 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
     for (const opt of parentDef.suggestions) {
       const subId = mapDocumentNameToId(opt);
       if (subId !== mappedId && subId !== "misc-document") {
-        const m = uploadedDocs.find((d) => d.documentDefId === subId);
+        const m = uploadedDocs.find((d) => d.documentDefId === subId && matchesApplicant(d, subId));
         if (m) return m;
       }
     }
@@ -227,7 +257,11 @@ function findVaultDocForItem<T extends { documentDefId: string }>(
 
   // 4. Check dynamic slot IDs – return any doc under this parent's category
   if (parentCategory) {
-    const m = uploadedDocs.find((d) => d.documentDefId.startsWith(`dynamic-${parentCategory}-`));
+    const m = uploadedDocs.find(
+      (d) =>
+        d.documentDefId.startsWith(`dynamic-${parentCategory}-`) &&
+        matchesApplicant(d, d.documentDefId)
+    );
     if (m) return m;
   }
 
@@ -335,9 +369,7 @@ export const StepView: React.FC<StepViewProps> = ({
   const ctxApplicants = useActiveApplicantsSafe();
   const activeApplicants = useMemo(
     () =>
-      ctxApplicants.length > 0
-        ? ctxApplicants
-        : resolveApplicantsList(null, rawState.metadata),
+      ctxApplicants.length > 0 ? ctxApplicants : resolveApplicantsList(null, rawState.metadata),
     [ctxApplicants, rawState.metadata]
   );
   const rawChapters = data.chapters || (data as any).stages;
@@ -348,11 +380,25 @@ export const StepView: React.FC<StepViewProps> = ({
     () => (isPerApplicant ? getApplicantsForStep(rawStep, activeApplicants) : []),
     [isPerApplicant, rawStep, activeApplicants]
   );
+  // The selected person must be someone this step is for. Otherwise (no selection, or a
+  // person carried over from another step who is not on this one) start with the next
+  // person still to do, then the first person on the step.
+  const rawStepKey = (rawStep as any)?.step_key || (rawStep as any)?.id || "";
   const selectedApplicant = isPerApplicant
-    ? (activeApplicants.find((a) => a.id === selectedApplicantId) ??
+    ? (visibleStepApplicants.find((a) => a.id === selectedApplicantId) ??
+      getNextTodoApplicantForStep(
+        rawStep,
+        { applicants: rawState.applicantProgressByStep?.[rawStepKey] },
+        activeApplicants
+      ) ??
       visibleStepApplicants[0] ??
       null)
     : null;
+  // Keep the layout (header, chapter list) on the same person StepView shows.
+  useEffect(() => {
+    if (!isPerApplicant || !selectedApplicant || !onSelectApplicant) return;
+    if (selectedApplicant.id !== selectedApplicantId) onSelectApplicant(selectedApplicant.id);
+  }, [isPerApplicant, selectedApplicant, selectedApplicantId, onSelectApplicant]);
   // Tools inside a per-applicant step read/write only the selected person's data.
   // Everything below keeps using `state` / `actions`.
   const { state, actions } = useApplicantScopedWizard(
@@ -389,7 +435,10 @@ export const StepView: React.FC<StepViewProps> = ({
   const isIr5Journey = normJourneyType === "IR5";
   // IR-2 (and CR-2, same data file) has no I-130A step either, so its chapter-1 keys follow IR-5.
   const isIr2Journey = normJourneyType === "IR2" || normJourneyType === "CR2";
-  const usesNoI130aLayout = isIr5Journey || isIr2Journey;
+  // F-4 Chapter 1 reuses IR-2's step keys (no I-130A step), so it shares IR-2's layout. Without
+  // this it fell through to IR-1's keys, which are shifted by one.
+  const isF4Journey = normJourneyType === "F4";
+  const usesNoI130aLayout = isIr5Journey || isIr2Journey || isF4Journey;
   const isUscisAccountStep = sId === "step_1_6" || (usesNoI130aLayout && sId === "step_1_5");
   const inlineGuideData = data.inline_guide_data || {};
   // ── Step-level entitlement gating ──────────────────────────────────────────
@@ -401,13 +450,15 @@ export const StepView: React.FC<StepViewProps> = ({
   // The step summary card reflects the LIVE journey request, so deleting it in the
   // backend clears the card instead of showing ghost info.
   const journeyTypeToken = (data.journey_type || "IR1").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const toolJourneyCategory = journeyTypeToken.startsWith("IR")
-    ? `IR-${journeyTypeToken.slice(2)}`
-    : journeyTypeToken || "IR-1";
+  // Shared resolver: "IR2" -> "IR-2" as before, and "F4" -> "F-4" (the old IR-only parsing
+  // returned "F4", which matches no category).
+  const toolJourneyCategory = getBaseVisaCategory(data.journey_type || "IR1");
   const toolJourneySlug = `${journeyTypeToken.toLowerCase()}-journey`;
   const serviceStatus = useJourneyServiceStatus({
     journeySlug: toolJourneySlug,
     candidateId: (state as any)?.candidateId || "candidate-1",
+    // F-4: Medical / PCC lock per applicant, so one person's request never blocks another.
+    applicantId: isPerApplicant ? (selectedApplicant?.id ?? null) : undefined,
     medicalMetadata: (state.metadata?.medicalBooking as JourneyServiceRecord) ?? null,
     pccMetadata: (state.metadata?.pccFiling as JourneyServiceRecord) ?? null,
     updateMetadata: actions?.updateMetadata,
@@ -444,6 +495,7 @@ export const StepView: React.FC<StepViewProps> = ({
     uploadModalOpen,
     closeUploadModal,
     selectedDocumentDefId,
+    uploadApplicantId,
     reloadDocuments,
     uploadedDocuments,
     isReloadingDocs,
@@ -637,9 +689,9 @@ export const StepView: React.FC<StepViewProps> = ({
     const isIr5 = isIr5Journey;
 
     const milestoneMetaMap: Record<string, { key: string; value?: () => string }> = {
-      ...(isIr2Journey
+      ...(isIr2Journey || isF4Journey
         ? {
-            // IR2 Chapter 1 (no I-130A step). step_1_8 = Review & Sign, step_1_9 = Pay Fee & Submit,
+            // IR2 Chapter 1 (no I-130A step); F-4 Chapter 1 uses the same keys. step_1_8 = Review & Sign, step_1_9 = Pay Fee & Submit,
             // step_1_17 = Receive Approval Notice (step_1_15 is "Save Your USCIS Receipt Number").
             step_1_5: { key: "uscisAccountCreated", value: () => "true" }, // Create USCIS Account
             step_1_9: { key: "submissionDate", value: () => new Date().toISOString().slice(0, 10) }, // Pay Fee & Submit, triggers c1_receipt_missing reminder
@@ -682,12 +734,14 @@ export const StepView: React.FC<StepViewProps> = ({
       // Shared Chapter 2 & 3 milestones (step numbers align across IR1 and IR5)
       step_2_10: { key: "dqDate", value: () => new Date().toISOString().slice(0, 10) },
       step_3_1: { key: "med_date", value: () => new Date().toISOString().slice(0, 10) }, // Medical exam date (if manually entered)
-      step_3_7: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
-      step_2_1: {
-        key: "nvcCaseNum",
-        value: () => "NVC2026-" + Math.floor(Math.random() * 1000000),
-      },
-      step_2_2: { key: "nvcInvoice", value: () => "INVC-" + Math.floor(Math.random() * 1000000) },
+      // Fallback only: the step_2_12 "Interview Appointment Received" tool saves the real
+      // interviewDate. In the engine JSONs (IR-5 / IR-2 / F-4) step_3_7 is "Review Document
+      // Readiness", which is weeks before the interview, so the fallback sits on step_3_9
+      // ("Attend Visa Interview"), where today really is the interview date.
+      step_3_9: { key: "interviewDate", value: () => new Date().toISOString().slice(0, 10) },
+      // No milestone for step_2_1 / step_2_2: the NVC case number and invoice ID are only
+      // ever saved from what the user enters (a made-up value used to show on the
+      // dashboard ticket and hid the "no NVC case number" check).
       step_3_7b: { key: "interviewEmbassy", value: () => "Islamabad" },
     };
 
@@ -828,10 +882,16 @@ export const StepView: React.FC<StepViewProps> = ({
   } = useSponsorship({ metadata: state.metadata });
 
   // --- 2. Remaining Local State ---
-  const [isLaunched, setIsLaunched] = useState(false);
+  // "Launched" (the return-note banner) is remembered per step, and per PERSON on a
+  // per-person step, so opening the DS-260 for one person does not mark it for everyone.
+  const [launchedKeys, setLaunchedKeys] = useState<Set<string>>(() => new Set());
+  const launchKey = isPerApplicant && selectedApplicant ? `${sId}:${selectedApplicant.id}` : sId;
+  const isLaunched = launchedKeys.has(launchKey);
+  const markLaunched = () =>
+    setLaunchedKeys((prev) => (prev.has(launchKey) ? prev : new Set(prev).add(launchKey)));
 
   useEffect(() => {
-    setIsLaunched(false);
+    setLaunchedKeys(new Set());
   }, [sId]);
 
   // Guarded upload — checks entitlement before opening the vault upload modal
@@ -919,7 +979,7 @@ export const StepView: React.FC<StepViewProps> = ({
   // Step 2.10 DQ Recording States
   const [dqSaved, setDqSaved] = useState(state.metadata.dqSaved === true);
   const [dqDate, setDqDate] = useState((state.metadata.dqDate as string) || "");
-  const [dqCategory, setDqCategory] = useState("IR-1");
+  const [dqCategory, setDqCategory] = useState((state.metadata.dqCategory as string) || "");
   const [dqPost, setDqPost] = useState((state.metadata.dqPost as string) || "");
   const [dqCountry, setDqCountry] = useState((state.metadata.dqCountry as string) || "Pakistan");
 
@@ -1382,6 +1442,8 @@ export const StepView: React.FC<StepViewProps> = ({
         (s: any) => (s.step_key || s.id) === stepId
       );
       if (spIdx !== -1) {
+        // A new step starts with its next person still to do (picked in render).
+        onSelectApplicant?.(null);
         actions.setStage(sIdx);
         actions.setCurrentStep(spIdx);
         return;
@@ -1450,16 +1512,6 @@ export const StepView: React.FC<StepViewProps> = ({
   const renderToolStep = () => {
     const tool = currentStep.tool_data as any;
     if (!tool) return null;
-
-    // F-4 case-scoped roster step ("Who is coming with you?")
-    if (tool.id === "f4_family_roster") {
-      return (
-        <FamilyRosterTool
-          onRosterSaved={() => actions.refreshProgress?.()}
-          guard={stepEntitlement.guard}
-        />
-      );
-    }
 
     if (tool.type === "awaiting_review") {
       return <AwaitingReviewStep data={tool} />;
@@ -1546,11 +1598,15 @@ export const StepView: React.FC<StepViewProps> = ({
             isBeneficiaryTheme={isBeneficiaryTheme}
           />
 
-          {/* F-4 per-applicant step: who this step is being completed for */}
-          {isPerApplicant && (
+          {/* F-4 per-applicant step: who this step is for, with each person's status
+              (step_2_3 embeds its own picker in the launch module). Steps whose tool has
+              its own per-person card (wait docs, CSPA, civil docs) mark people done there;
+              every other per-person step marks them done here. Joining later is set only
+              in Family Members, never per step. */}
+          {isPerApplicant && !(sId === "step_2_3" && tool?.launch_module) && (
             <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">
-                {t("journeyApplicants.workingOnFor")}
+                {t("journeyApplicants.whoThisStepIsFor")}
               </p>
               <ApplicantSubtaskList
                 step={currentStep}
@@ -1558,23 +1614,25 @@ export const StepView: React.FC<StepViewProps> = ({
                 progress={state.applicantProgressByStep[sId]}
                 selectedApplicantId={selectedApplicant?.id ?? null}
                 onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                variant="circles"
               />
-              {selectedApplicant && actions.setApplicantStepStatus && (
-                <button
-                  type="button"
-                  className="mt-3 min-h-11 w-full rounded-xl border border-amber-300 bg-amber-50 px-3 text-[13px] font-bold text-amber-800"
-                  onClick={() =>
-                    actions.setApplicantStepStatus!(
-                      sId,
-                      selectedApplicant.id,
-                      selectedPersonState?.status === "joining_later" ? "todo" : "joining_later"
-                    )
+              {selectedApplicant &&
+                actions.setApplicantStepStatus &&
+                !toolHasOwnPersonActions(tool, sId) && (
+                <ApplicantStepActions
+                  step={currentStep}
+                  applicant={selectedApplicant}
+                  applicants={activeApplicants}
+                  progress={state.applicantProgressByStep[sId]}
+                  onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                  onMarkDone={async () => {
+                    if (!stepEntitlement.guard()) return false;
+                    return !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "done"));
+                  }}
+                  onReopen={async () =>
+                    !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "todo"))
                   }
-                >
-                  {selectedPersonState?.status === "joining_later"
-                    ? t("journeyApplicants.resumeApplicant", { name: selectedApplicant.fullName })
-                    : t("journeyApplicants.markJoiningLater", { name: selectedApplicant.fullName })}
-                </button>
+                />
               )}
             </div>
           )}
@@ -1653,7 +1711,7 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* ALERT NOTE (Step 3 SPECIFIC) */}
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-[16px] py-[12px]">
-              <Zap className="h-4 w-4 text-amber-500" />
+              {/* <Zap className="h-4 w-4 text-amber-500" /> */}
               <div className="text-[13px] leading-normal text-[#8a6200]">{tool.alert_note}</div>
             </div>
           )}
@@ -1664,7 +1722,7 @@ export const StepView: React.FC<StepViewProps> = ({
               <div className="mt-[1px] shrink-0 text-[15px] text-[#15744f]">✓</div>
               <div className="flex-1">
                 <div className="mb-[2px] text-[13px] font-semibold text-[#15744f]">
-                  {tool.launch_module?.return_note?.title || "Tool launched in a new tab"}
+                  {tool.launch_module?.return_note?.title}
                 </div>
                 <div className="text-[12px] leading-normal text-[#3a4f63]">
                   {tool.launch_module?.return_note?.body || "Complete the process and return here."}
@@ -2173,7 +2231,10 @@ export const StepView: React.FC<StepViewProps> = ({
             (() => {
               const rawGroups = tool.doc_list.groups || [];
               const isF4CivilDocsPerApplicant =
-                normJourneyType === "F4" && sId === "step_2_4" && isPerApplicant && !!selectedApplicant;
+                normJourneyType === "F4" &&
+                sId === "step_2_4" &&
+                isPerApplicant &&
+                !!selectedApplicant;
               const personalizedGroups =
                 isF4CivilDocsPerApplicant && selectedApplicant
                   ? filterCivilDocGroupsForApplicant(rawGroups, selectedApplicant)
@@ -2192,7 +2253,12 @@ export const StepView: React.FC<StepViewProps> = ({
               const preparedRequiredCount = requiredGroupItems.filter((item: any) => {
                 if (civilDocsStatus[item.id] === "reviewed") return true;
                 return Boolean(
-                  findVaultDocForItem(item.title, mapDocumentNameToId(item.title), uploadedDocuments)
+                  findVaultDocForItem(
+                    item.title,
+                    mapDocumentNameToId(item.title),
+                    uploadedDocuments,
+                    isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                  )
                 );
               }).length;
 
@@ -2219,7 +2285,12 @@ export const StepView: React.FC<StepViewProps> = ({
                     isReloadingDocs={isReloadingDocs}
                     getVaultId={(item) => mapDocumentNameToId(item.title)}
                     findVaultDoc={(item, docs) =>
-                      findVaultDocForItem(item.title, mapDocumentNameToId(item.title), docs)
+                      findVaultDocForItem(
+                        item.title,
+                        mapDocumentNameToId(item.title),
+                        docs,
+                        isF4CivilDocsPerApplicant && selectedApplicant ? selectedApplicant.id : null
+                      )
                     }
                     showTags={true}
                     onItemClick={(item) => {
@@ -2237,7 +2308,8 @@ export const StepView: React.FC<StepViewProps> = ({
                         onUpload: () => {
                           if (!stepEntitlement.guard()) return;
                           const defId = mapDocumentNameToId(item.title);
-                          if (!ALL_DOCUMENTS.find((d) => d.id === defId)) {
+                          const matchedDef = ALL_DOCUMENTS.find((d) => d.id === defId);
+                          if (!matchedDef) {
                             console.warn(
                               "[upload] Unknown documentDefId:",
                               defId,
@@ -2246,9 +2318,15 @@ export const StepView: React.FC<StepViewProps> = ({
                             );
                             return;
                           }
+                          const targetApplicantId =
+                            isF4CivilDocsPerApplicant &&
+                            selectedApplicant &&
+                            !isVaultDefinitionCaseShared(matchedDef)
+                              ? selectedApplicant.id
+                              : null;
                           setActiveUploadId(item.id);
                           setActiveUploadType("doc");
-                          openUploadModal(defId);
+                          openUploadModal(defId, undefined, targetApplicantId);
                         },
                       });
                     }}
@@ -2477,51 +2555,138 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   )}
 
-                  {/* Feature Cues Grid */}
-                  <div
-                    className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
-                  >
-                    {tool.launch_module.features?.map((feat: string, i: number) => (
-                      <div
-                        key={i}
-                        className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
-                        style={
-                          isChapter1
-                            ? {
-                                backgroundColor: "var(--rv-ch1-feature-bg)",
-                                borderColor: "rgba(130,132,191,0.3)",
-                              }
-                            : isChapter2
-                              ? {
-                                  backgroundColor: "var(--rv-ch2-feature-bg)",
-                                  borderColor: "rgba(82,10,80,0.28)",
-                                }
-                              : {}
-                        }
-                      >
-                        <div
-                          className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
-                            isChapter1
-                              ? "bg-[var(--rv-ch1)]"
-                              : isChapter2
-                                ? "bg-[var(--rv-ch2)]"
-                                : tool.launch_module.stripe_variant === "gold"
-                                  ? "bg-[rgba(212,168,47,0.7)]"
-                                  : tool.launch_module.stripe_variant === "green"
-                                    ? "bg-[rgba(100,220,160,0.6)]"
-                                    : isBeneficiaryTheme
-                                      ? "bg-[#20a8a8bf]"
-                                      : "bg-[var(--rv-launch-blue)]/70"
-                          }`}
-                        />
-                        <div
-                          className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
-                        >
-                          {feat}
-                        </div>
+                  {/* Who this step is for (DS-260): same people and statuses as every other per-person step */}
+                  {isPerApplicant && sId === "step_2_3" && visibleStepApplicants.length > 0 && (
+                    <div className="mb-4 sm:mb-5">
+                      <div className="mb-2 text-[10px] font-bold tracking-[0.12em] text-[var(--rv-ch2-text)]/60 uppercase">
+                        {t("journeyApplicants.whoThisStepIsFor")}
                       </div>
-                    ))}
-                  </div>
+                      <div className="flex flex-wrap items-start gap-3 sm:gap-4">
+                        {visibleStepApplicants.map((app, index) => {
+                          const appState = getApplicantStepState(
+                            state.applicantProgressByStep[sId],
+                            app.id
+                          );
+                          const isSelected = selectedApplicant?.id === app.id;
+                          const isLater =
+                            app.status === "joining_later" || appState.status === "joining_later";
+                          const isDone = !isLater && appState.status === "done";
+                          const palette = getApplicantAvatarPalette(index);
+                          const initials = getApplicantInitials(app.fullName, app.relation);
+                          const relationLabel = t(`journeyApplicants.relation.${app.relation}`);
+
+                          return (
+                            <button
+                              key={app.id}
+                              type="button"
+                              onClick={() => onSelectApplicant?.(app.id)}
+                              aria-pressed={isSelected}
+                              className="group flex flex-col items-center gap-1 text-center focus:outline-none"
+                              title={`${app.fullName || relationLabel} (${relationLabel})`}
+                            >
+                              <div
+                                className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
+                                  isSelected
+                                    ? `scale-105 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.28)] ${palette.solid}`
+                                    : isLater
+                                      ? "border-dashed border-amber-300 bg-amber-50 text-amber-800 opacity-80 group-hover:opacity-100"
+                                      : `${palette.light} opacity-90 group-hover:opacity-100`
+                                }`}
+                              >
+                                {initials}
+                              </div>
+                              <span
+                                className={`max-w-[76px] truncate text-[11px] leading-tight ${
+                                  isSelected
+                                    ? "font-bold text-white"
+                                    : "font-medium text-[var(--rv-ch2-text)]/75"
+                                }`}
+                              >
+                                {app.fullName || relationLabel}
+                              </span>
+                              <span
+                                className={`rounded-full px-1.5 py-px text-[9.5px] leading-tight font-bold ${
+                                  isDone
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : isLater
+                                      ? "bg-amber-100 text-amber-800"
+                                      : "bg-white/15 text-white/80"
+                                }`}
+                              >
+                                {isDone
+                                  ? t("journeyApplicants.statusDone")
+                                  : isLater
+                                    ? t("journeyApplicants.statusJoiningLater")
+                                    : t("journeyApplicants.statusTodo")}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Feature Cues: compact bullet list for step_2_3 per-applicant, card grid otherwise */}
+                  {isPerApplicant && sId === "step_2_3" ? (
+                    <ul
+                      className={`flex flex-col gap-1.5 pl-1 ${tool.launch_module.button_label ? "mb-4 sm:mb-[22px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-[12.5px] leading-[1.45] text-[var(--rv-ch2-text)]/85 sm:text-[13px]"
+                        >
+                          <span className="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--rv-ch2)]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div
+                      className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-[10px] ${tool.launch_module.button_label ? "mb-4 sm:mb-[26px]" : "mb-0"}`}
+                    >
+                      {tool.launch_module.features?.map((feat: string, i: number) => (
+                        <div
+                          key={i}
+                          className={`${isChapter1 ? "border" : isChapter2 ? "border border-[var(--rv-ch2)]/30 bg-[var(--rv-ch2-panel)]" : "border border-white/10 bg-white/6"} flex items-start gap-2 rounded-[10px] p-3 sm:gap-[10px] sm:p-[12px_14px]`}
+                          style={
+                            isChapter1
+                              ? {
+                                  backgroundColor: "var(--rv-ch1-feature-bg)",
+                                  borderColor: "rgba(130,132,191,0.3)",
+                                }
+                              : isChapter2
+                                ? {
+                                    backgroundColor: "var(--rv-ch2-feature-bg)",
+                                    borderColor: "rgba(82,10,80,0.28)",
+                                  }
+                                : {}
+                          }
+                        >
+                          <div
+                            className={`mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full ${
+                              isChapter1
+                                ? "bg-[var(--rv-ch1)]"
+                                : isChapter2
+                                  ? "bg-[var(--rv-ch2)]"
+                                  : tool.launch_module.stripe_variant === "gold"
+                                    ? "bg-[rgba(212,168,47,0.7)]"
+                                    : tool.launch_module.stripe_variant === "green"
+                                      ? "bg-[rgba(100,220,160,0.6)]"
+                                      : isBeneficiaryTheme
+                                        ? "bg-[#20a8a8bf]"
+                                        : "bg-[var(--rv-launch-blue)]/70"
+                            }`}
+                          />
+                          <div
+                            className={`text-[12px] leading-[1.4] sm:text-[13px] ${isChapter1 ? "text-[var(--rv-ch1-text)]" : isChapter2 ? "text-[var(--rv-ch2-text)]" : "text-white/85"}`}
+                          >
+                            {feat}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Upload Requirements Info Block (Step 8 only) */}
                   {tool.upload_requirements && tool.upload_requirements.length > 0 && (
@@ -2550,8 +2715,21 @@ export const StepView: React.FC<StepViewProps> = ({
                         onClick={() => {
                           if (!stepEntitlement.guard()) return;
                           if (tool.launch_module.href) {
-                            openToolHref(tool.launch_module.href);
-                            setIsLaunched(true);
+                            let targetHref = tool.launch_module.href;
+                            if (isPerApplicant && sId === "step_2_3" && selectedApplicant) {
+                              const jKey =
+                                candidateCtx?.activeJourneyKey ||
+                                (data.journey_type || "f4")
+                                  .toLowerCase()
+                                  .replace(/[^a-z0-9]/g, "") ||
+                                "f4";
+                              const sep = targetHref.includes("?") ? "&" : "?";
+                              targetHref = `${targetHref}${sep}journeyKey=${encodeURIComponent(
+                                jKey
+                              )}&applicantId=${encodeURIComponent(selectedApplicant.id)}`;
+                            }
+                            openToolHref(targetHref);
+                            markLaunched();
                           }
                         }}
                         className={`group inline-flex w-full cursor-pointer items-center justify-center gap-[10px] rounded-[12px] p-[14px_16px] font-sans text-[14px] font-semibold tracking-[0.01em] transition-all duration-200 sm:p-[16px_28px] sm:text-[15px] ${
@@ -2592,7 +2770,9 @@ export const StepView: React.FC<StepViewProps> = ({
                         ) : (
                           <>
                             <span>
-                              {tool.launch_module.button_label || tool.launch_module.buttonText}
+                              {isPerApplicant && sId === "step_2_3" && selectedApplicant
+                                ? `${tool.launch_module.button_label || tool.launch_module.buttonText} for ${selectedApplicant.fullName || selectedApplicant.relation}`
+                                : tool.launch_module.button_label || tool.launch_module.buttonText}
                             </span>
                             <ArrowRight
                               size={18}
@@ -2692,7 +2872,8 @@ export const StepView: React.FC<StepViewProps> = ({
           {sId === "step_2_3" &&
             (() => {
               const prof = profile as Record<string, any> | null;
-              const isF4PerApplicant = normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
+              const isF4PerApplicant =
+                normJourneyType === "F4" && isPerApplicant && !!selectedApplicant;
               const isDerivativeApplicant =
                 isF4PerApplicant && selectedApplicant?.relation !== "Principal";
 
@@ -3632,6 +3813,7 @@ export const StepView: React.FC<StepViewProps> = ({
                   isChapter1={isChapter1}
                   isChapter2={isChapter2}
                   isChapter3={isChapter3}
+                  journeyType={data.journey_type}
                   onLaunchTool={onLaunchTool ? (key) => onLaunchTool(key) : undefined}
                 />
               </div>
@@ -4701,8 +4883,9 @@ export const StepView: React.FC<StepViewProps> = ({
           </span>
         </div>
 
-        {/* Next */}
-        {nextStep && isCompleted && (
+        {/* Next: only once this step is complete. On a per-person step that means
+            everyone counted on it is done, not just the person shown. */}
+        {nextStep && state.completedSteps.has(sId) && (
           <button
             onClick={() => {
               if (nextStepLock.isLocked) {
@@ -5916,6 +6099,7 @@ export const StepView: React.FC<StepViewProps> = ({
           onClose={closeUploadModal}
           documentDef={getEffectiveDocDef(selectedDocumentDefId)!}
           activeJourneyId={state.backendId || data.journey_type || null}
+          applicantId={uploadApplicantId}
           onUploadComplete={async () => {
             await reloadDocuments();
 

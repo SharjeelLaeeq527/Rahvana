@@ -196,7 +196,7 @@ function ProductFrame({
       className={`overflow-hidden rounded-[24px] border-2 border-[#d0e4f7] bg-[#f4f7fb] text-[#1c2b3a] shadow-[0_28px_76px_rgba(22,33,38,0.16),0_8px_24px_rgba(44,58,62,0.12)] ${className}`}
       style={style}
     >
-      <div className="flex h-[52px] items-center gap-3 border-b border-white/35 bg-white/45 px-5 pt-2 backdrop-blur-xl">
+      <div className="flex h-[52px] items-center gap-3 border-b border-white/35 bg-surface-raised/45 px-5 pt-2 backdrop-blur-xl">
         <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.05em] text-[#6b8097]">
           <LayoutDashboard size={14} strokeWidth={3} />
           Dashboard
@@ -208,7 +208,7 @@ function ProductFrame({
           )}
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <span className="rounded-full border border-[#d0e4f7] bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#3a4f63]">
+          <span className="rounded-full border border-[#d0e4f7] bg-surface-raised px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#3a4f63]">
             IR-1
           </span>
           <span className="hidden rounded-full border border-[#b5e0d0] bg-[#eaf7f2] px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-[#1a7a5e] sm:inline-flex">
@@ -224,7 +224,7 @@ function ProductFrame({
 function StepStatusIcon({ status, index }: { status: string; index: number }) {
   if (status === "done") {
     return (
-      <div className="flex size-7 items-center justify-center rounded-full border-2 border-white/45 bg-white/20 text-[11px] font-bold text-white">
+      <div className="flex size-7 items-center justify-center rounded-full border-2 border-white/45 bg-surface-raised/20 text-[11px] font-bold text-white">
         <Check size={13} strokeWidth={3} />
       </div>
     );
@@ -239,7 +239,7 @@ function StepStatusIcon({ status, index }: { status: string; index: number }) {
   }
 
   return (
-    <div className="flex size-7 items-center justify-center rounded-full border-2 border-current bg-white text-[11px] font-bold">
+    <div className="flex size-7 items-center justify-center rounded-full border-2 border-current bg-surface-raised text-[11px] font-bold">
       {index + 1}
     </div>
   );
@@ -273,7 +273,7 @@ function StepRow({
               : "border-[#B9BBE2] bg-[linear-gradient(100deg,#8284bf_0%,#4e518c_58%,rgba(11,79,58,0.88)_76%,#0b4f3a_100%)] text-white"
           : isLocked
             ? "border-neutral-200 bg-neutral-50 text-neutral-400 opacity-80"
-            : `bg-white/95 ${chapter.border} ${chapter.text}`
+            : `bg-surface-raised/95 ${chapter.border} ${chapter.text}`
       } ${isCurrent && !isDone && !isLocked ? "before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full" : ""}`}
       style={
         isCurrent && !isDone && !isLocked
@@ -418,7 +418,7 @@ function RealDashboardScene({
             : undefined
         }
       >
-        <div className="relative h-full min-h-[470px] overflow-hidden bg-white/10">
+        <div className="relative h-full min-h-[470px] overflow-hidden bg-surface-raised/10">
           <motion.div
             className="relative h-full min-h-[470px] overflow-hidden"
             animate={
@@ -470,7 +470,7 @@ function RealDashboardScene({
               {view === "step" && (
                 <motion.div
                   key="step"
-                  className="absolute inset-0 overflow-hidden bg-white"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0, scale: phase === 7 || phase === 8 ? 1.01 : 1 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -482,7 +482,7 @@ function RealDashboardScene({
               {view === "autoform" && (
                 <motion.div
                   key="autoform"
-                  className="absolute inset-0 overflow-hidden bg-white"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised"
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.01 }}
@@ -494,7 +494,7 @@ function RealDashboardScene({
               {view === "pdf" && (
                 <motion.div
                   key="pdf"
-                  className="absolute inset-0 overflow-hidden bg-white p-5"
+                  className="absolute inset-0 overflow-hidden bg-surface-raised p-5"
                   initial={{ opacity: 0, scale: 0.985, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -592,7 +592,7 @@ function HeroDashboardPanel({
             <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-white/75">
               {nextStepBody}
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.08em] text-[#051738]">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface-raised px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.08em] text-[#051738]">
               Continue step
               <ArrowRight size={14} />
             </div>
@@ -603,7 +603,7 @@ function HeroDashboardPanel({
           {chapters.map((chapter, index) => (
             <motion.div
               key={chapter.name}
-              className={`relative rounded-[18px] border-2 bg-white p-4 text-left ${
+              className={`relative rounded-[18px] border-2 bg-surface-raised p-4 text-left ${
                 index === 0
                   ? `${chapter.border} shadow-[0_16px_42px_rgba(22,33,38,0.15)]`
                   : "border-[#d0e4f7]"
@@ -629,7 +629,7 @@ function HeroDashboardPanel({
               <p className="text-[13.5px] font-black leading-tight text-[#162126]">
                 {chapter.name}
               </p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -644,7 +644,7 @@ function HeroDashboardPanel({
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-white/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
+        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-surface-raised/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
           <div className="flex items-center justify-between">
             <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[#0c1b33]">
               Case Details
@@ -663,7 +663,7 @@ function HeroDashboardPanel({
           </div>
         </div>
 
-        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-white/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
+        <div className="rounded-[22px] border-2 border-[#d9e2e1] bg-surface-raised/95 p-4 shadow-[0_14px_34px_rgba(22,33,38,0.10)]">
           <div className="flex items-center justify-between">
             <h3 className="text-[12.5px] font-black uppercase tracking-[0.1em] text-[#0c1b33]">
               Milestones
@@ -681,7 +681,7 @@ function HeroDashboardPanel({
                   className={`flex items-center gap-3 rounded-xl border-b px-2 py-2 shadow-[0_8px_22px_rgba(22,33,38,0.08)] ${
                     isDone
                       ? "border-l-4 border-PRIMARY/45 bg-[#e8f5ef]"
-                      : "border-l-4 border-[#D9E2E1] bg-white/95"
+                      : "border-l-4 border-[#D9E2E1] bg-surface-raised/95"
                   }`}
                 >
                   <div
@@ -779,7 +779,7 @@ function HeroI130StepPanel({ launchTargeted = false }: { launchTargeted?: boolea
   };
 
   return (
-    <div className="h-full overflow-hidden bg-white">
+    <div className="h-full overflow-hidden bg-surface-raised">
       <motion.div
         className="w-full animate-in fade-in slide-in-from-bottom-6 duration-1000"
         animate={{ y: launchTargeted ? -68 : 0 }}
@@ -900,7 +900,7 @@ function HeroAutoformPanel({ playPhase }: { playPhase: number }) {
   }, [playPhase]);
 
   return (
-    <div className="h-full w-full overflow-hidden bg-white">
+    <div className="h-full w-full overflow-hidden bg-surface-raised">
       <div className="bg-linear-to-r from-primary to-primary p-4 text-white shadow-lg md:p-6">
         <div className="flex items-center gap-4">
           <div className="flex-1">
@@ -915,8 +915,8 @@ function HeroAutoformPanel({ playPhase }: { playPhase: number }) {
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="hidden w-64 shrink-0 lg:block">
-          <div className="rounded-xl bg-white p-6 shadow-lg">
-            <h3 className="mb-4 font-semibold text-gray-900">Progress</h3>
+          <div className="rounded-xl bg-surface-raised p-6 shadow-lg">
+            <h3 className="mb-4 font-semibold text-strong">Progress</h3>
             <ProgressBar
               current={fillStage >= 3 ? 3 : fillStage >= 2 ? 2 : 1}
               total={18}
@@ -925,7 +925,7 @@ function HeroAutoformPanel({ playPhase }: { playPhase: number }) {
           </div>
         </div>
         <div className="min-w-0 flex-1">
-          <div className="rounded-xl bg-white p-4 shadow-lg md:p-8">
+          <div className="rounded-xl bg-surface-raised p-4 shadow-lg md:p-8">
             <FormStep
               stepNumber={1}
               sectionTitle="Part 2. Information About You (Petitioner)"
@@ -952,7 +952,7 @@ function HeroPdfPreviewPanel() {
   return (
     <div className="h-full overflow-hidden bg-[#eef2f7] p-5">
       <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-600">
+        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-default">
           <FileCheck2 size={16} strokeWidth={2.5} />
           Form I-130 PDF Preview
         </div>
@@ -960,8 +960,8 @@ function HeroPdfPreviewPanel() {
           Filled
         </span>
       </div>
-      <div className="relative h-[470px] overflow-hidden rounded-xl border border-gray-300 bg-[#d9e0ea] shadow-inner">
-        <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-gray-300 bg-white/95 px-4 text-[11px] font-bold text-gray-600 shadow-sm">
+      <div className="relative h-[470px] overflow-hidden rounded-xl border border-line-strong bg-[#d9e0ea] shadow-inner">
+        <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center justify-between border-b border-line-strong bg-surface-raised/95 px-4 text-[11px] font-bold text-default shadow-sm">
           <span>I-130-auto-filled.pdf</span>
           <span>Page 1 of 12</span>
         </div>
@@ -983,7 +983,7 @@ function HeroPdfPreviewPanel() {
           }}
         >
           <div
-            className="relative overflow-hidden border border-[#c8d1dc] bg-white shadow-[0_18px_46px_rgba(15,23,42,0.20)]"
+            className="relative overflow-hidden border border-[#c8d1dc] bg-surface-raised shadow-[0_18px_46px_rgba(15,23,42,0.20)]"
             style={{
               width: heroI130PreviewDisplay.width,
               minHeight: heroI130PreviewDisplay.height,
@@ -1513,7 +1513,7 @@ function TwoWaysMobile({
             className={`flex w-full items-start gap-3 rounded-[18px] border p-4 text-left transition ${
               activeIndex === index
                 ? "border-primary bg-[#edf8f6] shadow-[0_12px_28px_rgba(13,115,119,0.12)]"
-                : "border-[#d7e6e2] bg-white/80"
+                : "border-[#d7e6e2] bg-surface-raised/80"
             }`}
           >
             <span
@@ -1539,7 +1539,7 @@ function TwoWaysMobile({
         ))}
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-[24px] border border-[#d7e6e2] bg-white shadow-[0_14px_40px_rgba(15,23,42,0.07)]">
+      <div className="mt-6 overflow-hidden rounded-[24px] border border-[#d7e6e2] bg-surface-raised shadow-[0_14px_40px_rgba(15,23,42,0.07)]">
         <div className="p-5 sm:p-6">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -1553,7 +1553,7 @@ function TwoWaysMobile({
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="relative h-[300px] overflow-hidden border-t border-[#d7e6e2] bg-white sm:h-[380px]">
+        <div className="relative h-[300px] overflow-hidden border-t border-[#d7e6e2] bg-surface-raised sm:h-[380px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeIndex}
@@ -1582,7 +1582,7 @@ function TwoWaysMobile({
         </Link>
         <Link
           href={toolsHref}
-          className="inline-flex min-h-11 items-center rounded-xl border border-[#c8d5d3] bg-white px-5 text-sm font-bold text-[#162126] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
+          className="inline-flex min-h-11 items-center rounded-xl border border-[#c8d5d3] bg-surface-raised px-5 text-sm font-bold text-[#162126] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
         >
           Browse Resources
         </Link>
@@ -2257,7 +2257,7 @@ function ConsultationBanner({ onConsultationClick }: { onConsultationClick: () =
             {helpItems.map((item) => (
               <div
                 key={item}
-                className="grid min-h-[50px] grid-cols-[22px_1fr] items-center gap-3 rounded-[12px] border border-[rgba(45,59,72,0.08)] bg-white/45 px-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]"
+                className="grid min-h-[50px] grid-cols-[22px_1fr] items-center gap-3 rounded-[12px] border border-[rgba(45,59,72,0.08)] bg-surface-raised/45 px-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]"
               >
                 <span className="flex size-[22px] items-center justify-center rounded-full bg-[#bff3d7] text-[#1d7352]">
                   <Check className="size-3" strokeWidth={3} />
@@ -2319,7 +2319,7 @@ function ConsultationPreviewVisual() {
           {topics.map(({ label, icon: Icon }) => (
             <div
               key={label}
-              className="grid min-h-[64px] grid-cols-[42px_1fr_24px] items-center gap-3 rounded-[14px] border border-[rgba(34,44,55,0.06)] bg-white/50 px-4"
+              className="grid min-h-[64px] grid-cols-[42px_1fr_24px] items-center gap-3 rounded-[14px] border border-[rgba(34,44,55,0.06)] bg-surface-raised/50 px-4"
             >
               <span className="flex size-[42px] items-center justify-center text-[#154f50]">
                 <Icon className="size-8" strokeWidth={1.8} />
@@ -2498,7 +2498,7 @@ export default function RahvanaIr1Homepage() {
             <span className="inline-block pb-2">Navigate your IR-1 journey with clarity.</span>
           </h1>
 
-          <div className="absolute left-[5vw] top-[40vh] z-20 w-[300px] rounded-[22px] border border-white/40 bg-white/[0.18] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.25),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-[18px] xl:left-[10vw] xl:top-[38vh] xl:w-[350px] xl:px-8 xl:py-[30px] 2xl:left-[13vw] 2xl:w-[390px]">
+          <div className="absolute left-[5vw] top-[40vh] z-20 w-[300px] rounded-[22px] border border-white/40 bg-surface-raised/[0.18] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.25),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-[18px] xl:left-[10vw] xl:top-[38vh] xl:w-[350px] xl:px-8 xl:py-[30px] 2xl:left-[13vw] 2xl:w-[390px]">
             <AnimatePresence mode="wait">
               <motion.p
                 key={heroScene}
@@ -2570,7 +2570,7 @@ export default function RahvanaIr1Homepage() {
               </Link>
               <Link
                 href="#how-it-works"
-                className="inline-flex min-h-[57px] items-center justify-center rounded-[18px] border border-white/55 bg-[#08111f]/34 px-8 text-base font-black text-white shadow-[0_14px_32px_rgba(0,0,0,0.20)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/12"
+                className="inline-flex min-h-[57px] items-center justify-center rounded-[18px] border border-white/55 bg-[#08111f]/34 px-8 text-base font-black text-white shadow-[0_14px_32px_rgba(0,0,0,0.20)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-surface-raised/12"
               >
                 See How It Works
               </Link>
@@ -2587,7 +2587,7 @@ export default function RahvanaIr1Homepage() {
             <RealDashboardScene compact onSceneChange={setHeroScene} />
           </div>
 
-          <div className="mx-auto w-full max-w-[640px] rounded-[22px] border border-white/40 bg-white/[0.18] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.26),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-[18px]">
+          <div className="mx-auto w-full max-w-[640px] rounded-[22px] border border-white/40 bg-surface-raised/[0.18] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.26),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-[18px]">
             <AnimatePresence mode="wait">
               <motion.p
                 key={heroScene}

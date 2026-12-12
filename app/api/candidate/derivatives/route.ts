@@ -5,7 +5,11 @@ import { requireActiveSession } from "@/lib/security/session-guard";
 import { getJourneyKeyForCandidate } from "@/lib/candidate/candidateKeys";
 import { getVisaCategoryForRelation } from "@/lib/candidate/candidateSyncService";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
-import { ensureF4ApplicantProjection } from "@/lib/journey/f4ApplicantProjection";
+import {
+  computeF4VisibilityFlags,
+  ensureF4ApplicantProjection,
+  type F4VisibilityProjection,
+} from "@/lib/journey/f4ApplicantProjection";
 import { reconcilePerApplicantStepsForRosterChange } from "@/lib/journey/reconcilePerApplicantSteps";
 import { buildApplicantRoster } from "@/app/components/journey-engine/journeyHelpers";
 import {
@@ -216,6 +220,7 @@ export async function POST(request: Request) {
           fullName: body.derivative.fullName.trim(),
           dateOfBirth: body.derivative.dateOfBirth || undefined,
           isMarried: body.derivative.isMarried,
+          ...(body.derivative.hasArrestRecord === true ? { hasArrestRecord: true } : {}),
           formsFilledBy: body.derivative.formsFilledBy || "principal",
           status: body.derivative.status,
           statusReason: body.derivative.statusReason,
@@ -318,16 +323,28 @@ export async function POST(request: Request) {
     }
 
     // Recompute F-4 case_data visibility flags & reconcile completed per_applicant steps
-    let projection: Record<string, unknown> | null = null;
+    let projection: F4VisibilityProjection | null = null;
     try {
-      const { data: journeyRow, error: jErr } = await supabaseAdmin
+      const byType = await supabaseAdmin
         .from("journeys")
         .select("id")
         .eq("user_id", user.id)
         .eq("journey_type", resolvedJourneyKey)
         .maybeSingle();
 
-      if (jErr) throw new Error(jErr.message);
+      if (byType.error) throw new Error(byType.error.message);
+      let journeyRow = byType.data;
+
+      if (!journeyRow?.id && "journeyId" in body && typeof body.journeyId === "string" && body.journeyId.trim()) {
+        const byId = await supabaseAdmin
+          .from("journeys")
+          .select("id")
+          .eq("id", body.journeyId.trim())
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (byId.error) throw new Error(byId.error.message);
+        journeyRow = byId.data;
+      }
 
       if (journeyRow?.id) {
         projection = await ensureF4ApplicantProjection(
@@ -359,16 +376,18 @@ export async function POST(request: Request) {
     }
 
     invalidateInitializeCacheForUser(user.id, resolvedJourneyKey);
+    const activeApplicants = buildApplicantRoster(savedCandidate);
+    const resolvedFlags = projection ?? computeF4VisibilityFlags(activeApplicants);
 
     return NextResponse.json({
       success: true,
       candidates: savedRoster,
       candidate: savedCandidate,
       derivatives: savedCandidate.derivatives ?? [],
-      activeApplicants: buildApplicantRoster(savedCandidate),
-      flags: projection,
+      activeApplicants,
+      flags: resolvedFlags,
       warnings: batchWarnings,
-      projection,
+      projection: resolvedFlags,
     });
   } catch (error: unknown) {
     console.error("[api/candidate/derivatives] Error:", error);

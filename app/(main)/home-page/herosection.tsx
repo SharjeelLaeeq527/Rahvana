@@ -8,23 +8,24 @@ import {
   animate as mAnimate,
 } from "motion/react";
 import * as Icons from "lucide-react";
-const HERO_BG = "linear-gradient(90deg, #E4F0F6 0%, #FAFAFA 45%, #FAFAFA 55%, #FDF6EB 100%)",
-  TEAL = "#2e7175",
-  TEALB = "#235658",
-  INDIGO = "#4a4070",
-  SLATE = "#6b7c87",
-  CRIMSON = "#7a4a55",
-  AMBER = "#7a6535";
+const HERO_BG = "linear-gradient(90deg, var(--hx-bg-l) 0%, var(--hx-bg-m) 45%, var(--hx-bg-m) 55%, var(--hx-bg-r) 100%)",
+  TEAL = "var(--hx-teal)",
+  TEALB = "var(--hx-teal-b)",
+  INDIGO = "var(--hx-indigo)",
+  SLATE = "var(--hx-slate)",
+  CRIMSON = "var(--hx-crimson)",
+  AMBER = "var(--hx-amber)";
+const TEAL_33 = "color-mix(in srgb, var(--hx-teal) 20%, transparent)";
 const FD = "'Fraunces', Georgia, serif",
   FB = "'DM Sans', system-ui, sans-serif";
-const JA = "#3d7275",
-  JB = "#607080",
-  JC = "#8fa0a8",
-  JD = "#7a6535",
-  JE = "#7a4a55",
-  JF = "#7a6050";
+const JA = "var(--hx-ja)",
+  JB = "var(--hx-jb)",
+  JC = "var(--hx-jc)",
+  JD = "var(--hx-amber)",
+  JE = "var(--hx-crimson)",
+  JF = "var(--hx-jf)";
 const FIVE_IDS = new Set([1, 10, 11, 15, 22]);
-const INK = (a) => `rgba(12,18,42,${a})`;
+const INK = (a) => `color-mix(in srgb, var(--text-strong) ${a * 100}%, transparent)`;
 
 const IMG = {
   standing: "/assets/images/illustartions/standing.png",
@@ -141,7 +142,7 @@ function PoseEffect({ pose }) {
             marginLeft: -23,
             marginTop: -23,
             borderRadius: "50%",
-            background: `radial-gradient(circle,${TEAL}33,transparent 70%)`,
+            background: `radial-gradient(circle,${TEAL_33},transparent 70%)`,
           }}
         />
         <motion.div
@@ -202,7 +203,7 @@ function PoseEffect({ pose }) {
             height: 80,
             marginLeft: -40,
             marginTop: -40,
-            border: "1.5px dashed rgba(74,64,112,0.18)",
+            border: "1.5px dashed color-mix(in srgb, var(--hx-indigo) 18%, transparent)",
             borderRadius: "50%",
           }}
         />
@@ -222,8 +223,8 @@ function PoseEffect({ pose }) {
               top: `${26 - i * 6}%`,
               width: 6 + i * 2,
               height: 6 + i * 2,
-              background: "rgba(255,255,255,0.9)",
-              border: "1px solid rgba(0,0,0,0.08)",
+              background: "color-mix(in srgb, var(--surface-raised) 90%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--text-strong) 8%, transparent)",
               borderRadius: "50%",
               boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
             }}
@@ -237,8 +238,8 @@ function PoseEffect({ pose }) {
             position: "absolute",
             left: "60%",
             top: "16%",
-            background: "rgba(255,255,255,0.95)",
-            border: "1px solid rgba(0,0,0,0.07)",
+            background: "color-mix(in srgb, var(--surface-raised) 95%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--text-strong) 7%, transparent)",
             borderRadius: 10,
             padding: "3px 9px",
             fontSize: 11,
@@ -275,8 +276,8 @@ function PoseEffect({ pose }) {
               fontFamily: FB,
               fontWeight: 700,
               color: TEAL,
-              background: "rgba(46,113,117,0.09)",
-              border: "1px solid rgba(46,113,117,0.22)",
+              background: "color-mix(in srgb, var(--hx-teal) 9%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--hx-teal) 22%, transparent)",
               borderRadius: 8,
               padding: "2px 7px",
               whiteSpace: "nowrap",
@@ -369,8 +370,8 @@ function PoseEffect({ pose }) {
               fontFamily: FB,
               fontWeight: 700,
               color: AMBER,
-              background: "rgba(122,101,53,0.1)",
-              border: "1px solid rgba(122,101,53,0.22)",
+              background: "color-mix(in srgb, var(--hx-amber) 10%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--hx-amber) 22%, transparent)",
               borderRadius: 8,
               padding: "2px 7px",
               whiteSpace: "nowrap",
@@ -388,7 +389,7 @@ function PoseEffect({ pose }) {
             bottom: "10%",
             width: 30,
             height: 6,
-            background: "rgba(46,113,117,0.25)",
+            background: "color-mix(in srgb, var(--hx-teal) 25%, transparent)",
             borderRadius: 3,
             transformOrigin: "bottom",
           }}
@@ -438,7 +439,7 @@ function PoseEffect({ pose }) {
             width: 18,
             height: 18,
             borderRadius: "50%",
-            border: "1.5px solid rgba(122,74,85,0.3)",
+            border: "1.5px solid color-mix(in srgb, var(--hx-crimson) 30%, transparent)",
           }}
         >
           <motion.div
@@ -479,8 +480,8 @@ function PoseEffect({ pose }) {
               fontFamily: FB,
               fontWeight: 600,
               color: JB,
-              background: "rgba(255,255,255,0.9)",
-              border: "1px solid rgba(0,0,0,0.09)",
+              background: "color-mix(in srgb, var(--surface-raised) 90%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--text-strong) 9%, transparent)",
               borderRadius: 5,
               padding: "2px 6px",
               boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
@@ -498,8 +499,8 @@ function PoseEffect({ pose }) {
             top: "18%",
             width: 20,
             height: 20,
-            border: "2px solid rgba(107,124,135,0.15)",
-            borderTop: "2px solid rgba(107,124,135,0.6)",
+            border: "2px solid color-mix(in srgb, var(--hx-slate) 15%, transparent)",
+            borderTop: "2px solid color-mix(in srgb, var(--hx-slate) 60%, transparent)",
             borderRadius: "50%",
           }}
         />
@@ -517,7 +518,7 @@ function PoseEffect({ pose }) {
             top: 0,
             width: "30%",
             height: "55%",
-            background: "linear-gradient(to bottom,rgba(46,113,117,0.28),transparent)",
+            background: "linear-gradient(to bottom,color-mix(in srgb, var(--hx-teal) 28%, transparent),transparent)",
             borderRadius: "0 0 50% 50%",
             transformOrigin: "top",
           }}
@@ -803,7 +804,7 @@ const NARR_BEATS = [
     eyebrow: "You just wanted a simple answer.",
     lines: [{ text: "WHERE TO START?" }],
     // sub: "Spouse Visa · IR-1 ",
-    sub: "Family Visas  ·  IR-1 . IR-2 . IR-5",
+    sub: "Family Visas  ·  IR-1 . IR-2 . IR-5 . F-4",
   },
   {
     eyebrow: "But one thing leads to ten others.",
@@ -919,7 +920,7 @@ function SkipIntroButton({
           alignItems: "center",
           gap: 6,
           border: "none",
-          borderBottom: `1.5px solid rgba(255,255,255,0.85)`,
+          borderBottom: `1.5px solid color-mix(in srgb, var(--surface-raised) 85%, transparent)`,
           background: "transparent",
           color: "#fff",
           fontFamily: FB,
@@ -1423,7 +1424,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
         width: "100%",
         overflow: "hidden",
         fontFamily: FB,
-        background: "linear-gradient(135deg,#e2e8f0 0%,#cbd5e1 40%,#94a3b8 100%)",
+        background: "linear-gradient(135deg,var(--line) 0%,var(--line-strong) 40%,var(--text-faint) 100%)",
       }}
     >
       {fade > 0 && (
@@ -1474,9 +1475,9 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                     animate={{ opacity: dop, y: 0, scale: 1 }}
                     transition={{ duration: 0.5, delay: j.id * 0.08 }}
                     style={{
-                      background: "rgba(255,255,255,0.98)",
-                      border: "1px solid rgba(74,64,112,0.18)",
-                      borderLeft: "3px solid rgba(74,64,112,0.45)",
+                      background: "color-mix(in srgb, var(--surface-raised) 98%, transparent)",
+                      border: "1px solid color-mix(in srgb, var(--hx-indigo) 18%, transparent)",
+                      borderLeft: "3px solid color-mix(in srgb, var(--hx-indigo) 45%, transparent)",
                       borderRadius: 6,
                       padding: `${clampNum(5 * jScale, 4, 8)}px ${clampNum(12 * jScale, 8, 14)}px`,
                       fontSize: ssz,
@@ -1533,15 +1534,15 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                       ...(isPill
                         ? {
                             background: isHl5
-                              ? "rgba(46,113,117,0.15)"
+                              ? "color-mix(in srgb, var(--hx-teal) 15%, transparent)"
                               : isSeqH
-                                ? "rgba(46,113,117,0.08)"
-                                : "rgba(255,255,255,0.96)",
+                                ? "color-mix(in srgb, var(--hx-teal) 8%, transparent)"
+                                : "color-mix(in srgb, var(--surface-raised) 96%, transparent)",
                             border: isHl5
-                              ? "1.5px solid rgba(46,113,117,0.40)"
+                              ? "1.5px solid color-mix(in srgb, var(--hx-teal) 40%, transparent)"
                               : isSeqH
-                                ? "1.5px solid rgba(46,113,117,0.25)"
-                                : "1px solid rgba(0,0,0,0.08)",
+                                ? "1.5px solid color-mix(in srgb, var(--hx-teal) 25%, transparent)"
+                                : "1px solid color-mix(in srgb, var(--text-strong) 8%, transparent)",
                             borderRadius: 20,
                             padding: `${clampNum(3 * jScale, 2, 3)}px ${clampNum(9 * jScale, 5, 9)}px`,
                             boxShadow: "0 1px 3px rgba(0,0,0,0.02)",
@@ -1591,10 +1592,10 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                 overflow: "hidden",
                 borderRadius: isSmallPhone ? 8 : isMobile ? 10 : 16,
                 background:
-                  "linear-gradient(145deg,rgba(255,255,255,0.9) 0%,rgba(255,255,255,0.5) 100%)",
+                  "linear-gradient(145deg,color-mix(in srgb, var(--surface-raised) 90%, transparent) 0%,color-mix(in srgb, var(--surface-raised) 50%, transparent) 100%)",
                 backdropFilter: "blur(40px) saturate(150%)",
                 boxShadow:
-                  "inset 0 1px 1px rgba(255,255,255,1),0 24px 64px rgba(0,0,0,0.08),0 0 0 1px rgba(255,255,255,0.4)",
+                  "inset 0 1px 1px color-mix(in srgb, var(--surface-raised) 100%, transparent),0 24px 64px color-mix(in srgb, var(--text-strong) 8%, transparent),0 0 0 1px color-mix(in srgb, var(--surface-raised) 40%, transparent)",
               }}
             >
               <div
@@ -1603,8 +1604,8 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                   alignItems: "center",
                   gap: clampNum(8 * jScale, 5, 8),
                   padding: `${clampNum(10 * jScale, 6, 10)}px ${clampNum(16 * jScale, 10, 16)}px`,
-                  borderBottom: "1px solid #e8e8ec",
-                  background: "linear-gradient(to bottom,#f4f4f7,#ededf1)",
+                  borderBottom: "1px solid var(--line)",
+                  background: "linear-gradient(to bottom,var(--surface-sunken),var(--surface-sunken))",
                 }}
               >
                 <Dot c="#ff5f57" jScale={jScale} />
@@ -1615,9 +1616,9 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                 </div>
                 {!isSmallPhone && (
                   <>
-                    <Dot c="#c5c5cc" jScale={jScale} />
-                    <Dot c="#c5c5cc" jScale={jScale} />
-                    <Dot c="#c5c5cc" jScale={jScale} />
+                    <Dot c="var(--line-strong)" jScale={jScale} />
+                    <Dot c="var(--line-strong)" jScale={jScale} />
+                    <Dot c="var(--line-strong)" jScale={jScale} />
                   </>
                 )}
               </div>
@@ -1626,7 +1627,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                 style={{
                   width: "100%",
                   height: browserInnerH,
-                  background: "#fcfcfd",
+                  background: "var(--surface)",
                   boxShadow: "inset 0 4px 20px rgba(0,0,0,0.03)",
                   position: "relative",
                   overflow: "hidden",
@@ -1649,7 +1650,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                   <CharacterSprite
                     pose={charPose}
                     size={charSize}
-                    style={{ filter: "drop-shadow(0 8px 22px rgba(46,113,117,0.14))" }}
+                    style={{ filter: "drop-shadow(0 8px 22px color-mix(in srgb, var(--hx-teal) 14%, transparent))" }}
                     isVisible={isVisible}
                   />
                 </div>
@@ -1695,8 +1696,8 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                             gap: 10,
                             padding: `${clampNum(13 * jScale, 9, 15)}px ${clampNum(20 * jScale, 14, 22)}px`,
                             borderRadius: 999,
-                            background: "#fff",
-                            boxShadow: "inset 0 0 0 1.5px #d1d5db,0 2px 12px rgba(0,0,0,0.05)",
+                            background: "var(--surface-raised)",
+                            boxShadow: "inset 0 0 0 1.5px var(--line-strong),0 2px 12px rgba(0,0,0,0.05)",
                           }}
                         >
                           <SearchIcon />
@@ -1704,7 +1705,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                             style={{
                               flex: 1,
                               fontSize: clampNum(13 * jScale, 11, 14),
-                              color: "#1a202c",
+                              color: "var(--text-strong)",
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
@@ -1714,7 +1715,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                             }}
                           >
                             {query.length === 0 && !submitted ? (
-                              <span style={{ color: "#9ca3af" }}>
+                              <span style={{ color: "var(--text-faint)" }}>
                                 Ask anything about immigration...
                               </span>
                             ) : (
@@ -1724,7 +1725,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
                           </div>
                           {submitted && (
                             <span
-                              style={{ fontSize: 11, color: "#9ca3af", letterSpacing: "0.1em" }}
+                              style={{ fontSize: 11, color: "var(--text-faint)", letterSpacing: "0.1em" }}
                             >
                               ↵
                             </span>
@@ -1774,7 +1775,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
             const fw = ["900", "700", "500", "800", "500", "900", "600", "800"][i];
 
             /* Colour: not a single palette — stress-testing the eye             */
-            const col = ["#0f172a", TEAL, CRIMSON, "#334155", "#64748b", AMBER, "#475569", TEAL][i];
+            const col = ["var(--text-strong)", TEAL, CRIMSON, "var(--text-default)", "var(--text-subtle)", AMBER, "var(--text-default)", TEAL][i];
 
             const conv = convergingIdx >= i;
             const cd = [0, 0.04, 0.02, 0.06, 0.01, 0.05, 0.03, 0.07][i] ?? 0;
@@ -1821,7 +1822,7 @@ export default function HeroAnimation({ skipToEnd = false, onComplete } = {}) {
               zIndex: 25,
               pointerEvents: "none",
               background:
-                "radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0.6) 0%,rgba(226,232,240,0.2) 100%)",
+                "radial-gradient(ellipse at 50% 50%,color-mix(in srgb, var(--surface-raised) 60%, transparent) 0%,color-mix(in srgb, var(--surface-sunken) 20%, transparent) 100%)",
             }}
           />
           <div style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "none" }}>
@@ -1891,7 +1892,7 @@ function SearchIcon() {
       width="16"
       height="16"
       fill="none"
-      stroke="#9ca3af"
+      style={{ stroke: "var(--text-faint)" }}
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -1909,7 +1910,7 @@ function Blink({ paused = false }) {
         display: "inline-block",
         width: 1.5,
         height: "1.2em",
-        background: "#2e7175",
+        background: "var(--hx-teal)",
         marginLeft: 2,
         animation: "_blink 1.0s step-start infinite",
         animationPlayState: paused ? "paused" : "running",
@@ -1923,7 +1924,7 @@ function TabBar({ tabs, subTabs, activeTab, jScale }) {
   const activeSubs = activeTab && subTabs[activeTab] ? subTabs[activeTab] : [];
   if (!tabs.length) return null;
   return (
-    <div style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid #e8e8ec" }}>
+    <div style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid var(--line)" }}>
       <style>{`
         .subtabs-scroll::-webkit-scrollbar {
           display: none !important;
@@ -1938,7 +1939,7 @@ function TabBar({ tabs, subTabs, activeTab, jScale }) {
           display: "flex",
           gap: clampNum(2 * jScale, 1, 2),
           padding: `${clampNum(6 * jScale, 4, 6)}px ${clampNum(8 * jScale, 5, 8)}px 0`,
-          background: "#f9f9fb",
+          background: "var(--surface)",
         }}
       >
         {tabs.map((t) => (
@@ -1946,14 +1947,14 @@ function TabBar({ tabs, subTabs, activeTab, jScale }) {
             key={t.id}
             style={{
               padding: `${clampNum(5 * jScale, 3, 5)}px ${clampNum(12 * jScale, 7, 12)}px`,
-              background: activeTab === t.id ? "#fff" : "transparent",
+              background: activeTab === t.id ? "var(--surface-raised)" : "transparent",
               borderRadius: clampNum(6 * jScale, 4, 6),
               fontSize: clampNum(11 * jScale, 9, 11),
               fontWeight: 500,
-              color: activeTab === t.id ? "#1a202c" : "#6b7280",
-              borderTop: activeTab === t.id ? "1px solid #e8e8ec" : "1px solid transparent",
-              borderLeft: activeTab === t.id ? "1px solid #e8e8ec" : "1px solid transparent",
-              borderRight: activeTab === t.id ? "1px solid #e8e8ec" : "1px solid transparent",
+              color: activeTab === t.id ? "var(--text-strong)" : "var(--text-subtle)",
+              borderTop: activeTab === t.id ? "1px solid var(--line)" : "1px solid transparent",
+              borderLeft: activeTab === t.id ? "1px solid var(--line)" : "1px solid transparent",
+              borderRight: activeTab === t.id ? "1px solid var(--line)" : "1px solid transparent",
               borderBottom: "none",
               boxShadow: activeTab === t.id ? "0 -1px 4px rgba(0,0,0,0.03)" : "none",
             }}
@@ -1969,7 +1970,7 @@ function TabBar({ tabs, subTabs, activeTab, jScale }) {
             display: "flex",
             gap: clampNum(6 * jScale, 4, 6),
             padding: `${clampNum(6 * jScale, 4, 6)}px ${clampNum(10 * jScale, 6, 10)}px`,
-            background: "#fff",
+            background: "var(--surface-raised)",
             overflowX: "auto",
             overflowY: "hidden",
             WebkitOverflowScrolling: "touch",
@@ -1980,7 +1981,7 @@ function TabBar({ tabs, subTabs, activeTab, jScale }) {
               key={s.id}
               style={{
                 fontSize: clampNum(9 * jScale, 7, 9),
-                color: "#6b7280",
+                color: "var(--text-subtle)",
                 whiteSpace: "nowrap",
                 flexShrink: 0,
               }}
@@ -2001,13 +2002,13 @@ function URLBar({ browserW, jScale }) {
         width: w,
         height: clampNum(22 * jScale, 16, 24),
         borderRadius: clampNum(5 * jScale, 3, 5),
-        background: "rgba(255,255,255,0.6)",
-        border: "1px solid rgba(0,0,0,0.06)",
+        background: "color-mix(in srgb, var(--surface-raised) 60%, transparent)",
+        border: "1px solid color-mix(in srgb, var(--text-strong) 6%, transparent)",
         display: "flex",
         alignItems: "center",
         padding: `0 ${clampNum(8 * jScale, 5, 8)}px`,
         fontSize: clampNum(10 * jScale, 8, 10),
-        color: "#6b7280",
+        color: "var(--text-subtle)",
         overflow: "hidden",
       }}
     >
@@ -2034,7 +2035,7 @@ function InnerNarration({ beatIdx, jScale, isMobile }) {
           fontSize: clampNum(14 * jScale, 12, 16),
           letterSpacing: "0.15em",
           textTransform: "uppercase",
-          color: "rgba(46,113,117,0.7)",
+          color: "color-mix(in srgb, var(--hx-teal) 70%, transparent)",
           fontWeight: 600,
           marginBottom: clampNum(8 * jScale, 5, 8),
           fontFamily: FB,
@@ -2050,7 +2051,7 @@ function InnerNarration({ beatIdx, jScale, isMobile }) {
             fontWeight: 900,
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
-            color: "#1e293b",
+            color: "var(--text-strong)",
             fontFamily: FD,
           }}
         >
@@ -2061,7 +2062,7 @@ function InnerNarration({ beatIdx, jScale, isMobile }) {
         <div
           style={{
             fontSize: clampNum(11 * jScale, 9, 11),
-            color: "#6b7280",
+            color: "var(--text-subtle)",
             marginTop: clampNum(10 * jScale, 6, 10),
             fontFamily: FB,
           }}
@@ -2095,7 +2096,7 @@ function EditorialSlide({ slide }) {
           fontSize: "clamp(12px,1.6vw,16px)",
           letterSpacing: "0.22em",
           textTransform: "uppercase",
-          color: "rgba(46,113,117,0.65)",
+          color: "color-mix(in srgb, var(--hx-teal) 65%, transparent)",
           fontWeight: 600,
           marginBottom: "clamp(14px,2vw,24px)",
           fontFamily: FB,
@@ -2111,7 +2112,7 @@ function EditorialSlide({ slide }) {
             fontWeight: 900,
             lineHeight: 0.96,
             letterSpacing: "-0.04em",
-            color: "#1e293b",
+            color: "var(--text-strong)",
             fontFamily: FD,
           }}
         >
@@ -2122,7 +2123,7 @@ function EditorialSlide({ slide }) {
         <div
           style={{
             fontSize: "clamp(10px,1.8vw,20px)",
-            color: "#6b7280",
+            color: "var(--text-subtle)",
             marginTop: "clamp(16px,2.4vw,32px)",
             fontFamily: FB,
           }}
@@ -2227,7 +2228,7 @@ function HeroFrame({ typeText, isMobile, isTablet, vw, onSkip, isVisible = true 
               fontWeight: 900,
               lineHeight: 0.98,
               letterSpacing: "-0.035em",
-              color: "#161f2d",
+              color: "var(--text-strong)",
               margin: 0,
               fontFamily: FD,
               display: "flex",
@@ -2300,7 +2301,7 @@ function HeroFrame({ typeText, isMobile, isTablet, vw, onSkip, isVisible = true 
             whileHover={{
               y: -3,
               scale: 1.04,
-              backgroundColor: "#000000",
+              backgroundColor: "var(--text-strong)",
               boxShadow: "0 8px 20px rgba(11,19,31,0.22)",
             }}
             whileTap={{ scale: 0.98 }}
@@ -2308,7 +2309,7 @@ function HeroFrame({ typeText, isMobile, isTablet, vw, onSkip, isVisible = true 
               marginTop: isMobile ? 16 : 20,
               padding: "12px 28px",
               background: TEAL,
-              color: "#ffffff",
+              color: "var(--surface)",
               fontSize: 15,
               fontWeight: 500,
               borderRadius: 9999,
@@ -2368,7 +2369,7 @@ function HeroFrame({ typeText, isMobile, isTablet, vw, onSkip, isVisible = true 
           pointerEvents: "none",
         }}
       >
-        <Icons.ChevronDown size={28} style={{ color: "#0b131f", opacity: 0.6 }} />
+        <Icons.ChevronDown size={28} style={{ color: "var(--text-strong)", opacity: 0.6 }} />
       </div>
     </div>
   );

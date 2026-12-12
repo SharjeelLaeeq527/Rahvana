@@ -18,7 +18,9 @@ import { isPerApplicantStep } from "@/lib/journey/applicantScope";
 import {
   getApplicantsForStep,
   getNextTodoApplicantForStep,
+  getStepApplicantProgress,
 } from "@/lib/journey/applicantHelpers";
+import { useLanguage } from "@/app/context/LanguageContext";
 import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
 import type { ApplicantStepStatus } from "@/types/applicant";
 
@@ -71,6 +73,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   // F-4: person whose sub-task is open on a per_applicant step (null otherwise)
   const [selectedApplicantId, setSelectedApplicantId] = useState<string | null>(null);
   const activeApplicants = useActiveApplicantsSafe();
+  const { t } = useLanguage();
   const [activeToolKey, setActiveToolKey] = useState<string | null>(null);
   // When a tool is launched from a specific roadmap step (e.g. the Medical/PCC module
   // cards), remember that step so finishing the service can tick it off in the toolbox
@@ -88,6 +91,19 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     };
     window.addEventListener("journey-overlay-name", handleOverlayName);
     return () => window.removeEventListener("journey-overlay-name", handleOverlayName);
+  }, []);
+
+  useEffect(() => {
+    const handleLaunchTool = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ toolKey?: string; autoCompleteStepKey?: string | null }>
+      ).detail;
+      if (detail?.toolKey) {
+        launchTool(detail.toolKey, detail.autoCompleteStepKey ?? null);
+      }
+    };
+    window.addEventListener("journey-launch-tool", handleLaunchTool);
+    return () => window.removeEventListener("journey-launch-tool", handleLaunchTool);
   }, []);
 
   // Resolve the case-strength profile ONCE from the journey's category. Every
@@ -206,6 +222,19 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
       const sId = step?.step_key;
       return state.completedSteps.has(sId);
     })();
+
+  // Per-person step (F-4): the header shows "N of M people done" instead of a button.
+  const perPersonHeader = (() => {
+    if (view !== "step" || state.currentStep == null || state.currentStep === -1) return null;
+    const step = data.chapters?.[state.currentStage]?.steps[state.currentStep];
+    if (!step || !step.step_key || !isPerApplicantStep(step)) return null;
+    const p = getStepApplicantProgress(
+      step,
+      { applicants: state.applicantProgressByStep[step.step_key] },
+      activeApplicants
+    );
+    return { done: p.done, counted: p.counted };
+  })();
 
   const handleToggleComplete = () => {
     if (state.currentStep == null || state.currentStep === -1) return;
@@ -379,7 +408,33 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
               <X size={14} />
             </button>
           )}
-          {view === "step" && !activeToolKey && !journeyOverlayName && (
+          {view === "step" && !activeToolKey && !journeyOverlayName && perPersonHeader && (
+            // Per-person step: progress only. People are marked done inside the step.
+            <span
+              className={`complete-btn complete-btn--static ${isStepDone ? "complete-btn--done" : "complete-btn--idle"}`}
+              role="status"
+              title={t("journeyApplicants.headerHint")}
+            >
+              <Check size={12} strokeWidth={3} aria-hidden="true" />
+              {perPersonHeader.counted === 0 ? (
+                // Everyone on this step is joining later: nothing to do now
+                <span className="hidden md:inline">{t("journeyApplicants.headerNobodyNow")}</span>
+              ) : (
+                <>
+                  <span className="hidden md:inline">
+                    {t("journeyApplicants.headerProgress", {
+                      done: String(perPersonHeader.done),
+                      counted: String(perPersonHeader.counted),
+                    })}
+                  </span>
+                  <span className="md:hidden">
+                    {perPersonHeader.done}/{perPersonHeader.counted}
+                  </span>
+                </>
+              )}
+            </span>
+          )}
+          {view === "step" && !activeToolKey && !journeyOverlayName && !perPersonHeader && (
             <button
               onClick={handleToggleComplete}
               className={`complete-btn ${isStepDone ? "complete-btn--done" : "complete-btn--idle"}`}
@@ -439,6 +494,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
             state={state}
             actions={actions}
             journeyTier={state.subscriptionTier}
+            selectedApplicantId={selectedApplicantId}
           />
         ) : (
           <>
@@ -669,6 +725,9 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           line-height: 1;
         }
 
+        .complete-btn--static {
+          cursor: default;
+        }
         .complete-btn--idle {
           background: #fff;
           border-color: #d0e4f7;

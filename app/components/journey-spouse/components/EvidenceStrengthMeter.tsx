@@ -130,16 +130,13 @@ export function EvidenceStrengthMeter({
   if (allDone) {
     return (
       <div className="max-w-3xl w-full mx-auto px-0 sm:px-2 md:px-4 pb-4 sm:pb-6 md:pb-8">
-        <div
-          className="rounded-2xl border-[1.5px] p-4 sm:p-5 flex items-start gap-3"
-          style={{ background: "#ecfdf5", borderColor: "#a7f3d0" }}
-        >
-          <CheckCircle2 size={20} color="#065f46" className="shrink-0 mt-0.5" />
+        <div className="rounded-2xl border-[1.5px] border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-5 flex items-start gap-3">
+          <CheckCircle2 size={20} className="shrink-0 mt-0.5 text-emerald-700 dark:text-emerald-300" />
           <div className="min-w-0">
-            <h3 className="text-[15px] font-bold text-[#065f46] leading-snug">
+            <h3 className="text-[15px] font-bold text-emerald-800 dark:text-emerald-200 leading-snug">
               All {totalDocs} documents marked done
             </h3>
-            <p className="text-[12px] text-[#065f46] mt-1 leading-relaxed">
+            <p className="text-[12px] text-emerald-800/90 dark:text-emerald-200/90 mt-1 leading-relaxed">
               Every document in this step's checklist is complete. You can proceed to the filing
               steps with confidence.
             </p>
@@ -155,26 +152,23 @@ export function EvidenceStrengthMeter({
       role="region"
       aria-label="Pending documents"
     >
-      <div
-        className="rounded-2xl border-[1.5px] p-4 sm:p-6"
-        style={{ background: "#fafaf9", borderColor: "#e7e5e4" }}
-      >
+      <div className="rounded-2xl border-[1.5px] border-border bg-muted/40 p-4 sm:p-6">
         {/* Header */}
         <div className="flex items-start gap-3 mb-3">
           <div
-            className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
-            style={{
-              background: allRequiredDone ? "#ecfdf5" : "#fffbeb",
-              border: `1px solid ${allRequiredDone ? "#a7f3d0" : "#fde68a"}`,
-            }}
+            className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 border ${
+              allRequiredDone
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+            }`}
           >
-            <AlertCircle size={18} color={allRequiredDone ? "#065f46" : "#92400e"} />
+            <AlertCircle size={18} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-[15px] sm:text-[16px] font-bold text-[#1c1917] leading-snug">
+            <h3 className="text-[15px] sm:text-[16px] font-bold text-foreground leading-snug">
               Documents still pending
             </h3>
-            <p className="text-[12px] sm:text-[13px] text-[#57534e] mt-0.5 leading-relaxed">
+            <p className="text-[12px] sm:text-[13px] text-muted-foreground mt-0.5 leading-relaxed">
               {totalRequired > 0 ? (
                 <>
                   {requiredDone} of {totalRequired} required documents done
@@ -193,11 +187,11 @@ export function EvidenceStrengthMeter({
           </div>
           {totalRequired > 0 && (
             <div
-              className="text-[12px] font-bold whitespace-nowrap px-2 py-0.5 rounded shrink-0"
-              style={{
-                background: allRequiredDone ? "#dcfce7" : "#fef3c7",
-                color: allRequiredDone ? "#065f46" : "#92400e",
-              }}
+              className={`text-[12px] font-bold whitespace-nowrap px-2 py-0.5 rounded shrink-0 ${
+                allRequiredDone
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+              }`}
             >
               {requiredDone} / {totalRequired}
             </div>
@@ -206,15 +200,13 @@ export function EvidenceStrengthMeter({
 
         {/* Required progress bar */}
         {totalRequired > 0 && (
-          <div
-            className="w-full h-[6px] rounded-full overflow-hidden mb-4"
-            style={{ background: "#f1f5f9" }}
-          >
+          <div className="w-full h-[6px] rounded-full overflow-hidden mb-4 bg-muted">
             <div
-              className="h-full rounded-full transition-all duration-500"
+              className={`h-full rounded-full transition-all duration-500 ${
+                allRequiredDone ? "bg-emerald-600 dark:bg-emerald-500" : "bg-amber-500"
+              }`}
               style={{
                 width: `${(requiredDone / totalRequired) * 100}%`,
-                background: allRequiredDone ? "#16a34a" : "#f59e0b",
               }}
             />
           </div>
@@ -225,30 +217,29 @@ export function EvidenceStrengthMeter({
           {pendingGroups.map((g) => (
             <div
               key={g.label}
-              className="rounded-[10px] border bg-white p-3"
-              style={{ borderColor: "#e7e5e4" }}
+              className="rounded-[10px] border border-border bg-card p-3"
             >
-              <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#1c1917] leading-tight mb-2">
+              <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-foreground leading-tight mb-2">
                 {g.label}
-                <span className="ml-2 text-[11px] font-bold text-[#dc2626]">
+                <span className="ml-2 text-[11px] font-bold text-destructive">
                   ({g.pending.length} pending)
                 </span>
               </h4>
               <ul className="flex flex-col gap-1.5">
                 {g.pending.map((doc) => (
                   <li key={doc.id} className="flex items-start gap-2 text-[12.5px]">
-                    <Circle size={13} color="#a8a29e" className="shrink-0 mt-1" />
+                    <Circle size={13} className="shrink-0 mt-1 text-muted-foreground" />
                     <div className="min-w-0">
-                      <span className="text-[#1c1917] font-medium">
+                      <span className="text-foreground font-medium">
                         {doc.name}
                         {doc.required && (
-                          <span className="ml-1 text-[11px] font-bold text-[#dc2626]">
+                          <span className="ml-1 text-[11px] font-bold text-destructive">
                             *required
                           </span>
                         )}
                       </span>
                       {doc.subtitle && (
-                        <span className="block text-[11.5px] text-[#78716c] mt-0.5 leading-snug">
+                        <span className="block text-[11.5px] text-muted-foreground mt-0.5 leading-snug">
                           {doc.subtitle}
                         </span>
                       )}
@@ -260,7 +251,7 @@ export function EvidenceStrengthMeter({
           ))}
         </div>
 
-        <p className="text-[10.5px] text-[#78716c] leading-relaxed italic">
+        <p className="text-[10.5px] text-muted-foreground leading-relaxed italic">
           Shows only documents still pending. Marked complete when you upload via the document
           vault, mark as reviewed, or attach a file. Advisory only, not legal advice.
         </p>

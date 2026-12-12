@@ -26,6 +26,8 @@ interface HeaderProps {
   hideBack?: boolean;
   /** Hide the candidate switcher pill when true */
   hideCandidateSwitcher?: boolean;
+  /** Active per-applicant label shown in the header (e.g. F-4 DS-260) */
+  applicantLabel?: string | null;
 }
 
 export function Header({
@@ -36,65 +38,78 @@ export function Header({
   isAutoSaving,
   lastSavedAt,
   isStandalone = false,
+  applicantLabel = null,
 }: HeaderProps) {
   return (
     <div
-      className="sticky top-0 backdrop-blur-xl border-b z-40 bg-white/90 w-full"
+      className="sticky top-0 backdrop-blur-xl border-b z-40 bg-surface-raised/90 w-full"
       style={{ borderColor: "rgba(13, 115, 119, 0.12)" }}
     >
-      <div className="w-full px-4 sm:px-6 md:px-8 py-3">
-        <div className="flex items-center justify-between gap-3 w-full">
-
+      <div className="w-full px-4 py-3 sm:px-6 md:px-8">
+        <div className="flex w-full items-center justify-between gap-3">
           {/* Left: Form Info — aligned to the extreme left */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex min-w-0 items-center gap-3">
             {/* Hamburger (mobile only) */}
             {showMenu && (
               <button
                 onClick={onOpenMenu}
-                className="lg:hidden p-2 rounded-lg hover:bg-[#e8f6f6] text-[#0d7377] transition shrink-0"
+                className="lg:hidden p-2 rounded-lg hover:bg-rahvana-primary-pale text-brand-text transition shrink-0"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="h-5 w-5" />
               </button>
             )}
 
             {/* Teal icon badge */}
             <div
               className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl shrink-0"
-              style={{ background: "linear-gradient(135deg, #0d7377 0%, #14a0a6 100%)" }}
+              style={{ background: "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)" }}
             >
-              <BookOpen className="w-4 h-4 text-white" />
+              <BookOpen className="h-4 w-4 text-white" />
             </div>
 
             {/* Form title + subtitle */}
             <div className="min-w-0 text-left">
-              <h1 className="text-sm sm:text-base font-bold text-gray-900 truncate">
+              <h1 className="text-sm sm:text-base font-bold text-strong truncate">
                 {formTitle || "Form"}
               </h1>
               {formSubtitle && (
-                <p className="text-[11px] sm:text-xs text-gray-500 truncate hidden sm:block">
+                <p className="text-[11px] sm:text-xs text-subtle truncate hidden sm:block">
                   {formSubtitle}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Right: Save status — only shown in standalone mode */}
-          {isStandalone && (isAutoSaving || lastSavedAt) && (
-            <div className="flex items-center shrink-0">
-              {isAutoSaving ? (
-                <div className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm">
-                  <Loader size="sm" />
-                  <span>Saving...</span>
-                </div>
-              ) : lastSavedAt ? (
-                <div className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold shadow-sm">
-                  <Check className="w-4 h-4 text-emerald-700" />
-                  <span>Saved</span>
-                  <span className="text-xs font-normal text-emerald-700 opacity-80">
-                    {formatRelativeTime(lastSavedAt)}
+          {/* Right: Active applicant badge + standalone save status */}
+          {(applicantLabel || (isStandalone && (isAutoSaving || lastSavedAt))) && (
+            <div className="flex min-w-0 shrink-0 items-center gap-2">
+              {applicantLabel && (
+                <div className="inline-flex max-w-[260px] items-center gap-2 rounded-lg border border-info/30 bg-info-soft px-3 py-1.5 text-xs text-info sm:max-w-none">
+                  <span className="truncate">
+                    Filling for:{" "}
+                    <strong className="font-semibold text-strong">{applicantLabel}</strong>
                   </span>
                 </div>
-              ) : null}
+              )}
+
+              {isStandalone && (isAutoSaving || lastSavedAt) && (
+                <>
+                  {isAutoSaving ? (
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-raised px-3 py-1.5 text-sm font-medium text-default shadow-sm">
+                      <Loader size="sm" />
+                      <span>Saving...</span>
+                    </div>
+                  ) : lastSavedAt ? (
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-success/30 bg-success-soft px-3 py-1.5 text-sm font-semibold text-success shadow-sm">
+                      <Check className="h-4 w-4 text-success" />
+                      <span>Saved</span>
+                      <span className="text-xs font-normal text-success opacity-80">
+                        {formatRelativeTime(lastSavedAt)}
+                      </span>
+                    </div>
+                  ) : null}
+                </>
+              )}
             </div>
           )}
         </div>

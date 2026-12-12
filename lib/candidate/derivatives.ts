@@ -10,6 +10,7 @@ export interface DerivativeInput {
   formsFilledBy?: string;
   status?: JourneyApplicantStatus;
   isMarried?: boolean;
+  hasArrestRecord?: boolean;
   maritalStatus?: string;
   notes?: string;
 }
@@ -19,6 +20,7 @@ export interface DerivativeCaseFlags {
   has_derivative_children: boolean;
   derivative_count: number;
   has_applicant_age_16_plus: boolean;
+  has_applicant_needing_pcc: boolean;
 }
 
 export interface DerivativeValidationResult {
@@ -47,15 +49,30 @@ function computeAgeYears(dateOfBirth?: string, now: Date = new Date()): number |
   return age;
 }
 
+function generateDerivativeUuid(): string {
+  const webCrypto = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+  if (webCrypto && typeof webCrypto.randomUUID === "function") {
+    return webCrypto.randomUUID();
+  }
+  if (webCrypto && typeof webCrypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(16);
+    webCrypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+  if (typeof randomUUID === "function") {
+    return randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 function makeDerivativeId(existingId?: string): string {
   if (existingId && /^drv-[a-zA-Z0-9_-]{4,64}$/.test(existingId.trim())) {
     return existingId.trim();
   }
-  const uuid =
-    typeof randomUUID === "function"
-      ? randomUUID()
-      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-  return `drv-${uuid}`;
+  return `drv-${generateDerivativeUuid()}`;
 }
 
 /**
@@ -107,7 +124,7 @@ export function validateAndNormalizeDerivatives(
 
       if (relation === "Child" && (item.isMarried === true || maritalStatus === "married")) {
         errors.push(
-          `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative if married. Marriage permanently disqualifies a derivative child; mark them as removed.`
+          `${fullName || `Child #${i + 1}`} cannot remain an active F-4 derivative while married; mark them as removed. If the marriage legally ends before the visa is issued, they may qualify again (get legal advice).`
         );
       }
 
@@ -115,7 +132,7 @@ export function validateAndNormalizeDerivatives(
         const age = computeAgeYears(dateOfBirth, now);
         if (age !== null && age >= 21) {
           warnings.push(
-            `${fullName || `Child #${i + 1}`} is currently ${age} years old. Check CSPA eligibility before assuming they remain covered.`
+            `${fullName || `Child #${i + 1}`} is currently ${age} years old. They may still qualify if their CSPA age is under 21: use the Child Age Watch (CSPA) step to check before relying on it.`
           );
         }
       }
@@ -128,6 +145,7 @@ export function validateAndNormalizeDerivatives(
       fullName: fullName || (relation === "Spouse" ? "Spouse" : "Child"),
       ...(dateOfBirth ? { dateOfBirth } : {}),
       ...(item.isMarried !== undefined ? { isMarried: item.isMarried } : maritalStatus === "married" ? { isMarried: true } : {}),
+      ...(item.hasArrestRecord === true ? { hasArrestRecord: true } : {}),
       ...(formsFilledBy ? { formsFilledBy } : {}),
       status,
       ...(notes ? { statusReason: notes } : {}),
@@ -161,11 +179,14 @@ export function deriveDerivativeCaseFlags(
     const age = computeAgeYears(d.dateOfBirth, now);
     return age !== null && age >= 16;
   });
+  const has_applicant_age_16_plus = principalIs16Plus || anyDerivative16Plus;
   return {
     has_derivative_spouse: nonRemoved.some((d) => d.relation === "Spouse"),
     has_derivative_children: nonRemoved.some((d) => d.relation === "Child"),
     derivative_count: nonRemoved.length,
-    has_applicant_age_16_plus: principalIs16Plus || anyDerivative16Plus,
+    has_applicant_age_16_plus,
+    has_applicant_needing_pcc:
+      has_applicant_age_16_plus || nonRemoved.some((d) => d.hasArrestRecord === true),
   };
 }
 

@@ -22,6 +22,7 @@ export interface PccRequestRow {
   received_at?: string;
   source?: string;
   journey_slug?: string;
+  applicant_id?: string; // F-4: identifies which applicant submitted this request
 }
 
 /** Collapsible admin message block (same pattern as the services page). */
@@ -57,6 +58,12 @@ export function PccRequestCard({ req }: { req: PccRequestRow }) {
             {req.request_id}
           </span>
           <h4 className="mt-1 font-semibold text-strong">{req.full_name}</h4>
+          {/* F-4: Show applicant ID if present */}
+          {req.applicant_id && (
+            <p className="mt-1 text-xs text-subtle">
+              <span className="font-medium">Applicant ID:</span> {req.applicant_id}
+            </p>
+          )}
         </div>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${

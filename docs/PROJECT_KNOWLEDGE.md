@@ -111,7 +111,7 @@ errors do **not** fail the build (run `npx tsc --noEmit` manually to check types
 | `app/`          | Next.js App Router. Route groups `(auth)`, `(main)`, `(tools)` (with nested `(tools)/(visa)` and `(tools)/(courier-registration)`), plus `admin/` and `book-consultation/`; `app/api/*` route handlers (~165 `route.ts` across ~45 groups); `app/components/*` (feature components, incl. `journey-engine/`, `journey-spouse/`, `case-health/`, `candidate/`, `payment/`, `followup/`, `visa-checker/`, `chat/`, `seo/`, `Contact/`; `journey-v3/` is a leftover holding only `RegisterReceiptStep.tsx`); `app/context/*` (global providers); `app/constants/`, `app/routes/ProtectedRoute.tsx`; `app/translations/*` (i18n JSON). |
 | `components/`   | Shared/reusable UI: `ui/` (shadcn primitives), `magicui/`, `pricing/`, `resources/`, `tools/`, `chat/`, `blog/`, `policy/`, `seo/`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `lib/`          | **The business-logic core.** Engines and services: journey, entitlements, autoFill, case-strength, ir1-engine, document-vault, document-ocr, notifications/reminders, ceac-tracking, security, guides, plan, usage, supabase clients, stripe, payments, email, interview-prep, questionnaire, visa-checker, profile, api (route guards), easypost, blog, policies, etc. (see 14).                                                                                                                                                                                                                                                  |
-| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
+| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk; `f-4` is in progress: routed at `/visa-category/f4-journey` behind `F4_ENABLED`, all three chapters are F-4 content with per-applicant steps (Chapter 2 fact-checked Dec 2026, Chapter 3 not yet reviewed), plan in `docs/f4-implementation-tasks.md`). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
 | `types/`        | Shared TypeScript types (`profile.ts` = MasterProfile, `journey-support.ts`, `roadmap.ts`, `notifications.ts`, etc.).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `backend/`      | Python FastAPI service: `app/api/v1/*` endpoints, `app/services/*`, `app/core/form_configs/*` (USCIS form field maps), `data/` (visa bulletin + `iv_data.json`), `modnet/` (git submodule, background-removal model).                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `supabase/`     | `migrations/*` SQL (~97 files) — the database schema, RLS policies, triggers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -142,7 +142,11 @@ top-level `{ journey_type, journey_name, chapters[], documents }`. Each chapter 
 (petitioner/beneficiary/both), `where`, `dependencies`, `visible_when`, `actions`,
 `quest_data`, `risk_signals`, `relevant_tools`, `display_order`, `is_required`, etc.
 Filing-method branching is expressed via `visible_when.filingMethod` (plus a legacy
-`branch`), not a top-level `filingType` step field.
+`branch`), not a top-level `filingType` step field. Inside a quest (`step_type: "quest"`), a screen can
+carry `show_if` (`{ "<screenId>": [values] }`): `QuestRenderer` skips it unless every listed
+answer matches, and prunes answers left on hidden screens before scoring / saving
+(`lib/journey/questScreens.ts`). Quest `risk_signals` in the JSON are documentation only; live
+risk rules come from the category's case-strength profile.
 
 > `data/roadmap.ts` is a **legacy** old-schema artifact (top-level `stages` with
 > `id`/`name`, no `visible_when`) read only by the home/marketing components
@@ -182,17 +186,12 @@ Filing-method branching is expressed via `visible_when.filingMethod` (plus a leg
 **Dashboard routing (which visa renders which UI).** Single entry component
 `app/(tools)/(visa)/visa-category/[visa-journey]/page.tsx`. It does NOT load JSON
 dynamically: it statically imports the journeys it serves through **`JOURNEY_DATA_MAP`**
-(today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to
-data keys (`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`,
-`f4-journey`->`f-4`, `f1`->`f-1`, `germany-student`->`germany-student-journey`). If
-`isJourneySlug(slug)` matches a marketing slug (`ir-1`, `ir-5`, `ir-2`, `cr-2`, `f-4` in
-`visa-category/data/journeys.ts`) it renders `JourneyDetailPage` first. **Adding a category =
-a JSON file + a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see
-below) + a `getJourneyHrefByType` route (`lib/constants/routes.ts`; the vault, My Journeys and
-the explorer's Start Journey button all link through it); the two slug maps must stay in
-sync.** A Live explorer card is buyable on `/pricing` only once its id is in that page's
-`AVAILABLE_VISA_IDS` (F-4 is live but not sold yet: checkout's `journeyTypeForVisaCategory`
-has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
+(today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to data keys
+(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`, `f4-journey`->`f-4`, `f1`->`f-1`,
+`germany-student`->`germany-student-journey`). If `isJourneySlug(slug)` matches a
+marketing slug it renders `JourneyDetailPage` first. **Adding a category = a JSON file +
+a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see below);
+the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the
@@ -203,7 +202,8 @@ has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
 - Old `stages`-schema journeys (student visas f-1, germany, ...) -> inline **legacy
   `Wizard`** fallback in the same page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`).
 - IR-5 is production-gated by `IR5_ENABLED` (`lib/feature-flags.ts`); on prod, `ir-5`
-  redirects to `ir1-journey`.
+  redirects to `ir1-journey`. F-4 is gated the same way by `F4_ENABLED`
+  (`NEXT_PUBLIC_ENABLE_F4`); with the flag off `getJourneyHrefByType` returns `""` for F-4.
 
 **Other journey files**
 
@@ -231,6 +231,12 @@ has no F-4 plan type). Pages are wrapped by `[visa-journey]/layout.tsx` ->
   inheritance, not tier-gated. _Standalone mode:_ draft key `"standalone"`, no candidate data,
   gated by `plan.canUse("smart_form_filler")`; `api/visa-forms/[formCode]/progress` never falls
   back to the legacy `global` draft for standalone.
+  Journey I-130: the relationship is set from the category and its card is skipped, except F-4,
+  which keeps the card visible because item 1.a ("related through adoption?") is pre-selected
+  from the eligibility quest (`lib/forms/i130JourneyPrefill.ts`, passed by
+  `EmbeddedToolContainer` as `journeyPrefill`; fills empty fields only, the user can change it).
+  Known gap: IR-5 / IR-2 still skip the card, so its "born in wedlock / stepchild / adopted"
+  follow-up is never asked in a journey.
 
 **Journey toolbox (app groups).** `types/app-groups.ts` + `lib/constants/journey-app-groups.ts`
 define `JOURNEY_APP_GROUPS`: **Tools** (221g planner, interview prep, sponsorship calculator,
@@ -442,6 +448,13 @@ autoCompleteStepKey)` passes `autoCompleteStepKey` to `EmbeddedToolContainer`, s
   `PCC_LOCK_MONTHS = 4` after receipt (`pccRenewalDate`), a deliberate 2-month margin inside the
   real `PCC_VALIDITY_MONTHS = 6` (`pccExpiryDate`); Consultation (`isConsultationRequestLocked`)
   compares the full slot timestamp and never locks on cancelled/rejected sessions.
+  **F-4: Medical and PCC lock per applicant**, not per journey. The client sends the picked
+  person (`principal` / `drv-<uuid>`, toolbox launches = `principal`) as `applicantId`;
+  `book-appointment` and `police-verification/apply` check it against the candidate's roster
+  (`lib/journey/f4ServiceApplicant.ts`; the journey row's type is `f4` / `f4_candidateN`, so
+  use `isF4JourneyType`, never `=== "F4"`) and store it in `applicant_id`; `services-status`
+  filters by it (an F-4 row with no `applicant_id` counts as the principal's), and
+  `medicalBooking` / `pccFiling` are applicant-scoped case_data keys.
 - **Origin tagging:** journey launches write `source: "journey"` + `journey_slug` + `candidate_id`
   on the row (`app/api/consultation/route.ts` forwards them for consultations), which is how
   `services-status` separates journey requests from standalone / My Resources ones.
@@ -510,6 +523,13 @@ The **client-side single source of truth** for the active journey. `WizardState`
 `updateMetadata`, `updateAnswers`, `setStage`, `setCurrentStep`, `setRole`,
 `setFilingType`, `setScenario`, `uploadDocument`, `resetProgress`, `startJourney`.
 
+**Step order rule.** Before a step (or a person on a per-person step) is marked done,
+`toggleComplete` and `setApplicantStepStatus` call `findPendingPrerequisite`
+(`lib/journey/stepOrderRule.ts`) on the active steps from `getAllActiveSteps` (engine helper
+for chapters-schema, spouse helper for old `stages`), so `visible_when` is evaluated in one
+place. Steps complete STRICTLY in order: every earlier active step must be complete (optional
+steps included). The toast names the step to finish first.
+
 **F-4 per-applicant steps (sibling + derivatives).** A step with `applicant_scope:
 "per_applicant"` (in the JSON, copied to `steps.metadata`) is ONE parent row with a
 sub-task per matching person (`principal` + `drv-<uuid>` derivatives of the active
@@ -517,13 +537,34 @@ sibling candidate; `CandidateContext.activeApplicants`). `WizardState.applicantP
 (stepKey -> applicantId -> `{status: todo|done|joining_later, completedAt}`) is hydrated from
 `steps[].metadata.applicants`. Actions: `setApplicantStepStatus` (`PATCH
 /api/steps/{uuid}/applicant-progress`; the server merges one person atomically and completes
-the parent only when every counted person is done), `updateApplicantData` (`PATCH
+the parent only when every counted person is done, or when nobody is counted but someone is
+joining later, so a step can never get stuck; it refuses `joining_later` for `principal`
+with `PRINCIPAL_CANNOT_JOIN_LATER`, and `getApplicantStepState` reads an old saved
+`joining_later` on `principal` as `todo`; refusal codes are turned into plain messages by
+`applicantProgressErrorMessage` in `lib/journey/stepOrderRule.ts`), `updateApplicantData` (`PATCH
 /api/case_data/applicant`, person-specific tool values under case_data `applicants[id]`),
-`refreshProgress` (silent re-initialize after a roster change). `completedSteps` and all
-totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView),
-`RoadmapLayoutEngine.selectedApplicantId`, `useApplicantScopedWizard` (tools in a
-per-applicant step read/write the selected person), `FamilyRosterTool` (roster editor via
-`POST /api/candidate/derivatives`). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+`refreshProgress` (silent re-initialize after a roster change). The server finds the sibling that owns
+the journey row with `findApplicantOwnerForJourneyKey` (`lib/candidate/candidateKeys.ts`; used by
+`initialize`, `steps/[id]`, `applicant-progress`, `case_data/applicant`): the exact key owner, else,
+for a base `f4` key, the pool's only F-4 candidate (a roster saved before category slots can hold it
+as `candidate-2` with no `categorySlot`, which reads as slot 2). Never use it for tiers or access. `completedSteps` and all
+totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView; person strip
+with a To do / Done / Joining later status under each avatar),
+`RoadmapLayoutEngine.selectedApplicantId` (StepView keeps it on a person the step is for and
+resets it to the next person still to do on every step change; the header shows
+"N of M people done" instead of a Complete button on per-person steps),
+`ApplicantStepActions` (the ONE "Mark {name} done" control: then moves to the next person,
+"Go to {next}" / "All N done" + Undo; used by the DS-260, civil documents, wait-docs and CSPA
+cards and by the generic StepView panel for every other per-person step). Joining later is
+set ONLY in `FamilyUpdatesTool` (Add & Update Family Members, `step_2_f4_family_updates`;
+every add / coming-now switch / remove-with-reason saves straight away through
+`POST /api/candidate/derivatives`), never per step. The footer Next appears only when the
+parent step is complete. `useApplicantScopedWizard` (tools in a
+per-applicant step read/write the selected person). A derivative can carry `hasArrestRecord`
+(set with the "Has ever been arrested" checkbox in `FamilyUpdatesTool`); an
+`applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
+the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),
@@ -652,7 +693,7 @@ Scores case strength grounded in USCIS policy + practitioner patterns, now **sca
 across visa categories via a profile/Strategy pattern** (no longer IR-1-only).
 
 - **Category registry:** `categories/index.ts` — `CASE_STRENGTH_PROFILES = [IR1_PROFILE,
-IR5_PROFILE, IR2_PROFILE]`; `resolveCaseStrengthProfile(journeyType)` matches by BASE category
+IR5_PROFILE, IR2_PROFILE, F4_PROFILE]` (F-4 `detectF4EligibilityRisks` reads its own q1-q4 eligibility quest: quest "stop" answers -> critical, "review" -> warning); `resolveCaseStrengthProfile(journeyType)` matches by BASE category
   (`getBaseVisaCategory`, so `ir5_candidate-2` -> IR-5, `ir2_candidate-1` -> IR-2) and returns **`GENERIC_PROFILE`**
   (`categories/generic.ts`: no step checks, no risks, DOB-only consistency, passports-only
   evidence) for unknown/missing/unregistered categories - **never `IR1_PROFILE`**. `findCaseStrengthProfile` / `hasCaseStrengthProfile`
@@ -810,7 +851,8 @@ IR-5 candidate showed the tray for IR-1 users. The header bar also shows a small
 **active-candidate badge** (same 2+ gate) so the active beneficiary is visible without opening
 the tray; clicking it opens the tray.
 `AddCandidateModal` is **category-agnostic** (Phase 4): it offers every relation - Mother /
-Father / Stepparent / Adoptive Parent (IR-5), Child (IR-2), and **Spouse (IR-1)** - deriving
+Father / Stepparent / Adoptive Parent (IR-5), Child (IR-2), **Spouse (IR-1)**, and Sibling (F-4, only while
+`F4_ENABLED`) - deriving
 the visa category via `getVisaCategoryForRelation`. The only cardinality rule is USCIS's "one
 spouse at a time": a second Spouse is blocked (Spouse hidden once one exists, and
 `CandidateContext.addCandidate` throws) but this never blocks displaying/switching the one
@@ -895,6 +937,15 @@ There are **two distinct reminder engines** (do not conflate):
 - `lib/notifications/UnifiedReminderEngine.ts` — schedules reminders on step completion
   (`scheduleForStep`) and metadata change (`scheduleForMetadata`), driven by
   `reminderRegistry.ts` (`REMINDER_REGISTRY`, `getRemindersForStep`, `getCeacGroups`, ...).
+  Triggers and suppressions are mostly metadata keys (`submissionDate`, `receiptNum`, `approvalDate`,
+  `nvcCaseNum`, ...) set by the StepViews' `milestoneMetaMap`, so a category whose step keys differ
+  must get the right map (engine StepView: IR-2 and F-4 share one). `suppressWhen` can be
+  `{ type: "any", conditions: [...] }`. The registry has no per-category filter, so a
+  category-only reminder must trigger on a key only that category writes (F-4: the
+  `f4PriorityDateWait` metadata, or completing `step_2_f4_pd_wait`, which starts the INA 203(g)
+  one-year warning). In the engine StepView, `interviewDate` is saved by the step_2_12 tool;
+  the milestone-map fallback is step_3_9 "Attend Visa Interview" (step_3_7 is "Review Document
+  Readiness" in IR-5 / IR-2 / F-4).
 - `lib/reminders/ReminderEngine.ts` — auto-generates in-app reminders (IR-1/CR-1/IR-5)
   derived from case-strength `computeDocumentStage`/`alert-gating` via
   `generateReminders(journeyId)`.
@@ -1030,8 +1081,12 @@ into `user_profiles.profile_details`** so tools share one profile.
   `attribute="class"`, default `light`, storage key `rahvana-theme`) wraps everything in
   `app/layout.tsx`. A route renders dark only when `DARK_MODE_ENABLED` (`lib/feature-flags.ts`,
   env `NEXT_PUBLIC_ENABLE_DARK_MODE`, off on production by default) AND it is listed in
-  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`); every other route is `forcedTheme`
-  light, and `/admin` never goes dark. Colours come from tokens in `app/globals.css` (`:root`
+  `DARK_READY_PREFIXES` (`lib/theme/darkReadyRoutes.ts`; an entry is a prefix, or an exact path
+  when it starts with `=`, e.g. `=/visa-forms`); every other route is `forcedTheme` light, and
+  `/admin` never goes dark. **Light islands:** an element with `.theme-light` re-applies the light
+  tokens to its subtree and turns off `dark:` variants inside it (the custom `dark` variant
+  excludes `.theme-light`); the PDF editor overlay and its portalled dialogs / menus use it, so
+  paper-like UI stays light on a dark route. Colours come from tokens in `app/globals.css` (`:root`
   light, `.dark` dark) exposed as classes `bg-surface` / `-raised` / `-sunken`, `text-strong` /
   `-default` / `-subtle` / `-faint`, `border-line`, `text-brand-text`, `bg-brand-soft`,
   `bg-success-soft text-success` (also warning / danger / info), `bg-overlay`; the shadcn
@@ -1413,9 +1468,17 @@ wallet_topup`), never `journey_plan`, which `reconcileUserPlan` reads for tier s
   threshold logic for the Sponsorship (Affidavit of Support) Calculator. State-aware across
   the **three** I-864P jurisdictions (`contiguous` = 48 states + DC + territories, `AK`, `HI`;
   only Alaska/Hawaii differ). `resolveJurisdiction(state)` maps a state code/name (fallback
-  `contiguous`); `getSponsorshipThreshold(size, level, jurisdiction)`. The three duplicated
-  `SponsorshipCalculatorTool.tsx` copies (`components/tools/`, `journey-engine/components/`,
-  `journey-spouse/components/`) import from here. Sponsor state comes from
+  `contiguous`); `getSponsorshipThreshold(size, level, jurisdiction)`. There is ONE calculator,
+  `components/tools/SponsorshipCalculatorTool.tsx`; the `journey-engine/components/` and
+  `journey-spouse/components/` files of the same name are re-exports.
+- `lib/tools/sponsorship/affidavitOfSupport.ts` - the **I-864 eligibility rules** the calculator
+  uses (`getSponsorshipResult`, `calculateSponsorshipHouseholdSize`, re-exported by the component),
+  per the I-864 / I-864EZ instructions (edition 08/24/26): household size counts every intending
+  immigrant (principal + spouse + children on the affidavit); I-864A household members combine with
+  the petitioner but a **joint sponsor never does** (each of at most two is tested alone against
+  their own household + the immigrants); assets 3x only for a U.S. citizen sponsoring a spouse or a
+  child 18+, else 5x (parents included); I-864EZ only when one person immigrates on the petition.
+  Tests: `__tests__/tools/sponsorship-affidavit-rules.test.ts`. Sponsor state comes from
   `profile.sponsor.address.state`: the journey `StepView`s pass it in (`lockState` = shown
   read-only), while the standalone `/affidavit-support-calculator` page requires a selector.
 - `lib/tools/cspa/ageOut.ts` - **CSPA age-out checker** rules for a child of a U.S. citizen
@@ -1587,7 +1650,7 @@ Permissions-Policy, XSS) are applied globally via `next.config.mjs` `headers()`.
   secret, `RESEND_*`, `GEMINI_API_KEY`, `EASYPOST_*`, `USCIS_*` (Torch API), GA4 creds,
   `GOOGLE_SERVICE_ACCOUNT_JSON` (Sheets), `UPSTASH_REDIS_*` (optional), `ADMIN_EMAILS`,
   `SECURITY_ALERT_EMAIL`, `PORTAL_WALLET_SECRET` / profile encryption key,
-  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_IR5` /
+  `NEXT_PUBLIC_API_URL` (Python backend), `NEXT_PUBLIC_ENABLE_F4_SALES` (F-4 plans on sale), `NEXT_PUBLIC_ENABLE_IR5` /
   `NEXT_PUBLIC_ENVIRONMENT` (IR-5 flag), `CRON_SECRET`, `NEXT_PUBLIC_APP_URL`,
   `NEXT_PUBLIC_SITE_URL`, `EMAIL_FROM`, `OCR_SPACE_API_KEY`, `NEXT_PUBLIC_PROPERTY_ID` (GA4),
   `PYTHON_API_URL`, `COMPRESSION_API_URL`, `PDF_FILL_INTERNAL_TOKEN` (shared secret, set on the

@@ -1382,7 +1382,7 @@ export default function InterviewPreparation({
       return (
         <div className="flex flex-col items-center justify-center py-12 space-y-4">
           <Loader size="md" />
-          <p className="text-slate-600">Redirecting to my sessions...</p>
+          <p className="text-default">Redirecting to my sessions...</p>
         </div>
       );
     }
@@ -1391,7 +1391,7 @@ export default function InterviewPreparation({
       return (
         <div className="flex flex-col items-center justify-center py-12 space-y-4">
           <Loader size="md" />
-          <p className="text-slate-600">{loadingMessage || "Loading..."}</p>
+          <p className="text-default">{loadingMessage || "Loading..."}</p>
         </div>
       );
     }
@@ -1400,7 +1400,7 @@ export default function InterviewPreparation({
       return (
         <div className="flex flex-col items-center justify-center py-12 space-y-4">
           <Loader size="md" />
-          <p className="text-slate-600">{loadingMessage || "Loading visa categories..."}</p>
+          <p className="text-default">{loadingMessage || "Loading visa categories..."}</p>
         </div>
       );
     }
@@ -1477,7 +1477,7 @@ export default function InterviewPreparation({
       if (!sessionId) {
         return (
           <div className="text-center py-8">
-            <p className="text-slate-600">Loading results...</p>
+            <p className="text-default">Loading results...</p>
           </div>
         );
       }
@@ -1513,16 +1513,16 @@ export default function InterviewPreparation({
     return <div>Unknown step</div>;
   };
 
-  const getSectionColor = (sectionId: string): { color: string; lightColor: string } => {
-    const colorMap: Record<string, { color: string; lightColor: string }> = {
-      marriage_and_basic_info: { color: "#db8090", lightColor: "#fce8ec" },
-      relationship_origin: { color: "#db8090", lightColor: "#fce8ec" },
-      relationship_strength: { color: "#9c6f38", lightColor: "#f3ede7" },
-      family_and_social: { color: "#89a4a0", lightColor: "#e8f0ed" },
-      petitioner_and_plans: { color: "#0d7377", lightColor: "#e8f6f6" },
-      background_check: { color: "#db8090", lightColor: "#fce8ec" },
+  const getSectionColor = (sectionId: string): { color: string; lightColor: string; ink: string } => {
+    const colorMap: Record<string, { color: string; lightColor: string; ink: string }> = {
+      marriage_and_basic_info: { color: "#db8090", lightColor: "color-mix(in srgb, #db8090 15%, transparent)", ink: "#db8090" },
+      relationship_origin: { color: "#db8090", lightColor: "color-mix(in srgb, #db8090 15%, transparent)", ink: "#db8090" },
+      relationship_strength: { color: "#9c6f38", lightColor: "color-mix(in srgb, #9c6f38 12%, transparent)", ink: "#9c6f38" },
+      family_and_social: { color: "#89a4a0", lightColor: "color-mix(in srgb, #89a4a0 15%, transparent)", ink: "#89a4a0" },
+      petitioner_and_plans: { color: "#0d7377", lightColor: "var(--rahvana-primary-pale)", ink: "var(--brand-text)" },
+      background_check: { color: "#db8090", lightColor: "color-mix(in srgb, #db8090 15%, transparent)", ink: "#db8090" },
     };
-    return colorMap[sectionId] || { color: "#0d7377", lightColor: "#e8f6f6" };
+    return colorMap[sectionId] || { color: "#0d7377", lightColor: "var(--rahvana-primary-pale)", ink: "var(--brand-text)" };
   };
 
   const renderProgressSections = () => {
@@ -1539,13 +1539,13 @@ export default function InterviewPreparation({
     return (
       <div className="mb-8">
         <div className="flex justify-between items-center mb-3">
-          <span className="text-sm font-medium text-slate-700">
+          <span className="text-sm font-medium text-default">
             Step {step} of {totalSteps}
           </span>
-          <span className="text-sm font-medium text-slate-700">{progressPercentage}% Complete</span>
+          <span className="text-sm font-medium text-default">{progressPercentage}% Complete</span>
         </div>
 
-        <div className="w-full bg-slate-200 rounded-full h-3">
+        <div className="w-full bg-line rounded-full h-3">
           <div
             className="h-3 rounded-full transition-all duration-500 ease-in-out"
             style={{
@@ -1563,7 +1563,7 @@ export default function InterviewPreparation({
           {sections.map((section, index) => {
             const isActive = index === currentSectionIndex;
             const isCompleted = index < currentSectionIndex;
-            const { color, lightColor } = getSectionColor(section.id);
+            const { color, lightColor, ink } = getSectionColor(section.id);
             const isHovered = hoveredProgressIndex === index;
             const isOther = hoveredProgressIndex !== null && !isHovered;
 
@@ -1590,13 +1590,13 @@ export default function InterviewPreparation({
                     ? color
                     : isCompleted
                       ? lightColor
-                      : "#f8fafc",
+                      : "var(--surface)",
                   borderColor: isActive
                     ? color
                     : isCompleted
                       ? lightColor
-                      : "#e2e8f0",
-                  color: isActive ? "white" : isCompleted ? color : "#64748b",
+                      : "var(--line)",
+                  color: isActive ? "white" : isCompleted ? ink : "var(--text-subtle)",
                   opacity: isOther ? 0.75 : 1,
                   transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
                   boxShadow: isHovered
@@ -1651,16 +1651,16 @@ export default function InterviewPreparation({
                   flexBasis: 0,
                   minWidth: "60px",
                   backgroundColor: isReviewActive
-                    ? "#0d7377"
+                    ? "var(--rahvana-primary)"
                     : isReviewCompleted
-                      ? "#e8f6f6"
-                      : "#f8fafc",
+                      ? "var(--rahvana-primary-pale)"
+                      : "var(--surface)",
                   borderColor: isReviewActive
-                    ? "#0d7377"
+                    ? "var(--rahvana-primary)"
                     : isReviewCompleted
-                      ? "#e8f6f6"
-                      : "#e2e8f0",
-                  color: isReviewActive ? "white" : isReviewCompleted ? "#0d7377" : "#64748b",
+                      ? "var(--rahvana-primary-pale)"
+                      : "var(--line)",
+                  color: isReviewActive ? "white" : isReviewCompleted ? "var(--brand-text)" : "var(--text-subtle)",
                   opacity: isOther ? 0.75 : 1,
                   transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
                   boxShadow: isHovered
@@ -1708,9 +1708,9 @@ export default function InterviewPreparation({
                   flexShrink: 1,
                   flexBasis: 0,
                   minWidth: "60px",
-                  backgroundColor: isResultsActive ? "#0d7377" : "#f8fafc",
-                  borderColor: isResultsActive ? "#0d7377" : "#e2e8f0",
-                  color: isResultsActive ? "white" : "#64748b",
+                  backgroundColor: isResultsActive ? "var(--rahvana-primary)" : "var(--surface)",
+                  borderColor: isResultsActive ? "var(--rahvana-primary)" : "var(--line)",
+                  color: isResultsActive ? "white" : "var(--text-subtle)",
                   opacity: isOther ? 0.75 : 1,
                   transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
                   boxShadow: isHovered
@@ -1742,7 +1742,7 @@ export default function InterviewPreparation({
             <SheetTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full flex justify-between items-center bg-slate-50 border-slate-200 shadow-sm text-slate-700"
+                className="w-full flex justify-between items-center bg-surface border-line shadow-sm text-default"
               >
                 <span>View All Steps</span>
                 <span
@@ -1761,7 +1761,7 @@ export default function InterviewPreparation({
                 {sections.map((section, index) => {
                   const isActive = index === currentSectionIndex;
                   const isCompleted = index < currentSectionIndex;
-                  const { color, lightColor } = getSectionColor(section.id);
+                  const { color, lightColor, ink } = getSectionColor(section.id);
 
                   return (
                     <div
@@ -1776,11 +1776,11 @@ export default function InterviewPreparation({
                               boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
                             }
                           : isCompleted
-                            ? { backgroundColor: lightColor, borderColor: lightColor, color }
+                            ? { backgroundColor: lightColor, borderColor: lightColor, color: ink }
                             : {
-                                backgroundColor: "#f1f5f9",
-                                borderColor: "#e2e8f0",
-                                color: "#64748b",
+                                backgroundColor: "var(--surface-sunken)",
+                                borderColor: "var(--line)",
+                                color: "var(--text-subtle)",
                               }
                       }
                     >
@@ -1799,14 +1799,14 @@ export default function InterviewPreparation({
                   style={
                     step === sections.length + 1
                       ? {
-                          backgroundColor: "#0d7377",
-                          borderColor: "#0d7377",
+                          backgroundColor: "var(--rahvana-primary)",
+                          borderColor: "var(--rahvana-primary)",
                           color: "white",
                           boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
                         }
                       : step > sections.length + 1
-                        ? { backgroundColor: "#e8f6f6", borderColor: "#e8f6f6", color: "#0d7377" }
-                        : { backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", color: "#64748b" }
+                        ? { backgroundColor: "var(--rahvana-primary-pale)", borderColor: "var(--rahvana-primary-pale)", color: "var(--brand-text)" }
+                        : { backgroundColor: "var(--surface-sunken)", borderColor: "var(--line)", color: "var(--text-subtle)" }
                   }
                 >
                   <div className="font-semibold">Review</div>
@@ -1819,12 +1819,12 @@ export default function InterviewPreparation({
                   style={
                     step === sections.length + 2
                       ? {
-                          backgroundColor: "#0d7377",
-                          borderColor: "#0d7377",
+                          backgroundColor: "var(--rahvana-primary)",
+                          borderColor: "var(--rahvana-primary)",
                           color: "white",
                           boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
                         }
-                      : { backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", color: "#64748b" }
+                      : { backgroundColor: "var(--surface-sunken)", borderColor: "var(--line)", color: "var(--text-subtle)" }
                   }
                 >
                   <div className="font-semibold">Results</div>
@@ -2008,7 +2008,7 @@ export default function InterviewPreparation({
               {!initialCheckDone ? (
                 <div className="flex flex-col items-center justify-center space-y-4 py-12">
                   <Loader size="md" />
-                  <p className="text-slate-600">{loadingMessage || "Loading..."}</p>
+                  <p className="text-default">{loadingMessage || "Loading..."}</p>
                 </div>
               ) : (
                 renderStep()

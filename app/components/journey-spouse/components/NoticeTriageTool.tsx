@@ -32,39 +32,39 @@ const SEVERITY_STYLES: Record<
   { card: string; iconBg: string; iconColor: string; badge: string }
 > = {
   standard: {
-    card: "border-[#d0e4f7] bg-white hover:border-[#2f6fd4] hover:shadow-[0_6px_24px_rgba(47,111,212,0.12)]",
-    iconBg: "bg-[#e8f1fb] border-[#d0e4f7]",
-    iconColor: "text-[#2f6fd4]",
-    badge: "bg-[#e8f1fb] text-[#2d4a6e]",
+    card: "border-border bg-card hover:border-blue-500 hover:shadow-md",
+    iconBg: "bg-blue-500/10 border-blue-500/30",
+    iconColor: "text-blue-600 dark:text-blue-400",
+    badge: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
   },
   serious: {
-    card: "border-[#fca5a5] bg-[#fff8f8] hover:border-[#b91c1c] hover:shadow-[0_6px_24px_rgba(185,28,28,0.1)]",
-    iconBg: "bg-[#fee2e2] border-[#fca5a5]",
-    iconColor: "text-[#b91c1c]",
-    badge: "bg-[#fee2e2] text-[#7f1d1d]",
+    card: "border-destructive/30 bg-destructive/5 hover:border-destructive hover:shadow-md",
+    iconBg: "bg-destructive/15 border-destructive/30",
+    iconColor: "text-destructive",
+    badge: "bg-destructive/15 text-destructive",
   },
   success: {
-    card: "border-[#a8d9be] bg-[#f0faf5] hover:border-[#15744f] hover:shadow-[0_6px_24px_rgba(21,116,79,0.1)]",
-    iconBg: "bg-[#d1f0e2] border-[#a8d9be]",
-    iconColor: "text-[#15744f]",
-    badge: "bg-[#d1f0e2] text-[#0d5c3a]",
+    card: "border-emerald-500/30 bg-emerald-500/5 hover:border-emerald-600 hover:shadow-md",
+    iconBg: "bg-emerald-500/15 border-emerald-500/30",
+    iconColor: "text-emerald-700 dark:text-emerald-400",
+    badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
   },
 };
 
 const SELECTED_STYLES: Record<string, { card: string; iconBg: string; iconColor: string }> = {
   standard: {
-    card: "border-[#2f6fd4] bg-[#eff6ff] shadow-[0_0_0_3px_rgba(47,111,212,0.15)]",
-    iconBg: "bg-[#2f6fd4] border-[#2f6fd4]",
+    card: "border-blue-600 bg-blue-500/10 shadow-[0_0_0_3px_rgba(47,111,212,0.15)]",
+    iconBg: "bg-blue-600 border-blue-600",
     iconColor: "text-white",
   },
   serious: {
-    card: "border-[#b91c1c] bg-[#fff1f2] shadow-[0_0_0_3px_rgba(185,28,28,0.12)]",
-    iconBg: "bg-[#b91c1c] border-[#b91c1c]",
+    card: "border-destructive bg-destructive/10 shadow-[0_0_0_3px_rgba(185,28,28,0.12)]",
+    iconBg: "bg-destructive border-destructive",
     iconColor: "text-white",
   },
   success: {
-    card: "border-[#15744f] bg-[#e8f5ef] shadow-[0_0_0_3px_rgba(21,116,79,0.15)]",
-    iconBg: "bg-[#15744f] border-[#15744f]",
+    card: "border-emerald-600 bg-emerald-500/10 shadow-[0_0_0_3px_rgba(21,116,79,0.15)]",
+    iconBg: "bg-emerald-600 border-emerald-600",
     iconColor: "text-white",
   },
 };
@@ -115,31 +115,41 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
       {/* Alert banner */}
       {alert && (
         <div
-          className="mb-6 flex items-start gap-3 rounded-2xl p-4"
-          style={{
-            background: alert.type === "warning" ? "#fef9e7" : "#eff6ff",
-            border: `1.5px solid ${alert.type === "warning" ? "#f0d98a" : "#bfdbfe"}`,
-          }}
+          className={`mb-6 flex items-start gap-3 rounded-2xl p-4 border-[1.5px] ${
+            alert.type === "warning"
+              ? "bg-amber-500/10 border-amber-500/30"
+              : "bg-blue-500/10 border-blue-500/30"
+          }`}
         >
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: alert.type === "warning" ? "#fde8d4" : "#dbeafe" }}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+              alert.type === "warning" ? "bg-amber-500/15" : "bg-blue-500/15"
+            }`}
           >
             <AlertTriangle
-              className="h-5 w-5"
-              style={{ color: alert.type === "warning" ? "#b45309" : "#1d4ed8" }}
+              className={`h-5 w-5 ${
+                alert.type === "warning"
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-blue-600 dark:text-blue-400"
+              }`}
             />
           </div>
           <div>
             <div
-              className="mb-0.5 text-[14px] font-semibold"
-              style={{ color: alert.type === "warning" ? "#78350f" : "#1e3a5f" }}
+              className={`mb-0.5 text-[14px] font-semibold ${
+                alert.type === "warning"
+                  ? "text-amber-700 dark:text-amber-300"
+                  : "text-blue-700 dark:text-blue-300"
+              }`}
             >
               {alert.heading}
             </div>
             <p
-              className="text-[13px] leading-[1.65]"
-              style={{ color: alert.type === "warning" ? "#92400e" : "#1e40af" }}
+              className={`text-[13px] leading-[1.65] ${
+                alert.type === "warning"
+                  ? "text-amber-700/90 dark:text-amber-300/90"
+                  : "text-blue-600 dark:text-blue-400"
+              }`}
             >
               {alert.body}
             </p>
@@ -149,16 +159,14 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
 
       {/* Intro card */}
       {introCard && (
-        <div
-          className="mb-6 rounded-2xl border border-[#d0e4f7] bg-[#fafcff] p-4"
-        >
-          <div className="mb-1 text-[14px] font-semibold text-[#0c1b33]">{introCard.heading}</div>
-          <p className="text-[13px] leading-[1.65] text-[#3a4f63]">{introCard.body}</p>
+        <div className="mb-6 rounded-2xl border border-border bg-card p-4">
+          <div className="mb-1 text-[14px] font-semibold text-foreground">{introCard.heading}</div>
+          <p className="text-[13px] leading-[1.65] text-muted-foreground">{introCard.body}</p>
         </div>
       )}
 
       {/* Notice type selector */}
-      <h2 className="mb-3 text-[17px] font-semibold text-[#0c1b33]">
+      <h2 className="mb-3 text-[17px] font-semibold text-foreground">
         What type of notice did you receive?
       </h2>
       <div className="mb-5 flex flex-col gap-3">
@@ -179,21 +187,15 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
             >
               {/* Radio indicator */}
               <div
-                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200"
-                style={{
-                  borderColor: isSelected
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
+                  isSelected
                     ? notice.severity === "serious"
-                      ? "#b91c1c"
-                      : "#2f6fd4"
-                    : "#d0e4f7",
-                  background: isSelected
-                    ? notice.severity === "serious"
-                      ? "#b91c1c"
-                      : "#2f6fd4"
-                    : "transparent",
-                }}
+                      ? "border-destructive bg-destructive"
+                      : "border-blue-600 bg-blue-600"
+                    : "border-border bg-transparent"
+                }`}
               >
-                {isSelected && <div className="h-2 w-2 rounded-full bg-white" />}
+                {isSelected && <div className="h-2 w-2 rounded-full bg-zinc-50" />}
               </div>
 
               {/* Icon */}
@@ -210,17 +212,20 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
 
               <div className="min-w-0 flex-1">
                 <div className="mb-0.5 flex items-center gap-2 flex-wrap">
-                  <span className="text-[14px] font-semibold text-[#0c1b33]">{notice.label}</span>
+                  <span className="text-[14px] font-semibold text-foreground">{notice.label}</span>
                   {notice.severity === "serious" && (
-                    <span className="rounded-full bg-[#fee2e2] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#7f1d1d]">
+                    <span className="rounded-full bg-destructive/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-destructive">
                       Serious
                     </span>
                   )}
                 </div>
-                <p className="text-[13px] leading-[1.6] text-[#6b8097]">{notice.description}</p>
+                <p className="text-[13px] leading-[1.6] text-muted-foreground">{notice.description}</p>
                 {isSelected && notice.cta && (
-                  <div className="mt-2 flex items-center gap-1 text-[12px] font-semibold"
-                    style={{ color: notice.severity === "serious" ? "#b91c1c" : "#2f6fd4" }}>
+                  <div
+                    className={`mt-2 flex items-center gap-1 text-[12px] font-semibold ${
+                      notice.severity === "serious" ? "text-destructive" : "text-blue-600 dark:text-blue-400"
+                    }`}
+                  >
                     <span>{notice.cta}</span>
                     <ArrowRight className="h-3 w-3" />
                   </div>
@@ -235,13 +240,11 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
       {selected && (
         <div className="animate-in fade-in slide-in-from-bottom-2 mb-6 duration-300">
           {alreadySaved ? (
-            <div
-              className="flex items-center gap-3 rounded-2xl border border-[#a8d9be] bg-[#e8f5ef] px-5 py-4"
-            >
-              <CheckCircle className="h-5 w-5 shrink-0 text-[#15744f]" />
+            <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4">
+              <CheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <div>
-                <div className="text-[14px] font-semibold text-[#15744f]">Notice type saved</div>
-                <p className="text-[12.5px] text-[#2a6644]">
+                <div className="text-[14px] font-semibold text-emerald-700 dark:text-emerald-400">Notice type saved</div>
+                <p className="text-[12.5px] text-emerald-700/85 dark:text-emerald-300/85">
                   Rahvana is now guiding you based on your{" "}
                   <strong>{noticeTypes.find((n) => n.type === selected)?.label ?? selected}</strong>.
                   Check the next step in your journey.
@@ -253,13 +256,14 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
               type="button"
               disabled={confirming}
               onClick={handleConfirm}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[14px] font-semibold text-white transition-all"
-              style={{
-                background: noticeTypes.find((n) => n.type === selected)?.severity === "serious"
-                  ? "#b91c1c"
+              className={`flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[14px] font-semibold text-white transition-all ${
+                noticeTypes.find((n) => n.type === selected)?.severity === "serious"
+                  ? "bg-red-700 hover:bg-red-800"
                   : noticeTypes.find((n) => n.type === selected)?.severity === "success"
-                  ? "#15744f"
-                  : "#2f6fd4",
+                    ? "bg-emerald-700 hover:bg-emerald-800"
+                    : "bg-blue-600 hover:bg-blue-700"
+              }`}
+              style={{
                 cursor: selected ? "pointer" : "not-allowed",
               }}
             >
@@ -283,24 +287,24 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
       {whereToFind && (
         <div className="mb-5">
           <div className="mb-2 flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-[#6b8097]" />
-            <span className="text-[13px] font-semibold text-[#0c1b33]">{whereToFind.title}</span>
+            <MapPin className="h-4 w-4 text-muted-foreground" />
+            <span className="text-[13px] font-semibold text-foreground">{whereToFind.title}</span>
           </div>
           <div className="flex flex-col gap-2">
             {whereToFind.items.map((item: any, i: number) => (
               <div
                 key={i}
-                className="rounded-xl border border-[#d0e4f7] bg-[#fafcff] px-4 py-3"
+                className="rounded-xl border border-border bg-card px-4 py-3"
               >
-                <div className="mb-0.5 text-[12px] font-bold uppercase tracking-wider text-[#2f6fd4]">
+                <div className="mb-0.5 text-[12px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                   {item.source}
                 </div>
-                <p className="text-[12.5px] leading-[1.6] text-[#3a4f63]">{item.detail}</p>
+                <p className="text-[12.5px] leading-[1.6] text-muted-foreground">{item.detail}</p>
               </div>
             ))}
           </div>
           {whereToFind.note && (
-            <p className="mt-2 text-[12px] leading-[1.6] text-[#6b8097] italic">
+            <p className="mt-2 text-[12px] leading-[1.6] text-muted-foreground italic">
               {whereToFind.note}
             </p>
           )}
@@ -309,16 +313,13 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
 
       {/* Deadline warning */}
       {deadlineWarning && (
-        <div
-          className="flex items-start gap-3 rounded-xl px-4 py-3.5"
-          style={{ background: "#fef9e7", border: "1.5px solid #f0d98a" }}
-        >
-          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#b45309]" />
+        <div className="flex items-start gap-3 rounded-xl px-4 py-3.5 bg-amber-500/10 border-[1.5px] border-amber-500/30">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <div>
-            <div className="mb-0.5 text-[13px] font-semibold text-[#78350f]">
+            <div className="mb-0.5 text-[13px] font-semibold text-amber-700 dark:text-amber-300">
               {deadlineWarning.heading}
             </div>
-            <p className="text-[12.5px] leading-[1.65] text-[#92400e]">{deadlineWarning.body}</p>
+            <p className="text-[12.5px] leading-[1.65] text-amber-700/90 dark:text-amber-300/90">{deadlineWarning.body}</p>
           </div>
         </div>
       )}

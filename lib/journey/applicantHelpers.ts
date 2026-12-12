@@ -14,6 +14,12 @@ export const APPLICANT_STEP_STATUSES: ReadonlyArray<ApplicantStepStatus> = [
   "joining_later",
 ];
 
+export function isF4JourneyType(journeyType?: string | null): boolean {
+  if (!journeyType) return false;
+  const normalized = journeyType.toLowerCase().trim();
+  return normalized === "f4" || normalized === "f-4" || normalized.startsWith("f4_");
+}
+
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/;
 
 /**
@@ -84,11 +90,16 @@ export function applicantMatchesRule(
   const allowedStatuses = rule?.status?.length ? rule.status : ["active", "joining_later"];
   if (!allowedStatuses.includes(applicant.status as "active" | "joining_later")) return false;
   if (rule?.relation?.length && !rule.relation.includes(applicant.relation)) return false;
-  if (typeof rule?.minAge === "number") {
+  if (typeof rule?.minAge === "number" && !skipsAgeRule(applicant, rule)) {
     const age = calculateUtcAge(applicant.dateOfBirth, now);
     if (age === null || age < rule.minAge) return false;
   }
   return true;
+}
+
+/** True when an arrest record lifts this rule's minimum age for the applicant. */
+function skipsAgeRule(applicant: JourneyApplicant, rule: ApplicantVisibleWhen | undefined): boolean {
+  return rule?.anyAgeIfArrested === true && applicant.hasArrestRecord === true;
 }
 
 /**
@@ -117,17 +128,28 @@ export function getApplicantsMissingDobForStep(
   if (scope !== "per_applicant" || typeof applicantVisibleWhen?.minAge !== "number") return [];
   const ruleWithoutAge: ApplicantVisibleWhen = { ...applicantVisibleWhen, minAge: undefined };
   return applicants.filter(
-    (a) => applicantMatchesRule(a, ruleWithoutAge) && calculateUtcAge(a.dateOfBirth) === null
+    (a) =>
+      applicantMatchesRule(a, ruleWithoutAge) &&
+      !skipsAgeRule(a, applicantVisibleWhen) &&
+      calculateUtcAge(a.dateOfBirth) === null
   );
 }
 
-/** Absent entry -> "todo". */
+/**
+ * Absent entry -> "todo". The main applicant (sibling) can never be joining later: an old
+ * saved "joining_later" for them (written before the server refused it) reads as "todo".
+ */
 export function getApplicantStepState(
   progress: Record<string, ApplicantStepState> | undefined | null,
   applicantId: string
 ): ApplicantStepState {
   const entry = progress?.[applicantId];
-  if (entry && APPLICANT_STEP_STATUSES.includes(entry.status)) return entry;
+  if (entry && APPLICANT_STEP_STATUSES.includes(entry.status)) {
+    if (applicantId === PRINCIPAL_APPLICANT_ID && entry.status === "joining_later") {
+      return { status: "todo", completedAt: null };
+    }
+    return entry;
+  }
   return { status: "todo", completedAt: null };
 }
 
@@ -140,9 +162,13 @@ export interface StepApplicantProgress {
   todo: number;
   /** Matching people excluded because roster or step status is joining_later. */
   joiningLater: number;
-  /** counted > 0 && done === counted. Never true for an empty set. */
+  /**
+   * Everyone counted is done. When nobody is counted but someone is joining later,
+   * there is nothing left to do now, so the step is complete too (otherwise it could
+   * never be finished). A step with no matching people at all never completes.
+   */
   isComplete: boolean;
-  /** round(done / counted * 100); 0 when counted is 0. */
+  /** round(done / counted * 100); 100 when only joining-later people match, else 0 when counted is 0. */
   pct: number;
 }
 
@@ -178,8 +204,8 @@ export function getStepApplicantProgress(
     counted,
     todo: counted - done,
     joiningLater,
-    isComplete: counted > 0 && done === counted,
-    pct: counted === 0 ? 0 : Math.round((done / counted) * 100),
+    isComplete: counted > 0 ? done === counted : joiningLater > 0,
+    pct: counted > 0 ? Math.round((done / counted) * 100) : joiningLater > 0 ? 100 : 0,
   };
 }
 
@@ -206,4 +232,62 @@ export function getNextTodoApplicantForStep(
     if (candidate && recipients.some((r) => r.id === candidate.id)) return candidate;
   }
   return null;
+}
+
+export interface ApplicantAvatarPalette {
+  /** Soft pastel classes for light card backgrounds */
+  light: string;
+  /** Rich solid fill + white text for dark/tinted module backgrounds */
+  solid: string;
+}
+
+const APPLICANT_AVATAR_PALETTES: ApplicantAvatarPalette[] = [
+  {
+    light: "border-teal-300 bg-teal-100 text-teal-800",
+    solid: "bg-teal-600 text-white",
+  },
+  {
+    light: "border-indigo-300 bg-indigo-100 text-indigo-800",
+    solid: "bg-indigo-600 text-white",
+  },
+  {
+    light: "border-rose-300 bg-rose-100 text-rose-800",
+    solid: "bg-rose-600 text-white",
+  },
+  {
+    light: "border-amber-300 bg-amber-100 text-amber-800",
+    solid: "bg-amber-600 text-white",
+  },
+  {
+    light: "border-violet-300 bg-violet-100 text-violet-800",
+    solid: "bg-violet-600 text-white",
+  },
+  {
+    light: "border-sky-300 bg-sky-100 text-sky-800",
+    solid: "bg-sky-600 text-white",
+  },
+  {
+    light: "border-emerald-300 bg-emerald-100 text-emerald-800",
+    solid: "bg-emerald-600 text-white",
+  },
+  {
+    light: "border-fuchsia-300 bg-fuchsia-100 text-fuchsia-800",
+    solid: "bg-fuchsia-600 text-white",
+  },
+];
+
+export function getApplicantAvatarPalette(index: number): ApplicantAvatarPalette {
+  return APPLICANT_AVATAR_PALETTES[Math.abs(index) % APPLICANT_AVATAR_PALETTES.length];
+}
+
+export function getApplicantInitials(
+  fullName?: string | null,
+  relation?: string | null
+): string {
+  return (fullName || relation || "?")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
 }

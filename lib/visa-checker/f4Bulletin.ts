@@ -162,7 +162,8 @@ function compareChart(rawToken: string | undefined, priorityDate: string | null)
   }
 
   const diffDays = Math.round((pdMs - cutoffMs) / (1000 * 60 * 60 * 24));
-  const isCurrent = diffDays <= 0;
+  // The Visa Bulletin covers priority dates EARLIER than the cutoff, so equal is not current.
+  const isCurrent = diffDays < 0;
   return {
     raw,
     isoDate,

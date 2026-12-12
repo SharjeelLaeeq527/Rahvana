@@ -19,12 +19,12 @@ import {
 
 // ─── Chip colour map ────────────────────────────────────────────────────────────
 const CHIP_STYLE: Record<string, string> = {
-  role: "border-[#d0e4f7] bg-[#e8f1fb] text-[#2d4a6e]",
-  urgent: "border-[#e8a87c] bg-[#fff8f3] text-[#7a3c00]",
-  deadline: "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200]",
-  serious: "border-[#fecaca] bg-[#fff1f2] text-[#9f1239]",
-  track: "border-[#c9bef2] bg-[#f3f0fb] text-[#4a2d8a]",
-  status: "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]",
+  role: "border-[var(--rv-ch3-chip-border)] bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)]",
+  urgent: "border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  deadline: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  serious: "border-destructive/30 bg-destructive/10 text-destructive",
+  track: "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]",
+  status: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
 };
 
 // ─── Alert banner ────────────────────────────────────────────────────────────────
@@ -32,32 +32,33 @@ const AlertBanner: React.FC<{ alert: any }> = ({ alert }) => {
   const isSerious = alert.type === "serious";
   return (
     <div
-      className="mb-6 flex items-start gap-3 rounded-2xl p-4 md:p-5"
-      style={{
-        background: isSerious ? "#fff1f2" : "#eff6ff",
-        border: `1.5px solid ${isSerious ? "#fca5a5" : "#bfdbfe"}`,
-      }}
+      className={`mb-6 flex items-start gap-3 rounded-2xl p-4 md:p-5 border-[1.5px] ${
+        isSerious ? "bg-destructive/10 border-destructive/30" : "bg-blue-500/10 border-blue-500/30"
+      }`}
     >
       <div
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-        style={{ background: isSerious ? "#fee2e2" : "#dbeafe" }}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+          isSerious ? "bg-destructive/15" : "bg-blue-500/15"
+        }`}
       >
         {isSerious ? (
-          <AlertTriangle className="h-5 w-5" style={{ color: "#b91c1c" }} />
+          <AlertTriangle className="h-5 w-5 text-destructive" />
         ) : (
-          <Info className="h-5 w-5" style={{ color: "#1d4ed8" }} />
+          <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />
         )}
       </div>
       <div>
         <div
-          className="mb-0.5 text-[14px] font-semibold"
-          style={{ color: isSerious ? "#7f1d1d" : "#1e3a5f" }}
+          className={`mb-0.5 text-[14px] font-semibold ${
+            isSerious ? "text-destructive" : "text-blue-700 dark:text-blue-300"
+          }`}
         >
           {alert.heading}
         </div>
         <div
-          className="text-[13px] leading-[1.65]"
-          style={{ color: isSerious ? "#991b1b" : "#1e40af" }}
+          className={`text-[13px] leading-[1.65] ${
+            isSerious ? "text-destructive/90" : "text-blue-600 dark:text-blue-400"
+          }`}
         >
           {alert.body}
         </div>
@@ -68,12 +69,9 @@ const AlertBanner: React.FC<{ alert: any }> = ({ alert }) => {
 
 // ─── Warning stripe ──────────────────────────────────────────────────────────────
 const WarningBanner: React.FC<{ text: string }> = ({ text }) => (
-  <div
-    className="mb-6 flex items-start gap-3 rounded-xl px-4 py-3.5"
-    style={{ background: "#fef9e7", border: "1.5px solid #f0d98a" }}
-  >
-    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "#b45309" }} />
-    <p className="text-[13px] leading-[1.65]" style={{ color: "#78350f" }}>
+  <div className="mb-6 flex items-start gap-3 rounded-xl px-4 py-3.5 bg-amber-500/10 border-[1.5px] border-amber-500/30">
+    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+    <p className="text-[13px] leading-[1.65] text-amber-700 dark:text-amber-300">
       {text}
     </p>
   </div>
@@ -89,8 +87,8 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
 
   return (
     <div className="mb-8">
-      <h2 className="mb-4 text-[20px] font-semibold text-[#0c1b33] md:text-[22px]">
-        Step-by-step guide
+      <h2 className="mb-4 text-[20px] font-semibold text-foreground md:text-[22px]">
+        Step-By-Step Guide
       </h2>
       <div className="flex flex-col gap-3">
         {steps.map((step: any, i: number) => {
@@ -98,11 +96,9 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
           return (
             <div
               key={i}
-              className="overflow-hidden rounded-2xl border transition-all"
-              style={{
-                borderColor: open ? "var(--rv-ch1)" : "#d0e4f7",
-                background: open ? "var(--rv-ch1-module-bg)" : "#fff",
-              }}
+              className={`overflow-hidden rounded-2xl border transition-all ${
+                open ? "border-[var(--rv-ch1)] bg-[var(--rv-ch1-module-bg)]" : "border-border bg-card"
+              }`}
             >
               <button
                 type="button"
@@ -111,17 +107,16 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold"
-                    style={{
-                      background: open ? "var(--rv-ch1)" : "#e8f1fb",
-                      color: open ? "#fff" : "#2d4a6e",
-                    }}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${
+                      open
+                        ? "bg-[var(--rv-ch1)] text-white"
+                        : "bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)]"
+                    }`}
                   >
                     {i + 1}
                   </div>
                   <span
-                    className="text-[14px] font-semibold"
-                    style={{ color: open ? "#fff" : "#0c1b33" }}
+                    className={`text-[14px] font-semibold ${open ? "text-white" : "text-foreground"}`}
                   >
                     {step.title}
                   </span>
@@ -129,7 +124,7 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
                 {open ? (
                   <ChevronUp className="h-4 w-4 shrink-0 text-white/60" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[#6b8097]" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
                 )}
               </button>
               {open && (
@@ -163,11 +158,11 @@ const EvidenceCategories: React.FC<{ data: any }> = ({ data }) => {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div className="mb-8">
-      <h2 className="mb-1 text-[20px] font-semibold text-[#0c1b33] md:text-[22px]">
+      <h2 className="mb-1 text-[20px] font-semibold text-foreground md:text-[22px]">
         {data.title}
       </h2>
       {data.subtitle && (
-        <p className="mb-4 text-[13px] leading-[1.65] text-[#6b8097]">{data.subtitle}</p>
+        <p className="mb-4 text-[13px] leading-[1.65] text-muted-foreground">{data.subtitle}</p>
       )}
       <div className="flex flex-col gap-2">
         {data.categories.map((cat: any) => {
@@ -175,53 +170,44 @@ const EvidenceCategories: React.FC<{ data: any }> = ({ data }) => {
           return (
             <div
               key={cat.id}
-              className="overflow-hidden rounded-2xl border transition-all"
-              style={{ borderColor: isOpen ? "#8284bf" : "#d0e4f7", background: "#fff" }}
+              className={`overflow-hidden rounded-2xl border bg-card transition-all ${
+                isOpen ? "border-[var(--rv-ch1)]" : "border-border"
+              }`}
             >
               <button
                 type="button"
                 className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left"
                 onClick={() => setOpen(isOpen ? null : cat.id)}
               >
-                <span className="text-[14px] font-semibold text-[#0c1b33]">{cat.label}</span>
+                <span className="text-[14px] font-semibold text-foreground">{cat.label}</span>
                 {isOpen ? (
-                  <ChevronUp className="h-4 w-4 shrink-0 text-[#6b8097]" />
+                  <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[#6b8097]" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
                 )}
               </button>
               {isOpen && (
                 <div className="px-4 pb-4">
-                  <p className="mb-3 text-[13px] leading-[1.65] text-[#3a4f63]">
+                  <p className="mb-3 text-[13px] leading-[1.65] text-muted-foreground">
                     {cat.description}
                   </p>
                   {cat.evidence_examples && (
                     <div className="mb-3">
-                      <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6b8097]">
+                      <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                         Evidence examples
                       </div>
                       <div className="flex flex-col gap-1.5">
                         {cat.evidence_examples.map((ex: string, i: number) => (
                           <div key={i} className="flex items-start gap-2">
-                            <span
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                              style={{ background: "#8284bf" }}
-                            />
-                            <span className="text-[13px] text-[#3a4f63]">{ex}</span>
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--rv-ch1)]" />
+                            <span className="text-[13px] text-foreground/85">{ex}</span>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
                   {cat.important_note && (
-                    <div
-                      className="rounded-xl px-3 py-2.5 text-[12.5px] leading-[1.6]"
-                      style={{
-                        background: "#fef9e7",
-                        border: "1px solid #f0d98a",
-                        color: "#78350f",
-                      }}
-                    >
+                    <div className="rounded-xl px-3 py-2.5 text-[12.5px] leading-[1.6] bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
                       <span className="font-semibold">Important: </span>
                       {cat.important_note}
                     </div>
@@ -239,27 +225,21 @@ const EvidenceCategories: React.FC<{ data: any }> = ({ data }) => {
 // ─── NOID vs RFE comparison ──────────────────────────────────────────────────────
 const NoidVsRfe: React.FC<{ data: any }> = ({ data }) => (
   <div className="mb-8">
-    <h2 className="mb-4 text-[20px] font-semibold text-[#0c1b33] md:text-[22px]">
+    <h2 className="mb-4 text-[20px] font-semibold text-foreground md:text-[22px]">
       {data.title}
     </h2>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div
-        className="rounded-2xl p-4"
-        style={{ background: "#eff6ff", border: "1.5px solid #bfdbfe" }}
-      >
-        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#1d4ed8]">
+      <div className="rounded-2xl p-4 bg-blue-500/10 border-[1.5px] border-blue-500/30">
+        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
           {data.rfe.label}
         </div>
-        <p className="text-[14px] leading-[1.65] text-[#1e3a5f]">{data.rfe.description}</p>
+        <p className="text-[14px] leading-[1.65] text-foreground/85">{data.rfe.description}</p>
       </div>
-      <div
-        className="rounded-2xl p-4"
-        style={{ background: "#fff1f2", border: "1.5px solid #fca5a5" }}
-      >
-        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#b91c1c]">
+      <div className="rounded-2xl p-4 bg-destructive/10 border-[1.5px] border-destructive/30">
+        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-destructive">
           {data.noid.label}
         </div>
-        <p className="text-[14px] leading-[1.65] text-[#7f1d1d]">{data.noid.description}</p>
+        <p className="text-[14px] leading-[1.65] text-foreground/85">{data.noid.description}</p>
       </div>
     </div>
   </div>
@@ -268,47 +248,36 @@ const NoidVsRfe: React.FC<{ data: any }> = ({ data }) => (
 // ─── Denial options ──────────────────────────────────────────────────────────────
 const DenialOptions: React.FC<{ data: any }> = ({ data }) => {
   const icons: Record<string, React.ReactNode> = {
-    appeal: <Scale className="h-5 w-5" style={{ color: "#4a2d8a" }} />,
-    motion_reopen: <FileText className="h-5 w-5" style={{ color: "#2d4a6e" }} />,
-    motion_reconsider: <FileText className="h-5 w-5" style={{ color: "#2d4a6e" }} />,
-    new_petition: <ArrowRight className="h-5 w-5" style={{ color: "#15744f" }} />,
+    appeal: <Scale className="h-5 w-5 text-[var(--rv-ch1-accent)]" />,
+    motion_reopen: <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
+    motion_reconsider: <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
+    new_petition: <ArrowRight className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
   };
   return (
     <div className="mb-8">
-      <h2 className="mb-1 text-[20px] font-semibold text-[#0c1b33] md:text-[22px]">
+      <h2 className="mb-1 text-[20px] font-semibold text-foreground md:text-[22px]">
         {data.title}
       </h2>
       {data.subtitle && (
-        <p className="mb-4 text-[13px] leading-[1.65] text-[#6b8097]">{data.subtitle}</p>
+        <p className="mb-4 text-[13px] leading-[1.65] text-muted-foreground">{data.subtitle}</p>
       )}
       <div className="flex flex-col gap-3">
         {data.options.map((opt: any) => (
           <div
             key={opt.id}
-            className="rounded-2xl border p-4 md:p-5"
-            style={{ borderColor: "#d0e4f7", background: "#fafcff" }}
+            className="rounded-2xl border border-border bg-card p-4 md:p-5"
           >
             <div className="mb-2 flex items-start gap-3">
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
-                style={{ background: "#f3f0fb", borderColor: "#c9bef2" }}
-              >
-                {icons[opt.id] ?? <FileText className="h-5 w-5 text-[#4a2d8a]" />}
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-[var(--rv-ch1-chip-bg)] border-[var(--rv-ch1-chip-border)]">
+                {icons[opt.id] ?? <FileText className="h-5 w-5 text-[var(--rv-ch1-accent)]" />}
               </div>
               <div className="flex-1">
-                <div className="mb-1 text-[14px] font-semibold text-[#0c1b33]">{opt.label}</div>
-                <p className="mb-2 text-[13px] leading-[1.65] text-[#3a4f63]">
+                <div className="mb-1 text-[14px] font-semibold text-foreground">{opt.label}</div>
+                <p className="mb-2 text-[13px] leading-[1.65] text-muted-foreground">
                   {opt.description}
                 </p>
                 {opt.important && (
-                  <div
-                    className="rounded-xl px-3 py-2.5 text-[12.5px] leading-[1.6]"
-                    style={{
-                      background: "#fef9e7",
-                      border: "1px solid #f0d98a",
-                      color: "#78350f",
-                    }}
-                  >
+                  <div className="rounded-xl px-3 py-2.5 text-[12.5px] leading-[1.6] bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
                     <span className="font-semibold">Important: </span>
                     {opt.important}
                   </div>
@@ -318,7 +287,7 @@ const DenialOptions: React.FC<{ data: any }> = ({ data }) => {
                     href={opt.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-[#2f6fd4] hover:underline"
+                    className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     Official form link <ExternalLink className="h-3 w-3" />
                   </a>
@@ -335,49 +304,37 @@ const DenialOptions: React.FC<{ data: any }> = ({ data }) => {
 // ─── Outcomes panel ──────────────────────────────────────────────────────────────
 const OutcomesPanel: React.FC<{ data: any }> = ({ data }) => {
   const iconMap: Record<string, React.ReactNode> = {
-    approved: <CheckCircle className="h-5 w-5" style={{ color: "#15744f" }} />,
-    denied: <XCircle className="h-5 w-5" style={{ color: "#b91c1c" }} />,
-    notice: <Bell className="h-5 w-5" style={{ color: "#b45309" }} />,
+    approved: <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
+    denied: <XCircle className="h-5 w-5 text-destructive" />,
+    notice: <Bell className="h-5 w-5 text-amber-600 dark:text-amber-400" />,
   };
-  const bgMap: Record<string, string> = {
-    approved: "#e8f5ef",
-    denied: "#fff1f2",
-    notice: "#fff8f3",
-  };
-  const borderMap: Record<string, string> = {
-    approved: "#a8d9be",
-    denied: "#fca5a5",
-    notice: "#e8a87c",
+  const cardToneMap: Record<string, string> = {
+    approved: "bg-emerald-500/10 border-emerald-500/30",
+    denied: "bg-destructive/10 border-destructive/30",
+    notice: "bg-amber-500/10 border-amber-500/30",
   };
   return (
     <div className="mb-8">
-      <h2 className="mb-1 text-[20px] font-semibold text-[#0c1b33] md:text-[22px]">
+      <h2 className="mb-1 text-[20px] font-semibold text-foreground md:text-[22px]">
         {data.heading}
       </h2>
       {data.body && (
-        <p className="mb-4 text-[13px] leading-[1.65] text-[#6b8097]">{data.body}</p>
+        <p className="mb-4 text-[13px] leading-[1.65] text-muted-foreground">{data.body}</p>
       )}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {data.outcomes.map((outcome: any) => (
           <div
             key={outcome.label}
-            className="flex items-start gap-3 rounded-2xl border p-4"
-            style={{
-              background: bgMap[outcome.icon] ?? "#fafcff",
-              borderColor: borderMap[outcome.icon] ?? "#d0e4f7",
-            }}
+            className={`flex items-start gap-3 rounded-2xl border p-4 ${cardToneMap[outcome.icon] ?? "bg-card border-border"}`}
           >
-            <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: "#fff" }}
-            >
-              {iconMap[outcome.icon] ?? <Info className="h-5 w-5 text-[#2d4a6e]" />}
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card">
+              {iconMap[outcome.icon] ?? <Info className="h-5 w-5 text-primary" />}
             </div>
             <div>
-              <div className="mb-0.5 text-[14px] font-semibold text-[#0c1b33]">
+              <div className="mb-0.5 text-[14px] font-semibold text-foreground">
                 {outcome.label}
               </div>
-              <p className="text-[13px] leading-[1.65] text-[#3a4f63]">{outcome.description}</p>
+              <p className="text-[13px] leading-[1.65] text-muted-foreground">{outcome.description}</p>
             </div>
           </div>
         ))}
@@ -388,21 +345,15 @@ const OutcomesPanel: React.FC<{ data: any }> = ({ data }) => {
 
 // ─── Attorney recommendation card ────────────────────────────────────────────────
 const AttorneyCard: React.FC<{ data: any }> = ({ data }) => (
-  <div
-    className="mb-8 flex items-start gap-4 rounded-2xl border p-4 md:p-5"
-    style={{ background: "#fff8f3", border: "1.5px solid #e8a87c" }}
-  >
-    <div
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-      style={{ background: "#fde8d4", border: "1px solid #e8a87c" }}
-    >
-      <Scale className="h-5 w-5" style={{ color: "#b85c00" }} />
+  <div className="mb-8 flex items-start gap-4 rounded-2xl border-[1.5px] border-orange-500/30 bg-orange-500/10 p-4 md:p-5">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/15">
+      <Scale className="h-5 w-5 text-orange-600 dark:text-orange-400" />
     </div>
     <div>
-      <div className="mb-1 text-[14px] font-semibold" style={{ color: "#7a3c00" }}>
+      <div className="mb-1 text-[14px] font-semibold text-orange-700 dark:text-orange-300">
         {data.heading}
       </div>
-      <p className="text-[13px] leading-[1.65]" style={{ color: "#8a4a00" }}>
+      <p className="text-[13px] leading-[1.65] text-orange-700/90 dark:text-orange-300/90">
         {data.body}
       </p>
     </div>
@@ -458,18 +409,15 @@ export const AwaitingDecisionTool: React.FC<{ tool: any }> = ({ tool }) => (
 
       {tool.monitoring_tips && (
         <div className="mb-8">
-          <h2 className="mb-3 text-[18px] font-semibold text-[#0c1b33]">While you wait</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-foreground">While you wait</h2>
           <div className="flex flex-col gap-2">
             {tool.monitoring_tips.map((tip: string, i: number) => (
               <div
                 key={i}
-                className="flex items-start gap-3 rounded-xl border border-[#d0e4f7] bg-white px-4 py-3"
+                className="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3"
               >
-                <span
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ background: "var(--rv-ch1)" }}
-                />
-                <p className="text-[13px] leading-[1.65] text-[#3a4f63]">{tip}</p>
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--rv-ch1)]" />
+                <p className="text-[13px] leading-[1.65] text-muted-foreground">{tip}</p>
               </div>
             ))}
           </div>
@@ -477,7 +425,7 @@ export const AwaitingDecisionTool: React.FC<{ tool: any }> = ({ tool }) => (
       )}
 
       {tool.footer_note && (
-        <p className="text-center text-[11.5px] text-[#6b8097]">{tool.footer_note}</p>
+        <p className="text-center text-[11.5px] text-muted-foreground">{tool.footer_note}</p>
       )}
     </div>
   </div>
@@ -503,11 +451,11 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 flex min-h-full w-full flex-col items-center duration-500">
       <div className={JOURNEY_STEP_SHELL}>
-        <h1 className="mb-1 text-[clamp(26px,4vw,34px)] font-bold leading-[1.15] tracking-tight text-[#0c1b33]">
+        <h1 className="mb-1 text-[clamp(26px,4vw,34px)] font-bold leading-[1.15] tracking-tight text-foreground">
           {guideData.title || stepName}
         </h1>
         {(guideData.subtitle || stepDescription) && (
-          <p className="mb-4 max-w-[620px] text-[15px] leading-[1.72] text-[#3a4f63]">
+          <p className="mb-4 max-w-[620px] text-[15px] leading-[1.72] text-muted-foreground">
             {guideData.subtitle || stepDescription}
           </p>
         )}
@@ -517,7 +465,7 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
             {chips.map((chip: any, i: number) => (
               <span
                 key={i}
-                className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${CHIP_STYLE[chip.type] ?? "border-[#d0e4f7] bg-[#fafcff] text-[#6b8097]"}`}
+                className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${CHIP_STYLE[chip.type] ?? "border-border bg-muted/40 text-muted-foreground"}`}
               >
                 {chip.label}
               </span>
@@ -541,7 +489,7 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
           <AttorneyCard data={guideData.attorney_recommendation} />
         )}
         {guideData.disclaimer && (
-          <p className="mt-2 text-center text-[11.5px] leading-[1.65] text-[#6b8097]">
+          <p className="mt-2 text-center text-[11.5px] leading-[1.65] text-muted-foreground">
             {guideData.disclaimer}
           </p>
         )}

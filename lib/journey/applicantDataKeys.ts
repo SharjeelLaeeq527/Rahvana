@@ -18,6 +18,7 @@ export const APPLICANT_SCOPED_KEYS: ReadonlySet<string> = new Set([
   "civilDocsStatus",
   "med_date",
   "medicalBooking",
+  "pccFiling",
   "medicalStatus",
   "pcc_received",
   "pccStatus",
@@ -47,6 +48,7 @@ export const SERVER_OWNED_CASE_DATA_KEYS: ReadonlySet<string> = new Set([
   "has_derivative_children",
   "derivative_count",
   "has_applicant_age_16_plus",
+  "has_applicant_needing_pcc",
 ]);
 
 export function isApplicantScopedKey(key: string): boolean {

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { isCategoryPrimary } from "@/lib/candidate/candidateKeys";
 import { ShieldCheck, X, User } from "lucide-react";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -90,15 +89,15 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
 
   return (
     <div className="animate-in fade-in fixed inset-0 z-300 flex items-center justify-center p-5 font-sans duration-200">
-      <div className="absolute inset-0 bg-[#0c1b33]/55 backdrop-blur-xs" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="animate-in zoom-in-95 slide-in-from-bottom-3 relative max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-[16px] bg-[#fafcff] shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-240">
+      <div className="animate-in zoom-in-95 slide-in-from-bottom-3 relative max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-[16px] bg-card border border-border shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-240">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[22px] leading-tight font-black text-[#0c1b33]">
+            <h2 className="text-[22px] leading-tight font-black text-foreground">
               CEAC Access Details
             </h2>
-            <p className="mt-1 text-[13px] text-[#6b8097]">
+            <p className="mt-1 text-[13px] text-muted-foreground">
               {activeCandidate
                 ? `Active Candidate: ${activeCandidate.fullName || activeCandidate.label} (${activeCandidate.relation})`
                 : "Stored in your Rahvana Portal Wallet"}
@@ -106,18 +105,18 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all hover:bg-[#d0e4f7]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-foreground/80 transition-all hover:bg-muted/80"
           >
             <X size={14} strokeWidth={2} />
           </button>
         </div>
 
         <div className="px-6 pb-6">
-          <div className="mb-5 h-px bg-[#d0e4f7]" />
+          <div className="mb-5 h-px bg-border" />
 
           <div className="mb-5 flex flex-col gap-3.5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+              <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                 NVC Case Number
               </label>
               <input
@@ -128,7 +127,7 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
                   if (errors.caseNumber) setErrors({ ...errors, caseNumber: "" });
                 }}
                 placeholder="e.g. ISL2026XXXXXX"
-                className={`rounded-[10px] border-[1.5px] bg-white p-[11px_14px] text-[14px] transition-all outline-none ${errors.caseNumber ? "border-[#f87171] bg-[#fff5f5]" : "border-[#d0e4f7] focus:border-[#3b7dd8] focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"} `}
+                className={`rounded-[10px] border-[1.5px] bg-background text-foreground p-[11px_14px] text-[14px] transition-all outline-none ${errors.caseNumber ? "border-destructive bg-destructive/10" : "border-border focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"} `}
               />
               {errors.caseNumber && (
                 <p className="mt-0.5 text-xs font-medium text-red-500">{errors.caseNumber}</p>
@@ -136,7 +135,7 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+              <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                 Invoice ID Number
               </label>
               <input
@@ -147,7 +146,7 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
                   if (errors.invoiceId) setErrors({ ...errors, invoiceId: "" });
                 }}
                 placeholder="Enter your Invoice ID"
-                className={`rounded-[10px] border-[1.5px] bg-white p-[11px_14px] text-[14px] transition-all outline-none ${errors.invoiceId ? "border-[#f87171] bg-[#fff5f5]" : "border-[#d0e4f7] focus:border-[#3b7dd8] focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"} `}
+                className={`rounded-[10px] border-[1.5px] bg-background text-foreground p-[11px_14px] text-[14px] transition-all outline-none ${errors.invoiceId ? "border-destructive bg-destructive/10" : "border-border focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"} `}
               />
               {errors.invoiceId && (
                 <p className="mt-0.5 text-xs font-medium text-red-500">{errors.invoiceId}</p>
@@ -155,9 +154,9 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+              <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                 Notification Email{" "}
-                <span className="text-[11px] font-normal tracking-normal text-[#6b8097] lowercase">
+                <span className="text-[11px] font-normal tracking-normal text-muted-foreground lowercase">
                   (optional)
                 </span>
               </label>
@@ -166,14 +165,14 @@ export const CeacCredsModal: React.FC<CeacCredsModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="email@example.com"
-                className="rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[11px_14px] text-[14px] transition-all outline-none focus:border-[#3b7dd8] focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"
+                className="rounded-[10px] border-[1.5px] border-border bg-background text-foreground p-[11px_14px] text-[14px] transition-all outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,125,216,0.12)]"
               />
             </div>
           </div>
 
-          <div className="mb-5 flex items-start gap-2.5 rounded-[10px] border border-[#b3d4ff] bg-[#eff6ff] p-3 text-left">
-            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#1d4ed8]" strokeWidth={2} />
-            <p className="font-sans text-[12px] leading-relaxed text-[#1e40af]">
+          <div className="mb-5 flex items-start gap-2.5 rounded-[10px] border border-blue-500/30 bg-blue-500/10 p-3 text-left">
+            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" strokeWidth={2} />
+            <p className="font-sans text-[12px] leading-relaxed text-blue-700 dark:text-blue-300">
               <strong>Candidate Case Credentials:</strong> {activeCandidate ? `Saved specifically for ${activeCandidate.fullName || activeCandidate.label} (${activeCandidate.relation}).` : "Saved per candidate profile."} Portal credentials and case numbers are isolated per candidate.
             </p>
           </div>
@@ -223,17 +222,24 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
 
   const effectiveApplicants: SubprofileApplicant[] = useMemo(() => {
     if (applicants && applicants.length > 0) return applicants;
-    if (candidateCtx?.candidates && candidateCtx.candidates.length > 0) {
-      return candidateCtx.candidates.map((c) => ({
-        id: c.id,
-        name: c.fullName || c.label,
-        relationship: c.relation,
-        // Principal = first candidate of its own visa category (not the account's first).
-        isPrincipal: isCategoryPrimary(c),
-      }));
+    // Without an explicit list, show only this journey's own candidate (the journey page keeps
+    // the active candidate in sync with it). Listing every candidate on the account mixed in
+    // other cases: another sibling (F-4), the other parent (IR-5), or the IR-1 spouse. The
+    // people on this case (spouse / children of an F-4 sibling) come from the Chapter 2 family
+    // roster once it exists. Note: the IV fee is still stored once per journey, not per person.
+    const own = candidateCtx?.activeCandidate;
+    if (own) {
+      return [
+        {
+          id: own.id,
+          name: own.fullName || own.label,
+          relationship: own.relation,
+          isPrincipal: true,
+        },
+      ];
     }
     return [];
-  }, [applicants, candidateCtx?.candidates]);
+  }, [applicants, candidateCtx?.activeCandidate]);
 
   const [localData, setLocalData] = useState(data);
   const [selectedApplicantId, setSelectedApplicantId] = useState<string>(
@@ -265,35 +271,35 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   return (
     <div className="fixed inset-0 z-300 flex items-center justify-center p-5">
       <div
-        className="animate-in fade-in absolute inset-0 bg-[#0c1b33]/55 backdrop-blur-xs duration-200"
+        className="animate-in fade-in absolute inset-0 bg-black/50 backdrop-blur-xs duration-200"
         onClick={onClose}
       />
-      <div className="animate-in zoom-in-95 slide-in-from-bottom-3 relative w-full max-w-[460px] overflow-hidden rounded-[16px] bg-white shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-240 ease-out">
+      <div className="animate-in zoom-in-95 slide-in-from-bottom-3 relative w-full max-w-[460px] overflow-hidden rounded-[16px] bg-card border border-border shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-240 ease-out">
         <div className="max-h-[88vh] overflow-y-auto">
           <div className="mb-[18px] flex items-start justify-between p-[24px_24px_0]">
             <div>
-              <h3 className="text-[22px] leading-tight font-black text-[#0c1b33]">
+              <h3 className="text-[22px] leading-tight font-black text-foreground">
                 NVC Fee Payment Status
               </h3>
-              <p className="mt-1 text-[13px] text-[#6b8097]">
+              <p className="mt-1 text-[13px] text-muted-foreground">
                 Track Household AOS &amp; Individual IV Visa Fees
               </p>
             </div>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eef3fa] text-[#3a4f63] transition-colors hover:bg-[#d0e4f7]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground/80 transition-colors hover:bg-muted/80"
             >
               <X size={14} strokeWidth={2} />
             </button>
           </div>
 
           <div className="p-[0_24px_24px]">
-            <div className="mb-[20px] h-px bg-[#d0e4f7]" />
+            <div className="mb-[20px] h-px bg-border" />
 
             {/* Subprofile selector if multiple applicants exist */}
             {effectiveApplicants.length > 1 && (
               <div className="mb-5 flex flex-col gap-1.5">
-                <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+                <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                   Select Applicant (Subprofile)
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -304,8 +310,8 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                       onClick={() => setSelectedApplicantId(app.id)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                         selectedApplicantId === app.id
-                          ? "bg-[#0c1b33] text-white shadow-sm"
-                          : "border border-[#d0e4f7] bg-[#f8fafc] text-[#475569] hover:bg-[#eef4ff]"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "border border-border bg-muted/40 text-muted-foreground hover:bg-muted"
                       }`}
                     >
                       {app.name} {app.isPrincipal ? "(Principal)" : `(${app.relationship || "Derivative"})`}
@@ -318,10 +324,10 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
             <div className="flex flex-col gap-[14px]">
               <div className="flex flex-col gap-[5px]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+                  <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                     Affidavit of Support Fee ($120)
                   </label>
-                  <span className="rounded bg-[#f0f4f9] px-2 py-0.5 text-[10px] font-medium text-[#4b6382]">
+                  <span className="rounded bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                     Household (Shared)
                   </span>
                 </div>
@@ -341,10 +347,10 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
 
               <div className="flex flex-col gap-[5px]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+                  <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                     Immigrant Visa Fee ($325)
                   </label>
-                  <span className="rounded bg-[#eff6ff] px-2 py-0.5 text-[10px] font-medium text-[#1d4ed8]">
+                  <span className="rounded bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">
                     {currentApplicant ? `${currentApplicant.name}` : "Per Applicant"}
                   </span>
                 </div>
@@ -363,7 +369,7 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
               </div>
 
               <div className="flex flex-col gap-[5px]">
-                <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+                <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                   Date Payment Submitted
                 </label>
                 <input
@@ -371,12 +377,12 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                   value={localData.date || ""}
                   onChange={(e) => setLocalData({ ...localData, date: e.target.value })}
                   max={new Date().toISOString().split("T")[0]}
-                  className="rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[11px_14px] text-[14px] text-[#1c2b3a] transition-all outline-none focus:border-[#3b7dd8] focus:ring-4 focus:ring-[#3b7dd8]/12"
+                  className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_14px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 />
               </div>
 
               <div className="flex flex-col gap-[5px]">
-                <label className="text-[12px] font-semibold tracking-[0.04em] text-[#6b8097] uppercase">
+                <label className="text-[12px] font-semibold tracking-[0.04em] text-muted-foreground uppercase">
                   Payment Note
                 </label>
                 <input
@@ -384,14 +390,14 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                   placeholder="e.g. Paid via credit card"
                   value={localData.note}
                   onChange={(e) => setLocalData({ ...localData, note: e.target.value })}
-                  className="rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[11px_14px] text-[14px] text-[#1c2b3a] transition-all outline-none focus:border-[#3b7dd8] focus:ring-4 focus:ring-[#3b7dd8]/12"
+                  className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_14px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 />
               </div>
             </div>
 
             <button
               onClick={() => onSave(localData)}
-              className="mt-6 w-full rounded-[10px] bg-[#0d7377] p-[14px_24px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-px hover:bg-[#0d7377]/90 active:translate-y-0"
+              className="mt-6 w-full rounded-[10px] bg-teal-600 p-[14px_24px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-px hover:bg-teal-700 active:translate-y-0"
             >
               Save Payment Status
             </button>
@@ -416,22 +422,22 @@ export const ApUpdateModal: React.FC<{
 
   return (
     <div className="animate-in fade-in fixed inset-0 z-300 flex items-center justify-center bg-black/40 p-5 backdrop-blur-xs duration-200">
-      <div className="animate-in slide-in-from-bottom-4 w-full max-w-[440px] rounded-[16px] bg-white shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
+      <div className="animate-in slide-in-from-bottom-4 w-full max-w-[440px] rounded-[16px] bg-card border border-border shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
         <div className="mb-4 flex items-start justify-between p-6 pb-0">
-          <h2 className="text-[20px] text-[#0c1b33]">Log a Case Update</h2>
+          <h2 className="text-[20px] text-foreground">Log a Case Update</h2>
           <button
             onClick={onClose}
-            className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#f4f7fb] transition-all hover:bg-[#d0e4f7]"
+            className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-muted transition-all hover:bg-muted/80"
           >
-            <X size={13} className="text-[#3a4f63]" />
+            <X size={13} className="text-foreground/80" />
           </button>
         </div>
 
         <div className="p-6 pt-0">
-          <div className="mb-4 h-px bg-[#d0e4f7]" />
+          <div className="mb-4 h-px bg-border" />
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold tracking-wide text-[#6b8097] uppercase">
+              <label className="text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
                 Update Date
               </label>
               <input
@@ -439,12 +445,12 @@ export const ApUpdateModal: React.FC<{
                 value={date}
                 max={new Date().toISOString().split("T")[0]}
                 onChange={(e) => setDate(e.target.value)}
-                className="focus:border-primary rounded-lg border-[1.5px] border-[#d0e4f7] p-2.5 text-[14px] transition-all outline-none"
+                className="focus:border-primary rounded-lg border-[1.5px] border-border bg-background text-foreground p-2.5 text-[14px] transition-all outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold tracking-wide text-[#6b8097] uppercase">
+              <label className="text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
                 CEAC Status Observed
               </label>
               <CustomDropdown
@@ -457,14 +463,14 @@ export const ApUpdateModal: React.FC<{
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold tracking-wide text-[#6b8097] uppercase">
+              <label className="text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
                 Notes
               </label>
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. CEAC still shows AP..."
-                className="focus:border-primary min-h-[70px] rounded-lg border-[1.5px] border-[#d0e4f7] p-2.5 text-[14px] transition-all outline-none"
+                className="focus:border-primary min-h-[70px] rounded-lg border-[1.5px] border-border bg-background text-foreground p-2.5 text-[14px] transition-all outline-none"
               />
             </div>
 

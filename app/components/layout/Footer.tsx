@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Instagram, Facebook, Linkedin, ArrowRight, Youtube } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
-import { ir1journeyHref, ir2journeyHref, ir5journeyHref } from "@/lib/constants/routes";
+import { ir1journeyHref, ir2journeyHref, ir5journeyHref, f4journeyHref } from "@/lib/constants/routes";
 import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
 
 export default function Footer() {
@@ -40,7 +40,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="overflow-hidden bg-slate-900 py-16 pb-12 text-slate-200 sm:py-24">
+    <footer className="overflow-hidden bg-slate-900 py-16 pb-12 text-slate-200 sm:py-24 dark:border-t dark:border-line">
       <div className="site-main-px w-full">
         <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:mb-16 sm:grid-cols-2 sm:gap-12 lg:grid-cols-5">
           {/* Brand Column */}
@@ -97,6 +97,13 @@ export default function Footer() {
                   IR-2 Journey
                 </Link>
               )}
+              <Link
+                href={f4journeyHref}
+                className="font-medium text-white underline transition-colors hover:text-white sm:font-normal sm:text-slate-400 sm:no-underline"
+              >
+                F-4 Journey
+                <ArrowRight size={14} className="ml-1 inline-block sm:hidden" />
+              </Link>
               <Link
                 href="/visa-category"
                 className="font-medium text-white underline transition-colors hover:text-slate-200"

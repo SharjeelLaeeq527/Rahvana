@@ -29,6 +29,8 @@ export default function Form() {
     { value: "IR-1", label: "IR-1 (Spouse)" },
     ...(IR5_ENABLED ? [{ value: "IR-5", label: "IR-5 (Parent)" }] : []),
     ...(IR2_ENABLED ? [{ value: "IR-2", label: "IR-2 (Child)" }] : []),
+    // The backend visa-bulletin table keys family preference categories without a dash.
+    { value: "F4", label: "F-4 (Sibling)" },
   ];
 
   const countryOptions: DropdownOption[] = [

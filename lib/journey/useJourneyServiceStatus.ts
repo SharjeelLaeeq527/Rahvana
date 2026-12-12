@@ -19,6 +19,7 @@ import type { ConsultationRow } from "@/components/services/ConsultationRequestC
 interface UseJourneyServiceStatusParams {
   journeySlug: string;
   candidateId?: string | null;
+  applicantId?: string | null;
   medicalMetadata?: JourneyServiceRecord | null;
   pccMetadata?: JourneyServiceRecord | null;
   consultationMetadata?: JourneyServiceRecord | null;
@@ -106,6 +107,7 @@ function mapPccRow(
 export function useJourneyServiceStatus({
   journeySlug,
   candidateId,
+  applicantId,
   medicalMetadata,
   pccMetadata,
   consultationMetadata,
@@ -132,9 +134,15 @@ export function useJourneyServiceStatus({
     (async () => {
       try {
         setLoading(true);
-        const url = `/api/user-dashboard/services-status?scope=journey&journeySlug=${encodeURIComponent(
-          journeySlug
-        )}&candidateId=${encodeURIComponent(cid)}`;
+        const params = new URLSearchParams({
+          scope: "journey",
+          journeySlug: journeySlug,
+          candidateId: encodeURIComponent(cid),
+        });
+        if (applicantId) {
+          params.append("applicantId", applicantId);  // Add applicantId if provided
+        }
+        const url = `/api/user-dashboard/services-status?${params.toString()}`;
         const res = await fetch(url);
         if (!res.ok) {
           if (!cancelled) setLoading(false);
@@ -155,7 +163,7 @@ export function useJourneyServiceStatus({
     return () => {
       cancelled = true;
     };
-  }, [journeySlug, candidateId, refreshKey, enabled]);
+  }, [journeySlug, candidateId, applicantId, refreshKey, enabled]);
 
   const activeMedicalRow = useMemo(() => pickActiveMedical(medicalRows), [medicalRows]);
   const activePccRow = useMemo(() => pickActivePcc(pccRows), [pccRows]);

@@ -9,12 +9,12 @@ type JourneyPlanBadgeProps = {
 
 const TIER_STYLES: Record<string, string> = {
   executive:
-    "border-amber-200/80 bg-linear-to-r from-amber-50/95 to-yellow-100/80 text-amber-900 shadow-amber-950/10",
+    "border-amber-200/80 bg-linear-to-r from-amber-50/95 to-yellow-100/80 text-amber-900 shadow-amber-950/10 dark:border-amber-400/30 dark:from-amber-400/15 dark:to-yellow-400/10 dark:text-amber-200",
   premium:
-    "border-violet-200/80 bg-linear-to-r from-violet-50/95 to-indigo-100/80 text-violet-900 shadow-violet-950/10",
+    "border-violet-200/80 bg-linear-to-r from-violet-50/95 to-indigo-100/80 text-violet-900 shadow-violet-950/10 dark:border-violet-400/30 dark:from-violet-400/15 dark:to-indigo-400/10 dark:text-violet-200",
   basic:
-    "border-teal-200/80 bg-linear-to-r from-teal-50/95 to-emerald-100/80 text-teal-900 shadow-teal-950/10",
-  free: "border-slate-200/90 bg-white/75 text-slate-600 shadow-slate-950/5",
+    "border-teal-200/80 bg-linear-to-r from-teal-50/95 to-emerald-100/80 text-teal-900 shadow-teal-950/10 dark:border-teal-400/30 dark:from-teal-400/15 dark:to-emerald-400/10 dark:text-teal-200",
+  free: "border-line/90 bg-surface-raised/75 text-subtle shadow-slate-950/5",
 };
 
 const TIER_IMAGES: Record<string, string> = {

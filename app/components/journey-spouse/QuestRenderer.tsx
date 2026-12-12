@@ -172,13 +172,13 @@ export function QuestRenderer({
     if (!res)
       return {
         label: "Not started",
-        color: "text-[#6b8097]",
+        color: "text-muted-foreground",
         icon: <Circle size={iconSize} className="opacity-40" />,
-        bg: "bg-white",
-        border: "border-[#d0e4f7]",
-        btnSolid: "bg-primary text-white hover:bg-[#0f1f38]",
+        bg: "bg-card",
+        border: "border-border",
+        btnSolid: "bg-primary text-primary-foreground hover:bg-primary/90",
         btnOutline:
-          "bg-white text-[#6b8097] border-[#d0e4f7] hover:border-primary hover:text-primary",
+          "bg-card text-muted-foreground border-border hover:border-primary hover:text-primary",
       };
 
     switch (res.state) {
@@ -189,48 +189,48 @@ export function QuestRenderer({
           icon: <CheckCircle2 size={iconSize} />,
           bg: "bg-primary/10",
           border: "border-primary/20",
-          btnSolid: "bg-primary text-white hover:bg-primary/90",
-          btnOutline: "bg-white text-primary border border-primary hover:bg-primary/5",
+          btnSolid: "bg-primary text-primary-foreground hover:bg-primary/90",
+          btnOutline: "bg-card text-primary border border-primary hover:bg-primary/5",
         };
       case "caution":
         return {
           label: "Caution",
-          color: "text-[#a97c50]",
+          color: "text-amber-600 dark:text-amber-400",
           icon: <AlertTriangle size={iconSize} />,
-          bg: "bg-[#f3e7d7]",
-          border: "border-[#a97c50]",
-          btnSolid: "bg-[#a97c50] text-white border border-[#a97c50]",
-          btnOutline: "bg-[#f3e7d7] text-[#a97c50] border border-[#a97c50] hover:bg-[#a97c50]/10",
+          bg: "bg-amber-500/10",
+          border: "border-amber-500/30",
+          btnSolid: "bg-amber-600 text-white border border-amber-600 hover:bg-amber-700",
+          btnOutline: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/20",
         };
       case "review":
         return {
           label: "Review",
-          color: "text-orange-600",
+          color: "text-orange-600 dark:text-orange-400",
           icon: <Info size={iconSize} />,
-          bg: "bg-orange-50",
-          border: "border-orange-200/50",
+          bg: "bg-orange-500/10",
+          border: "border-orange-500/30",
           btnSolid: "bg-orange-600 text-white hover:bg-orange-700",
-          btnOutline: "bg-white text-orange-600 border border-orange-600 hover:bg-orange-50",
+          btnOutline: "bg-card text-orange-600 dark:text-orange-400 border border-orange-500/40 hover:bg-orange-500/10",
         };
       case "stop":
         return {
           label: "Blocked",
-          color: "text-red-600",
+          color: "text-red-600 dark:text-red-400",
           icon: <XCircle size={iconSize} />,
-          bg: "bg-red-50",
-          border: "border-red-200/50",
+          bg: "bg-red-500/10",
+          border: "border-red-500/30",
           btnSolid: "bg-red-600 text-white hover:bg-red-700",
-          btnOutline: "bg-white text-red-600 border border-red-600 hover:bg-red-50",
+          btnOutline: "bg-card text-red-600 dark:text-red-400 border border-red-500/40 hover:bg-red-500/10",
         };
       default:
         return {
           label: "Completed",
           color: "text-primary",
           icon: <CheckCircle2 size={iconSize} />,
-          bg: "bg-[#f0f7ff]",
-          border: "border-[#d0e4f7]",
-          btnSolid: "bg-primary text-white hover:bg-[#0f1f38]",
-          btnOutline: "bg-white text-primary border border-primary hover:bg-primary/5",
+          bg: "bg-primary/10",
+          border: "border-border",
+          btnSolid: "bg-primary text-primary-foreground hover:bg-primary/90",
+          btnOutline: "bg-card text-primary border border-primary hover:bg-primary/5",
         };
     }
   };
@@ -244,41 +244,19 @@ export function QuestRenderer({
       <div className={`animate-in fade-in mx-auto flex w-full max-w-[680px] flex-col px-4 pb-10 duration-500 sm:px-6 md:px-8 ${JOURNEY_VIEW_TOP}`}>
         {/* Header */}
         <div className="mb-6 pt-2 sm:mb-8">
-          <h1 className="mt-4 mb-2 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight break-words text-[#0c1b33]">
+          <h1 className="mt-4 mb-2 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight break-words text-foreground">
             {suite.title}
           </h1>
-          <p
-            className={`text-sm leading-relaxed sm:text-base ${
-              isChapter1 ? "text-[#8284bf]" : isChapter2 ? "text-[#2f062e]" : "text-[#020a1a]"
-            }`}
-          >
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             {suite.subtitle}
           </p>
         </div>
 
         {/* Progress bar */}
         <div className="mb-6 sm:mb-8">
-          <div
-            className={`h-[5px] w-full overflow-hidden rounded-full ${
-              isChapter1
-                ? "bg-[#f3f0fb]"
-                : isChapter2
-                  ? "bg-[#f4e6f3]"
-                  : isChapter3
-                    ? "bg-[#e8ecf3]"
-                    : "bg-primary/30"
-            }`}
-          >
+          <div className="h-[5px] w-full overflow-hidden rounded-full bg-muted">
             <div
-              className={`h-full rounded-full transition-all duration-1000 ease-out ${
-                isChapter1
-                  ? "bg-[#8284bf]"
-                  : isChapter2
-                    ? "bg-[#520a50]"
-                    : isChapter3
-                      ? "bg-[#051738]"
-                      : "bg-primary"
-              }`}
+              className="h-full rounded-full bg-primary transition-all duration-1000 ease-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -290,86 +268,57 @@ export function QuestRenderer({
             const meta = getStatusMeta(q.id);
 
             let statusTheme = {
-              bg: isChapter1 ? "bg-[#f7f6f3]" : "bg-[#f7fafd]",
-              border: isChapter1 ? "border-[#e2e0db]" : "border-[#c3d3e6]",
-              iconBg: isChapter1 ? "bg-[#e2e0db]" : "bg-[#f7fafd]",
-              iconBorder: isChapter1 ? "border-[#e2e0db]" : "border-[#c3d3e6]",
-              iconText: isChapter1 ? "text-[#7a7a7a]" : "text-[#3a4f63]",
-              badge: isChapter1
-                ? "bg-[#e2e0db] border-[#b0b0b0] text-[#7a7a7a]"
-                : "bg-[#e3ecf7] border-[#b7c7db] text-[#3a4f63]",
+              bg: "bg-card",
+              border: "border-border",
+              iconBg: "bg-muted",
+              iconBorder: "border-border",
+              iconText: "text-muted-foreground",
+              badge: "bg-muted border-border text-muted-foreground",
             };
 
             if (meta.label === "Passed" || meta.label === "Completed") {
-              statusTheme = isChapter1
-                ? {
-                    bg: "bg-[#eaf7ed]",
-                    border: "border-[#b7e2c1]",
-                    iconBg: "bg-[#b7e2c1]",
-                    iconBorder: "border-[#b7e2c1]",
-                    iconText: "text-[#2e7d32]",
-                    badge: "bg-[#b7e2c1] text-[#2e7d32] border-[#b7e2c1] shadow-sm",
-                  }
-                : {
-                    bg: "bg-[#e3f1fa]",
-                    border: "border-[#7bb6e3]",
-                    iconBg: "bg-[#7bb6e3]",
-                    iconBorder: "border-[#7bb6e3]",
-                    iconText: "text-[#174c6f]",
-                    badge: "bg-[#7bb6e3] text-[#174c6f] border-[#7bb6e3] shadow-sm",
-                  };
+              statusTheme = {
+                bg: "bg-emerald-500/10",
+                border: "border-emerald-500/30",
+                iconBg: "bg-emerald-500/20",
+                iconBorder: "border-emerald-500/30",
+                iconText: "text-emerald-600 dark:text-emerald-400",
+                badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 shadow-sm",
+              };
             } else if (meta.label === "Caution") {
               statusTheme = {
-                bg: "bg-[#f3e7d7]",
-                border: "border-[#a97c50]",
-                iconBg: "bg-[#a97c50]/10",
-                iconBorder: "border-[#a97c50]",
-                iconText: "text-[#a97c50]",
-                badge: "bg-[#a97c50]/10 text-[#a97c50] border-[#a97c50] shadow-sm",
+                bg: "bg-amber-500/10",
+                border: "border-amber-500/30",
+                iconBg: "bg-amber-500/20",
+                iconBorder: "border-amber-500/30",
+                iconText: "text-amber-600 dark:text-amber-400",
+                badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30 shadow-sm",
               };
             } else if (meta.label === "Review") {
-              statusTheme = isChapter1
-                ? {
-                    bg: "bg-[#fff6ed]",
-                    border: "border-[#ffd8b5]",
-                    iconBg: "bg-[#ffd8b5]",
-                    iconBorder: "border-[#ffd8b5]",
-                    iconText: "text-[#b26a00]",
-                    badge: "bg-[#ffd8b5] text-[#b26a00] border-[#ffd8b5] shadow-sm",
-                  }
-                : {
-                    bg: "bg-[#f9f3e7]",
-                    border: "border-[#e6b97b]",
-                    iconBg: "bg-[#e6b97b]",
-                    iconBorder: "border-[#e6b97b]",
-                    iconText: "text-[#7a4c1a]",
-                    badge: "bg-[#e6b97b] text-[#7a4c1a] border-[#e6b97b] shadow-sm",
-                  };
+              statusTheme = {
+                bg: "bg-orange-500/10",
+                border: "border-orange-500/30",
+                iconBg: "bg-orange-500/20",
+                iconBorder: "border-orange-500/30",
+                iconText: "text-orange-600 dark:text-orange-400",
+                badge: "bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/30 shadow-sm",
+              };
             } else if (meta.label === "Blocked") {
-              statusTheme = isChapter1
-                ? {
-                    bg: "bg-[#fbeaea]",
-                    border: "border-[#f7b8b8]",
-                    iconBg: "bg-[#f7b8b8]",
-                    iconBorder: "border-[#f7b8b8]",
-                    iconText: "text-[#b71c1c]",
-                    badge: "bg-[#f7b8b8] text-[#b71c1c] border-[#f7b8b8] shadow-sm",
-                  }
-                : {
-                    bg: "bg-[#f9e7e7]",
-                    border: "border-[#e67b7b]",
-                    iconBg: "bg-[#e67b7b]",
-                    iconBorder: "border-[#e67b7b]",
-                    iconText: "text-[#7a1a1a]",
-                    badge: "bg-[#e67b7b] text-[#7a1a1a] border-[#e67b7b] shadow-sm",
-                  };
+              statusTheme = {
+                bg: "bg-red-500/10",
+                border: "border-red-500/30",
+                iconBg: "bg-red-500/20",
+                iconBorder: "border-red-500/30",
+                iconText: "text-red-600 dark:text-red-400",
+                badge: "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30 shadow-sm",
+              };
             }
 
             return (
               <button
                 key={q.id}
                 onClick={() => handleStartQuest(q.id)}
-                className={`group flex w-full items-center gap-3 rounded-[14px] border-[1.5px] px-4 py-4 text-left shadow-[0_2px_12px_rgba(52,6,6,0.08),0_1px_3px_rgba(52,6,6,0.04)] transition-all hover:-translate-y-px hover:border-[#340606] hover:shadow-[0_8px_32px_rgba(52,6,6,0.12),0_2px_8px_rgba(52,6,6,0.06)] active:translate-y-0 sm:gap-4 sm:px-5 ${statusTheme.bg} ${statusTheme.border}`}
+                className={`group flex w-full items-center gap-3 rounded-[14px] border-[1.5px] px-4 py-4 text-left shadow-sm transition-all hover:-translate-y-px hover:border-primary/60 hover:shadow-md active:translate-y-0 sm:gap-4 sm:px-5 ${statusTheme.bg} ${statusTheme.border}`}
               >
                 {/* Icon */}
                 <div
@@ -384,24 +333,10 @@ export function QuestRenderer({
 
                 {/* Text — allow wrapping on small screens */}
                 <div className="min-w-0 flex-1">
-                  <h3
-                    className={`text-sm leading-snug font-semibold break-words sm:text-[15px] ${
-                      isChapter1 ? "accent-brown" : isChapter2 ? "text-[#520a50]" : "text-[#051738]"
-                    }`}
-                  >
+                  <h3 className="text-sm leading-snug font-semibold break-words text-foreground sm:text-[15px]">
                     {q.title}
                   </h3>
-                  <p
-                    className={`mt-0.5 text-xs leading-relaxed break-words sm:text-[13px] ${
-                      isChapter1
-                        ? "text-[#8284bf]"
-                        : isChapter2
-                          ? "text-[#2f062e]"
-                          : isChapter3
-                            ? "text-[#020a1a]"
-                            : "text-[#3a4f63]"
-                    }`}
-                  >
+                  <p className="mt-0.5 text-xs leading-relaxed break-words text-muted-foreground sm:text-[13px]">
                     {q.subtitle}
                   </p>
                 </div>
@@ -451,15 +386,7 @@ export function QuestRenderer({
         )}
 
         {/* Disclaimer */}
-        <div
-          className={`mt-10 rounded-[9px] px-4 py-3.5 text-center text-[11px] leading-relaxed sm:mt-12 sm:text-[12px] ${
-            isChapter1
-              ? "bg-[#f3f0fb] text-[#8284bf]"
-              : isChapter2
-                ? "bg-[#f4e6f3] text-[#520a50]"
-                : "bg-[#e8ecf3] text-[#051738]"
-          }`}
-        >
+        <div className="mt-10 rounded-[9px] bg-muted/50 px-4 py-3.5 text-center text-[11px] leading-relaxed text-muted-foreground sm:mt-12 sm:text-[12px]">
           Rahvana provides structured guidance only. This is not legal advice.
           <br className="hidden sm:block" /> Consult a licensed immigration attorney for
           case-specific decisions.
@@ -487,24 +414,10 @@ export function QuestRenderer({
           >
             {meta.label}
           </div>
-          <h2
-            className={`mb-2.5 text-xl tracking-tight break-words italic sm:mb-4 sm:text-3xl md:text-4xl ${
-              isChapter1 ? "accent-brown" : isChapter2 ? "text-[#520a50]" : "text-[#051738]"
-            }`}
-          >
+          <h2 className="mb-2.5 text-xl tracking-tight break-words italic text-foreground sm:mb-4 sm:text-3xl md:text-4xl">
             {result?.title || "Evaluating Result..."}
           </h2>
-          <p
-            className={`mx-auto mb-5 max-w-[400px] text-[13px] leading-relaxed sm:mb-8 sm:text-[15px] ${
-              isChapter1
-                ? "text-[#8284bf]"
-                : isChapter2
-                  ? "text-[#2f062e]"
-                  : isChapter3
-                    ? "text-[#020a1a]"
-                    : "text-[#3a4f63]"
-            }`}
-          >
+          <p className="mx-auto mb-5 max-w-[400px] text-[13px] leading-relaxed text-muted-foreground sm:mb-8 sm:text-[15px]">
             {result?.body || "Please wait while we calculate your status."}
           </p>
           <div className="mx-auto flex w-full max-w-[280px] flex-col gap-2.5 sm:gap-3">
@@ -537,41 +450,21 @@ export function QuestRenderer({
         ? (tempAnswers[screen.id] as string[]).length > 0
         : true);
 
-    const accentColor = isChapter1
-      ? {
-          bar: "bg-[#8284bf]",
-          barBg: "bg-[#e9e6f6]",
-          border: "border-[#8284bf]/40",
-          closeBg: "bg-[#f3f0fb] hover:bg-[#e6d6f5]",
-          closeStroke: "stroke-[#8284bf]",
-          label: "accent-brown",
-          btn: "bg-[#8284bf] text-white shadow-[#8284bf]/20 hover:bg-[#6b6fa8]",
-        }
-      : isChapter2
-        ? {
-            bar: "bg-[#520a50]",
-            barBg: "bg-[#efdcee]",
-            border: "border-[#520a50]",
-            closeBg: "bg-[#f4e6f3] hover:bg-[#520a50]/10",
-            closeStroke: "stroke-[#520a50]",
-            label: "text-[#520a50]",
-            btn: "bg-[#520a50] text-white shadow-[#520a50]/20 hover:bg-[#2f062e]",
-          }
-        : {
-            bar: "bg-[#051738]",
-            barBg: "bg-[#dfe4ee]",
-            border: "border-[#051738]",
-            closeBg: "bg-[#e8ecf3] hover:bg-[#051738]/10",
-            closeStroke: "stroke-[#051738]",
-            label: "text-[#051738]",
-            btn: "bg-[#051738] text-white shadow-[#051738]/20 hover:bg-[#020a1a]",
-          };
+    const accentColor = {
+      bar: "bg-primary",
+      barBg: "bg-muted",
+      border: "border-primary/40",
+      closeBg: "bg-muted hover:bg-muted/80",
+      closeStroke: "stroke-foreground",
+      label: "text-primary",
+      btn: "bg-primary text-primary-foreground shadow-primary/20 hover:bg-primary/90",
+    };
 
     return (
       <div className="animate-in slide-in-from-right-4 fade-in flex w-full flex-col duration-500">
         {/* Topbar */}
         <div
-          className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-3 border-b border-[#e6ebf3] bg-white/95 px-3 backdrop-blur-sm sm:h-14 sm:gap-4 sm:px-6"
+          className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-3 border-b border-border bg-card/95 px-3 backdrop-blur-sm sm:h-14 sm:gap-4 sm:px-6"
         >
           <button
             onClick={() => setView("landing")}
@@ -613,26 +506,12 @@ export function QuestRenderer({
             </div>
 
             {/* Question */}
-            <h2
-              className={`mb-2 text-xl leading-snug break-words sm:text-2xl md:text-[28px] ${
-                isChapter1 ? "accent-brown" : isChapter2 ? "text-[#520a50]" : "text-[#051738]"
-              }`}
-            >
+            <h2 className="mb-2 text-xl leading-snug break-words text-foreground sm:text-2xl md:text-[28px]">
               {screen.question}
             </h2>
 
             {screen.helper && (
-              <p
-                className={`mb-5 text-sm leading-relaxed sm:mb-7 sm:text-[14px] ${
-                  isChapter1
-                    ? "text-[#8284bf]"
-                    : isChapter2
-                      ? "text-[#2f062e]"
-                      : isChapter3
-                        ? "text-[#020a1a]"
-                        : "text-[#3a4f63]"
-                }`}
-              >
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground sm:mb-7 sm:text-[14px]">
                 {screen.helper}
               </p>
             )}
@@ -643,9 +522,7 @@ export function QuestRenderer({
                 <button
                   type="button"
                   onClick={() => setShowHint((v) => !v)}
-                  className={`flex items-center gap-2 text-[14px] font-bold transition-opacity select-none ${
-                    isChapter1 ? "accent-brown hover:opacity-80" : "text-primary hover:opacity-80"
-                  }`}
+                  className="flex items-center gap-2 text-[14px] font-bold text-primary transition-opacity hover:opacity-80 select-none"
                   aria-expanded={showHint}
                   aria-controls={`hint-panel-${screen.id}`}
                 >
@@ -667,18 +544,10 @@ export function QuestRenderer({
                 {showHint && (
                   <div
                     id={`hint-panel-${screen.id}`}
-                    className={`animate-in slide-in-from-top-2 mt-4 rounded-[16px] p-4 duration-300 sm:p-5 ${
-                      isChapter1
-                        ? "border-[#a97c50]/40 bg-[#f7ede5]"
-                        : isChapter2
-                          ? "border border-[#d5abd2] bg-[#f4e6f3]"
-                          : "border border-[#b7c2d4] bg-[#e8ecf3]"
-                    }`}
+                    className="animate-in slide-in-from-top-2 mt-4 rounded-[16px] border border-border bg-muted/40 p-4 duration-300 sm:p-5"
                   >
                     {screen.hint.intro && (
-                      <p
-                        className={`mb-2 text-[13px] font-bold ${isChapter1 ? "accent-brown" : isChapter2 ? "text-[#520a50]" : "text-[#051738]"}`}
-                      >
+                      <p className="mb-2 text-[13px] font-bold text-foreground">
                         {screen.hint.intro}
                       </p>
                     )}
@@ -686,9 +555,9 @@ export function QuestRenderer({
                       {screen.hint.items.map((it: string, i: number) => (
                         <li
                           key={i}
-                          className={`flex gap-2 text-[13px] leading-relaxed sm:text-[13.5px] ${isChapter1 ? "text-[#8284bf]" : "text-[#3a4f63]"}`}
+                          className="flex gap-2 text-[13px] leading-relaxed text-foreground/80 sm:text-[13.5px]"
                         >
-                          <span className={`${isChapter1 ? "accent-brown" : "text-primary"} mt-1`}>
+                          <span className="mt-1 text-primary">
                             •
                           </span>
                           <span>{it}</span>
@@ -709,53 +578,10 @@ export function QuestRenderer({
                     ? ((val as string[]) || []).includes(opt.value)
                     : val === opt.value;
 
-                const selectedCls = isChapter1
-                  ? "border-[#8284bf] bg-[#f0f1fb] shadow-[0_0_0_3px_rgba(130,132,191,0.10)]"
-                  : isChapter2
-                    ? "border-[#520a50] bg-[#f4e6f3] shadow-[0_0_0_3px_rgba(82,10,80,0.10)]"
-                    : isChapter3
-                      ? "border-[#051738] bg-[#e8ecf3] shadow-[0_0_0_3px_rgba(5,23,56,0.10)]"
-                      : "border-primary bg-primary/5 shadow-[0_0_0_3px_rgba(59,125,216,0.12)]";
-
-                const defaultCls = isChapter1
-                  ? "border-[#8284bf]/40 bg-white hover:border-[#8284bf] hover:bg-[#f0f1fb]"
-                  : isChapter2
-                    ? "border-[#520a50]/40 bg-white hover:border-[#520a50] hover:bg-[#f4e6f3]"
-                    : isChapter3
-                      ? "border-[#051738]/40 bg-white hover:border-[#051738] hover:bg-[#e8ecf3]"
-                      : "border-[#b7c2d4] bg-white hover:border-primary hover:bg-primary/5";
-
-                const radioCls = isSelected
-                  ? isChapter1
-                    ? "border-[#8284bf] bg-[#8284bf]"
-                    : isChapter2
-                      ? "border-[#520a50] bg-[#520a50]"
-                      : isChapter3
-                        ? "border-[#051738] bg-[#051738]"
-                        : "border-primary bg-primary"
-                  : isChapter1
-                    ? "border-[#8284bf]/40 bg-white"
-                    : isChapter2
-                      ? "border-[#520a50]/40 bg-white"
-                      : isChapter3
-                        ? "border-[#051738]/40 bg-white"
-                        : "border-[#b7c2d4] bg-white";
-
-                const labelCls = isSelected
-                  ? isChapter1
-                    ? "accent-brown"
-                    : isChapter2
-                      ? "text-[#520a50]"
-                      : isChapter3
-                        ? "text-[#051738]"
-                        : "text-[#051738]"
-                  : isChapter1
-                    ? "accent-brown/80"
-                    : isChapter2
-                      ? "text-[#520a50]/80"
-                      : isChapter3
-                        ? "text-[#051738]/80"
-                        : "text-[#020a1a]";
+                const selectedCls = "border-primary bg-primary/10 shadow-[0_0_0_3px_rgba(59,125,216,0.12)]";
+                const defaultCls = "border-border bg-card hover:border-primary/60 hover:bg-primary/5";
+                const radioCls = isSelected ? "border-primary bg-primary" : "border-border bg-card";
+                const labelCls = isSelected ? "text-foreground" : "text-foreground/90";
 
                 return (
                   <button
@@ -767,7 +593,7 @@ export function QuestRenderer({
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${radioCls}`}
                     >
                       {isSelected && (
-                        <div className="animate-in zoom-in-50 h-2 w-2 rounded-full bg-white" />
+                        <div className="animate-in zoom-in-50 h-2 w-2 rounded-full bg-primary-foreground" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -777,9 +603,7 @@ export function QuestRenderer({
                         {opt.label}
                       </div>
                       {opt.sub && (
-                        <div
-                          className={`mt-0.5 text-xs leading-relaxed break-words sm:text-[13px] ${isChapter1 ? "text-[#8284bf]" : isChapter2 ? "text-[#2f062e]" : isChapter3 ? "text-[#020a1a]" : "text-[#6b8097]"}`}
-                        >
+                        <div className="mt-0.5 text-xs leading-relaxed break-words text-muted-foreground sm:text-[13px]">
                           {opt.sub}
                         </div>
                       )}

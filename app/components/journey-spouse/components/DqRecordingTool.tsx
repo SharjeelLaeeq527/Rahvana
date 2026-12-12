@@ -61,49 +61,49 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ dqState, actio
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 flex flex-col duration-380">
       <div className="mb-[32px] flex flex-wrap gap-[7px]">
-        <span className="rounded-full border border-[#e8d47a] bg-[#fffbec] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#b38600] uppercase">
+        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-amber-700 dark:text-amber-300 uppercase">
           Major Milestone
         </span>
 
-        <span className="rounded-full border border-[#d0e4f7] bg-[#e8f1fb] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#2d4a6e] uppercase">
+        <span className="rounded-full border border-primary/20 bg-primary/10 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-primary uppercase">
           Tracking Active
         </span>
 
-        <span className="rounded-full border border-[#c9bef2] bg-[#f3f0fb] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#4a2d8a] uppercase">
+        <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-purple-700 dark:text-purple-300 uppercase">
           Dashboard Update
         </span>
       </div>
 
-      <div className="relative mb-[18px] overflow-hidden rounded-[16px] bg-[#1a0a18] p-[22px_26px]">
-        <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-[#b38600] via-[#f0d98a] to-transparent opacity-90" />
+      <div className="relative mb-[18px] overflow-hidden rounded-[16px] bg-[rgb(26,10,24)] p-[22px_26px]">
+        <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-amber-600 via-amber-200 to-transparent opacity-90" />
 
-        <div className="mb-[5px] text-[10px] font-bold tracking-widest text-white/40 uppercase">
+        <div className="mb-[5px] text-[10px] font-bold tracking-widest text-zinc-50/40 uppercase">
           NVC — Documentary Qualification Received
         </div>
 
-        <div className="mb-[6px] text-[22px] text-white/90">
+        <div className="mb-[6px] text-[22px] text-zinc-50/90">
           Your documents have been accepted by NVC
         </div>
 
-        <div className="text-[13px] leading-[1.55] text-white/55">
+        <div className="text-[13px] leading-[1.55] text-zinc-50/55">
           This is a significant milestone. Your case is now documentarily complete.
         </div>
       </div>
 
       {!dqSaved ? (
-        <div className="mb-[14px] rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-[22px_24px]">
+        <div className="mb-[14px] rounded-[16px] border-[1.5px] border-border bg-card p-[22px_24px]">
           <div className="mb-[16px] grid grid-cols-1 gap-[12px] sm:grid-cols-2">
             <input
               type="date"
               value={dqDate}
               max={new Date().toISOString().split("T")[0]}
               onChange={(event) => setDqDate(event.target.value)}
-              className="min-h-[42px] w-full rounded-lg border-[1.5px] border-[#4A7772] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#2E5450] transition-colors outline-none hover:border-[#3C6561] focus:ring-2 focus:ring-[#4A7772]/20"
+              className="min-h-[42px] w-full rounded-lg border-[1.5px] border-primary/50 bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground transition-colors outline-none hover:border-primary focus:ring-2 focus:ring-primary/20"
             />
 
-            <div className="flex min-h-[42px] items-center justify-between rounded-lg border-[1.5px] border-[#d0e4f7] bg-[#f8fbff] px-3.5 py-2">
-              <span className="text-[12px] font-medium text-slate-500">Category: </span>{" "}
-              <span className="text-[13.5px] font-bold text-[#2d4a6e]">IR-1</span>
+            <div className="flex min-h-[42px] items-center justify-between rounded-lg border-[1.5px] border-border bg-muted/40 px-3.5 py-2">
+              <span className="text-[12px] font-medium text-muted-foreground">Category: </span>{" "}
+              <span className="text-[13.5px] font-bold text-primary">IR-1</span>
             </div>
           </div>
 
@@ -111,17 +111,17 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ dqState, actio
             type="button"
             onClick={handleSave}
             disabled={isSaving || !dqDate}
-            className="bg-primary hover:bg-primary/90 w-full rounded-lg py-3 font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-70"
+            className="bg-primary hover:bg-primary/90 w-full rounded-lg py-3 font-bold text-primary-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSaving ? "Saving..." : "Save DQ & Activate Tracking"}
           </button>
         </div>
       ) : (
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
           <div>
-            <div className="text-xs font-bold text-emerald-800">✓ DQ Recorded ({dqDate})</div>
+            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200">✓ DQ Recorded ({dqDate})</div>
 
-            <div className="mt-1 text-[11px] font-medium text-emerald-700">
+            <div className="mt-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
               Category: {selectedCategory}
             </div>
           </div>

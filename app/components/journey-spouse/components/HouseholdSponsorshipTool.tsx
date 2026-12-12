@@ -86,55 +86,53 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
       id: "household_member",
       title: "Household member",
       subtitle: "A relative living with you or on your tax return who adds income to yours.",
-      iconBg: "bg-[#fff7ed] border-[#fed7aa]",
-      iconColor: "text-[#b45309]",
+      iconBg: "bg-amber-500/10 border-amber-500/30",
+      iconColor: "text-amber-700 dark:text-amber-300",
     },
     {
       id: "joint_sponsor",
       title: "Joint sponsor",
       subtitle: "A separate sponsor who meets the full income requirement on their own.",
-      iconBg: "bg-[#f3f0fb] border-[#c9bef2]",
-      iconColor: "text-[#4a2d8a]",
+      iconBg: "bg-purple-500/10 border-purple-500/30",
+      iconColor: "text-purple-700 dark:text-purple-300",
     },
   ] as const;
-
-
 
   return (
     <div className="flex flex-col mt-4">
       <div className="flex gap-[7px] flex-wrap mb-7">
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#f3f0fb] text-[#4a2d8a] border border-[#c9bef2]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/30">
           CEAC Portal
         </span>
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#fff7ed] text-[#b45309] border border-[#fed7aa]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30">
           Financial Sponsorship
         </span>
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#e8f5ef] text-[#15744f] border border-[#a8d9be]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
           Interactive Checklist
         </span>
       </div>
 
       {/* DISTINCTION CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-7">
-        <div className="bg-[#e8f1fb] border-[1.5px] border-[#d0e4f7] rounded-[16px] p-4.5">
-          <div className="text-[10px] font-bold tracking-widest uppercase text-[#2d4a6e] mb-1.5">
+        <div className="bg-primary/10 border-[1.5px] border-primary/20 rounded-[16px] p-4.5">
+          <div className="text-[10px] font-bold tracking-widest uppercase text-primary mb-1.5">
             Joint Sponsor
           </div>
-          <div className="text-[15px] font-semibold text-[#0c1b33] mb-1.5 leading-tight">
+          <div className="text-[15px] font-semibold text-foreground mb-1.5 leading-tight">
             A separate sponsor who meets the income requirement on their own.
           </div>
-          <div className="text-[13px] text-[#3a4f63] leading-relaxed">
+          <div className="text-[13px] text-foreground/80 leading-relaxed">
             A joint sponsor is a U.S. citizen or green card holder who meets the full income requirement independently. They file their own separate sponsorship form and do not need to live with you or be related to you.
           </div>
         </div>
-        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] rounded-[16px] p-4.5">
-          <div className="text-[10px] font-bold tracking-widest uppercase text-[#15744f] mb-1.5">
+        <div className="bg-emerald-500/10 border-[1.5px] border-emerald-500/30 rounded-[16px] p-4.5">
+          <div className="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-300 mb-1.5">
             Household Member
           </div>
-          <div className="text-[15px] font-semibold text-[#0e5c3c] mb-1.5 leading-tight">
+          <div className="text-[15px] font-semibold text-emerald-800 dark:text-emerald-200 mb-1.5 leading-tight">
             A relative in your home who combines income with yours.
           </div>
-          <div className="text-[13px] text-[#3a4f63] leading-relaxed">
+          <div className="text-[13px] text-foreground/80 leading-relaxed">
             A household member is a relative related to you by birth, marriage, or adoption who lives at your same address or is claimed as a dependent on your tax return. When combining their income with yours, you must provide proof of your relationship and proof of your shared address.
           </div>
         </div>
@@ -199,13 +197,13 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
       </div>
 
       {/* SCENARIO BUILDER */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[22px] mb-[18px]">
-        <div className="text-[14px] font-semibold text-[#0c1b33] mb-4">
+      <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[22px] mb-[18px]">
+        <div className="text-[14px] font-semibold text-foreground mb-4">
           Define your scenario, who is involved in the sponsorship?
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold text-[#6b8097] uppercase tracking-wider mb-1.5 ml-0.5">
+            <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 ml-0.5">
               Number of joint sponsors
             </label>
             <CustomDropdown
@@ -220,7 +218,7 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
             />
           </div>
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold text-[#6b8097] uppercase tracking-wider mb-1.5 ml-0.5">
+            <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 ml-0.5">
               Number of household members
             </label>
             <CustomDropdown
@@ -238,8 +236,8 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
         </div>
 
         {hhCount > 0 && (
-          <div className="mt-4 pt-4 border-t border-[#d0e4f7]">
-            <div className="text-[11px] font-bold text-[#6b8097] uppercase tracking-widest mb-3 ml-0.5">
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-3 ml-0.5">
               Household member relationship to the petitioner
             </div>
             <div className="flex flex-col gap-2">
@@ -247,7 +245,7 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
                 const num = idx + 1;
                 return (
                   <div key={num} className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <span className="text-[13px] font-medium text-[#3a4f63] min-w-[140px]">
+                    <span className="text-[13px] font-medium text-foreground/80 min-w-[140px]">
                     </span>
                     <CustomDropdown
                       value={hhRelationships[num] || "other-hh"}
@@ -277,29 +275,29 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
 
       {/* SUMMARY BANNER */}
       {(jsCount > 0 || hhCount > 0) && (
-        <div className="bg-[#0c1b33] rounded-[16px] p-[16px_20px] mb-5 flex flex-wrap gap-x-8 gap-y-4">
+        <div className="bg-[rgb(12,27,51)] rounded-[16px] p-[16px_20px] mb-5 flex flex-wrap gap-x-8 gap-y-4">
           <div className="flex flex-col">
-            <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mb-0.5">
+            <div className="text-[10px] font-semibold tracking-widest uppercase text-zinc-50/40 mb-0.5">
               Joint Sponsors
             </div>
-            <div className="text-[14px] font-semibold text-white/90">
+            <div className="text-[14px] font-semibold text-zinc-50/90">
               {jsCount === 0 ? "None" : `${jsCount} joint sponsor${jsCount > 1 ? "s" : ""}`}
             </div>
             {jsCount > 0 && (
-              <div className="text-[11px] text-white/50 mt-0.5">
+              <div className="text-[11px] text-zinc-50/50 mt-0.5">
                 No relationship-proof checklist required
               </div>
             )}
           </div>
           <div className="flex flex-col">
-            <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mb-0.5">
+            <div className="text-[10px] font-semibold tracking-widest uppercase text-zinc-50/40 mb-0.5">
               Household Members
             </div>
-            <div className="text-[14px] font-semibold text-white/90">
+            <div className="text-[14px] font-semibold text-zinc-50/90">
               {hhCount === 0 ? "None" : `${hhCount} household member${hhCount > 1 ? "s" : ""}`}
             </div>
             {hhCount > 0 && (
-              <div className="text-[11px] text-white/50 mt-0.5">
+              <div className="text-[11px] text-zinc-50/50 mt-0.5">
                 Relationship-proof checklist generated below
               </div>
             )}
@@ -370,21 +368,21 @@ export const HouseholdSponsorshipTool: React.FC<HouseholdSponsorshipToolProps> =
           })()}
         </div>
       ) : jsCount > 0 ? (
-        <div className="bg-white border-[1.5px] border-dashed border-[#d0e4f7] rounded-[16px] p-[32px_24px] text-center mb-5">
-          <div className="text-[14px] font-semibold text-[#6b8097] mb-1.5">
+        <div className="bg-card border-[1.5px] border-dashed border-border rounded-[16px] p-[32px_24px] text-center mb-5">
+          <div className="text-[14px] font-semibold text-muted-foreground mb-1.5">
             No relationship-proof checklist needed
           </div>
-          <div className="text-[13px] text-[#6b8097]">
+          <div className="text-[13px] text-muted-foreground">
             Joint sponsors do not require relationship documentation. Your I-864 forms are the
             primary requirement, see Step 5 for those.
           </div>
         </div>
       ) : (
-        <div className="bg-white border-[1.5px] border-dashed border-[#d0e4f7] rounded-[16px] p-[32px_24px] text-center mb-5">
-          <div className="text-[14px] font-semibold text-[#6b8097] mb-1.5">
+        <div className="bg-card border-[1.5px] border-dashed border-border rounded-[16px] p-[32px_24px] text-center mb-5">
+          <div className="text-[14px] font-semibold text-muted-foreground mb-1.5">
             Set your scenario above
           </div>
-          <div className="text-[13px] text-[#6b8097]">
+          <div className="text-[13px] text-muted-foreground">
             Select the number of joint sponsors and household members to see the relevant checklist.
           </div>
         </div>

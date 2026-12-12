@@ -17,6 +17,10 @@ import { ALL_DOCUMENTS } from "@/lib/document-vault/document-definitions";
 import { UploadedDocument, DocumentRole, DocumentCategory } from "@/lib/document-vault/types";
 import { isDocumentApplicableToJourney } from "@/lib/document-vault/journey-mapping";
 import { isDocumentShareableAcrossCandidates } from "@/lib/document-vault/candidate-sharing";
+import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
+import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
+import type { CandidateProfile } from "@/types/candidate";
 import { createClient as createClientJs } from "@supabase/supabase-js";
 import { encryptFile } from "@/lib/document-vault/file-encryption";
 import { assertRequestBodySize } from "@/lib/security/request-body";
@@ -133,6 +137,11 @@ export async function POST(request: NextRequest) {
     const expirationDateStr = formData.get("expirationDate") as string | undefined;
     const notes = formData.get("notes") as string | undefined;
     const journeyId = formData.get("journeyId") as string | undefined;
+    const rawApplicantId = formData.get("applicantId");
+    const applicantId =
+      typeof rawApplicantId === "string" && rawApplicantId.trim()
+        ? rawApplicantId.trim()
+        : null;
     const shareWithJourneyIdsStr = formData.get("shareWithJourneyIds") as string | undefined;
 
     let shareWithJourneyIds: string[] = [];
@@ -158,7 +167,7 @@ export async function POST(request: NextRequest) {
     // Verify journey exists and belongs to the authenticated user
     const { data: journeyRow, error: journeyError } = await supabase
       .from("journeys")
-      .select("id")
+      .select("id, journey_type")
       .eq("id", journeyId)
       .eq("user_id", user.id)
       .maybeSingle();
@@ -168,6 +177,48 @@ export async function POST(request: NextRequest) {
         { error: "Invalid journey. Document Vault is strictly tied to an active journey." },
         { status: 403 }
       );
+    }
+
+    let effectivePersonName = personName;
+    if (applicantId) {
+      if (!isF4JourneyType(journeyRow.journey_type)) {
+        return NextResponse.json(
+          { error: "Applicant-scoped document uploads are only supported on F-4 journeys." },
+          { status: 400 }
+        );
+      }
+      const { data: profileRow, error: profileError } = await supabase
+        .from("user_profiles")
+        .select("profile_details")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError) {
+        return NextResponse.json({ error: profileError.message }, { status: 500 });
+      }
+
+      const roster: CandidateProfile[] = Array.isArray(
+        (profileRow?.profile_details as Record<string, unknown> | undefined)?.candidates
+      )
+        ? ((profileRow!.profile_details as Record<string, unknown>)
+            .candidates as CandidateProfile[])
+        : [];
+      const candidate = findCandidateForJourneyKey(roster, journeyRow.journey_type);
+      const validApplicant = candidate
+        ? buildApplicantRoster(candidate).find(
+            (a) => a.id === applicantId && !a.removed && a.status !== "removed"
+          )
+        : undefined;
+
+      if (!validApplicant) {
+        return NextResponse.json(
+          { error: "Applicant not found or removed on this F-4 journey." },
+          { status: 400 }
+        );
+      }
+      if (validApplicant.fullName?.trim()) {
+        effectivePersonName = validApplicant.fullName.trim();
+      }
     }
 
     // Fast reject on declared MIME/extension (keep — cheap first pass)
@@ -254,21 +305,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid document definition" }, { status: 400 });
     }
 
-    // Get existing documents for this definition in this journey
+    // Get existing documents for this definition in this journey (scoped by applicant if provided)
     const dbStorage = new DocumentDatabaseStorage(supabase);
     let existingDocs = await dbStorage.getDocumentsByDefId(
       documentDefId,
       user.id,
-      journeyId || undefined
+      journeyId || undefined,
+      applicantId || undefined
     );
 
     // Safety check for rapid sequential uploads
     // If the specific query missed a very recent upload, fallback to global list
     if (existingDocs.length === 0) {
-      const allDocs = await dbStorage.getAllDocuments(user.id, journeyId || undefined);
+      const allDocs = await dbStorage.getAllDocuments(
+        user.id,
+        journeyId || undefined,
+        applicantId || undefined
+      );
       const recentDocs = allDocs.filter(
         (d) =>
-          d.documentDefId === documentDefId && Date.now() - new Date(d.uploadedAt).getTime() < 10000
+          d.documentDefId === documentDefId &&
+          (applicantId ? (d.applicantId ?? null) === applicantId : true) &&
+          Date.now() - new Date(d.uploadedAt).getTime() < 10000
       );
       if (recentDocs.length > 0) {
         existingDocs = recentDocs;
@@ -306,7 +364,7 @@ export async function POST(request: NextRequest) {
     const standardizedFilename = generateStandardizedFilename({
       caseId,
       role,
-      personName,
+      personName: effectivePersonName,
       docKey: documentDef.key,
       date: new Date(),
       version,
@@ -426,6 +484,7 @@ export async function POST(request: NextRequest) {
       status: "UPLOADED",
       notes,
       journeyId: journeyId || null,
+      applicantId,
     };
 
     // Save document metadata to database
@@ -493,6 +552,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Upload error:", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Internal server error" },
+      { status: 500 }
+    );
   }
 }

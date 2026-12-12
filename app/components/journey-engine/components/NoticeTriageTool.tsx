@@ -218,13 +218,13 @@ export const NoticeTriageTool: React.FC<NoticeTriageToolProps> = ({
                   )}
                 </div>
                 <p className="text-[13px] leading-[1.6] text-[#6b8097]">{notice.description}</p>
-                {isSelected && notice.cta && (
+                {/* {isSelected && notice.cta && (
                   <div className="mt-2 flex items-center gap-1 text-[12px] font-semibold"
                     style={{ color: notice.severity === "serious" ? "#b91c1c" : "#2f6fd4" }}>
                     <span>{notice.cta}</span>
                     <ArrowRight className="h-3 w-3" />
                   </div>
-                )}
+                )} */}
               </div>
             </button>
           );

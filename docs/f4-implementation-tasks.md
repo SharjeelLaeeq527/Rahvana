@@ -40,7 +40,10 @@ U.S. citizen petitioner (the account)
 
 ## 0. Decisions to make before writing code
 
-- [ ] **Step-key strategy.** Same problem as IR-4: `hardLockRules.ts`, `stepFeatureMap.ts`,
+- [ ] **Step-key strategy.** Chapter 1 done: it reuses IR-2's Chapter 1 keys as-is
+      (`step_1_1`..`step_1_25`, no I-130A, so every key means the same thing). Still open for
+      Chapters 2 and 3.
+      Original note: Same problem as IR-4: `hardLockRules.ts`, `stepFeatureMap.ts`,
       `StepView.tsx`, `step-checkers.ts` and `reminderRegistry.ts` key on the bare `step_key`.
       Recommendation (same as IR-4): reuse IR-5 keys only where the step means exactly the same
       thing (DS-261, DS-260, medical, interview, 221(g)), give F-4-only steps new keys
@@ -69,8 +72,35 @@ U.S. citizen petitioner (the account)
       each (section 5).
 - [ ] **Pricing: NOT DECIDED YET (blocks section 7).** F-4 is special because Chapter 2 is a wait
 
-- [ ] **Free-tier preview.** Free is locked past Chapter 1 step 1, so the "Who is coming with
-      you?" step would be locked. Decide whether family setup is part of the free preview.
+- [x] **Family roster is NOT in Chapter 1 (decided Dec 2026, reversed the earlier Chapter 1 step).**
+      The derivative count is asked at payment and the people are added in Chapter 2, which already
+      has the equivalent step. `step_1_f4_family` was removed; Chapter 1 numbering is IR-2's again.
+- [x] **JSON engine fields (spec, Dec 2026).** Every step carries `applicant_scope` (`"case"` |
+      `"per_applicant"`) and explicit `dependencies` / `visible_when` (empty `[]` / `{}` allowed).
+      Per-applicant steps add `applicant_visible_when` with only `relation`
+      (`Principal|Spouse|Child`), `minAge`, `status` (`active` / `joining_later`); no key = every
+      active and joining-later person. If the rule can match nobody (spouse-only, 16+ only), the
+      step also needs a case-level `visible_when` on a roster flag the backend derives:
+      `has_derivative_spouse`, `has_derivative_children`, `derivative_count`,
+      `has_applicant_age_16_plus`. All Chapter 1 steps are `case`.
+- [x] **Chapter 1 eligibility checks the petitioner, not the sponsor (decided Dec 2026).** The quest
+      covers the petitioner (U.S. citizen, 21+), the sibling relationship, relationship evidence and
+      beneficiary screening. I-864 / sponsor / domicile questions belong to Chapter 2 (NVC), years
+      later, so they are left out of Chapter 1.
+- [x] **Joining later / after-born children (rule confirmed, 9 FAM 503.3-2(D), 03-03-2023).**
+      A child of a marriage that existed before the principal's admission is a derivative with the
+      same priority date even if born AFTER the principal immigrates (follows to join). A spouse or
+      child acquired after the principal's admission (other than a child of that existing marriage)
+      is NOT a derivative; the principal needs a new F-2A petition. 22 CFR 42.53: acquired after
+      visa issuance but before admission still counts. Roster rules this implies:
+      - an unborn child is not added as a roster entry (no name / DOB); the parent adds the child
+        after the birth, usually as `joining_later` if the principal has already immigrated;
+      - after the principal's admission, the roster must refuse a new spouse, and refuse a new child
+        unless the child is from the marriage that existed at admission (explain the F-2A route);
+      - the roster therefore needs the principal's admission date and the marriage date of the
+        spouse on file.
+      Open: whether the roster tool should also offer an "expecting a baby" note (no sub-tasks).
+- [x] **Free-tier preview:** not an issue for the roster any more (it moved to Chapter 2).
 
 ### Research tasks (answer before building the affected sections)
 
@@ -95,6 +125,34 @@ U.S. citizen petitioner (the account)
 
 ## 1. Journey data (source of truth)
 
+- [x] **Eligibility quest branching (Dec 2026).** Quest screens support `show_if`
+      (`{ "<screenId>": ["value", ...] }`, `lib/journey/questScreens.ts`); QuestRenderer skips hidden
+      screens, counts progress over visible ones, and prunes answers left on screens that no longer
+      apply before scoring and saving. F-4 q2 uses it: father questions only for `half_father`
+      (legitimation only for a birth outside marriage), step questions only for `step`, the adoption
+      question only for `adopted`, "adopted out" only for birth links. Tests:
+      `__tests__/f4/f4-eligibility-quest.test.ts`.
+- [ ] **F-4 risk signals are inert until `lib/case-strength/categories/f4.ts` exists.** No code reads
+      `risk_signals` from any JSON (it documents the rules); the live risk rules are each category's
+      `detectEligibilityRisks`. F-4 runs on GENERIC_PROFILE today, so the eligibility answers raise no
+      dashboard alerts yet (section 10).
+
+- [x] **Chapter 1 written (Dec 2026).** `data/visa-category/f-4.json` holds Chapter 1 only, built
+      from IR-2's Chapter 1: the eligibility quest (`step_1_1`: petitioner, sibling relationship,
+      evidence, beneficiary screening + F-4 wait) and the documents step (`step_1_2`) are new;
+      child-specific copy elsewhere was rewritten for siblings; the CSPA companion tool on
+      `step_1_4` was removed; the priority-date copy (`step_1_15`-`step_1_17`) now treats it as the
+      key F-4 date. Not routed yet (no `JOURNEY_DATA_MAP` entry). Listed in `AWAITING_PROFILE` in
+      `__tests__/case-strength/category-contract.test.ts` until `categories/f4.ts` exists.
+- [x] **Chapter 1 review fixes applied (Dec 2026)** directly in `f-4.json` (the scratchpad build
+      script is retired; edit the JSON). Follow-ups that need CODE, not JSON:
+      - Receipt step (`step_1_15`): the priority date must be required in the receipt tool itself.
+        `registration_panel.manual_fields` (now marked `required: true`) and
+        `step_1_16.tool_data.community` are not read by any component.
+      - I-130 autofill: Part 1 Brother/Sister + the "related by adoption?" question, and the
+        Part 4 list of the beneficiary's spouse and children prefilled from the family roster.
+      - Not verified, so NOT in the copy: "documents on rupee stamp paper are not accepted"
+        (no official source found). Check the State Department Pakistan reciprocity page.
 - [ ] Create `data/visa-category/f-4.json` in the **chapters schema** (copy the shape of
       `ir-5.json`: `journey_type: "F4"`, `journey_name`, `journey_description`,
       `total_estimated_months`, `chapters[]`, `documents`, plus any `*_tutorial_steps` /
@@ -216,11 +274,59 @@ U.S. citizen petitioner (the account)
       shared across siblings.
 - [ ] Removing a derivative: soft remove (`status: "removed"` + reason) so history and uploaded
       documents are kept; their sub-steps disappear.
-- [ ] `PortalWalletManager.tsx` (`NvcFeeModal`): pass the F-4 applicants explicitly. Today it falls
+- [x] **Portal logins are per sibling case, not per person (decided Dec 2026).** CEAC is one login per
+      NVC case (the spouse and children share it; each has their own DS-260 / fee inside it); a
+      following-to-join derivative stays on the same CEAC case with status "Follow-to-join" (CEAC
+      FAQ). The USCIS account is the petitioner's only. Portal Wallet keeps its per-candidate scoping;
+      no per-derivative credential entries.
+- [x] **Courier registration, Islamabad (working assumption, Dec 2026; source: team notes, no link).**
+      ONE courier account per case (the principal sibling's login, stored once in Portal Wallet),
+      with each person added as a dependent. Registration itself is PER PERSON: every applicant,
+      infants included, needs their own passport details, DS-260 confirmation number and pickup /
+      delivery choice. Courier partner AEG: free pickup at AEG offices (Islamabad, Karachi, Lahore,
+      Multan, Sialkot) or paid home delivery, chosen per applicant. One family member may collect
+      all passports with a signed authorization letter listing every applicant plus ID copies.
+      Implications: the Chapter 3 courier step is `per_applicant` (`applicant_visible_when:
+      { "status": ["active"] }`; joining-later people register when they interview), and its tool
+      stores per-person delivery details, not per-person logins.
+- [ ] **Confirm before launch:** the current portal name (USTravelDocs vs usvisascheduling.com was
+      reported) and the rules above, on the Islamabad IV supplement (official pages blocked
+      automated access).
+- [x] `NvcFeeModal` (both `PortalWalletManager.tsx` copies): with no `applicants` passed it now
+      shows only the journey's own (active) candidate, not every candidate on the account (which
+      mixed in other siblings / the other parent / the IR-1 spouse).
+- [ ] `NvcFeeModal`, still open: list the F-4 family (principal + spouse + children) from the
+      Chapter 2 roster, and store the immigrant visa fee PER PERSON. Today the applicant picker is
+      cosmetic: the IV fee is one field per journey whoever is selected.
+- [ ] Original note: `PortalWalletManager.tsx` (`NvcFeeModal`): pass the F-4 applicants explicitly. Today it falls
       back to `candidateCtx.candidates`, which for F-4 would list the other SIBLINGS as if they were
       family members on this case.
 
 ## 5. Candidates (multi-sibling), routing, slugs and feature flag
+
+- [x] **Routing foundation done (Dec 2026):** `F4_ENABLED` / `NEXT_PUBLIC_ENABLE_F4`; `f-4.json` in
+      `JOURNEY_DATA_MAP` + `f4-journey` slug (page.tsx and `JourneyEnvironmentContext`) + hidden-route
+      gate (page + layout); `ROUTES.F4_JOURNEY` / `getJourneyHrefByType`; `getBaseVisaCategory` handles
+      `f4-journey`; `"F-4"` added to `VisaCategory`; `journeyConfig` seeds `f-4.json`; config-loader
+      category map; vault names / labels ("Sibling"). Tests: `__tests__/f4/f4-routing.test.ts`.
+      Still open below: `AddCandidateModal`, launcher modal, explorer card / nav, `routes.ts` SEO.
+- [x] **My Journeys + Sibling relation (Dec 2026):** `"Sibling"` added to `CandidateRelation`
+      (icons in `ActiveCandidateBadge` / `CandidateSwitcherTray`, `getVisaCategoryForRelation` ->
+      F-4, accepted by `candidate/create` only while `F4_ENABLED`); provisioning gives an F-4
+      purchase a `Sibling` candidate (it fell through to `Spouse`). My Journeys: F-4 card entry
+      (`hero-journey.jpg` until an F-4 cover image exists), aliases, multi-candidate branch with
+      "Sibling" labels (an `Other` relation showed as "Parent"), sort order;
+      `journeyProgressService` counts F-4 steps from `f-4.json`. The launcher modal is commented
+      out on My Journeys, so nothing to change there.
+- [x] **Portal Wallet case list (Dec 2026):** F-4 journeys and Sibling candidates get their own
+      branch (journey "F-4", label "Sibling"; they showed as IR-2 "Child" / IR-5 "Parent"). Names come
+      from the candidate who owns the journey key (`findCandidateForJourneyKey`), not "any candidate
+      of the category". The credential key (`candidateId`, derived from the journey key) is unchanged
+      so saved credentials keep showing; switching the app's active candidate now uses the owning
+      roster candidate (`rosterCandidateId`). Applies to IR-2 / IR-5 too.
+- [x] **AddCandidateModal:** "Brother or Sister (F-4 Sibling)" option while `F4_ENABLED`, default when
+      opened from an F-4 journey.
+- [ ] Stripe / pricing for F-4 (section 7) is owned by another developer.
 
 - [ ] `lib/candidate/candidateSyncService.ts`: - `getBaseVisaCategory`: add an explicit `f4` branch. Today `"f4-journey"` falls through to
       the uppercase fallback and returns `"F4-JOURNEY"`, and a bare `"f4"` sits next to the
@@ -258,18 +364,24 @@ U.S. citizen petitioner (the account)
 
 ## 7. Entitlements, pricing and Stripe
 
+- [ ] **No F-4 journey row (and so no My Journeys card) until F-4 can be bought.**
+      `journeys/initialize` creates rows only for paid journeys; a free visit gets an in-memory
+      journey and an empty free row is deleted. To test on staging before checkout works, insert a
+      paid row by hand in the Supabase SQL editor (`journey_type 'f4'`, `subscription_tier
+      'premium'`), then open `/visa-category/f4-journey` once to seed the steps.
+
 > Blocked on the pricing decision (section 0). The Stripe and pricing bug fixes below can be done
 > right away.
 
-- [ ] `lib/stripe/subscriptionCleanup.ts`: **`journeyTypeForVisaCategory` returns `"IR5"` when the
+- [x] `lib/stripe/subscriptionCleanup.ts`: **`journeyTypeForVisaCategory` returns `"IR5"` when the
       category contains a "5", else `"IR1"`**, so an F-4 purchase is treated as IR-1: buying F-4
       could cancel an IR-1 plan, or an IR-1 plan could block an F-4 checkout. Add `F4` (and fix it
       properly for IR-4 at the same time).
-- [ ] `app/(main)/pricing/page.tsx`: add F-4 to `AVAILABLE_VISA_IDS` (flag-gated) and fix every
+- [x] `app/(main)/pricing/page.tsx`: add F-4 to `AVAILABLE_VISA_IDS` (flag-gated) and fix every
       `includes("5")` / `ir5` check (lines ~755, 779, 1080, 1131, 1417, 1430, 1443) that decides
       the category or multi-candidate behaviour; F-4 must get the beneficiary step (siblings count,
       Upgrade vs Add candidate).
-- [ ] `app/api/stripe/checkout`, `verify-session`, `webhook`: `selectedJourneyType`, per-journey
+- [x] `app/api/stripe/checkout`, `verify-session`, `webhook`: `selectedJourneyType`, per-journey
       cancellation and add-candidate paths for F-4; derivatives never create a purchase. Extend
       `__tests__/stripe/{checkout,webhook,subscriptionCleanup}.test.ts`.
 - [ ] `app/context/PlanContext.tsx`: `journeyTiers` resolves `f4`; an unpurchased F-4 stays `free`.
@@ -278,6 +390,11 @@ U.S. citizen petitioner (the account)
 - [ ] Waiting-mode billing, if chosen (section 0): plan state during the priority-date wait and
       how the user is brought back to pay for the rest of NVC and the interview.
 - [ ] Stripe price IDs / env vars if pricing differs.
+- [ ] **Real F-4 prices.** Done with placeholders (Dec 2026): `F4_PLAN_PRICES` in
+      `app/(main)/pricing/data/pricing.ts` copies the default prices. When prices are decided:
+      set them there, set `pricePending: false` for F-4 in `lib/pricing/journeyCategories.ts`,
+      and set `NEXT_PUBLIC_ENABLE_F4_SALES=true` in production. A price different from the
+      default is charged as a dynamic monthly price (annual / 12), like CR-2.
 
 ## 8. Document vault and OCR
 
@@ -318,6 +435,15 @@ applicantId` (`visa_forms_draft.journey_key` is free text, so no migration); ben
 
 ## 10. Case strength, evidence, reminders, tools, guides, services
 
+- [x] **Sponsorship calculator (Dec 2026)**, rules moved to `lib/tools/sponsorship/affidavitOfSupport.ts`:
+      the applicant's spouse can be counted again for non-IR-1 cases; "Brother or sister (F-4)"
+      relationship + F-4 auto-detect; I-864EZ blocked when more than one person immigrates; joint
+      sponsors tested on their own (at most two); asset multiplier fixed (parents were 3x, now 5x).
+      The last two also change IR-1 / IR-2 / IR-5 results.
+- [ ] Sponsorship, still open: prefill spouse / children from the family roster (Chapter 2); split
+      the family between two joint sponsors; separate I-864 for anyone coming more than 6 months
+      after the principal; an F-4 note that the calculation is only a rough guide until NVC.
+
 - [ ] `lib/case-strength/categories/f4.ts`: `CaseStrengthProfile` (`COMMON_STEP_CHECKERS` + F-4
       overrides, `stepRefs`, `baselineFields`, `caseScore: { model: "weighted" }`).
       `detectEligibilityRisks`: petitioner not a citizen or under 21; no shared-parent proof;
@@ -332,6 +458,12 @@ applicantId` (`visa_forms_draft.journey_key` is free text, so no migration); ben
       certificates, the I-130, and each DS-260; parents' names must match on both siblings'
       documents.
 - [ ] `lib/questionnaire/f4-questionnaire.ts` + register in `lib/questionnaire/index.ts`.
+- [x] **Reminders, Chapter 1 (Dec 2026):** engine StepView treats F-4 as the no-I-130A layout with
+      IR-2's milestone map (it used IR-1's keys, so the USCIS-account card, file pre-check,
+      pre-submission snapshot and `submissionDate` / `uscisAccountCreated` fired on the wrong steps);
+      `c1_case_status_check` stops at I-130 approval OR the NVC number (new `any` suppress condition),
+      all categories, and no longer says "6-24 months"; `ReminderEngine` has an `f-4` document
+      config; fixed "[object Object]" in the missing-documents reminder body (all categories).
 - [ ] Reminders (`lib/notifications/reminderRegistry.ts`, `lib/reminders/ReminderEngine.ts`):
       monthly priority-date check; 203(g) one-year window; per-child CSPA age watch; passport
       expiry per applicant during the wait; police certificate and medical validity; tax-year

@@ -132,7 +132,7 @@ export function VisaEligibilityTool() {
         else if (["IR-5", "IR5"].includes(vt)) newAnswers.relationship = "PARENT";
         else if (["IR-2", "F1", "F2A", "F2B", "F3", "IR2"].includes(vt))
           newAnswers.relationship = "CHILD";
-        else if (["F4"].includes(vt)) newAnswers.relationship = "SIBLING";
+        else if (["F-4", "F4"].includes(vt)) newAnswers.relationship = "SIBLING";
         else if (["K-1", "K1"].includes(vt)) newAnswers.relationship = "FIANCE";
       }
 

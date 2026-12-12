@@ -13,6 +13,11 @@ export async function GET(req: NextRequest) {
     // embedded service views). Default → standalone only (My Resources), i.e. journey rows hidden.
     const scope = searchParams.get("scope");
     const journeySlug = searchParams.get("journeySlug");
+    const applicantId = searchParams.get("applicantId");
+    // F-4 only (the client sends applicantId for F-4 journeys). A journey row saved
+    // without an applicant_id defaulted to the principal, so it counts as theirs.
+    const matchesApplicant = (item: { applicant_id?: string | null }) =>
+      !applicantId || (item.applicant_id || "principal") === applicantId;
 
     // 1. Authenticate user session
     const authClient = await createClient();
@@ -114,16 +119,19 @@ export async function GET(req: NextRequest) {
 
     // Origin split: journey-scoped rows vs standalone rows. Legacy rows without a
     // source are treated as standalone so My Resources keeps showing them.
-
     if (scope === "journey") {
       sindhPccRequests = sindhPccRequests.filter(
         (item: any) =>
-          item.source === "journey" && (!journeySlug || item.journey_slug === journeySlug)
+          item.source === "journey" &&
+          (!journeySlug || item.journey_slug === journeySlug) &&
+          matchesApplicant(item)
       );
 
       medicalAppointments = medicalAppointments.filter(
         (item: any) =>
-          item.source === "journey" && (!journeySlug || item.journey_slug === journeySlug)
+          item.source === "journey" &&
+          (!journeySlug || item.journey_slug === journeySlug) &&
+          matchesApplicant(item)
       );
 
       consultationBookings = consultationBookings.filter(

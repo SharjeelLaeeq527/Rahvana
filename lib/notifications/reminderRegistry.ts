@@ -35,6 +35,7 @@ export type SuppressCondition =
   | { type: "metadata_key_exists"; metadataKey: string } // stop when metadata key is set
   | { type: "metadata_key_value"; metadataKey: string; value: string } // stop when key = value
   | { type: "ceac_status_beyond"; groups: string[] } // stop when CEAC advances
+  | { type: "any"; conditions: SuppressCondition[] } // stop when ANY of these holds
   | { type: "never" }; // never auto-cancel
 
 /** What event starts this reminder chain */
@@ -167,14 +168,23 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
     kind: "WAITING",
     origin: "journey",
     trigger: { type: "metadata_key_exists", metadataKey: "receiptNum" },
-    // Suppress when NVC Case Number exists = USCIS approved + NVC phase started
-    suppressWhen: { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+    // Stop once the I-130 is approved (approvalDate, set by the approval step) or the NVC phase
+    // has started (nvcCaseNum). Approval matters for F-4: NVC only opens the case when the
+    // priority date is near current, often 10+ years later, so waiting for nvcCaseNum alone sent
+    // this every month for years after approval.
+    suppressWhen: {
+      type: "any",
+      conditions: [
+        { type: "metadata_key_exists", metadataKey: "approvalDate" },
+        { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+      ],
+    },
     delayDays: 30,
     recurring: { intervalDays: 30 },
     priority: "normal",
     channels: ["push"],
     title: "Check your USCIS case status",
-    body: "Log into your USCIS online account and check your I-130 case status. Cases typically take 6-24 months. Update your journey when you receive a Notice of Approval.",
+    body: "Log into your USCIS online account and check your I-130 case status. Processing time depends on the category; sibling petitions can take years. Update your journey when you receive a Notice of Approval.",
     actionLabel: "Open USCIS Portal",
     actionUrl: "https://my.uscis.gov/", // External URL — always the same
   },
@@ -191,7 +201,14 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
     origin: "journey",
     // Triggered only by F-4 PriorityDateWaitTool metadata so non-F4 journeys never receive it
     trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
-    suppressWhen: { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+    // Stops once the wait is over: the user finished the wait step or NVC opened the case.
+    suppressWhen: {
+      type: "any",
+      conditions: [
+        { type: "step_completed", stepKey: "step_2_f4_pd_wait" },
+        { type: "metadata_key_exists", metadataKey: "nvcCaseNum" },
+      ],
+    },
     delayDays: 30,
     recurring: { intervalDays: 30 },
     priority: "normal",
@@ -200,6 +217,62 @@ export const REMINDER_REGISTRY: JourneyReminderDef[] = [
     body: "The U.S. Department of State publishes updated F-4 Dates for Filing and Final Action Dates each month. Check whether your sibling's priority date has advanced.",
     actionLabel: "Open Visa Bulletin",
     actionUrl: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+  },
+
+  {
+    id: "c2_f4_ina203g_1yr_warning",
+    // Own group: the wait-period group is cancelled when the wait ends, which is exactly
+    // when this warning starts to matter.
+    group: "c2_f4_ina203g",
+    chapter: 2,
+    kind: "WAITING",
+    origin: "journey",
+    // The 203(g) year runs from NVC's visa-availability notice, not from the start of the
+    // wait. The user finishes the F-4-only wait step when their priority date is current,
+    // which is when NVC opens the case. Starting on the wait tool's save sent a monthly push
+    // for the whole (often 15+ year) wait.
+    trigger: { type: "step_completed", stepKey: "step_2_f4_pd_wait" },
+    suppressWhen: { type: "metadata_key_exists", metadataKey: "dqSaved" },
+    delayDays: 300,
+    recurring: { intervalDays: 30 },
+    priority: "high",
+    channels: ["push"],
+    title: "Keep your F-4 case active (INA 203(g) 1-year rule)",
+    body: "Once NVC notifies you that your F-4 case is open or a visa is available, contact NVC or act in CEAC at least once every 12 months so the petition is not terminated.",
+    actionLabel: "Open CEAC",
+    actionUrl: "https://ceac.state.gov/IV/Login.aspx",
+  },
+
+  {
+    id: "c2_f4_cspa_watch",
+    group: "c2_f4_cspa_watch",
+    chapter: 2,
+    kind: "WAITING",
+    origin: "journey",
+    trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
+    suppressWhen: { type: "metadata_key_exists", metadataKey: "dqSaved" },
+    delayDays: 90,
+    recurring: { intervalDays: 90 },
+    priority: "normal",
+    channels: ["push"],
+    title: "Review CSPA age protection for derivative children",
+    body: "If any unmarried child is approaching age 21, verify their F-4 CSPA age and ensure DS-260 or IV fee action is taken within 1 year of visa availability.",
+  },
+
+  {
+    id: "c2_f4_wait_passport_check",
+    group: "c2_f4_wait_docs",
+    chapter: 2,
+    kind: "WAITING",
+    origin: "journey",
+    trigger: { type: "metadata_key_exists", metadataKey: "f4PriorityDateWait" },
+    suppressWhen: { type: "metadata_key_exists", metadataKey: "interviewDate" },
+    delayDays: 180,
+    recurring: { intervalDays: 180 },
+    priority: "normal",
+    channels: ["push"],
+    title: "Check family passports & NADRA records during F-4 wait",
+    body: "Confirm passports for the principal sibling and all accompanying derivatives remain valid and spellings match NADRA records. Wait until NVC/interview stages before getting PCCs or medicals.",
   },
 
   {

@@ -9,6 +9,7 @@ import {
   type JourneyServiceAccess,
 } from "@/lib/journey/journeyServiceAccess";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { resolveF4ServiceApplicant } from "@/lib/journey/f4ServiceApplicant";
 
 export async function POST(req: NextRequest) {
   console.log("=== Starting appointment submission ===");
@@ -53,6 +54,25 @@ export async function POST(req: NextRequest) {
       }
       journeyPlan = access;
     }
+
+    // F-4: each request belongs to one applicant (principal or a derivative). The
+    // journey row's type is "f4" / "f4_candidateN", so the check goes through
+    // isF4JourneyType, never a literal "F4".
+    let f4ApplicantId: string | null = null;
+    if (isJourneyBooking && journeyPlan) {
+      const applicant = await resolveF4ServiceApplicant(
+        supabase,
+        currentUserId,
+        journeyPlan.journeyType,
+        formData.applicantId || formData.applicant_id,
+        formData.candidateId || formData.candidate_id || null
+      );
+      if (!applicant.ok) {
+        return Response.json({ error: applicant.error }, { status: applicant.status });
+      }
+      f4ApplicantId = applicant.applicantId;
+    }
+
     console.log("Received form data:", {
       location: formData.location,
       numberOfApplicants: formData.numberOfApplicants,
@@ -140,6 +160,7 @@ export async function POST(req: NextRequest) {
       admin_notes?: string;
       user_id?: string | null;
       candidate_id?: string | null;
+      applicant_id?: string | null;
       candidate_role?: string | null;
       candidate_name?: string | null;
       source?: string | null;
@@ -197,6 +218,8 @@ export async function POST(req: NextRequest) {
         ? `[Candidate: ${formData.candidate_id}] ${formData.candidate_name || ""}`.trim()
         : "",
       candidate_id: formData.candidateId || formData.candidate_id || null,
+      // F-4 only: Store the selected applicant ID
+      applicant_id: f4ApplicantId,
       candidate_role: formData.candidateRole || formData.candidate_role || null,
       candidate_name: formData.candidateName || formData.candidate_name || null,
       // Origin tagging: 'journey' rows are hidden from standalone My Resources.
@@ -242,8 +265,15 @@ export async function POST(req: NextRequest) {
     if (journeyPlan) {
       const refused = await spendJourneyServiceUse(currentUserId, "medical_booking", journeyPlan);
       if (refused) {
-        await supabase.from("appointments").delete().eq("id", appointment.id).eq("user_id", currentUserId);
-        return Response.json({ error: refused.error, code: refused.code }, { status: refused.status });
+        await supabase
+          .from("appointments")
+          .delete()
+          .eq("id", appointment.id)
+          .eq("user_id", currentUserId);
+        return Response.json(
+          { error: refused.error, code: refused.code },
+          { status: refused.status }
+        );
       }
     }
 

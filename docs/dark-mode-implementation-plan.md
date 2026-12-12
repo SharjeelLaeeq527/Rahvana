@@ -121,7 +121,13 @@ routes are still light, `npx tsc --noEmit` is clean, `npm run check:colors` pass
 
 ---
 
-## Phase 3: Global shell
+## Phase 3: Global shell - DONE (pending a visual check on staging)
+
+Leftover colours that are deliberate (light value kept, `dark:` variant added, or same in both
+themes): tier badge colours in `UpgradeModal` / `PageGate` / `ResultGate`; the dark `Footer`; the
+SiteHeader home-hero (transparent) state; the dark Quick Access tooltip and the image-zoom
+overlay. `components/ui/lamp.tsx` (home only) moves to Phase 7; the PDF editor's
+`SelectionHandles` stays light. The chat widget already used shadcn tokens.
 
 Convert:
 
@@ -217,6 +223,31 @@ Progress:
   (`app/globals.css`, classes `bg-about-paper`, `text-about-ink`, `text-about-teal-ink`, ...):
   light keeps the original design exactly, dark maps them onto the global tokens. The navy
   band, teal bands and avatar colours stay the same in both themes.
+- [x] `UpgradeModal`: done in Phase 3 (tier colours kept with `dark:` variants).
+- [x] Interview Prep (all of `/interview-prep`), 221(g) Planner (`/221g-action-planner`; the
+  exported Word / print document stays light), PDF Toolkit (`/pdf-processing`; the PDF editor
+  stays light through `.theme-light`), Smart Form library (`=/visa-forms`, page only) and the
+  Sponsorship calculator (`=/affidavit-support-calculator`, page only).
+- [x] `MultiStepForm` (form wizard, `app/components/forms/auto-visaform-filling/*`) and the shared
+  `MobileBottomSheet`: `/visa-forms` is now a prefix entry (library + wizard).
+- [x] `/affidavit-support-calculator/guide`: the entry is now a prefix (calculator + guide).
+- [x] Services (all four): shared `service-skin.css` (the `.svk` neutrals are variables, `.dark .svk` flips them; the left pane keeps its deep service colour, accents get dark tints), Consultation (`/book-consultation`), Medical (`/book-appointment`), PCC (`/police-verification`, the letter previews stay light via `theme-light`) and Document Translation (`/document-translation`, all sub-pages). `JourneyServiceModule` keeps its navy decision card dark in both themes.
+- Owned by another developer: Snap & Sign, CSPA, Case Status.
+
+Tools on this pass use `light-dark()` in a few inline styles (Interview Prep category cards,
+Sponsorship accent text): it needs Chrome 123+, Safari 17.5+, Firefox 120+ and relies on the
+`color-scheme` set per theme. Older browsers drop the whole declaration (the colour falls back to
+the inherited text colour), so check those spots if older browsers matter.
+
+**Light islands (`.theme-light`).** Put `theme-light` on an element that must stay light on a
+dark route (paper-like UI: the PDF editor overlay and its portalled dialogs / menus). It re-applies
+the light tokens to that subtree and switches off every `dark:` variant inside it. A portalled
+child (shadcn Dialog / DropdownMenu content) leaves the island, so give its content element
+`theme-light` too.
+
+**Route entries.** `lib/theme/darkReadyRoutes.ts` takes a prefix (`"/interview-prep"` = the page
+and everything under it) or an exact path (`"=/visa-forms"` = that page only). Use the exact form
+when a page is done but a page under it is not.
 
 How to convert a tool on `ToolLayout`:
 - Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
@@ -267,6 +298,20 @@ How to convert a tool on `ToolLayout`:
    or lower opacity in dark.
 3. Rebuild gradients and hero sections from tokens.
 4. Add marketing routes to the list page by page, home page last.
+
+Progress:
+- [x] Pricing (`/pricing`, dark-ready): neutrals to tokens; plan cards (basic / premium / executive)
+  get `dark:` variants from the `--pg-*` vars in `globals.css` `.dark`; the explorer card
+  (`journey-explorer-card.tsx`) is tokenised too.
+- [x] Home hero (`(main)/home-page/herosection.tsx`): inline colours are CSS vars (`--hx-*` in
+  `globals.css`, light values = the old literals). Neutrals use the global tokens.
+- [x] Home (`/`, dark-ready): `app/page.tsx`, `components/home-page/*`, `(main)/home-page/*`, the
+  contact section (`Contact/GetInTouch.tsx`) and the chapter chips in `data/home-page-data.ts`.
+  Neutral literals map to the global tokens. Every other literal became a generated variable
+  `--hc{b|l|f}-<hex>` (fill / line / text) in the "Home page colours" block of `globals.css`: light =
+  the original hex, dark = a navy tint for light fills and lines, a lighter tint for dark text.
+  Shadows, SVG `fill=` / `stroke=` attributes and light text on coloured buttons keep their hex.
+  To retune a dark colour, edit its value in that `.dark` block, not the TSX.
 
 ---
 

@@ -23,6 +23,7 @@ export interface MedicalAppointmentRow {
   created_at?: string;
   source?: string;
   journey_slug?: string;
+  applicant_id?: string; // F-4: identifies which applicant submitted this request
 }
 
 export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAppointmentRow }) {
@@ -36,6 +37,12 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
           <p className="mt-0.5 text-xs text-subtle capitalize">
             Location: {appointment.location}
           </p>
+          {/* F-4: Show applicant ID if present */}
+          {appointment.applicant_id && (
+            <p className="mt-1 text-xs text-subtle">
+              <span className="font-medium">Applicant ID:</span> {appointment.applicant_id}
+            </p>
+          )}
         </div>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
@@ -83,7 +90,11 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         </div>
       </div>
       {appointment.notes && (
+<<<<<<< HEAD
         <div className="mt-2 rounded bg-surface-sunken/50 p-2 text-xs text-subtle">
+=======
+        <div className="mt-2 rounded bg-surface-sunken p-2 text-xs text-subtle">
+>>>>>>> 5707336d318f1afd80af19416901e92259e02c39
           <span className="font-semibold">Note:</span> {appointment.notes}
         </div>
       )}

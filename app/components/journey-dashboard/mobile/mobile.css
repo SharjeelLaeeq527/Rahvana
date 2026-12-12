@@ -2,6 +2,7 @@
    Scoped to .rvm; keeps its own font and palette, separate from desktop. */
 .rvm {
   --ink: #13201f; --mu: #6f7a79; --teal: #0e5a5e; --teald: #093f43; --tl: #e1edec; --tm: #c3dad7;
+  --surface: #ffffff; --surface-glass: #ffffffc4;
   --sand: #ece2cb; --clay: #a8691f; --clayl: #f3e5cb; --brick: #a8453d; --brickl: #f1dcd8;
   --bg: #f1efea;
   --sh: 0 0 0 1px #13201f0d, 0 4px 16px #13201f08;
@@ -270,7 +271,7 @@
 .rvm .cats { display: flex; flex-wrap: wrap; gap: 6px; }
 .rvm .cats button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #13201f1f; font-size: 12px; font-weight: 600; }
 .rvm .cats button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.rvm .cats button.on { box-shadow: inset 0 0 0 1.5px var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); }
+.rvm .cats button.on { box-shadow: inset 0 0 0 1.5px var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
 .rvm .btn:disabled { opacity: .45; }
 
 /* Short phones (e.g. 375 x 667): tighten spacing before any scaling kicks in */
@@ -378,7 +379,7 @@
   .rvm .upl h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
   .rvm .ul { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #13201f0f; width: 100%; }
   .rvm .ul:last-child { border: 0; }
-  .rvm .ul .dp { width: 42px; height: 42px; border-radius: 13px; background: color-mix(in srgb, var(--c) 16%, #fff); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; flex: none; }
+  .rvm .ul .dp { width: 42px; height: 42px; border-radius: 13px; background: color-mix(in srgb, var(--c) 16%, var(--surface)); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; flex: none; }
   .rvm .ul .dp i { font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--mu); }
   .rvm .ul .dp b { font-size: 16px; font-weight: 700; }
   .rvm .ul .ut { flex: 1; min-width: 0; }
@@ -418,6 +419,10 @@
   /* Text */
   --ink:   #e2e8f0;       /* was #13201f */
   --mu:    #94a3b8;       /* was #6f7a79 */
+
+  /* Surfaces */
+  --surface: #111f20;
+  --surface-glass: rgba(17, 31, 32, 0.85);
 
   /* Brand teal */
   --teal:  #2dd4bf;       /* was #0e5a5e */
@@ -470,4 +475,41 @@
 /* Notes / plan locked overlay */
 .dark .rvm .csk b {
   color: var(--ink);
+}
+
+/* Additional mobile surfaces, pills, sheets, and form controls */
+.dark .rvm .stp,
+.dark .rvm .cc,
+.dark .rvm .tip1 .tile,
+.dark .rvm .fc,
+.dark .rvm .ht .tile,
+.dark .rvm .nt,
+.dark .rvm .sh,
+.dark .rvm .cats button {
+  background: var(--surface);
+  color: var(--ink);
+}
+.dark .rvm .c3 span {
+  background: var(--surface-glass);
+  color: var(--ink);
+}
+.dark .rvm .c3 .cur {
+  background: var(--teal);
+  color: #0d1717;
+}
+.dark .rvm .nav {
+  background: rgba(17, 31, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark .rvm .rs.n i {
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 2.5px rgba(255, 255, 255, 0.2);
+}
+.dark .rvm .fm input {
+  background: #1a2e30;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+.dark .rvm .cats button {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }

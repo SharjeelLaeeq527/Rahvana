@@ -77,7 +77,7 @@ const LiveBackground = () => {
       <BannerMotion.div
         className="absolute h-[260px] w-[260px] rounded-full opacity-20 mix-blend-screen sm:h-[500px] sm:w-[500px]"
         style={{
-          backgroundColor: "#afdbdb",
+          backgroundColor: "var(--hcb-afdbdb)",
           filter: "blur(80px)",
           top: "-10%",
           left: "-12%",
@@ -88,7 +88,7 @@ const LiveBackground = () => {
       <BannerMotion.div
         className="absolute h-[220px] w-[220px] rounded-full opacity-20 mix-blend-screen sm:h-[400px] sm:w-[400px]"
         style={{
-          backgroundColor: "#db8090",
+          backgroundColor: "var(--hcb-db8090)",
           filter: "blur(80px)",
           right: "-12%",
           bottom: "-14%",
@@ -104,7 +104,7 @@ const LiveBackground = () => {
       <BannerMotion.div
         className="absolute h-[160px] w-[160px] rounded-full opacity-10 mix-blend-screen sm:h-[300px] sm:w-[300px]"
         style={{
-          backgroundColor: "#cdadcc",
+          backgroundColor: "var(--hcb-cdadcc)",
           filter: "blur(60px)",
           left: "52%",
           top: "12%",
@@ -121,7 +121,7 @@ const LiveBackground = () => {
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: "radial-gradient(#afdbdb 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(var(--hcb-afdbdb) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -131,8 +131,8 @@ const LiveBackground = () => {
         style={{
           width: "220px",
           height: "220px",
-          backgroundColor: "rgba(175, 219, 219, 0.02)",
-          border: "1px dashed rgba(175, 219, 219, 0.15)",
+          backgroundColor: "color-mix(in srgb, var(--hcb-afdbdb) 2%, transparent)",
+          border: "1px dashed color-mix(in srgb, var(--hcl-afdbdb) 15%, transparent)",
         }}
         animate={{ rotate: 360 }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
@@ -153,7 +153,7 @@ const LiveBackground = () => {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-90">
             <Icons.Plane
               className="h-4 w-4 sm:h-7 sm:w-7"
-              color="#db8090"
+              color="var(--hcf-db8090)"
               fill="#db8090"
               opacity={0.7}
             />
@@ -167,7 +167,7 @@ const LiveBackground = () => {
           style={{ width: "360px", height: "360px" }}
         >
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 -rotate-90">
-            <Icons.Plane className="h-3.5 w-3.5 sm:h-5 sm:w-5" color="#cdadcc" opacity={0.5} />
+            <Icons.Plane className="h-3.5 w-3.5 sm:h-5 sm:w-5" color="var(--hcf-cdadcc)" opacity={0.5} />
           </div>
         </BannerMotion.div>
       </BannerMotion.div>
@@ -175,20 +175,20 @@ const LiveBackground = () => {
       <BannerMotion.div
         className="absolute top-[16%] left-[58%] z-0 rounded-xl p-2.5 shadow-2xl backdrop-blur-md sm:top-[20%] sm:left-[55%] sm:z-20 sm:p-3.5"
         style={{
-          backgroundColor: "rgba(205, 173, 204, 0.15)",
-          border: "1px solid rgba(205, 173, 204, 0.2)",
+          backgroundColor: "color-mix(in srgb, var(--hcb-cdadcc) 15%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--hcl-cdadcc) 20%, transparent)",
         }}
         animate={{ y: [0, -20, 0], rotate: [-5, 5, -5] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Icons.FileText className="h-4 w-4 sm:h-7 sm:w-7" color="#cdadcc" strokeWidth={1.5} />
+        <Icons.FileText className="h-4 w-4 sm:h-7 sm:w-7" color="var(--hcf-cdadcc)" strokeWidth={1.5} />
       </BannerMotion.div>
 
       <BannerMotion.div
         className="absolute bottom-[16%] left-[10%] z-0 rounded-xl p-2.5 shadow-2xl backdrop-blur-md sm:bottom-[20%] sm:left-[40%] sm:z-20 sm:p-3.5"
         style={{
-          backgroundColor: "rgba(219, 128, 144, 0.15)",
-          border: "1px solid rgba(219, 128, 144, 0.2)",
+          backgroundColor: "color-mix(in srgb, var(--hcb-db8090) 15%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--hcl-db8090) 20%, transparent)",
         }}
         animate={{ y: [0, 15, 0], scale: [1, 1.05, 1], rotate: [5, -5, 5] }}
         transition={{
@@ -198,14 +198,14 @@ const LiveBackground = () => {
           delay: 1,
         }}
       >
-        <Icons.MessagesSquare className="h-4 w-4 sm:h-7 sm:w-7" color="#db8090" strokeWidth={1.5} />
+        <Icons.MessagesSquare className="h-4 w-4 sm:h-7 sm:w-7" color="var(--hcf-db8090)" strokeWidth={1.5} />
       </BannerMotion.div>
 
       <BannerMotion.div
         className="absolute top-[72%] right-[28%] z-0 rounded-full p-2 backdrop-blur-md sm:top-[70%] sm:right-[35%] sm:z-10 sm:p-2.5"
         style={{
-          backgroundColor: "rgba(175, 219, 219, 0.15)",
-          border: "1px solid rgba(175, 219, 219, 0.2)",
+          backgroundColor: "color-mix(in srgb, var(--hcb-afdbdb) 15%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--hcl-afdbdb) 20%, transparent)",
         }}
         animate={{ y: [0, -12, 0], scale: [1, 1.1, 1] }}
         transition={{
@@ -421,11 +421,11 @@ function RoadmapProvider({ children }: { children: React.ReactNode }) {
   }, [pathSegments]);
 
   const strokeColors: Record<AnchorColor, string> = {
-    teal: "#0d7377",
-    amber: "#8a6200",
-    purple: "#4a2d8a",
-    rose: "#c0596a",
-    green: "#15744f",
+    teal: "var(--hcf-0d7377)",
+    amber: "var(--hcf-8a6200)",
+    purple: "var(--hcf-4a2d8a)",
+    rose: "var(--hcf-c0596a)",
+    green: "var(--hcf-15744f)",
   };
 
   // Compute each segment's scroll progress once and reuse it for the SVG
@@ -594,13 +594,13 @@ function Annotation({
       } pointer-events-none`}
     >
       <p
-        className={`${caveat.className} text-lg leading-tight font-medium text-slate-500 md:text-xl`}
+        className={`${caveat.className} text-lg leading-tight font-medium text-subtle md:text-xl`}
       >
         {text}
       </p>
       {direction === "left" ? (
         <svg
-          className={`-mt-1 ml-6 h-10 w-10 text-slate-400/80 ${arrowRotation || "rotate-[-25deg]"}`}
+          className={`-mt-1 ml-6 h-10 w-10 text-faint/80 ${arrowRotation || "rotate-[-25deg]"}`}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -614,7 +614,7 @@ function Annotation({
         </svg>
       ) : (
         <svg
-          className={`-mt-1 mr-6 h-10 w-10 text-slate-400/80 ${arrowRotation || "rotate-[75deg]"}`}
+          className={`-mt-1 mr-6 h-10 w-10 text-faint/80 ${arrowRotation || "rotate-[75deg]"}`}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -646,11 +646,11 @@ function NodeCircle({
   href?: string;
 }) {
   const colorClasses = {
-    teal: { bg: "bg-[#0d7377]" },
-    amber: { bg: "bg-[#8a6200]" },
-    purple: { bg: "bg-[#4a2d8a]" },
-    rose: { bg: "bg-[#c0596a]" },
-    green: { bg: "bg-[#15744f]" },
+    teal: { bg: "bg-[var(--hcb-0d7377)]" },
+    amber: { bg: "bg-[var(--hcb-8a6200)]" },
+    purple: { bg: "bg-[var(--hcb-4a2d8a)]" },
+    rose: { bg: "bg-[var(--hcb-c0596a)]" },
+    green: { bg: "bg-[var(--hcb-15744f)]" },
   };
 
   const isInteractive = !!(onClick || href);
@@ -661,7 +661,7 @@ function NodeCircle({
   // mint-tinted section background. Static roadmap markers stay flat solid.
   const circleBg =
     isInteractive && color === "green"
-      ? "bg-gradient-to-br from-[#0e6b52] to-[#0a5240] group-hover:from-[#149470] group-hover:to-[#0e6b52]"
+      ? "bg-gradient-to-br from-[var(--hcb-0e6b52)] to-[var(--hcb-0a5240)] group-hover:from-[var(--hcb-149470)] group-hover:to-[var(--hcb-0e6b52)]"
       : colorClasses[color].bg;
 
   // href takes precedence and renders a real navigable link; onClick without
@@ -693,11 +693,11 @@ function NodeCircle({
           {isInteractive && (
             <>
               <span
-                className="pointer-events-none absolute -inset-5 rounded-full bg-[#0e6b52]/[0.08]"
+                className="pointer-events-none absolute -inset-5 rounded-full bg-[var(--hcb-0e6b52)]/[0.08]"
                 aria-hidden="true"
               />
               <span
-                className="pointer-events-none absolute -inset-2.5 rounded-full bg-[#0e6b52]/[0.12]"
+                className="pointer-events-none absolute -inset-2.5 rounded-full bg-[var(--hcb-0e6b52)]/[0.12]"
                 aria-hidden="true"
               />
             </>
@@ -708,7 +708,7 @@ function NodeCircle({
       </Wrapper>
       {label && (
         <div className="relative z-20 mt-3 text-center">
-          <h4 className="relative z-20 inline-block rounded-full border border-slate-200/50 bg-white/95 px-4 py-1.5 text-lg font-bold text-slate-800 shadow-sm backdrop-blur-md">
+          <h4 className="relative z-20 inline-block rounded-full border border-line/50 bg-surface-raised/95 px-4 py-1.5 text-lg font-bold text-strong shadow-sm backdrop-blur-md">
             {label}
           </h4>
         </div>
@@ -745,7 +745,7 @@ function VoiceLine({
 // styling language from the paragraph copy used in Rahvana's sections.
 function VoiceSubtext({ children }: { children: React.ReactNode }) {
   return (
-    <p className={`${caveat.className} max-w-sm text-lg leading-relaxed text-slate-500 md:text-xl`}>
+    <p className={`${caveat.className} max-w-sm text-lg leading-relaxed text-subtle md:text-xl`}>
       {children}
     </p>
   );
@@ -936,7 +936,7 @@ function HomePageContent() {
           <div className="flex flex-col">
             {/* Use the new styled hero, but keep the same CTA and header logic */}
 
-            <div className={`min-h-screen w-full bg-slate-50/50 ${caveat.variable}`}>
+            <div className={`min-h-screen w-full bg-surface/50 ${caveat.variable}`}>
               <Intro />
 
               {/* Reimagined Living Timeline Roadmap — Mobile Only */}
@@ -945,7 +945,7 @@ function HomePageContent() {
               {/* Desktop Snake-Curve Roadmap Experience (Desktop Only) */}
               <div className="hidden md:block">
                 <RoadmapProvider>
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <SectionBird
                       n={1}
@@ -956,10 +956,10 @@ function HomePageContent() {
                     <div className="relative flex items-center justify-center py-16 text-center md:py-24">
                       <ScrollReveal>
                         <div className="mx-auto max-w-xl">
-                          <h2 className="mt-2 mb-4 text-3xl leading-tight font-bold tracking-tight text-slate-900 md:text-5xl">
+                          <h2 className="mt-2 mb-4 text-3xl leading-tight font-bold tracking-tight text-strong md:text-5xl">
                             Where do I even start?
                           </h2>
-                          <p className="mx-auto max-w-md text-lg leading-relaxed text-slate-500 md:text-xl">
+                          <p className="mx-auto max-w-md text-lg leading-relaxed text-subtle md:text-xl">
                             If only someone could show me the right order.
                           </p>
                         </div>
@@ -973,7 +973,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #f4fafa 4%, #f4fafa 96%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 4%, var(--hcb-f4fafa) 96%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -984,7 +984,7 @@ function HomePageContent() {
                           <h3 className="md:text-3.5xl text-primary mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight">
                             Let&apos;s take it one step at a time.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             Rahvana will guide you through your journey.
                           </p>
                         </ScrollReveal>
@@ -1000,8 +1000,8 @@ function HomePageContent() {
                           color="teal"
                           className="absolute top-[30%] right-[35%] z-10 hidden transform md:right-auto md:left-[29%] md:block md:-translate-x-1/2"
                         >
-                          <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#5f9d98] bg-[#7fb8b4]">
-                            <div className="absolute top-1.5 left-1.5 h-1.5 w-1.5 rounded-full bg-white/60" />
+                          <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[var(--hcl-5f9d98)] bg-[var(--hcb-7fb8b4)]">
+                            <div className="absolute top-1.5 left-1.5 h-1.5 w-1.5 rounded-full bg-surface-raised/60" />
                           </div>
                         </RoadmapAnchor>
                       </div>
@@ -1010,7 +1010,7 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 3 — Petition node (anchor "02") — Rahvana — centered */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={3} side="right" pos="top-[54%]" />
@@ -1019,7 +1019,7 @@ function HomePageContent() {
                           <h3 className="md:text-3.5xl text-primary mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight">
                             Everything starts with the petition.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             This is where your journey begins.
                           </p>
                         </ScrollReveal>
@@ -1040,7 +1040,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #f4fafa 4%, #f4fafa 96%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 4%, var(--hcb-f4fafa) 96%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1082,7 +1082,7 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 5 — card placeholder (anchor "04") — Rahvana — shifted left */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[350px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={5} side="left" pos="top-[68%]" />
@@ -1091,7 +1091,7 @@ function HomePageContent() {
                           <h3 className="md:text-3.5xl text-primary mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight">
                             Rahvana breaks it down for you.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             One section at a time. Clear. Simple. Guided.
                           </p>
                         </ScrollReveal>
@@ -1124,7 +1124,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #f4fafa 4%, #f4fafa 96%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f4fafa) 4%, var(--hcb-f4fafa) 96%, var(--surface-raised) 100%)",
                   }}
                 >
                   <SectionBird
@@ -1167,16 +1167,16 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 7 — Documents node (anchor "06") — Rahvana — centered */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={7} side="right" pos="top-[63%]" size="w-44 lg:w-56 xl:w-64" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#8a6200]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-8a6200)]">
                             What&apos;s next?
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             The next important step is your documents.
                           </p>
                         </ScrollReveal>
@@ -1197,7 +1197,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #fffcf6 4%, #fffcf6 96%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fffcf6) 4%, var(--hcb-fffcf6) 96%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1206,7 +1206,7 @@ function HomePageContent() {
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
                           <VoiceReveal>
-                            <VoiceLine colorClassName="text-[#8a6200]/70">
+                            <VoiceLine colorClassName="text-[var(--hcf-8a6200)]/70">
                               So many documents... what if I miss something important?
                             </VoiceLine>
                             <VoiceSubtext>I don&apos;t want to get delayed later.</VoiceSubtext>
@@ -1228,7 +1228,7 @@ function HomePageContent() {
                               title="Gathering documents is confusing"
                               w={380}
                               h={440}
-                              bgClass="bg-slate-50 border border-slate-200/40 rounded-2xl shadow-sm"
+                              bgClass="bg-surface border border-line/40 rounded-2xl shadow-sm"
                             />
                           </RoadmapAnchor>
                         </ScrollReveal>
@@ -1238,16 +1238,16 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 9 — card placeholder (anchor "08") — Rahvana — shifted left */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[350px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={9} side="left" pos="top-[68%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#8a6200]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-8a6200)]">
                             Rahvana tells you exactly what documents you need.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             Track required documents, upload your files, and keep everything
                             organized in one place.
                           </p>
@@ -1281,7 +1281,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #fffcf6 4%, #fffcf6 90%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fffcf6) 4%, var(--hcb-fffcf6) 90%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1290,7 +1290,7 @@ function HomePageContent() {
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
                           <VoiceReveal>
-                            <VoiceLine colorClassName="text-[#8a6200]/70">
+                            <VoiceLine colorClassName="text-[var(--hcf-8a6200)]/70">
                               Finally, I know I have everything.
                             </VoiceLine>
                             <VoiceSubtext>One less thing to worry about.</VoiceSubtext>
@@ -1316,16 +1316,16 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 11 — Finance node (anchor "10") — Rahvana — centered */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={11} side="right" pos="top-[54%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#4a2d8a]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-4a2d8a)]">
                             Next up, the financial part.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             Let&apos;s make sense of it.
                           </p>
                         </ScrollReveal>
@@ -1346,7 +1346,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #f5f1f9 4%, #f5f1f9 90%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f5f1f9) 4%, var(--hcb-f5f1f9) 90%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1355,7 +1355,7 @@ function HomePageContent() {
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
                           <VoiceReveal>
-                            <VoiceLine colorClassName="text-[#4a2d8a]/70">
+                            <VoiceLine colorClassName="text-[var(--hcf-4a2d8a)]/70">
                               Do I qualify? What if I don&apos;t make enough?
                             </VoiceLine>
                             <VoiceSubtext>
@@ -1379,7 +1379,7 @@ function HomePageContent() {
                               title="Worrying about whether you financially qualify"
                               w={460}
                               h={360}
-                              bgClass="bg-slate-50 border border-slate-200/40 rounded-2xl shadow-sm"
+                              bgClass="bg-surface border border-line/40 rounded-2xl shadow-sm"
                             />
                           </RoadmapAnchor>
                         </ScrollReveal>
@@ -1389,16 +1389,16 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 13 — card placeholder (anchor "12") — Rahvana — shifted left */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[350px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={13} side="left" pos="top-[68%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#4a2d8a]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-4a2d8a)]">
                             Rahvana gives you a clear answer.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             We&apos;ll calculate it for your situation so you know where you stand.
                           </p>
                         </ScrollReveal>
@@ -1431,7 +1431,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #fef6f7 4%, #fef6f7 90%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fef6f7) 4%, var(--hcb-fef6f7) 90%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1439,10 +1439,10 @@ function HomePageContent() {
                       <SectionBird n={14} side="right" pos="top-[60%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#c0596a]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-c0596a)]">
                             Almost there.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             Now let&apos;s get you ready for the interview.
                           </p>
                         </ScrollReveal>
@@ -1459,14 +1459,14 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 15 — card placeholder (anchor "14") — User voice — shifted left */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[350px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird n={15} side="left" pos="top-[80%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
                           <VoiceReveal>
-                            <VoiceLine colorClassName="text-[#c0596a]/70">
+                            <VoiceLine colorClassName="text-[var(--hcf-c0596a)]/70">
                               The interview makes me nervous.
                             </VoiceLine>
                             <VoiceSubtext>
@@ -1505,7 +1505,7 @@ function HomePageContent() {
                   className="relative w-full"
                   style={{
                     background:
-                      "linear-gradient(to bottom, #ffffff 0%, #fef6f7 4%, #fef6f7 90%, #ffffff 100%)",
+                      "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-fef6f7) 4%, var(--hcb-fef6f7) 90%, var(--surface-raised) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1513,10 +1513,10 @@ function HomePageContent() {
                       <SectionBird n={16} side="left" pos="top-[66%]" />
                       <div className="min-w-0 md:col-span-5">
                         <ScrollReveal>
-                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[#c0596a]">
+                          <h3 className="md:text-3.5xl mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight text-[var(--hcf-c0596a)]">
                             Rahvana helps you prepare with confidence.
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed text-subtle md:text-lg">
                             Practice, get feedback, and walk in ready.
                           </p>
                         </ScrollReveal>
@@ -1545,7 +1545,7 @@ function HomePageContent() {
                 </div>
 
                 {/* SECTION 17 — Visa Approval node (anchor "16") — Rahvana — centered */}
-                <div className="relative w-full bg-white">
+                <div className="relative w-full bg-surface-raised">
                   <div className="relative mx-auto max-w-5xl px-6">
                     <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-8 py-16 md:grid-cols-12">
                       <SectionBird
@@ -1559,7 +1559,7 @@ function HomePageContent() {
                           <h3 className="md:text-3.5xl text-primary mt-1 mb-3 text-2xl leading-tight font-bold tracking-tight">
                             Visa Approved
                           </h3>
-                          <p className="text-base leading-relaxed font-medium text-slate-500 md:text-lg">
+                          <p className="text-base leading-relaxed font-medium text-subtle md:text-lg">
                             The final milestone in your journey. Your passport is stamped, and you
                             are officially ready to begin your new life together.
                           </p>
@@ -1584,7 +1584,7 @@ function HomePageContent() {
                 <div
                   className="relative w-full"
                   style={{
-                    background: "linear-gradient(to bottom, #ffffff 0%, #f7fcf9 6%, #f7fcf9 100%)",
+                    background: "linear-gradient(to bottom, var(--surface-raised) 0%, var(--hcb-f7fcf9) 6%, var(--hcb-f7fcf9) 100%)",
                   }}
                 >
                   <div className="relative mx-auto max-w-5xl px-6">
@@ -1594,7 +1594,7 @@ function HomePageContent() {
                           <h3 className="md:text-3.5xl text-primary mt-1 mb-4 text-2xl leading-tight font-bold">
                             Navigate your spouse visa journey with clarity and confidence
                           </h3>
-                          <p className="text-base leading-relaxed font-medium text-slate-600 md:text-lg">
+                          <p className="text-base leading-relaxed font-medium text-default md:text-lg">
                             Whether you&apos;re completing your application, gathering documents,
                             preparing for an interview, or moving to the next step, Rahvana helps
                             you understand where you are, what to do and what comes next.
@@ -1631,20 +1631,20 @@ function HomePageContent() {
               {/* TESTIMONIALS (moved from About page) */}
               <section className="px-8 py-4 text-center md:px-20">
                 <div className="mb-5 flex justify-center">
-                  <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+                  <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[var(--hcl-b5451b)] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[var(--hcf-b5451b)] uppercase">
                     Voices From The Journey
                   </span>
                 </div>
 
-                <h2 className="mx-auto mb-14 max-w-4xl font-serif text-3xl leading-tight font-bold text-[#121e2e] md:text-5xl">
+                <h2 className="mx-auto mb-14 max-w-4xl font-serif text-3xl leading-tight font-bold text-[var(--hcf-121e2e)] md:text-5xl">
                   Words from people{" "}
-                  <em className="font-normal text-[#0d7a75] italic">who&apos;ve been there.</em>
+                  <em className="font-normal text-[var(--hcf-0d7a75)] italic">who&apos;ve been there.</em>
                 </h2>
 
                 <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
                   {[
                     {
-                      bg: "bg-[#fde8ec]",
+                      bg: "bg-[var(--hcb-fde8ec)]",
                       author: "Ayesha W.",
                       role: "IR-1 applicant · Islamabad",
                       rating: 5,
@@ -1652,7 +1652,7 @@ function HomePageContent() {
                       text: "The uncertainty of the IR-1 process felt like a weight. Rahvana's clear roadmap gave me the clarity I needed to finally breathe again. My visa was approved last month.",
                     },
                     {
-                      bg: "bg-[#e3edf9]",
+                      bg: "bg-[var(--hcb-e3edf9)]",
                       author: "Karim U.",
                       role: "US Citizen sponsor · Chicago",
                       rating: 5,
@@ -1660,7 +1660,7 @@ function HomePageContent() {
                       text: "After three years of waiting, we were lost in the system. Rahvana helped us understand exactly where we stood. Now, my family is finally together in Chicago.",
                     },
                     {
-                      bg: "bg-[#f0f7f4]",
+                      bg: "bg-[var(--hcb-f0f7f4)]",
                       author: "Wasay C.",
                       role: "US Citizen sponsor · Bogota",
                       rating: 4.5,
@@ -1672,7 +1672,7 @@ function HomePageContent() {
                       key={i}
                       className={`${item.bg} flex flex-col gap-5 rounded-[20px] p-8 text-left shadow-sm`}
                     >
-                      <div className="flex gap-1 text-[#0d7a75]">
+                      <div className="flex gap-1 text-[var(--hcf-0d7a75)]">
                         {[...Array(5)].map((_, j) => {
                           const isHalfStar = item.rating === 4.5 && j === 4;
 
@@ -1699,12 +1699,12 @@ function HomePageContent() {
                         })}
                       </div>
 
-                      <blockquote className="grow text-[15px] leading-relaxed text-[#4a5567] italic">
+                      <blockquote className="grow text-[15px] leading-relaxed text-[var(--hcf-4a5567)] italic">
                         {item.text}
                       </blockquote>
 
                       <div className="flex items-center gap-3 text-sm">
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white/70">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-surface-raised/70">
                           <Image
                             src={item.image}
                             alt={item.author}
@@ -1715,10 +1715,10 @@ function HomePageContent() {
                         </div>
 
                         <div>
-                          <strong className="block font-semibold text-[#121e2e]">
+                          <strong className="block font-semibold text-[var(--hcf-121e2e)]">
                             {item.author}
                           </strong>
-                          <span className="text-xs text-[#64748b]">{item.role}</span>
+                          <span className="text-xs text-[var(--text-subtle)]">{item.role}</span>
                         </div>
                       </div>
                     </div>
@@ -1726,23 +1726,23 @@ function HomePageContent() {
                 </div>
 
                 <div className="mx-auto mt-10 max-w-2xl text-center">
-                  <h3 className="mb-6 text-2xl font-bold text-[#121e2e] md:text-3xl">
+                  <h3 className="mb-6 text-2xl font-bold text-[var(--hcf-121e2e)] md:text-3xl">
                     Ready to start your own journey?
                   </h3>
 
                   <Link
                     href="/visa-category"
                     // href="/visa-category/ir1-journey"
-                    className="inline-flex items-center justify-center rounded-full bg-[#0d7a75] px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a5f5b]"
+                    className="inline-flex items-center justify-center rounded-full bg-[var(--hcb-0d7a75)] px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--hcb-0a5f5b)]"
                   >
                     Start Your Journey
                   </Link>
                 </div>
 
-                <div className="mx-auto mt-8 max-w-3xl border-t border-[#e2e8f0]" />
+                <div className="mx-auto mt-8 max-w-3xl border-t border-[var(--line)]" />
 
-                <div className="mx-auto mt-8 flex max-w-3xl items-center justify-center gap-2 text-[11px] text-[#64748b] md:text-sm">
-                  <ShieldCheck size={16} className="text-[#0d7a75]" />
+                <div className="mx-auto mt-8 flex max-w-3xl items-center justify-center gap-2 text-[11px] text-[var(--text-subtle)] md:text-sm">
+                  <ShieldCheck size={16} className="text-[var(--hcf-0d7a75)]" />
                   <span>Helping families navigate U.S. immigration with confidence.</span>
                 </div>
               </section>

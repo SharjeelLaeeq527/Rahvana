@@ -7,6 +7,7 @@
  * `F4_STEP_CHECKERS` as each step is implemented.
  */
 
+import { isPlaceholderNvcValue } from "@/lib/journey/dashboard/caseFacts";
 import {
   COMMON_STEP_CHECKERS,
   COMMON_LOOK_AHEAD,
@@ -48,8 +49,356 @@ export const F4_STEP_REFS: StepRefs = {
   reviewSubmit: "Chapter 1 Step 9, Review & Submit",
 };
 
-export function detectF4EligibilityRisks(): RiskFlag[] {
-  return [];
+type QuestAnswers =
+  | Record<string, Record<string, string | string[]> | undefined>
+  | null
+  | undefined;
+
+/**
+ * Maps the F-4 eligibility quest (f-4.json step_1_1) to advisory risk flags.
+ * Severity follows the quest's own outcome for that answer: "stop" -> critical,
+ * "review" -> warning, "caution" -> warning or advisory. Screens hidden by `show_if` are
+ * pruned before saving, so a branch answer is only present when the user saw it.
+ * Screen ids are F-4-specific (q1 petitioner, q2 relationship, q3 records, q4 screening).
+ */
+export function detectF4EligibilityRisks(
+  answers: QuestAnswers,
+  stepRefs: StepRefs = F4_STEP_REFS
+): RiskFlag[] {
+  const flags: RiskFlag[] = [];
+  if (!answers) return flags;
+
+  const get = (quest: string, screen: string): string | undefined => {
+    const val = answers?.[quest]?.[screen];
+    return typeof val === "string" ? val : undefined;
+  };
+  const getList = (quest: string, screen: string): string[] => {
+    const val = answers?.[quest]?.[screen];
+    if (Array.isArray(val)) return val;
+    return typeof val === "string" ? [val] : [];
+  };
+  const isUnsure = (v: string | undefined) => v === "unsure";
+
+  // ── q1: petitioner ───────────────────────────────────────────────────────
+  const status = get("q1", "q1s1");
+  if (status === "lpr") {
+    flags.push({
+      id: "f4_petitioner_not_citizen",
+      title: "Petitioner is not yet a U.S. citizen",
+      severity: "critical",
+      advisory:
+        "Only a U.S. citizen can file Form I-130 for a brother or sister. A permanent resident has no sibling category. The petitioner can file after naturalizing.",
+      source_basis: "INA 203(a)(4); 8 CFR 204.1",
+    });
+  } else if (status === "other" || isUnsure(status)) {
+    flags.push({
+      id: "f4_petitioner_status_unclear",
+      title: "Confirm the petitioner is a U.S. citizen",
+      severity: "warning",
+      advisory:
+        "The petitioner must be a U.S. citizen when the I-130 is filed. Confirm their status with a U.S. passport, naturalization or citizenship certificate, or U.S. birth certificate before filing.",
+      source_basis: "INA 203(a)(4)",
+    });
+  }
+
+  const age = get("q1", "q1s2");
+  if (age === "no") {
+    flags.push({
+      id: "f4_petitioner_under_21",
+      title: "Petitioner is under 21",
+      severity: "critical",
+      advisory:
+        "A U.S. citizen can petition for a brother or sister only once they are 21 or older. Wait until the petitioner's 21st birthday to file.",
+      source_basis: "INA 201(b)(2)(A)(i); INA 203(a)(4)",
+    });
+  } else if (isUnsure(age)) {
+    flags.push({
+      id: "f4_petitioner_age_unclear",
+      title: "Confirm the petitioner's age",
+      severity: "warning",
+      advisory:
+        "Check the petitioner's date of birth. The petition can only be filed once they are 21.",
+      source_basis: "INA 203(a)(4)",
+    });
+  }
+
+  const proof = get("q1", "q1s4");
+  if (proof === "no" || proof === "can_get" || isUnsure(proof)) {
+    flags.push({
+      id: "f4_citizenship_proof_missing",
+      title: "Proof of U.S. citizenship is not yet available",
+      severity: "warning",
+      advisory: `The I-130 needs proof of citizenship: a U.S. passport, naturalization or citizenship certificate, or U.S. birth certificate. Add it in ${stepRefs.documents}.`,
+      source_basis: "8 CFR 204.1(g)",
+    });
+  }
+
+  const petitionerRecords = get("q1", "q1s5");
+  if (petitionerRecords === "diff_no_proof" || isUnsure(petitionerRecords)) {
+    flags.push({
+      id: "f4_petitioner_record_mismatch",
+      title: "Petitioner's records may be inconsistent",
+      severity: "warning",
+      advisory: `Differences in the petitioner's name, date of birth or parents' names between their citizenship proof and birth certificate need an explanation, such as a legal name-change record or a corrected document. Add it in ${stepRefs.documents}.`,
+      source_basis: "8 CFR 204.1(f)",
+    });
+  }
+
+  // ── q2: the sibling relationship ─────────────────────────────────────────
+  const relation = get("q2", "q2s1");
+  if (relation === "not_sibling") {
+    flags.push({
+      id: "f4_not_a_sibling",
+      title: "Relationship does not qualify as F-4",
+      severity: "critical",
+      advisory:
+        "F-4 covers only brothers and sisters who share at least one parent, by birth, a qualifying step-relationship, or a qualifying adoption. Cousins and in-laws do not qualify.",
+      source_basis: "INA 203(a)(4); INA 101(b)(1)",
+    });
+  } else if (isUnsure(relation)) {
+    flags.push({
+      id: "f4_relationship_unclear",
+      title: "Confirm the sibling relationship",
+      severity: "warning",
+      advisory:
+        "The petitioner and the beneficiary must both have been the child of at least one common parent. Confirm the exact relationship before filing, it decides which documents you need.",
+      source_basis: "INA 203(a)(4); INA 101(b)(1)",
+    });
+  }
+
+  if (relation === "half_father") {
+    const legitimated = get("q2", "q2s3");
+    if (legitimated === "no") {
+      flags.push({
+        id: "f4_father_not_legitimated",
+        title: "Paternal relationship not established",
+        severity: "critical",
+        advisory:
+          "For half siblings related through the father, a sibling born outside the father's marriage counts only if legitimated before age 18, or if a genuine father-child relationship existed before that sibling turned 21 or married. If neither applies, the relationship does not qualify.",
+        source_basis: "INA 101(b)(1)(C)-(D); 8 CFR 204.2(f)(2)",
+      });
+    } else if (isUnsure(legitimated)) {
+      flags.push({
+        id: "f4_father_legitimation_unclear",
+        title: "Confirm legitimation or the father-child relationship",
+        severity: "warning",
+        advisory: `Gather proof of legitimation before age 18, or evidence of a genuine father-child relationship such as financial support, shared residence, and the father's acknowledgment of the child. Add it in ${stepRefs.documents}.`,
+        source_basis: "INA 101(b)(1)(C)-(D); 8 CFR 204.2(f)(2)",
+      });
+    }
+    const marriages = get("q2", "q2s2b");
+    if (marriages === "overlapping" || isUnsure(marriages)) {
+      flags.push({
+        id: "f4_father_overlapping_marriages",
+        title: "Father's marriages may have overlapped",
+        severity: "warning",
+        advisory:
+          "When the father was married to both mothers at the same time, whether each sibling is treated as his legitimate child depends on the law of the place of birth or residence. Have this reviewed before filing, and keep the father's marriage record for each mother.",
+        source_basis: "INA 101(b)(1)(C); 8 CFR 204.2(f)(2)",
+      });
+    }
+  }
+
+  if (relation === "step") {
+    const before18 = get("q2", "q2s4");
+    if (before18 === "no") {
+      flags.push({
+        id: "f4_step_marriage_after_18",
+        title: "Step-relationship formed after age 18",
+        severity: "critical",
+        advisory:
+          "A step-sibling relationship counts only if the marriage that created it took place before the stepchild sibling turned 18.",
+        source_basis: "INA 101(b)(1)(B)",
+      });
+    } else if (isUnsure(before18)) {
+      flags.push({
+        id: "f4_step_marriage_date_unclear",
+        title: "Confirm the date of the parents' marriage",
+        severity: "warning",
+        advisory:
+          "Compare the date of the parents' marriage with the stepchild sibling's 18th birthday. The marriage must have taken place first.",
+        source_basis: "INA 101(b)(1)(B)",
+      });
+    }
+    const intact = get("q2", "q2s4b");
+    if (intact === "ended_no_relationship" || isUnsure(intact)) {
+      flags.push({
+        id: "f4_step_marriage_ended",
+        title: "Step-relationship marriage has ended",
+        severity: "warning",
+        advisory:
+          "When the marriage that created the step-relationship has ended, the relationship may still count only if a family relationship between the step-siblings continues. Have this reviewed before filing.",
+        source_basis: "INA 101(b)(1)(B)",
+      });
+    } else if (intact === "ended_continuing") {
+      flags.push({
+        id: "f4_step_relationship_continuing",
+        title: "Document the continuing step-family relationship",
+        severity: "advisory",
+        advisory: `Add evidence that the family relationship continued after the marriage ended, such as contact, visits, support, or shared family events, in ${stepRefs.documents}.`,
+        source_basis: "INA 101(b)(1)(B)",
+      });
+    }
+  }
+
+  if (relation === "adopted") {
+    const adoptionRules: Array<[string, string, string, string]> = [
+      [
+        "q2s5",
+        "f4_adoption_age",
+        "Adoption completed after the age limit",
+        "An adoption counts only if it was completed before age 16, or before 18 when a birth sibling was adopted before 16 by the same adoptive parents.",
+      ],
+      [
+        "q2s5b",
+        "f4_adoption_custody",
+        "Adoptive custody and residence requirement not met",
+        "An adopted sibling must have had at least two years of legal custody and two years of joint residence with the adoptive parent.",
+      ],
+      [
+        "q2s5c",
+        "f4_adoption_no_common_parent",
+        "Siblings do not share a parent",
+        "Adopted siblings qualify only when both were, at some point, the child of the same parent, by birth or by adoption.",
+      ],
+    ];
+    for (const [screen, id, title, advisory] of adoptionRules) {
+      const v = get("q2", screen);
+      if (v === "no") {
+        flags.push({ id, title, severity: "critical", advisory, source_basis: "INA 101(b)(1)(E)" });
+      } else if (isUnsure(v)) {
+        flags.push({
+          id: `${id}_unclear`,
+          title: "Confirm the adoption requirements",
+          severity: "warning",
+          advisory: `${advisory} Add the final adoption decree and custody and residence evidence in ${stepRefs.documents}.`,
+          source_basis: "INA 101(b)(1)(E)",
+        });
+      }
+    }
+  }
+
+  const adoptedOut = get("q2", "q2s6");
+  if (adoptedOut === "yes" || isUnsure(adoptedOut)) {
+    flags.push({
+      id: "f4_adopted_out",
+      title: "Sibling adopted outside the family",
+      severity: "warning",
+      advisory:
+        "If either sibling was adopted by another family, the legal link to the birth parents may have ended, which can break the sibling relationship for immigration. Have this reviewed before filing.",
+      source_basis: "INA 101(b)(1)(E)",
+    });
+  }
+
+  // ── q3: proving the relationship ─────────────────────────────────────────
+  const records = getList("q3", "q3s1");
+  const secondary = getList("q3", "q3s3");
+  if (records.includes("none")) {
+    flags.push({
+      id: "f4_no_primary_records",
+      title: "Primary relationship records are not available",
+      severity: secondary.includes("none") ? "critical" : "warning",
+      advisory: `Both siblings' birth certificates naming the shared parent are the main proof. If a record cannot be obtained, use a NADRA record-unavailability letter plus secondary evidence (Family Registration Certificate, early school or medical records, affidavits). Add them in ${stepRefs.documents}.`,
+      source_basis: "8 CFR 103.2(b)(2); 8 CFR 204.2(f)(2)",
+    });
+  } else if (secondary.includes("none")) {
+    flags.push({
+      id: "f4_no_secondary_evidence",
+      title: "No secondary evidence identified",
+      severity: "advisory",
+      advisory:
+        "If a birth record is late-registered or inconsistent, USCIS may ask for secondary evidence. A NADRA Family Registration Certificate listing both siblings is a good start.",
+      source_basis: "8 CFR 103.2(b)(2)",
+    });
+  }
+
+  const parentName = get("q3", "q3s2");
+  if (parentName === "diff_no_proof" || isUnsure(parentName)) {
+    flags.push({
+      id: "f4_parent_name_mismatch",
+      title: "Shared parent's name differs between records",
+      severity: "warning",
+      advisory: `The shared parent's name should read the same on both birth records. For a spelling or name difference, add an explanation and supporting records (CNIC, FRC, affidavit) in ${stepRefs.documents}.`,
+      source_basis: "8 CFR 204.2(f)(2)",
+    });
+  }
+
+  const translations = get("q3", "q3s4");
+  if (translations === "no" || translations === "can_get") {
+    flags.push({
+      id: "f4_translations_needed",
+      title: "Certified English translations are needed",
+      severity: "advisory",
+      advisory:
+        "Every document not in English (for example Urdu Nikah Nama or birth records) needs a full English translation with the translator's certification.",
+      source_basis: "8 CFR 103.2(b)(3)",
+    });
+  }
+
+  // ── q4: beneficiary screening and planning ───────────────────────────────
+  const screening: Array<[string, string, string, string, string]> = [
+    [
+      "q4s1",
+      "f4_immigration_history",
+      "Prior immigration issue, disclose it",
+      `Disclose every prior refusal, denial or removal in ${stepRefs.mainForm} and keep the records. Fraud or misrepresentation can create a permanent bar unless a waiver is available.`,
+      "INA 212(a)(6)(C); INA 212(a)(9)",
+    ],
+    [
+      "q4s2",
+      "f4_criminal_history",
+      "Criminal history, disclose it",
+      "Collect certified court and police records for every incident. They are declared on the DS-260 and reviewed at the interview.",
+      "INA 212(a)(2)",
+    ],
+    [
+      "q4s3",
+      "f4_unlawful_presence",
+      "Prior U.S. status violation, a waiver may be needed",
+      "Unlawful presence can trigger a 3- or 10-year bar after leaving the U.S. Review the full entry and exit history before the interview.",
+      "INA 212(a)(9)(B)",
+    ],
+  ];
+  for (const [screen, id, title, advisory, basis] of screening) {
+    const v = get("q4", screen);
+    if (v === "yes") {
+      flags.push({ id, title, severity: "critical", advisory, source_basis: basis });
+    } else if (isUnsure(v)) {
+      flags.push({
+        id: `${id}_unclear`,
+        title: `${title.replace(/, .*$/, "")}, confirm the history`,
+        severity: "warning",
+        advisory,
+        source_basis: basis,
+      });
+    }
+  }
+
+  const separate = get("q4", "q4s4");
+  if (separate === "no" || isUnsure(separate)) {
+    flags.push({
+      id: "f4_separate_petition_per_sibling",
+      title: "File a separate I-130 for each sibling",
+      severity: "warning",
+      advisory:
+        "One I-130 covers one brother or sister, plus that sibling's own spouse and unmarried children under 21. Each other sibling needs their own petition.",
+      source_basis: "8 CFR 204.1; INA 203(d)",
+    });
+  }
+
+  const wait = get("q4", "q4s5");
+  if (wait === "no" || isUnsure(wait)) {
+    flags.push({
+      id: "f4_long_wait",
+      title: "Plan for the F-4 visa wait",
+      severity: "advisory",
+      advisory:
+        "After approval, the case waits for the priority date to become current in the Visa Bulletin, currently well over a decade for most countries. Keep addresses, passports and family details current during the wait.",
+      source_basis: "INA 203(a)(4); Visa Bulletin",
+    });
+  }
+
+  return flags;
 }
 
 const step_2_f4_pd_wait: StepChecker = ({ state }) => {
@@ -244,7 +593,7 @@ const step_2_f4_cspa_watch: StepChecker = ({ state }) => {
 const step_2_1: StepChecker = ({ state }) => {
   const checks: StepCheck[] = [];
   const md = (state.metadata || {}) as Record<string, unknown>;
-  if (!md.nvcCaseNum) {
+  if (!md.nvcCaseNum || isPlaceholderNvcValue(md.nvcCaseNum)) {
     checks.push({
       level: "info",
       title: "Save your NVC Case Number and watch the 1-year INA 203(g) rule",
@@ -419,6 +768,271 @@ const step_2_4: StepChecker = ({ state, uploadedDocuments, eligibilityAnswers, s
   return checks;
 };
 
+const step_2_5: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_5
+    ? [...COMMON_STEP_CHECKERS.step_2_5(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const result = md.sponsorshipResult as
+    | { householdSize?: number; isEligible?: boolean }
+    | undefined;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const minExpectedHousehold = 1 + Math.max(1, activeImmigrants);
+
+  if (result && typeof result.householdSize === "number" && result.householdSize < minExpectedHousehold) {
+    checks.push({
+      level: "warning",
+      title: `Household size (${result.householdSize}) may omit accompanying F-4 family members`,
+      hint: `Count the petitioner plus ${activeImmigrants} active accompanying intending immigrant(s) (minimum household size ${minExpectedHousehold}). Derivatives joining later are excluded until they immigrate.`,
+    });
+  } else if (!result && activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Count all ${activeImmigrants} accompanying applicants in Form I-864`,
+      hint: "Form I-864EZ cannot be used when the sibling is accompanied by a spouse or children; use Form I-864 and include them in Part 5 household size.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_6: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_6
+    ? [...COMMON_STEP_CHECKERS.step_2_6(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const selectedScenario = typeof md.selectedScenario === "string" ? md.selectedScenario : "";
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on Form I-864`,
+      hint:
+        selectedScenario === "pet-only"
+          ? "With accompanying derivatives, file standard Form I-864 (not Form I-864EZ) and attach clear IRS transcripts, W-2s, and U.S. domicile evidence for the petitioner."
+          : "Ensure the petitioner and any joint sponsor or household member file complete Form I-864 / I-864A evidence covering the principal sibling and all active derivatives.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_7: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_7
+    ? [...COMMON_STEP_CHECKERS.step_2_7(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+  const result = md.sponsorshipResult as { isEligible?: boolean } | undefined;
+  const jsCount = Number(md.jsCount ?? 0);
+  const hhCount = Number(md.hhCount ?? 0);
+
+  if (activeImmigrants > 1 && result && result.isEligible === false && jsCount === 0 && hhCount === 0) {
+    checks.push({
+      level: "info",
+      title: `Cover all ${activeImmigrants} accompanying applicants with your sponsor setup`,
+      hint: `Larger F-4 households raise the 125% guideline. A joint sponsor must qualify for their own household plus all ${activeImmigrants} accompanying applicants on a separate Form I-864, or a household member must combine income via Form I-864A.`,
+    });
+  } else if (activeImmigrants > 1 && (jsCount > 0 || hhCount > 0)) {
+    checks.push({
+      level: "info",
+      title: `Include all ${activeImmigrants} accompanying F-4 applicants on joint/household forms`,
+      hint: `Verify every joint sponsor's Form I-864 (or household member's Form I-864A) reflects the principal sibling and ${activeImmigrants - 1} active derivative(s); follow-to-join derivatives are excluded until they immigrate.`,
+    });
+  }
+
+  return checks;
+};
+
+const step_2_8: StepChecker = (ctx) => {
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const baseChecks = COMMON_STEP_CHECKERS.step_2_8 ? COMMON_STEP_CHECKERS.step_2_8(ctx) : [];
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  );
+  const progressByStep = ctx.state?.applicantProgressByStep || {};
+  const ds260Progress = progressByStep.step_2_3 || {};
+  const civilProgress = progressByStep.step_2_4 || {};
+  const done = (key: string) => Boolean(ctx.state?.completedSteps?.has?.(key));
+
+  const missingDs260Names = activeImmigrants
+    .filter((a) => ds260Progress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+  const missingCivilNames = activeImmigrants
+    .filter((a) => civilProgress[a.id]?.status !== "done")
+    .map((a) => a.fullName || a.relation);
+
+  const checks: StepCheck[] = [];
+  for (const c of baseChecks) {
+    // Replace generic Step 3 / Step 4 incomplete messages with F-4 per-applicant specifics when known
+    if (c.title === "DS-260 not finished yet" && activeImmigrants.length > 0 && !done("step_2_3")) {
+      const pendingLabel =
+        missingDs260Names.length > 0 ? `: ${missingDs260Names.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `DS-260 not finished for all accompanying applicants`,
+        hint: `Complete and submit Form DS-260 in Chapter 2 Step 7 before final NVC submission${pendingLabel}.`,
+      });
+      continue;
+    }
+    if (
+      c.title === "Civil documents not all prepared" &&
+      activeImmigrants.length > 0 &&
+      !done("step_2_4")
+    ) {
+      const pendingLabel =
+        missingCivilNames.length > 0 ? `: ${missingCivilNames.join(", ")}` : "";
+      checks.push({
+        level: "warning",
+        title: `Civil documents not finished for all accompanying applicants`,
+        hint: `Complete and upload required civil documents in Chapter 2 Step 8 before submitting${pendingLabel}.`,
+      });
+      continue;
+    }
+    checks.push(c);
+  }
+
+  // Catch cases where step completion flag was set or partial per-applicant tracking shows gaps
+  if (done("step_2_3") && Object.keys(ds260Progress).length > 0 && missingDs260Names.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `DS-260 still pending for ${missingDs260Names.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has submitted Form DS-260 before pressing Submit Documents in CEAC.",
+    });
+  }
+  if (done("step_2_4") && Object.keys(civilProgress).length > 0 && missingCivilNames.length > 0) {
+    checks.push({
+      level: "warning",
+      title: `Civil documents still pending for ${missingCivilNames.join(", ")}`,
+      hint: "Confirm every active accompanying applicant has all required civil records uploaded and assigned before submitting.",
+    });
+  }
+
+  if (activeImmigrants.length > 1) {
+    checks.push({
+      level: "info",
+      title: `Verify CEAC shows Submitted for all ${activeImmigrants.length} accompanying applicants`,
+      hint: "Press Submit Documents in both the AOS and Civil Documents tabs so files do not stay stuck in Uploaded status.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_9: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.submissionSaved) {
+    checks.push({
+      level: "info",
+      title: "Confirm CEAC submission status in Chapter 2 Step 12",
+      hint: "Record your submission date once both the AOS and Civil Documents tabs show Submitted in CEAC.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Monitor CEAC review messages for all ${activeImmigrants} accompanying applicants`,
+      hint: "NVC can accept documents for some family members while flagging one derivative's civil document. Check each person's CEAC slot so no FE notice is missed.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_10: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.dqDate) {
+    checks.push({
+      level: "info",
+      title: "Record your DQ date once every accompanying applicant is Accepted",
+      hint:
+        activeImmigrants > 1
+          ? `Confirm all ${activeImmigrants} accompanying applicants and Form I-864 show Accepted in CEAC, then save your DQ date.`
+          : "Confirm all submitted civil documents and Form I-864 show Accepted in CEAC, then save your DQ date.",
+    });
+  } else if (!md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Watch the F-4 Final Action Date after DQ",
+      hint: "Documentary Qualification completes NVC review, but F-4 interviews are scheduled only after your priority date is current on Chart A (Final Action Dates).",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_11: StepChecker = ({ state }) => {
+  const checks: StepCheck[] = [];
+  const md = (state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (!md.dqDate) {
+    checks.push({
+      level: "info",
+      title: "Record your DQ date in Step 2.10",
+      hint: "Saving your DQ date lets you compare your family case against U.S. Embassy Islamabad's Family-Sponsored Preference scheduling queue.",
+    });
+  }
+
+  if (!md.priorityDateCurrent) {
+    checks.push({
+      level: "info",
+      title: "Both DQ status and a current F-4 Final Action Date are required",
+      hint: "For F-4 sibling cases, NVC schedules interviews only after your priority date is current on Chart A (Final Action Dates) and an Islamabad Family-Sponsored Preference slot opens.",
+    });
+  }
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Keep passports valid for all ${activeImmigrants} accompanying applicants`,
+      hint: "Ensure every accompanying applicant holds a passport valid at least 6 months beyond anticipated travel while waiting in the interview queue.",
+    });
+  }
+
+  return checks;
+};
+
+const step_2_12: StepChecker = (ctx) => {
+  const checks: StepCheck[] = COMMON_STEP_CHECKERS.step_2_12
+    ? [...COMMON_STEP_CHECKERS.step_2_12(ctx)]
+    : [];
+  const md = (ctx.state?.metadata || {}) as Record<string, unknown>;
+  const activeImmigrants = resolveApplicantsList(undefined, md).filter(
+    (a) => !a.removed && a.status === "active"
+  ).length;
+
+  if (activeImmigrants > 1) {
+    checks.push({
+      level: "info",
+      title: `Confirm all ${activeImmigrants} accompanying applicants are listed on the Interview Letter`,
+      hint: "Verify the principal sibling and every active derivative appear on the NVC appointment notice. Contact the embassy or NVC immediately if any accompanying family member was omitted.",
+    });
+  }
+
+  return checks;
+};
+
 // `f-4.json` starts from the IR-5 step layout (no I-130A step, so step_1_14 does not exist).
 const IR1_KEYS_WITH_OTHER_MEANING = new Set(["step_1_6", "step_1_8", "step_1_14"]);
 const COMMON_FOR_F4: Record<string, StepChecker> = Object.fromEntries(
@@ -440,6 +1054,14 @@ export const F4_STEP_CHECKERS: Record<string, StepChecker> = {
   step_2_2,
   step_2_3,
   step_2_4,
+  step_2_5,
+  step_2_6,
+  step_2_7,
+  step_2_8,
+  step_2_9,
+  step_2_10,
+  step_2_11,
+  step_2_12,
 };
 
 export const F4_PROFILE: CaseStrengthProfile = {

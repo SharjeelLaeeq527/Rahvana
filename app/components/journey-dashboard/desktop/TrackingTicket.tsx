@@ -7,7 +7,7 @@ import { Icon } from "../icons";
 import type { UscisLiveCheck } from "../useUscisLiveCheck";
 import { MONTHS_SHORT, WEEKDAYS_SHORT } from "./palette";
 
-const STAGE_COLORS = ["#0d9488", "#3b62a0", "#6b4f93", "#6b4f93", "#b4405a"];
+const STAGE_COLORS = ["var(--rvd-ch0-col)", "var(--rvd-ch1-col)", "var(--rvd-ch2-col)", "var(--rvd-ch2-col)", "var(--rvd-ch3-col)"];
 
 export function useCopy(): [string | null, (value: string) => void] {
   const [copied, setCopied] = useState<string | null>(null);
@@ -95,7 +95,7 @@ export function TrackingTicket({
     };
   }, []);
   const st = stages[sel];
-  const color = st.tone === "alert" ? "#b4405a" : STAGE_COLORS[sel % STAGE_COLORS.length];
+  const color = st.tone === "alert" ? "var(--roseD)" : STAGE_COLORS[sel % STAGE_COLORS.length];
   const pill =
     st.statusText || (st.status === "done" ? "Done" : st.status === "current" ? "In progress" : "");
   const anim = `tkb-body ${dir}`;
@@ -214,7 +214,7 @@ export function TrackingTicket({
               className={`${s.status === "next" ? "n" : "d"}${i === sel ? " sel" : ""}`}
               style={{
                 ["--tc" as string]:
-                  s.tone === "alert" ? "#b4405a" : STAGE_COLORS[i % STAGE_COLORS.length],
+                  s.tone === "alert" ? "var(--roseD)" : STAGE_COLORS[i % STAGE_COLORS.length],
               }}
               onClick={() => go(i)}
             >

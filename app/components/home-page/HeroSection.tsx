@@ -162,7 +162,7 @@ export function CinematicHero() {
   return (
     <section
       ref={heroSectionRef}
-      className={`relative overflow-x-hidden bg-[#FCFCFC] text-gray-900 selection:bg-teal-100 selection:text-teal-900 min-h-screen`}
+      className={`relative overflow-x-hidden bg-[var(--hcb-fcfcfc)] text-gray-900 selection:bg-teal-100 selection:text-teal-900 min-h-screen`}
     >
       <div
         className={`relative flex pb-0 md:pb-8 ${
@@ -210,7 +210,7 @@ export function CinematicHero() {
               transition={{ duration: 0.3, ease: customEase }}
             >
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#305254]/90 via-[#305254]/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[var(--hcb-305254)]/90 via-[var(--hcb-305254)]/30 to-transparent"
                 style={{
                   backdropFilter: "blur(16px)",
                   WebkitBackdropFilter: "blur(16px)",
@@ -237,7 +237,7 @@ export function CinematicHero() {
                   transition={{ duration: 0.3, delay: 0.1, ease: customEase }}
                   className="flex w-full max-w-[44rem] flex-col items-center gap-y-4 px-1 sm:max-w-[48rem] sm:gap-y-5 sm:px-2 md:max-w-[31rem] md:items-start md:gap-y-3 md:px-0 lg:max-w-[34rem] xl:max-w-[36rem]"
                 >
-                  <h2 className="max-w-[20ch] text-center text-[1.22rem] font-bold leading-[1.12] tracking-tight text-[#71a1a1] sm:max-w-[24ch] sm:text-[1.42rem] sm:leading-[1.1] md:mb-2.5 md:max-w-none md:text-left md:text-[1.9rem] lg:text-[2.3rem]">
+                  <h2 className="max-w-[20ch] text-center text-[1.22rem] font-bold leading-[1.12] tracking-tight text-[var(--hcf-71a1a1)] sm:max-w-[24ch] sm:text-[1.42rem] sm:leading-[1.1] md:mb-2.5 md:max-w-none md:text-left md:text-[1.9rem] lg:text-[2.3rem]">
                     Where could your life
                     <br />
                     go next?
@@ -255,15 +255,15 @@ export function CinematicHero() {
                         href={ir1journeyHref}
                         className="group inline-flex w-fit whitespace-nowrap items-center justify-center gap-2 rounded-full border-2 bg-transparent px-5 py-2.5 text-[12px] font-bold uppercase tracking-wider transition-all duration-200 ease-out hover:-translate-y-0.5 sm:px-6 sm:py-3 sm:text-[13px]"
                         style={{
-                          borderColor: "#cfa3b9",
-                          color: "#a96583",
+                          borderColor: "var(--hcf-cfa3b9)",
+                          color: "var(--hcf-a96583)",
                           boxShadow: "0 8px 14px -18px rgba(169, 101, 131, 0.22)",
                         }}
                       >
                         {"Start your journey"}
                         <span
                           className="flex h-5 w-5 flex-none items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:translate-x-0.5 sm:h-6 sm:w-6"
-                          style={{ color: "#a96583" }}
+                          style={{ color: "var(--hcf-a96583)" }}
                         >
                           <ArrowRight className="h-3.5 w-3.5 stroke-[3]" />
                         </span>
@@ -274,15 +274,15 @@ export function CinematicHero() {
                         href={ir1journeyHref}
                         className="group inline-flex w-fit whitespace-nowrap items-center justify-center gap-2 rounded-full border-2 bg-transparent px-5 py-2.5 text-[12px] font-bold uppercase tracking-wider transition-all duration-200 ease-out hover:-translate-y-0.5 sm:px-6 sm:py-3 sm:text-[13px]"
                         style={{
-                          borderColor: "#cfa3b9",
-                          color: "#a96583",
+                          borderColor: "var(--hcf-cfa3b9)",
+                          color: "var(--hcf-a96583)",
                           boxShadow: "0 8px 14px -18px rgba(169, 101, 131, 0.22)",
                         }}
                       >
                         {t("homePage.resumeJourney") || "Resume my journey"}
                         <span
                           className="flex h-5 w-5 flex-none items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:translate-x-0.5 sm:h-6 sm:w-6"
-                          style={{ color: "#a96583" }}
+                          style={{ color: "var(--hcf-a96583)" }}
                         >
                           <ArrowRight className="h-3.5 w-3.5 stroke-[3]" />
                         </span>
@@ -293,15 +293,15 @@ export function CinematicHero() {
                         href={ir1journeyHref}
                         className="group inline-flex w-fit whitespace-nowrap items-center justify-center gap-2 rounded-full border-2 bg-transparent px-5 py-2.5 text-[12px] font-bold uppercase tracking-wider transition-all duration-200 ease-out hover:-translate-y-0.5 sm:px-6 sm:py-3 sm:text-[13px]"
                         style={{
-                          borderColor: "#cfa3b9",
-                          color: "#a96583",
+                          borderColor: "var(--hcf-cfa3b9)",
+                          color: "var(--hcf-a96583)",
                           boxShadow: "0 8px 14px -18px rgba(169, 101, 131, 0.22)",
                         }}
                       >
                         {"Start my journey"}
                         <span
                           className="flex h-5 w-5 flex-none items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:translate-x-0.5 sm:h-6 sm:w-6"
-                          style={{ color: "#a96583" }}
+                          style={{ color: "var(--hcf-a96583)" }}
                         >
                           <ArrowRight className="h-3.5 w-3.5 stroke-[3]" />
                         </span>
@@ -337,7 +337,7 @@ export function CinematicHero() {
                 </h1>
 
                 <div className="mt-8 flex items-start gap-4 md:mt-10 md:gap-5">
-                  <div className="mt-1.5 h-10 w-[2px] rounded-t-full bg-gradient-to-b from-[#f4a8c4] to-transparent" />
+                  <div className="mt-1.5 h-10 w-[2px] rounded-t-full bg-gradient-to-b from-[var(--hcb-f4a8c4)] to-transparent" />
                   <p className="max-w-[22rem] text-[14px] font-light leading-[1.7] tracking-wide text-white/90 drop-shadow-md sm:max-w-[26rem] sm:text-[15px] sm:leading-[1.78] md:max-w-[28rem] md:text-base">
                     Bespoke residency and citizenship advisory. We handle the intricacies of your
                     international relocation with absolute discretion and precision.

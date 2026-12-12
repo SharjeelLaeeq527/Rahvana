@@ -58,47 +58,54 @@ import {
   calculateUpgradeSchedule,
   type UpgradeScheduleResult,
 } from "@/lib/pricing/upgradeScheduleService";
+import {
+  ON_SALE_VISA_IDS,
+  getCandidateTerminology,
+  isJourneyPricePending,
+} from "@/lib/pricing/journeyCategories";
+import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
+import { primaryCandidateDefaults } from "@/lib/candidate/categoryDefaults";
 
 /* ===========================================================================
    TIER VISUAL CONFIG
    =========================================================================== */
 const TIER = {
   basic: {
-    cardBg: "bg-gradient-to-br from-[#e8f5f1] to-[#cce9df]",
-    border: "border-[#92ccbc]",
-    selBorder: "border-[#0d7a5c]",
-    textAccent: "text-[#0d7a5c]",
-    badgeBg: "bg-[#aed9ca]",
-    badgeText: "text-[#065e42]",
-    checkCol: "text-[#0d7a5c]",
+    cardBg: "bg-gradient-to-br from-[#e8f5f1] to-[#cce9df] dark:from-[var(--pg-green-bg)] dark:to-[var(--pg-green-bg)]",
+    border: "border-[#92ccbc] dark:border-[var(--pg-green-line)]",
+    selBorder: "border-[#0d7a5c] dark:border-[var(--pg-green-ink)]",
+    textAccent: "text-[#0d7a5c] dark:text-[var(--pg-green-ink)]",
+    badgeBg: "bg-[#aed9ca] dark:bg-[var(--pg-green-soft)]",
+    badgeText: "text-[#065e42] dark:text-[var(--pg-green-ink)]",
+    checkCol: "text-[#0d7a5c] dark:text-[var(--pg-green-ink)]",
     btn: "bg-[#0d7a5c] hover:bg-[#0a6048] text-white",
-    btnOut: "border border-[#92ccbc] text-[#0d7a5c] hover:bg-[#aed9ca]/50 bg-transparent",
+    btnOut: "border border-[#92ccbc] text-[#0d7a5c] hover:bg-[#aed9ca]/50 bg-transparent dark:border-[var(--pg-green-line)] dark:text-[var(--pg-green-ink)] dark:hover:bg-[var(--pg-green-soft)]",
     ring: "ring-2 ring-[#0d7a5c]/20",
     glow: "[box-shadow:0_16px_52px_rgba(13,122,92,0.15)]",
   },
   premium: {
-    cardBg: "bg-gradient-to-br from-[#ede8f8] to-[#d9d0f2]",
-    border: "border-[#b5a5e3]",
-    selBorder: "border-[#5c2db8]",
-    textAccent: "text-[#5c2db8]",
-    badgeBg: "bg-[#c4b6ed]",
-    badgeText: "text-[#471e9c]",
-    checkCol: "text-[#5c2db8]",
+    cardBg: "bg-gradient-to-br from-[#ede8f8] to-[#d9d0f2] dark:from-[var(--pg-violet-bg)] dark:to-[var(--pg-violet-bg)]",
+    border: "border-[#b5a5e3] dark:border-[var(--pg-violet-line)]",
+    selBorder: "border-[#5c2db8] dark:border-[var(--pg-violet-ink)]",
+    textAccent: "text-[#5c2db8] dark:text-[var(--pg-violet-ink)]",
+    badgeBg: "bg-[#c4b6ed] dark:bg-[var(--pg-violet-soft)]",
+    badgeText: "text-[#471e9c] dark:text-[var(--pg-violet-ink)]",
+    checkCol: "text-[#5c2db8] dark:text-[var(--pg-violet-ink)]",
     btn: "bg-[#5c2db8] hover:bg-[#4b22a3] text-white",
-    btnOut: "border border-[#b5a5e3] text-[#5c2db8] hover:bg-[#c4b6ed]/50 bg-transparent",
+    btnOut: "border border-[#b5a5e3] text-[#5c2db8] hover:bg-[#c4b6ed]/50 bg-transparent dark:border-[var(--pg-violet-line)] dark:text-[var(--pg-violet-ink)] dark:hover:bg-[var(--pg-violet-soft)]",
     ring: "ring-2 ring-[#5c2db8]/20",
     glow: "[box-shadow:0_16px_52px_rgba(92,45,184,0.15)]",
   },
   executive: {
-    cardBg: "bg-gradient-to-br from-[#fdf4e2] to-[#f1dea8]",
-    border: "border-[#d9ba6e]",
-    selBorder: "border-[#b45309]",
-    textAccent: "text-[#b45309]",
-    badgeBg: "bg-[#e8c96c]",
-    badgeText: "text-[#8a3f07]",
-    checkCol: "text-[#b45309]",
+    cardBg: "bg-gradient-to-br from-[#fdf4e2] to-[#f1dea8] dark:from-[var(--pg-amber-bg)] dark:to-[var(--pg-amber-bg)]",
+    border: "border-[#d9ba6e] dark:border-[var(--pg-amber-line)]",
+    selBorder: "border-[#b45309] dark:border-[var(--pg-amber-ink)]",
+    textAccent: "text-[#b45309] dark:text-[var(--pg-amber-ink)]",
+    badgeBg: "bg-[#e8c96c] dark:bg-[var(--pg-amber-soft)]",
+    badgeText: "text-[#8a3f07] dark:text-[var(--pg-amber-ink)]",
+    checkCol: "text-[#b45309] dark:text-[var(--pg-amber-ink)]",
     btn: "bg-[#b45309] hover:bg-[#9c4808] text-white",
-    btnOut: "border border-[#d9ba6e] text-[#b45309] hover:bg-[#e8c96c]/50 bg-transparent",
+    btnOut: "border border-[#d9ba6e] text-[#b45309] hover:bg-[#e8c96c]/50 bg-transparent dark:border-[var(--pg-amber-line)] dark:text-[var(--pg-amber-ink)] dark:hover:bg-[var(--pg-amber-soft)]",
     ring: "ring-2 ring-[#b45309]/20",
     glow: "[box-shadow:0_16px_52px_rgba(180,83,9,0.15)]",
   },
@@ -108,10 +115,10 @@ type TierKey = keyof typeof TIER;
 /* ===========================================================================
    VISA CATEGORY AVAILABILITY
    ===========================================================================
-   Only categories listed here are selectable in the UI, even though more
-   exist in VISA_CATEGORIES (data/pricing.ts). Add an id here once that
-   journey's content/roadmap is actually ready for users to pick. */
-const AVAILABLE_VISA_IDS: string[] = ["IR-1 / CR-1", "IR-5", "IR-2 / CR-2"];
+   Only categories on sale are selectable in the UI, even though more exist in
+   VISA_CATEGORIES (data/pricing.ts). The list comes from JOURNEY_SALE_CATEGORIES
+   (lib/pricing/journeyCategories.ts), which checkout enforces too. */
+const AVAILABLE_VISA_IDS: readonly string[] = ON_SALE_VISA_IDS;
 
 /* ===========================================================================
    RESOURCE TABS
@@ -371,7 +378,7 @@ function CompareModal({
                   >
                     <span className="sr-only">Differences only</span>
                     <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ${
+                      className={`inline-block h-4 w-4 transform rounded-full bg-surface-raised shadow-sm ring-0 transition duration-200 ${
                         differencesOnly ? "translate-x-4" : "translate-x-0"
                       }`}
                     />
@@ -397,7 +404,7 @@ function CompareModal({
                   >
                     <span className="sr-only">Differences only</span>
                     <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ${
+                      className={`inline-block h-4 w-4 transform rounded-full bg-surface-raised shadow-sm ring-0 transition duration-200 ${
                         differencesOnly ? "translate-x-4" : "translate-x-0"
                       }`}
                     />
@@ -776,50 +783,10 @@ function PricingContent() {
     return key && key !== "unknown" ? key : "ir1";
   }, [isIr5, canonicalVisa]);
 
-  // Dynamic terminology for multi-candidate categories (IR-5 Parents vs IR-2/CR-2 Children)
-  const candidateTerm = useMemo(() => {
-    if (isIr5) {
-      return {
-        singular: "Parent",
-        plural: "Parents",
-        addAction: "Add Another Parent",
-        headerTitle: "Beneficiary Parents Selection",
-        addHeaderTitle: "Add Additional Beneficiary Parent",
-        questionText:
-          "How many parents are you petitioning for? Select biological, step, or adoptive parents.",
-        addDescription:
-          "You are adding another parent beneficiary to your IR-5 petition. Choose how many additional parents and select their plan below.",
-        roadmapNote:
-          "Each parent receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
-      };
-    }
-    if (canonicalVisa === "IR-2" || canonicalVisa === "CR-2") {
-      return {
-        singular: "Child",
-        plural: "Children",
-        addAction: "Add Another Child",
-        headerTitle: "Beneficiary Children Selection",
-        addHeaderTitle: "Add Additional Beneficiary Child",
-        questionText:
-          "How many children are you petitioning for? Select biological, step, or adopted unmarried children under 21.",
-        addDescription:
-          "You are adding another child beneficiary to your IR-2 / CR-2 petition. Choose how many additional children and select their plan below.",
-        roadmapNote:
-          "Each child receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
-      };
-    }
-    return {
-      singular: "Beneficiary",
-      plural: "Beneficiaries",
-      addAction: "Add Another Beneficiary",
-      headerTitle: "Beneficiary Selection",
-      addHeaderTitle: "Add Additional Beneficiary",
-      questionText: "How many beneficiaries are you petitioning for?",
-      addDescription: "Choose how many beneficiaries and select their plan below.",
-      roadmapNote:
-        "Each beneficiary receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
-    };
-  }, [isIr5, canonicalVisa]);
+  // Beneficiary wording per multi-candidate category (Parents / Children / Siblings),
+  // from lib/pricing/journeyCategories.ts.
+  const candidateTerm = useMemo(() => getCandidateTerminology(visa), [visa]);
+  const isPricePending = isJourneyPricePending(visa);
 
   const categoryCandidates = useMemo(() => {
     if (!isMultiCandidate && !isIr5) return [];
@@ -865,7 +832,7 @@ function PricingContent() {
       merged.push({
         id: legacyId,
         label: `Candidate ${slot}`,
-        relation: canonicalVisa === "IR-2" ? "Child" : "Other",
+        relation: primaryCandidateDefaults(journeyBaseCategory(canonicalVisa)).relation,
         fullName: "",
         visaCategory: canonicalVisa,
         tier: j.subscription_tier || "free",
@@ -1895,8 +1862,8 @@ function PricingContent() {
               {/* Journey Cards */}
               <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
                 {EXPLORER_CARDS.map((card) => {
-                  // A live journey is buyable only once checkout supports its category
-                  // (AVAILABLE_VISA_IDS). F-4 is live on /visa-category but not sold yet.
+                  // A live journey is buyable only while its category is on sale
+                  // (AVAILABLE_VISA_IDS, from lib/pricing/journeyCategories.ts).
                   const isLive =
                     card.status === "Live" && Boolean(card.href) && AVAILABLE_VISA_IDS.includes(card.code);
                   const isSelected = card.code === visa;
@@ -1904,44 +1871,31 @@ function PricingContent() {
                     card.code.includes("IR-1") ||
                     card.code.includes("CR-1") ||
                     card.slug === "ir-1";
-                  const isIr5Card = card.code.includes("IR-5") || card.slug === "ir-5";
-                  const isIr2Card =
-                    card.code.includes("IR-2") ||
-                    card.code.includes("CR-2") ||
-                    card.slug === "ir-2";
+                  // Every multi-candidate category (IR-5, IR-2 / CR-2, F-4) shares one rule:
+                  // its slot-1 journey tier, or this page's candidates when it is selected.
+                  const isMultiCard = isMultiCandidateCategory(card.code);
+                  const cardBaseTier = isMultiCard
+                    ? journeyTiers[journeyKeyForSlot(card.code, 1)]
+                    : undefined;
+                  const isCardPaid = Boolean(cardBaseTier && cardBaseTier !== "free");
+                  const isCardSelectedCategory =
+                    journeyBaseCategory(card.code) === journeyBaseCategory(canonicalVisa);
                   const isCardExecutiveMaxed =
                     (isIr1Card && isIr1Executive) ||
-                    ((isIr5Card || isIr2Card) && isMultiCandidateExecutive && card.code === visa);
+                    (isMultiCard && isMultiCandidateExecutive && card.code === visa);
 
-                  const hasActiveCardJourney = isIr5Card
+                  const hasActiveCardJourney = isMultiCard
                     ? Boolean(
-                        (journeyTiers.ir5 && journeyTiers.ir5 !== "free") ||
-                        (canonicalVisa === "IR-5" && upgradableCategoryCandidates.length > 0)
+                        isCardPaid ||
+                        (isCardSelectedCategory && upgradableCategoryCandidates.length > 0)
                       )
-                    : isIr2Card
-                      ? Boolean(
-                          (journeyTiers.ir2 && journeyTiers.ir2 !== "free") ||
-                          (canonicalVisa === "IR-2" && upgradableCategoryCandidates.length > 0)
-                        )
-                      : false;
+                    : false;
 
-                  const canUpgradeCard = isIr5Card
-                    ? canonicalVisa === "IR-5"
+                  const canUpgradeCard = isMultiCard
+                    ? isCardSelectedCategory
                       ? canUpgradeMultiCandidate
-                      : Boolean(
-                          journeyTiers.ir5 &&
-                          journeyTiers.ir5 !== "free" &&
-                          journeyTiers.ir5.toLowerCase() !== "executive"
-                        )
-                    : isIr2Card
-                      ? canonicalVisa === "IR-2"
-                        ? canUpgradeMultiCandidate
-                        : Boolean(
-                            journeyTiers.ir2 &&
-                            journeyTiers.ir2 !== "free" &&
-                            journeyTiers.ir2.toLowerCase() !== "executive"
-                          )
-                      : false;
+                      : Boolean(isCardPaid && cardBaseTier?.toLowerCase() !== "executive")
+                    : false;
 
                   const topRightSlot = isSelected ? (
                     <span className="inline-flex items-center rounded-full bg-[#0d7a5c] p-1.5 text-[10.5px] font-bold tracking-wide text-white uppercase shadow-sm">
@@ -1953,7 +1907,7 @@ function PricingContent() {
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-emerald-800 uppercase shadow-sm">
                       Upgrade Available
                     </span>
-                  ) : (isIr5Card || isIr2Card) && hasActiveCardJourney && !isCardExecutiveMaxed ? (
+                  ) : isMultiCard && hasActiveCardJourney && !isCardExecutiveMaxed ? (
                     <span className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-100 px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-teal-800 uppercase shadow-sm">
                       {canUpgradeCard ? "Upgrade Available" : "Active Plan"}
                     </span>
@@ -2016,7 +1970,7 @@ function PricingContent() {
 
                     <h1 className="page-heading m-0">
                       Choose your plan for{" "}
-                      <span className="text-primary dark:text-[#32e0c4]">
+                      <span className="text-primary dark:text-brand-text">
                         {activeExplorerCard
                           ? `${activeExplorerCard.code} ${activeExplorerCard.title}`
                           : activeVisaCategory.label}
@@ -2328,6 +2282,16 @@ function PricingContent() {
                         </div>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {isPricePending && (
+                  <div className="mb-5 flex items-start gap-2.5 rounded-[18px] border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-[13px] text-amber-950 dark:text-amber-100">
+                    <Info className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>
+                      Prices for this journey are not final yet. The amounts shown are placeholders
+                      and may change before launch.
+                    </span>
                   </div>
                 )}
 
@@ -2702,7 +2666,7 @@ function PricingContent() {
                   <div className="flex shrink-0 flex-wrap gap-3">
                     <button
                       type="button"
-                      className="text-primary cursor-pointer rounded-full bg-white px-5 py-[9px] text-[13.5px] font-semibold transition-colors hover:bg-white/90"
+                      className="text-primary cursor-pointer rounded-full bg-surface-raised px-5 py-[9px] text-[13.5px] font-semibold transition-colors hover:bg-surface-raised/90"
                       onClick={() =>
                         window.scrollTo({
                           top: 0,
@@ -2716,7 +2680,7 @@ function PricingContent() {
                     <Link href="/#contact">
                       <button
                         type="button"
-                        className="cursor-pointer rounded-full border border-white/30 px-5 py-[9px] text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10"
+                        className="cursor-pointer rounded-full border border-white/30 px-5 py-[9px] text-[13.5px] font-semibold text-white transition-colors hover:bg-surface-raised/10"
                       >
                         Talk to Support
                       </button>

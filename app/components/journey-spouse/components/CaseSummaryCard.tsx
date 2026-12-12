@@ -33,10 +33,22 @@ export interface CaseSummaryCardProps {
 // ─── Health Status Styles ────────────────────────────────────────────────────────
 
 const HEALTH_STYLES = {
-  excellent: { bg: "#ecfdf5", border: "#a7f3d0", text: "#065f46", icon: CheckCircle2 },
-  good: { bg: "#eff6ff", border: "#bfdbfe", text: "#1e40af", icon: CheckCircle2 },
-  "needs-attention": { bg: "#fffbeb", border: "#fde68a", text: "#92400e", icon: AlertCircle },
-  critical: { bg: "#fef2f2", border: "#fecaca", text: "#991b1b", icon: AlertCircle },
+  excellent: {
+    chipClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    icon: CheckCircle2,
+  },
+  good: {
+    chipClass: "border-primary/30 bg-primary/10 text-primary",
+    icon: CheckCircle2,
+  },
+  "needs-attention": {
+    chipClass: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+    icon: AlertCircle,
+  },
+  critical: {
+    chipClass: "border-destructive/30 bg-destructive/10 text-destructive",
+    icon: AlertCircle,
+  },
 };
 
 // ─── Main Component ──────────────────────────────────────────────────────────────
@@ -54,12 +66,12 @@ export function CaseSummaryCard({
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-4 animate-pulse">
+      <div className="rounded-xl border border-border bg-card p-4 animate-pulse">
         <div className="flex items-center gap-2 mb-2">
-          <div className="w-5 h-5 rounded bg-slate-200" />
-          <div className="w-24 h-4 rounded bg-slate-200" />
+          <div className="w-5 h-5 rounded bg-muted" />
+          <div className="w-24 h-4 rounded bg-muted" />
         </div>
-        <div className="w-full h-3 rounded bg-slate-100" />
+        <div className="w-full h-3 rounded bg-muted/60" />
       </div>
     );
   }
@@ -75,31 +87,30 @@ export function CaseSummaryCard({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm"
+      className="rounded-xl border border-border bg-card overflow-hidden shadow-sm"
     >
       <div className="px-4 py-3 flex items-start gap-3">
         {/* Icon */}
-        <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0 mt-0.5">
-          <FileText className="w-4 h-4 text-indigo-600" />
+        <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center shrink-0 mt-0.5">
+          <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <h3 className="text-[12px] font-bold text-slate-900">Case Summary</h3>
+            <h3 className="text-[12px] font-bold text-foreground">Case Summary</h3>
             {healthStatus && (
               <div
-                className="flex items-center gap-1 px-2 py-0.5 rounded-full border text-[9px] font-bold"
-                style={{ background: healthStyle.bg, borderColor: healthStyle.border }}
+                className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-[9px] font-bold ${healthStyle.chipClass}`}
               >
-                <HealthIcon className="w-2.5 h-2.5" style={{ color: healthStyle.text }} />
-                <span style={{ color: healthStyle.text }}>{healthStatus.label}</span>
+                <HealthIcon className="w-2.5 h-2.5" />
+                <span>{healthStatus.label}</span>
               </div>
             )}
           </div>
 
           {/* 2–3 line executive summary */}
-          <p className="text-[11px] text-slate-600 leading-relaxed">{truncated}</p>
+          <p className="text-[11px] text-muted-foreground leading-relaxed">{truncated}</p>
         </div>
 
         {/* CTA */}

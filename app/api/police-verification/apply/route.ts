@@ -10,9 +10,11 @@ import {
 import { getServiceRoleClient } from "@/lib/api/authGuards";
 import { createClient } from "@/lib/supabase/server";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { resolveF4ServiceApplicant } from "@/lib/journey/f4ServiceApplicant";
 
 interface PoliceVerificationData {
   user_id?: string;
+  applicant_id?: string | null;
   full_name: string;
   father_name: string;
   email: string;
@@ -88,6 +90,7 @@ export async function POST(req: NextRequest) {
     );
 
     const body = await req.json();
+
     const requestId = generateRequestId();
 
     // Payment is decided here, never by the client (see book-appointment).
@@ -103,6 +106,22 @@ export async function POST(req: NextRequest) {
         return Response.json({ error: access.error }, { status: access.status });
       }
       journeyPlan = access;
+    }
+
+    // F-4: each request belongs to one applicant (see book-appointment).
+    let f4ApplicantId: string | null = null;
+    if (isJourneyRequest && journeyPlan) {
+      const applicant = await resolveF4ServiceApplicant(
+        supabase,
+        user.id,
+        journeyPlan.journeyType,
+        body.applicantId || body.applicant_id,
+        body.candidateId || body.candidate_id || null
+      );
+      if (!applicant.ok) {
+        return Response.json({ error: applicant.error }, { status: applicant.status });
+      }
+      f4ApplicantId = applicant.applicantId;
     }
 
     const verificationData: PoliceVerificationData = {
@@ -158,6 +177,8 @@ export async function POST(req: NextRequest) {
       // Origin tagging: 'journey' rows are hidden from standalone My Resources.
       source: isJourneyRequest ? "journey" : "standalone",
       journey_slug: isJourneyRequest ? body.journey_slug || null : null,
+      // F-4 only: Store selected applicant ID
+      applicant_id: f4ApplicantId,
       awaiting_payment: !isJourneyRequest,
       payment_status: isJourneyRequest ? "paid" : "pending",
     };
@@ -182,7 +203,10 @@ export async function POST(req: NextRequest) {
           .delete()
           .eq("id", data.id)
           .eq("user_id", user.id);
-        return Response.json({ error: refused.error, code: refused.code }, { status: refused.status });
+        return Response.json(
+          { error: refused.error, code: refused.code },
+          { status: refused.status }
+        );
       }
     }
     // Notify admins of the new PCC request only if not awaiting payment (e.g. journey mode)

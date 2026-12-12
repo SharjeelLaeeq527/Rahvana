@@ -15,6 +15,7 @@ import { getOcrConfig, getOcrDocTypeMeta } from "@/lib/document-ocr/registry";
 import { resizeImageIfNeeded } from "@/lib/document-ocr/clientImage";
 import { crossCheckFields } from "@/lib/document-ocr/crossCheck";
 import { useUserProfile } from "@/app/context/UserProfileContext";
+import { useCandidate } from "@/app/context/CandidateContext";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   getFriendlyJourneyName,
@@ -27,6 +28,10 @@ import {
   isSameJourneyType,
 } from "@/lib/document-vault/journey-mapping";
 import { isDocumentShareableAcrossCandidates } from "@/lib/document-vault/candidate-sharing";
+import { isVaultDefinitionCaseShared } from "@/lib/document-vault/personalization-engine";
+import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { buildApplicantRoster, isF4JourneyType } from "@/lib/journey/applicantHelpers";
+import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 
 interface DocumentUploadModalProps {
   open: boolean;
@@ -35,6 +40,7 @@ interface DocumentUploadModalProps {
   onUploadComplete: () => void;
   userJourneys?: any[];
   activeJourneyId?: string | null;
+  applicantId?: string | null;
 }
 
 /** Read a dot-path value off the in-memory profile, as a trimmed string ("" if absent). */
@@ -54,6 +60,7 @@ export function DocumentUploadModal({
   onUploadComplete,
   userJourneys = [],
   activeJourneyId = null,
+  applicantId = null,
 }: DocumentUploadModalProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [role, setRole] = useState<DocumentRole>(documentDef.roles[0]);
@@ -62,7 +69,8 @@ export function DocumentUploadModal({
   const [uploading, setUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { config, replaceDocumentId, deleteDocument, currentJourneyId } = useDocumentVaultStore();
+  const { config, replaceDocumentId, deleteDocument, currentJourneyId, uploadApplicantId } =
+    useDocumentVaultStore();
   const { t } = useLanguage();
 
   const [internalUserJourneys, setInternalUserJourneys] = useState<any[]>(() => {
@@ -180,6 +188,53 @@ export function DocumentUploadModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, otherJourneysKey]);
   const { refreshProfile, profile } = useUserProfile();
+  const { activeCandidate: ctxActiveCandidate, candidates: ctxCandidates } = useCandidate();
+
+  const activeJourneyType = useMemo(() => {
+    const activeJourney = effectiveUserJourneys.find((j) => j.id === effectiveActiveJourneyId);
+    return activeJourney?.journey_type || config?.visaCategory || "";
+  }, [effectiveUserJourneys, effectiveActiveJourneyId, config?.visaCategory]);
+
+  const f4Applicants = useMemo(() => {
+    if (!isF4JourneyType(activeJourneyType)) return [];
+    const rosterCandidates =
+      Array.isArray(ctxCandidates) && ctxCandidates.length > 0
+        ? ctxCandidates
+        : Array.isArray(profile?.candidates)
+          ? profile.candidates
+          : [];
+    const matched =
+      findCandidateForJourneyKey(rosterCandidates, activeJourneyType) ??
+      (ctxActiveCandidate && isF4JourneyType(ctxActiveCandidate.visaCategory)
+        ? ctxActiveCandidate
+        : undefined);
+    return buildApplicantRoster(matched);
+  }, [activeJourneyType, ctxCandidates, ctxActiveCandidate, profile?.candidates]);
+
+  const f4PerApplicantEnabled =
+    isF4JourneyType(activeJourneyType) &&
+    !isVaultDefinitionCaseShared(documentDef) &&
+    (f4Applicants.length > 0 || Boolean(applicantId || uploadApplicantId));
+
+  const [selectedApplicantId, setSelectedApplicantId] = useState<string | null>(
+    applicantId || uploadApplicantId || null
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    if (!f4PerApplicantEnabled) {
+      setSelectedApplicantId(null);
+      return;
+    }
+    const preferred = applicantId || uploadApplicantId;
+    if (preferred) {
+      setSelectedApplicantId(preferred);
+    } else {
+      setSelectedApplicantId((prev) =>
+        prev && f4Applicants.some((a) => a.id === prev) ? prev : (f4Applicants[0]?.id ?? null)
+      );
+    }
+  }, [open, f4PerApplicantEnabled, applicantId, uploadApplicantId, f4Applicants]);
 
   // ── Inline OCR auto-fill (passport, etc.) ──
   // If this document type supports OCR, after a successful upload we read the
@@ -402,6 +457,8 @@ export function DocumentUploadModal({
       documentDefId: documentDef.id,
       caseId: config.caseId,
       role,
+      f4PerApplicantEnabled,
+      selectedApplicantId,
     });
 
     setUploading(true);
@@ -421,9 +478,14 @@ export function DocumentUploadModal({
         formData.append("dynamicCategory", documentDef.category || "MISC");
       }
 
-      // Determine person name based on role
+      // Determine person name based on role (or selected F-4 applicant)
+      const chosenApplicant = f4PerApplicantEnabled
+        ? f4Applicants.find((a) => a.id === selectedApplicantId)
+        : undefined;
       let personName = "Unknown";
-      if (role === "PETITIONER" && config.petitionerName) {
+      if (chosenApplicant?.fullName?.trim()) {
+        personName = chosenApplicant.fullName.trim();
+      } else if (role === "PETITIONER" && config.petitionerName) {
         personName = config.petitionerName;
       } else if (role === "BENEFICIARY" && config.beneficiaryName) {
         personName = config.beneficiaryName;
@@ -431,6 +493,10 @@ export function DocumentUploadModal({
         personName = config.jointSponsorName;
       }
       formData.append("personName", personName);
+
+      if (f4PerApplicantEnabled && selectedApplicantId) {
+        formData.append("applicantId", selectedApplicantId);
+      }
 
       if (expirationDate) {
         formData.append("expirationDate", expirationDate);
@@ -736,6 +802,28 @@ export function DocumentUploadModal({
           )}
 
           <div className={`space-y-4 sm:space-y-6 ${ocrPhase !== "idle" ? "hidden" : ""}`}>
+            {f4PerApplicantEnabled && f4Applicants.length > 0 && (
+              <div className="space-y-2">
+                <Label
+                  htmlFor="vault-upload-applicant"
+                  className="text-sm font-semibold text-[#263342]"
+                >
+                  Family Member / Applicant
+                </Label>
+                <CustomDropdown
+                  id="vault-upload-applicant"
+                  value={selectedApplicantId || ""}
+                  onChange={setSelectedApplicantId}
+                  maxLabelWidth="max-w-full"
+                  triggerClassName="min-h-[42px] rounded-lg border border-[#d0e4f7] bg-white px-3 py-2 text-sm font-medium text-[#0c1b33] shadow-none"
+                  options={f4Applicants.map((app) => ({
+                    value: app.id,
+                    label: `${app.fullName || app.relation} (${app.relation})`,
+                  }))}
+                />
+              </div>
+            )}
+
             {/* File upload area */}
             <div className="space-y-2">
               <Label className="text-sm font-semibold text-[#263342]">

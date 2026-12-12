@@ -145,7 +145,7 @@ export const en: Record<ErrorId, string> = {
   // ─── DASHBOARD & NAVIGATION ──────────────────────────────────────────────
 
   // 1100 — useWizard hook, auto-save to cloud failed (data safe locally)
-  1100: "We couldn't save your progress to the cloud right now. Your data is safe on this device, please try the Save button again, or refresh the page and try again.",
+  1100: "We couldn't save this change. Nothing was changed. Check your connection, then refresh the page and try again.",
 
   // 1101 — useWizard hook, vault write failed during wizard step
   1101: "We couldn't save your information to the vault. Your progress may not be stored. Please try again, if the problem continues, refresh the page and retry.",

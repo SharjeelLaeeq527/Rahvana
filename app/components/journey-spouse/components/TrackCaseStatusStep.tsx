@@ -128,13 +128,13 @@ const TrackCaseStatusStep: React.FC<any> = ({
   function MetaChips() {
     return (
       <div className="accent-rose mb-3 flex flex-wrap gap-[7px] sm:mb-5">
-        <span className="chip chip-role rounded-full border border-[#d0e4f7] bg-[#e8f1fb] px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-[#2d4a6e] uppercase">
+        <span className="chip chip-role rounded-full border border-[var(--rv-ch3-chip-border)] bg-[var(--rv-ch3-chip-bg)] px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-[var(--rv-ch3-chip-text)] uppercase">
           Petitioner
         </span>
-        <span className="chip chip-path rounded-full border border-[#fed7aa] bg-[#fff7ed] px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-[#b45309] uppercase">
+        <span className="chip chip-path rounded-full border border-orange-500/30 bg-orange-500/10 px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-orange-700 uppercase dark:text-orange-400">
           Online Filing
         </span>
-        <span className="chip chip-track rounded-full border border-[#c9bef2] bg-[#f3f0fb] px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-[#4a2d8a] uppercase">
+        <span className="chip chip-track rounded-full border border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-[var(--rv-ch1-chip-text)] uppercase">
           USCIS Tracking
         </span>
       </div>
@@ -148,10 +148,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
       <div className={`step mx-auto ${JOURNEY_STEP_SHELL} ${JOURNEY_VIEW_TOP}`}>
         {/* Title & Desc */}
 
-        <h1 className="page-title mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight text-[#0c1b33]">
+        <h1 className="page-title text-foreground mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight">
           Monitor USCIS Case Status
         </h1>
-        <p className="page-desc mb-2.5 max-w-[620px] text-[15px] leading-[1.72] text-[#3a4f63] sm:mb-4">
+        <p className="page-desc text-muted-foreground mb-2.5 max-w-[620px] text-[15px] leading-[1.72] sm:mb-4">
           Stay prepared while USCIS reviews your case. Rahvana keeps the tracking context in one
           place, explains what the current status means, and gives you useful next-step prep so the
           waiting period does not become dead time.
@@ -179,44 +179,46 @@ const TrackCaseStatusStep: React.FC<any> = ({
               <div className="launch-top mb-4 flex flex-wrap items-start gap-4 sm:mb-6">
                 <div className="launch-header flex flex-col items-start gap-2">
                   {/* Icon + eyebrow side by side */}
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="launch-icon flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px]"
-                      style={{
-                        backgroundColor: "var(--rv-ch1)",
-                        border: "1px solid var(--rv-ch1-dark)",
-                        boxShadow: "0 8px 30px rgba(130,132,191,0.06)",
-                      }}
-                    >
-                      <Shield className="h-7 w-7 text-[#ffffff]" />
-                    </div>
-                    <div
-                      className="launch-eyebrow text-[10px] leading-[1.6] font-bold tracking-widest uppercase"
-                      style={{
-                        color: launchAccentColor,
-                        borderLeft: `5px solid ${launchAccentColor}`,
-                        paddingLeft: 10,
-                      }}
-                    >
-                      Pending with USCIS
-                      <br />
-                      Active Monitoring
-                    </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <>
+                      <div
+                        className="launch-icon flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px]"
+                        style={{
+                          backgroundColor: "var(--rv-ch1)",
+                          border: "1px solid var(--rv-ch1-dark)",
+                          boxShadow: "0 8px 30px rgba(130,132,191,0.06)",
+                        }}
+                      >
+                        <Shield className="h-7 w-7 text-white" />
+                      </div>
+                      <div
+                        className="launch-eyebrow text-[10px] leading-[1.6] font-bold tracking-widest uppercase"
+                        style={{
+                          color: launchAccentColor,
+                          borderLeft: `5px solid ${launchAccentColor}`,
+                          paddingLeft: 10,
+                        }}
+                      >
+                        Pending with USCIS
+                        <br />
+                        Active Monitoring
+                      </div>
+                    </>
+                    {/* CHANGE 4: self-start shrink-0 prevents badge from stretching/squishing */}
+                    <span className="status-badge ml-auto shrink-0 self-start text-[var(--rv-ch2-accent)]">
+                      {tool.launch_module.status?.badge}
+                    </span>
                   </div>
                   {/* Hero + copy below the icon */}
                   <div>
                     <div className="text-[clamp(21px,3vw,26px)] leading-tight text-white">
                       {tool.launch_module.status?.hero}
                     </div>
-                    <div className="launch-copy max-w-[470px] text-[13.5px] leading-snug text-[#f7f8ff]">
+                    <div className="launch-copy max-w-[470px] text-[13.5px] leading-snug text-white/85">
                       {tool.launch_module.status?.copy}
                     </div>
                   </div>
                 </div>
-                {/* CHANGE 4: self-start shrink-0 prevents badge from stretching/squishing */}
-                <span className={`status-badge ml-auto shrink-0 self-start text-[#b668b8]`}>
-                  {tool.launch_module.status?.badge}
-                </span>
               </div>
               <div
                 className="launch-divider mb-5 h-px"
@@ -226,7 +228,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
               {tool.future_timeline && (
                 <div className="mb-6">
                   <div className="mb-5">
-                    <div className="text-[16px] font-semibold leading-tight text-white">
+                    <div className="text-[16px] leading-tight font-semibold text-white">
                       What's Coming Next
                     </div>
                     <div
@@ -267,11 +269,11 @@ const TrackCaseStatusStep: React.FC<any> = ({
                               <span
                                 className="relative flex h-[30px] w-[30px] items-center justify-center rounded-full border-[3px] text-[12px] font-bold"
                                 style={{
-                                  borderColor: isCurrent ? "#ffffff" : launchAccentColor,
+                                  borderColor: isCurrent ? "rgb(255, 255, 255)" : launchAccentColor,
                                   backgroundColor: isCurrent
-                                    ? "#ffffff"
+                                    ? "rgb(255, 255, 255)"
                                     : "var(--rv-ch1-module-bg)",
-                                  color: isCurrent ? "var(--rv-ch1)" : "#ffffff",
+                                  color: isCurrent ? "var(--rv-ch1)" : "rgb(255, 255, 255)",
                                   boxShadow: isCurrent
                                     ? "0 0 0 5px rgba(255,255,255,0.14)"
                                     : "none",
@@ -297,7 +299,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                                 boxShadow: isActive ? "0 8px 24px rgba(0,0,0,0.2)" : "none",
                               }}
                             >
-                              <span className="text-[13px] font-semibold leading-snug text-white">
+                              <span className="text-[13px] leading-snug font-semibold text-white">
                                 {item.title}
                               </span>
                               <span className="mt-auto flex flex-col items-center gap-2 pt-3">
@@ -308,7 +310,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                                       isCurrent
                                         ? {
                                             borderColor: "transparent",
-                                            backgroundColor: "#ffffff",
+                                            backgroundColor: "rgb(255, 255, 255)",
                                             color: "var(--rv-ch1)",
                                           }
                                         : {
@@ -359,57 +361,9 @@ const TrackCaseStatusStep: React.FC<any> = ({
               )}
               {/* Tracking Action Buttons */}
               <div className="launch-actions mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
-                {/* <Button
-                  className="flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition"
-                  style={
-                    {
-                      backgroundColor: isChapter1 ? "var(--rv-ch1)" : launchAccentColor,
-                      color: "#fff",
-                      "--hover-bg": isChapter1
-                        ? "rgba(186, 169, 218, 0.86)"
-                        : isChapter2
-                          ? "var(--rv-ch2-feature-bg)"
-                          : "#031020",
-                    } as any
-                  }
-                  onMouseEnter={(e) => {
-                    if (isChapter1) {
-                      e.currentTarget.style.backgroundColor = "rgba(123, 127, 243, 0.88)";
-                      e.currentTarget.style.color = "var(--rv-ch1-text)";
-                    } else {
-                      e.currentTarget.style.backgroundColor = isChapter2
-                        ? "var(--rv-ch2-feature-bg)"
-                        : "#031020";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (isChapter1) {
-                      e.currentTarget.style.backgroundColor = "var(--rv-ch1)";
-                      e.currentTarget.style.color = "#fff";
-                    } else {
-                      e.currentTarget.style.backgroundColor = launchAccentColor;
-                    }
-                  }} */}
-                {/*    onClick={() => {
-                   }}
-                 >
-                   <svg
-                     className="h-4 w-4"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     strokeWidth="2"
-                     strokeLinecap="round"
-                     strokeLinejoin="round"
-                   >
-                     <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                     <polyline points="21 3 21 9 15 9" />
-                   </svg>
-                   Refresh tracking status
-                 </Button> */}
                 <Button
                   variant="outline"
-                  className={`flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition hover:bg-white`}
+                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-50/5 px-5 py-3 font-semibold text-white transition hover:bg-zinc-50/15 hover:text-white"
                   onClick={() => setShowStatusGuide(true)}
                 >
                   <svg
@@ -443,7 +397,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         {/* Useful Right Now Panel */}
         {tool.useful_now && (
           <div
-            className="mb-8 rounded-[22px] bg-white/80 p-4 shadow-[0_8px_24px_rgba(12,27,51,0.07)] md:mb-6 md:p-8"
+            className="bg-card mb-8 rounded-[22px] p-4 shadow-sm md:mb-6 md:p-8"
             style={{
               borderWidth: "1px",
               borderColor: launchAccentColor,
@@ -451,10 +405,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
           >
             <div className="mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="mb-1 text-[28px] leading-tight text-[#0c1b33] md:text-[32px]">
+                <h2 className="text-foreground mb-1 text-[28px] leading-tight md:text-[32px]">
                   Useful Right Now
                 </h2>
-                <div className="max-w-[560px] text-[15px] leading-[1.7] text-[#3a4f63]">
+                <div className="text-muted-foreground max-w-[560px] text-[15px] leading-[1.7]">
                   These are focused, case-relevant resources you can use while USCIS is still
                   processing your petition.
                 </div>
@@ -464,12 +418,12 @@ const TrackCaseStatusStep: React.FC<any> = ({
               {tool.useful_now.map((u: any, i: number) => {
                 const iconColor =
                   u.icon === "green"
-                    ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
                     : u.icon === "purple"
-                      ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]"
+                      ? "bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)] border-[var(--rv-ch1-chip-border)]"
                       : u.icon === "amber"
-                        ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                        : "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]";
+                        ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                        : "bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)] border-[var(--rv-ch3-chip-border)]";
                 const Icon =
                   u.icon === "green"
                     ? CheckCircle
@@ -481,7 +435,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                 return (
                   <div
                     key={i}
-                    className="flex h-full flex-col rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_rgba(12,27,51,0.07)] transition hover:shadow-md sm:p-4"
+                    className="bg-background flex h-full flex-col rounded-2xl p-3.5 shadow-xs transition hover:shadow-md sm:p-4"
                     style={{
                       borderWidth: "1px",
                       borderColor: launchAccentColor,
@@ -492,10 +446,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </div>
-                    <div className="mb-1 text-[15px] leading-tight font-semibold text-[#0c1b33]">
+                    <div className="text-foreground mb-1 text-[15px] leading-tight font-semibold">
                       {u.title}
                     </div>
-                    <div className="mb-4 flex-1 text-[13px] leading-[1.55] text-[#3a4f63]">
+                    <div className="text-muted-foreground mb-4 flex-1 text-[13px] leading-[1.55]">
                       {u.copy}
                     </div>
                     <Button
@@ -547,37 +501,46 @@ const TrackCaseStatusStep: React.FC<any> = ({
           const alreadyReported = state?.metadata?.uscisNoticeReceived === true;
           return (
             <div
-              className="mb-6 overflow-hidden rounded-2xl"
-              style={{
-                border: alreadyReported ? "1.5px solid #a8d9be" : "1.5px solid #e8a87c",
-                background: alreadyReported ? "#f0faf4" : "#fff8f3",
-              }}
+              className={`mb-6 overflow-hidden rounded-2xl border-[1.5px] ${
+                alreadyReported
+                  ? "border-emerald-500/30 bg-emerald-500/10"
+                  : "border-orange-500/30 bg-orange-500/10"
+              }`}
             >
               <div className="flex items-start gap-4 p-5 md:p-6">
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                  style={{
-                    background: alreadyReported ? "#d1f5e2" : "#fde8d4",
-                    border: alreadyReported ? "1px solid #a8d9be" : "1px solid #e8a87c",
-                  }}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                    alreadyReported
+                      ? "border-emerald-500/30 bg-emerald-500/15"
+                      : "border-orange-500/30 bg-orange-500/15"
+                  }`}
                 >
                   <Bell
-                    className="h-5 w-5"
-                    style={{ color: alreadyReported ? "#15744f" : "#b85c00" }}
+                    className={`h-5 w-5 ${
+                      alreadyReported
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-orange-700 dark:text-orange-400"
+                    }`}
                   />
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                   <div
-                    className="mb-0.5 text-[15px] font-semibold"
-                    style={{ color: alreadyReported ? "#15744f" : "#7a3c00" }}
+                    className={`mb-0.5 text-[15px] font-semibold ${
+                      alreadyReported
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-orange-800 dark:text-orange-300"
+                    }`}
                   >
                     {alreadyReported
                       ? "USCIS notice reported — guidance is ready"
                       : "Did you receive a notice from USCIS?"}
                   </div>
                   <div
-                    className="text-[13px] leading-[1.65]"
-                    style={{ color: alreadyReported ? "#2a6644" : "#8a4a00" }}
+                    className={`text-[13px] leading-[1.65] ${
+                      alreadyReported
+                        ? "text-emerald-700/90 dark:text-emerald-300/90"
+                        : "text-orange-700/90 dark:text-orange-300/90"
+                    }`}
                   >
                     {alreadyReported
                       ? "You reported receiving a USCIS notice. Open the next step in your journey to identify the notice type and get specific response guidance."
@@ -587,19 +550,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     <button
                       id="uscis-notice-received-btn"
                       type="button"
-                      className="mt-4 flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-semibold transition"
-                      style={{
-                        background: "#b85c00",
-                        color: "#fff",
-                        border: "none",
-                        cursor: "pointer",
-                      }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.background = "#8a4400")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.background = "#b85c00")
-                      }
+                      className="mt-4 flex cursor-pointer items-center gap-2 rounded-xl border-none bg-orange-700 px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-orange-800"
                       onClick={async () => {
                         if (actions?.updateMetadata) {
                           await actions.updateMetadata({
@@ -620,7 +571,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         })()}
         {/* Footer Note */}
         {tool.footer_note && (
-          <p className="footer-note pt-4 text-center text-[11.5px] text-[#6b8097]">
+          <p className="footer-note text-muted-foreground pt-4 text-center text-[11.5px]">
             {tool.footer_note}
           </p>
         )}

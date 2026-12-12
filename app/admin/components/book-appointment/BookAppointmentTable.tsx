@@ -77,6 +77,7 @@ interface Appointment {
   appointment_confirmation_letter_url?: string;
   applicants?: Applicant[];
   admin_notes?: string;
+  applicant_id?: string; // F-4: identifies which applicant submitted this request
 }
 
 const CANCELLATION_TEMPLATES = [
@@ -361,6 +362,7 @@ export default function BookAppointmentTable() {
                     <TableHead>Email</TableHead>
                     <TableHead>Location</TableHead>
                     <TableHead>Provider</TableHead>
+                    <TableHead>Applicant ID</TableHead> {/* F-4: Show which applicant */}
                     <TableHead>Submitted Date</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Actions</TableHead>
@@ -382,6 +384,15 @@ export default function BookAppointmentTable() {
                           ? appointment.provider.charAt(0).toUpperCase() +
                             appointment.provider.slice(1)
                           : "N/A"}
+                      </TableCell>
+                      <TableCell className="text-xs text-gray-600">
+                        {appointment.applicant_id ? (
+                          <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded font-mono">
+                            {appointment.applicant_id}
+                          </span>
+                        ) : (
+                          <span className="text-gray-400">—</span>
+                        )}
                       </TableCell>
                       <TableCell>{formatDate(appointment.created_at)}</TableCell>
                       <TableCell>

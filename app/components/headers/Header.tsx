@@ -17,7 +17,7 @@ interface HeaderProps {
 const styles: Record<HeaderCategory, string> = {
         //include different styling for each category type
         navSections: "text-4xl font-bold tracking-[-0.04em] text-[var(--rahvana-primary-dark)] sm:text-5xl lg:text-7xl",
-        journeyPathwayChapter: "text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl"
+        journeyPathwayChapter: "text-2xl font-extrabold tracking-tight text-strong md:text-3xl"
     };
 
 

@@ -65,30 +65,30 @@ export interface CaseHealthOverviewProps {
 // Color Palettes
 const STATUS_COLORS = {
   excellent: {
-    primary: "#3dd9df",
-    ring: "#afdbdb",
-    accent: "#3dd9df",
+    primary: "rgb(61, 217, 223)",
+    ring: "rgb(175, 219, 219)",
+    accent: "rgb(61, 217, 223)",
     labelBg: "rgba(61,217,223,0.15)",
     labelBorder: "rgba(61,217,223,0.3)",
   },
   good: {
-    primary: "#14a0a6",
-    ring: "#0d7377",
-    accent: "#14a0a6",
+    primary: "rgb(20, 160, 166)",
+    ring: "rgb(13, 115, 119)",
+    accent: "rgb(20, 160, 166)",
     labelBg: "rgba(20,160,166,0.15)",
     labelBorder: "rgba(20,160,166,0.3)",
   },
   "needs-attention": {
-    primary: "#F59E0B",
-    ring: "#D97706",
-    accent: "#FBBF24",
+    primary: "rgb(245, 158, 11)",
+    ring: "rgb(217, 119, 6)",
+    accent: "rgb(251, 191, 36)",
     labelBg: "rgba(245,158,11,0.18)",
     labelBorder: "rgba(245,158,11,0.55)",
   },
   critical: {
-    primary: "#EF4444",
-    ring: "#DC2626",
-    accent: "#F87171",
+    primary: "rgb(239, 68, 68)",
+    ring: "rgb(220, 38, 38)",
+    accent: "rgb(248, 113, 113)",
     labelBg: "rgba(239,68,68,0.18)",
     labelBorder: "rgba(239,68,68,0.55)",
   },
@@ -201,7 +201,7 @@ function MetricBadge({
   icon,
   label,
   value,
-  accentColor = "#5eead4",
+  accentColor = "rgb(94, 234, 212)",
   progress,
 }: {
   icon: React.ReactNode;
@@ -214,7 +214,7 @@ function MetricBadge({
 
   if (isAnalysisCard) {
     return (
-      <div className="w-full relative flex items-center rounded-xl border border-white/[0.10] bg-white/[0.06] overflow-hidden group transition-all duration-200 hover:bg-white/[0.09] hover:border-white/[0.14]">
+      <div className="w-full relative flex items-center rounded-xl border border-white/[0.10] bg-zinc-50/[0.06] overflow-hidden group transition-all duration-200 hover:bg-zinc-50/[0.09] hover:border-white/[0.14]">
         {/* LEFT SECTION */}
         <div className="flex-1 px-3 py-3 min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/55 mb-2">
@@ -222,7 +222,7 @@ function MetricBadge({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+            <div className="flex-1 h-2 rounded-full bg-zinc-50/10 overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{
@@ -239,15 +239,15 @@ function MetricBadge({
         </div>
 
         {/* CENTER DIVIDER */}
-        <div className="self-stretch w-px bg-white/10" />
+        <div className="self-stretch w-px bg-zinc-50/10" />
 
         {/* RIGHT SECTION */}
         <div className="flex items-center gap-3 px-3 py-3 min-w-[140px]">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
             style={{
-              background: `${accentColor}18`,
-              borderColor: `${accentColor}30`,
+              background: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(255,255,255,0.14)",
               color: accentColor,
             }}
           >
@@ -267,12 +267,12 @@ function MetricBadge({
 
   // Critical card stays existing style
   return (
-    <div className="relative flex items-center gap-3 px-3 py-2.5 rounded-xl border border-white/[0.10] bg-white/[0.06] group transition-all duration-200 hover:bg-white/[0.09] hover:border-white/[0.14]">
+    <div className="relative flex items-center gap-3 px-3 py-2.5 rounded-xl border border-white/[0.10] bg-zinc-50/[0.06] group transition-all duration-200 hover:bg-zinc-50/[0.09] hover:border-white/[0.14]">
       <div
         className="relative w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border"
         style={{
-          background: `${accentColor}18`,
-          borderColor: `${accentColor}30`,
+          background: "rgba(255,255,255,0.06)",
+          borderColor: "rgba(255,255,255,0.14)",
           color: accentColor,
         }}
       >
@@ -363,16 +363,20 @@ export function CaseHealthOverview({
   if (loading) {
     return (
       <div
-        className="relative rounded-2xl overflow-hidden border bg-gradient-to-br from-[#121f22] via-[#162629] to-[#1a2e32]"
-        style={{ borderColor: ANALYSIS_PANEL.border, boxShadow: ANALYSIS_PANEL.shadow }}
+        className="relative rounded-2xl overflow-hidden border"
+        style={{
+          background: "linear-gradient(135deg, rgb(18,31,34), rgb(22,38,41), rgb(26,46,50))",
+          borderColor: ANALYSIS_PANEL.border,
+          boxShadow: ANALYSIS_PANEL.shadow,
+        }}
       >
         <div className="relative z-10 p-7 animate-pulse">
           <div className="flex items-center gap-5">
-            <div className="w-[118px] h-[118px] rounded-full bg-white/8" />
+            <div className="w-[118px] h-[118px] rounded-full bg-zinc-50/10" />
             <div className="flex-1 min-w-0 space-y-3">
-              <div className="w-36 max-w-full h-5 bg-white/10 rounded" />
-              <div className="w-52 max-w-full h-3 bg-white/8 rounded" />
-              <div className="w-28 max-w-full h-3 bg-white/8 rounded" />
+              <div className="w-36 max-w-full h-5 bg-zinc-50/10 rounded" />
+              <div className="w-52 max-w-full h-3 bg-zinc-50/10 rounded" />
+              <div className="w-28 max-w-full h-3 bg-zinc-50/10 rounded" />
             </div>
           </div>
         </div>
@@ -394,8 +398,11 @@ export function CaseHealthOverview({
         style={{ boxShadow: ANALYSIS_PANEL.shadow }}
       >
         <div
-          className="absolute inset-0 rounded-2xl overflow-hidden border bg-gradient-to-br from-[#121f22] via-[#162629] to-[#1a2e32]"
-          style={{ borderColor: ANALYSIS_PANEL.border }}
+          className="absolute inset-0 rounded-2xl overflow-hidden border"
+          style={{
+            background: "linear-gradient(135deg, rgb(18,31,34), rgb(22,38,41), rgb(26,46,50))",
+            borderColor: ANALYSIS_PANEL.border,
+          }}
         >
           <div
             className="absolute inset-0 opacity-[0.25]"
@@ -405,18 +412,21 @@ export function CaseHealthOverview({
               backgroundSize: "20px 20px",
             }}
           />
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#14b8a6]/80 via-[#0d7377]/50 to-transparent" />
+          <div
+            className="absolute top-0 left-0 right-0 h-[3px]"
+            style={{ background: "linear-gradient(90deg, rgba(20,184,166,0.8), rgba(13,115,119,0.5), transparent)" }}
+          />
         </div>
 
         <div className="relative z-10">
           {/* Header */}
-          <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.08] bg-white/[0.03] backdrop-blur-sm">
+          <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.08] bg-zinc-50/[0.03] backdrop-blur-sm">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-white/[0.08] border border-white/[0.10]">
-                <Shield size={16} className="text-[#5eead4]" />
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-50/[0.08] border border-white/[0.10]">
+                <Shield size={16} className="text-teal-300" />
               </div>
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5eead4]/70">
+                <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-teal-300/70">
                   Case Analysis
                 </p>
                 <h3 className="text-[15px] font-bold text-white tracking-tight leading-tight">
@@ -424,14 +434,14 @@ export function CaseHealthOverview({
                 </h3>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[10px] font-bold tracking-wide text-white/50 border-white/15 bg-white/[0.04]">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[10px] font-bold tracking-wide text-white/50 border-white/15 bg-zinc-50/[0.04]">
               Not started
             </div>
           </div>
 
           {/* Body — muted dashed dial + learning cue */}
           <div className="px-5 py-6 flex items-center gap-5">
-            <div className="shrink-0 w-[104px] h-[104px] rounded-full flex flex-col items-center justify-center border-2 border-dashed border-white/15 bg-white/[0.03]">
+            <div className="shrink-0 w-[104px] h-[104px] rounded-full flex flex-col items-center justify-center border-2 border-dashed border-white/15 bg-zinc-50/[0.03]">
               <span className="text-[34px] font-black leading-none text-white/35">, </span>
               <span className="text-[9px] font-bold text-white/30 tracking-widest mt-0.5">
                 / 100
@@ -463,8 +473,11 @@ export function CaseHealthOverview({
     >
       {/* Clipped background layers — charcoal-teal */}
       <div
-        className="absolute inset-0 rounded-2xl overflow-hidden border bg-gradient-to-br from-[#121f22] via-[#162629] to-[#1a2e32]"
-        style={{ borderColor: ANALYSIS_PANEL.border }}
+        className="absolute inset-0 rounded-2xl overflow-hidden border"
+        style={{
+          background: "linear-gradient(135deg, rgb(18,31,34), rgb(22,38,41), rgb(26,46,50))",
+          borderColor: ANALYSIS_PANEL.border,
+        }}
       >
         <div
           className="absolute inset-0 opacity-[0.25]"
@@ -473,7 +486,7 @@ export function CaseHealthOverview({
             backgroundSize: "20px 20px",
           }}
         />
-        <div className="absolute top-0 left-0 w-72 h-72 bg-[#14b8a6]/[0.07] rounded-full -translate-x-1/3 -translate-y-1/3 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-0 w-72 h-72 bg-teal-500/[0.07] rounded-full -translate-x-1/3 -translate-y-1/3 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-56 h-56 bg-black/20 rounded-full translate-x-1/4 translate-y-1/4 blur-2xl pointer-events-none" />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -482,18 +495,21 @@ export function CaseHealthOverview({
               "linear-gradient(145deg, rgba(20,184,166,0.05) 0%, transparent 50%, rgba(0,0,0,0.12) 100%)",
           }}
         />
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#14b8a6]/80 via-[#0d7377]/50 to-transparent" />
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ background: "linear-gradient(90deg, rgba(20,184,166,0.8), rgba(13,115,119,0.5), transparent)" }}
+        />
       </div>
 
       <div className="relative z-10">
         {/* Header */}
-        <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.08] bg-white/[0.03] backdrop-blur-sm">
+        <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.08] bg-zinc-50/[0.03] backdrop-blur-sm">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-white/[0.08] border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-              <Shield size={16} className="text-[#5eead4]" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-zinc-50/[0.08] border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <Shield size={16} className="text-teal-300" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5eead4]/70">
+              <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-teal-300/70">
                 Case Analysis
               </p>
               <h3 className="text-[15px] font-bold text-white tracking-tight leading-tight">
@@ -541,10 +557,13 @@ export function CaseHealthOverview({
             {/* Score pedestal — dark focal well, hero of this card */}
             <div className="shrink-0 flex flex-col items-center gap-3 md:items-center">
               <div
-                className="relative rounded-full p-[3px] bg-gradient-to-br from-slate-600/80 via-slate-700 to-slate-900"
+                className="relative rounded-full p-[3px] bg-gradient-to-br from-zinc-600/80 via-zinc-700 to-zinc-900"
                 style={{ boxShadow: ANALYSIS_PANEL.scoreWellShadow }}
               >
-                <div className="rounded-full bg-gradient-to-br from-[#0f172a] to-[#020617] p-1">
+                <div
+                  className="rounded-full p-1"
+                  style={{ background: "linear-gradient(135deg, rgb(15,23,42), rgb(2,6,23))" }}
+                >
                   <RadialScore
                     score={overallScore}
                     status={scoreStatus}
@@ -563,7 +582,7 @@ export function CaseHealthOverview({
                   <button
                     ref={infoButtonRef}
                     onClick={openInfoModal}
-                    className="w-5 h-5 rounded-full flex items-center justify-center text-white/40 hover:text-[#5eead4] hover:bg-white/10 transition-all cursor-pointer ring-1 ring-white/10 hover:ring-[#5eead4]/40"
+                    className="w-5 h-5 rounded-full flex items-center justify-center text-white/40 hover:text-teal-300 hover:bg-zinc-50/10 transition-all cursor-pointer ring-1 ring-white/10 hover:ring-teal-300/40"
                     aria-label="How is Case Health calculated?"
                   >
                     <Info size={12} strokeWidth={2.5} />
@@ -577,11 +596,11 @@ export function CaseHealthOverview({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="absolute top-full left-1/2 -translate-x-[40%] mt-2 w-56 sm:w-64 p-3 sm:p-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white text-xs rounded-xl z-100 shadow-2xl border border-gray-700 pointer-events-auto"
+                        className="absolute top-full left-1/2 -translate-x-[40%] mt-2 w-56 sm:w-64 p-3 sm:p-4 bg-gradient-to-br from-zinc-900 to-zinc-800 text-white text-xs rounded-xl z-100 shadow-2xl border border-zinc-700 pointer-events-auto"
                       >
                         <button
                           onClick={dismissEducationTooltip}
-                          className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center text-white/40 hover:text-white/80 hover:bg-white/10 transition-colors"
+                          className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center text-white/40 hover:text-white/80 hover:bg-zinc-50/10 transition-colors"
                           aria-label="Dismiss tip"
                         >
                           <X size={11} />
@@ -600,7 +619,7 @@ export function CaseHealthOverview({
                           View score breakdown
                           <ArrowRight size={10} />
                         </button>
-                        <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-900" />
+                        <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-zinc-900" />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -615,7 +634,7 @@ export function CaseHealthOverview({
                 label="Evidence"
                 value={coverageValue}
                 progress={evidenceScore}
-                accentColor="#5eead4"
+                accentColor="rgb(94, 234, 212)"
               />
 
               <MetricBadge
@@ -627,14 +646,14 @@ export function CaseHealthOverview({
                     : "All Clear"
                 }
                 progress={consistencyScore}
-                accentColor={warningCount > 0 ? "#FBBF24" : "#5eead4"}
+                accentColor={warningCount > 0 ? "rgb(251, 191, 36)" : "rgb(94, 234, 212)"}
               />
 
               <MetricBadge
                 icon={<CircleAlert size={13} />}
                 label="Critical"
                 value={criticalCount > 0 ? `${criticalCount} Critical` : "All Clear"}
-                accentColor={criticalCount > 0 ? "#F87171" : "#5eead4"}
+                accentColor={criticalCount > 0 ? "rgb(248, 113, 113)" : "rgb(94, 234, 212)"}
               />
             </div>
           </div>
@@ -648,7 +667,7 @@ export function CaseHealthOverview({
           <div className="mt-4 pt-3 border-t border-white/[0.08]">
             <button
               onClick={onViewFullAnalysis}
-              className="group w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12px] font-bold transition-all active:scale-[0.98] border border-white/[0.12] bg-white/[0.08] text-white hover:bg-white/[0.12] hover:border-white/[0.18] shadow-[0_4px_14px_rgba(0,0,0,0.2)]"
+              className="group w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12px] font-bold transition-all active:scale-[0.98] border border-white/[0.12] bg-zinc-50/[0.08] text-white hover:bg-zinc-50/[0.12] hover:border-white/[0.18] shadow-[0_4px_14px_rgba(0,0,0,0.2)]"
             >
               View Full Analysis
               <ArrowRight
@@ -671,7 +690,7 @@ export function CaseHealthOverview({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowInfoModal(false)}
-              className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             />
 
             {/* Modal */}
@@ -691,10 +710,10 @@ export function CaseHealthOverview({
               </button>
 
               {/* Header */}
-              <div className="px-8 pt-8 pb-6 border-b border-border bg-gradient-to-b from-[#0d7377]/5 to-transparent">
+              <div className="px-8 pt-8 pb-6 border-b border-border bg-gradient-to-b from-primary/5 to-transparent">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-[#0d7377]/10 flex items-center justify-center">
-                    <Shield className="w-8 h-8 text-[#0d7377]" />
+                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+                    <Shield className="w-8 h-8 text-primary" />
                   </div>
 
                   <div>
@@ -721,7 +740,7 @@ export function CaseHealthOverview({
               <div className="border-t border-border p-6 bg-background">
                 <button
                   onClick={() => setShowInfoModal(false)}
-                  className="w-full py-4 rounded-2xl bg-[#0d7377] hover:bg-[#0a5f62] text-white font-semibold transition-all shadow-md"
+                  className="w-full py-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-semibold transition-all shadow-md"
                 >
                   Got it
                 </button>

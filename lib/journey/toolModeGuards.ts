@@ -18,6 +18,32 @@ export type JourneyServiceRecord = {
   receivedAt?: string;
 };
 
+// HELPER: Format date for display (YYYY-MM-DD to readable format)
+function formatDate(dateString: string): string {
+  try {
+    const d = new Date(dateString + "T00:00:00Z"); // Treat as UTC midnight
+    return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  } catch {
+    return dateString; // Fallback to original string if parsing fails
+  }
+}
+
+// HELPER: Format datetime for display
+function formatDateTime(dateTimeString: string): string {
+  try {
+    const d = new Date(dateTimeString);
+    return d.toLocaleString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  } catch {
+    return dateTimeString;
+  }
+}
+
 /** True when an existing journey request is still "live" (date not yet passed). */
 export function isJourneyRequestLocked(record?: JourneyServiceRecord | null): boolean {
   if (!record) return false;
@@ -103,4 +129,61 @@ export function isConsultationRequestLocked(record?: JourneyServiceRecord | null
   }
   if (!record.referenceDate) return true; // no slot known → stay locked until cleared
   return new Date(record.referenceDate).getTime() >= Date.now(); // full timestamp compare
+}
+
+/**
+ * For F-4 journeys: determines if an applicant can submit a new medical or PCC request.
+ * Each applicant has independent locking; one applicant's locked request does not affect another.
+ *
+ * @param records Array of existing requests for this applicant from the service
+ * @param serviceType "medical" | "pcc" | "consultation"
+ * @returns true if the applicant has an active/locked request and cannot submit a new one
+ */
+export function isApplicantF4RequestLocked(
+  records: JourneyServiceRecord[] | null | undefined,
+  serviceType: "medical" | "pcc"
+): boolean {
+  if (!records || records.length === 0) return false;
+
+  // Find the most recent request (active requests are prioritized)
+  const latestRecord = records[0]; // Assuming records are sorted by date, most recent first
+
+  if (serviceType === "medical") {
+    return isJourneyRequestLocked(latestRecord); // Uses existing logic: Locked until date passes
+  } else if (serviceType === "pcc") {
+    return isPccRequestLocked(latestRecord); // Uses existing logic: Locked until received + 4 months
+  }
+
+  return false; // Default to unlocked for other service types
+}
+
+/**
+ * For F-4 journeys: returns a human-readable explanation of when an applicant's request will unlock.
+ *
+ * @param record The active request record
+ * @param serviceType "medical" | "pcc" | "consultation"
+ * @returns String describing when the applicant can submit a new request, or null if unknown
+ */
+export function getApplicantF4RequestLockExplanation(
+  record: JourneyServiceRecord | null | undefined,
+  serviceType: "medical" | "pcc"
+): string | null {
+  if (!record) return null;
+
+  if (serviceType === "medical") {
+    if (!record.referenceDate) return "Waiting for appointment detailes to load...";
+    return `You can submit another medical appointment request after ${formatDate(record.referenceDate)}.`;
+  } else if (serviceType === "pcc") {
+    if (record.status !== "received") {
+      return "Your PCC application is in progress. You can submit another request once it's received and processed.";
+    }
+    const renewalDate = pccRenewalDate(record);
+    if (!renewalDate) return "PCC received; renewal date unknown.";
+    return `You can submit a renewal PCC request on or after ${renewalDate}`;
+  } else if (serviceType === "consultation") {
+    if (!record.referenceDate) return "Waiting for consultation details to load...";
+    return `You can book another consultation after ${formatDateTime(record.referenceDate)}`;
+  }
+
+  return null;
 }

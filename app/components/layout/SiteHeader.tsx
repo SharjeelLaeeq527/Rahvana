@@ -195,9 +195,9 @@ const QUICK_ACCESS_ITEM_STYLES: Record<string, QuickAccessItemStyle> = {
   },
   default: {
     bg: "bg-brand text-white",
-    lightBg: "bg-brand/10 text-brand dark:bg-brand/20 dark:text-[#32e0c4]",
+    lightBg: "bg-brand/10 text-brand dark:bg-brand/20 dark:text-rahvana-secondary",
     hoverBorder: "hover:border-brand/30 hover:bg-brand/5",
-    hoverText: "group-hover:text-brand dark:group-hover:text-[#32e0c4]",
+    hoverText: "group-hover:text-brand dark:group-hover:text-rahvana-secondary",
   },
 };
 
@@ -1499,7 +1499,7 @@ export function SiteHeader({
                       }
                     />
                     {quickAccessItems.length > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-[#0d7377] text-[9px] font-medium text-white">
+                      <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-rahvana-primary text-[9px] font-medium text-white">
                         {quickAccessItems.length > 9 ? "9+" : quickAccessItems.length}
                       </span>
                     )}
@@ -1579,7 +1579,7 @@ export function SiteHeader({
                               return (
                                 <div
                                   key={item.id}
-                                  className={`group relative flex aspect-square flex-col items-center justify-center rounded-xl border border-slate-100 transition-all duration-200 dark:border-slate-800 ${style.hoverBorder}`}
+                                  className={`group relative flex aspect-square flex-col items-center justify-center rounded-xl border border-line transition-all duration-200 ${style.hoverBorder}`}
                                   title={item.title}
                                 >
                                   <Link
@@ -1646,7 +1646,7 @@ export function SiteHeader({
                                   <div className="flex shrink-0 items-center gap-1">
                                     <button
                                       onClick={() => removeQuickAccessItem(item.id)}
-                                      className="text-muted-foreground rounded-md p-1.5 transition-colors hover:bg-red-50 hover:text-red-500"
+                                      className="text-muted-foreground rounded-md p-1.5 transition-colors hover:bg-danger-soft hover:text-danger"
                                       title="Unfavorite"
                                     >
                                       <HeartOff className="h-3.5 w-3.5" />
@@ -1821,7 +1821,7 @@ export function SiteHeader({
                       <div className="py-2">
                         <button
                           onClick={() => setConfirmSignOutOpen(true)}
-                          className="flex w-full items-center gap-3 px-5 py-2.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:hover:bg-red-900/10"
+                          className="flex w-full items-center gap-3 px-5 py-2.5 text-sm font-medium text-danger transition-colors hover:bg-danger-soft"
                         >
                           <LogOut className="h-4 w-4" />
                           Sign Out

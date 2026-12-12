@@ -1,10 +1,22 @@
 import React, { useState } from "react";
 import { Info, Clock, RefreshCw, Activity } from "lucide-react";
 import { E, msg } from "@/lib/errors";
+import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 
 const IV_STATUS_CITY = "Islamabad";
 const IV_STATUS_POST = "Islamabad, Pakistan (U.S. Embassy)";
-const IV_STATUS_CATEGORY = "immediate-relative";
+const DEFAULT_IV_STATUS_CATEGORY = "immediate-relative";
+
+function resolveIvStatusCategory(toolIvCategory?: unknown, journeyCategory?: string | null): string {
+  if (typeof toolIvCategory === "string" && toolIvCategory.trim()) {
+    return toolIvCategory.trim();
+  }
+  const compact = (journeyCategory || "").trim().toUpperCase().replace(/\s+/g, "");
+  if (/^F-?[1234][AB]?$/.test(compact)) {
+    return "family-sponsored";
+  }
+  return DEFAULT_IV_STATUS_CATEGORY;
+}
 
 interface InterviewSchedulingToolProps {
   tool: any;
@@ -22,7 +34,9 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
 }) => {
   const [ivLoading, setIvLoading] = useState(false);
   const [ivError, setIvError] = useState<string | null>(null);
+  const { journeyCategory } = useJourneyEnvironment();
   const data = tool || {};
+  const ivStatusCategory = resolveIvStatusCategory(data.ivCategory, journeyCategory);
 
   const handleFetch = async () => {
     if (!guard()) return;
@@ -34,7 +48,7 @@ export const InterviewSchedulingTool: React.FC<InterviewSchedulingToolProps> = (
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           city: IV_STATUS_CITY,
-          visaCategory: IV_STATUS_CATEGORY,
+          visaCategory: ivStatusCategory,
         }),
         cache: "no-store",
       });

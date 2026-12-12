@@ -26,8 +26,13 @@ import { JourneyProgressRecord, listUserJourneys } from "@/lib/journey/journeyPr
 import { createClient } from "@/lib/supabase/client";
 import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 import { findCandidateForJourneyKey, isSamePool } from "@/lib/candidate/candidateKeys";
-import { getJourneyHrefByType, ir1journeyHref, ir5journeyHref } from "@/lib/constants/routes";
-import { IR5_ENABLED } from "@/lib/feature-flags";
+import {
+  f4journeyHref,
+  getJourneyHrefByType,
+  ir1journeyHref,
+  ir5journeyHref,
+} from "@/lib/constants/routes";
+import { F4_ENABLED, IR5_ENABLED } from "@/lib/feature-flags";
 import { Loader } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -51,6 +56,8 @@ const JOURNEY_ALIASES: Record<string, string> = {
   "ir-2-child-visa": "ir2",
   "f-4": "f4",
   f4: "f4",
+  "f4-sibling": "f4",
+  "f-4-sibling": "f4",
 };
 
 const normalizeJourneyId = (id: string): string => {
@@ -94,7 +101,7 @@ const JOURNEY_META: Record<string, JourneyMeta> = {
   f4: {
     name: "F-4 Sibling Visa",
     description: "A guided immigration journey for brothers and sisters of U.S. citizens.",
-    route: getJourneyHrefByType("F-4"),
+    route: f4journeyHref,
     image: "/assets/images/f4-sbilings.png",
     code: "F-4",
   },
@@ -563,10 +570,12 @@ export default function MyJourneysPage() {
       const baseCategory = getBaseVisaCategory(j.journey_id);
       const canonical = normalizeJourneyId(j.journey_id);
       const meta = resolveJourneyMeta(j.journey_id);
+      const isF4 = baseCategory === "F-4";
       const isMulti =
         (IR5_ENABLED && baseCategory === "IR-5") ||
         baseCategory === "IR-2" ||
-        baseCategory === "CR-2";
+        baseCategory === "CR-2" ||
+        (F4_ENABLED && isF4);
 
       if (isMulti) {
         // Multi-candidate (IR-5) candidate resolution:
@@ -596,6 +605,7 @@ export default function MyJourneysPage() {
           if (baseCategory === "IR-2" || baseCategory === "CR-2") {
             return cat === "IR-2" || cat === "CR-2" || c.relation === "Child";
           }
+          if (isF4) return cat === "F-4" || c.relation === "Sibling";
           return cat === baseCategory;
         });
 
@@ -614,7 +624,12 @@ export default function MyJourneysPage() {
           cand = {
             id: targetCandId || `candidate-${nextNum}`,
             label: `Candidate ${nextNum}`,
-            relation: baseCategory === "IR-2" || baseCategory === "CR-2" ? "Child" : "Other",
+            relation:
+              baseCategory === "IR-2" || baseCategory === "CR-2"
+                ? "Child"
+                : isF4
+                  ? "Sibling"
+                  : "Other",
             fullName: "",
             isPrimary: assignedCandidateIds.size === 0,
             tier: (j.subscription_tier as any) || "free",
@@ -623,11 +638,14 @@ export default function MyJourneysPage() {
 
         assignedCandidateIds.add(cand.id);
 
+        // "Other" (and a missing relation) means the category's generic role: Parent for IR-5,
+        // Sibling for F-4. Without this a sibling's card was labelled "Parent".
+        const genericRelation = isF4 ? "Sibling" : "Parent";
         const formatCandidateRelation = (rel?: string) => {
           if (!rel) return "";
           if (rel === "AdoptiveParent") return "Adoptive Parent";
           if (rel === "Stepparent") return "Stepparent";
-          if (rel === "Other") return "Parent";
+          if (rel === "Other") return genericRelation;
           return rel;
         };
 
@@ -648,7 +666,7 @@ export default function MyJourneysPage() {
         const formattedRel = formatCandidateRelation(cand.relation);
         const defaultLabel = cand.label || `Candidate ${assignedCandidateIds.size}`;
         const specificRel =
-          formattedRel && formattedRel !== "Parent" && formattedRel !== "Other"
+          formattedRel && formattedRel !== genericRelation && formattedRel !== "Other"
             ? formattedRel
             : null;
 
@@ -686,7 +704,7 @@ export default function MyJourneysPage() {
             image: cardImage,
             canonicalId: `ir5_${cand.id}`,
             candidateId: cand.id,
-            candidateRelation: formattedRel || "Parent",
+            candidateRelation: formattedRel || genericRelation,
             isCurrentActive: Boolean(isCurrentActive),
             journeyDbId: j.id,
           },
@@ -840,6 +858,8 @@ export default function MyJourneysPage() {
       ir2: 2.5,
       "cr-2": 2.6,
       cr2: 2.6,
+      "f-4": 2.7,
+      f4: 2.7,
       "cr-1": 3,
       cr1: 3,
       "k-1": 4,
@@ -897,7 +917,7 @@ export default function MyJourneysPage() {
       { value: "all", label: "All Categories" },
       ...categories.map((category) => ({
         value: category,
-        label: category.replace(/^([a-z])/, (letter) => letter.toUpper()),
+        label: category.replace(/^([a-z])/, (letter) => letter.toUpperCase()),
       })),
     ];
   }, [visibleJourneys]);

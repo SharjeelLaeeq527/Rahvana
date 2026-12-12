@@ -149,29 +149,29 @@ const CheckoutStep = ({
     <div className="space-y-6 md:space-y-8">
       <div className="mb-6 flex flex-col items-start gap-2 md:flex-row md:items-center">
         <div className="bg-primary rounded px-3 py-1 font-semibold text-white">Checkout</div>
-        <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">Payment & Confirmation</h2>
+        <h2 className="text-xl font-bold text-strong sm:text-2xl">Payment & Confirmation</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
         {/* Left column: Request summary */}
         <div className="space-y-4 md:col-span-3">
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
-            <h4 className="text-xs font-bold tracking-tight text-gray-400 uppercase">
+          <div className="rounded-2xl border border-line bg-surface-sunken p-5">
+            <h4 className="text-xs font-bold tracking-tight text-faint uppercase">
               Request Summary
             </h4>
             <div className="mt-3 space-y-2">
-              <p className="text-sm font-semibold text-gray-800">{formData.fullName}</p>
-              <p className="text-xs text-gray-500">
-                CNIC: <span className="font-medium text-gray-700">{formData.cnic}</span>
+              <p className="text-sm font-semibold text-strong">{formData.fullName}</p>
+              <p className="text-xs text-subtle">
+                CNIC: <span className="font-medium text-default">{formData.cnic}</span>
               </p>
-              <p className="text-xs text-gray-500">
-                District: <span className="font-medium text-gray-700">{formData.district}</span>
+              <p className="text-xs text-subtle">
+                District: <span className="font-medium text-default">{formData.district}</span>
               </p>
-              <p className="text-xs text-gray-500">
-                Purpose: <span className="font-medium text-gray-700">{formData.purpose}</span>
+              <p className="text-xs text-subtle">
+                Purpose: <span className="font-medium text-default">{formData.purpose}</span>
               </p>
-              <p className="text-xs text-gray-500">
-                Delivery: <span className="font-medium text-gray-700">{formData.deliveryType}</span>
+              <p className="text-xs text-subtle">
+                Delivery: <span className="font-medium text-default">{formData.deliveryType}</span>
               </p>
             </div>
           </div>
@@ -179,47 +179,47 @@ const CheckoutStep = ({
 
         {/* Right column: Cart breakdown */}
         <div className="md:col-span-2">
-          <div className="flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-gray-50/55 p-6">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface-sunken/55 p-6">
             <div>
-              <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-gray-900 uppercase">
+              <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-strong uppercase">
                 <ShoppingBag className="text-primary h-4 w-4" />
                 Price Breakdown
               </h4>
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-gray-600">1x PCC Filing (Sindh)</span>
-                  <span className="font-bold text-gray-800">25 Credits ($25.00)</span>
+                  <span className="font-medium text-subtle">1x PCC Filing (Sindh)</span>
+                  <span className="font-bold text-strong">25 Credits ($25.00)</span>
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-gray-600">Wallet Balance</span>
-                  <span className="font-bold text-gray-800">
+                  <span className="font-medium text-subtle">Wallet Balance</span>
+                  <span className="font-bold text-strong">
                     {walletLoading ? "..." : `${walletBalance ?? 0} Credits`}
                   </span>
                 </div>
 
                 {hasWalletCredits && (
-                  <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                  <div className="flex items-center justify-between text-sm text-brand-text">
                     <span className="font-medium">Balance After Booking</span>
                     <span className="font-bold">{(walletBalance ?? 25) - costCredits} Credits</span>
                   </div>
                 )}
 
-                <div className="mt-2 flex items-center justify-between border-t border-gray-200 pt-4">
-                  <span className="text-base font-bold text-gray-900">Total Due</span>
-                  <span className="text-xl font-black text-gray-900">25 Credits ($25.00)</span>
+                <div className="mt-2 flex items-center justify-between border-t border-line pt-4">
+                  <span className="text-base font-bold text-strong">Total Due</span>
+                  <span className="text-xl font-black text-strong">25 Credits ($25.00)</span>
                 </div>
               </div>
             </div>
 
             {error && (
-              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div className="mt-4 rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
                 {error}
               </div>
             )}
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-6">
+            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
               <button
                 type="button"
                 onClick={hasWalletCredits ? onSubmit : () => onTopup(deficit)}
@@ -235,7 +235,7 @@ const CheckoutStep = ({
               <button
                 type="button"
                 onClick={onBack}
-                className="w-full rounded-2xl bg-gray-100 px-6 py-2.5 text-center text-sm font-bold text-gray-700 transition-all hover:bg-gray-200 active:scale-[0.99]"
+                className="w-full rounded-2xl bg-surface-sunken px-6 py-2.5 text-center text-sm font-bold text-default transition-all hover:bg-line active:scale-[0.99]"
               >
                 Back
               </button>
@@ -418,9 +418,9 @@ function PoliceApplyContent({
     // const { t } = useLanguage();
     return (
       <div className="py-12 text-center">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-soft">
           <svg
-            className="h-10 w-10 text-green-600"
+            className="h-10 w-10 text-success"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -433,13 +433,13 @@ function PoliceApplyContent({
             ></path>
           </svg>
         </div>
-        <h2 className="mb-4 text-xl font-bold text-slate-900 sm:text-2xl">
+        <h2 className="mb-4 text-xl font-bold text-strong sm:text-2xl">
           Request Submitted Successfully!
         </h2>
-        <p className="mb-3 text-slate-600">
-          Your request Id is <span className="text-sm font-bold text-slate-900">{referenceId}</span>
+        <p className="mb-3 text-subtle">
+          Your request Id is <span className="text-sm font-bold text-strong">{referenceId}</span>
         </p>
-        <p className="mb-8 text-slate-600">
+        <p className="mb-8 text-subtle">
           Your PCC request has been received. Our team will process your request and you will
           receive a confirmation once the process is completed.
         </p>
@@ -699,6 +699,10 @@ function PoliceApplyContent({
                 journey_category: journeyContext?.journeyCategory || null,
               }
             : { source: "standalone" }),
+          // F-4 specific: pass applicant ID for per-applicant request tracking
+          ...(isJourney && journeyContext?.journeyCategory === "F-4"
+            ? { applicantId: journeyContext?.selectedApplicantId || "principal" }
+            : {}),
         };
 
         const response = await fetch("/api/police-verification/apply", {
@@ -826,7 +830,7 @@ function PoliceApplyContent({
   const pccHead = showIntro ? null : pccHeads[pccCurrentStep - 1];
   if (showRequests && !isJourney) {
     return (
-      <div className="w-full bg-white pt-[55px]">
+      <div className="w-full bg-surface-raised pt-[55px]">
         <StandaloneRequestsView service="police" onBack={() => setShowRequests(false)} />
       </div>
     );
@@ -838,22 +842,22 @@ function PoliceApplyContent({
         isJourney
           ? embedded
             ? "w-full font-sans"
-            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-white font-sans duration-[0.28s] ease-in-out"
-          : "w-full bg-white pt-[55px]"
+            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-surface-raised font-sans duration-[0.28s] ease-in-out"
+          : "w-full bg-surface-raised pt-[55px]"
       }
     >
       {isJourney && !embedded && (
-        <div className="sticky top-0 isolate z-50 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
+        <div className="sticky top-0 isolate z-50 flex h-[64px] items-center gap-3 border-b border-line bg-surface-raised px-4 sm:gap-4 sm:px-6">
           <button
             onClick={onClose}
             aria-label="Close"
-            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
+            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-surface-sunken text-default transition-all outline-none focus:ring-2"
           >
             <X size={16} strokeWidth={2} />
           </button>
           <div className="flex-1" />
           {!showIntro && (
-            <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+            <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-subtle">
               Step {pccCurrentStep} of {pccTotalSteps}
             </div>
           )}
@@ -925,7 +929,7 @@ function PoliceApplyContent({
               </div>
             )}
             {statusLoading ? (
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+              <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-raised px-4 py-3.5">
                 <svg
                   className="h-4 w-4 animate-spin text-teal-600"
                   viewBox="0 0 24 24"
@@ -946,14 +950,14 @@ function PoliceApplyContent({
                     d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
                   />
                 </svg>
-                <span className="text-sm text-slate-600">
+                <span className="text-sm text-subtle">
                   Checking your existing PCC requests...
                 </span>
               </div>
             ) : locked ? (
-              <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3.5">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-warning"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -965,7 +969,7 @@ function PoliceApplyContent({
                   <rect x="3" y="11" width="18" height="11" rx="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <div className="text-sm leading-relaxed text-amber-900">
+                <div className="text-sm leading-relaxed text-warning">
                   {lockHint ||
                     "You already have an active PCC request. You can file another once it completes and its 6-month validity passes."}
                 </div>
@@ -1027,7 +1031,7 @@ function PoliceApplyContent({
                       <div className="relative">
                         <Mail
                           className={`absolute top-1/2 left-4 -translate-y-1/2 ${
-                            errors.email ? "text-red-400" : "text-gray-400"
+                            errors.email ? "text-danger" : "text-faint"
                           }`}
                           size={20}
                         />
@@ -1037,17 +1041,17 @@ function PoliceApplyContent({
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="Enter your email"
-                          className={`w-full rounded-2xl border bg-gray-50 p-4 pl-12 transition-all ${
+                          className={`w-full rounded-2xl border bg-surface-sunken p-4 pl-12 transition-all ${
                             errors.email
-                              ? "border-red-300 bg-red-50/30 focus:border-red-500 focus:bg-white"
-                              : "focus:border-primary border-transparent focus:bg-white"
+                              ? "border-danger/40 bg-danger-soft/30 focus:border-danger focus:bg-surface-raised"
+                              : "focus:border-primary border-transparent focus:bg-surface-raised"
                           } outline-none focus:ring-4 ${
-                            errors.email ? "focus:ring-red-500/5" : "focus:ring-primary/5"
+                            errors.email ? "focus:ring-danger/5" : "focus:ring-primary/5"
                           }`}
                         />
                       </div>
                       {errors.email && (
-                        <p className="ml-1 text-xs font-medium text-red-500">{errors.email}</p>
+                        <p className="ml-1 text-xs font-medium text-danger">{errors.email}</p>
                       )}
                     </div>
 
@@ -1056,7 +1060,7 @@ function PoliceApplyContent({
                         <FieldLabel title="Full Name" />
                         <div className="relative">
                           <User
-                            className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
+                            className="absolute top-1/2 left-4 -translate-y-1/2 text-faint"
                             size={20}
                           />
                           <input
@@ -1065,7 +1069,7 @@ function PoliceApplyContent({
                             value={formData.fullName}
                             onChange={handleChange}
                             placeholder="Enter full name"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 pl-12 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 pl-12 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                       </div>
@@ -1073,7 +1077,7 @@ function PoliceApplyContent({
                         <FieldLabel title="Father Name / WO / DO" />
                         <div className="relative">
                           <Users
-                            className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
+                            className="absolute top-1/2 left-4 -translate-y-1/2 text-faint"
                             size={20}
                           />
                           <input
@@ -1082,7 +1086,7 @@ function PoliceApplyContent({
                             value={formData.fatherName}
                             onChange={handleChange}
                             placeholder="Enter father/husband name"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 pl-12 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 pl-12 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                       </div>
@@ -1092,7 +1096,7 @@ function PoliceApplyContent({
                       <FieldLabel title="Date Of Birth" />
                       <div className="relative">
                         <Calendar
-                          className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
+                          className="absolute top-1/2 left-4 -translate-y-1/2 text-faint"
                           size={20}
                         />
                         <input
@@ -1100,13 +1104,13 @@ function PoliceApplyContent({
                           name="dob"
                           value={formData.dob}
                           onChange={handleChange}
-                          className="focus:border-primary focus:ring-primary/5 w-full cursor-pointer rounded-2xl border border-transparent bg-gray-50 p-4 pl-12 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full cursor-pointer rounded-2xl border border-transparent bg-surface-sunken p-4 pl-12 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-6 rounded-4xl border border-gray-100 bg-gray-50 p-6">
-                      <h3 className="flex items-center gap-2 font-bold text-gray-800">
+                    <div className="space-y-6 rounded-4xl border border-line bg-surface-sunken p-6">
+                      <h3 className="flex items-center gap-2 font-bold text-strong">
                         <CreditCard size={20} className="text-primary" /> CNIC Details
                       </h3>
                       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -1118,14 +1122,14 @@ function PoliceApplyContent({
                             value={formData.cnic}
                             onChange={handleChange}
                             placeholder="XXXXX-XXXXXXX-X"
-                            className={`w-full rounded-xl border bg-white p-4 transition-all outline-none ${
+                            className={`w-full rounded-xl border bg-surface-raised p-4 transition-all outline-none ${
                               errors.cnic
-                                ? "border-red-300 focus:border-red-500"
-                                : "focus:border-primary border-gray-100"
+                                ? "border-danger/40 focus:border-danger"
+                                : "focus:border-primary border-line"
                             }`}
                           />
                           {errors.cnic && (
-                            <p className="ml-1 text-[10px] font-bold text-red-500">{errors.cnic}</p>
+                            <p className="ml-1 text-[10px] font-bold text-danger">{errors.cnic}</p>
                           )}
                         </div>
                         <div className="space-y-2">
@@ -1135,7 +1139,7 @@ function PoliceApplyContent({
                             name="cnicIssue"
                             value={formData.cnicIssue}
                             onChange={handleChange}
-                            className="focus:border-primary w-full rounded-xl border border-gray-100 bg-white p-4 transition-all outline-none"
+                            className="focus:border-primary w-full rounded-xl border border-line bg-surface-raised p-4 transition-all outline-none"
                           />
                         </div>
                         <div className="space-y-2">
@@ -1145,14 +1149,14 @@ function PoliceApplyContent({
                             name="cnicExpiry"
                             value={formData.cnicExpiry}
                             onChange={handleChange}
-                            className="focus:border-primary w-full rounded-xl border border-gray-100 bg-white p-4 transition-all outline-none"
+                            className="focus:border-primary w-full rounded-xl border border-line bg-surface-raised p-4 transition-all outline-none"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-6 rounded-4xl border border-gray-100 bg-gray-50 p-6">
-                      <h3 className="flex items-center gap-2 font-bold text-gray-800">
+                    <div className="space-y-6 rounded-4xl border border-line bg-surface-sunken p-6">
+                      <h3 className="flex items-center gap-2 font-bold text-strong">
                         <Globe size={20} className="text-primary" /> Passport Details
                       </h3>
                       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -1164,7 +1168,7 @@ function PoliceApplyContent({
                             value={formData.passport}
                             onChange={handleChange}
                             placeholder="Passport Number"
-                            className="focus:border-primary w-full rounded-xl border border-gray-100 bg-white p-4 transition-all outline-none"
+                            className="focus:border-primary w-full rounded-xl border border-line bg-surface-raised p-4 transition-all outline-none"
                           />
                         </div>
                         <div className="space-y-2">
@@ -1174,7 +1178,7 @@ function PoliceApplyContent({
                             name="passportIssue"
                             value={formData.passportIssue}
                             onChange={handleChange}
-                            className="focus:border-primary w-full rounded-xl border border-gray-100 bg-white p-4 transition-all outline-none"
+                            className="focus:border-primary w-full rounded-xl border border-line bg-surface-raised p-4 transition-all outline-none"
                           />
                         </div>
                         <div className="space-y-2">
@@ -1184,7 +1188,7 @@ function PoliceApplyContent({
                             name="passportExpiry"
                             value={formData.passportExpiry}
                             onChange={handleChange}
-                            className="focus:border-primary w-full rounded-xl border border-gray-100 bg-white p-4 transition-all outline-none"
+                            className="focus:border-primary w-full rounded-xl border border-line bg-surface-raised p-4 transition-all outline-none"
                           />
                         </div>
                       </div>
@@ -1195,7 +1199,7 @@ function PoliceApplyContent({
                       <div className="relative">
                         <Phone
                           className={`absolute top-1/2 left-4 -translate-y-1/2 ${
-                            errors.mobile ? "text-red-400" : "text-gray-400"
+                            errors.mobile ? "text-danger" : "text-faint"
                           }`}
                           size={20}
                         />
@@ -1205,31 +1209,31 @@ function PoliceApplyContent({
                           value={formData.mobile}
                           onChange={handleChange}
                           placeholder="e.g. 03XX-XXXXXXX"
-                          className={`w-full rounded-2xl border bg-gray-50 p-4 pl-12 transition-all ${
+                          className={`w-full rounded-2xl border bg-surface-sunken p-4 pl-12 transition-all ${
                             errors.mobile
-                              ? "border-red-300 bg-red-50/30 focus:border-red-500 focus:bg-white"
-                              : "focus:border-primary border-transparent focus:bg-white"
+                              ? "border-danger/40 bg-danger-soft/30 focus:border-danger focus:bg-surface-raised"
+                              : "focus:border-primary border-transparent focus:bg-surface-raised"
                           } outline-none focus:ring-4 ${
-                            errors.mobile ? "focus:ring-red-500/5" : "focus:ring-primary/5"
+                            errors.mobile ? "focus:ring-danger/5" : "focus:ring-primary/5"
                           }`}
                         />
                       </div>
                       {errors.mobile && (
-                        <p className="ml-1 text-xs font-medium text-red-500">{errors.mobile}</p>
+                        <p className="ml-1 text-xs font-medium text-danger">{errors.mobile}</p>
                       )}
                     </div>
 
                     <div className="space-y-2">
                       <FieldLabel title="Current Address (Verification for Pakistan)" />
                       <div className="relative">
-                        <Home className="absolute top-6 left-4 text-gray-400" size={20} />
+                        <Home className="absolute top-6 left-4 text-faint" size={20} />
                         <textarea
                           name="address"
                           value={formData.address}
                           onChange={handleChange}
                           placeholder="Enter full address"
                           rows={3}
-                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-gray-50 p-4 pl-12 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-surface-sunken p-4 pl-12 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                     </div>
@@ -1242,7 +1246,7 @@ function PoliceApplyContent({
                           name="stayFrom"
                           value={formData.stayFrom}
                           onChange={handleChange}
-                          className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                       <div className="space-y-2">
@@ -1252,7 +1256,7 @@ function PoliceApplyContent({
                           name="stayTo"
                           value={formData.stayTo}
                           onChange={handleChange}
-                          className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                     </div>
@@ -1272,7 +1276,7 @@ function PoliceApplyContent({
                         }
                         placeholder="Select District"
                         className="w-full"
-                        triggerClassName="min-h-[56px] rounded-2xl border border-transparent bg-gray-50 px-4 py-4 text-sm font-medium text-gray-700 shadow-none hover:bg-white focus:ring-4 focus:ring-primary/5"
+                        triggerClassName="min-h-[56px] rounded-2xl border border-transparent bg-surface-sunken px-4 py-4 text-sm font-medium text-default shadow-none hover:bg-surface-raised focus:ring-4 focus:ring-primary/5"
                         options={[
                           { value: "Karachi Central", label: "Karachi Central" },
                           { value: "Karachi East", label: "Karachi East" },
@@ -1286,7 +1290,7 @@ function PoliceApplyContent({
                       />
                     </div>
 
-                    <div className="space-y-6 rounded-3xl border border-gray-100 bg-gray-50 p-6 md:rounded-[2.5rem] md:p-8">
+                    <div className="space-y-6 rounded-3xl border border-line bg-surface-sunken p-6 md:rounded-[2.5rem] md:p-8">
                       <FieldLabel title="Presently Residing" />
                       <div className="flex flex-col gap-4 sm:flex-row sm:gap-8">
                         <button
@@ -1294,15 +1298,15 @@ function PoliceApplyContent({
                           onClick={() => setFormData((p) => ({ ...p, residingIn: "Pakistan" }))}
                           className={`flex items-center gap-3 rounded-2xl border-2 px-6 py-3 transition-all ${
                             formData.residingIn === "Pakistan"
-                              ? "border-primary shadow-primary/10 text-primary bg-white font-bold shadow-lg"
-                              : "border-transparent bg-white/50 text-gray-500 hover:bg-white"
+                              ? "border-primary shadow-primary/10 text-primary bg-surface-raised font-bold shadow-lg"
+                              : "border-transparent bg-surface-raised/50 text-subtle hover:bg-surface-raised"
                           }`}
                         >
                           <div
                             className={`h-4 w-4 rounded-full border-2 ${
                               formData.residingIn === "Pakistan"
                                 ? "border-primary bg-primary"
-                                : "border-gray-300"
+                                : "border-line-strong"
                             }`}
                           />
                           Pakistan
@@ -1312,15 +1316,15 @@ function PoliceApplyContent({
                           onClick={() => setFormData((p) => ({ ...p, residingIn: "Abroad" }))}
                           className={`flex items-center gap-3 rounded-2xl border-2 px-6 py-3 transition-all ${
                             formData.residingIn === "Abroad"
-                              ? "border-primary shadow-primary/10 text-primary bg-white font-bold shadow-lg"
-                              : "border-transparent bg-white/50 text-gray-500 hover:bg-white"
+                              ? "border-primary shadow-primary/10 text-primary bg-surface-raised font-bold shadow-lg"
+                              : "border-transparent bg-surface-raised/50 text-subtle hover:bg-surface-raised"
                           }`}
                         >
                           <div
                             className={`h-4 w-4 rounded-full border-2 ${
                               formData.residingIn === "Abroad"
                                 ? "border-primary bg-primary"
-                                : "border-gray-300"
+                                : "border-line-strong"
                             }`}
                           />
                           Abroad
@@ -1366,19 +1370,19 @@ function PoliceApplyContent({
                         value="United States"
                         disabled
                         readOnly
-                        className="cursor-not-allowed bg-gray-100 font-medium text-gray-700"
+                        className="cursor-not-allowed bg-surface-sunken font-medium text-default"
                       />
                     </div>
 
                     {/* Arrest History & Review Moved inside Step 3 for compact flow */}
-                    <div className="space-y-6 rounded-3xl border border-orange-100 bg-orange-50 p-6 md:rounded-[2.5rem] md:p-8">
+                    <div className="space-y-6 rounded-3xl border border-warning/25 bg-warning-soft p-6 md:rounded-[2.5rem] md:p-8">
                       <div className="flex items-center gap-3">
-                        <div className="shrink-0 rounded-2xl bg-orange-100 p-2.5">
-                          <AlertCircle className="text-orange-600" size={24} />
+                        <div className="shrink-0 rounded-2xl bg-warning-soft p-2.5">
+                          <AlertCircle className="text-warning" size={24} />
                         </div>
                         <div>
-                          <h3 className="font-bold text-gray-900">Arrest History</h3>
-                          <p className="text-xs text-gray-500 sm:text-sm">
+                          <h3 className="font-bold text-strong">Arrest History</h3>
+                          <p className="text-xs text-subtle sm:text-sm">
                             In case you were arrested by Police. Please attach documents if
                             applicable.
                           </p>
@@ -1391,15 +1395,15 @@ function PoliceApplyContent({
                           onClick={() => setFormData((p) => ({ ...p, arrested: "Yes" }))}
                           className={`flex items-center gap-3 rounded-2xl border-2 px-6 py-3 transition-all ${
                             formData.arrested === "Yes"
-                              ? "border-orange-500 bg-white font-bold text-orange-600 shadow-lg shadow-orange-500/10"
-                              : "border-transparent bg-white/50 text-gray-500 hover:bg-white"
+                              ? "border-orange-500 bg-surface-raised font-bold text-warning shadow-lg shadow-orange-500/10"
+                              : "border-transparent bg-surface-raised/50 text-subtle hover:bg-surface-raised"
                           }`}
                         >
                           <div
                             className={`h-4 w-4 rounded-full border-2 ${
                               formData.arrested === "Yes"
                                 ? "border-orange-500 bg-orange-500"
-                                : "border-gray-300"
+                                : "border-line-strong"
                             }`}
                           />
                           Yes
@@ -1409,15 +1413,15 @@ function PoliceApplyContent({
                           onClick={() => setFormData((p) => ({ ...p, arrested: "No" }))}
                           className={`flex items-center gap-3 rounded-2xl border-2 px-6 py-3 transition-all ${
                             formData.arrested === "No"
-                              ? "border-gray-700 bg-white font-bold text-gray-700 shadow-lg"
-                              : "border-transparent bg-white/50 text-gray-500 hover:bg-white"
+                              ? "border-default bg-surface-raised font-bold text-default shadow-lg"
+                              : "border-transparent bg-surface-raised/50 text-subtle hover:bg-surface-raised"
                           }`}
                         >
                           <div
                             className={`h-4 w-4 rounded-full border-2 ${
                               formData.arrested === "No"
-                                ? "border-gray-700 bg-gray-700"
-                                : "border-gray-300"
+                                ? "border-default bg-default"
+                                : "border-line-strong"
                             }`}
                           />
                           No
@@ -1439,7 +1443,7 @@ function PoliceApplyContent({
                                 value={formData.firNo}
                                 onChange={handleChange}
                                 placeholder="e.g. 123"
-                                className="w-full rounded-xl border border-orange-100 bg-white p-4 transition-all outline-none focus:border-orange-500"
+                                className="w-full rounded-xl border border-warning/25 bg-surface-raised p-4 transition-all outline-none focus:border-orange-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -1450,7 +1454,7 @@ function PoliceApplyContent({
                                 value={formData.firYear}
                                 onChange={handleChange}
                                 placeholder="e.g. 2024"
-                                className="w-full rounded-xl border border-orange-100 bg-white p-4 transition-all outline-none focus:border-orange-500"
+                                className="w-full rounded-xl border border-warning/25 bg-surface-raised p-4 transition-all outline-none focus:border-orange-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -1459,7 +1463,7 @@ function PoliceApplyContent({
                                 name="policeStation"
                                 value={formData.policeStation}
                                 onChange={handleChange}
-                                className="w-full cursor-pointer rounded-xl border border-orange-100 bg-white p-4 transition-all outline-none focus:border-orange-500"
+                                className="w-full cursor-pointer rounded-xl border border-warning/25 bg-surface-raised p-4 transition-all outline-none focus:border-orange-500"
                               >
                                 <option value="">Select Station</option>
                                 <option value="Clifton">Clifton</option>
@@ -1480,16 +1484,16 @@ function PoliceApplyContent({
                               />
                               <label
                                 htmlFor="judgementUpload"
-                                className="flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-orange-300 bg-white p-4 transition-all group-hover:bg-orange-50/50 hover:border-orange-500"
+                                className="flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-warning/40 bg-surface-raised p-4 transition-all group-hover:bg-orange-50/50 hover:border-orange-500"
                               >
-                                <div className="rounded-xl bg-orange-50 p-3 transition-colors group-hover:bg-orange-100">
-                                  <Upload className="text-orange-600" size={20} />
+                                <div className="rounded-xl bg-warning-soft p-3 transition-colors group-hover:bg-warning-soft">
+                                  <Upload className="text-warning" size={20} />
                                 </div>
                                 <div className="flex-1 overflow-hidden">
-                                  <p className="truncate text-sm font-bold text-gray-800">
+                                  <p className="truncate text-sm font-bold text-strong">
                                     {files.judgmentCopy ? files.judgmentCopy.name : "Choose File"}
                                   </p>
-                                  <p className="text-xs text-gray-400">PDF, JPG, PNG (Max 5MB)</p>
+                                  <p className="text-xs text-faint">PDF, JPG, PNG (Max 5MB)</p>
                                 </div>
                                 {files.judgmentCopy && (
                                   <button
@@ -1506,7 +1510,7 @@ function PoliceApplyContent({
                                       ) as HTMLInputElement;
                                       if (inputEl) inputEl.value = "";
                                     }}
-                                    className="z-10 shrink-0 rounded-lg bg-gray-100 p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                                    className="z-10 shrink-0 rounded-lg bg-surface-sunken p-1.5 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                                   >
                                     <X size={16} />
                                   </button>
@@ -1521,7 +1525,7 @@ function PoliceApplyContent({
                               name="status"
                               value={formData.status}
                               onChange={handleChange}
-                              className="w-full cursor-pointer rounded-xl border border-orange-100 bg-white p-4 transition-all outline-none focus:border-orange-500"
+                              className="w-full cursor-pointer rounded-xl border border-warning/25 bg-surface-raised p-4 transition-all outline-none focus:border-orange-500"
                             >
                               <option value="">Select Status</option>
                               <option value="Acquitted">Acquitted</option>
@@ -1538,16 +1542,16 @@ function PoliceApplyContent({
                 {currentStep === 2 && (
                   <motion.div key="step2" {...fadeIn} className="space-y-6 md:space-y-8">
                     {/* Witness 1 */}
-                    <div className="space-y-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:rounded-[2.5rem] md:p-8">
-                      <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
+                    <div className="space-y-6 rounded-3xl border border-line bg-surface-raised p-6 shadow-sm md:rounded-[2.5rem] md:p-8">
+                      <div className="flex items-center gap-3 border-b border-line pb-4">
                         <div className="bg-primary/10 shrink-0 rounded-2xl p-2.5">
                           <User className="text-primary" size={20} />
                         </div>
                         <div>
-                          <h3 className="text-base font-bold text-gray-900 sm:text-lg">
+                          <h3 className="text-base font-bold text-strong sm:text-lg">
                             Full Name ( Witness 1 )
                           </h3>
-                          <p className="text-xs text-gray-400 sm:text-sm">
+                          <p className="text-xs text-faint sm:text-sm">
                             Enter first guarantor details
                           </p>
                         </div>
@@ -1562,7 +1566,7 @@ function PoliceApplyContent({
                             value={formData.witness1Name}
                             onChange={handleChange}
                             placeholder="Name"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                         <div className="space-y-2">
@@ -1573,7 +1577,7 @@ function PoliceApplyContent({
                             value={formData.witness1Father}
                             onChange={handleChange}
                             placeholder="FatherName"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                       </div>
@@ -1587,14 +1591,14 @@ function PoliceApplyContent({
                             value={formData.witness1Cnic}
                             onChange={handleChange}
                             placeholder="XXXXX-XXXXXXX-X"
-                            className={`w-full rounded-2xl border bg-gray-50 p-4 transition-all ${
+                            className={`w-full rounded-2xl border bg-surface-sunken p-4 transition-all ${
                               errors.witness1Cnic
-                                ? "border-red-300 bg-red-50/10"
-                                : "focus:border-primary border-transparent focus:bg-white"
+                                ? "border-danger/40 bg-danger-soft/10"
+                                : "focus:border-primary border-transparent focus:bg-surface-raised"
                             } focus:ring-primary/5 outline-none focus:ring-4`}
                           />
                           {errors.witness1Cnic && (
-                            <p className="ml-1 text-xs font-medium text-red-500">
+                            <p className="ml-1 text-xs font-medium text-danger">
                               {errors.witness1Cnic}
                             </p>
                           )}
@@ -1607,14 +1611,14 @@ function PoliceApplyContent({
                             value={formData.witness1Contact}
                             onChange={handleChange}
                             placeholder="03XX-XXXXXXX"
-                            className={`w-full rounded-2xl border bg-gray-50 p-4 transition-all ${
+                            className={`w-full rounded-2xl border bg-surface-sunken p-4 transition-all ${
                               errors.witness1Contact
-                                ? "border-red-300 bg-red-50/10"
-                                : "focus:border-primary border-transparent focus:bg-white"
+                                ? "border-danger/40 bg-danger-soft/10"
+                                : "focus:border-primary border-transparent focus:bg-surface-raised"
                             } focus:ring-primary/5 outline-none focus:ring-4`}
                           />
                           {errors.witness1Contact && (
-                            <p className="ml-1 text-xs font-medium text-red-500">
+                            <p className="ml-1 text-xs font-medium text-danger">
                               {errors.witness1Contact}
                             </p>
                           )}
@@ -1629,22 +1633,22 @@ function PoliceApplyContent({
                           onChange={handleChange}
                           placeholder="Enter Address"
                           rows={2}
-                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                     </div>
 
                     {/* Witness 2 */}
-                    <div className="space-y-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:rounded-[2.5rem] md:p-8">
-                      <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
+                    <div className="space-y-6 rounded-3xl border border-line bg-surface-raised p-6 shadow-sm md:rounded-[2.5rem] md:p-8">
+                      <div className="flex items-center gap-3 border-b border-line pb-4">
                         <div className="bg-primary/10 shrink-0 rounded-2xl p-2.5">
                           <User className="text-primary" size={20} />
                         </div>
                         <div>
-                          <h3 className="text-base font-bold text-gray-900 sm:text-lg">
+                          <h3 className="text-base font-bold text-strong sm:text-lg">
                             Full Name ( Witness 2 )
                           </h3>
-                          <p className="text-xs text-gray-400 sm:text-sm">
+                          <p className="text-xs text-faint sm:text-sm">
                             Enter second guarantor details
                           </p>
                         </div>
@@ -1659,7 +1663,7 @@ function PoliceApplyContent({
                             value={formData.witness2Name}
                             onChange={handleChange}
                             placeholder="Name"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                         <div className="space-y-2">
@@ -1670,7 +1674,7 @@ function PoliceApplyContent({
                             value={formData.witness2Father}
                             onChange={handleChange}
                             placeholder="FatherName"
-                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                            className="focus:border-primary focus:ring-primary/5 w-full rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                           />
                         </div>
                       </div>
@@ -1684,14 +1688,14 @@ function PoliceApplyContent({
                             value={formData.witness2Cnic}
                             onChange={handleChange}
                             placeholder="XXXXX-XXXXXXX-X"
-                            className={`w-full rounded-2xl border bg-gray-50 p-4 transition-all ${
+                            className={`w-full rounded-2xl border bg-surface-sunken p-4 transition-all ${
                               errors.witness2Cnic
-                                ? "border-red-300 bg-red-50/10"
-                                : "focus:border-primary border-transparent focus:bg-white"
+                                ? "border-danger/40 bg-danger-soft/10"
+                                : "focus:border-primary border-transparent focus:bg-surface-raised"
                             } focus:ring-primary/5 outline-none focus:ring-4`}
                           />
                           {errors.witness2Cnic && (
-                            <p className="ml-1 text-xs font-medium text-red-500">
+                            <p className="ml-1 text-xs font-medium text-danger">
                               {errors.witness2Cnic}
                             </p>
                           )}
@@ -1704,14 +1708,14 @@ function PoliceApplyContent({
                             value={formData.witness2Contact}
                             onChange={handleChange}
                             placeholder="03XX-XXXXXXX"
-                            className={`w-full rounded-2xl border bg-gray-50 p-4 transition-all ${
+                            className={`w-full rounded-2xl border bg-surface-sunken p-4 transition-all ${
                               errors.witness2Contact
-                                ? "border-red-300 bg-red-50/10"
-                                : "focus:border-primary border-transparent focus:bg-white"
+                                ? "border-danger/40 bg-danger-soft/10"
+                                : "focus:border-primary border-transparent focus:bg-surface-raised"
                             } focus:ring-primary/5 outline-none focus:ring-4`}
                           />
                           {errors.witness2Contact && (
-                            <p className="ml-1 text-xs font-medium text-red-500">
+                            <p className="ml-1 text-xs font-medium text-danger">
                               {errors.witness2Contact}
                             </p>
                           )}
@@ -1726,7 +1730,7 @@ function PoliceApplyContent({
                           onChange={handleChange}
                           placeholder="Enter Address"
                           rows={2}
-                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-gray-50 p-4 transition-all outline-none focus:bg-white focus:ring-4"
+                          className="focus:border-primary focus:ring-primary/5 w-full resize-none rounded-2xl border border-transparent bg-surface-sunken p-4 transition-all outline-none focus:bg-surface-raised focus:ring-4"
                         />
                       </div>
                     </div>
@@ -1735,16 +1739,16 @@ function PoliceApplyContent({
 
                 {currentStep === 3 && (
                   <motion.div key="step3" {...fadeIn} className="space-y-6 md:space-y-8">
-                    <div className="space-y-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:space-y-8 md:rounded-[2.5rem] md:p-8">
-                      <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
+                    <div className="space-y-6 rounded-3xl border border-line bg-surface-raised p-6 shadow-sm md:space-y-8 md:rounded-[2.5rem] md:p-8">
+                      <div className="flex items-center gap-3 border-b border-line pb-4">
                         <div className="bg-primary/10 shrink-0 rounded-2xl p-2.5">
                           <Upload className="text-primary" size={20} />
                         </div>
                         <div>
-                          <h3 className="text-base font-bold text-gray-900 sm:text-lg">
+                          <h3 className="text-base font-bold text-strong sm:text-lg">
                             Documents Required
                           </h3>
-                          <p className="text-xs text-gray-400 sm:text-sm">
+                          <p className="text-xs text-faint sm:text-sm">
                             Please upload necessary legal documents
                           </p>
                         </div>
@@ -1764,19 +1768,19 @@ function PoliceApplyContent({
                             />
                             <label
                               htmlFor="photographUpload"
-                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 transition-all"
+                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-sunken p-4 transition-all"
                             >
-                              <div className="group-hover:bg-primary/10 rounded-xl bg-white p-3 shadow-sm transition-colors">
+                              <div className="group-hover:bg-primary/10 rounded-xl bg-surface-raised p-3 shadow-sm transition-colors">
                                 <Upload
-                                  className="group-hover:text-primary text-gray-400"
+                                  className="group-hover:text-primary text-faint"
                                   size={20}
                                 />
                               </div>
                               <div className="flex-1 overflow-hidden">
-                                <p className="truncate text-sm font-bold text-gray-800">
+                                <p className="truncate text-sm font-bold text-strong">
                                   {files.photograph ? files.photograph.name : "Choose File"}
                                 </p>
-                                <p className="text-xs text-gray-400">Max size 2MB</p>
+                                <p className="text-xs text-faint">Max size 2MB</p>
                               </div>
                               {files.photograph && (
                                 <button
@@ -1793,7 +1797,7 @@ function PoliceApplyContent({
                                     ) as HTMLInputElement;
                                     if (inputEl) inputEl.value = "";
                                   }}
-                                  className="z-10 shrink-0 rounded-lg bg-gray-100 p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                                  className="z-10 shrink-0 rounded-lg bg-surface-sunken p-1.5 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                                 >
                                   <X size={16} />
                                 </button>
@@ -1815,19 +1819,19 @@ function PoliceApplyContent({
                             />
                             <label
                               htmlFor="passportUpload"
-                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 transition-all"
+                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-sunken p-4 transition-all"
                             >
-                              <div className="group-hover:bg-primary/10 rounded-xl bg-white p-3 shadow-sm transition-colors">
+                              <div className="group-hover:bg-primary/10 rounded-xl bg-surface-raised p-3 shadow-sm transition-colors">
                                 <Upload
-                                  className="group-hover:text-primary text-gray-400"
+                                  className="group-hover:text-primary text-faint"
                                   size={20}
                                 />
                               </div>
                               <div className="flex-1 overflow-hidden">
-                                <p className="truncate text-sm font-bold text-gray-800">
+                                <p className="truncate text-sm font-bold text-strong">
                                   {files.passportCopy ? files.passportCopy.name : "Choose File"}
                                 </p>
-                                <p className="text-xs text-gray-400">Max size 5MB</p>
+                                <p className="text-xs text-faint">Max size 5MB</p>
                               </div>
                               {files.passportCopy && (
                                 <button
@@ -1844,7 +1848,7 @@ function PoliceApplyContent({
                                     ) as HTMLInputElement;
                                     if (inputEl) inputEl.value = "";
                                   }}
-                                  className="z-10 shrink-0 rounded-lg bg-gray-100 p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                                  className="z-10 shrink-0 rounded-lg bg-surface-sunken p-1.5 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                                 >
                                   <X size={16} />
                                 </button>
@@ -1866,19 +1870,19 @@ function PoliceApplyContent({
                             />
                             <label
                               htmlFor="billUpload"
-                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 transition-all"
+                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-sunken p-4 transition-all"
                             >
-                              <div className="group-hover:bg-primary/10 rounded-xl bg-white p-3 shadow-sm transition-colors">
+                              <div className="group-hover:bg-primary/10 rounded-xl bg-surface-raised p-3 shadow-sm transition-colors">
                                 <Upload
-                                  className="group-hover:text-primary text-gray-400"
+                                  className="group-hover:text-primary text-faint"
                                   size={20}
                                 />
                               </div>
                               <div className="flex-1 overflow-hidden">
-                                <p className="truncate text-sm font-bold text-gray-800">
+                                <p className="truncate text-sm font-bold text-strong">
                                   {files.utilityBill ? files.utilityBill.name : "Choose File"}
                                 </p>
-                                <p className="text-xs text-gray-400">PDF format required</p>
+                                <p className="text-xs text-faint">PDF format required</p>
                               </div>
                               {files.utilityBill && (
                                 <button
@@ -1895,7 +1899,7 @@ function PoliceApplyContent({
                                     ) as HTMLInputElement;
                                     if (inputEl) inputEl.value = "";
                                   }}
-                                  className="z-10 shrink-0 rounded-lg bg-gray-100 p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                                  className="z-10 shrink-0 rounded-lg bg-surface-sunken p-1.5 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                                 >
                                   <X size={16} />
                                 </button>
@@ -1917,19 +1921,19 @@ function PoliceApplyContent({
                             />
                             <label
                               htmlFor="letterUpload"
-                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 transition-all"
+                              className="hover:border-primary group-hover:bg-primary/5 flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-sunken p-4 transition-all"
                             >
-                              <div className="group-hover:bg-primary/10 rounded-xl bg-white p-3 shadow-sm transition-colors">
+                              <div className="group-hover:bg-primary/10 rounded-xl bg-surface-raised p-3 shadow-sm transition-colors">
                                 <Upload
-                                  className="group-hover:text-primary text-gray-400"
+                                  className="group-hover:text-primary text-faint"
                                   size={20}
                                 />
                               </div>
                               <div className="flex-1 overflow-hidden">
-                                <p className="truncate text-sm font-bold text-gray-800">
+                                <p className="truncate text-sm font-bold text-strong">
                                   {files.policeLetter ? files.policeLetter.name : "Choose File"}
                                 </p>
-                                <p className="text-xs text-gray-400">PDF format required</p>
+                                <p className="text-xs text-faint">PDF format required</p>
                               </div>
                               {files.policeLetter && (
                                 <button
@@ -1946,7 +1950,7 @@ function PoliceApplyContent({
                                     ) as HTMLInputElement;
                                     if (inputEl) inputEl.value = "";
                                   }}
-                                  className="z-10 shrink-0 rounded-lg bg-gray-100 p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                                  className="z-10 shrink-0 rounded-lg bg-surface-sunken p-1.5 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                                 >
                                   <X size={16} />
                                 </button>
@@ -1957,40 +1961,40 @@ function PoliceApplyContent({
                       </div>
                     </div>
 
-                    <div className="space-y-6 rounded-3xl border border-gray-100 bg-gray-50 p-6 md:rounded-[2.5rem] md:p-8">
-                      <h3 className="border-b border-gray-200 pb-4 font-bold text-gray-900">
+                    <div className="space-y-6 rounded-3xl border border-line bg-surface-sunken p-6 md:rounded-[2.5rem] md:p-8">
+                      <h3 className="border-b border-line pb-4 font-bold text-strong">
                         Application Review
                       </h3>
                       <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
                         <div>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase sm:text-xs">
+                          <p className="text-[10px] font-bold text-faint uppercase sm:text-xs">
                             Province
                           </p>
-                          <p className="text-sm font-semibold text-gray-700 sm:text-base">
+                          <p className="text-sm font-semibold text-default sm:text-base">
                             {/* {province} */} Sindh
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase sm:text-xs">
+                          <p className="text-[10px] font-bold text-faint uppercase sm:text-xs">
                             Purpose
                           </p>
-                          <p className="text-sm font-semibold text-gray-700 sm:text-base">
+                          <p className="text-sm font-semibold text-default sm:text-base">
                             {formData.purpose}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase sm:text-xs">
+                          <p className="text-[10px] font-bold text-faint uppercase sm:text-xs">
                             Delivery
                           </p>
-                          <p className="truncate text-sm font-semibold text-gray-700 sm:text-base">
+                          <p className="truncate text-sm font-semibold text-default sm:text-base">
                             {formData.deliveryType || "-"}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase sm:text-xs">
+                          <p className="text-[10px] font-bold text-faint uppercase sm:text-xs">
                             District
                           </p>
-                          <p className="text-sm font-semibold text-gray-700 sm:text-base">
+                          <p className="text-sm font-semibold text-default sm:text-base">
                             {formData.district || "-"}
                           </p>
                         </div>
@@ -1999,7 +2003,7 @@ function PoliceApplyContent({
                         <div className="bg-primary/10 shrink-0 rounded-xl p-2">
                           <Clock className="text-primary" size={20} />
                         </div>
-                        <p className="text-sm leading-relaxed text-gray-600">
+                        <p className="text-sm leading-relaxed text-subtle">
                           By submitting, I confirm that all provided information is accurate and
                           matches my legal documents. Processing takes 3-7 working days.
                         </p>

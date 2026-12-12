@@ -27,6 +27,7 @@ import { useAuth } from "@/app/context/AuthContext";
 import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
 import type { JourneyApplicant } from "@/types/applicant";
 import {
+  deriveDerivativeCaseFlags,
   type DerivativeCaseFlags,
   type DerivativeInput,
 } from "@/lib/candidate/derivatives";
@@ -155,11 +156,6 @@ interface CandidateContextType {
   activeCandidateTier: CandidateTier;
 
   /**
-   * Principal + derivative applicants for the active candidate (used by F-4 per-applicant steps).
-   */
-  activeApplicants: JourneyApplicant[];
-
-  /**
    * Persists F-4 derivatives for a candidate through the server-owned route.
    */
   saveDerivatives: (
@@ -213,7 +209,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       // Old baked-in default names: the relation itself ("Mother"/"Father"/"Spouse") or a
       // numbered relation ("Child 1", "Child 2", ...). A real name the user typed (e.g.
       // "Fatima Bibi") will not match, so it is preserved.
-      const DEFAULT_NAME_RE = /^(mother|father|child|spouse|stepparent|adoptive ?parent)\s*\d*$/i;
+      const DEFAULT_NAME_RE = /^(mother|father|child|spouse|sibling|stepparent|adoptive ?parent)\s*\d*$/i;
       const normalized = profile.candidates.map((c) => {
         let next = c;
         if (next.isPreview) next = { ...next, isPreview: false };
@@ -586,10 +582,20 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
       applyServerRoster(roster, activeCandidateId);
       const savedCandidate = roster.find((c) => c.id === candidateId);
 
+      const savedDerivatives = savedCandidate?.derivatives || [];
+      const fallbackFlags = deriveDerivativeCaseFlags(
+        savedDerivatives,
+        new Date(),
+        savedCandidate?.dateOfBirth
+      );
+
       return {
-        flags: data.flags as DerivativeCaseFlags,
+        flags:
+          data.flags && typeof data.flags === "object"
+            ? (data.flags as DerivativeCaseFlags)
+            : fallbackFlags,
         warnings: Array.isArray(data.warnings) ? (data.warnings as string[]) : [],
-        derivatives: savedCandidate?.derivatives || [],
+        derivatives: savedDerivatives,
       };
     },
     [user?.id, applyServerRoster, activeCandidateId, showToast]
@@ -661,7 +667,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     }),
     [
@@ -678,7 +683,6 @@ const activeApplicants: JourneyApplicant[] = useMemo(() => {
       activeJourneyBase,
       activeJourneyKey,
       activeCandidateTier,
-      activeApplicants,
       saveDerivatives,
     ]
   );

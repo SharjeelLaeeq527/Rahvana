@@ -50,7 +50,7 @@ export default function GetInTouch() {
       className="relative overflow-hidden py-8 font-sans md:py-16"
       id="contact"
       suppressHydrationWarning
-      style={{ background: "linear-gradient(180deg,#f7fffd 0%,#f3f8ff 30%,#fffafc 100%)" }}
+      style={{ background: "linear-gradient(180deg,var(--hcb-f7fffd) 0%,var(--hcb-f3f8ff) 30%,var(--hcb-fffafc) 100%)" }}
     >
       {/* Texture overlay - matching opacity from original */}
       <div

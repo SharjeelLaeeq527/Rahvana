@@ -38,7 +38,7 @@ interface ToolPageOverlayProps {
 }
 
 const LoadingState = () => (
-  <div className="flex min-h-[calc(100dvh-76px)] items-center justify-center bg-[#f8fafc]">
+  <div className="flex min-h-[calc(100dvh-76px)] items-center justify-center bg-surface">
     <Loader size="md" text="Loading tool..." className="!gap-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-0" />
   </div>
 );
@@ -158,7 +158,7 @@ const DynamicMultiStepForm = dynamic(
     ),
   {
     loading: () => (
-      <div className="flex min-h-[calc(100dvh-76px)] items-center justify-center bg-[#f8fafc]">
+      <div className="flex min-h-[calc(100dvh-76px)] items-center justify-center bg-surface">
         <Loader size="md" text="Loading form wizard..." />
       </div>
     ),
@@ -281,12 +281,16 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
     return accountPlan;
   }, [passedPlan, passedTier, accountPlan]);
 
-  // Lock body scroll while overlay is open
+  // Lock root/body scroll while overlay is open so only the overlay scrolls
   useEffect(() => {
     if (!toolHref) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [toolHref]);
 
@@ -329,9 +333,14 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
 
   // Specific Form Wizard (e.g. /visa-forms/i130/wizard, /visa-forms/g1450/wizard, etc.)
   if (detectedFormCode) {
+    const queryStr = toolHref.includes("?") ? toolHref.split("?")[1] : "";
+    const hrefParams = new URLSearchParams(queryStr);
+    const hrefApplicantId = hrefParams.get("applicantId") || undefined;
+    const hrefJourneyKey = hrefParams.get("journeyKey") || undefined;
+
     return (
       <div
-        className="fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f8fafc] font-sans animate-in fade-in duration-200"
+        className="fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface font-sans animate-in fade-in duration-200"
         style={{ top: showJourneyHeader ? journeyHeaderBottom : 0 }}
         role="dialog"
         aria-modal="true"
@@ -340,7 +349,7 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
         {!showJourneyHeader && (
           <button
             onClick={onClose}
-            className="fixed top-4 right-5 z-[800] w-9 h-9 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-600 hover:text-slate-900 shadow-md border border-slate-200/90 backdrop-blur transition-all active:scale-95 cursor-pointer"
+            className="fixed top-4 right-5 z-[800] w-9 h-9 flex items-center justify-center rounded-full bg-surface-raised/95 hover:bg-surface-raised text-subtle hover:text-strong shadow-md border border-line/90 backdrop-blur transition-all active:scale-95 cursor-pointer"
             aria-label="Close form wizard"
             title="Close (Esc)"
           >
@@ -356,6 +365,8 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
                 onClose={onClose}
                 isEmbedded={true}
                 mode="journey"
+                applicantId={hrefApplicantId}
+                initialJourneyKey={hrefJourneyKey}
                 journeyTier={(extraProps?.journeyTier as string) || effectivePlan.tier}
                 journeyContext={{
                   journeySlug: (extraProps?.journeyContext as any)?.journeySlug || "journey",
@@ -378,7 +389,7 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f8fafc] font-sans animate-in fade-in duration-200"
+      className="fixed inset-x-0 bottom-0 z-[30] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface font-sans animate-in fade-in duration-200"
       style={{ top: showJourneyHeader ? journeyHeaderBottom : 0 }}
       role="dialog"
       aria-modal="true"
@@ -387,7 +398,7 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
       {!showJourneyHeader && (
         <button
           onClick={onClose}
-          className="fixed top-4 right-5 z-[800] w-9 h-9 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-600 hover:text-slate-900 shadow-md border border-slate-200/90 backdrop-blur transition-all active:scale-95 cursor-pointer"
+          className="fixed top-4 right-5 z-[800] w-9 h-9 flex items-center justify-center rounded-full bg-surface-raised/95 hover:bg-surface-raised text-subtle hover:text-strong shadow-md border border-line/90 backdrop-blur transition-all active:scale-95 cursor-pointer"
           aria-label="Close tool"
           title="Close (Esc)"
         >
@@ -406,14 +417,14 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
           </PlanContext.Provider>
         ) : (
           <div className="min-h-full flex flex-col items-center justify-center p-6 text-center">
-            <h2 className="text-lg font-bold text-slate-900 mb-2">Tool Not Available</h2>
-            <p className="text-sm text-slate-500 mb-4">
+            <h2 className="text-lg font-bold text-strong mb-2">Tool Not Available</h2>
+            <p className="text-sm text-subtle mb-4">
               Could not load tool for:{" "}
-              <code className="text-xs bg-slate-100 p-1 rounded">{toolHref}</code>
+              <code className="text-xs bg-surface-sunken p-1 rounded">{toolHref}</code>
             </p>
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90"
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90"
             >
               Close
             </button>

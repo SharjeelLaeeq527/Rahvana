@@ -337,6 +337,8 @@ export default function VisaCasesTable() {
                 { value: "IR1", label: "IR-1 Spouse Visa" },
                 { value: "IR5", label: "IR-5 Parent Visa" },
                 { value: "IR2", label: "IR-2 Child Visa" },
+                // Journey rows store the lowercase canonical key ("f4", "f4_candidate2").
+                { value: "f4", label: "F-4 Sibling Visa" },
               ]}
               placeholder="Journey Type"
               className="w-[200px] [&_button]:w-full [&_button]:min-w-0"

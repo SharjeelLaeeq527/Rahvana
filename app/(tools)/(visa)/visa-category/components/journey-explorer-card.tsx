@@ -48,7 +48,7 @@ export function ExplorerJourneyCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,27,51,0.86)] via-[rgba(12,27,51,0.28)] to-transparent" />
         <div className="absolute top-4 left-4 flex items-center gap-2">
-          {/* <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[var(--rahvana-primary-dark)] uppercase backdrop-blur">
+          {/* <span className="rounded-full bg-surface-raised/90 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[var(--rahvana-primary-dark)] uppercase backdrop-blur">
             {card.category}
           </span> */}
           <span

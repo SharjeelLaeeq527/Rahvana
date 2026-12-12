@@ -513,7 +513,7 @@ export function UpgradeModal({
           {/* Close */}
           <button
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-colors hover:bg-black/20"
+            className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-strong/10 transition-colors hover:bg-strong/20"
           >
             <X size={14} strokeWidth={2.5} className="text-primary/70" />
           </button>
@@ -805,7 +805,7 @@ export function UpgradeModal({
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-colors hover:bg-black/20"
+          className="absolute top-3.5 right-3.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-strong/10 transition-colors hover:bg-strong/20"
         >
           <X size={14} strokeWidth={2.5} className={style.headerTitle} />
         </button>

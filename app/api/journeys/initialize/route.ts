@@ -37,7 +37,7 @@ import {
   ensureF4ApplicantProjection,
   isF4JourneyType,
 } from "@/lib/journey/f4ApplicantProjection";
-import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 
 // The in-memory initialize cache (30s TTL) lives in lib/journey/initializeCache.ts so
 // other routes (derivatives, applicant progress, case_data/applicant) can invalidate it.
@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
     // drives the case-level visibility flags). Null for every other category.
     const isF4Journey = isF4JourneyType(effectiveJourneyType);
     const ownerCandidate = isF4Journey
-      ? findCandidateForJourneyKey(roster, effectiveJourneyType)
+      ? findApplicantOwnerForJourneyKey(roster, effectiveJourneyType)
       : null;
 
     // ── Find the journey row: exact canonical key only ────────────────────────

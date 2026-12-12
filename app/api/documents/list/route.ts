@@ -10,6 +10,7 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const journeyId = searchParams.get("journeyId") || undefined;
+    const applicantId = searchParams.get("applicantId") || undefined;
 
     // Authenticate user
     const supabase = await createClient();
@@ -25,7 +26,7 @@ export async function GET(request: NextRequest) {
 
     // Get all documents
     const dbStorage = new DocumentDatabaseStorage(supabase);
-    const documents = await dbStorage.getAllDocuments(user.id, journeyId);
+    const documents = await dbStorage.getAllDocuments(user.id, journeyId, applicantId);
 
     return NextResponse.json({
       success: true,

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
-import { findCandidateForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
 import { resolveServerStepRules } from "@/lib/journey/applicantStepRules";
@@ -80,7 +80,7 @@ export async function PATCH(
     if (profileErr) return fail(500, "SERVER_ERROR", profileErr.message);
     const details = (profileRow?.profile_details || {}) as { candidates?: unknown };
     const roster = Array.isArray(details.candidates) ? (details.candidates as CandidateProfile[]) : [];
-    const candidate = findCandidateForJourneyKey(roster, journey.journey_type);
+    const candidate = findApplicantOwnerForJourneyKey(roster, journey.journey_type);
     if (!candidate) return fail(400, "NO_CANDIDATE", "No F-4 candidate owns this journey.");
 
     // 4. Scope + applicant validation
@@ -90,19 +90,77 @@ export async function PATCH(
     }
     const applicants = buildApplicantRoster(candidate);
     const applicant = applicants.find((a) => a.id === applicantId);
-    if (!applicant) {
+    if (
+      !applicant ||
+      !/^(principal|drv-[a-zA-Z0-9_-]{4,64})$/.test(applicantId)
+    ) {
       return fail(400, "UNKNOWN_APPLICANT", "Applicant not found or removed on this journey.");
+    }
+    if (status === "joining_later" && applicant.relation === "Principal") {
+      return fail(
+        400,
+        "PRINCIPAL_CANNOT_JOIN_LATER",
+        "The main applicant cannot be marked as joining later."
+      );
     }
     if (!applicantMatchesRule(applicant, rules.applicantVisibleWhen)) {
       return fail(400, "APPLICANT_NOT_ON_STEP", "This step does not apply to that applicant.");
     }
 
-    // 5. Atomic merge of just this applicant's entry (server-only RPC)
-    const { data: metadata, error: rpcErr } = await supabaseAdmin.rpc(
+    // 5. Atomic merge of just this applicant's entry (server-only RPC, with table fallback if RPC not yet deployed or rejects legacy drv-* IDs)
+    const { data: rpcMeta, error: rpcErr } = await supabaseAdmin.rpc(
       "set_step_applicant_status",
       { p_step_id: stepRow.id, p_applicant_id: applicantId, p_status: status }
     );
-    if (rpcErr) return fail(500, "SERVER_ERROR", rpcErr.message);
+
+    let metadata = rpcMeta;
+    if (rpcErr) {
+      const msgLower = (rpcErr.message || "").toLowerCase();
+      const missingRpc =
+        rpcErr.code === "PGRST202" ||
+        rpcErr.code === "42883" ||
+        msgLower.includes("could not find the function") ||
+        msgLower.includes("does not exist");
+      const legacyIdRejectedByRpc =
+        rpcErr.code === "22023" && msgLower.includes("invalid applicant id");
+
+      if (!missingRpc && !legacyIdRejectedByRpc) {
+        return fail(500, "SERVER_ERROR", rpcErr.message);
+      }
+
+      const prevMeta =
+        stepRow.metadata &&
+        typeof stepRow.metadata === "object" &&
+        !Array.isArray(stepRow.metadata)
+          ? (stepRow.metadata as Record<string, unknown>)
+          : {};
+      const prevApplicants =
+        prevMeta.applicants &&
+        typeof prevMeta.applicants === "object" &&
+        !Array.isArray(prevMeta.applicants)
+          ? (prevMeta.applicants as Record<string, Record<string, unknown>>)
+          : {};
+
+      const nextMeta = {
+        ...prevMeta,
+        applicants: {
+          ...prevApplicants,
+          [applicantId]: {
+            ...(prevApplicants[applicantId] || {}),
+            status,
+            completedAt: status === "done" ? new Date().toISOString() : null,
+          },
+        },
+      };
+
+      const { error: updErr } = await supabaseAdmin
+        .from("steps")
+        .update({ metadata: nextMeta, updated_at: new Date().toISOString() })
+        .eq("id", stepRow.id);
+
+      if (updErr) return fail(500, "SERVER_ERROR", updErr.message);
+      metadata = nextMeta;
+    }
 
     // 6. Recompute the parent (completion engine only when the aggregate passes)
     const parent = await recomputePerApplicantParent(
