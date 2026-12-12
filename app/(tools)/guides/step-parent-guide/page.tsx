@@ -274,19 +274,19 @@ const StepParentGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Determine Step-Parent Qualification
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 USCIS enforces strict conditions on step-parent petitions. Answer the following to
                 determine if your relationship qualifies under U.S. immigration law.
               </p>
             </div>
 
             {/* Question 1 */}
-            <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6">
-              <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-slate-800">
-                <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-xs leading-none font-bold text-white">
+            <div className="rounded-2xl border border-line bg-surface-sunken/50 p-6">
+              <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-strong">
+                <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-rahvana-primary text-xs leading-none font-bold text-white">
                   1
                 </span>
 
@@ -301,12 +301,12 @@ const StepParentGuidePage = () => {
                   onClick={() => handleEligibilitySelect("legallyRecognized", "yes")}
                   className={`flex flex-col gap-1 rounded-xl border p-4 text-left transition-all duration-250 ${
                     answers.legallyRecognized === "yes"
-                      ? "border-teal-500 bg-teal-50/50 shadow-sm ring-1 ring-teal-500"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-brand-soft/50 shadow-sm ring-1 ring-primary"
+                      : "border-line bg-surface-raised hover:border-line-strong"
                   }`}
                 >
-                  <span className="text-sm font-bold text-slate-800">Yes, it is legally valid</span>
-                  <span className="text-xs leading-normal text-slate-500">
+                  <span className="text-sm font-bold text-strong">Yes, it is legally valid</span>
+                  <span className="text-xs leading-normal text-subtle">
                     The marriage was legally registered and either spouse&apos;s previous marriages
                     legally ended beforehand.
                   </span>
@@ -316,12 +316,12 @@ const StepParentGuidePage = () => {
                   onClick={() => handleEligibilitySelect("legallyRecognized", "no")}
                   className={`flex flex-col gap-1 rounded-xl border p-4 text-left transition-all duration-250 ${
                     answers.legallyRecognized === "no"
-                      ? "border-teal-500 bg-teal-50/50 shadow-sm ring-1 ring-teal-500"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-brand-soft/50 shadow-sm ring-1 ring-primary"
+                      : "border-line bg-surface-raised hover:border-line-strong"
                   }`}
                 >
-                  <span className="text-sm font-bold text-slate-800">No or Unsure</span>
-                  <span className="text-xs leading-normal text-slate-500">
+                  <span className="text-sm font-bold text-strong">No or Unsure</span>
+                  <span className="text-xs leading-normal text-subtle">
                     The marriage is not legally recognized, or we do not have proof of termination
                     of prior marriages.
                   </span>
@@ -330,9 +330,9 @@ const StepParentGuidePage = () => {
             </div>
 
             {/* Question 2 */}
-            <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6">
-              <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-slate-800">
-                <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-xs leading-none font-bold text-white">
+            <div className="rounded-2xl border border-line bg-surface-sunken/50 p-6">
+              <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-strong">
+                <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-rahvana-primary text-xs leading-none font-bold text-white">
                   2
                 </span>
                 <span className="flex-1 leading-6">
@@ -345,12 +345,12 @@ const StepParentGuidePage = () => {
                   onClick={() => handleEligibilitySelect("childAge", "under18")}
                   className={`flex flex-col gap-1 rounded-xl border p-4 text-left transition-all duration-250 ${
                     answers.childAge === "under18"
-                      ? "border-teal-500 bg-teal-50/50 shadow-sm ring-1 ring-teal-500"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-brand-soft/50 shadow-sm ring-1 ring-primary"
+                      : "border-line bg-surface-raised hover:border-line-strong"
                   }`}
                 >
-                  <span className="text-sm font-bold text-slate-800">Under 18 Years Old</span>
-                  <span className="text-xs leading-normal text-slate-500">
+                  <span className="text-sm font-bold text-strong">Under 18 Years Old</span>
+                  <span className="text-xs leading-normal text-subtle">
                     The marriage occurred before the child&apos;s 18th birthday.
                   </span>
                 </button>
@@ -359,12 +359,12 @@ const StepParentGuidePage = () => {
                   onClick={() => handleEligibilitySelect("childAge", "over18")}
                   className={`flex flex-col gap-1 rounded-xl border p-4 text-left transition-all duration-250 ${
                     answers.childAge === "over18"
-                      ? "border-teal-500 bg-teal-50/50 shadow-sm ring-1 ring-teal-500"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-brand-soft/50 shadow-sm ring-1 ring-primary"
+                      : "border-line bg-surface-raised hover:border-line-strong"
                   }`}
                 >
-                  <span className="text-sm font-bold text-slate-800">18 Years Old or Older</span>
-                  <span className="text-xs leading-normal text-slate-500">
+                  <span className="text-sm font-bold text-strong">18 Years Old or Older</span>
+                  <span className="text-xs leading-normal text-subtle">
                     The marriage took place on or after the child&apos;s 18th birthday.
                   </span>
                 </button>
@@ -381,15 +381,15 @@ const StepParentGuidePage = () => {
                   transition={{ duration: 0.2 }}
                   className={`flex gap-4 rounded-2xl border p-5 ${
                     qualifies
-                      ? "border-emerald-200 bg-emerald-50/40 text-emerald-900"
-                      : "border-amber-200 bg-amber-50/40 text-amber-900"
+                      ? "border-success/25 bg-success-soft/40 text-success"
+                      : "border-warning/25 bg-warning-soft/40 text-warning"
                   }`}
                 >
                   <div className="mt-0.5">
                     {qualifies ? (
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
                     ) : (
-                      <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" />
+                      <AlertTriangle className="h-5 w-5 shrink-0 text-warning" />
                     )}
                   </div>
                   <div className="flex flex-1 flex-col gap-1">
@@ -443,10 +443,10 @@ const StepParentGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Compile Your Documents
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 You must obtain the following records to substantiate the step-parent connection.
                 Check off each document as you acquire it.
               </p>
@@ -461,15 +461,15 @@ const StepParentGuidePage = () => {
                     onClick={() => handleToggleDoc(doc.id)}
                     className={`flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-all duration-200 ${
                       isChecked
-                        ? "border-teal-500/40 bg-teal-50/15"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-md"
+                        ? "border-primary/40 bg-brand-soft/15"
+                        : "border-line bg-surface-raised hover:border-line-strong hover:shadow-md"
                     }`}
                   >
                     <div
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         isChecked
-                          ? "border-teal-600 bg-teal-600 text-white"
-                          : "border-slate-300 bg-white"
+                          ? "border-primary bg-rahvana-primary text-white"
+                          : "border-line-strong bg-surface-raised"
                       }`}
                     >
                       {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -477,20 +477,20 @@ const StepParentGuidePage = () => {
                     <div className="flex-1">
                       <div className="mb-1 flex items-center justify-between gap-4">
                         <span
-                          className={`text-sm font-bold ${isChecked ? "text-teal-900" : "text-slate-800"}`}
+                          className={`text-sm font-bold ${isChecked ? "text-brand-text" : "text-strong"}`}
                         >
                           {doc.name}
                         </span>
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
-                            doc.required ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"
+                            doc.required ? "bg-danger-soft text-danger" : "bg-warning-soft text-warning"
                           }`}
                         >
                           {doc.required ? "Required" : "If Applicable"}
                         </span>
                       </div>
                       <p
-                        className={`text-xs leading-relaxed ${isChecked ? "text-slate-600" : "text-slate-500"}`}
+                        className={`text-xs leading-relaxed ${isChecked ? "text-subtle" : "text-subtle"}`}
                       >
                         {doc.desc}
                       </p>
@@ -506,18 +506,18 @@ const StepParentGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Ensure Translation Standards
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 All foreign-language documents submitted to USCIS must be accompanied by a certified
                 English translation following strict statutory guidelines.
               </p>
             </div>
 
-            <div className="flex gap-3 rounded-r-xl border-l-4 border-teal-600 bg-teal-50/40 p-4">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
-              <p className="text-xs leading-relaxed text-teal-900">
+            <div className="flex gap-3 rounded-r-xl border-l-4 border-primary bg-brand-soft/40 p-4">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-text" />
+              <p className="text-xs leading-relaxed text-brand-text">
                 <strong>CRITICAL RULE:</strong> Do not translate the documents yourself. Even if you
                 are bilingual, USCIS requires a third-party certifier to confirm the
                 translation&apos;s completeness and accuracy.
@@ -527,14 +527,14 @@ const StepParentGuidePage = () => {
             {/* Steps / checklist of translation rules */}
             <div className="flex flex-col gap-4">
               <div className="flex items-start gap-4">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-text">
                   1
                 </span>
                 <div>
-                  <h4 className="mb-0.5 text-sm font-bold text-slate-800">
+                  <h4 className="mb-0.5 text-sm font-bold text-strong">
                     Complete English Translation
                   </h4>
-                  <p className="text-xs leading-normal text-slate-500">
+                  <p className="text-xs leading-normal text-subtle">
                     The translation must map word-for-word to the original layout, including seals,
                     stamps, signatures, and margins.
                   </p>
@@ -542,14 +542,14 @@ const StepParentGuidePage = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-text">
                   2
                 </span>
                 <div>
-                  <h4 className="mb-0.5 text-sm font-bold text-slate-800">
+                  <h4 className="mb-0.5 text-sm font-bold text-strong">
                     Translator Certification Statement
                   </h4>
-                  <p className="text-xs leading-normal text-slate-500">
+                  <p className="text-xs leading-normal text-subtle">
                     A signed statement stating: &quot;I certify that I am competent to translate
                     from [Language] into English, and that the translation is complete and
                     accurate.&quot;
@@ -558,14 +558,14 @@ const StepParentGuidePage = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-text">
                   3
                 </span>
                 <div>
-                  <h4 className="mb-0.5 text-sm font-bold text-slate-800">
+                  <h4 className="mb-0.5 text-sm font-bold text-strong">
                     Translator&apos;s Credentials
                   </h4>
-                  <p className="text-xs leading-normal text-slate-500">
+                  <p className="text-xs leading-normal text-subtle">
                     The statement must list the translator&apos;s printed name, signature, date, and
                     contact details (phone, email, and address).
                   </p>
@@ -586,17 +586,17 @@ const StepParentGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Review & Finalize
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 Review our checklists to ensure names, dates, and documentation align with USCIS
                 policies.
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
-              <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface-sunken/50 p-5">
+              <span className="text-xs font-bold tracking-wider text-subtle uppercase">
                 Final USCIS Checklist
               </span>
               <div className="flex flex-col gap-3">
@@ -605,13 +605,13 @@ const StepParentGuidePage = () => {
                   return (
                     <label
                       key={idx}
-                      className="flex cursor-pointer items-start gap-3 text-slate-700 select-none"
+                      className="flex cursor-pointer items-start gap-3 text-default select-none"
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleToggleValidationCheck(item)}
-                        className="mt-1 h-4 w-4 cursor-pointer rounded accent-teal-600"
+                        className="mt-1 h-4 w-4 cursor-pointer rounded accent-primary"
                       />
                       <span className="text-xs leading-relaxed">{item}</span>
                     </label>
@@ -620,8 +620,8 @@ const StepParentGuidePage = () => {
               </div>
             </div>
 
-            <div className="flex gap-4 rounded-2xl border border-red-200 bg-red-50/40 p-5 text-red-950">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+            <div className="flex gap-4 rounded-2xl border border-danger/25 bg-danger-soft/40 p-5 text-danger">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
               <div className="flex flex-1 flex-col gap-1">
                 <span className="text-sm font-bold">Important Reminder</span>
                 <span className="text-xs leading-relaxed opacity-90">
@@ -641,7 +641,7 @@ const StepParentGuidePage = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] pt-14">
+      <div className="flex min-h-screen items-center justify-center bg-surface pt-14">
         <Loader size="md" />
       </div>
     );
@@ -649,7 +649,7 @@ const StepParentGuidePage = () => {
 
   return (
     <div
-      className={`flex min-h-screen flex-col bg-gray-50 pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
+      className={`flex min-h-screen flex-col bg-surface pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
     >
       {/* Header */}
       <WizardHeader onWhatsThis={() => setShowWhatsThis(true)} title={guideData.wizard.title} />
@@ -677,7 +677,7 @@ const StepParentGuidePage = () => {
             className="pointer-events-none fixed inset-0 z-0"
             style={{
               backgroundImage:
-                "linear-gradient(hsl(168 80% 30% / 0.02) 1px, transparent 1px), linear-gradient(90deg, hsl(168 80% 30% / 0.02) 1px, transparent 1px)",
+                "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
               backgroundSize: "48px 48px",
             }}
           />
@@ -685,17 +685,17 @@ const StepParentGuidePage = () => {
           <div className="relative z-10 flex min-h-[500px] w-full flex-col items-center justify-start xl:items-start">
             <div className="w-full max-w-full md:max-w-3xl">
               {/* Active Step Content container card */}
-              <div className="flex min-h-[420px] flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+              <div className="flex min-h-[420px] flex-col justify-between rounded-3xl border border-line bg-surface-raised p-6 shadow-sm sm:p-10">
                 <div>{renderStepContent()}</div>
 
                 {/* Footer Navigation Buttons */}
-                <div className="mt-10 flex items-center justify-between border-t border-slate-100 pt-6">
+                <div className="mt-10 flex items-center justify-between border-t border-line pt-6">
                   {currentStep > 0 ? (
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={goBack}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface-raised px-5 py-2.5 text-xs font-semibold text-default transition-colors hover:bg-surface-sunken"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span className="hidden md:inline-block">Back</span>
@@ -704,7 +704,7 @@ const StepParentGuidePage = () => {
                     <div />
                   )}
 
-                  <span className="text-xs font-semibold text-slate-400">
+                  <span className="text-xs font-semibold text-faint">
                     Step {currentStep + 1} of {STEP_IDS.length}
                   </span>
 
@@ -716,8 +716,8 @@ const StepParentGuidePage = () => {
                       disabled={!canGoNext()}
                       className={`flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-semibold transition-all ${
                         canGoNext()
-                          ? "cursor-pointer bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-sm hover:from-teal-700 hover:to-teal-600"
-                          : "cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400"
+                          ? "cursor-pointer bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-sm hover:from-rahvana-primary-dark hover:to-rahvana-primary"
+                          : "cursor-not-allowed border border-line bg-surface-sunken text-faint"
                       } `}
                     >
                       <span className="hidden md:inline-block">Continue</span>

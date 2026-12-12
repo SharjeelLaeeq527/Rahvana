@@ -342,7 +342,7 @@ export default function PoliceVerificationGuide() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] pt-14">
+      <div className="flex min-h-screen items-center justify-center bg-surface pt-14">
         <Loader size="md" />
       </div>
     );
@@ -356,7 +356,7 @@ export default function PoliceVerificationGuide() {
       title="Police Character Certificate Guide Locked"
       description="Unlock step-by-step guidance on obtaining your Police Character Certificate — with wallet credits or a plan upgrade."
     >
-      <div className="flex min-h-screen flex-col bg-gray-50 pt-26">
+      <div className="flex min-h-screen flex-col bg-surface pt-26">
         <WizardHeader onWhatsThis={() => setShowWhatsThis(true)} title={guideData.wizard.title} />
 
         <div className="grid flex-1 grid-cols-1 gap-4 xl:grid-cols-[320px_minmax(0,1fr)_350px] xl:items-start xl:gap-6">
@@ -378,13 +378,13 @@ export default function PoliceVerificationGuide() {
               className="pointer-events-none fixed inset-0 z-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(hsl(168 80% 30% / 0.02) 1px, transparent 1px), linear-gradient(90deg, hsl(168 80% 30% / 0.02) 1px, transparent 1px)",
+                  "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
                 backgroundSize: "48px 48px",
               }}
             />
             <div className="flex min-h-[550px] w-full flex-col items-center justify-center xl:min-h-[550px] xl:items-start">
               <div className="relative z-10 w-full max-w-full md:max-w-3xl">
-                <div className="min-h-100 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
+                <div className="min-h-100 rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentStepId}
@@ -404,7 +404,7 @@ export default function PoliceVerificationGuide() {
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={goBack}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface-raised px-5 py-2.5 text-sm font-semibold text-default"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span className="hidden md:inline-block">Back</span>
@@ -413,7 +413,7 @@ export default function PoliceVerificationGuide() {
                     <div />
                   )}
 
-                  <span className="text-sm font-medium text-gray-500">
+                  <span className="text-sm font-medium text-subtle">
                     Step {currentStep + 1} of {STEP_IDS.length}
                   </span>
 
@@ -425,8 +425,8 @@ export default function PoliceVerificationGuide() {
                       disabled={!canGoNext()}
                       className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold ${
                         canGoNext()
-                          ? "bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-md"
-                          : "cursor-not-allowed bg-gray-200 text-gray-400"
+                          ? "bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-md"
+                          : "cursor-not-allowed bg-line text-faint"
                       }`}
                     >
                       <span className="hidden md:inline-block">Continue</span>
@@ -449,46 +449,46 @@ export default function PoliceVerificationGuide() {
               <div className="flex flex-col gap-3">
                 <button
                   onClick={() => setIsPKMModalOpen(true)}
-                  className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:bg-slate-50"
+                  className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-line bg-surface-raised p-4 shadow-sm transition-all hover:bg-surface-sunken"
                 >
-                  <span className="group-hover:text-primary flex items-center gap-2 font-bold text-slate-700 transition-colors">
+                  <span className="group-hover:text-primary flex items-center gap-2 font-bold text-default transition-colors">
                     <MapPin size={18} /> PKM Locator
                   </span>
                   <ArrowRight
                     size={18}
-                    className="group-hover:text-primary text-slate-400 transition-all group-hover:translate-x-1"
+                    className="group-hover:text-primary text-faint transition-all group-hover:translate-x-1"
                   />
                 </button>
                 {state.province === "Sindh" && (
                   <button
                     onClick={() => setIsLetterModalOpen(true)}
-                    className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:bg-slate-50"
+                    className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-line bg-surface-raised p-4 shadow-sm transition-all hover:bg-surface-sunken"
                   >
-                    <span className="group-hover:text-primary flex items-center gap-2 font-bold text-slate-700 transition-colors">
+                    <span className="group-hover:text-primary flex items-center gap-2 font-bold text-default transition-colors">
                       <FileText size={18} /> Create Purpose Letter
                     </span>
                     <ArrowRight
                       size={18}
-                      className="group-hover:text-primary text-slate-400 transition-all group-hover:translate-x-1"
+                      className="group-hover:text-primary text-faint transition-all group-hover:translate-x-1"
                     />
                   </button>
                 )}
                 <button
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:bg-slate-50"
+                  className="hover:border-primary/40 group flex w-full items-center justify-between rounded-xl border border-line bg-surface-raised p-4 shadow-sm transition-all hover:bg-surface-sunken"
                 >
-                  <span className="group-hover:text-primary flex items-center gap-2 font-bold text-slate-700 transition-colors">
+                  <span className="group-hover:text-primary flex items-center gap-2 font-bold text-default transition-colors">
                     <UserCheck size={18} /> Create Authority Letter
                   </span>
                   <ArrowRight
                     size={18}
-                    className="group-hover:text-primary text-slate-400 transition-all group-hover:translate-x-1"
+                    className="group-hover:text-primary text-faint transition-all group-hover:translate-x-1"
                   />
                 </button>
                 {state.province === "Sindh" && (
                   <button
                     onClick={() => setIsSindhApplyModalOpen(true)}
-                    className="bg-primary hover:bg-primary/90 group flex w-full items-center justify-between rounded-xl p-4 text-white shadow-md transition-all"
+                    className="bg-primary hover:bg-primary/90 group flex w-full items-center justify-between rounded-xl p-4 text-primary-foreground shadow-md transition-all"
                   >
                     <span className="flex items-center gap-2 font-bold">
                       <Building2 size={18} /> Apply Now (Sindh)

@@ -28,8 +28,8 @@ export function ConfirmationModal({
   confirmVariant = "danger",
 }: ConfirmationModalProps) {
   const variantStyles = {
-    danger: "bg-red-600 hover:bg-red-700 text-white",
-    primary: "bg-primary hover:bg-primary/90 text-white",
+    danger: "bg-destructive hover:bg-destructive/90 text-white",
+    primary: "bg-rahvana-primary hover:bg-rahvana-primary-dark text-white",
     success: "bg-emerald-600 hover:bg-emerald-700 text-white",
   };
 
@@ -39,7 +39,7 @@ export function ConfirmationModal({
         <div className="relative w-full overflow-hidden p-4">
           {/* Background blobs */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/3 left-1/4 w-48 h-48 rounded-full bg-red-100/20 blur-3xl animate-pulse" />
+            <div className="absolute top-1/3 left-1/4 w-48 h-48 rounded-full bg-danger-soft/20 blur-3xl animate-pulse" />
             <div className="absolute bottom-1/4 right-1/3 w-36 h-36 rounded-full bg-primary/10 blur-2xl animate-pulse delay-1000" />
           </div>
 

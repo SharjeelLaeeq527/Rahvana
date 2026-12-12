@@ -64,16 +64,16 @@ export function catalogPaletteVars(palette: CatalogPalette): React.CSSProperties
 
 /** Filled accent button (inside a CatalogCard, or any element that sets catalogPaletteVars). */
 export const CATALOG_BTN_PRIMARY =
-  "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--cat-accent,#0F8F80)] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--cat-accent-dark,#0A4F49)] focus-visible:ring-2 focus-visible:ring-[var(--cat-accent,#0F8F80)]/40 focus-visible:ring-offset-2 focus-visible:outline-none";
+  "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--cat-accent,var(--rahvana-primary))] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--cat-accent-dark,var(--rahvana-primary-dark))] focus-visible:ring-2 focus-visible:ring-[var(--cat-accent,var(--rahvana-primary))]/40 focus-visible:ring-offset-2 focus-visible:outline-none";
 
 /** Quiet outlined button that picks up the accent on hover. */
 export const CATALOG_BTN_GHOST =
-  "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDD9CE] bg-white px-3.5 text-[13px] font-semibold text-[#16302C] transition-colors hover:border-[var(--cat-accent,#0F8F80)] hover:text-[var(--cat-accent-dark,#0A4F49)] focus-visible:ring-2 focus-visible:ring-[var(--cat-accent,#0F8F80)]/40 focus-visible:outline-none";
+  "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-tool-line bg-tool-card px-3.5 text-[13px] font-semibold text-tool-ink transition-colors hover:border-[var(--cat-accent,var(--rahvana-primary))] hover:text-[var(--cat-accent-ink,var(--brand-text))] focus-visible:ring-2 focus-visible:ring-[var(--cat-accent,var(--rahvana-primary))]/40 focus-visible:outline-none";
 
 /** "Open tool ->" footer cue for cards that are links. */
 export function CatalogOpenCue({ label }: { label: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-dark)]">
+    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-ink)]">
       {label}
       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
     </span>
@@ -93,7 +93,7 @@ export function CatalogPrice({
   size?: number;
 }) {
   return (
-    <span className="inline-flex [&_span]:text-[var(--cat-accent-dark)]">
+    <span className="inline-flex [&_span]:text-[var(--cat-accent-ink)]">
       <CreditTypeIcon kind={kind} size={size} amount={amount} suffix={suffix} />
     </span>
   );
@@ -102,11 +102,11 @@ export function CatalogPrice({
 // ─── Badges ─────────────────────────────────────────────────────────────────
 
 const BADGE_TONES = {
-  accent: "bg-[var(--cat-accent-tint)] text-[var(--cat-accent-dark)]",
-  neutral: "bg-[#16302C]/[0.06] text-[#16302C]/70",
-  success: "bg-[#E3F1E6] text-[#1F5A33]",
-  warning: "bg-[#FBEFD9] text-[#7A4A06]",
-  info: "bg-[#E5EBF3] text-[#1B2B44]",
+  accent: "bg-[var(--cat-accent-tint)] text-[var(--cat-accent-ink)]",
+  neutral: "bg-tool-ink/[0.06] text-tool-ink/70",
+  success: "bg-success-soft text-success",
+  warning: "bg-warning-soft text-warning",
+  info: "bg-info-soft text-info",
 } as const;
 
 export function CatalogBadge({
@@ -177,10 +177,10 @@ export function CatalogCard({
   disabled = false,
 }: CatalogCardProps) {
   const interactive = !disabled && (!!href || !!onClick);
-  const className = `group relative flex h-full flex-col rounded-[14px] border border-[#E4E0D6] bg-white text-left text-[#16302C] transition-[border-color,box-shadow] duration-200 ${
+  const className = `catalog-palette group relative flex h-full flex-col rounded-[14px] border border-tool-line bg-tool-card text-left text-tool-ink transition-[border-color,box-shadow] duration-200 ${
     disabled
       ? "cursor-not-allowed opacity-70"
-      : "hover:border-[#CFC9BB] hover:shadow-[0_6px_18px_-10px_rgba(22,48,44,0.25)]"
+      : "hover:border-line-strong hover:shadow-[0_6px_18px_-10px_rgba(22,48,44,0.25)]"
   } ${interactive ? "cursor-pointer" : ""}`;
   const style = catalogPaletteVars(palette);
 
@@ -188,18 +188,18 @@ export function CatalogCard({
     <>
       <div className="flex grow flex-col px-5 pt-5 pb-4">
         <div className="flex items-start gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cat-accent-tint)] text-[var(--cat-accent-dark)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cat-accent-tint)] text-[var(--cat-accent-ink)]">
             {sizeIcon(icon, "h-5 w-5 stroke-[1.75]")}
           </span>
           <div className="min-w-0 flex-1 pt-0.5">
-            <h3 title={titleAttr} className="text-[16px] leading-snug font-semibold text-[#16302C]">
+            <h3 title={titleAttr} className="text-[16px] leading-snug font-semibold text-tool-ink">
               {title}
             </h3>
             {(eyebrow || locked) && (
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-[#16302C]/55">
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-tool-ink/55">
                 {eyebrow && <span>{eyebrow}</span>}
                 {locked && (
-                  <span className="inline-flex items-center gap-1 text-[#16302C]/60">
+                  <span className="inline-flex items-center gap-1 text-tool-ink/60">
                     <Lock className="h-3 w-3" />
                     Locked
                   </span>
@@ -212,16 +212,16 @@ export function CatalogCard({
           )}
         </div>
 
-        {subtitle && <p className="mt-3 text-xs leading-snug text-[#16302C]/55">{subtitle}</p>}
+        {subtitle && <p className="mt-3 text-xs leading-snug text-tool-ink/55">{subtitle}</p>}
         {badges && <div className="mt-3 flex flex-wrap gap-1.5">{badges}</div>}
         {description && (
-          <p className="mt-3 grow text-[13.5px] leading-relaxed text-[#16302C]/70">{description}</p>
+          <p className="mt-3 grow text-[13.5px] leading-relaxed text-tool-ink/70">{description}</p>
         )}
         {children}
       </div>
 
       {footer && (
-        <div className="relative z-20 mt-auto border-t border-[#EEEBE3] px-5 py-3">{footer}</div>
+        <div className="relative z-20 mt-auto border-t border-tool-line px-5 py-3">{footer}</div>
       )}
     </>
   );
@@ -268,7 +268,7 @@ export function CatalogGrid({ children }: { children: React.ReactNode }) {
 
 export function CatalogEmpty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="col-span-full rounded-[20px] border border-dashed border-[#DDD9CE] bg-white/60 px-6 py-12 text-center text-sm text-[#16302C]/60">
+    <div className="col-span-full rounded-[20px] border border-dashed border-tool-line bg-tool-card/60 px-6 py-12 text-center text-sm text-tool-ink/60">
       {children}
     </div>
   );
@@ -365,7 +365,7 @@ export function CatalogShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-[40px] min-h-screen overflow-x-hidden bg-[#F6F4EF] text-[#16302C] antialiased">
+    <div className="mt-[40px] min-h-screen overflow-x-hidden bg-tool-paper text-tool-ink antialiased">
       <CatalogBand eyebrow={eyebrow} title={title} tagline={tagline} roomForToolbar={!!toolbar}>
         {bandContent}
       </CatalogBand>
@@ -382,7 +382,7 @@ export function CatalogShell({
 /** White bar that overlaps the band (holds tabs or category filters). */
 export function CatalogToolbar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[20px] border border-[#DDD9CE] bg-white p-2 shadow-[0_14px_40px_-16px_rgba(22,48,44,0.28)]">
+    <div className="rounded-[20px] border border-tool-line bg-tool-card p-2 shadow-[0_14px_40px_-16px_rgba(22,48,44,0.28)]">
       {children}
     </div>
   );
@@ -400,14 +400,14 @@ export function CatalogSearch({
 }) {
   return (
     <div className="relative max-w-xl">
-      <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[#16302C]/45" />
+      <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-tool-ink/45" />
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="w-full rounded-full border border-white/20 bg-white py-3.5 pr-4 pl-12 text-[15px] text-[#16302C] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] transition placeholder:text-[#16302C]/45 focus:ring-4 focus:ring-white/25 focus:outline-none"
+        className="w-full rounded-full border border-white/20 bg-tool-card py-3.5 pr-4 pl-12 text-[15px] text-tool-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] transition placeholder:text-tool-ink/45 focus:ring-4 focus:ring-white/25 focus:outline-none"
       />
     </div>
   );
@@ -447,10 +447,10 @@ export function CatalogFilters<T extends string>({
             onClick={() => onChange(opt.id)}
             className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
               active
-                ? "border-[#16302C] bg-[#16302C] text-white"
+                ? "border-tool-btn bg-tool-btn text-tool-btn-text"
                 : variant === "bar"
-                  ? "border-transparent bg-transparent text-[#16302C]/65 hover:bg-[#F6F4EF] hover:text-[#16302C]"
-                  : "border-[#DDD9CE] bg-white text-[#16302C]/70 hover:border-[#16302C]/35 hover:text-[#16302C]"
+                  ? "border-transparent bg-transparent text-tool-ink/65 hover:bg-tool-paper hover:text-tool-ink"
+                  : "border-tool-line bg-tool-card text-tool-ink/70 hover:border-tool-ink/35 hover:text-tool-ink"
             }`}
           >
             {opt.label}

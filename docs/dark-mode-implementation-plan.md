@@ -179,6 +179,50 @@ Progress:
   `app/components/wallet/CreditLaunchModal.tsx` (every priced tool opens it), route `/passport`
   dark-ready. Brand buttons there use `bg-rahvana-primary` (same `#0d7377` in both themes, white
   text passes); brand text uses `text-brand-text`.
+- [x] `UpgradeModal` (`app/components/entitlements/UpgradeModal.tsx`). Its four tier palettes
+  (free / basic / premium / executive) are CSS variables `--up-<tier>-<role>` in
+  `app/globals.css`: light keeps the original pastels, dark turns headers, active pills and
+  feature boxes into a dark wash of the tier accent with light text. Tier buttons keep their
+  gradients with white text. Interview Prep mode colours use `--up-mode-<mode>` (fills) and
+  `--up-mode-<mode>-ink` (text, lighter in dark).
+- [x] Snap & Sign (`components/tools/SnapAndSignTool.tsx`, plus the info note in
+  `pdf-editor/signature/CropTool.tsx`), route `/signature-image-processing` dark-ready. The two
+  signature preview backgrounds (photo paper, transparency checkerboard) stay light on purpose:
+  they show dark ink. The crop editor panel is already a fixed dark surface in both themes.
+- [x] CSPA Age-Out Checker (`components/tools/CspaAgeCheckerTool.tsx`), route
+  `/cspa-age-checker` dark-ready. Its old scattered `dark:slate-*` pairs were replaced by tool
+  tokens; result statuses use `success` / `warning` / `danger`.
+- [x] USCIS Case Status (`app/(tools)/case-status/page.tsx`), route `/case-status` dark-ready.
+  Its history dialog renders in a portal, so `DialogContent` carries `tool-surface` plus the
+  `uscis` accent variables (`resolveToolTheme("uscis")`) to use the same tool tokens.
+- [ ] Next on `ToolLayout`, smallest first: Interview Prep, 221(g) intake, Smart Form Filler
+  library, Sponsorship. PDF Toolkit last (its editor canvas stays light).
+- [x] Guides (10): Passport, Police Character Certificate (PCC), CNIC, Birth Certificate, FRC,
+  Marriage Registration (`nikah-nama-guide`), Polio, Step-Parent, Adoptive Parent, Child
+  Citizenship. Shared shell converted first (`app/components/guides/*`: `WizardHeader`,
+  `WizardSidebar`, `WizardInfoPanel`, `steps/*`), plus what every guide opens: 221(g)
+  `NarrativeModal` (guide intro), `FeedbackButton`, `StandaloneAccessGate`,
+  `shared/QuickAccessButton`, `shared/GuidePageOverlay`. Each `/guides/<slug>` route is
+  dark-ready; the other guides stay light until converted. Kept as fixed
+  bands (same in both themes): the teal `WizardHeader` band, `WhatsThisModal` (deep-teal modal),
+  white `/10`-`/30` overlays on coloured cards, and the QuickAccess pin tooltip.
+- [x] Explore Journeys (`/visa-category`: `journey-explorer*.tsx`) and the journey detail pages
+  (`/visa-category/ir-1`, `ir-5`, `ir-2`, `cr-2`, `f-4`: `journey-detail*.tsx`). The explorer is
+  listed in `DARK_READY_EXACT` (exact path only) and each detail slug separately, because
+  `/visa-category/<slug>` also serves the journey dashboards (`ir1-journey`, ...), which stay
+  light. Glows use `color-mix(in_srgb,var(--surface-raised)_N%,transparent)` instead of white
+  rgba; photo overlays, shadows and white-on-teal CTAs are unchanged.
+- [x] My Resources (`/resources`) and the standalone catalogs `/tools`, `/guides`, `/services`
+  (exact paths only; the tools, guides and `/resources/[slug]` under them stay light). Shared
+  `components/resources/catalog.tsx` uses tool tokens; a card carries `.catalog-palette`, which
+  adds `--cat-accent-ink` (accent safe for TEXT) and darkens `--cat-accent-tint` in dark, same
+  idea as `.tool-surface`. Also converted: `components/services/*RequestCard`,
+  `CreditInfoTooltip`, `CreditTypeIcon`, `ResourceSectionHeader`, `shared/ConfirmationModal`
+  buttons, the Services requests dialog.
+- [x] About (`/about`). Its palette is scoped CSS variables on `.about-page`
+  (`app/globals.css`, classes `bg-about-paper`, `text-about-ink`, `text-about-teal-ink`, ...):
+  light keeps the original design exactly, dark maps them onto the global tokens. The navy
+  band, teal bands and avatar colours stay the same in both themes.
 - [x] `UpgradeModal`: done in Phase 3 (tier colours kept with `dark:` variants).
 - [x] Interview Prep (all of `/interview-prep`), 221(g) Planner (`/221g-action-planner`; the
   exported Word / print document stays light), PDF Toolkit (`/pdf-processing`; the PDF editor
@@ -212,9 +256,37 @@ How to convert a tool on `ToolLayout`:
   `text-[var(--tool-accent)] dark:text-tool-accent-ink` (or `text-tool-accent-ink` where the light
   colour was accent-dark). Never `text-[var(--tool-accent-dark)]` for new text.
 - Dark ink buttons (`bg-[#16302C] text-white`): `bg-tool-btn text-tool-btn-text hover:bg-tool-btn-hover`.
+- Solid accent-dark buttons (e.g. `bg-[#1B2B44] text-white`): `bg-tool-accent-btn text-white
+  hover:bg-tool-accent-btn/90` (accent-dark in light, the brighter accent in dark so the button
+  still shows on a dark card).
+- Status colours: `text-success` / `bg-success-soft` (also `warning`, `danger`); never
+  `emerald-*` / `amber-*` / `rose-*`.
+- A dialog or popover that portals out of `ToolLayout` loses `--tool-accent`: give its content
+  `tool-surface` and the theme's accent variables (`resolveToolTheme(key)`), or use the global
+  tokens (`text-strong`, `border-line`, `bg-primary`) as Photo Booth's history modal does.
+- Image / document previews that show dark ink (signature, scans) keep a light backdrop.
 
 - One tool per PR, starting with tools on `ToolLayout` (fix `ToolLayout` first).
-- Guides: fix the shared wizard shell first, then each guide's steps.
+- Guides: fix the shared wizard shell first, then each guide's steps. Guides are not on
+  `ToolLayout`, so they use the GLOBAL tokens (cheat sheet below): `bg-surface` (page),
+  `bg-surface-raised` (cards), `bg-surface-sunken` (insets), `text-strong/default/subtle/faint`,
+  `border-line(-strong)`, `text-brand-text`, `bg-brand-soft`, status `*-soft` pairs.
+  - `bg-primary` is bright teal in dark: text / icons on it use `text-primary-foreground`,
+    never `text-white` (check conditionals where the bg and text sit in different strings).
+  - Solid teal that must keep white text (phase circles, gradient Next buttons):
+    `bg-rahvana-primary` / `from-rahvana-primary to-rahvana-primary-light` (same in both themes).
+  - Dark ink buttons / tooltips / toasts (`bg-slate-900 text-white`): `bg-strong
+    text-surface-raised hover:bg-default` (inverted in dark).
+  - Inline-style colour constants: point them at CSS variables (`var(--brand-text)`,
+    `var(--rahvana-primary)`, `var(--rv-rose)`, `color-mix(...)`), as `NarrativeModal` does.
+    Then search for hex-alpha suffixes built on them (`` `${colors.x}50` ``): they are invalid
+    with a `var()` and the element silently disappears; use
+    `color-mix(in srgb, ${colors.x} 31%, transparent)` instead.
+  - Also convert arbitrary `hsl(...)` / `rgb(...)` classes (`text-[hsl(220_20%_10%)]`,
+    `bg-[linear-gradient(...hsl...)]`): `check:colors` does not count them, but they stay light
+    in dark (the guide step headings and option cards used them). Pastel option-card gradients
+    become `bg-*-soft` (`success` / `warning` / `info`, `--rv-purple-bg`, `--rv-rose-bg`).
+  - Faint grid backgrounds use `var(--guide-grid-color)` (has a dark value).
 - Add each route to the list after its PR is merged.
 
 ---

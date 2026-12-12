@@ -111,7 +111,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
       className={isUrdu ? "font-urdu-body" : ""}
     >
       {/* Heading */}
-      <h2 className="text-[1.75rem] font-extrabold text-[hsl(220_20%_10%)] mb-2">{title}</h2>
+      <h2 className="text-[1.75rem] font-extrabold text-strong mb-2">{title}</h2>
 
       {/* Flashcard Timeline */}
       <div className="mb-8">
@@ -171,7 +171,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
               className="cursor-pointer group flex-1"
               onClick={() => setShowDocuments(!showDocuments)}
             >
-              <h3 className="text-[1.15rem] font-bold text-slate-900 group-hover:text-primary transition-colors flex items-center gap-2">
+              <h3 className="text-[1.15rem] font-bold text-strong group-hover:text-primary transition-colors flex items-center gap-2">
                 {t("wizard.common.requiredDocs")} ({checkedDocuments.length}/{documentsChecklist.length}
                 )
                 <ChevronDown
@@ -181,7 +181,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                 />
               </h3>
               {!showDocuments && (
-                <p className="text-[0.85rem] text-slate-500 mt-0.5">
+                <p className="text-[0.85rem] text-subtle mt-0.5">
                   {t("wizard.common.clickToSeeDocs")}
                 </p>
               )}
@@ -209,7 +209,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                         className={`p-4 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
                           isChecked
                             ? "bg-primary/5 border border-primary/30"
-                            : "bg-white border border-slate-200 shadow-sm hover:shadow-md"
+                            : "bg-surface-raised border border-line shadow-sm hover:shadow-md"
                         }`}
                       >
                         <div className="flex items-center gap-3 flex-1">
@@ -218,16 +218,16 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                             className={`w-5.5 h-5.5 rounded-[6px] flex items-center justify-center shrink-0 transition-all ${
                               isChecked
                                 ? "bg-primary border-2 border-primary"
-                                : "bg-white border-2 border-slate-300"
+                                : "bg-surface-raised border-2 border-line-strong"
                             }`}
                           >
-                            {isChecked && <Check className="w-3.5 h-3.5 text-white" />}
+                            {isChecked && <Check className="w-3.5 h-3.5 text-primary-foreground" />}
                           </div>
 
                           <div className={isUrdu ? "font-urdu-body" : ""}>
                             <div className="flex items-center gap-2">
                               <span
-                                className={`text-[0.9rem] font-bold text-slate-800 ${
+                                className={`text-[0.9rem] font-bold text-strong ${
                                   isChecked ? "line-through opacity-70" : ""
                                 }`}
                               >
@@ -235,14 +235,14 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                               </span>
 
                               {doc.required && (
-                                <span className="px-2 py-px rounded-md bg-rose-50 text-rose-600 text-[0.7rem] font-bold uppercase tracking-wider">
+                                <span className="px-2 py-px rounded-md bg-danger-soft text-danger text-[0.7rem] font-bold uppercase tracking-wider">
                                   {t("wizard.common.required")}
                                 </span>
                               )}
                             </div>
 
                             <p
-                              className={`text-[0.8rem] text-slate-500 mt-0.5 ${
+                              className={`text-[0.8rem] text-subtle mt-0.5 ${
                                 isChecked ? "opacity-70" : ""
                               }`}
                             >
@@ -270,7 +270,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50"
+                    className="fixed inset-0 bg-overlay backdrop-blur-sm z-50"
                     onClick={() => setActivePhase(null)}
                   />
 
@@ -279,7 +279,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 20 }}
                     className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-                    w-[90%] max-w-lg bg-white rounded-2xl shadow-2xl p-6 z-50 border border-slate-200 ${isUrdu ? "font-urdu-body" : ""}`}
+                    w-[90%] max-w-lg bg-surface-raised rounded-2xl shadow-2xl p-6 z-50 border border-line ${isUrdu ? "font-urdu-body" : ""}`}
                     dir={isUrdu ? "rtl" : "ltr"}
                   >
                     <div className="flex justify-between items-center mb-4">
@@ -287,22 +287,22 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                         <h4 className="text-lg font-bold text-primary">
                           {t("wizard.common.phase")} {activePhase.id}: {activePhase.title}
                         </h4>
-                        <p className="text-sm text-slate-500 mt-1">{activePhase.duration}</p>
+                        <p className="text-sm text-subtle mt-1">{activePhase.duration}</p>
                       </div>
                       <button
                         onClick={() => setActivePhase(null)}
-                        className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
+                        className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-sunken transition-colors"
                       >
-                        <X className="w-4 h-4 text-slate-500" />
+                        <X className="w-4 h-4 text-subtle" />
                       </button>
                     </div>
 
-                    <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <div className="bg-surface-sunken rounded-xl p-4 border border-line">
                       <ul className="space-y-3">
                         {getBulletPoints(activePhase.description).map((point, index) => (
                           <li key={index} className="flex gap-3">
                             <span className="text-primary font-bold shrink-0">•</span>
-                            <span className="text-slate-700 text-sm leading-relaxed">
+                            <span className="text-default text-sm leading-relaxed">
                               {renderTextWithLinks(point)}
                             </span>
                           </li>
@@ -313,7 +313,7 @@ const RoadmapStep = ({ checkedDocuments, onToggleDocument, data, hideDocuments =
                     <div className="mt-4 flex justify-end gap-2">
                       <button
                         onClick={() => setActivePhase(null)}
-                        className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
+                        className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
                       >
                         {t("wizard.common.close")}
                       </button>
@@ -355,27 +355,27 @@ const TimelinePhases = ({
     <div
       className={`p-6 rounded-2xl border shadow-lg ${
         isOnlineType
-          ? "bg-linear-to-br from-[#e8f6f6] to-[#0d47a1]/20 border-[#0d47a1]/30"
-          : "bg-linear-to-br from-[#e8f6f6] to-[#d1eeef] border-primary/20"
+          ? "bg-linear-to-br from-brand-soft to-info-soft border-info/30"
+          : "bg-linear-to-br from-brand-soft to-primary/10 border-primary/20"
       }`}
       dir={isUrdu ? "rtl" : "ltr"}
     >
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-2">
         <h4
-          className={`text-lg font-bold ${isOnlineType ? "text-[#0d47a1]" : "text-primary"}`}
+          className={`text-lg font-bold ${isOnlineType ? "text-info" : "text-brand-text"}`}
         >
           {type}
         </h4>
         {hasOnlinePhases ? (
           <div
-            className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/60 shadow-inner shrink-0"
+            className="flex items-center gap-1 bg-surface-sunken/80 p-1 rounded-full border border-line/60 shadow-inner shrink-0"
             dir="ltr"
           >
             <span
               className={`px-3 py-1 text-[0.7rem] font-bold rounded-full transition-all duration-300 uppercase tracking-wider ${
                 !isOnlineType
-                  ? "bg-white text-primary shadow-sm ring-1 ring-slate-200/50"
-                  : "text-slate-400 hover:text-slate-600"
+                  ? "bg-surface-raised text-primary shadow-sm ring-1 ring-line/50"
+                  : "text-faint hover:text-subtle"
               }`}
             >
               {t("wizard.common.onsite")}
@@ -383,15 +383,15 @@ const TimelinePhases = ({
             <span
               className={`px-3 py-1 text-[0.7rem] font-bold rounded-full transition-all duration-300 uppercase tracking-wider ${
                 isOnlineType
-                  ? "bg-white text-[#0d47a1] shadow-sm ring-1 ring-slate-200/50"
-                  : "text-slate-400 hover:text-slate-600"
+                  ? "bg-surface-raised text-info shadow-sm ring-1 ring-line/50"
+                  : "text-faint hover:text-subtle"
               }`}
             >
               {t("wizard.common.online")}
             </span>
           </div>
         ) : (
-          // <span className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded-full">
+          // <span className="text-xs text-subtle bg-surface-sunken px-2 py-1 rounded-full">
           //   Click to view details
           // </span>
           <></>
@@ -413,7 +413,7 @@ const TimelinePhases = ({
                   className={`absolute top-[28px] ${isUrdu ? "right-[50%]" : "left-[50%]"} w-full h-1 z-0`}
                 >
                   <div
-                    className={`w-full h-full ${isOnlineType ? "bg-[#0d47a1]/40" : "bg-primary/30"} rounded-full`}
+                    className={`w-full h-full ${isOnlineType ? "bg-info/40" : "bg-primary/30"} rounded-full`}
                   ></div>
                 </div>
               )}
@@ -427,7 +427,7 @@ const TimelinePhases = ({
                 className="relative z-10 flex flex-1 flex-col items-center gap-2 bg-transparent border-none p-1 group w-full"
               >
                 {i === 0 && !hasClickedAnyPhase && (
-                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none z-20">
+                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-strong text-surface-raised text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none z-20">
                     {t("wizard.common.clickHere")}
                   </div>
                 )}
@@ -436,7 +436,7 @@ const TimelinePhases = ({
                     <div
                       className="absolute inset-0 rounded-full bg-current opacity-30 animate-ping z-0 pointer-events-none"
                       style={{
-                        color: isOnlineType ? "#0d47a1" : "#0d7377",
+                        color: isOnlineType ? "var(--info)" : "var(--brand-text)",
                       }}
                     />
                   )}
@@ -446,11 +446,11 @@ const TimelinePhases = ({
                   ${
                     activeId === phase.id
                       ? isOnlineType
-                        ? "bg-[#0d47a1] border-[#063275] ring-4 ring-[#0d47a1]/20"
-                        : "bg-primary border-[#0a5a5d] ring-4 ring-primary/20"
+                        ? "bg-[var(--rv-blue-dark)] border-[var(--rv-blue-dark)] ring-4 ring-[var(--rv-blue-dark)]/20"
+                        : "bg-rahvana-primary border-rahvana-primary-dark ring-4 ring-primary/20"
                       : isOnlineType
-                        ? "bg-linear-to-br from-[#0d47a1] to-[#0d47a1] border-[#063275] group-hover:ring-2 group-hover:ring-[#0d47a1]/30"
-                        : "bg-linear-to-br from-primary to-[#0a5a5d] border-[#0a5a5d] group-hover:ring-2 group-hover:ring-primary/30"
+                        ? "bg-linear-to-br from-[var(--rv-blue-dark)] to-[var(--rv-blue-dark)] border-[var(--rv-blue-dark)] group-hover:ring-2 group-hover:ring-[var(--rv-blue-dark)]/30"
+                        : "bg-linear-to-br from-rahvana-primary to-rahvana-primary-dark border-rahvana-primary-dark group-hover:ring-2 group-hover:ring-primary/30"
                   }`}
                   >
                     {phase.id}
@@ -458,10 +458,10 @@ const TimelinePhases = ({
                 </div>
 
                 <div className="text-center px-1 flex flex-col items-center flex-1 w-full">
-                  <span className="block text-sm font-semibold text-slate-800 group-hover:text-primary transition-colors">
+                  <span className="block text-sm font-semibold text-strong group-hover:text-primary transition-colors">
                     {phase.title}
                   </span>
-                  <span className="block text-xs text-slate-500 mt-auto pt-1 font-medium">
+                  <span className="block text-xs text-subtle mt-auto pt-1 font-medium">
                     {phase.duration}
                   </span>
                 </div>
