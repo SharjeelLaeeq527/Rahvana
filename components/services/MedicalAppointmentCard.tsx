@@ -90,11 +90,7 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         </div>
       </div>
       {appointment.notes && (
-<<<<<<< HEAD
         <div className="mt-2 rounded bg-surface-sunken/50 p-2 text-xs text-subtle">
-=======
-        <div className="mt-2 rounded bg-surface-sunken p-2 text-xs text-subtle">
->>>>>>> 5707336d318f1afd80af19416901e92259e02c39
           <span className="font-semibold">Note:</span> {appointment.notes}
         </div>
       )}
