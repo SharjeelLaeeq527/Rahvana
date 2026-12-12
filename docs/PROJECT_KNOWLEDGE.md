@@ -1051,8 +1051,13 @@ into `user_profiles.profile_details`** so tools share one profile.
   Status. **Guides (Phase 6):** the 10 wizard guides (Passport, PCC, CNIC, Birth, FRC,
   Marriage, Polio, Step-Parent, Adoptive, Child Citizenship) and their shared shell
   (`app/components/guides/*`) use the GLOBAL tokens (they are not on `ToolLayout`); each
-  `/guides/<slug>` is listed separately in `darkReadyRoutes.ts`, so unconverted guides and the
-  `/guides` index stay light. Text on `bg-primary` uses `text-primary-foreground` (bright teal
+  `/guides/<slug>` is listed separately in `darkReadyRoutes.ts`, so unconverted guides stay
+  light. **Exact-only routes:** `DARK_READY_EXACT` lists pages that are
+  dark-ready without their children (`/visa-category` explorer, `/resources`, `/tools`,
+  `/guides`, `/services`); journey detail slugs (`/visa-category/ir-1` ...) and `/about` are
+  prefixes. The resources catalog cards carry `.catalog-palette` (`--cat-accent-ink` for text,
+  darker tint in dark); the About page uses scoped `--about-*` variables (`bg-about-paper`,
+  `text-about-ink`, ...) on `.about-page`. Text on `bg-primary` uses `text-primary-foreground` (bright teal
   in dark); solid teal with white text uses `bg-rahvana-primary`. Fixed in both themes: the
   teal `WizardHeader` band and `WhatsThisModal`. Toggle:
   `app/components/theme/ThemeToggle.tsx` in the `SiteHeader` profile menu + mobile menu.

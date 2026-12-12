@@ -173,8 +173,12 @@ Progress:
   `app/components/wallet/CreditLaunchModal.tsx` (every priced tool opens it), route `/passport`
   dark-ready. Brand buttons there use `bg-rahvana-primary` (same `#0d7377` in both themes, white
   text passes); brand text uses `text-brand-text`.
-- [ ] `UpgradeModal` (Phase 3 list) still has ~87 hardcoded colours; a dark route that opens it
-  shows a light modal until it is converted.
+- [x] `UpgradeModal` (`app/components/entitlements/UpgradeModal.tsx`). Its four tier palettes
+  (free / basic / premium / executive) are CSS variables `--up-<tier>-<role>` in
+  `app/globals.css`: light keeps the original pastels, dark turns headers, active pills and
+  feature boxes into a dark wash of the tier accent with light text. Tier buttons keep their
+  gradients with white text. Interview Prep mode colours use `--up-mode-<mode>` (fills) and
+  `--up-mode-<mode>-ink` (text, lighter in dark).
 - [x] Snap & Sign (`components/tools/SnapAndSignTool.tsx`, plus the info note in
   `pdf-editor/signature/CropTool.tsx`), route `/signature-image-processing` dark-ready. The two
   signature preview backgrounds (photo paper, transparency checkerboard) stay light on purpose:
@@ -193,9 +197,26 @@ Progress:
   `WizardSidebar`, `WizardInfoPanel`, `steps/*`), plus what every guide opens: 221(g)
   `NarrativeModal` (guide intro), `FeedbackButton`, `StandaloneAccessGate`,
   `shared/QuickAccessButton`, `shared/GuidePageOverlay`. Each `/guides/<slug>` route is
-  dark-ready; `/guides` (index) and the other guides stay light until converted. Kept as fixed
+  dark-ready; the other guides stay light until converted. Kept as fixed
   bands (same in both themes): the teal `WizardHeader` band, `WhatsThisModal` (deep-teal modal),
   white `/10`-`/30` overlays on coloured cards, and the QuickAccess pin tooltip.
+- [x] Explore Journeys (`/visa-category`: `journey-explorer*.tsx`) and the journey detail pages
+  (`/visa-category/ir-1`, `ir-5`, `ir-2`, `cr-2`, `f-4`: `journey-detail*.tsx`). The explorer is
+  listed in `DARK_READY_EXACT` (exact path only) and each detail slug separately, because
+  `/visa-category/<slug>` also serves the journey dashboards (`ir1-journey`, ...), which stay
+  light. Glows use `color-mix(in_srgb,var(--surface-raised)_N%,transparent)` instead of white
+  rgba; photo overlays, shadows and white-on-teal CTAs are unchanged.
+- [x] My Resources (`/resources`) and the standalone catalogs `/tools`, `/guides`, `/services`
+  (exact paths only; the tools, guides and `/resources/[slug]` under them stay light). Shared
+  `components/resources/catalog.tsx` uses tool tokens; a card carries `.catalog-palette`, which
+  adds `--cat-accent-ink` (accent safe for TEXT) and darkens `--cat-accent-tint` in dark, same
+  idea as `.tool-surface`. Also converted: `components/services/*RequestCard`,
+  `CreditInfoTooltip`, `CreditTypeIcon`, `ResourceSectionHeader`, `shared/ConfirmationModal`
+  buttons, the Services requests dialog.
+- [x] About (`/about`). Its palette is scoped CSS variables on `.about-page`
+  (`app/globals.css`, classes `bg-about-paper`, `text-about-ink`, `text-about-teal-ink`, ...):
+  light keeps the original design exactly, dark maps them onto the global tokens. The navy
+  band, teal bands and avatar colours stay the same in both themes.
 
 How to convert a tool on `ToolLayout`:
 - Text / surfaces: `text-tool-ink`, `text-tool-muted`, `bg-tool-card`, `border-tool-line`,
