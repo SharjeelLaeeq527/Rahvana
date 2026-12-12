@@ -52,16 +52,16 @@ export const PccFilingModule: React.FC<PccFilingModuleProps> = ({
   // Post-submit lifecycle: pending banner → "mark as received" → document-vault card.
   const lifecycle = record ? (
     isReceived ? (
-      <div className="mt-4 rounded-[10px] border-[1.5px] border-emerald-200 bg-emerald-50/70 p-[20px]">
-        <div className="flex items-center gap-2 text-[13px] font-bold text-emerald-800">
+      <div className="mt-4 rounded-[10px] border-[1.5px] border-emerald-200 bg-emerald-50/70 p-[20px] dark:border-emerald-800/50 dark:bg-emerald-950/30">
+        <div className="flex items-center gap-2 text-[13px] font-bold text-emerald-800 dark:text-emerald-200">
           <Download size={16} className="shrink-0" />
           {d.receivedCard.title}
         </div>
-        <p className="mt-2 text-[12.5px] leading-[1.65] whitespace-pre-line text-emerald-900/80">
+        <p className="mt-2 text-[12.5px] leading-[1.65] whitespace-pre-line text-emerald-900/80 dark:text-emerald-200/80">
           {d.receivedCard.body}
         </p>
         {validUntil && (
-          <p className="mt-2 text-[11.5px] font-medium text-emerald-700">
+          <p className="mt-2 text-[11.5px] font-medium text-emerald-700 dark:text-emerald-300">
             Valid until {validUntil}
             {renewalDate ? ` — you can file your next request from ${renewalDate}.` : "."}
           </p>
@@ -74,12 +74,12 @@ export const PccFilingModule: React.FC<PccFilingModuleProps> = ({
         </Link>
       </div>
     ) : (
-      <div className="mt-4 rounded-[10px] border-[1.5px] border-amber-200 bg-amber-50/70 p-[20px]">
-        <div className="flex items-center gap-2 text-[13px] font-bold text-amber-800">
+      <div className="mt-4 rounded-[10px] border-[1.5px] border-amber-200 bg-amber-50/70 p-[20px] dark:border-amber-800/50 dark:bg-amber-950/30">
+        <div className="flex items-center gap-2 text-[13px] font-bold text-amber-800 dark:text-amber-200">
           <Clock size={16} className="shrink-0" />
           {d.pendingCard.title}
         </div>
-        <p className="mt-2 text-[12.5px] leading-[1.65] whitespace-pre-line text-amber-900/80">
+        <p className="mt-2 text-[12.5px] leading-[1.65] whitespace-pre-line text-amber-900/80 dark:text-amber-200/80">
           {d.pendingCard.body}
         </p>
         <button
