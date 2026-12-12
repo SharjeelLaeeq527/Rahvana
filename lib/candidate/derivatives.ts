@@ -10,6 +10,7 @@ export interface DerivativeInput {
   formsFilledBy?: string;
   status?: JourneyApplicantStatus;
   isMarried?: boolean;
+  hasArrestRecord?: boolean;
   maritalStatus?: string;
   notes?: string;
 }
@@ -19,6 +20,7 @@ export interface DerivativeCaseFlags {
   has_derivative_children: boolean;
   derivative_count: number;
   has_applicant_age_16_plus: boolean;
+  has_applicant_needing_pcc: boolean;
 }
 
 export interface DerivativeValidationResult {
@@ -143,6 +145,7 @@ export function validateAndNormalizeDerivatives(
       fullName: fullName || (relation === "Spouse" ? "Spouse" : "Child"),
       ...(dateOfBirth ? { dateOfBirth } : {}),
       ...(item.isMarried !== undefined ? { isMarried: item.isMarried } : maritalStatus === "married" ? { isMarried: true } : {}),
+      ...(item.hasArrestRecord === true ? { hasArrestRecord: true } : {}),
       ...(formsFilledBy ? { formsFilledBy } : {}),
       status,
       ...(notes ? { statusReason: notes } : {}),
@@ -176,11 +179,14 @@ export function deriveDerivativeCaseFlags(
     const age = computeAgeYears(d.dateOfBirth, now);
     return age !== null && age >= 16;
   });
+  const has_applicant_age_16_plus = principalIs16Plus || anyDerivative16Plus;
   return {
     has_derivative_spouse: nonRemoved.some((d) => d.relation === "Spouse"),
     has_derivative_children: nonRemoved.some((d) => d.relation === "Child"),
     derivative_count: nonRemoved.length,
-    has_applicant_age_16_plus: principalIs16Plus || anyDerivative16Plus,
+    has_applicant_age_16_plus,
+    has_applicant_needing_pcc:
+      has_applicant_age_16_plus || nonRemoved.some((d) => d.hasArrestRecord === true),
   };
 }
 

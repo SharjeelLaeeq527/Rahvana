@@ -15,6 +15,8 @@ export interface F4VisibilityProjection {
   has_derivative_children: boolean;
   derivative_count: number;
   has_applicant_age_16_plus: boolean;
+  /** Someone needs a police certificate: 16 or older, or ever arrested (any age). */
+  has_applicant_needing_pcc: boolean;
 }
 
 /**
@@ -49,11 +51,16 @@ export function computeF4VisibilityFlags(
     return age !== null && age >= 16;
   });
 
+  const has_applicant_needing_pcc =
+    has_applicant_age_16_plus ||
+    applicants.some((a) => !a.removed && a.status === "active" && a.hasArrestRecord === true);
+
   return {
     has_derivative_spouse,
     has_derivative_children,
     derivative_count,
     has_applicant_age_16_plus,
+    has_applicant_needing_pcc,
   };
 }
 
@@ -72,6 +79,7 @@ export async function ensureF4ApplicantProjection(
     ["has_derivative_children", flags.has_derivative_children, "boolean"],
     ["derivative_count", flags.derivative_count, "number"],
     ["has_applicant_age_16_plus", flags.has_applicant_age_16_plus, "boolean"],
+    ["has_applicant_needing_pcc", flags.has_applicant_needing_pcc, "boolean"],
   ];
 
   // upsertCaseDataDB(journeyId, dataKey, caseDataInput, client)

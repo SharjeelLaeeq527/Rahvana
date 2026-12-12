@@ -21,6 +21,7 @@ type Draft = {
   fullName: string;
   dateOfBirth: string;
   isMarried: boolean;
+  hasArrestRecord: boolean;
   status: "active" | "joining_later";
 };
 
@@ -29,6 +30,7 @@ const EMPTY: Draft = {
   fullName: "",
   dateOfBirth: "",
   isMarried: false,
+  hasArrestRecord: false,
   status: "active",
 };
 
@@ -88,6 +90,7 @@ export function FamilyRosterTool({ onRosterSaved, guard }: FamilyRosterToolProps
         fullName: draft.fullName,
         dateOfBirth: draft.dateOfBirth || undefined,
         isMarried: draft.relation === "Child" ? draft.isMarried : undefined,
+        hasArrestRecord: draft.hasArrestRecord || undefined,
         status: draft.status,
         formsFilledBy: "principal",
       },
@@ -142,6 +145,7 @@ export function FamilyRosterTool({ onRosterSaved, guard }: FamilyRosterToolProps
                   fullName: person.fullName,
                   dateOfBirth: person.dateOfBirth || "",
                   isMarried: !!person.isMarried,
+                  hasArrestRecord: !!person.hasArrestRecord,
                   status: person.status === "joining_later" ? "joining_later" : "active",
                 })
               }
@@ -202,6 +206,15 @@ export function FamilyRosterTool({ onRosterSaved, guard }: FamilyRosterToolProps
               {t("journeyApplicants.roster.isMarried")}
             </label>
           )}
+          <label className="flex min-h-11 items-center gap-2 text-[13px] font-semibold text-slate-700">
+            <input
+              type="checkbox"
+              className="h-5 w-5"
+              checked={draft.hasArrestRecord}
+              onChange={(e) => setDraft({ ...draft, hasArrestRecord: e.target.checked })}
+            />
+            {t("journeyApplicants.roster.hasArrestRecord")}
+          </label>
           <label className="grid gap-1 text-[12px] font-bold text-slate-600">
             {t("journeyApplicants.roster.statusLabel")}
             <select

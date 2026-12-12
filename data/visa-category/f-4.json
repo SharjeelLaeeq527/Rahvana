@@ -7512,7 +7512,7 @@
                 "heading": "Confirm and save your appointment details",
                 "sub": "Verify the appointment date, time, physician, and location directly with the approved clinic. Save the confirmed details for this applicant.",
                 "info": "Keep your appointment confirmation and follow any instructions provided by the clinic. You must complete the medical examination before your scheduled immigrant visa interview. The physician will either send the medical results directly to the U.S. Embassy or provide them in a sealed envelope for you to carry to the interview.",
-                "alert": "If the physician gives you a sealed medical-results envelope, DO NOT OPEN IT. Keep it sealed and bring it to your visa interview. Any X-rays provided by the physician should be retained for your travel to the United States. Follow the Embassy's instructions regarding whether X-rays are needed at the interview.",
+                "alert": "If the physician gives you a sealed medical-results envelope, DO NOT OPEN IT. Keep it sealed and bring it to your visa interview. You do not need to bring your X-rays to the interview unless you have tuberculosis (TB). Keep them safe and carry them with you on your first trip to the United States.",
                 "form": true,
                 "nav": {
                   "back": true,
@@ -7546,11 +7546,11 @@
           },
           "citations": [
             {
-              "text": "U.S. Embassy Islamabad — Immigrant Visa Instructions and Medical Examination Requirements",
+              "text": "U.S. Embassy Islamabad - Immigrant Visa Instructions and Medical Examination Requirements",
               "link": "https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/ISL-Islamabad.html"
             },
             {
-              "text": "Department of State — Medical Examination FAQs",
+              "text": "Department of State - Medical Examination FAQs",
               "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-10-prepare-for-the-interview/medical-examination-faqs.html"
             }
           ]
@@ -7646,7 +7646,7 @@
               {
                 "label": "Step 1 of 5",
                 "heading": "Understand the polio vaccination requirement",
-                "instruction": "Pakistan is listed by the CDC as a country affected by wild poliovirus. Under the CDC's September 15, 2026 Polio Addendum, all immigrant visa applicants examined in Pakistan must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travelling to the United States. This requirement applies to the principal applicant and each derivative applicant, regardless of age.",
+                "instruction": "Pakistan is listed by the CDC as a country affected by wild poliovirus. Under the CDC's current Polio Addendum, all immigrant visa applicants examined in Pakistan must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travelling to the United States. This requirement applies to the principal applicant and each derivative applicant, regardless of age.",
                 "vLabel": "U.S. Immigration Requirement",
                 "visual": {
                   "title": "What vaccination is required?",
@@ -7750,15 +7750,15 @@
           },
           "citations": [
             {
-              "text": "CDC — Addendum to Technical Instructions for Vaccinations: Polio (Updated September 15, 2026)",
+              "text": "CDC - Addendum to Technical Instructions for Vaccinations: Polio",
               "link": "https://www.cdc.gov/immigrant-refugee-health/hcp/panel-physicians/polio-addendum.html"
             },
             {
-              "text": "Pakistan Polio Programme — Polio Vaccination and International Travel",
+              "text": "Pakistan Polio Programme - Polio Vaccination and International Travel",
               "link": "https://www.poliofreepakistan.gov.pk/certificate/vaccination-certificate"
             },
             {
-              "text": "NADRA — National Immunization Management System (NIMS)",
+              "text": "NADRA - National Immunization Management System (NIMS)",
               "link": "https://nims.nadra.gov.pk/nims/"
             }
           ]
@@ -7767,21 +7767,22 @@
           "step_key": "step_3_3",
           "step_number": 3,
           "step_name": "Obtain Police Clearance Certificate",
-          "step_short_description": "Police certificate for applicants aged 16 or older",
+          "step_short_description": "Police certificate for applicants aged 16 or older, or any applicant ever arrested",
           "step_description": "Applicants aged 16 or older generally need an original police certificate for their immigrant visa interview. For applicants in Pakistan, this document is called a Character Certificate and is issued by the relevant police authority. Each eligible applicant must obtain their own certificate based on their nationality, current and previous residence history, and applicable police-record requirements.",
           "step_type": "tool",
-          "who": "Each active applicant aged 16 or older (Principal, Spouse, and Child)",
+          "who": "Each active applicant aged 16 or older, and any younger applicant who has ever been arrested (Principal, Spouse, and Child)",
           "where": "Pakistan police authorities / Rahvana Sindh Service",
           "timeline": "3-14 days",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
             "relation": ["Principal", "Spouse", "Child"],
             "minAge": 16,
+            "anyAgeIfArrested": true,
             "status": ["active"]
           },
           "dependencies": [],
           "visible_when": {
-            "has_applicant_age_16_plus": true
+            "has_applicant_needing_pcc": true
           },
           "is_required": true,
           "display_order": 3,
@@ -7823,7 +7824,7 @@
                   "icon": "briefcase",
                   "title": "Use Rahvana's application service",
                   "sub": "Rahvana assists with submitting your police certificate application.",
-                  "note": "Sindh only · You must still collect your certificate."
+                  "note": "Sindh only. You must still collect your certificate."
                 },
                 {
                   "id": "guide",
@@ -7941,7 +7942,7 @@
               {
                 "label": "Step 3 of 4",
                 "heading": "Apply for your Pakistan Character Certificate",
-                "instruction": "For applicants who need a Pakistan police certificate, the official document is called a Character Certificate. It is issued by a Police Facilitation Center or local police office in the applicant's home province or current-residence province as listed on their CNIC.",
+                "instruction": "For applicants who need a Pakistan police certificate, the official document is called a Character Certificate. It is issued for a fee by a Police Facilitation Center or local police office in the applicant's home province or province of residence, as listed on the CNIC. Fees, procedure, and format vary by location.",
                 "vLabel": "How to Apply in Pakistan",
                 "visual": {
                   "title": "Where to apply",
@@ -7984,8 +7985,8 @@
                     "You have checked whether any additional country-specific certificates are required"
                   ]
                 },
-                "note": "The Department of State generally considers police certificates valid for two years. However, Islamabad has additional instructions for certain applicants who still live in the issuing country and submitted their certificate to NVC more than one year ago. Check your interview instructions to determine whether an updated certificate is needed.",
-                "alert": "Bring the original police certificate to your immigrant visa interview. If you already submitted a certificate to NVC, do not routinely upload a new one after submission. Follow the Embassy's instructions and bring any updated certificate directly to your interview.",
+                "note": "The Department of State generally considers police certificates valid for two years. Islamabad is stricter: if you are over 16 and submitted your certificate to NVC more than one year ago, get a more recent one for the interview. Also get a new certificate if you turned 16 after your case became documentarily complete, or if your certificate will expire before the interview.",
+                "alert": "Bring the original police certificate to your immigrant visa interview. For an updated certificate, follow the Islamabad instructions and your appointment letter on whether to upload it to CEAC or bring it to the interview.",
                 "nav": {
                   "back": true,
                   "next": "Complete guide →"
@@ -8036,7 +8037,7 @@
             "Confirm how and when your medical results will be sent to the embassy"
           ],
           "output": "Medical examination results sent directly to the U.S. Embassy or provided to you in a sealed envelope",
-          "notes": "The physician will either send your medical results directly to the U.S. Embassy or give them to you in a sealed envelope. If you receive a sealed envelope, do not open it and bring it to your interview. The physician will also provide any X-rays taken. Keep them safely and carry them with you when travelling to the United States for the first time. The medical report must be less than six months old when you enter the United States, so complete your examination at an appropriate time before your interview and travel.",
+          "notes": "The physician will either send your medical results directly to the U.S. Embassy or give them to you in a sealed envelope. If you receive a sealed envelope, do not open it and bring it to your interview. The physician will also provide any X-rays taken. You do not need to bring your X-rays to the interview unless you have tuberculosis (TB). Carry them with you on your first trip to the United States. The medical report must be less than six months old when you enter the United States, so complete your examination at an appropriate time before your interview and travel.",
           "relevantTools": [
             {
               "label": "Book Medical Appointment",
@@ -8066,7 +8067,7 @@
               "Opening a sealed medical envelope provided by the physician"
             ],
             "tips": [
-              "Arrive 15–20 minutes early to allow time for registration and document checks",
+              "Arrive 15-20 minutes early to allow time for registration and document checks",
               "Bring water and a light snack if permitted by the clinic, as the examination may take several hours",
               "Wear comfortable clothing suitable for a physical examination",
               "Keep your vaccination records and relevant medical documents together before your appointment",
@@ -8084,10 +8085,10 @@
               {
                 "label": "Step 2 of 6",
                 "heading": "Arrive on time and allow extra time",
-                "instruction": "Try to arrive 15–20 minutes before your scheduled appointment. Registration, document checks, and waiting periods may take additional time.",
+                "instruction": "Try to arrive 15-20 minutes before your scheduled appointment. Registration, document checks, and waiting periods may take additional time.",
                 "vlabel": "Arrival Timing",
                 "note": "If your appointment is in the morning, account for traffic in your city, especially in Islamabad, Lahore, and Karachi. Follow any specific arrival instructions provided by your clinic.",
-                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Timing guidance</div><div style=\"font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:4px\">Arrive 15–20 minutes early. Registration and waiting can take time before the examination begins. Allow several hours for the overall visit, depending on the clinic and tests required.</div></div>"
+                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Timing guidance</div><div style=\"font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:4px\">Arrive 15-20 minutes early. Registration and waiting can take time before the examination begins. Allow several hours for the overall visit, depending on the clinic and tests required.</div></div>"
               },
               {
                 "label": "Step 3 of 6",
@@ -8116,7 +8117,7 @@
                 "heading": "After the exam, confirm your results",
                 "instruction": "After your examination, the physician will either send the results directly to the U.S. Embassy or provide them to you in a sealed envelope. Confirm which process applies to you and when the results are expected to be ready.",
                 "vlabel": "Post-Exam",
-                "visual": "<div style=\"background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:14px 16px\"><div style=\"font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px\">Exam complete</div><div style=\"font-size:12px;color:var(--ink-soft);line-height:1.5\">If you receive a sealed envelope, do not open it. Bring it to your visa interview. Keep any X-rays provided by the physician safely and carry them when travelling to the United States for the first time.</div></div>"
+                "visual": "<div style=\"background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:14px 16px\"><div style=\"font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px\">Exam complete</div><div style=\"font-size:12px;color:var(--ink-soft);line-height:1.5\">If you receive a sealed envelope, do not open it. Bring it to your visa interview. You do not need to bring your X-rays to the interview unless you have tuberculosis (TB). Carry them with you on your first trip to the United States.</div></div>"
               }
             ]
           }
@@ -8129,7 +8130,7 @@
           "step_short_description": "Register for visa packet delivery",
           "step_description": "Register online before your immigrant visa interview and select a document pick-up location. This allows the U.S. Embassy to return your passport and documents after the interview. Complete the registration for every applicant included in your case, follow the guide, and save your confirmation details.",
           "who": "Each active visa applicant (Principal, Spouse, and Child)",
-          "where": "Online — U.S. Visa Scheduling Portal",
+          "where": "Online - U.S. Visa Scheduling Portal",
           "timeline": "Complete before your immigrant visa interview",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
@@ -8142,7 +8143,7 @@
           "display_order": 5,
           "actions": [
             "Register at usvisascheduling.com",
-            "Select your preferred passport delivery option: Avari Tower pickup or home delivery",
+            "Select a document pick-up location from the options shown in the portal",
             "Save your login credentials securely",
             "Save confirmation page to Document Vault"
           ],
@@ -8211,6 +8212,7 @@
           "applicant_scope": "case",
           "dependencies": [],
           "visible_when": {},
+          "is_required": true,
           "display_order": 6,
           "actions": [
             "Collect all required original or certified documents for the case",
@@ -8284,6 +8286,10 @@
                         {
                           "t": "Additional evidence",
                           "c": "<p>If the sibling relationship involves adoption, a step-relationship, delayed birth registration, or other unusual circumstances, bring the relationship evidence submitted with the approved I-130 and any additional records relevant to that situation.</p>"
+                        },
+                        {
+                          "t": "Step-siblings and stepchildren",
+                          "c": "<p>If you and the petitioner are step-siblings, bring the marriage certificate of the parent and step-parent that created the step-relationship, plus divorce or death records for any earlier marriages. If a derivative child is the principal applicant's stepchild, bring the marriage certificate of the principal applicant and the child's parent, plus divorce or death records for earlier marriages. Include English translations and photocopies.</p>"
                         }
                       ]
                     },
@@ -8355,11 +8361,11 @@
                         },
                         {
                           "t": "Other countries",
-                          "c": "<p>Bring original police certificates from other countries where the applicant has lived, following the Department of State's country-specific residence and age requirements. A certificate may also be required from a country or city where the applicant was arrested.</p>"
+                          "c": "<p>Bring original police certificates from other countries where the applicant has lived, following the Department of State's country-specific residence and age requirements. A certificate may also be required from a country or city where the applicant was arrested, at any age. This includes an applicant under 16 who has ever been arrested.</p>"
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad has additional refresh requirements in certain circumstances, including when the applicant still lives in the issuing country and the certificate was submitted more than one year ago.</p>"
+                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad asks applicants over 16 for a more recent certificate if the one submitted to NVC is more than one year old. Also get a new one if the applicant turned 16 after the case became documentarily complete, or if the certificate expires before the interview.</p>"
                         }
                       ]
                     },
@@ -8664,7 +8670,7 @@
                 }
               ]
             },
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. The parent beneficiary must follow the current U.S. Embassy Islamabad pre-interview checklist, CEAC instructions, Department of State reciprocity schedule, and any case-specific instructions in the appointment letter."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. The principal applicant must follow the current U.S. Embassy Islamabad pre-interview checklist, CEAC instructions, Department of State reciprocity schedule, and any case-specific instructions in the appointment letter."
           }
         },
         {
@@ -8795,8 +8801,8 @@
           "is_required": true,
           "display_order": 9,
           "actions": [
-            "Arrive 30+ minutes early",
-            "Pass security screening (NO electronics)",
+            "Arrive at the shuttle service building 30 minutes before your appointment",
+            "Pass security screening (no electronics, no backpacks, briefcases, cloth bags or zip folders)",
             "Submit documents at window",
             "Fingerprints taken",
             "Wait for consular officer call",
@@ -8843,17 +8849,17 @@
               {
                 "label": "Step 2 of 8",
                 "heading": "Arrive early, Embassy entry is strict",
-                "instruction": "Try to arrive at least 20–30 minutes before your scheduled appointment. Allow extra time for travel, shuttle arrangements, and security screening.",
+                "instruction": "Arrive at the Diplomatic Shuttle Service building (Avenue 3, Quaid-i-Azam University Road, G-5) 30 minutes before your appointment. The shuttle takes you to the Embassy. Allow extra time for traffic.",
                 "vlabel": "Arrival Timing",
-                "note": "The Embassy is in the Diplomatic Enclave. Follow the current shuttle and entry instructions provided by the Embassy.",
+                "note": "The Embassy is in the Diplomatic Enclave and can only be reached by the diplomatic shuttle. Follow the current shuttle and entry instructions provided by the Embassy.",
                 "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Arrival guidance</div><div style=\"font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:4px\">Plan your journey to the Embassy in advance. Allow extra time for traffic, shuttle arrangements, and security screening.</div><div class=\"hl-box\" style=\"margin-top:12px\">Earlier is safer than arriving exactly on time</div></div>"
               },
               {
                 "label": "Step 3 of 8",
                 "heading": "Security screening and document intake",
-                "instruction": "Your appointment letter and passport may be checked at entry. You will pass through security screening, and your bags will be searched. Mobile phones, cameras, and other electronic equipment are not permitted inside.",
+                "instruction": "Your appointment letter and passport may be checked at entry, and you will pass through security screening. Mobile phones, cameras, and other electronic equipment are not permitted inside. Backpacks, briefcases, cloth bags, and zip folders are also not allowed. Carry your application papers in a plastic bag.",
                 "vlabel": "Security & Entry",
-                "note": "Avoid carrying unnecessary belongings. Check the latest Embassy security instructions before leaving.",
+                "note": "The Embassy has no storage for prohibited items. Leave them at home or arrange storage before you reach the Embassy. Security staff may add items to the list, so check the latest instructions before leaving.",
                 "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Entry sequence</div><div class=\"mock-row\">Appointment letter and passport check</div><div class=\"mock-row\">Security screening</div><div class=\"mock-row\">Document submission or intake</div><div class=\"mock-row\">Wait in the designated area</div></div>"
               },
               {
@@ -8922,7 +8928,7 @@
                 "title": "Common pitfalls",
                 "items": [
                   "Arriving without the printed appointment letter",
-                  "Bringing electronic devices that are prohibited beyond security",
+                  "Bringing electronic devices, backpacks, briefcases, cloth bags or zip folders (the Embassy has no storage for them)",
                   "Disorganized packet, makes document retrieval slow and stressful",
                   "Answers inconsistent with DS-260 information",
                   "Giving incomplete, inconsistent, or speculative answers instead of answering directly and truthfully",
@@ -8935,8 +8941,8 @@
               }
             ],
             "tips": [
-              "Arrive 20-30 minutes before your appointment time",
-              "Keep your document packet organized with labeled tabs",
+              "Arrive at the shuttle service building 30 minutes before your appointment",
+              "Carry your documents in a plastic bag, organized with labeled tabs",
               "Answer only what is asked, concisely and truthfully",
               "Stay calm, nervousness is normal and expected",
               "Have originals on top and copies in a separate section",
@@ -8964,7 +8970,7 @@
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice. Interview questions and outcomes vary by case. Always follow the latest instructions from the U.S. Embassy and the consular officer."
           },
-          "pakistanSpecific": "U.S. Embassy Islamabad is located at Diplomatic Enclave, Ramna 5, Islamabad. Applicants must use the designated shuttle service from 3rd Avenue, Quaid-e-Azam University Road. Mobile phones, cameras, and other electronic equipment are not permitted inside the Embassy. Check current entry and shuttle instructions before travelling."
+          "pakistanSpecific": "U.S. Embassy Islamabad is located at Diplomatic Enclave, Ramna 5, Islamabad. Applicants must use the Diplomatic Shuttle Service from Avenue 3, Quaid-i-Azam University Road (G-5) and should arrive there 30 minutes before the appointment. Mobile phones, cameras, other electronic equipment, backpacks, briefcases, cloth bags, and zip folders are not permitted, and the Embassy has no storage for them. Carry application papers in a plastic bag. Check current entry and shuttle instructions before travelling."
         },
         {
           "step_key": "step_3_10",
@@ -9022,6 +9028,12 @@
                 "icon": "clipboard"
               },
               {
+                "id": "refused",
+                "label": "Refused",
+                "description": "The officer refused the visa under another legal ground (not 221(g)). Read the written refusal letter carefully and consider speaking to a qualified immigration attorney about your options.",
+                "icon": "x-circle"
+              },
+              {
                 "id": "not_sure",
                 "label": "Not Sure",
                 "description": "Unsure what happened? We will ask a few quick questions to help you identify your situation and route you correctly.",
@@ -9050,7 +9062,7 @@
                 {
                   "id": "not_sure_subtype",
                   "label": "I'm not sure",
-                  "sub": "We will ask a few clarifying questions to help identify your situation"
+                  "sub": "We will open the administrative processing tracker for you. If your letter asks for documents, come back and change your answer"
                 }
               ]
             },
@@ -9164,7 +9176,9 @@
             "Review your registered delivery or pickup details",
             "Track your passport shipment when tracking information is available",
             "Receive your passport with the immigrant visa",
-            "Verify your visa details are correct"
+            "Verify your visa details are correct",
+            "Pay the USCIS Immigrant Fee",
+            "Plan travel so the principal applicant enters before or with the family"
           ],
           "tool_data": {
             "type": "visa_issuance",
@@ -9192,7 +9206,10 @@
               "Track the shipment, delivery typically takes a few business days",
               "When received, verify your name, date of birth, and visa category",
               "Check the visa expiration date and enter the United States before it expires",
-              "Review any annotations or special instructions printed on your visa"
+              "Review any annotations or special instructions printed on your visa",
+              "If you are given a sealed immigrant packet, do not open it. Carry it in your hand luggage and give it to the U.S. immigration officer at the port of entry",
+              "Pay the USCIS Immigrant Fee online, ideally after you receive your visa and before you travel. You will not receive your Green Card until it is paid",
+              "The principal applicant must enter the United States before or at the same time as the spouse and children"
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice; always verify with official sources."
           }
@@ -9286,7 +9303,7 @@
             "explainer": {
               "eyebrow": "221(g), Document Submission Required",
               "title": "The embassy needs specific documents from you",
-              "body": "A 221(g) notice is not a final refusal. The officer requires additional documents or information before a decision can be made. Gather exactly what was requested, submit via the method stated in the notice, and log your submission below. Once submitted, your case moves into consular review."
+              "body": "A 221(g) notice is not a final refusal. The officer requires additional documents or information before a decision can be made. Gather exactly what was requested, submit via the method stated in the notice as soon as possible, and log your submission below. Once submitted, your case moves into consular review."
             },
             "recorder": {
               "title": "Log Your Document Submission",
@@ -9335,10 +9352,9 @@
                 "items": [
                   "Submit exactly what was requested, nothing more, nothing less",
                   "If the notice specifies a method (drop box, mail, email), use that method",
-                  "If the notice specifies a deadline, meet it, do not delay",
+                  "Submit the requested documents as soon as possible. Documents sent within one year of the refusal are reconsidered without a new application fee. If nothing is sent within one year, your immigrant visa registration can be terminated",
                   "Keep a complete copy of everything you submit",
-                  "Check CEAC periodically and monitor the registered email address for status changes or follow-up instructions",
-                  "Monitor the email registered with the consulate for any follow-up"
+                  "Check CEAC periodically and monitor the registered email address for status changes or follow-up instructions"
                 ]
               },
               {
@@ -9346,15 +9362,29 @@
                 "type": "teal",
                 "icon": "check",
                 "items": [
-                  "After submission, the case typically moves to Administrative Processing while the consulate reviews what you sent",
-                  "CEAC may show 'Administrative Processing' during this period",
+                  "After submission, the consular section reviews what you sent. Some cases also need further administrative processing",
+                  "CEAC may show 'Refused' while your case is being reviewed. This is normal for a 221(g) case and is not a final decision",
                   "Processing time varies according to the individual circumstances of the case, and no fixed completion date can be guaranteed.",
                   "If the refusal is overcome and the visa is issued, the passport will be returned through the registered passport delivery or pickup process."
                 ]
               }
             ],
             "disclaimer": "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."
-          }
+          },
+          "citations": [
+            {
+              "text": "22 CFR 42.81(e) - Reconsideration of a refusal within one year, no new fee",
+              "link": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.81"
+            },
+            {
+              "text": "22 CFR 42.83 - Termination of registration one year after a 221(g) refusal",
+              "link": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.83"
+            },
+            {
+              "text": "Department of State - After the Interview",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-10-prepare-for-the-interview/step-12-after-the-interview.html"
+            }
+          ]
         },
         {
           "step_key": "step_3_13",
@@ -9375,7 +9405,7 @@
           "dependencies": ["step_3_11b"],
           "visible_when": {
             "interviewOutcome": "221g",
-            "outcome221gSubtype": ["docs_requested", "further_review", "both"]
+            "outcome221gSubtype": ["docs_requested", "further_review", "both", "not_sure_subtype"]
           },
           "actions": [
             "Monitor CEAC status weekly",
@@ -9409,9 +9439,9 @@
                   "body": "Your interview is complete and the embassy is conducting additional administrative processing. No additional documents have been requested at this time. Continue monitoring your case status and your registered email until a final decision is made."
                 },
                 "docs_requested": {
-                  "eyebrow": "Documents Submitted",
-                  "title": "Your documents have been submitted and are under review",
-                  "body": "The embassy has received your requested documents and is now reviewing them alongside any required administrative processing. Continue monitoring your case status and your registered email while awaiting the next update."
+                  "eyebrow": "Documents Requested",
+                  "title": "Your case is waiting on the requested documents",
+                  "body": "If you have not sent the requested documents yet, finish the previous step first. Once you submit them, the embassy reviews them alongside any required administrative processing. Continue monitoring your case status and your registered email while awaiting the next update."
                 },
                 "both": {
                   "eyebrow": "Administrative Processing",
@@ -9456,7 +9486,7 @@
                   "Monitor the email address registered with the embassy for additional requests or updates.",
                   "Respond promptly if the embassy requests further documents or information.",
                   "Ensure your passport remains valid throughout the review process.",
-                  "For Administrative Processing inquiries, follow the Embassy’s current instructions for your case. The Department of State generally recommends allowing up to 180 days from the interview or submission of supplemental documents, whichever is later, for Administrative Processing. This is a general guideline, not a requirement to wait 180 days before making an inquiry. If you have concerns about your case or believe an inquiry is appropriate, check the Embassy’s latest guidance and contact them through the appropriate channel."
+                  "Before asking the Embassy about your case, wait at least 180 days from the interview or from the date you submitted the requested documents, whichever is later. After that, contact the Embassy through the channel given in its current instructions."
                 ]
               },
               {
@@ -9464,10 +9494,10 @@
                 "type": "teal",
                 "icon": "check",
                 "items": [
-                  "Issued — Your visa has been approved and printed.",
-                  "Administrative Processing — Your case may remain refused under 221(g) while additional processing is underway.",
-                  "Additional Documents Requested — The embassy requires more information.",
-                  "Refused — Review your 221(g) notice or other written instructions carefully. CEAC may continue to show 'Refused' while a case is undergoing Administrative Processing."
+                  "Issued: Your visa has been approved and printed.",
+                  "Administrative Processing: Your case may remain refused under 221(g) while additional processing is underway.",
+                  "Additional Documents Requested: The embassy requires more information.",
+                  "Refused: Review your 221(g) notice or other written instructions carefully. CEAC may continue to show 'Refused' while a case is undergoing Administrative Processing."
                 ]
               }
             ],
@@ -9476,7 +9506,17 @@
               "body": "Administrative Processing has no guaranteed completion time. Cases may resolve within days, weeks, or several months depending on the individual circumstances."
             },
             "disclaimer": "Rahvana provides structured guidance only and does not provide legal advice. Always follow instructions provided by the U.S. Embassy or Consulate handling your case."
-          }
+          },
+          "citations": [
+            {
+              "text": "Department of State - About Visas: The Basics (wait 180 days before asking about administrative processing)",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/frequently-asked-questions/about-basics.html"
+            },
+            {
+              "text": "Department of State - Administrative Processing Information",
+              "link": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/administrative-processing-information.html"
+            }
+          ]
         }
       ]
     }

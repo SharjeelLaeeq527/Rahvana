@@ -61,6 +61,7 @@ function toDerivativeInputs(items: ReadonlyArray<JourneyApplicant>): DerivativeI
       formsFilledBy: d.formsFilledBy,
       status: d.status,
       isMarried: d.isMarried,
+      hasArrestRecord: d.hasArrestRecord,
       notes: d.statusReason,
     }));
 }

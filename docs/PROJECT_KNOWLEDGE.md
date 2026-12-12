@@ -536,7 +536,10 @@ the parent only when every counted person is done), `updateApplicantData` (`PATC
 totals stay parent-only. UI: `ApplicantSubtaskList` (ChapterView + StepView),
 `RoadmapLayoutEngine.selectedApplicantId`, `useApplicantScopedWizard` (tools in a
 per-applicant step read/write the selected person), `FamilyRosterTool` (roster editor via
-`POST /api/candidate/derivatives`). Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
+`POST /api/candidate/derivatives`). A derivative can carry `hasArrestRecord`; an
+`applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
+the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 
 API touchpoints: `POST /api/journeys/initialize` (single combined fetch/create),

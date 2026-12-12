@@ -220,6 +220,7 @@ export async function POST(request: Request) {
           fullName: body.derivative.fullName.trim(),
           dateOfBirth: body.derivative.dateOfBirth || undefined,
           isMarried: body.derivative.isMarried,
+          ...(body.derivative.hasArrestRecord === true ? { hasArrestRecord: true } : {}),
           formsFilledBy: body.derivative.formsFilledBy || "principal",
           status: body.derivative.status,
           statusReason: body.derivative.statusReason,
