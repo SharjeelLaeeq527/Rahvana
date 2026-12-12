@@ -64,7 +64,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const isChapter3 = chapterIdx === 2;
 
   const chSolidBg = isChapter3
-    ? "bg-[var(--rv-ch3-accent)] dark:bg-blue-800"
+    ? "bg-[var(--rv-ch3-accent)] dark:bg-blue-950"
     : isChapter2
       ? "bg-[var(--rv-ch2)] dark:bg-purple-800"
       : "bg-[var(--rv-ch1)]";

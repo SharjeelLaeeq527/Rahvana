@@ -35,7 +35,9 @@ const JOURNEY_SLUG_TO_DATA_KEY: Record<string, string> = {
 
 function resolveJourneyData(visaJourney: string): any | null {
   if (!visaJourney) return null;
-  const norm = String(visaJourney).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const norm = String(visaJourney)
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
   if (norm.startsWith("ir5")) return ir5Data;
   if (norm.startsWith("f4")) return f4Data;
   // CR-2 shares the IR-2 journey (decision D1).
@@ -257,31 +259,31 @@ export default function IR1JourneyPage() {
 
   if (!isLoaded || !dataLoaded || !rosterReady) {
     return (
-      <div className="min-h-screen w-full bg-[#f4f7fb] animate-in fade-in duration-300 pt-[70px]">
+      <div className="animate-in fade-in min-h-screen w-full bg-[#f4f7fb] pt-[70px] duration-300">
         {/* Skeleton nav bar */}
-        <div className="sticky top-[70px] h-[52px] bg-white border-b border-[#d0e4f7] flex items-center px-5 gap-3 shrink-0 z-40 pt-2">
-          <div className="h-4 w-20 bg-slate-200 rounded animate-pulse" />
+        <div className="sticky top-[70px] z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-white px-5 pt-2">
+          <div className="h-4 w-20 animate-pulse rounded bg-slate-200" />
         </div>
 
         {/* Skeleton dashboard content */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
+        <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-5 sm:py-8">
           {/* Hero skeleton */}
-          <div className="rounded-2xl bg-white border border-[#d0e4f7] p-5 sm:p-8 space-y-4 overflow-hidden">
-            <div className="h-4 w-32 max-w-full bg-slate-200 rounded animate-pulse" />
-            <div className="h-8 w-full max-w-[288px] bg-slate-200 rounded animate-pulse" />
-            <div className="h-4 w-full max-w-md bg-slate-100 rounded animate-pulse" />
+          <div className="space-y-4 overflow-hidden rounded-2xl border border-[#d0e4f7] bg-white p-5 sm:p-8">
+            <div className="h-4 w-32 max-w-full animate-pulse rounded bg-slate-200" />
+            <div className="h-8 w-full max-w-[288px] animate-pulse rounded bg-slate-200" />
+            <div className="h-4 w-full max-w-md animate-pulse rounded bg-slate-100" />
           </div>
 
           {/* Chapter cards skeleton */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-white border border-[#d0e4f7] p-6 space-y-4 animate-pulse"
+                className="animate-pulse space-y-4 rounded-2xl border border-[#d0e4f7] bg-white p-6"
               >
-                <div className="h-3 w-20 bg-slate-200 rounded" />
-                <div className="h-5 w-40 bg-slate-200 rounded" />
-                <div className="h-2 w-full bg-slate-100 rounded-full" />
+                <div className="h-3 w-20 rounded bg-slate-200" />
+                <div className="h-5 w-40 rounded bg-slate-200" />
+                <div className="h-2 w-full rounded-full bg-slate-100" />
               </div>
             ))}
           </div>
@@ -291,12 +293,12 @@ export default function IR1JourneyPage() {
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="rounded-xl bg-white border border-[#d0e4f7] p-5 flex items-center gap-4 animate-pulse"
+                className="flex animate-pulse items-center gap-4 rounded-xl border border-[#d0e4f7] bg-white p-5"
               >
-                <div className="h-8 w-8 rounded-full bg-slate-200 shrink-0" />
+                <div className="h-8 w-8 shrink-0 rounded-full bg-slate-200" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 w-48 bg-slate-200 rounded" />
-                  <div className="h-3 w-32 bg-slate-100 rounded" />
+                  <div className="h-4 w-48 rounded bg-slate-200" />
+                  <div className="h-3 w-32 rounded bg-slate-100" />
                 </div>
               </div>
             ))}
@@ -308,18 +310,18 @@ export default function IR1JourneyPage() {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 p-8">
-        <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-2">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8">
+        <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500">
           <AlertCircle size={32} />
         </div>
         <h2 className="text-2xl font-bold text-slate-800">Connection Error</h2>
-        <p className="text-slate-500 text-center max-w-md">
+        <p className="max-w-md text-center text-slate-500">
           {error.message ||
             "Failed to synchronize your journey. This usually happens when the configuration file for your visa type is missing or inaccessible."}
         </p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-4 px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+          className="bg-primary hover:bg-primary/90 mt-4 rounded-lg px-6 py-2 font-semibold text-white transition-colors"
         >
           Retry Connection
         </button>
@@ -329,8 +331,8 @@ export default function IR1JourneyPage() {
 
   if (!roadmapData) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center text-slate-500 text-lg">
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="text-center text-lg text-slate-500">
           Journey data not found for {visaJourney}
         </div>
       </div>
@@ -366,13 +368,13 @@ export default function IR1JourneyPage() {
   // Fallback for old-schema journeys (Old UI)
   return (
     <section id={visaJourneyParam} className="block">
-      <div className="w-full site-main-px site-main-py">
-        <div className="w-full mb-8 md:mb-12">
+      <div className="site-main-px site-main-py w-full">
+        <div className="mb-8 w-full md:mb-12">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-2">
+          <div className="mb-2 flex flex-col justify-between gap-4 md:flex-row md:items-start">
             <div className="flex-1">
-              <div className="flex items-center gap-2 mb-3 md:mb-4">
-                <h1 className="text-3xl md:text-5xl font-bold">
+              <div className="mb-3 flex items-center gap-2 md:mb-4">
+                <h1 className="text-3xl font-bold md:text-5xl">
                   {language === "ur" && (roadmapData as any).titleUr
                     ? (roadmapData as any).titleUr
                     : (roadmapData as any).journey_name ||
@@ -381,7 +383,7 @@ export default function IR1JourneyPage() {
                 </h1>
                 <VisaCategoryTooltip roadmapData={roadmapData} language={language} />
               </div>
-              <p className="text-slate-500 mb-6 md:mb-8 text-base md:text-lg max-w-2xl">
+              <p className="mb-6 max-w-2xl text-base text-slate-500 md:mb-8 md:text-lg">
                 {language === "ur" && (roadmapData as any).descriptionUr
                   ? (roadmapData as any).descriptionUr
                   : (roadmapData as any).journey_description ||
@@ -390,7 +392,7 @@ export default function IR1JourneyPage() {
               </p>
             </div>
             {isSignedIn && (
-              <div className="flex items-center gap-2 text-sm text-slate-500 mt-2 shrink-0">
+              <div className="mt-2 flex shrink-0 items-center gap-2 text-sm text-slate-500">
                 {isSyncing ? (
                   <>
                     <Loader size="sm" />
@@ -398,8 +400,8 @@ export default function IR1JourneyPage() {
                   </>
                 ) : (
                   <>
-                    <Save className="w-4 h-4 text-emerald-500" />
-                    <span className="text-emerald-600 font-medium">
+                    <Save className="h-4 w-4 text-emerald-500" />
+                    <span className="font-medium text-emerald-600">
                       {t("visaJourney.autoSaved")}
                     </span>
                   </>
@@ -411,18 +413,18 @@ export default function IR1JourneyPage() {
           {state.scenarioType && (
             <TooltipProvider>
               <Tooltip>
-                <div className="mb-6 rounded-xl border border-primary/20 bg-primary/5 overflow-hidden">
+                <div className="border-primary/20 bg-primary/5 mb-6 overflow-hidden rounded-xl border">
                   <TooltipTrigger asChild>
                     <button
                       type="button"
                       onClick={() => setRelationshipNotesOpen((prev) => !prev)}
-                      className="w-full flex items-center cursor-pointer justify-between p-4 hover:bg-primary/10 transition"
+                      className="hover:bg-primary/10 flex w-full cursor-pointer items-center justify-between p-4 transition"
                     >
                       <div className="flex gap-1">
-                        <p className="font-semibold uppercase tracking-wide text-slate-500">
+                        <p className="font-semibold tracking-wide text-slate-500 uppercase">
                           {roadmapData.scenarios ? "Visa Type:" : "Relationship Type:"}
                         </p>
-                        <p className="font-semibold text-primary">
+                        <p className="text-primary font-semibold">
                           {roadmapData.scenarios ? (
                             roadmapData.scenarios.find((s: any) => s.id === state.scenarioType)
                               ?.title
@@ -442,12 +444,12 @@ export default function IR1JourneyPage() {
                             e.stopPropagation();
                             setShowScenarioModal(true);
                           }}
-                          className="text-sm font-medium text-primary hover:underline cursor-pointer"
+                          className="text-primary cursor-pointer text-sm font-medium hover:underline"
                         >
                           Change
                         </span>
                         <motion.div animate={{ rotate: relationshipNotesOpen ? 180 : 0 }}>
-                          <ChevronDown className="w-4 h-4 text-primary" />
+                          <ChevronDown className="text-primary h-4 w-4" />
                         </motion.div>
                       </div>
                     </button>
@@ -458,7 +460,7 @@ export default function IR1JourneyPage() {
                   {relationshipNotesOpen &&
                     (roadmapData as any).scenarioNotes &&
                     (roadmapData as any).scenarioNotes[state.scenarioType] && (
-                      <div className="px-4 pb-4 text-sm text-muted-foreground border-t border-primary/10">
+                      <div className="text-muted-foreground border-primary/10 border-t px-4 pb-4 text-sm">
                         {(roadmapData as any).scenarioNotes[state.scenarioType]}
                       </div>
                     )}
@@ -469,9 +471,9 @@ export default function IR1JourneyPage() {
 
           {/* Stage Overview */}
           <div className="mb-12">
-            <div className="flex items-center gap-3 mb-6 md:mb-8">
-              <div className="w-1 h-6 md:h-8 bg-primary rounded-full" />
-              <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+            <div className="mb-6 flex items-center gap-3 md:mb-8">
+              <div className="bg-primary h-6 w-1 rounded-full md:h-8" />
+              <h2 className="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
                 {(() => {
                   const chapters = roadmapData.chapters || (roadmapData as any).stages || [];
                   const visibleStagesCount = chapters.filter(
@@ -484,7 +486,7 @@ export default function IR1JourneyPage() {
                 })()}
               </h2>
             </div>
-            <div className="flex overflow-x-auto w-full justify-start gap-4 pb-6 pt-2 snap-x snap-mandatory px-4">
+            <div className="flex w-full snap-x snap-mandatory justify-start gap-4 overflow-x-auto px-4 pt-2 pb-6">
               {(roadmapData.chapters || (roadmapData as any).stages || [])
                 .filter(
                   (stage: any) =>
@@ -499,19 +501,19 @@ export default function IR1JourneyPage() {
                   const stageId = stage.chapter_key || stage.id;
                   const stageName = stage.chapter_name || stage.name;
                   return (
-                    <div key={stageId} className="relative shrink-0 w-52 snap-center">
-                      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm h-full flex flex-col">
-                        <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
-                          <Icon className="w-5 h-5 text-primary" />
+                    <div key={stageId} className="relative w-52 shrink-0 snap-center">
+                      <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50">
+                          <Icon className="text-primary h-5 w-5" />
                         </div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                        <span className="mb-1 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
                           {t("visaJourney.stageShort", { stage: sIdx + 1 })}
                         </span>
-                        <h4 className="font-bold text-slate-800 text-[15px] mb-2">{stageName}</h4>
+                        <h4 className="mb-2 text-[15px] font-bold text-slate-800">{stageName}</h4>
                       </div>
                       {!isLast && (
-                        <div className="hidden lg:flex absolute top-1/2 left-[calc(100%+8px)] -translate-y-1/2">
-                          <ArrowRight className="w-6 h-6 text-slate-300" />
+                        <div className="absolute top-1/2 left-[calc(100%+8px)] hidden -translate-y-1/2 lg:flex">
+                          <ArrowRight className="h-6 w-6 text-slate-300" />
                         </div>
                       )}
                     </div>
@@ -588,14 +590,14 @@ function Wizard({
     <div className="flex flex-col gap-6">
       <button
         onClick={() => setIsVaultOpen(true)}
-        className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl font-bold"
+        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-bold"
       >
-        <Folder className="w-5 h-5 text-amber-500" />
+        <Folder className="h-5 w-5 text-amber-500" />
         {t("ir1Journey.documentVault")}
       </button>
 
-      <div className="flex flex-col md:flex-row gap-6 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-        <aside className="w-full md:w-[320px] bg-slate-50 border-r border-slate-200">
+      <div className="flex flex-col gap-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:flex-row">
+        <aside className="w-full border-r border-slate-200 bg-slate-50 md:w-[320px]">
           <ProgressTree
             roadmapData={roadmapData}
             state={state}
