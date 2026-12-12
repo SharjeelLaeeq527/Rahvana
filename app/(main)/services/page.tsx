@@ -38,6 +38,7 @@ import {
   CatalogShell,
   CatalogToolbar,
   SERVICE_CATEGORY_PALETTES,
+  catalogPaletteVars,
 } from "@/components/resources/catalog";
 
 // --- Types ---
@@ -196,14 +197,14 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
         const displayStatus = statusMap[rawStatus] || rawStatus;
 
         const badgeColors: Record<string, string> = {
-          pending_approval: "bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400",
-          alternatives_proposed: "bg-blue-100 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400",
-          needs_more_info: "bg-rose-100 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400",
-          confirmed: "bg-green-100 text-green-700 dark:bg-green-950/30 dark:text-green-400",
-          completed: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400",
-          canceled: "bg-red-100 text-red-700 dark:bg-red-950/30 dark:text-red-400",
+          pending_approval: "bg-warning-soft text-warning",
+          alternatives_proposed: "bg-info-soft text-info",
+          needs_more_info: "bg-danger-soft text-danger",
+          confirmed: "bg-success-soft text-success",
+          completed: "bg-surface-sunken text-default",
+          canceled: "bg-danger-soft text-danger",
         };
-        const statusClass = badgeColors[rawStatus] || "bg-gray-100 text-gray-700";
+        const statusClass = badgeColors[rawStatus] || "bg-surface-sunken text-default";
 
         return {
           count: consultationBookings.length,
@@ -215,9 +216,9 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
             setIsModalOpen(true);
           },
           description: (
-            <span className="block text-slate-600 dark:text-slate-300">
+            <span className="block text-subtle">
               Next session:{" "}
-              <span className="font-semibold text-slate-800 dark:text-slate-100">
+              <span className="font-semibold text-strong">
                 {formattedDate}
               </span>{" "}
               <div className="flex items-center justify-between">
@@ -409,7 +410,7 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
   );
 
   const content = isEmbedded ? (
-    <div className="text-[#16302C]">
+    <div className="text-tool-ink">
       <CatalogSection
         title="My Services"
         subtitle={`Requests you made outside a Journey (Journey requests stay in that Journey).${forCandidate}`}
@@ -483,11 +484,11 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
 
       {/* Dialog modal to show requests and statuses */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-0 text-slate-900 shadow-xl md:w-full">
+        <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised p-0 text-strong shadow-xl md:w-full">
           {/* Close button in top-right */}
           <button
             onClick={() => setIsModalOpen(false)}
-            className="absolute top-4 right-4 z-10060 cursor-pointer rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none"
+            className="absolute top-4 right-4 z-10060 cursor-pointer rounded-full p-1.5 text-faint transition-colors hover:bg-surface-sunken hover:text-subtle focus:outline-none"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -496,21 +497,21 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
           {selectedModalType === "pcc" ? (
             <>
               {/* Static Header */}
-              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-6 py-5 pr-12">
+              <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-5 pr-12">
                 <div className="flex items-center gap-3">
-                  <Shield className="h-6 w-6 flex-shrink-0 text-[#4A5BB5]" />
+                  <Shield className="h-6 w-6 flex-shrink-0 text-info" />
                   <div>
-                    <DialogTitle className="text-xl font-bold text-gray-900">
+                    <DialogTitle className="text-xl font-bold text-strong">
                       Sindh PCC Requests
                     </DialogTitle>
-                    <DialogDescription className="mt-1 text-sm text-gray-500">
+                    <DialogDescription className="mt-1 text-sm text-subtle">
                       Track the status of your Police Character Certificate filing for Sindh.
                     </DialogDescription>
                   </div>
                 </div>
                 {isMultiCandidate && (
-                  <span className="hidden items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 sm:inline-flex">
-                    <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
+                  <span className="hidden items-center gap-1.5 rounded-full border border-primary/30 bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-text sm:inline-flex">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rahvana-primary" />
                     {activeCandidate.label || "Beneficiary"}:{" "}
                     {activeCandidate.fullName || "Primary"}
                   </span>
@@ -525,9 +526,9 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                   </div>
                 ) : pccRequests.length === 0 ? (
                   <div className="py-8 text-center">
-                    <Shield className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-                    <p className="font-medium text-gray-600">No active PCC requests found</p>
-                    <p className="mt-1 mb-4 text-sm text-gray-400">
+                    <Shield className="mx-auto mb-3 h-12 w-12 text-faint" />
+                    <p className="font-medium text-subtle">No active PCC requests found</p>
+                    <p className="mt-1 mb-4 text-sm text-faint">
                       You haven&apos;t requested any Sindh PCC filing yet.
                     </p>
                     <button
@@ -535,7 +536,8 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                         setIsModalOpen(false);
                         router.push("/police-verification/apply?province=Sindh");
                       }}
-                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[#4A5BB5] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#232E6B]"
+                      style={catalogPaletteVars(SERVICE_CATEGORY_PALETTES["pakistan-docs-services"])}
+                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[var(--cat-accent)] px-4 py-2 text-sm font-medium text-white transition hover:bg-[var(--cat-accent-dark)]"
                     >
                       Apply for PCC Sindh
                     </button>
@@ -552,21 +554,21 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
           ) : selectedModalType === "consultation" ? (
             <>
               {/* Static Header — same anatomy as the PCC / medical dialogs */}
-              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-6 py-5 pr-12">
+              <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-5 pr-12">
                 <div className="flex items-center gap-3">
-                  <Video className="h-6 w-6 flex-shrink-0 text-teal-600" />
+                  <Video className="h-6 w-6 flex-shrink-0 text-brand-text" />
                   <div>
-                    <DialogTitle className="text-xl font-bold text-gray-900">
+                    <DialogTitle className="text-xl font-bold text-strong">
                       Expert Consultations
                     </DialogTitle>
-                    <DialogDescription className="mt-1 text-sm text-gray-500">
+                    <DialogDescription className="mt-1 text-sm text-subtle">
                       Track the status of your booked expert consultation sessions.
                     </DialogDescription>
                   </div>
                 </div>
                 {isMultiCandidate && (
-                  <span className="hidden items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 sm:inline-flex">
-                    <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
+                  <span className="hidden items-center gap-1.5 rounded-full border border-primary/30 bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-text sm:inline-flex">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rahvana-primary" />
                     {activeCandidate.label || "Beneficiary"}:{" "}
                     {activeCandidate.fullName || "Primary"}
                   </span>
@@ -581,9 +583,9 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                   </div>
                 ) : consultationBookings.length === 0 ? (
                   <div className="py-8 text-center">
-                    <Video className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-                    <p className="font-medium text-gray-600">No consultation bookings found</p>
-                    <p className="mt-1 mb-4 text-sm text-gray-400">
+                    <Video className="mx-auto mb-3 h-12 w-12 text-faint" />
+                    <p className="font-medium text-subtle">No consultation bookings found</p>
+                    <p className="mt-1 mb-4 text-sm text-faint">
                       You haven&apos;t booked an expert consultation yet.
                     </p>
                     <button
@@ -591,7 +593,7 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                         setIsModalOpen(false);
                         router.push("/book-consultation");
                       }}
-                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[#0F8F80] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0A4F49]"
+                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-rahvana-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-rahvana-primary-dark"
                     >
                       Book Consultation
                     </button>
@@ -608,21 +610,21 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
           ) : (
             <>
               {/* Static Header */}
-              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-6 py-5 pr-12">
+              <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-5 pr-12">
                 <div className="flex items-center gap-3">
-                  <Calendar className="h-6 w-6 flex-shrink-0 text-[#C4534B]" />
+                  <Calendar className="h-6 w-6 flex-shrink-0 text-danger" />
                   <div>
-                    <DialogTitle className="text-xl font-bold text-gray-900">
+                    <DialogTitle className="text-xl font-bold text-strong">
                       Medical Appointments
                     </DialogTitle>
-                    <DialogDescription className="mt-1 text-sm text-gray-500">
+                    <DialogDescription className="mt-1 text-sm text-subtle">
                       Manage and view the status of your booked medical examinations.
                     </DialogDescription>
                   </div>
                 </div>
                 {isMultiCandidate && (
-                  <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 sm:inline-flex">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="hidden items-center gap-1.5 rounded-full border border-success/25 bg-success-soft px-2.5 py-1 text-xs font-semibold text-success sm:inline-flex">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success" />
                     {activeCandidate.label || "Beneficiary"}:{" "}
                     {activeCandidate.fullName || "Primary"}
                   </span>
@@ -637,9 +639,9 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                   </div>
                 ) : medicalAppointments.length === 0 ? (
                   <div className="py-8 text-center">
-                    <Calendar className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-                    <p className="font-medium text-gray-600">No medical appointments booked</p>
-                    <p className="mt-1 mb-4 text-sm text-gray-400">
+                    <Calendar className="mx-auto mb-3 h-12 w-12 text-faint" />
+                    <p className="font-medium text-subtle">No medical appointments booked</p>
+                    <p className="mt-1 mb-4 text-sm text-faint">
                       You haven&apos;t scheduled a medical appointment yet.
                     </p>
                     <button
@@ -647,7 +649,8 @@ export default function ServicesPage({ isEmbedded = false }: { isEmbedded?: bool
                         setIsModalOpen(false);
                         router.push("/book-appointment");
                       }}
-                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[#C4534B] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#6E2420]"
+                      style={catalogPaletteVars(SERVICE_CATEGORY_PALETTES.medical)}
+                      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-[var(--cat-accent)] px-4 py-2 text-sm font-medium text-white transition hover:bg-[var(--cat-accent-dark)]"
                     >
                       Book Appointment
                     </button>
@@ -743,14 +746,14 @@ function BookedServiceCard({
       }
     >
       <div className="mt-4 flex items-baseline gap-2">
-        <span className="font-serif text-[34px] leading-none font-semibold text-[var(--cat-accent-dark)] tabular-nums">
+        <span className="font-serif text-[34px] leading-none font-semibold text-[var(--cat-accent-ink)] tabular-nums">
           {booking.count}
         </span>
-        <span className="text-sm font-medium text-[#16302C]/60">{booking.countLabel}</span>
+        <span className="text-sm font-medium text-tool-ink/60">{booking.countLabel}</span>
       </div>
       {booking.extraContent && <div className="mt-3">{booking.extraContent}</div>}
       {booking.description && (
-        <div className="mt-3 rounded-xl bg-[var(--cat-accent-tint)]/60 px-3.5 py-3 text-[13px] leading-relaxed text-[#16302C]/75">
+        <div className="mt-3 rounded-xl bg-[var(--cat-accent-tint)]/60 px-3.5 py-3 text-[13px] leading-relaxed text-tool-ink/75">
           {booking.description}
         </div>
       )}
@@ -833,7 +836,7 @@ function ServiceCard({
             {isNavigable ? (
               <CatalogOpenCue label={t("pages.services.openService")} />
             ) : (
-              <span className="text-sm font-semibold text-[#16302C]/40">
+              <span className="text-sm font-semibold text-tool-ink/40">
                 {t("pages.services.comingSoon")}
               </span>
             )}
