@@ -28,7 +28,7 @@ const PortalCard: React.FC<PortalCardProps> = ({
 }) => {
   return (
     <div
-      className={`group relative mx-auto flex w-full max-w-85 flex-col items-center rounded-2xl border border-[#e0f0f0] bg-white p-6 transition-all duration-300 hover:border-[#0d7377]/30 hover:shadow-lg lg:max-w-100 ${
+      className={`group relative mx-auto flex w-full max-w-85 flex-col items-center rounded-2xl border border-[var(--hcl-e0f0f0)] bg-surface-raised p-6 transition-all duration-300 hover:border-[#0d7377]/30 hover:shadow-lg lg:max-w-100 ${
         loading ? "pointer-events-none opacity-70" : ""
       }`}
     >
@@ -40,10 +40,10 @@ const PortalCard: React.FC<PortalCardProps> = ({
       </div>
 
       {/* Title */}
-      <h3 className="mb-1.5 text-center text-[18px] font-bold text-[#0a1128]">{title}</h3>
+      <h3 className="mb-1.5 text-center text-[18px] font-bold text-[var(--hcf-0a1128)]">{title}</h3>
 
       {/* Description */}
-      <p className="mb-5 min-h-10 text-center text-[13px] leading-relaxed text-[#67737e]">
+      <p className="mb-5 min-h-10 text-center text-[13px] leading-relaxed text-[var(--hcf-67737e)]">
         {description}
       </p>
 
@@ -52,7 +52,7 @@ const PortalCard: React.FC<PortalCardProps> = ({
         href={portalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0d7377] transition-colors hover:text-[#0a5a5d]"
+        className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--hcf-0d7377)] transition-colors hover:text-[var(--hcf-0a5a5d)]"
       >
         Visit Portal
         <ExternalLink size={13} />
@@ -61,21 +61,21 @@ const PortalCard: React.FC<PortalCardProps> = ({
       {/* Credential Status */}
       <div className="mb-5 flex h-5 items-center justify-center">
         {hasCredentials && (
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f3ddb0] bg-[#fff7e6] px-2.5 py-1">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hcl-f3ddb0)] bg-[var(--hcb-fff7e6)] px-2.5 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
-            <span className="text-[10px] font-semibold text-[#92400e]">Credentials Stored</span>
+            <span className="text-[10px] font-semibold text-[var(--hcf-92400e)]">Credentials Stored</span>
           </div>
         )}
       </div>
 
       {/* Divider */}
-      <div className="mb-5 h-px w-full bg-[#e0f0f0]" />
+      <div className="mb-5 h-px w-full bg-[var(--hcb-e0f0f0)]" />
 
       {/* Last Updated */}
       <div className="mb-4 flex h-8 items-center justify-center">
         {lastUpdated && (
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e0f0f0] bg-[#f9fafb] px-3 py-1">
-            <span className="text-[11px] font-semibold text-[#6b7280]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--hcl-e0f0f0)] bg-[var(--surface)] px-3 py-1">
+            <span className="text-[11px] font-semibold text-[var(--text-subtle)]">
               Last updated: {lastUpdated}
             </span>
           </div>

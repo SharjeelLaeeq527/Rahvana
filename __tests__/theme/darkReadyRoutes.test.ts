@@ -79,6 +79,14 @@ describe("isDarkReadyRoute", () => {
       "/pricing",
       "/",
       "/visa-category/ir1-journey",
+      "/document-vault",
+      "/portal-wallet",
+      "/my-journeys",
+      "/user-dashboard-v2",
+      "/wallet",
+      "/payment",
+      "/user-dashboard",
+      "/guides/my-guides",
     ]);
     expect(DARK_READY_EXACT).toEqual(["/visa-category", "/resources", "/tools", "/guides", "/services"]);
     expect(isDarkReadyRoute("/login")).toBe(true);
@@ -100,7 +108,8 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/affidavit-support-calculator/guide")).toBe(true);
     expect(isDarkReadyRoute("/document-translation/request/abc")).toBe(true);
     expect(isDarkReadyRoute("/police-verification/apply")).toBe(true);
-    expect(isDarkReadyRoute("/user-dashboard")).toBe(false);
+    expect(isDarkReadyRoute("/user-dashboard")).toBe(true);
+    expect(isDarkReadyRoute("/guides/my-guides")).toBe(true);
   });
 
   it("matches exact-only routes without the routes under them", () => {
@@ -112,7 +121,15 @@ describe("isDarkReadyRoute", () => {
     // Journey dashboards share /visa-category/<slug> with the detail pages.
     expect(isDarkReadyRoute("/visa-category/ir-1")).toBe(true);
     expect(isDarkReadyRoute("/visa-category/f-4")).toBe(true);
-    expect(isDarkReadyRoute("/visa-category/ir1-journey")).toBe(false);
+    expect(isDarkReadyRoute("/visa-category/ir1-journey")).toBe(true);
+    expect(isDarkReadyRoute("/visa-category/ir5-journey")).toBe(false);
+    expect(isDarkReadyRoute("/document-vault/guide")).toBe(true);
+    expect(isDarkReadyRoute("/portal-wallet")).toBe(true);
+    expect(isDarkReadyRoute("/wallet/transactions")).toBe(true);
+    expect(isDarkReadyRoute("/payment/success")).toBe(true);
+    expect(isDarkReadyRoute("/user-dashboard")).toBe(true);
+    expect(isDarkReadyRoute("/guides/my-guides")).toBe(true);
+    expect(isDarkReadyRoute("/user-dashboard-x")).toBe(false);
     expect(isDarkReadyRoute("/visa-category/f4-journey")).toBe(false);
     expect(isDarkReadyRoute("/resources/pcc-sindh")).toBe(false);
     expect(isDarkReadyRoute("/about")).toBe(true);

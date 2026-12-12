@@ -594,7 +594,7 @@ export function DocumentUploadModal({
       >
         <div className="max-h-[90vh] overflow-y-auto p-4 sm:p-6">
           <DialogHeader className="relative pb-4">
-            <DialogTitle className="pr-8 text-lg font-bold text-[#0c1b33] sm:text-xl">
+            <DialogTitle className="pr-8 text-lg font-bold text-[var(--hcf-0c1b33)] sm:text-xl">
               {t("documentVaultPage.components.uploadModal.titlePrefix")}
               {t(`documentVaultPage.documents.${documentDef.id}.name`) !==
               `documentVaultPage.documents.${documentDef.id}.name`
@@ -604,17 +604,17 @@ export function DocumentUploadModal({
             <Button
               variant="ghost"
               size="icon"
-              className="absolute top-0 right-0 h-8 w-8 rounded-full transition-colors hover:bg-slate-100"
+              className="absolute top-0 right-0 h-8 w-8 rounded-full transition-colors hover:bg-surface-sunken"
               onClick={handleClose}
             >
-              <X className="h-4 w-4 text-slate-500" />
+              <X className="h-4 w-4 text-subtle" />
               <span className="sr-only">{t("documentVaultPage.components.uploadModal.close")}</span>
             </Button>
           </DialogHeader>
 
           {/* Config not ready warning */}
           {!config && (
-            <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 shadow-sm">
+            <div className="mb-6 flex items-start gap-3 rounded-xl border border-warning/25 bg-warning-soft p-4 text-sm text-warning shadow-sm">
               {/* <span className="mt-0.5 text-lg leading-none">⏳</span> */}
               <span className="leading-relaxed">
                 Document Vault is initializing&hellip; please wait a moment before uploading.
@@ -625,8 +625,8 @@ export function DocumentUploadModal({
           {/* ── Inline OCR auto-fill panel (shown after upload for OCR docs) ── */}
           {ocrPhase !== "idle" && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-[#0c1b33]">
-                <div className="text-brand flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f1fb]">
+              <div className="flex items-center gap-2 text-[var(--hcf-0c1b33)]">
+                <div className="text-brand flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--hcb-e8f1fb)]">
                   <ScanLine className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
@@ -638,7 +638,7 @@ export function DocumentUploadModal({
                         : "Confirm the details we read"}
                   </p>
                   {ocrPhase !== "error" && (
-                    <p className="text-xs text-[#6b8097]">
+                    <p className="text-xs text-[var(--hcf-6b8097)]">
                       {ocrConfig?.target === "beneficiary"
                         ? "These will be saved to your spouse's (beneficiary) details."
                         : "These will be saved to your profile."}
@@ -653,7 +653,7 @@ export function DocumentUploadModal({
                     variant="outline"
                     onClick={() => runOcr(selectedFile)}
                     disabled={ocrSaving}
-                    className="gap-1.5 rounded-xl border-[#d0e4f7] text-xs font-semibold text-[#6b8097] hover:bg-slate-50"
+                    className="gap-1.5 rounded-xl border-[var(--hcl-d0e4f7)] text-xs font-semibold text-[var(--hcf-6b8097)] hover:bg-surface"
                   >
                     <ScanLine className="h-3.5 w-3.5" />
                     Re-read
@@ -662,7 +662,7 @@ export function DocumentUploadModal({
               </div>
 
               {ocrPhase === "reading" && (
-                <div className="flex items-center justify-center gap-3 py-10 text-[#6b8097]">
+                <div className="flex items-center justify-center gap-3 py-10 text-[var(--hcf-6b8097)]">
                   <div className="border-brand/30 border-t-brand h-5 w-5 animate-spin rounded-full border-2" />
                   <span className="text-sm font-medium">Extracting fields...</span>
                 </div>
@@ -670,7 +670,7 @@ export function DocumentUploadModal({
 
               {ocrPhase === "error" && (
                 <>
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                  <div className="rounded-xl border border-warning/25 bg-warning-soft p-4 text-sm text-warning">
                     <p className="mb-1 font-semibold">
                       Your document is saved, we just couldn&apos;t auto-read it.
                     </p>
@@ -684,7 +684,7 @@ export function DocumentUploadModal({
                     <Button
                       variant="outline"
                       onClick={handleClose}
-                      className="flex-1 rounded-xl border-[#d0e4f7] font-semibold text-[#6b8097] hover:bg-slate-50"
+                      className="flex-1 rounded-xl border-[var(--hcl-d0e4f7)] font-semibold text-[var(--hcf-6b8097)] hover:bg-surface"
                     >
                       Fill in manually
                     </Button>
@@ -703,7 +703,7 @@ export function DocumentUploadModal({
               {ocrPhase === "confirm" && (
                 <>
                   {ocrWarnings.length > 0 && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                    <div className="rounded-xl border border-warning/25 bg-warning-soft p-4 text-sm text-warning">
                       <p className="mb-1 font-semibold">Please double-check these</p>
                       <ul className="list-disc space-y-1 pl-4">
                         {ocrWarnings.map((w, i) => (
@@ -714,7 +714,7 @@ export function DocumentUploadModal({
                   )}
 
                   {journeyMarriageClash && (
-                    <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+                    <div className="rounded-xl border border-danger/40 bg-danger-soft p-4 text-sm text-danger">
                       <p className="mb-1 font-semibold">
                         Please review, this may not match an earlier answer
                       </p>
@@ -729,7 +729,7 @@ export function DocumentUploadModal({
                   )}
 
                   {crossCheck && crossCheck.mismatches.length > 0 && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    <div className="rounded-xl border border-danger/25 bg-danger-soft p-4 text-sm text-danger">
                       <p className="mb-1 font-semibold">
                         These don&apos;t match what&apos;s already saved
                       </p>
@@ -770,7 +770,7 @@ export function DocumentUploadModal({
                           {/* Mismatch note sits BELOW the input so it never pushes the
                               box out of alignment with its neighbours. */}
                           {isMismatch && (
-                            <span className="mt-1 text-xs text-red-600">
+                            <span className="mt-1 text-xs text-danger">
                               Doesn&apos;t match your saved value
                             </span>
                           )}
@@ -784,7 +784,7 @@ export function DocumentUploadModal({
                       variant="outline"
                       onClick={handleClose}
                       disabled={ocrSaving}
-                      className="flex-1 rounded-xl border-[#d0e4f7] font-semibold text-[#6b8097] hover:bg-slate-50"
+                      className="flex-1 rounded-xl border-[var(--hcl-d0e4f7)] font-semibold text-[var(--hcf-6b8097)] hover:bg-surface"
                     >
                       Skip
                     </Button>
@@ -806,7 +806,7 @@ export function DocumentUploadModal({
               <div className="space-y-2">
                 <Label
                   htmlFor="vault-upload-applicant"
-                  className="text-sm font-semibold text-[#263342]"
+                  className="text-sm font-semibold text-[var(--hcf-263342)]"
                 >
                   Family Member / Applicant
                 </Label>
@@ -815,7 +815,7 @@ export function DocumentUploadModal({
                   value={selectedApplicantId || ""}
                   onChange={setSelectedApplicantId}
                   maxLabelWidth="max-w-full"
-                  triggerClassName="min-h-[42px] rounded-lg border border-[#d0e4f7] bg-white px-3 py-2 text-sm font-medium text-[#0c1b33] shadow-none"
+                  triggerClassName="min-h-[42px] rounded-lg border border-[var(--hcl-d0e4f7)] bg-surface-raised px-3 py-2 text-sm font-medium text-[var(--hcf-0c1b33)] shadow-none"
                   options={f4Applicants.map((app) => ({
                     value: app.id,
                     label: `${app.fullName || app.relation} (${app.relation})`,
@@ -826,7 +826,7 @@ export function DocumentUploadModal({
 
             {/* File upload area */}
             <div className="space-y-2">
-              <Label className="text-sm font-semibold text-[#263342]">
+              <Label className="text-sm font-semibold text-[var(--hcf-263342)]">
                 {t("documentVaultPage.components.uploadModal.selectFile")}
               </Label>
 
@@ -840,7 +840,7 @@ export function DocumentUploadModal({
                     ? "border border-[#0d7377]/25 p-4"
                     : isDragging
                       ? "cursor-pointer border border-[#0d7377] shadow-[0_18px_50px_rgba(13,115,119,0.18)]"
-                      : "cursor-pointer border border-[#dcecf1] px-6 py-10 shadow-[0_10px_40px_rgba(13,115,119,0.10)] hover:border-[#afdbdb] hover:shadow-[0_16px_48px_rgba(13,115,119,0.14)] sm:px-10 sm:py-12"
+                      : "cursor-pointer border border-[var(--hcl-dcecf1)] px-6 py-10 shadow-[0_10px_40px_rgba(13,115,119,0.10)] hover:border-[var(--hcl-afdbdb)] hover:shadow-[0_16px_48px_rgba(13,115,119,0.14)] sm:px-10 sm:py-12"
                 }`}
               >
                 {!selectedFile && (
@@ -857,33 +857,33 @@ export function DocumentUploadModal({
                       className={`mb-5 flex h-16 w-16 items-center justify-center rounded-2xl transition-all duration-300 sm:h-[72px] sm:w-[72px] ${
                         isDragging
                           ? "scale-105 bg-[#0d7377] shadow-[0_10px_30px_rgba(13,115,119,0.22)]"
-                          : "border border-[#0d7377]/10 bg-[#edf8f8]"
+                          : "border border-[#0d7377]/10 bg-[var(--hcb-edf8f8)]"
                       }`}
                     >
                       <Upload
-                        className={`h-7 w-7 ${isDragging ? "text-white" : "text-[#0d7377]"}`}
+                        className={`h-7 w-7 ${isDragging ? "text-white" : "text-[var(--hcf-0d7377)]"}`}
                       />
                     </div>
 
                     {/* Title */}
-                    <p className="text-center text-lg font-bold text-[#123f42] sm:text-xl">
+                    <p className="text-center text-lg font-bold text-[var(--hcf-123f42)] sm:text-xl">
                       {isDragging ? "Drop your file here" : "Drag & drop your file here"}
                     </p>
 
                     {/* Description */}
-                    <p className="mt-1.5 text-center text-xs text-[#6b8a8f] sm:text-sm">
+                    <p className="mt-1.5 text-center text-xs text-[var(--hcf-6b8a8f)] sm:text-sm">
                       or choose a file from your device
                     </p>
 
                     {/* Divider */}
                     <div className="my-5 flex w-[200px] items-center gap-3">
-                      <span className="h-px flex-1 bg-[#e6ecee]" />
+                      <span className="h-px flex-1 bg-[var(--hcb-e6ecee)]" />
 
-                      <span className="text-[10px] font-medium tracking-wider text-[#9aa4ab]">
+                      <span className="text-[10px] font-medium tracking-wider text-[var(--hcf-9aa4ab)]">
                         OR
                       </span>
 
-                      <span className="h-px flex-1 bg-[#e6ecee]" />
+                      <span className="h-px flex-1 bg-[var(--hcb-e6ecee)]" />
                     </div>
 
                     {/* Browse */}
@@ -900,33 +900,33 @@ export function DocumentUploadModal({
                     </button>
 
                     {/* Helper */}
-                    <p className="mt-4 text-center text-[11px] text-[#8aa5a8] sm:text-xs">
+                    <p className="mt-4 text-center text-[11px] text-[var(--hcf-8aa5a8)] sm:text-xs">
                       PDF, JPG, PNG or GIF • Maximum file size 10 MB
                     </p>
                   </div>
                 ) : (
                   <div className="w-full">
-                    <div className="flex items-center gap-3 rounded-xl border border-[#dceaea] bg-white p-3.5 shadow-[0_4px_14px_rgba(35,53,78,0.05)] sm:p-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#edf8f8] text-[#0d7377]">
+                    <div className="flex items-center gap-3 rounded-xl border border-[var(--hcl-dceaea)] bg-surface-raised p-3.5 shadow-[0_4px_14px_rgba(35,53,78,0.05)] sm:p-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--hcb-edf8f8)] text-[var(--hcf-0d7377)]">
                         <Upload className="h-5 w-5" />
                       </div>
 
                       <div className="min-w-0 flex-1 text-left">
                         <p
-                          className="truncate text-sm font-semibold text-[#263342]"
+                          className="truncate text-sm font-semibold text-[var(--hcf-263342)]"
                           title={selectedFile.name}
                         >
                           {selectedFile.name}
                         </p>
 
                         <div className="mt-1 flex items-center gap-2">
-                          <span className="text-[11px] text-[#7a858e]">
+                          <span className="text-[11px] text-[var(--hcf-7a858e)]">
                             {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                           </span>
 
                           <span className="h-1 w-1 rounded-full bg-[#b8c4c9]" />
 
-                          <span className="flex items-center gap-1 text-[11px] font-medium text-[#0d7377]">
+                          <span className="flex items-center gap-1 text-[11px] font-medium text-[var(--hcf-0d7377)]">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#0d7377]" />
                             Ready
                           </span>
@@ -944,14 +944,14 @@ export function DocumentUploadModal({
                           }
                         }}
                         aria-label="Remove selected file"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#8a969e] transition-all hover:bg-[#fff1f1] hover:text-[#c75c5c] active:scale-95"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--hcf-8a969e)] transition-all hover:bg-[var(--hcb-fff1f1)] hover:text-[var(--hcf-c75c5c)] active:scale-95"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between px-1">
-                      <span className="text-[11px] text-[#7a858e]">File ready to upload</span>
+                      <span className="text-[11px] text-[var(--hcf-7a858e)]">File ready to upload</span>
 
                       <button
                         type="button"
@@ -963,7 +963,7 @@ export function DocumentUploadModal({
                             fileInputRef.current.click();
                           }
                         }}
-                        className="text-[11px] font-semibold text-[#0d7377] transition-colors hover:text-[#095c60]"
+                        className="text-[11px] font-semibold text-[var(--hcf-0d7377)] transition-colors hover:text-[var(--hcf-095c60)]"
                       >
                         Change file
                       </button>
@@ -984,10 +984,10 @@ export function DocumentUploadModal({
             {/* Expiration date (if needed) */}
             {needsExpirationDate && (
               <div className="space-y-2">
-                <Label className="text-sm font-semibold text-[#3a4f63]">
+                <Label className="text-sm font-semibold text-[var(--hcf-3a4f63)]">
                   {t("documentVaultPage.components.uploadModal.expirationDate")}
                   {documentDef.validityType === "user_set" && (
-                    <span className="ml-1 text-red-500">*</span>
+                    <span className="ml-1 text-danger">*</span>
                   )}
                 </Label>
                 <Input
@@ -995,9 +995,9 @@ export function DocumentUploadModal({
                   value={expirationDate}
                   onChange={(e) => setExpirationDate(e.target.value)}
                   min={new Date().toISOString().split("T")[0]}
-                  className="focus:ring-brand/20 rounded-lg border-[#d0e4f7]"
+                  className="focus:ring-brand/20 rounded-lg border-[var(--hcl-d0e4f7)]"
                 />
-                <p className="text-[11px] text-[#6b8097] italic">
+                <p className="text-[11px] text-[var(--hcf-6b8097)] italic">
                   {documentDef.validityType === "user_set"
                     ? t("documentVaultPage.components.uploadModal.expirationRequired")
                     : t("documentVaultPage.components.uploadModal.expirationOptional")}
@@ -1007,7 +1007,7 @@ export function DocumentUploadModal({
 
             {/* Notes */}
             <div className="space-y-2">
-              <Label className="text-sm font-semibold text-[#3a4f63]">
+              <Label className="text-sm font-semibold text-[var(--hcf-3a4f63)]">
                 {t("documentVaultPage.components.uploadModal.notes")}
               </Label>
               <Textarea
@@ -1015,17 +1015,17 @@ export function DocumentUploadModal({
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={t("documentVaultPage.components.uploadModal.notesPlaceholder")}
                 rows={3}
-                className="focus:ring-brand/20 resize-none rounded-lg border-[#d0e4f7]"
+                className="focus:ring-brand/20 resize-none rounded-lg border-[var(--hcl-d0e4f7)]"
               />
             </div>
 
             {/* Sibling Journeys Cross-Sharing Checkboxes */}
             {otherJourneys.length > 0 && (
-              <div className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50 p-4 shadow-inner dark:border-slate-800/80 dark:bg-slate-800/40">
-                <label className="text-xs font-bold tracking-wider text-slate-700 uppercase dark:text-slate-300">
+              <div className="space-y-3 rounded-2xl border border-line bg-surface p-4 shadow-inner">
+                <label className="text-xs font-bold tracking-wider text-default uppercase">
                   Cross-share this document
                 </label>
-                <p className="mb-1 text-[11px] leading-normal text-slate-500">
+                <p className="mb-1 text-[11px] leading-normal text-subtle">
                   This is a shared petitioner document, so it is added to your other journeys
                   below by default. That way you do not have to upload the same file again for
                   each visa category. Untick any journey you do not want it added to:
@@ -1049,7 +1049,7 @@ export function DocumentUploadModal({
                         className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border p-3.5 transition-all duration-300 select-none ${
                           isChecked
                             ? "bg-primary/5 border-primary shadow-xs"
-                            : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+                            : "border-line bg-surface-raised hover:border-line-strong"
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
@@ -1057,7 +1057,7 @@ export function DocumentUploadModal({
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-300 ${
                               isChecked
                                 ? "bg-primary border-primary scale-100 text-white"
-                                : "border-slate-300 bg-transparent dark:border-slate-700"
+                                : "border-line-strong bg-transparent"
                             }`}
                           >
                             {isChecked && (
@@ -1073,14 +1073,14 @@ export function DocumentUploadModal({
                             <span
                               className={`text-xs font-bold transition-colors ${
                                 isChecked
-                                  ? "text-slate-900 dark:text-white"
-                                  : "text-slate-600 dark:text-slate-400"
+                                  ? "text-strong dark:text-white"
+                                  : "text-default"
                               }`}
                             >
                               {getFriendlyJourneyName(j.journey_type, j.journey_name)}
                             </span>
                             {candidateTag && (
-                              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                              <span className="rounded-md border border-line bg-surface-sunken px-2 py-0.5 text-[10px] font-bold tracking-wide text-default">
                                 {candidateTag}
                               </span>
                             )}
@@ -1100,20 +1100,20 @@ export function DocumentUploadModal({
 
             {/* USCIS Naming Preview */}
             {selectedFile && config && (
-              <div className="space-y-4 rounded-xl border border-blue-100 bg-blue-50/50 p-5 shadow-sm">
+              <div className="space-y-4 rounded-xl border border-info/15 bg-info-soft/50 p-5 shadow-sm">
                 <div className="mb-1 flex items-center gap-2">
                   <div className="bg-brand h-1.5 w-1.5 rounded-full" />
-                  <p className="text-xs font-bold tracking-wider text-blue-900/60 uppercase">
+                  <p className="text-xs font-bold tracking-wider text-info/60 uppercase">
                     {t("documentVaultPage.components.uploadModal.namingPreview")}
                   </p>
                 </div>
 
                 {/* Display name */}
                 <div className="grid grid-cols-1 gap-1">
-                  <p className="text-[11px] font-bold tracking-tight text-blue-800/50 uppercase">
+                  <p className="text-[11px] font-bold tracking-tight text-info/50 uppercase">
                     {t("documentVaultPage.components.uploadModal.displayName")}
                   </p>
-                  <p className="text-sm font-bold text-[#0c1b33]">
+                  <p className="text-sm font-bold text-[var(--hcf-0c1b33)]">
                     {t(`documentVaultPage.documents.${documentDef.id}.name`) !==
                     `documentVaultPage.documents.${documentDef.id}.name`
                       ? t(`documentVaultPage.documents.${documentDef.id}.name`)
@@ -1132,11 +1132,11 @@ export function DocumentUploadModal({
 
                 {/* Standardized filename */}
                 <div className="grid grid-cols-1 gap-2">
-                  <p className="text-[11px] font-bold tracking-tight text-blue-800/50 uppercase">
+                  <p className="text-[11px] font-bold tracking-tight text-info/50 uppercase">
                     {t("documentVaultPage.components.uploadModal.standardizedFilename")}
                   </p>
-                  <div className="group rounded-lg border border-blue-100 bg-white/80 p-3 shadow-inner">
-                    <code className="font-mono text-xs leading-relaxed break-all text-blue-900">
+                  <div className="group rounded-lg border border-info/15 bg-surface-raised/80 p-3 shadow-inner">
+                    <code className="font-mono text-xs leading-relaxed break-all text-info">
                       {`${role}_${documentDef.key}_${new Date().toISOString().split("T")[0]}_v1.${selectedFile.name
                         .split(".")
                         .pop()
@@ -1146,25 +1146,25 @@ export function DocumentUploadModal({
                 </div>
 
                 {/* File info */}
-                <div className="flex items-center justify-between border-t border-blue-100/50 pt-2 text-[11px] font-bold text-blue-800/60 uppercase">
+                <div className="flex items-center justify-between border-t border-info/10 pt-2 text-[11px] font-bold text-info/60 uppercase">
                   <span>
                     {t("documentVaultPage.components.uploadModal.sizePrefix")}
-                    <span className="ml-1 text-blue-900">
+                    <span className="ml-1 text-info">
                       {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                     </span>
                   </span>
                   <span>
                     {t("documentVaultPage.components.uploadModal.typePrefix")}
-                    <span className="ml-1 text-blue-900">
+                    <span className="ml-1 text-info">
                       {selectedFile.name.split(".").pop()?.toUpperCase()}
                     </span>
                   </span>
                 </div>
 
                 {(!config.caseId || !config.petitionerName || !config.beneficiaryName) && (
-                  <div className="flex items-start gap-2 rounded-lg border border-red-100 bg-red-50 p-3 shadow-sm">
+                  <div className="flex items-start gap-2 rounded-lg border border-danger/15 bg-danger-soft p-3 shadow-sm">
                     <span className="text-xs">⚠️</span>
-                    <p className="text-[11px] leading-relaxed font-medium text-red-800">
+                    <p className="text-[11px] leading-relaxed font-medium text-danger">
                       {t("documentVaultPage.components.uploadModal.warning")}
                     </p>
                   </div>
@@ -1173,8 +1173,8 @@ export function DocumentUploadModal({
             )}
 
             {/* Security Guarantee */}
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-[#d0e4f7]/40 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#3a4f63] shadow-sm">
-              <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--hcl-d0e4f7)]/40 bg-surface px-4 py-2.5 text-xs font-semibold text-[var(--hcf-3a4f63)] shadow-sm">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-success" />
               <span>{t("documentVaultPage.components.uploadModal.securityNotice")}</span>
             </div>
 
@@ -1183,7 +1183,7 @@ export function DocumentUploadModal({
               <Button
                 variant="outline"
                 onClick={handleClose}
-                className="flex-1 rounded-xl border-[#d0e4f7] font-semibold text-[#6b8097] transition-all hover:bg-slate-50"
+                className="flex-1 rounded-xl border-[var(--hcl-d0e4f7)] font-semibold text-[var(--hcf-6b8097)] transition-all hover:bg-surface"
               >
                 {t("documentVaultPage.components.uploadModal.cancel")}
               </Button>
@@ -1197,7 +1197,7 @@ export function DocumentUploadModal({
                     documentDef.validityType === "user_set" &&
                     !expirationDate)
                 }
-                className="bg-primary hover:bg-primary/90 shadow-brand/20 disabled:bg-primary/70 flex-1 rounded-xl font-semibold text-white shadow-lg transition-all disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-white disabled:shadow-none"
+                className="bg-primary hover:bg-primary/90 shadow-brand/20 disabled:bg-primary/70 flex-1 rounded-xl font-semibold text-white shadow-lg transition-all disabled:cursor-not-allowed disabled:border-line-strong disabled:text-white disabled:shadow-none"
               >
                 {uploading ? (
                   <div className="flex items-center gap-2 text-white">

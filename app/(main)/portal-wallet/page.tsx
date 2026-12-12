@@ -78,7 +78,7 @@ const portals: {
     description: "U.S. Citizenship and Immigration Services, track cases, forms, and account.",
     url: "https://myaccount.uscis.gov/sign-in",
     icon: <Image src="/uscis.png" alt="USCIS" width={64} height={64} className="object-contain" />,
-    iconBgColor: "bg-[#e8f6f6]",
+    iconBgColor: "bg-[var(--hcb-e8f6f6)]",
     iconHoverBgColor: "group-hover:bg-[#0d7377]",
   },
   {
@@ -87,7 +87,7 @@ const portals: {
     description: "National Visa Center, manage documents, affidavits, and case status.",
     url: "https://ceac.state.gov/iv/login.aspx",
     icon: <Image src="/ceac.png" alt="CEAC" width={64} height={64} className="object-contain" />,
-    iconBgColor: "bg-[#fef3c7]",
+    iconBgColor: "bg-[var(--hcb-fef3c7)]",
     iconHoverBgColor: "group-hover:bg-[#f59e0b]",
   },
   {
@@ -96,7 +96,7 @@ const portals: {
     description: "Track passport delivery, schedule pickups, and manage courier logistics.",
     url: "https://atlasauth.b2clogin.com/f50ebcfb-eadd-41d8-9099-a7049d073f5c/b2c_1a_atoproduction_atlas_susi/oauth2/v2.0/authorize?client_id=607d08d6-b63b-4735-ad82-05dfcff7efa4&redirect_uri=https%3A%2F%2Fwww.usvisascheduling.com%2Fsignin-aad-b2c_1&response_type=code%20id_token&scope=openid&state=OpenIdConnect.AuthenticationProperties%3D2K23hD4xKzVe12jbVwjyqaABq8BvO9XR4dhxyvhM7SW5r2pLF5Rw4GpLbGg1SrhKGKcppBq4KNWDndIYuM863mlKn1fzE2KBfWVp3CNydelGJjAMx8mKVWAGq8ejU1j_os42RN93Egg5pqqgb_DUyiyluHJiUekQEK3ejCf2cGnJox-DigSRszd4RuUOOihD0Y6c1Hpe6GOOk41Y0gIIquzA9zzqTcrjWjMwx0-VXDCqUcH2fmr6qPDD75ogQTvjDKt9bnqWuV4cvfGquOOyqo0gAVtBE3cfF2JUvI4eP60Ktla_mMBiyIaYOdRC6Nkw3gs-5mKXMz-0ZBpSs8plZLBPAXyRKtKkFntQdtGUjz3OpzjMFUQySSZYlg4KAqk9m6_QhSee5b0ZmVV7hf6r2ocvBlfdHQIJKpjRz6eLgJDzmfKbZWFYxce-gPpLxmcwxOC4za80kv0torvGvZAyDyeY_RONVFzmYFXyMQsGHtua9Ll6wHxDN4ZPF9lEPTsThtgrrfydnrVxWu-BWZVaGzwovnUp3hQzNoa3c8jtS11JAtMC780rjr2dNDAv9EpHWr6ISfsO-Syu-4IdVGizjsHkwqQRLNUZoqKW7YtlTUkWn80R4tDfH3WkcMLRS-4D&response_mode=form_post&nonce=639086504989774135.NDYwYmEzMGMtYjI4Yi00MDBiLTg5ZGItZmU0MTM1ZjVhYTMyNTM0YWI0ZDAtNzI5NC00OGMxLWIxYjctNjZlMzcxYjM3ODk5&ui_locales=en-US&x-client-SKU=ID_NET472&x-client-ver=6.35.0.0",
     icon: <Image src="/ceac.png" alt="CEAC" width={64} height={64} className="object-contain" />,
-    iconBgColor: "bg-[#eef2ff]",
+    iconBgColor: "bg-[var(--hcb-eef2ff)]",
     iconHoverBgColor: "group-hover:bg-[#4f46e5]",
   },
 ];
@@ -756,7 +756,7 @@ const PortalWallet: React.FC = () => {
   if (loadError && credentials.length === 0) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-        <p className="text-sm font-medium text-[#0c1b33]">{loadError}</p>
+        <p className="text-sm font-medium text-[var(--hcf-0c1b33)]">{loadError}</p>
         <button
           type="button"
           onClick={() => {
@@ -773,7 +773,7 @@ const PortalWallet: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF]">
+    <div className="min-h-screen bg-[var(--hcb-f6f4ef)]">
       {/* HTML-matched hero header */}
       <header className="site-main-px relative mt-12 overflow-hidden bg-[linear-gradient(135deg,#0A4F49_0%,#073b37_100%)] py-[42px] pb-[76px] text-white">
       <svg
@@ -847,28 +847,28 @@ const PortalWallet: React.FC = () => {
           <button
             type="button"
             onClick={() => setWalletSwitcherOpen(true)}
-            className="group inline-flex w-full items-center gap-4 rounded-[20px] border border-white/85 bg-white py-3 pr-[18px] pl-[14px] text-[#16302C] shadow-[0_14px_34px_-10px_rgba(7,40,36,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F8F80] hover:shadow-[0_18px_40px_-8px_rgba(7,40,36,0.38)] active:scale-[0.985] sm:w-auto"
+            className="group inline-flex w-full items-center gap-4 rounded-[20px] border border-white/85 bg-surface-raised py-3 pr-[18px] pl-[14px] text-[var(--hcf-16302c)] shadow-[0_14px_34px_-10px_rgba(7,40,36,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F8F80] hover:shadow-[0_18px_40px_-8px_rgba(7,40,36,0.38)] active:scale-[0.985] sm:w-auto"
             aria-label="Switch candidate credentials"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-[#E1F2EE] text-[#0A4F49]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-[var(--hcb-e1f2ee)] text-[var(--hcf-0a4f49)]">
               <Wallet size={22} strokeWidth={2} />
             </span>
             <span className="flex min-w-0 flex-col items-start leading-tight">
-              <span className="text-[10px] font-semibold tracking-[0.08em] text-[#66787A] uppercase">
+              <span className="text-[10px] font-semibold tracking-[0.08em] text-[var(--hcf-66787a)] uppercase">
                 Viewing Credentials For
               </span>
-              <span className="mt-1 max-w-[240px] truncate text-[14px] font-bold text-[#16302C]">
+              <span className="mt-1 max-w-[240px] truncate text-[14px] font-bold text-[var(--hcf-16302c)]">
                 {activeCase?.name ?? "Candidate"}
                 {activeCase?.journey ? ` (${activeCase.journey})` : ""}
               </span>
-              <span className="mt-1 text-[11px] text-[#66787A]">
+              <span className="mt-1 text-[11px] text-[var(--hcf-66787a)]">
                 {walletCases.length > 1
                   ? `${walletCases.length} candidates · click to switch`
                   : "click to manage your wallet"}
               </span>
             </span>
-            <span className="h-8 w-px shrink-0 bg-[#E2E5E8]" />
-            <span className="flex items-center gap-1 text-[12px] font-semibold text-[#0F8F80]">
+            <span className="h-8 w-px shrink-0 bg-[var(--hcb-e2e5e8)]" />
+            <span className="flex items-center gap-1 text-[12px] font-semibold text-[var(--hcf-0f8f80)]">
               <span>Switch</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -895,9 +895,9 @@ const PortalWallet: React.FC = () => {
             show a notice instead of cards whose save would fail. The switcher above
             stays usable. */}
         {!activeJourneyId ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-            <p className="text-sm font-semibold text-[#0c1b33]">No journey started for this case yet</p>
-            <p className="mt-1 text-sm text-[#64748b]">
+          <div className="mx-auto max-w-md rounded-2xl border border-line bg-surface-raised p-6 text-center shadow-sm">
+            <p className="text-sm font-semibold text-[var(--hcf-0c1b33)]">No journey started for this case yet</p>
+            <p className="mt-1 text-sm text-[var(--text-subtle)]">
               Portal credentials are saved per journey. Start this journey first, or switch to
               another candidate above.
             </p>
@@ -947,9 +947,9 @@ const PortalWallet: React.FC = () => {
 
         {/* Security note */}
         <div className="mt-6 text-center md:mt-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0d7377]/10 bg-[#e8f6f6] px-4 py-2.5">
-            <Shield size={12} className="text-[#0d7377]" />
-            <span className="text-[9px] font-medium text-[#0d7377] md:text-[12px]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#0d7377]/10 bg-[var(--hcb-e8f6f6)] px-4 py-2.5">
+            <Shield size={12} className="text-[var(--hcf-0d7377)]" />
+            <span className="text-[9px] font-medium text-[var(--hcf-0d7377)] md:text-[12px]">
               All credentials are encrypted end-to-end. We never store plaintext passwords.
             </span>
           </div>

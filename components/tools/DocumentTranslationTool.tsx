@@ -324,29 +324,29 @@ export default function DocumentTranslationTool({
         <div className="mb-6 flex items-center gap-2">
           <div className="rounded bg-teal-600 px-3 py-1 font-semibold text-white">Checkout</div>
 
-          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">Payment & Confirmation</h2>
+          <h2 className="text-xl font-bold text-strong sm:text-2xl">Payment & Confirmation</h2>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
           {/* LEFT COLUMN */}
           <div className="space-y-4 md:col-span-3">
             {/* Summary Card */}
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h4 className="text-xs font-bold tracking-tight text-slate-400 uppercase">
+            <div className="rounded-2xl border border-line bg-surface p-5">
+              <h4 className="text-xs font-bold tracking-tight text-faint uppercase">
                 Translation Request Summary
               </h4>
 
               <div className="mt-3 space-y-2">
-                <p className="text-sm font-semibold text-slate-800">{file?.name}</p>
+                <p className="text-sm font-semibold text-strong">{file?.name}</p>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-subtle">
                   Document Type:{" "}
-                  <span className="font-medium text-slate-700 capitalize">{documentType}</span>
+                  <span className="font-medium text-default capitalize">{documentType}</span>
                 </p>
 
                 {userNotes && (
-                  <p className="text-xs text-slate-500">
-                    Notes: <span className="font-medium text-slate-700">{userNotes}</span>
+                  <p className="text-xs text-subtle">
+                    Notes: <span className="font-medium text-default">{userNotes}</span>
                   </p>
                 )}
               </div>
@@ -355,31 +355,31 @@ export default function DocumentTranslationTool({
 
           {/* RIGHT COLUMN */}
           <div className="md:col-span-2">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/55 p-6">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface/55 p-6">
               <div>
-                <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-slate-900 uppercase">
+                <h4 className="mb-4 flex items-center gap-2 border-b pb-2 text-sm font-bold tracking-wider text-strong uppercase">
                   <ShoppingBag className="h-4 w-4 text-teal-600" />
                   Price Breakdown
                 </h4>
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-slate-600">
+                    <span className="font-medium text-default">
                       1x Document Translation Service
                     </span>
 
-                    <span className="font-bold text-slate-800">25 Credits ($25.00)</span>
+                    <span className="font-bold text-strong">25 Credits ($25.00)</span>
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-slate-600">Wallet Balance</span>
-                    <span className="font-bold text-slate-800">
+                    <span className="font-medium text-default">Wallet Balance</span>
+                    <span className="font-bold text-strong">
                       {walletLoading ? "..." : `${walletBalance ?? 0} Credits`}
                     </span>
                   </div>
 
                   {hasWalletCredits && (
-                    <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                    <div className="flex items-center justify-between text-sm text-brand-text">
                       <span className="font-medium">Balance After Booking</span>
                       <span className="font-bold">
                         {(walletBalance ?? 25) - costCredits} Credits
@@ -387,10 +387,10 @@ export default function DocumentTranslationTool({
                     </div>
                   )}
 
-                  <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
-                    <span className="text-base font-bold text-slate-900">Total Due</span>
+                  <div className="mt-2 flex items-center justify-between border-t border-line pt-4">
+                    <span className="text-base font-bold text-strong">Total Due</span>
 
-                    <span className="text-xl font-black text-slate-900">25 Credits ($25.00)</span>
+                    <span className="text-xl font-black text-strong">25 Credits ($25.00)</span>
                   </div>
                 </div>
               </div>
@@ -401,7 +401,7 @@ export default function DocumentTranslationTool({
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-6">
+              <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
                 <Button
                   onClick={hasWalletCredits ? onSubmit : () => onTopup(deficit)}
                   disabled={loading}
@@ -417,7 +417,7 @@ export default function DocumentTranslationTool({
                 <Button
                   onClick={onBack}
                   variant="outline"
-                  className="w-full border-slate-300 text-slate-700 hover:bg-slate-100 min-h-10 h-auto py-2 px-4 text-sm font-medium"
+                  className="w-full border-line-strong text-default hover:bg-surface-sunken min-h-10 h-auto py-2 px-4 text-sm font-medium"
                 >
                   Back
                 </Button>
@@ -536,7 +536,7 @@ export default function DocumentTranslationTool({
                       <FileText className="h-10 w-10 shrink-0 text-teal-700" />
                       <div className="overflow-hidden text-center sm:text-left">
                         <p className="max-w-[250px] truncate font-semibold">{file.name}</p>
-                        <p className="text-xs text-gray-500 sm:text-sm">
+                        <p className="text-xs text-subtle sm:text-sm">
                           {(file.size / 1024 / 1024).toFixed(2)} MB
                         </p>
                       </div>
@@ -547,7 +547,7 @@ export default function DocumentTranslationTool({
                       <p className="text-sm font-semibold">
                         {t("documentTranslation.uploadPage.clickDragDrop")}
                       </p>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-subtle">
                         {t("documentTranslation.uploadPage.pdfOnlyMax")}
                       </p>
                     </div>

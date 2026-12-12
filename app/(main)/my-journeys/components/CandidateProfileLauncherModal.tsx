@@ -231,7 +231,7 @@ export function CandidateProfileLauncherModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 14 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xl sm:p-8 lg:p-10 dark:border-slate-800 dark:bg-slate-900"
+          className="relative z-10 max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-line/90 bg-surface-raised p-6 shadow-2xl sm:p-8 lg:p-10"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
@@ -239,22 +239,22 @@ export function CandidateProfileLauncherModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-5 right-5 rounded-full p-2.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="absolute top-5 right-5 rounded-full p-2.5 text-faint transition-colors hover:bg-surface-sunken hover:text-default"
           >
             <X className="h-5 w-5" />
           </button>
 
           {/* Header */}
           <div className="text-center">
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-50 px-3.5 py-1 text-xs font-bold text-primary dark:border-teal-500/30 dark:bg-teal-950/40 dark:text-teal-300">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-brand-soft px-3.5 py-1 text-xs font-bold text-primary dark:border-teal-500/30 dark:bg-teal-950/40 dark:text-teal-300">
               <span>{journeyName}</span>
             </div>
 
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold tracking-tight text-strong sm:text-3xl md:text-4xl">
               Who&apos;s continuing this journey?
             </h2>
 
-            {/* <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400">
+            {/* <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-subtle sm:text-sm">
               Select a candidate profile to load their personal document vault, step-by-step
               roadmap, and isolated progress.
             </p> */}
@@ -306,7 +306,7 @@ export function CandidateProfileLauncherModal({
                       }
                     }
                   }}
-                  className="group relative flex w-44 cursor-pointer flex-col items-center justify-between rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/10 focus:outline-none sm:w-48 sm:p-4.5 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-teal-500"
+                  className="group relative flex w-44 cursor-pointer flex-col items-center justify-between rounded-3xl border border-line/80 bg-surface-raised p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/10 focus:outline-none sm:w-48 sm:p-4.5 dark:hover:border-teal-500"
                 >
                   {/* Hidden File Input for Avatar Upload */}
                   <input
@@ -366,7 +366,7 @@ export function CandidateProfileLauncherModal({
                             e.stopPropagation();
                           }}
                           title="Upload or change photo"
-                          className="absolute right-1.5 bottom-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-slate-950/70 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-teal-300 hover:bg-primary dark:border-slate-700"
+                          className="absolute right-1.5 bottom-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-slate-950/70 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-brand/40 hover:bg-primary dark:border-slate-700"
                         >
                           <Camera className="h-3.5 w-3.5 text-teal-300" />
                         </button>
@@ -405,7 +405,7 @@ export function CandidateProfileLauncherModal({
                               }
                             }}
                             placeholder="Candidate Name"
-                            className="w-28 rounded-lg border border-teal-500/50 bg-white px-2 py-1 text-xs font-bold text-slate-800 shadow-xs focus:ring-2 focus:ring-primary/40 focus:outline-none sm:w-32 dark:bg-slate-800 dark:text-slate-100"
+                            className="w-28 rounded-lg border border-teal-500/50 bg-surface-raised px-2 py-1 text-xs font-bold text-strong shadow-xs focus:ring-2 focus:ring-primary/40 focus:outline-none sm:w-32"
                             autoFocus
                           />
                           <button
@@ -431,7 +431,7 @@ export function CandidateProfileLauncherModal({
                             }}
                             onMouseDown={(e) => e.stopPropagation()}
                             onPointerDown={(e) => e.stopPropagation()}
-                            className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-200 text-slate-600 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-300"
+                            className="flex h-6 w-6 items-center justify-center rounded-md bg-line text-default hover:bg-slate-300 dark:bg-slate-700"
                             title="Cancel"
                           >
                             <X className="h-3.5 w-3.5" />
@@ -441,7 +441,7 @@ export function CandidateProfileLauncherModal({
                         <div className="flex items-center justify-center gap-1.5">
                           <span
                             title={displayName}
-                            className="max-w-[130px] truncate text-sm font-bold text-slate-800 transition-colors group-hover:text-primary sm:max-w-[145px] sm:text-base dark:text-slate-100 dark:group-hover:text-teal-400"
+                            className="max-w-[130px] truncate text-sm font-bold text-strong transition-colors group-hover:text-primary sm:max-w-[145px] sm:text-base dark:group-hover:text-teal-400"
                           >
                             {displayName}
                           </span>
@@ -455,7 +455,7 @@ export function CandidateProfileLauncherModal({
                             onMouseDown={(e) => e.stopPropagation()}
                             onPointerDown={(e) => e.stopPropagation()}
                             title="Change name"
-                            className="flex h-5 w-5 items-center justify-center rounded-full text-slate-400 opacity-60 transition-all hover:bg-slate-100 hover:text-primary hover:opacity-100 dark:hover:bg-slate-800"
+                            className="flex h-5 w-5 items-center justify-center rounded-full text-faint opacity-60 transition-all hover:bg-surface-sunken hover:text-primary hover:opacity-100"
                           >
                             <Pencil className="h-3 w-3" />
                           </button>
@@ -463,7 +463,7 @@ export function CandidateProfileLauncherModal({
                       )}
 
                       {/* {relationDisplay && (
-                        <span className="mt-1 inline-flex items-center rounded-full border border-teal-500/15 bg-teal-50 px-2.5 py-0.5 text-[10px] font-semibold text-primary dark:border-teal-500/25 dark:bg-teal-950/40 dark:text-teal-300">
+                        <span className="mt-1 inline-flex items-center rounded-full border border-teal-500/15 bg-brand-soft px-2.5 py-0.5 text-[10px] font-semibold text-primary dark:border-teal-500/25 dark:bg-teal-950/40 dark:text-teal-300">
                           {relationDisplay}
                         </span>
                       )} */}
@@ -474,22 +474,22 @@ export function CandidateProfileLauncherModal({
                   {(() => {
                     const candProgress = getCandidateProgress(candidate.id);
                     return (
-                      <div className="mt-4 w-full border-t border-slate-100 pt-3 dark:border-slate-800">
+                      <div className="mt-4 w-full border-t border-line pt-3">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+                          <span className="text-[10px] font-bold tracking-wider text-faint uppercase">
                             Progress
                           </span>
                           <span className="font-bold text-primary dark:text-teal-400">
                             {candProgress.percent}%
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-sunken">
                           <div
                             className="h-full rounded-full bg-linear-to-r from-primary to-[#32e0c4] transition-all duration-500"
                             style={{ width: `${candProgress.percent}%` }}
                           />
                         </div>
-                        <p className="mt-1 text-center text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                        <p className="mt-1 text-center text-[10px] font-medium text-faint">
                           {candProgress.completed} of {candProgress.total} steps
                         </p>
                       </div>
@@ -513,7 +513,7 @@ export function CandidateProfileLauncherModal({
               className="group flex flex-col items-center justify-center self-center focus:outline-none"
             >
               {/* Plus Tile */}
-              <div className="relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-primary/30 bg-[#f0f9fa]/80 shadow-xs transition-all duration-200 group-hover:scale-105 group-hover:shadow-[0_12px_28px_rgba(13,115,119,0.18)] hover:border-primary hover:bg-[#e4f4f5] sm:h-28 sm:w-28 sm:rounded-3xl dark:border-slate-700 dark:bg-slate-800/40 dark:hover:border-teal-400 dark:hover:bg-slate-800/80">
+              <div className="relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-primary/30 bg-[var(--hcb-f0f9fa)]/80 shadow-xs transition-all duration-200 group-hover:scale-105 group-hover:shadow-[0_12px_28px_rgba(13,115,119,0.18)] hover:border-primary hover:bg-[var(--hcb-e4f4f5)] sm:h-28 sm:w-28 sm:rounded-3xl dark:border-slate-700 dark:bg-slate-800/40 dark:hover:border-teal-400 dark:hover:bg-slate-800/80">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary/40 text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-white dark:border-teal-500/40 dark:text-teal-300 dark:group-hover:bg-teal-600">
                   <Plus className="h-5 w-5" />
                 </div>
@@ -521,10 +521,10 @@ export function CandidateProfileLauncherModal({
 
               {/* Label */}
               <div className="mt-3 flex flex-col items-center text-center">
-                <span className="text-xs font-bold text-slate-700 transition-colors group-hover:text-primary sm:text-sm dark:text-slate-300 dark:group-hover:text-teal-400">
+                <span className="text-xs font-bold text-default transition-colors group-hover:text-primary sm:text-sm dark:group-hover:text-teal-400">
                   Add Profile
                 </span>
-                <span className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="mt-0.5 text-[11px] text-subtle">
                   Add another Parent
                 </span>
               </div>
@@ -532,7 +532,7 @@ export function CandidateProfileLauncherModal({
           </div>
 
           {/* Footer Notice */}
-          <div className="mt-10 border-t border-slate-100 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <div className="mt-10 border-t border-line pt-4 text-center text-xs text-subtle">
             <span className="inline-flex items-center justify-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-primary dark:text-teal-400" />
               <span>

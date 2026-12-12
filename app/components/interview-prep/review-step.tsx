@@ -161,8 +161,8 @@ export function ReviewStep({
                 transition={{ delay: idx * 0.05 }}
                 className="overflow-hidden rounded-xl border-2 transition-all hover:shadow-lg"
                 style={{
-                  borderColor: isExpanded ? "rgba(13,115,119,0.3)" : "rgba(0,0,0,0.08)",
-                  backgroundColor: isExpanded ? "#ffffff" : "#fafafa",
+                  borderColor: isExpanded ? "rgba(13,115,119,0.3)" : "var(--line)",
+                  backgroundColor: isExpanded ? "var(--surface-raised)" : "var(--surface)",
                 }}
               >
                 {/* Header */}

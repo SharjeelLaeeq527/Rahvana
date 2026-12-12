@@ -73,7 +73,7 @@ export function DocumentCard({
     if (!uploadedDoc) {
       // Show "Missing" for documents not yet uploaded
       return (
-        <Badge className="flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-1 text-[10.5px] font-bold text-rose-600 hover:bg-rose-50">
+        <Badge className="flex items-center gap-1 rounded-full border border-danger/25 bg-danger-soft px-2 py-1 text-[10.5px] font-bold text-danger hover:bg-danger-soft">
           <AlertCircle className="w-3 h-3" />
           {t("documentVaultPage.components.documentCard.status.missing")}
         </Badge>
@@ -131,10 +131,10 @@ export function DocumentCard({
 
     const color = getExpirationStatusColor(uploadedDoc);
     const colorClass = {
-      red: "text-red-600",
-      yellow: "text-yellow-600",
-      green: "text-green-600",
-      gray: "text-gray-600",
+      red: "text-danger",
+      yellow: "text-warning",
+      green: "text-success",
+      gray: "text-default",
     }[color];
 
     return (
@@ -146,7 +146,7 @@ export function DocumentCard({
   };
 
   return (
-    <Card className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_2px_8px_rgba(22,48,44,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F8F80]/35 hover:shadow-[0_16px_36px_-18px_rgba(10,79,73,0.30)] dark:border-slate-800 dark:bg-slate-900">
+    <Card className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line/80 bg-surface-raised shadow-[0_2px_8px_rgba(22,48,44,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0F8F80]/35 hover:shadow-[0_16px_36px_-18px_rgba(10,79,73,0.30)]">
       {/* Top Status Bar */}
       <div
         className={`h-[3px] w-full ${
@@ -165,7 +165,7 @@ export function DocumentCard({
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border ${uploadedDoc ? "border-emerald-100 bg-emerald-50 text-emerald-600" : "border-slate-200 bg-slate-50 text-slate-500"}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border ${uploadedDoc ? "border-success/15 bg-success-soft text-success" : "border-line bg-surface text-subtle"}`}
               >
                 <FileText className="h-5 w-5" />
               </div>
@@ -189,7 +189,7 @@ export function DocumentCard({
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="h-8 w-8 p-0 text-emerald-600"
+                      className="h-8 w-8 p-0 text-success"
                       onClick={() => {
                         onRename?.(editValue);
                         setIsEditing(false);
@@ -200,20 +200,20 @@ export function DocumentCard({
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="h-8 w-8 p-0 text-red-500"
+                      className="h-8 w-8 p-0 text-danger"
                       onClick={() => setIsEditing(false)}
                     >
                       <X className="w-4 h-4" />
                     </Button>
                   </div>
                 ) : (
-                  <h3 className="flex flex-wrap items-center gap-1.5 text-[15px] leading-snug font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  <h3 className="flex flex-wrap items-center gap-1.5 text-[15px] leading-snug font-extrabold tracking-tight text-strong dark:text-white">
                     {t(`documentVaultPage.documents.${documentDef.id}.name`) !==
                     `documentVaultPage.documents.${documentDef.id}.name`
                       ? t(`documentVaultPage.documents.${documentDef.id}.name`)
                       : documentDef.name}
                     {applicantLabel && (
-                      <span className="inline-flex items-center rounded-full border border-[#d0e4f7] bg-[#f8fbff] px-2 py-0.5 text-[10.5px] font-semibold text-[#2d4a6e]">
+                      <span className="inline-flex items-center rounded-full border border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f8fbff)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--hcf-2d4a6e)]">
                         {applicantLabel}
                       </span>
                     )}
@@ -230,7 +230,7 @@ export function DocumentCard({
                           }}
                           title="Rename"
                         >
-                          <Edit2 className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
+                          <Edit2 className="w-3.5 h-3.5 text-faint hover:text-default" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -247,13 +247,13 @@ export function DocumentCard({
                       </div>
                     )}
                     {documentDef.required && (
-                      <span className="text-red-500 ml-1 font-black">*</span>
+                      <span className="text-danger ml-1 font-black">*</span>
                     )}
                   </h3>
                 )}
               </div>
             </div>
-            <p className="mt-2 line-clamp-2 text-[12.5px] leading-[1.55] font-medium text-slate-500 dark:text-slate-400">
+            <p className="mt-2 line-clamp-2 text-[12.5px] leading-[1.55] font-medium text-subtle">
               {t(`documentVaultPage.documents.${documentDef.id}.description`) !==
               `documentVaultPage.documents.${documentDef.id}.description`
                 ? t(`documentVaultPage.documents.${documentDef.id}.description`)
@@ -266,13 +266,13 @@ export function DocumentCard({
         {/* Info Grid */}
         <div className="grid grid-cols-2 gap-3 mb-5">
           <div className="space-y-1">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+            <span className="text-[10px] font-black uppercase tracking-widest text-faint">
               {t("documentVaultPage.components.documentCard.owner")}
             </span>
             <div className="flex flex-wrap gap-1">{getRoleBadges()}</div>
           </div>
           <div className="space-y-1">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+            <span className="text-[10px] font-black uppercase tracking-widest text-faint">
               {t("documentVaultPage.components.documentCard.process")}
             </span>
             <div className="flex flex-wrap gap-1">{getStageBadges()}</div>
@@ -281,9 +281,9 @@ export function DocumentCard({
 
         {/* Uploaded File Details (Glassmorphism card) */}
         {uploadedDoc && (
-          <div className="relative mb-5 overflow-hidden space-y-3 rounded-[14px] border border-slate-200/70 bg-slate-50/80 p-4 dark:border-slate-700/50 dark:bg-slate-800/50">
+          <div className="relative mb-5 overflow-hidden space-y-3 rounded-[14px] border border-line/70 bg-surface/80 p-4">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-bold text-slate-500 uppercase tracking-tight">
+              <span className="font-bold text-subtle uppercase tracking-tight">
                 {documentDef.multipleFilesAllowed && !documentDef.id.startsWith("dynamic-")
                   ? "Latest Upload"
                   : t("documentVaultPage.components.documentCard.activeVersion")}
@@ -291,7 +291,7 @@ export function DocumentCard({
               {!(documentDef.multipleFilesAllowed && !documentDef.id.startsWith("dynamic-")) && (
                 <Badge
                   variant="secondary"
-                  className="h-5 px-1.5 text-[10px] font-black bg-white dark:bg-slate-700 shadow-sm border-none"
+                  className="h-5 px-1.5 text-[10px] font-black bg-surface-raised shadow-sm border-none"
                 >
                   v{uploadedDoc.version}
                 </Badge>
@@ -300,12 +300,12 @@ export function DocumentCard({
 
             <div className="space-y-1">
               <p
-                className="text-xs font-extrabold text-slate-900 dark:text-white truncate"
+                className="text-xs font-extrabold text-strong dark:text-white truncate"
                 title={uploadedDoc.standardizedFilename}
               >
                 {getShortDisplayName(uploadedDoc.standardizedFilename, documentDef.name)}
               </p>
-              <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
+              <div className="flex items-center gap-2 text-[10px] font-bold text-faint uppercase tracking-tighter">
                 <span>{formatFileSize(uploadedDoc.fileSize, t)}</span>
                 <span className="h-1 w-1 rounded-full bg-slate-300"></span>
                 <span>{new Date(uploadedDoc.uploadedAt).toLocaleDateString()}</span>
@@ -313,8 +313,8 @@ export function DocumentCard({
             </div>
 
             {uploadedDoc.expirationDate && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+              <div className="pt-2 border-t border-line flex items-center justify-between">
+                <span className="text-[10px] font-black text-faint uppercase tracking-widest">
                   {t("documentVaultPage.components.documentCard.validity")}
                 </span>
                 {getExpirationInfo()}
@@ -344,7 +344,7 @@ export function DocumentCard({
               <Button
                 onClick={onOpenWizard}
                 variant="outline"
-                className="h-10 flex-1 rounded-[12px] border border-slate-200 text-[12.5px] font-bold text-slate-700"
+                className="h-10 flex-1 rounded-[12px] border border-line text-[12.5px] font-bold text-default"
               >
                 {t("documentVaultPage.components.documentCard.learnHow")}
               </Button>
@@ -355,7 +355,7 @@ export function DocumentCard({
                 onClick={onPreview}
                 variant="secondary"
                 size="sm"
-                className="h-9 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"
+                className="h-9 px-3 bg-surface-sunken hover:bg-slate-200"
                 title={t("documentVaultPage.components.documentCard.preview")}
               >
                 <Eye className="w-4 h-4" />

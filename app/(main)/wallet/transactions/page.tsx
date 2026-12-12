@@ -91,11 +91,11 @@ type LedgerView = {
 const STAT_TONES = {
   teal: {
     wash: "from-rahvana-primary-pale/70",
-    icon: "bg-rahvana-primary-pale text-rahvana-primary",
+    icon: "bg-rahvana-primary-pale text-rahvana-primary dark:text-brand-text",
   },
-  violet: { wash: "from-violet-50/80", icon: "bg-violet-50 text-violet-600" },
-  amber: { wash: "from-amber-50/80", icon: "bg-amber-50 text-amber-600" },
-  emerald: { wash: "from-emerald-50/80", icon: "bg-emerald-50 text-emerald-600" },
+  violet: { wash: "from-violet-50/80 dark:from-violet-950/30", icon: "bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400" },
+  amber: { wash: "from-warning-soft/80", icon: "bg-warning-soft text-warning" },
+  emerald: { wash: "from-success-soft/80", icon: "bg-success-soft text-success" },
 } as const;
 
 function StatCard({
@@ -114,14 +114,14 @@ function StatCard({
   unit?: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
+    <div className="relative overflow-hidden rounded-2xl border border-line/80 bg-surface-raised p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent ${STAT_TONES[tone].wash}`}
       />
       <div className="relative flex h-full flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
-          <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">{label}</p>
+          <p className="text-[11px] font-bold tracking-wide text-subtle uppercase">{label}</p>
           <span
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 ring-inset ${STAT_TONES[tone].icon}`}
           >
@@ -129,15 +129,15 @@ function StatCard({
           </span>
         </div>
         <div className="mt-4">
-          <p className="text-[26px] leading-none font-extrabold text-[#0a1128] tabular-nums">
+          <p className="text-[26px] leading-none font-extrabold text-[var(--hcf-0a1128)] tabular-nums">
             {value}
             {unit && (
-              <span className="ml-1.5 text-[11px] font-bold tracking-wide text-slate-400 uppercase">
+              <span className="ml-1.5 text-[11px] font-bold tracking-wide text-faint uppercase">
                 {unit}
               </span>
             )}
           </p>
-          <p className="mt-2 text-[11.5px] font-medium text-slate-400">{caption}</p>
+          <p className="mt-2 text-[11.5px] font-medium text-faint">{caption}</p>
         </div>
       </div>
     </div>
@@ -284,7 +284,7 @@ export default function WalletTransactionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] pt-12 sm:pt-16">
+    <div className="min-h-screen bg-[var(--hcb-f6f4ef)] pt-12 sm:pt-16">
       <div className="w-full">
         {/* Hero Header Deck */}
         <header className="relative overflow-hidden bg-[#0A4F49] px-4 py-10 pb-20 text-white sm:px-6 lg:px-10">
@@ -432,11 +432,11 @@ export default function WalletTransactionsPage() {
             </div>
 
             <div className="flex items-center">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white px-5 py-3 shadow-xl shadow-black/10">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-surface-raised px-5 py-3 shadow-xl shadow-black/10">
                 <RahvanaCoin size={36} />
                 <div>
-                  <p className="text-[13px] font-bold text-[#0a1128]">Universal 1:1 Parity</p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[13px] font-bold text-[var(--hcf-0a1128)]">Universal 1:1 Parity</p>
+                  <p className="text-[11px] text-subtle">
                     1 Credit = $1.00 USD for all services
                   </p>
                 </div>
@@ -450,12 +450,12 @@ export default function WalletTransactionsPage() {
           {/* Overview Grid */}
           <section className="grid gap-5 lg:grid-cols-12">
             {/* Balance Card */}
-            <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[#0f8f80]/30 bg-gradient-to-br from-[#E8F6F3] to-[#D8EFEA] p-6 text-[#0a1128] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/50 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)] sm:p-7 lg:col-span-5">
+            <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[#0f8f80]/30 bg-gradient-to-br from-[var(--hcb-e8f6f3)] to-[var(--hcb-d8efea)] p-6 text-[var(--hcf-0a1128)] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/50 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)] sm:p-7 lg:col-span-5">
               <div className="pointer-events-none absolute -right-6 -bottom-6 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(15,143,128,0.14),transparent_70%)]" />
 
               <div className="relative z-10">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-[13.5px] font-bold tracking-wide text-[#0a4f49]">
+                  <span className="flex items-center gap-1.5 text-[13.5px] font-bold tracking-wide text-[var(--hcf-0a4f49)]">
                     Available Credits
                     <span title="Your available wallet balance">
                       <HelpCircle size={14} className="opacity-80" />
@@ -464,15 +464,15 @@ export default function WalletTransactionsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2">
-                  <span className="font-serif text-[38px] leading-none font-bold tracking-tight text-[#0a4f49] sm:text-[46px]">
+                  <span className="font-serif text-[38px] leading-none font-bold tracking-tight text-[var(--hcf-0a4f49)] sm:text-[46px]">
                     {balance !== null ? formatCredits(balance) : walletLoading ? "…" : "0"}
                   </span>
 
-                  <span className="rounded-md bg-[#0a4f49]/10 px-2 py-1 text-[11px] font-bold tracking-wider text-[#0a4f49] uppercase">
+                  <span className="rounded-md bg-[#0a4f49]/10 px-2 py-1 text-[11px] font-bold tracking-wider text-[var(--hcf-0a4f49)] uppercase">
                     Credits
                   </span>
 
-                  <span className="text-[13px] font-medium text-slate-500 sm:text-[14px]">
+                  <span className="text-[13px] font-medium text-subtle sm:text-[14px]">
                     {balance !== null ? `≈ ${formatUsd(balance)} USD` : ""}
                   </span>
                 </div>
@@ -493,22 +493,22 @@ export default function WalletTransactionsPage() {
             {/* Metrics Cluster */}
             <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
               {/* Total Credits Added */}
-              <div className="relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
+              <div className="relative flex flex-col justify-between rounded-2xl border border-line bg-surface-raised p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
                 <div className="mb-5 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                  <span className="text-[11px] font-bold tracking-wider text-subtle uppercase">
                     Total Credits Added
                   </span>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e8f6f3] text-[#0a4f49]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--hcb-e8f6f3)] text-[var(--hcf-0a4f49)]">
                     <ArrowDownLeft size={18} strokeWidth={2.5} />
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[#0a1128]">
+                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[var(--hcf-0a1128)]">
                     <span>{summary ? formatCredits(summary.totalAdded) : "—"}</span>
-                    <span className="text-[11.5px] font-semibold text-slate-400">Credits</span>
+                    <span className="text-[11.5px] font-semibold text-faint">Credits</span>
                   </div>
-                  <p className="mt-1.5 text-[12px] text-slate-500">
+                  <p className="mt-1.5 text-[12px] text-subtle">
                     {summary
                       ? `${formatUsd(summary.totalAdded) || "$0.00"} cumulative deposits`
                       : "Awaiting ledger summary"}
@@ -517,36 +517,36 @@ export default function WalletTransactionsPage() {
               </div>
 
               {/* Credits Spent */}
-              <div className="relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
+              <div className="relative flex flex-col justify-between rounded-2xl border border-line bg-surface-raised p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
                 <div className="mb-5 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                  <span className="text-[11px] font-bold tracking-wider text-subtle uppercase">
                     Credits Spent
                   </span>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300">
                     <Wallet size={18} />
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[#0a1128]">
+                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[var(--hcf-0a1128)]">
                     <span>{summary ? formatCredits(summary.totalSpent) : "—"}</span>
-                    <span className="text-[11.5px] font-semibold text-slate-400">Credits</span>
+                    <span className="text-[11.5px] font-semibold text-faint">Credits</span>
                   </div>
-                  <p className="mt-1.5 text-[12px] text-slate-500">Tools, guides &amp; services</p>
+                  <p className="mt-1.5 text-[12px] text-subtle">Tools, guides &amp; services</p>
                 </div>
               </div>
 
               {/* Pending Items */}
-              <div className="relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
+              <div className="relative flex flex-col justify-between rounded-2xl border border-line bg-surface-raised p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/25 hover:shadow-md">
                 <div className="mb-5 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                  <span className="text-[11px] font-bold tracking-wider text-subtle uppercase">
                     Pending Items
                   </span>
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       summary && summary.pendingCount > 0
-                        ? "bg-amber-100 text-amber-700"
-                        : "bg-emerald-100 text-emerald-700"
+                        ? "bg-warning-soft text-warning"
+                        : "bg-success-soft text-success"
                     }`}
                   >
                     {summary && summary.pendingCount > 0 ? (
@@ -558,14 +558,14 @@ export default function WalletTransactionsPage() {
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[#0a1128]">
+                  <div className="flex flex-wrap items-baseline gap-1.5 text-[24px] leading-tight font-bold text-[var(--hcf-0a1128)]">
                     <span>{summary ? formatCredits(summary.pendingCount) : "—"}</span>
-                    <span className="text-[11.5px] font-semibold text-slate-400">Credits</span>
+                    <span className="text-[11.5px] font-semibold text-faint">Credits</span>
                   </div>
 
                   <p
                     className={`mt-1.5 flex items-center gap-1 text-[12px] font-semibold ${
-                      summary && summary.pendingCount > 0 ? "text-amber-700" : "text-emerald-700"
+                      summary && summary.pendingCount > 0 ? "text-warning" : "text-success"
                     }`}
                   >
                     {summary && summary.pendingCount > 0
@@ -578,21 +578,21 @@ export default function WalletTransactionsPage() {
           </section>
 
           {/* ---------------- Transaction history ---------------- */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-sm">
             {/* Card head */}
             <div className="flex flex-wrap items-start justify-between gap-4 px-6 py-5">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h2 className="text-[19px] font-extrabold tracking-tight text-[#0a1128]">
+                  <h2 className="text-[19px] font-extrabold tracking-tight text-[var(--hcf-0a1128)]">
                     Transaction History
                   </h2>
                   {pagination && (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11.5px] font-bold text-slate-600 tabular-nums">
+                    <span className="rounded-full bg-surface-sunken px-2.5 py-1 text-[11.5px] font-bold text-default tabular-nums">
                       {pagination.total} transactions
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[13px] text-slate-500">
+                <p className="mt-1 text-[13px] text-subtle">
                   Complete audit trail of top-ups, tool &amp; guide unlocks, booked services, and
                   refunds.
                 </p>
@@ -601,7 +601,7 @@ export default function WalletTransactionsPage() {
                 type="button"
                 onClick={downloadStatement}
                 disabled={downloading}
-                className="hover:border-rahvana-primary/40 hover:text-rahvana-primary-dark inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-slate-700 shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                className="hover:border-rahvana-primary/40 hover:text-rahvana-primary-dark dark:hover:text-brand-text inline-flex items-center gap-2 rounded-xl border border-line bg-surface-raised px-4 py-2.5 text-[13px] font-bold text-default shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {downloading ? (
                   <>
@@ -618,11 +618,11 @@ export default function WalletTransactionsPage() {
             </div>
 
             {/* Toolbar: search left, filters + date range right */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-line bg-surface/60 px-4 py-3 sm:px-6 sm:py-4">
               <div className="relative w-full min-w-0 sm:w-auto sm:max-w-xs sm:min-w-[220px] sm:flex-1">
                 <Search
                   size={15}
-                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-faint"
                   aria-hidden="true"
                 />
                 <input
@@ -631,13 +631,13 @@ export default function WalletTransactionsPage() {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by description or reference…"
                   aria-label="Search transactions"
-                  className="focus:border-rahvana-primary/50 focus:ring-rahvana-primary/15 w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-[13px] font-medium text-slate-700 placeholder:text-slate-400 focus:ring-2 focus:outline-none"
+                  className="focus:border-rahvana-primary/50 focus:ring-rahvana-primary/15 w-full rounded-xl border border-line bg-surface-raised py-2 pr-3 pl-9 text-[13px] font-medium text-default placeholder:text-faint focus:ring-2 focus:outline-none"
                 />
               </div>
 
               <div className="flex w-full max-w-full min-w-0 flex-wrap items-center justify-between gap-3 sm:ml-auto sm:w-auto sm:flex-nowrap sm:justify-end">
                 <div
-                  className="scrollbar-hide flex w-full max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-slate-100 p-1 whitespace-nowrap sm:w-fit"
+                  className="scrollbar-hide flex w-full max-w-full min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-surface-sunken p-1 whitespace-nowrap sm:w-fit"
                   role="group"
                   aria-label="Filter transactions"
                 >
@@ -650,8 +650,8 @@ export default function WalletTransactionsPage() {
                       title={LEDGER_FILTER_HINTS[f]}
                       className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold whitespace-nowrap transition-all ${
                         filter === f
-                          ? "text-rahvana-primary-dark bg-white shadow-sm"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "text-rahvana-primary-dark dark:text-brand-text bg-surface-raised shadow-sm"
+                          : "text-subtle hover:text-default"
                       }`}
                     >
                       {LEDGER_FILTER_LABELS[f]}
@@ -669,17 +669,17 @@ export default function WalletTransactionsPage() {
                     }))}
                     placeholder="Select date range"
                     className="w-[150px]"
-                    triggerClassName="h-10 min-h-10 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-slate-600 shadow-none hover:border-slate-300"
+                    triggerClassName="h-10 min-h-10 rounded-xl border border-line bg-surface-raised px-3 text-[12.5px] font-semibold text-default shadow-none hover:border-line-strong"
                   />
                 </div>
               </div>
             </div>
 
             {/* Table */}
-            <div className="border-t border-slate-100">
+            <div className="border-t border-line">
               {error ? (
                 <div className="px-6 py-14 text-center">
-                  <p className="mx-auto max-w-md text-[13.5px] font-semibold text-red-600">
+                  <p className="mx-auto max-w-md text-[13.5px] font-semibold text-danger">
                     {error}
                   </p>
                   <button
@@ -700,11 +700,11 @@ export default function WalletTransactionsPage() {
                 </div>
               ) : rows.length === 0 ? (
                 <div className="px-6 py-16 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-sunken text-subtle">
                     <Coins size={24} aria-hidden="true" />
                   </span>
-                  <p className="mt-4 text-[15px] font-bold text-slate-800">No transactions found</p>
-                  <p className="mx-auto mt-1 max-w-sm text-[13px] text-slate-500">
+                  <p className="mt-4 text-[15px] font-bold text-strong">No transactions found</p>
+                  <p className="mx-auto mt-1 max-w-sm text-[13px] text-subtle">
                     {debouncedSearch || filter !== "all" || days !== 0
                       ? "Nothing matches the current filters. Try widening the range or clearing the search."
                       : "Top up your wallet or unlock a tool to start your credit history."}
@@ -714,7 +714,7 @@ export default function WalletTransactionsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[900px] border-collapse text-left">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50/80">
+                      <tr className="border-b border-line bg-surface/80">
                         {[
                           "Transaction Details",
                           "Date & Time",
@@ -725,7 +725,7 @@ export default function WalletTransactionsPage() {
                         ].map((h, i) => (
                           <th
                             key={i}
-                            className={`px-4 py-3 text-[10.5px] font-bold tracking-[0.06em] whitespace-nowrap text-slate-500 uppercase ${i >= 5 ? "text-right" : ""}`}
+                            className={`px-4 py-3 text-[10.5px] font-bold tracking-[0.06em] whitespace-nowrap text-subtle uppercase ${i >= 5 ? "text-right" : ""}`}
                           >
                             {h}
                           </th>
@@ -744,7 +744,7 @@ export default function WalletTransactionsPage() {
                         return (
                           <tr
                             key={t.id}
-                            className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/70"
+                            className="border-b border-line last:border-b-0 hover:bg-surface/70"
                           >
                             {/* Details */}
                             <td className="px-4 py-3.5">
@@ -756,16 +756,16 @@ export default function WalletTransactionsPage() {
                                   <Icon size={16} />
                                 </span>
                                 <div className="max-w-[300px] min-w-0">
-                                  <p className="truncate text-[13.5px] font-bold text-slate-800">
+                                  <p className="truncate text-[13.5px] font-bold text-strong">
                                     {t.description}
                                   </p>
-                                  <p className="truncate text-[11.5px] font-medium text-slate-400">
+                                  <p className="truncate text-[11.5px] font-medium text-faint">
                                     {resource ?? paymentMethodFor(t)}
                                   </p>
                                 </div>
                               </div>
                             </td>
-                            <td className="px-4 py-3.5 text-[12.5px] font-medium whitespace-nowrap text-slate-500">
+                            <td className="px-4 py-3.5 text-[12.5px] font-medium whitespace-nowrap text-subtle">
                               {formatDateTime(t.created_at)}
                             </td>
                             <td className="px-4 py-3.5">
@@ -784,7 +784,7 @@ export default function WalletTransactionsPage() {
                             </td>
                             <td className="px-4 py-3.5 text-right whitespace-nowrap">
                               <span
-                                className={`text-[13.5px] font-extrabold tabular-nums ${debit ? "text-slate-900" : "text-emerald-600"}`}
+                                className={`text-[13.5px] font-extrabold tabular-nums ${debit ? "text-strong" : "text-success"}`}
                               >
                                 {formatSignedCredits(t.amount)}
                               </span>
@@ -796,7 +796,7 @@ export default function WalletTransactionsPage() {
                                 onClick={() => setDetail(t)}
                                 aria-label={`View details for ${t.description}`}
                                 title="View transaction details"
-                                className="hover:border-rahvana-primary/40 hover:bg-rahvana-primary-pale hover:text-rahvana-primary-dark inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors"
+                                className="hover:border-rahvana-primary/40 hover:bg-rahvana-primary-pale hover:text-rahvana-primary-dark dark:hover:text-brand-text inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-raised text-subtle shadow-sm transition-colors"
                               >
                                 <Info size={15} strokeWidth={2.25} aria-hidden="true" />
                               </button>
@@ -812,8 +812,8 @@ export default function WalletTransactionsPage() {
 
             {/* Pagination footer — shared Pagination component */}
             {pagination && pagination.total > 0 && pagination.totalPages > 1 && (
-              <div className="border-t border-slate-100 px-3 py-4 sm:px-4">
-                <p className="px-3 text-[12.5px] font-medium text-slate-500 tabular-nums sm:hidden">
+              <div className="border-t border-line px-3 py-4 sm:px-4">
+                <p className="px-3 text-[12.5px] font-medium text-subtle tabular-nums sm:hidden">
                   Showing {rangeStart}–{rangeEnd} of {pagination.total} transactions
                 </p>
                 <Pagination
@@ -826,7 +826,7 @@ export default function WalletTransactionsPage() {
             )}
           </div>
 
-          <p className="mt-4 text-center text-[11.5px] text-slate-400">
+          <p className="mt-4 text-center text-[11.5px] text-faint">
             Journey tools on your subscription plan never spend wallet credits. Every line here is a
             standalone purchase or top-up.
           </p>

@@ -240,25 +240,25 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               <X size={16} />
             </button>
 
-            <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4 border-b border-[#e2e8f0] bg-gradient-to-b from-[#f4faf9] to-white">
+            <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4 border-b border-[var(--line)] bg-gradient-to-b from-[var(--hcb-f4faf9)] to-white">
               <div className="flex items-center gap-3 pr-10">
-                <div className="w-10 h-10 rounded-xl bg-[#0d7377]/10 flex items-center justify-center text-[#0d7377] shrink-0 border border-[#0d7377]/20">
+                <div className="w-10 h-10 rounded-xl bg-[#0d7377]/10 flex items-center justify-center text-[var(--hcf-0d7377)] shrink-0 border border-[#0d7377]/20">
                   {icon}
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base sm:text-lg font-bold text-[#0c1b33] leading-tight">
+                    <h2 className="text-base sm:text-lg font-bold text-[var(--hcf-0c1b33)] leading-tight">
                       {portalType} Credentials
                     </h2>
                     {displayName && (
-                      <span className="rounded-full bg-[#0d7377]/10 border border-[#0d7377]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#0d7377]">
+                      <span className="rounded-full bg-[#0d7377]/10 border border-[#0d7377]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--hcf-0d7377)]">
                         {displayName}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-[12px] text-[#64748b] mt-0.5">
+                  <p className="text-[12px] text-[var(--text-subtle)] mt-0.5">
                     Revealed sensitive data automatically hides after 30 seconds.
                   </p>
                 </div>
@@ -269,13 +269,13 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               {portalType === "NVC" && (
                 <>
               {/* Case Number */}
-              <div className="p-4 rounded-xl bg-[#f8fafa] border border-[#e0f0f0]">
-                <label className="block text-[11px] font-semibold text-[#67737e] uppercase tracking-wide mb-1">
+              <div className="p-4 rounded-xl bg-[var(--hcb-f8fafa)] border border-[var(--hcl-e0f0f0)]">
+                <label className="block text-[11px] font-semibold text-[var(--hcf-67737e)] uppercase tracking-wide mb-1">
                   NVC Case Number
                 </label>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-medium text-[#0a1128] font-mono">
+                  <span className="text-[14px] font-medium text-[var(--hcf-0a1128)] font-mono">
                     {loadingCaseNumber ? "Decrypting..." : revealedCaseNumber || "••••••••"}
                   </span>
 
@@ -283,7 +283,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     {revealedCaseNumber && (
                       <button
                         onClick={() => copyToClipboard(revealedCaseNumber, "case_number")}
-                        className="text-[#9ca3af] hover:text-[#0d7377]"
+                        className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                       >
                         {copiedField === "case_number" ? (
                           <Check size={14} className="text-[#32e0c4]" />
@@ -296,7 +296,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     <button
                       onClick={handleRevealNVCCaseNumber}
                       disabled={loadingCaseNumber}
-                      className="text-[#9ca3af] hover:text-[#0d7377]"
+                      className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                     >
                       {revealedCaseNumber ? <Eye size={16} /> : <EyeOff size={16} />}
                     </button>
@@ -305,13 +305,13 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               </div>
 
               {/* Invoice ID */}
-              <div className="p-4 rounded-xl bg-[#f8fafa] border border-[#e0f0f0]">
-                <label className="block text-[11px] font-semibold text-[#67737e] uppercase tracking-wide mb-1">
+              <div className="p-4 rounded-xl bg-[var(--hcb-f8fafa)] border border-[var(--hcl-e0f0f0)]">
+                <label className="block text-[11px] font-semibold text-[var(--hcf-67737e)] uppercase tracking-wide mb-1">
                   Invoice ID Number
                 </label>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-medium text-[#0a1128] font-mono">
+                  <span className="text-[14px] font-medium text-[var(--hcf-0a1128)] font-mono">
                     {loadingInvoiceId ? "Decrypting..." : revealedInvoiceId || "••••••••"}
                   </span>
 
@@ -319,7 +319,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     {revealedInvoiceId && (
                       <button
                         onClick={() => copyToClipboard(revealedInvoiceId, "invoice_id")}
-                        className="text-[#9ca3af] hover:text-[#0d7377]"
+                        className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                       >
                         {copiedField === "invoice_id" ? (
                           <Check size={14} className="text-[#32e0c4]" />
@@ -332,7 +332,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     <button
                       onClick={handleRevealNVCInvoiceID}
                       disabled={loadingInvoiceId}
-                      className="text-[#9ca3af] hover:text-[#0d7377]"
+                      className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                     >
                       {revealedInvoiceId ? <Eye size={16} /> : <EyeOff size={16} />}
                     </button>
@@ -345,19 +345,19 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               {portalType !== "NVC" && (
                 <>
               {/* Username */}
-              <div className="p-4 rounded-xl bg-[#f8fafa] border border-[#e0f0f0]">
-                <label className="block text-[11px] font-semibold text-[#67737e] uppercase tracking-wide mb-1">
+              <div className="p-4 rounded-xl bg-[var(--hcb-f8fafa)] border border-[var(--hcl-e0f0f0)]">
+                <label className="block text-[11px] font-semibold text-[var(--hcf-67737e)] uppercase tracking-wide mb-1">
                   Username / Email
                 </label>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-medium text-[#0a1128]">
+                  <span className="text-[14px] font-medium text-[var(--hcf-0a1128)]">
                     {credential.username}
                   </span>
 
                   <button
                     onClick={() => copyToClipboard(credential.username ?? "", "username")}
-                    className="text-[#9ca3af] hover:text-[#0d7377] transition-colors"
+                    className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)] transition-colors"
                   >
                     {copiedField === "username" ? (
                       <Check size={14} className="text-[#32e0c4]" />
@@ -369,13 +369,13 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               </div>
 
               {/* Password */}
-              <div className="p-4 rounded-xl bg-[#f8fafa] border border-[#e0f0f0]">
-                <label className="block text-[11px] font-semibold text-[#67737e] uppercase tracking-wide mb-1">
+              <div className="p-4 rounded-xl bg-[var(--hcb-f8fafa)] border border-[var(--hcl-e0f0f0)]">
+                <label className="block text-[11px] font-semibold text-[var(--hcf-67737e)] uppercase tracking-wide mb-1">
                   Password
                 </label>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-medium text-[#0a1128] font-mono">
+                  <span className="text-[14px] font-medium text-[var(--hcf-0a1128)] font-mono">
                     {loadingPassword ? "Decrypting..." : revealedPassword || "••••••••••"}
                   </span>
 
@@ -383,7 +383,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     {revealedPassword && (
                       <button
                         onClick={() => copyToClipboard(revealedPassword, "password")}
-                        className="text-[#9ca3af] hover:text-[#0d7377]"
+                        className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                       >
                         {copiedField === "password" ? (
                           <Check size={14} className="text-[#32e0c4]" />
@@ -396,7 +396,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                     <button
                       onClick={handleRevealPassword}
                       disabled={loadingPassword}
-                      className="text-[#9ca3af] hover:text-[#0d7377] disabled:opacity-50"
+                      className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)] disabled:opacity-50"
                     >
                       {revealedPassword ? <Eye size={16} /> : <EyeOff size={16} />}
                     </button>
@@ -408,26 +408,26 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
               {credential.security_questions.length > 0 && (
                 <>
                   <div className="flex items-center gap-3 pt-1">
-                    <div className="flex-1 h-px bg-[#e0f0f0]" />
-                    <span className="text-[11px] font-semibold text-[#9ca3af] uppercase tracking-wider">
+                    <div className="flex-1 h-px bg-[var(--hcb-e0f0f0)]" />
+                    <span className="text-[11px] font-semibold text-[var(--text-faint)] uppercase tracking-wider">
                       Security Questions
                     </span>
-                    <div className="flex-1 h-px bg-[#e0f0f0]" />
+                    <div className="flex-1 h-px bg-[var(--hcb-e0f0f0)]" />
                   </div>
 
                   {credential.security_questions.map((sq, index) => (
                     <div
                       key={sq.id}
-                      className="p-4 rounded-xl bg-[#f8fafa] border border-[#e0f0f0]"
+                      className="p-4 rounded-xl bg-[var(--hcb-f8fafa)] border border-[var(--hcl-e0f0f0)]"
                     >
-                      <label className="block text-[11px] font-semibold text-[#67737e] uppercase tracking-wide mb-0.5">
+                      <label className="block text-[11px] font-semibold text-[var(--hcf-67737e)] uppercase tracking-wide mb-0.5">
                         Question {index + 1}
                       </label>
 
-                      <p className="text-[13px] text-[#0a1128] mb-2">{sq.question}</p>
+                      <p className="text-[13px] text-[var(--hcf-0a1128)] mb-2">{sq.question}</p>
 
                       <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-medium text-[#0d7377] font-mono">
+                        <span className="text-[13px] font-medium text-[var(--hcf-0d7377)] font-mono">
                           {loadingAnswers[sq.id]
                             ? "Decrypting..."
                             : revealedAnswers[sq.id] || "••••••••"}
@@ -437,7 +437,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                           {revealedAnswers[sq.id] && (
                             <button
                               onClick={() => copyToClipboard(revealedAnswers[sq.id], sq.id)}
-                              className="text-[#9ca3af] hover:text-[#0d7377]"
+                              className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)]"
                             >
                               {copiedField === sq.id ? (
                                 <Check size={14} className="text-[#32e0c4]" />
@@ -450,7 +450,7 @@ const ViewCredentialModal: React.FC<ViewCredentialModalProps> = ({
                           <button
                             onClick={() => handleRevealAnswer(sq.id)}
                             disabled={loadingAnswers[sq.id]}
-                            className="text-[#9ca3af] hover:text-[#0d7377] disabled:opacity-50"
+                            className="text-[var(--text-faint)] hover:text-[var(--hcf-0d7377)] disabled:opacity-50"
                           >
                             {revealedAnswers[sq.id] ? <Eye size={14} /> : <EyeOff size={14} />}
                           </button>

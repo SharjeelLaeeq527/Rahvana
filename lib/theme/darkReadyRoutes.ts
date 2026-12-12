@@ -44,20 +44,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/visa-category/cr-2",
   "/visa-category/f-4",
   "/about",
-];
-
-/**
- * Routes that are dark-ready as an exact path only, not the routes under them.
- * Used where the index page is converted but its children are not: the journey
- * explorer (children = journey dashboards), My Resources and the standalone
- * /tools, /guides, /services catalogs (children = tools, guides, resource pages).
- */
-export const DARK_READY_EXACT: readonly string[] = [
-  "/visa-category",
-  "/resources",
-  "/tools",
-  "/guides",
-  "/services",
+  // Phase 6: tools on ToolLayout + the form wizard (whole route incl. sub-pages)
   "/interview-prep",
   "/221g-action-planner",
   "/pdf-processing",
@@ -73,6 +60,29 @@ export const DARK_READY_EXACT: readonly string[] = [
   "/",
   // Phase 4: journey dashboard (journey-ui)
   "/visa-category/ir1-journey",
+  // Phase 4: document vault (+ its guide page)
+  "/document-vault",
+  "/portal-wallet",
+  "/my-journeys",
+  "/user-dashboard-v2",
+  "/wallet",
+  "/payment",
+  "/user-dashboard",
+  "/guides/my-guides",
+];
+
+/**
+ * Routes that are dark-ready as an exact path only, not the routes under them.
+ * Used where the index page is converted but its children are not: the journey
+ * explorer (children = journey dashboards), My Resources and the standalone
+ * /tools, /guides, /services catalogs (children = tools, guides, resource pages).
+ */
+export const DARK_READY_EXACT: readonly string[] = [
+  "/visa-category",
+  "/resources",
+  "/tools",
+  "/guides",
+  "/services",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */

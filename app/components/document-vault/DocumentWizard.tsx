@@ -213,8 +213,8 @@ export function DocumentWizard({ open, onClose, documentDef }: DocumentWizardPro
               }}
             />
             {!isDocumentUploaded && (
-              <Card className="mt-4 p-3 bg-blue-50 dark:bg-blue-950 border-blue-200">
-                <p className="text-xs text-blue-800 dark:text-blue-200">
+              <Card className="mt-4 p-3 bg-info-soft border-info/25">
+                <p className="text-xs text-info">
                   {t("documentVaultPage.components.wizard.tip")}
                 </p>
               </Card>
@@ -248,17 +248,17 @@ export function DocumentWizard({ open, onClose, documentDef }: DocumentWizardPro
 
             {/* Tips */}
             {step.tips && step.tips.length > 0 && (
-              <Card className="p-4 bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
+              <Card className="p-4 bg-info-soft border-info/25">
                 <div className="flex items-start gap-2">
-                  <Lightbulb className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
+                  <Lightbulb className="w-5 h-5 text-info mt-0.5 shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-2">
+                    <h4 className="font-semibold text-info mb-2">
                       {t("documentVaultPage.components.wizard.tipsHeading")}
                     </h4>
-                    <ul className="space-y-1 text-sm text-blue-800 dark:text-blue-200">
+                    <ul className="space-y-1 text-sm text-info">
                       {(step.tips || []).map((tip: string, index: number) => (
                         <li key={index} className="flex items-start gap-2">
-                          <span className="text-blue-600 dark:text-blue-400 mt-0.5">•</span>
+                          <span className="text-info mt-0.5">•</span>
                           <span>{tip}</span>
                         </li>
                       ))}

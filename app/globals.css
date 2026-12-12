@@ -2253,3 +2253,140 @@ html {
   --hcb-f3f8ff: #1b2230;
   --hcb-fffafc: #1c222f;
 }
+
+/* Document vault colours (app/(tools)/document-vault, app/components/document-vault). Same
+   generated scheme as the home block above (--hc{b|l|f}-<hex>, light = the original literal); vars
+   the home block already defines are reused, these are the new ones. */
+:root {
+  --hcb-d8efea: #d8efea;
+  --hcb-e6ecee: #e6ecee;
+  --hcb-e7eeec: #e7eeec;
+  --hcb-e8f6f3: #e8f6f3;
+  --hcb-e8f6f6: #e8f6f6;
+  --hcb-edf8f8: #edf8f8;
+  --hcb-f4f6f8: #f4f6f8;
+  --hcb-f4f7f6: #f4f7f6;
+  --hcb-f8f9fa: #f8f9fa;
+  --hcb-f8fbff: #f8fbff;
+  --hcb-fafbfc: #fafbfc;
+  --hcb-fbfdfd: #fbfdfd;
+  --hcb-ffe4e6: #ffe4e6;
+  --hcb-fff1f1: #fff1f1;
+  --hcb-fff7e6: #fff7e6;
+  --hcf-095c60: #095c60;
+  --hcf-0a4f49: #0a4f49;
+  --hcf-0f8f80: #0f8f80;
+  --hcf-123f42: #123f42;
+  --hcf-16302c: #16302c;
+  --hcf-263342: #263342;
+  --hcf-2d4a6e: #2d4a6e;
+  --hcf-526360: #526360;
+  --hcf-6b8a8f: #6b8a8f;
+  --hcf-7a858e: #7a858e;
+  --hcf-8a969e: #8a969e;
+  --hcf-8a9995: #8a9995;
+  --hcf-8aa5a8: #8aa5a8;
+  --hcf-9aa4ab: #9aa4ab;
+  --hcf-c75c5c: #c75c5c;
+  --hcl-dceaea: #dceaea;
+  --hcl-dcecf1: #dcecf1;
+  --hcl-e2e5e8: #e2e5e8;
+  --hcl-e8f1fb: #e8f1fb;
+  --hcl-edf0f2: #edf0f2;
+  --hcl-f3ddb0: #f3ddb0;
+  --hcl-fecdd3: #fecdd3;
+}
+.dark {
+  --hcb-d8efea: #19212e;
+  --hcb-e6ecee: #1a212e;
+  --hcb-e7eeec: #1a212e;
+  --hcb-e8f6f3: #1a222f;
+  --hcb-e8f6f6: #1a222f;
+  --hcb-edf8f8: #1b222f;
+  --hcb-f4f6f8: #1b222f;
+  --hcb-f4f7f6: #1b222f;
+  --hcb-f8f9fa: #1c222f;
+  --hcb-f8fbff: #1c2230;
+  --hcb-fafbfc: #1c222f;
+  --hcb-fbfdfd: #1c222f;
+  --hcb-ffe4e6: #1c212e;
+  --hcb-fff1f1: #1c222f;
+  --hcb-fff7e6: #1c222e;
+  --hcf-095c60: #599095;
+  --hcf-0a4f49: #b3c9cc;
+  --hcf-0f8f80: #209789;
+  --hcf-123f42: #b7c7cc;
+  --hcf-16302c: #bcc7cb;
+  --hcf-263342: #bec6ce;
+  --hcf-2d4a6e: #bac6d3;
+  --hcf-526360: #bdc6ca;
+  --hcf-6b8a8f: #b7c7cd;
+  --hcf-7a858e: #bdc5cd;
+  --hcf-8a969e: #bdc6cd;
+  --hcf-8a9995: #bbc6c7;
+  --hcf-8aa5a8: #b6c8cc;
+  --hcf-9aa4ab: #bdc6cc;
+  --hcf-c75c5c: #ca6b6b;
+  --hcl-dceaea: #353d48;
+  --hcl-dcecf1: #353e4a;
+  --hcl-e2e5e8: #363c48;
+  --hcl-e8f1fb: #373f4c;
+  --hcl-edf0f2: #383e4a;
+  --hcl-f3ddb0: #393b3d;
+  --hcl-fecdd3: #3c3744;
+}
+
+/* Portal wallet colours (app/(main)/portal-wallet, app/components/portal-wallet). Same generated
+   scheme as the home block (--hc{b|l|f}-<hex>); only the vars no earlier block defines. The wallet
+   illustration (Walletswitcher) keeps its literal colours in both themes. */
+:root {
+  --hcb-e0f0f0: #e0f0f0;
+  --hcb-e1f2ee: #e1f2ee;
+  --hcb-e2e5e8: #e2e5e8;
+  --hcb-e6f7f4: #e6f7f4;
+  --hcb-f0faf9: #f0faf9;
+  --hcb-f4faf9: #f4faf9;
+  --hcb-f6f4ef: #f6f4ef;
+  --hcb-f8fafa: #f8fafa;
+  --hcf-0a1128: #0a1128;
+  --hcf-0a5a5d: #0a5a5d;
+  --hcf-66787a: #66787a;
+  --hcf-67737e: #67737e;
+  --hcf-92400e: #92400e;
+  --hcl-b8dfe0: #b8dfe0;
+  --hcl-e0f0f0: #e0f0f0;
+}
+.dark {
+  --hcb-e0f0f0: #1a222f;
+  --hcb-e1f2ee: #1a222e;
+  --hcb-e2e5e8: #1a212e;
+  --hcb-e6f7f4: #1a222f;
+  --hcb-f0faf9: #1b222f;
+  --hcb-f4faf9: #1b222f;
+  --hcb-f6f4ef: #1b222e;
+  --hcb-f8fafa: #1c222f;
+  --hcf-0a1128: #bec5ce;
+  --hcf-0a5a5d: #5b9095;
+  --hcf-66787a: #bcc6cb;
+  --hcf-67737e: #bdc6ce;
+  --hcf-92400e: #af7b5c;
+  --hcl-b8dfe0: #2e3b46;
+  --hcl-e0f0f0: #363e4a;
+}
+
+/* Account pages colours (/my-journeys, /user-dashboard-v2, /wallet/transactions, /payment/*).
+   Same generated scheme (--hc{b|l|f}-<hex>); only the vars no earlier block defines. */
+:root {
+  --hcb-dceeed: #dceeed;
+  --hcb-e4f4f5: #e4f4f5;
+  --hcb-f0f9fa: #f0f9fa;
+  --hcb-fafcfb: #fafcfb;
+  --hcl-eef3f3: #eef3f3;
+}
+.dark {
+  --hcb-dceeed: #1a212e;
+  --hcb-e4f4f5: #1a222f;
+  --hcb-f0f9fa: #1b222f;
+  --hcb-fafcfb: #1c222f;
+  --hcl-eef3f3: #383f4a;
+}

@@ -41,10 +41,10 @@ function getStatusMeta(res: any, iconSize = 14) {
       label: "Not started",
       color: "text-[var(--hcf-6b8097)]",
       icon: <Circle size={iconSize} className="opacity-40" />,
-      bg: "bg-white",
+      bg: "bg-surface-raised",
       border: "border-[var(--hcl-d0e4f7)]",
       btnSolid: "bg-[var(--hcb-8284bf)] text-white",
-      btnOutline: "bg-white text-[var(--hcf-6b8097)] border border-[var(--hcl-d0e4f7)]",
+      btnOutline: "bg-surface-raised text-[var(--hcf-6b8097)] border border-[var(--hcl-d0e4f7)]",
       cardBg: "bg-[var(--hcb-f7f6f3)]",
       cardBorder: "border-[var(--hcl-e2e0db)]",
       iconBg: "bg-[var(--hcb-e2e0db)]",
@@ -93,7 +93,7 @@ function getStatusMeta(res: any, iconSize = 14) {
         bg: "bg-orange-50",
         border: "border-orange-200",
         btnSolid: "bg-orange-600 text-white",
-        btnOutline: "bg-white text-orange-600 border border-orange-600",
+        btnOutline: "bg-surface-raised text-orange-600 border border-orange-600",
         cardBg: "bg-[var(--hcb-fff6ed)]",
         cardBorder: "border-[var(--hcl-ffd8b5)]",
         iconBg: "bg-[var(--hcb-ffd8b5)]",
@@ -109,7 +109,7 @@ function getStatusMeta(res: any, iconSize = 14) {
         bg: "bg-red-50",
         border: "border-red-200",
         btnSolid: "bg-red-600 text-white",
-        btnOutline: "bg-white text-red-600 border border-red-600",
+        btnOutline: "bg-surface-raised text-red-600 border border-red-600",
         cardBg: "bg-[var(--hcb-fbeaea)]",
         cardBorder: "border-[var(--hcl-f7b8b8)]",
         iconBg: "bg-[var(--hcb-f7b8b8)]",
@@ -417,14 +417,14 @@ export function StepQuestDemo({ onComplete }: { onComplete: () => void }) {
                   <button
                     key={opt.value}
                     onClick={() => handleOptionSelect(screen.id, opt.value, screen.type)}
-                    className={`w-full flex items-start gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] text-left transition-all duration-200 ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-f0f1fb)] shadow-[0_0_0_3px_rgba(130,132,191,0.10)]" : "border-[var(--hcl-8284bf)]/40 bg-white hover:border-[var(--hcl-8284bf)] hover:bg-[var(--hcb-f0f1fb)]"}`}
+                    className={`w-full flex items-start gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] text-left transition-all duration-200 ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-f0f1fb)] shadow-[0_0_0_3px_rgba(130,132,191,0.10)]" : "border-[var(--hcl-8284bf)]/40 bg-surface-raised hover:border-[var(--hcl-8284bf)] hover:bg-[var(--hcb-f0f1fb)]"}`}
                   >
                     <div
-                      className={`w-5 h-5 ${isMulti ? "rounded-md" : "rounded-full"} border-2 flex items-center justify-center mt-0.5 shrink-0 transition-all ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-8284bf)]" : "border-[var(--hcl-8284bf)]/40 bg-white"}`}
+                      className={`w-5 h-5 ${isMulti ? "rounded-md" : "rounded-full"} border-2 flex items-center justify-center mt-0.5 shrink-0 transition-all ${isSelected ? "border-[var(--hcl-8284bf)] bg-[var(--hcb-8284bf)]" : "border-[var(--hcl-8284bf)]/40 bg-surface-raised"}`}
                     >
                       {isSelected && (
                         <div
-                          className={`${isMulti ? "w-2.5 h-2.5 rounded-sm" : "w-2 h-2 rounded-full"} bg-white`}
+                          className={`${isMulti ? "w-2.5 h-2.5 rounded-sm" : "w-2 h-2 rounded-full"} bg-surface-raised`}
                         />
                       )}
                     </div>

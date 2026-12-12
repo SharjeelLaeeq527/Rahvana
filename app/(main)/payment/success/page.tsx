@@ -363,22 +363,22 @@ try {
 
   if (isVerifying) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale to-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale to-surface">
         <Loader size="md" text="Confirming your payment..." />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale via-white to-rahvana-primary-pale/30 px-4 py-4 relative">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale via-surface-raised to-rahvana-primary-pale/30 px-4 py-4 relative">
       <div className="relative z-10 max-w-md w-full">
-        <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl shadow-rahvana-primary/10 px-6 pt-6 pb-5 text-center border border-rahvana-primary-pale">
+        <div className="bg-surface-raised/95 backdrop-blur-sm rounded-3xl shadow-2xl shadow-rahvana-primary/10 px-6 pt-6 pb-5 text-center border border-rahvana-primary-pale">
           <AnimatedCard />
 
-          <h1 className="text-[22px] font-extrabold text-slate-900 mb-1 tracking-tight">
+          <h1 className="text-[22px] font-extrabold text-strong mb-1 tracking-tight">
             Payment Successful!
           </h1>
-          <p className="text-slate-500 text-[13px] leading-relaxed mb-4">
+          <p className="text-subtle text-[13px] leading-relaxed mb-4">
             {walletTopup
               ? walletTopup.credits !== null && walletTopup.balance !== null
                 ? `${walletTopup.credits} credits were added to your Rahvana Wallet. Your balance is now ${walletTopup.balance} credits.`
@@ -389,8 +389,8 @@ try {
           </p>
 
           {/* What's Next */}
-          <div className="bg-gradient-to-br from-rahvana-primary-pale/50 to-white rounded-2xl px-4 py-3 mb-4 text-left border border-rahvana-primary-pale">
-            <h2 className="font-bold text-rahvana-primary-dark mb-2 text-[11px] tracking-widest uppercase">
+          <div className="bg-gradient-to-br from-rahvana-primary-pale/50 to-surface-raised rounded-2xl px-4 py-3 mb-4 text-left border border-rahvana-primary-pale">
+            <h2 className="font-bold text-rahvana-primary-dark dark:text-brand-text mb-2 text-[11px] tracking-widest uppercase">
               What&apos;s Next?
             </h2>
             <ul className="space-y-1.5">
@@ -408,7 +408,7 @@ try {
               ).map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-center gap-2 text-[13px] text-rahvana-primary-dark"
+                  className="flex items-center gap-2 text-[13px] text-rahvana-primary-dark dark:text-brand-text"
                 >
                   <span className="flex-shrink-0 w-4 h-4 rounded-full bg-rahvana-primary flex items-center justify-center">
                     <svg viewBox="0 0 12 12" fill="none" className="w-2.5 h-2.5">
@@ -453,7 +453,7 @@ try {
 
       <Link
         href="/"
-        className="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 text-slate-700 text-[14px] font-semibold hover:border-rahvana-primary hover:text-rahvana-primary transition-colors text-center"
+        className="flex-1 px-4 py-2.5 rounded-lg border border-line text-default text-[14px] font-semibold hover:border-rahvana-primary hover:text-rahvana-primary dark:hover:text-brand-text transition-colors text-center"
       >
         Back to Home
       </Link>
@@ -477,7 +477,7 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale to-slate-50">
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rahvana-primary-pale to-surface">
           <Loader size="md" />
         </div>
       }
