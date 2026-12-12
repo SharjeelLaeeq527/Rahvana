@@ -64,37 +64,37 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const isChapter3 = chapterIdx === 2;
 
   const chSolidBg = isChapter3
-    ? "bg-primary"
+    ? "bg-[var(--rv-ch3-accent)] dark:bg-blue-800"
     : isChapter2
       ? "bg-[var(--rv-ch2)] dark:bg-purple-800"
       : "bg-[var(--rv-ch1)]";
   const chBarBefore = isChapter3
-    ? 'before:bg-primary before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
+    ? 'before:bg-[var(--rv-ch3-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
     : isChapter2
       ? 'before:bg-[var(--rv-ch2-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full'
       : 'before:bg-[var(--rv-ch1-accent)] before:content-[""] before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-full';
   const chBorder = isChapter3
-    ? "border-primary"
+    ? "border-[var(--rv-ch3-accent)]"
     : isChapter2
       ? "border-[var(--rv-ch2-accent)]"
       : "border-[var(--rv-ch1-accent)]";
   const chTitleText = isChapter3
-    ? "text-primary"
+    ? "text-[var(--rv-ch3-accent)]"
     : isChapter2
       ? "text-[var(--rv-ch2-accent)]"
       : "text-[var(--rv-ch1-accent)]";
   const chRing = isChapter3
-    ? "ring-primary/15"
+    ? "ring-blue-500/15"
     : isChapter2
       ? "ring-purple-500/15"
       : "ring-indigo-500/15";
   const chBadgeCls = isChapter3
-    ? "border-primary/30 bg-primary/10 text-primary"
+    ? "border-[var(--rv-ch3-chip-border)] bg-[var(--rv-ch3-chip-bg)] text-[var(--rv-ch3-chip-text)]"
     : isChapter2
       ? "border-[var(--rv-ch2-chip-border)] bg-[var(--rv-ch2-chip-bg)] text-[var(--rv-ch2-chip-text)]"
       : "border-[var(--rv-ch1-chip-border)] bg-[var(--rv-ch1-chip-bg)] text-[var(--rv-ch1-chip-text)]";
   const chSoftBorder = isChapter3
-    ? "border-primary/25"
+    ? "border-[var(--rv-ch3-chip-border)]"
     : isChapter2
       ? "border-[var(--rv-ch2-chip-border)]"
       : "border-[var(--rv-ch1-chip-border)]";
