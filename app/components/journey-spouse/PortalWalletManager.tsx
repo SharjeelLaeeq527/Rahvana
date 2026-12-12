@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { ShieldCheck, X, User } from "lucide-react";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -205,12 +205,14 @@ interface NvcFeeModalProps {
   applicants?: SubprofileApplicant[];
 }
 
+const EMPTY_APPLICANTS: SubprofileApplicant[] = [];
+
 export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   isOpen,
   onClose,
   data,
   onSave,
-  applicants = [],
+  applicants = EMPTY_APPLICANTS,
 }) => {
   let candidateCtx;
   try {
@@ -245,9 +247,10 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   const [selectedApplicantId, setSelectedApplicantId] = useState<string>(
     effectiveApplicants[0]?.id || "principal"
   );
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !wasOpenRef.current) {
       setLocalData({
         ...data,
         aos:
@@ -262,6 +265,7 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
         setSelectedApplicantId(effectiveApplicants[0].id);
       }
     }
+    wasOpenRef.current = isOpen;
   }, [isOpen, data, effectiveApplicants]);
 
   if (!isOpen) return null;
