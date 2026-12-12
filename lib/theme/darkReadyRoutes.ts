@@ -33,6 +33,28 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/guides/step-parent-guide",
   "/guides/adoptive-parent-guide",
   "/guides/child-citizenship-guide",
+  // Phase 6: journey detail (marketing) pages. Listed per slug because
+  // /visa-category/<x> also serves the real journey dashboards (ir1-journey, ...).
+  "/visa-category/ir-1",
+  "/visa-category/ir-5",
+  "/visa-category/ir-2",
+  "/visa-category/cr-2",
+  "/visa-category/f-4",
+  "/about",
+];
+
+/**
+ * Routes that are dark-ready as an exact path only, not the routes under them.
+ * Used where the index page is converted but its children are not: the journey
+ * explorer (children = journey dashboards), My Resources and the standalone
+ * /tools, /guides, /services catalogs (children = tools, guides, resource pages).
+ */
+export const DARK_READY_EXACT: readonly string[] = [
+  "/visa-category",
+  "/resources",
+  "/tools",
+  "/guides",
+  "/services",
 ];
 
 /** Routes that stay light forever (internal tools, paper-like pages). */
@@ -46,8 +68,11 @@ function matchesPrefix(pathname: string, prefix: string): boolean {
 export function isDarkReadyRoute(
   pathname: string | null | undefined,
   readyPrefixes: readonly string[] = DARK_READY_PREFIXES,
+  readyExact: readonly string[] = DARK_READY_EXACT,
 ): boolean {
   if (!pathname) return false;
   if (NEVER_DARK_PREFIXES.some((p) => matchesPrefix(pathname, p))) return false;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (readyExact.includes(path)) return true;
   return readyPrefixes.some((p) => matchesPrefix(pathname, p));
 }
