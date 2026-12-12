@@ -259,19 +259,19 @@ export default function IR1JourneyPage() {
 
   if (!isLoaded || !dataLoaded || !rosterReady) {
     return (
-      <div className="animate-in fade-in min-h-screen w-full bg-[#f4f7fb] pt-[70px] duration-300">
+      <div className="animate-in fade-in min-h-screen w-full bg-background pt-[70px] duration-300">
         {/* Skeleton nav bar */}
-        <div className="sticky top-[70px] z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-white px-5 pt-2">
-          <div className="h-4 w-20 animate-pulse rounded bg-slate-200" />
+        <div className="sticky top-[70px] z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-border bg-card px-5 pt-2">
+          <div className="h-4 w-20 animate-pulse rounded bg-muted" />
         </div>
 
         {/* Skeleton dashboard content */}
         <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-5 sm:py-8">
           {/* Hero skeleton */}
-          <div className="space-y-4 overflow-hidden rounded-2xl border border-[#d0e4f7] bg-white p-5 sm:p-8">
-            <div className="h-4 w-32 max-w-full animate-pulse rounded bg-slate-200" />
-            <div className="h-8 w-full max-w-[288px] animate-pulse rounded bg-slate-200" />
-            <div className="h-4 w-full max-w-md animate-pulse rounded bg-slate-100" />
+          <div className="space-y-4 overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-8">
+            <div className="h-4 w-32 max-w-full animate-pulse rounded bg-muted" />
+            <div className="h-8 w-full max-w-[288px] animate-pulse rounded bg-muted" />
+            <div className="h-4 w-full max-w-md animate-pulse rounded bg-muted/60" />
           </div>
 
           {/* Chapter cards skeleton */}
@@ -279,11 +279,11 @@ export default function IR1JourneyPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="animate-pulse space-y-4 rounded-2xl border border-[#d0e4f7] bg-white p-6"
+                className="animate-pulse space-y-4 rounded-2xl border border-border bg-card p-6"
               >
-                <div className="h-3 w-20 rounded bg-slate-200" />
-                <div className="h-5 w-40 rounded bg-slate-200" />
-                <div className="h-2 w-full rounded-full bg-slate-100" />
+                <div className="h-3 w-20 rounded bg-muted" />
+                <div className="h-5 w-40 rounded bg-muted" />
+                <div className="h-2 w-full rounded-full bg-muted/60" />
               </div>
             ))}
           </div>
@@ -293,12 +293,12 @@ export default function IR1JourneyPage() {
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="flex animate-pulse items-center gap-4 rounded-xl border border-[#d0e4f7] bg-white p-5"
+                className="flex animate-pulse items-center gap-4 rounded-xl border border-border bg-card p-5"
               >
-                <div className="h-8 w-8 shrink-0 rounded-full bg-slate-200" />
+                <div className="h-8 w-8 shrink-0 rounded-full bg-muted" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 w-48 rounded bg-slate-200" />
-                  <div className="h-3 w-32 rounded bg-slate-100" />
+                  <div className="h-4 w-48 rounded bg-muted" />
+                  <div className="h-3 w-32 rounded bg-muted/60" />
                 </div>
               </div>
             ))}
@@ -311,11 +311,11 @@ export default function IR1JourneyPage() {
   if (error) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8">
-        <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500">
+        <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertCircle size={32} />
         </div>
-        <h2 className="text-2xl font-bold text-slate-800">Connection Error</h2>
-        <p className="max-w-md text-center text-slate-500">
+        <h2 className="text-2xl font-bold text-foreground">Connection Error</h2>
+        <p className="max-w-md text-center text-muted-foreground">
           {error.message ||
             "Failed to synchronize your journey. This usually happens when the configuration file for your visa type is missing or inaccessible."}
         </p>
@@ -332,7 +332,7 @@ export default function IR1JourneyPage() {
   if (!roadmapData) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="text-center text-lg text-slate-500">
+        <div className="text-center text-lg text-muted-foreground">
           Journey data not found for {visaJourney}
         </div>
       </div>
@@ -383,7 +383,7 @@ export default function IR1JourneyPage() {
                 </h1>
                 <VisaCategoryTooltip roadmapData={roadmapData} language={language} />
               </div>
-              <p className="mb-6 max-w-2xl text-base text-slate-500 md:mb-8 md:text-lg">
+              <p className="mb-6 max-w-2xl text-base text-muted-foreground md:mb-8 md:text-lg">
                 {language === "ur" && (roadmapData as any).descriptionUr
                   ? (roadmapData as any).descriptionUr
                   : (roadmapData as any).journey_description ||
@@ -392,7 +392,7 @@ export default function IR1JourneyPage() {
               </p>
             </div>
             {isSignedIn && (
-              <div className="mt-2 flex shrink-0 items-center gap-2 text-sm text-slate-500">
+              <div className="mt-2 flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                 {isSyncing ? (
                   <>
                     <Loader size="sm" />
@@ -400,8 +400,8 @@ export default function IR1JourneyPage() {
                   </>
                 ) : (
                   <>
-                    <Save className="h-4 w-4 text-emerald-500" />
-                    <span className="font-medium text-emerald-600">
+                    <Save className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
+                    <span className="font-medium text-emerald-600 dark:text-emerald-400">
                       {t("visaJourney.autoSaved")}
                     </span>
                   </>
@@ -421,7 +421,7 @@ export default function IR1JourneyPage() {
                       className="hover:bg-primary/10 flex w-full cursor-pointer items-center justify-between p-4 transition"
                     >
                       <div className="flex gap-1">
-                        <p className="font-semibold tracking-wide text-slate-500 uppercase">
+                        <p className="font-semibold tracking-wide text-muted-foreground uppercase">
                           {roadmapData.scenarios ? "Visa Type:" : "Relationship Type:"}
                         </p>
                         <p className="text-primary font-semibold">
@@ -473,7 +473,7 @@ export default function IR1JourneyPage() {
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-3 md:mb-8">
               <div className="bg-primary h-6 w-1 rounded-full md:h-8" />
-              <h2 className="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
+              <h2 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
                 {(() => {
                   const chapters = roadmapData.chapters || (roadmapData as any).stages || [];
                   const visibleStagesCount = chapters.filter(
@@ -502,18 +502,18 @@ export default function IR1JourneyPage() {
                   const stageName = stage.chapter_name || stage.name;
                   return (
                     <div key={stageId} className="relative w-52 shrink-0 snap-center">
-                      <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50">
+                      <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
+                        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-muted/60">
                           <Icon className="text-primary h-5 w-5" />
                         </div>
-                        <span className="mb-1 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+                        <span className="mb-1 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                           {t("visaJourney.stageShort", { stage: sIdx + 1 })}
                         </span>
-                        <h4 className="mb-2 text-[15px] font-bold text-slate-800">{stageName}</h4>
+                        <h4 className="mb-2 text-[15px] font-bold text-foreground">{stageName}</h4>
                       </div>
                       {!isLast && (
                         <div className="absolute top-1/2 left-[calc(100%+8px)] hidden -translate-y-1/2 lg:flex">
-                          <ArrowRight className="h-6 w-6 text-slate-300" />
+                          <ArrowRight className="h-6 w-6 text-muted-foreground/40" />
                         </div>
                       )}
                     </div>
@@ -590,14 +590,14 @@ function Wizard({
     <div className="flex flex-col gap-6">
       <button
         onClick={() => setIsVaultOpen(true)}
-        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 font-bold"
+        className="flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 font-bold text-foreground"
       >
-        <Folder className="h-5 w-5 text-amber-500" />
+        <Folder className="h-5 w-5 text-amber-500 dark:text-amber-400" />
         {t("ir1Journey.documentVault")}
       </button>
 
-      <div className="flex flex-col gap-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:flex-row">
-        <aside className="w-full border-r border-slate-200 bg-slate-50 md:w-[320px]">
+      <div className="flex flex-col gap-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm md:flex-row">
+        <aside className="w-full border-r border-border bg-muted/40 md:w-[320px]">
           <ProgressTree
             roadmapData={roadmapData}
             state={state}
