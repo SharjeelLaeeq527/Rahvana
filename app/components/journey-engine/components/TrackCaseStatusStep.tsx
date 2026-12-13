@@ -175,31 +175,37 @@ const TrackCaseStatusStep: React.FC<any> = ({
             <div className="launch-inner p-5 md:p-8 lg:p-[32px_34px_28px]">
               {/* CHANGE 3: flex-wrap added so badge wraps on small screens */}
               <div className="launch-top mb-4 flex flex-wrap items-start gap-4 sm:mb-6">
-                <div className="launch-header flex flex-col items-start gap-2">
-                  {/* Icon + eyebrow side by side */}
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="launch-icon flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px]"
-                      style={{
-                        backgroundColor: "var(--rv-ch1)",
-                        border: "1px solid var(--rv-ch1-dark)",
-                        boxShadow: "0 8px 30px rgba(130,132,191,0.06)",
-                      }}
-                    >
-                      <Shield className="h-7 w-7 text-[#ffffff]" />
+                <div className="launch-header flex w-full flex-col items-start gap-2">
+                  {/* Icon + eyebrow side by side, badge aligned to the right */}
+                  <div className="flex w-full items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className="launch-icon flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px]"
+                        style={{
+                          backgroundColor: "var(--rv-ch1)",
+                          border: "1px solid var(--rv-ch1-dark)",
+                          boxShadow: "0 8px 30px rgba(130,132,191,0.06)",
+                        }}
+                      >
+                        <Shield className="h-7 w-7 text-[#ffffff]" />
+                      </div>
+                      <div
+                        className="launch-eyebrow text-[10px] leading-[1.6] font-bold tracking-widest uppercase"
+                        style={{
+                          color: launchAccentColor,
+                          borderLeft: `5px solid ${launchAccentColor}`,
+                          paddingLeft: 10,
+                        }}
+                      >
+                        Pending with USCIS
+                        <br />
+                        Active Monitoring
+                      </div>
                     </div>
-                    <div
-                      className="launch-eyebrow text-[10px] leading-[1.6] font-bold tracking-widest uppercase"
-                      style={{
-                        color: launchAccentColor,
-                        borderLeft: `5px solid ${launchAccentColor}`,
-                        paddingLeft: 10,
-                      }}
-                    >
-                      Pending with USCIS
-                      <br />
-                      Active Monitoring
-                    </div>
+                    {/* CHANGE 4: self-start shrink-0 prevents badge from stretching/squishing */}
+                    <span className={`status-badge ml-auto shrink-0 self-start text-[#b668b8]`}>
+                      {tool.launch_module.status?.badge}
+                    </span>
                   </div>
                   {/* Hero + copy below the icon */}
                   <div>
@@ -211,10 +217,6 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     </div>
                   </div>
                 </div>
-                {/* CHANGE 4: self-start shrink-0 prevents badge from stretching/squishing */}
-                <span className={`status-badge ml-auto shrink-0 self-start text-[#b668b8]`}>
-                  {tool.launch_module.status?.badge}
-                </span>
               </div>
               <div
                 className="launch-divider mb-5 h-px"
