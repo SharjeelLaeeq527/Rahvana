@@ -39,11 +39,12 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   // Phase 6: journey detail (marketing) pages. Listed per slug because
   // /visa-category/<x> also serves the real journey dashboards (ir1-journey, ...).
   "/visa-category/ir-1",
-  "/visa-category/ir-5",
-  "/visa-category/ir-2",
-  "/visa-category/cr-2",
-  "/visa-category/f-4",
+  // "/visa-category/ir-5",
+  // "/visa-category/ir-2",
+  // "/visa-category/cr-2",
+  // "/visa-category/f-4",
   "/about",
+  "/blog",
 ];
 
 /**
