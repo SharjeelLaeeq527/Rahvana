@@ -45,6 +45,11 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   // "/visa-category/f-4",
   "/about",
   "/blog",
+  // Legal pages (Phase 7: terms-related pages)
+  "/privacy-policy",
+  "/terms",
+  "/cookie-policy",
+  "/acceptable-use",
 ];
 
 /**

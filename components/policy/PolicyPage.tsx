@@ -164,14 +164,14 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
 
       <style>{`
         .rahvana-policy-page {
-          --rahvana-primary: #0d7377;
-          --rahvana-primary-hover: #0a5a5d;
-          --rahvana-light-teal: #e8f6f6;
-          --rahvana-heading: #0a1128;
-          --rahvana-secondary: #67737e;
-          --rahvana-background: #f8fafa;
-          --rahvana-border: #e0f0f0;
-          --rahvana-white: #ffffff;
+          --rahvana-primary: var(--brand);
+          --rahvana-primary-hover: var(--brand-hover);
+          --rahvana-light-teal: var(--brand-soft);
+          --rahvana-heading: var(--text-strong);
+          --rahvana-secondary: var(--text-subtle);
+          --rahvana-background: var(--surface);
+          --rahvana-border: var(--line);
+          --rahvana-white: var(--surface-raised);
 
           min-height: 100vh;
           overflow-x: clip;
@@ -215,7 +215,7 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
 
         .rahvana-policy-hero {
           border-bottom: 1px solid var(--rahvana-border);
-          background: rgba(255, 255, 255, 0.92);
+          background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
         }
 
         .rahvana-policy-hero-inner {
@@ -227,7 +227,7 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           align-items: center;
           gap: 9px;
           margin-bottom: 44px;
-          color: #89939a;
+          color: var(--text-faint);
           font-size: 13px;
           line-height: 1.4;
         }
@@ -249,10 +249,10 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           display: inline-flex;
           align-items: center;
           padding: 7px 12px;
-          border: 1px solid #c5e5e5;
+          border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--surface-raised));
           border-radius: 999px;
-          color: var(--rahvana-primary);
-          background: var(--rahvana-light-teal);
+          color: var(--brand-text);
+          background: var(--brand-soft);
           font-size: 12px;
           font-weight: 700;
           line-height: 1.2;
@@ -341,7 +341,7 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           padding: 7px 11px 7px 15px;
           border: 0;
           border-left: 2px solid transparent;
-          color: var(--rahvana-secondary);
+          color: var(--text-subtle);
           background: transparent;
           cursor: pointer;
           font-size: 13px;
@@ -354,14 +354,14 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
         }
 
         .rahvana-policy-contents-link:hover {
-          color: var(--rahvana-primary);
-          background: rgba(232, 246, 246, 0.6);
+          color: var(--brand-text);
+          background: color-mix(in srgb, var(--brand-soft) 60%, transparent);
         }
 
         .rahvana-policy-contents-link.is-active {
-          border-left-color: var(--rahvana-primary);
-          color: var(--rahvana-primary-hover);
-          background: var(--rahvana-light-teal);
+          border-left-color: var(--brand);
+          color: var(--brand-hover);
+          background: var(--brand-soft);
           font-weight: 700;
         }
 
@@ -375,10 +375,10 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           gap: 13px;
           margin-bottom: 55px;
           padding: 17px 19px;
-          border: 1px solid #cae7e7;
+          border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--surface-raised));
           border-radius: 9px;
-          background: var(--rahvana-light-teal);
-          box-shadow: 0 5px 18px rgba(13, 115, 119, 0.04);
+          background: var(--brand-soft);
+          box-shadow: 0 5px 18px color-mix(in srgb, var(--brand) 8%, transparent);
         }
 
         .rahvana-policy-notice-icon {
@@ -389,9 +389,9 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           width: 20px;
           height: 20px;
           margin-top: 2px;
-          border: 1.5px solid var(--rahvana-primary);
+          border: 1.5px solid var(--brand);
           border-radius: 50%;
-          color: var(--rahvana-primary);
+          color: var(--brand);
           font-size: 13px;
           font-weight: 700;
           line-height: 1;
@@ -399,7 +399,7 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
 
         .rahvana-policy-notice p {
           margin: 0;
-          color: #355e61;
+          color: color-mix(in srgb, var(--brand) 60%, var(--text-default));
           font-size: 14px;
           line-height: 1.55;
         }
@@ -461,7 +461,7 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
         }
 
         .rahvana-policy-section-content strong {
-          color: #42525c;
+          color: var(--text-default);
           font-weight: 700;
         }
 
@@ -478,14 +478,14 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           display: inline-flex;
           gap: 6px;
           align-items: center;
-          color: var(--rahvana-primary);
+          color: var(--brand);
           font-size: 14px;
           font-weight: 600;
           text-decoration: none;
         }
 
         .rahvana-policy-footer a:hover {
-          color: var(--rahvana-primary-hover);
+          color: var(--brand-hover);
           text-decoration: underline;
           text-underline-offset: 3px;
         }
@@ -515,10 +515,10 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
           .rahvana-policy-mobile-contents select {
             width: 100%;
             padding: 12px 13px;
-            border: 1px solid var(--rahvana-border);
+            border: 1px solid var(--line);
             border-radius: 7px;
-            color: var(--rahvana-heading);
-            background: var(--rahvana-white);
+            color: var(--text-strong);
+            background: var(--surface-raised);
             font-size: 14px;
           }
         
