@@ -312,7 +312,7 @@ export default function ToolsPage({ isEmbedded = false }: { isEmbedded?: boolean
   // ── Embedded in My Resources: the page band and tabs come from ResourcesContent ──
   if (isEmbedded) {
     return (
-      <div className="text-[#16302C]">
+      <div className="text-tool-ink">
         {modals}
         <CatalogSection
           title="My Tools"
@@ -480,7 +480,7 @@ function ToolCard({
           <CatalogPrice kind="tools" amount={catalogItem.credits} />
         </div>
         {isPhotoBoothItem(catalogItem) && (
-          <p className="text-xs font-medium text-[#16302C]/60">
+          <p className="text-xs font-medium text-tool-ink/60">
             {catalogItem.credits} credits gives you 2 photos. Buy again when both are used.
           </p>
         )}
@@ -494,7 +494,7 @@ function ToolCard({
           suffix={tool.id === "interview-prep" ? "credits per session" : "credits per form"}
         />
         {isRouteLocked ? (
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-dark)]">
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cat-accent-ink)]">
             <Lock size={14} />
             {t("toolsPage.unlockPro") !== "toolsPage.unlockPro"
               ? t("toolsPage.unlockPro")
@@ -503,7 +503,7 @@ function ToolCard({
         ) : isNavigable ? (
           <CatalogOpenCue label={t("toolsPage.openTool") || "Open Tool"} />
         ) : (
-          <span className="text-sm font-semibold text-[#16302C]/40">
+          <span className="text-sm font-semibold text-tool-ink/40">
             {t("toolsPage.comingSoon") || "Coming Soon"}
           </span>
         )}

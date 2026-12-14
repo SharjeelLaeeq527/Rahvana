@@ -93,19 +93,19 @@ const WizardInfoPanel = ({
         key: "tips" as const,
         label: t("wizard.guide.tabs.tips"),
         icon: Info,
-        color: "hsl(168 80% 30%)",
+        color: "var(--brand-text)",
       },
       {
         key: "pitfalls" as const,
         label: t("wizard.guide.tabs.pitfalls"),
         icon: AlertTriangle,
-        color: "hsl(35 90% 50%)",
+        color: "var(--warning)",
       },
       {
         key: "links" as const,
         label: t("wizard.guide.tabs.links"),
         icon: LinkIcon,
-        color: "hsl(215 70% 50%)",
+        color: "var(--info)",
       },
     ],
     [t]
@@ -154,9 +154,9 @@ const WizardInfoPanel = ({
     officeLocation || guideType === "passport" || guideType === "frc" || guideType === "cnic";
 
   return (
-    <aside className="flex w-full shrink-0 flex-col bg-white border-t xl:border-t-0 xl:border-l border-slate-200 rounded-xl my-3 xl:h-137.5">
+    <aside className="flex w-full shrink-0 flex-col bg-surface-raised border-t xl:border-t-0 xl:border-l border-line rounded-xl my-3 xl:h-137.5">
       {/* Tabs for Tips/Pitfalls/Links */}
-      <div className="flex border-b border-slate-200 p-2 rounded-t-xl">
+      <div className="flex border-b border-line p-2 rounded-t-xl">
         {TAB_CONFIG.map((tab) => {
           const isActive = activeTab === tab.key;
 
@@ -167,7 +167,7 @@ const WizardInfoPanel = ({
               className={`flex-1 px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
                 isActive
                   ? "text-primary border-primary"
-                  : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-50"
+                  : "text-subtle border-transparent hover:text-strong hover:bg-surface-sunken"
               }`}
             >
               <div className="flex items-center justify-center gap-2">
@@ -180,7 +180,7 @@ const WizardInfoPanel = ({
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-50/30">
+      <div className="flex-1 overflow-y-auto p-5 custom-scrollbar bg-surface-sunken/30">
         <div className="min-h-min space-y-6">
           <AnimatePresence mode="wait">
             <motion.div
@@ -197,7 +197,7 @@ const WizardInfoPanel = ({
                     data.tips.map((tip: string, i: number) => (
                       <div
                         key={i}
-                        className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm"
+                        className="flex gap-3 items-start bg-surface-raised p-3 rounded-xl border border-line shadow-sm"
                       >
                         <div
                           className="shrink-0 w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center text-xs font-bold mt-0.5"
@@ -205,13 +205,13 @@ const WizardInfoPanel = ({
                         >
                           {i + 1}
                         </div>
-                        <p className="text-sm text-slate-700 leading-relaxed font-urdu-body">
+                        <p className="text-sm text-default leading-relaxed font-urdu-body">
                           {tip}
                         </p>
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-slate-500 text-center py-4">
+                    <p className="text-sm text-subtle text-center py-4">
                       {t("wizard.guide.info.noTips")}
                     </p>
                   ))}
@@ -222,16 +222,16 @@ const WizardInfoPanel = ({
                     data.pitfalls.map((pitfall: string, i: number) => (
                       <div
                         key={i}
-                        className="flex gap-3 p-3 rounded-xl bg-rose-50 border border-rose-100/50"
+                        className="flex gap-3 p-3 rounded-xl bg-danger-soft border border-danger/25"
                       >
-                        <AlertTriangle className="shrink-0 w-5 h-5 mt-0.5 text-rose-500" />
-                        <p className="text-sm text-slate-800 leading-relaxed font-medium font-urdu-body">
+                        <AlertTriangle className="shrink-0 w-5 h-5 mt-0.5 text-danger" />
+                        <p className="text-sm text-strong leading-relaxed font-medium font-urdu-body">
                           {pitfall}
                         </p>
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-slate-500 text-center py-4">
+                    <p className="text-sm text-subtle text-center py-4">
                       {t("wizard.guide.info.noPitfalls")}
                     </p>
                   ))}
@@ -245,16 +245,16 @@ const WizardInfoPanel = ({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors group"
+                        className="flex items-center gap-3 p-3 bg-surface-raised hover:bg-surface-sunken border border-line rounded-lg transition-colors group"
                       >
                         <ExternalLink className="shrink-0 w-4 h-4 text-primary" />
-                        <span className="text-sm font-medium text-slate-700 group-hover:text-primary truncate">
+                        <span className="text-sm font-medium text-default group-hover:text-primary truncate">
                           {link.label}
                         </span>
                       </a>
                     ))
                   ) : (
-                    <p className="text-sm text-slate-500 text-center py-4">
+                    <p className="text-sm text-subtle text-center py-4">
                       {t("wizard.guide.info.noLinks")}
                     </p>
                   ))}
@@ -267,9 +267,9 @@ const WizardInfoPanel = ({
 
           {/* Fee Structure Section - Always Visible */}
           {feeStructure && (
-            <div className="mt-8 pb-4 border-t border-slate-200 pt-8">
+            <div className="mt-8 pb-4 border-t border-line pt-8">
               <div className="mb-6">
-                <h2 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
+                <h2 className="text-xl font-bold text-strong mb-2 tracking-tight">
                   {feeStructure?.title || t("wizard.guide.fee.defaultTitle")}
                 </h2>
               </div>
@@ -298,24 +298,24 @@ const WizardInfoPanel = ({
               })()}
 
               <div className="mb-8">
-                <h3 className="text-md font-bold text-slate-800 mb-3 flex items-center gap-2">
-                  <History className="w-4 h-4 text-slate-400" />
+                <h3 className="text-md font-bold text-strong mb-3 flex items-center gap-2">
+                  <History className="w-4 h-4 text-faint" />
                   {t("wizard.guide.fee.processingTiers")}
                 </h3>
                 <div className="flex flex-col gap-3">
                   {feeStructure?.tiers?.map((tier: FeeStructureTier, i: number) => {
                     const badges: Record<string, string> = {
-                      blue: "bg-blue-100 text-blue-700",
-                      purple: "bg-purple-100 text-purple-700",
-                      orange: "bg-orange-100 text-orange-700",
-                      green: "bg-emerald-100 text-emerald-700",
+                      blue: "bg-info-soft text-info",
+                      purple: "bg-[var(--rv-purple-bg)] text-[var(--rv-purple)]",
+                      orange: "bg-warning-soft text-warning",
+                      green: "bg-success-soft text-success",
                     };
                     const badgeClass = badges[tier.badge_variant || "blue"] || badges.blue;
 
                     return (
                       <div
                         key={i}
-                        className="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-sm"
+                        className="bg-surface-raised border border-line rounded-xl p-3 sm:p-4 shadow-sm"
                       >
                         <div className="flex items-start justify-between gap-3 mb-2">
                           <div className="flex-1 min-w-0">
@@ -326,16 +326,16 @@ const WizardInfoPanel = ({
                             </div>
                           </div>
                           <div
-                            className="text-base sm:text-lg font-black text-slate-900 flex items-baseline gap-1 whitespace-nowrap shrink-0"
+                            className="text-base sm:text-lg font-black text-strong flex items-baseline gap-1 whitespace-nowrap shrink-0"
                             dir="ltr"
                           >
-                            <span className="text-[0.65rem] sm:text-xs font-medium text-slate-400">
+                            <span className="text-[0.65rem] sm:text-xs font-medium text-faint">
                               {t("wizard.guide.fee.currency")}
                             </span>
                             {tier.price}
                           </div>
                         </div>
-                        <p className="text-[0.7rem] sm:text-[0.75rem] text-slate-500 flex items-start gap-1.5 leading-relaxed">
+                        <p className="text-[0.7rem] sm:text-[0.75rem] text-subtle flex items-start gap-1.5 leading-relaxed">
                           <Clock className="w-3 h-3 shrink-0 mt-0.5" />
                           <span className="flex-1">{tier.days}</span>
                         </p>
@@ -349,14 +349,14 @@ const WizardInfoPanel = ({
 
           {/* Office Location Section - Dynamic with fallback to static */}
           {showOfficeSection && (
-            <div className="mt-2 pb-4 border-t border-slate-200 pt-8">
+            <div className="mt-2 pb-4 border-t border-line pt-8">
               <div className="mb-6">
-                <h2 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
+                <h2 className="text-xl font-bold text-strong mb-2 tracking-tight">
                   {officeLocation?.title || STATIC_OFFICE_LOCATION.title}
                 </h2>
               </div>
 
-              <div className="bg-slate-100/50 rounded-2xl p-4 border border-slate-200/60">
+              <div className="bg-surface-sunken/50 rounded-2xl p-4 border border-line/60">
                 <div className="flex flex-col gap-3">
                   {(officeLocation?.options || STATIC_OFFICE_LOCATION.options).map(
                     (option: OfficeLocationOption, i: number) => {
@@ -367,7 +367,7 @@ const WizardInfoPanel = ({
                         },
                         helpline: {
                           Icon: PhoneCall,
-                          colors: "bg-blue-100 text-blue-600",
+                          colors: "bg-info-soft text-info",
                         },
                       };
 
@@ -377,16 +377,16 @@ const WizardInfoPanel = ({
                       return (
                         <div
                           key={i}
-                          className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3"
+                          className="bg-surface-raised p-3 rounded-xl border border-line shadow-sm flex items-start gap-3"
                         >
                           <div className={`${colors} p-2 rounded-lg shrink-0`}>
                             <Icon className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="font-bold text-slate-900 text-[0.8rem] mb-0.5 font-urdu-body">
+                            <p className="font-bold text-strong text-[0.8rem] mb-0.5 font-urdu-body">
                               {option.title}
                             </p>
-                            <p className="text-[0.75rem] text-slate-500 leading-relaxed font-urdu-body">
+                            <p className="text-[0.75rem] text-subtle leading-relaxed font-urdu-body">
                               {option.description && (
                                 <>
                                   {option.description}
@@ -436,7 +436,7 @@ const WizardInfoPanel = ({
       </div>
 
       {/* Footer */}
-      <div className="p-4 border-t border-slate-200 bg-white text-xs text-slate-500 text-center rounded-b-xl">
+      <div className="p-4 border-t border-line bg-surface-raised text-xs text-subtle text-center rounded-b-xl">
         {t("wizard.common.lastVerified", { date: lastVerified })}
       </div>
     </aside>

@@ -294,7 +294,7 @@ const PassportGuide = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] pt-14">
+      <div className="flex min-h-screen items-center justify-center bg-surface pt-14">
         <Loader size="md" />
       </div>
     );
@@ -308,7 +308,7 @@ const PassportGuide = () => {
       title="Passport Guide Locked"
       description="Unlock step-by-step guidance on obtaining your Polio Vaccination Certificate — with wallet credits or a plan upgrade."
     >
-      <div className="flex min-h-screen flex-col bg-[#f5f7fa] pt-26">
+      <div className="flex min-h-screen flex-col bg-surface pt-26">
         <WizardHeader onWhatsThis={() => setShowWhatsThis(true)} title={guideData.wizard.title} />
 
         <div className="grid flex-1 grid-cols-1 gap-4 xl:grid-cols-[320px_minmax(0,1fr)_350px] xl:items-start xl:gap-6">
@@ -326,11 +326,11 @@ const PassportGuide = () => {
           />
 
           <main className="relative flex min-w-0 flex-col items-center justify-center p-4 sm:p-8 xl:items-start xl:justify-start xl:overflow-y-auto">
-            <div className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(hsl(168_80%_30%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(168_80%_30%/0.02)_1px,transparent_1px)] bg-size-[48px_48px]" />
+            <div className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(var(--guide-grid-color)_1px,transparent_1px),linear-gradient(90deg,var(--guide-grid-color)_1px,transparent_1px)] bg-size-[48px_48px]" />
 
             <div className="flex min-h-137.5 w-full flex-col items-center justify-center xl:min-h-137.5 xl:items-start">
               <div className="relative z-10 w-full max-w-full md:max-w-3xl">
-                <div className="min-h-100 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
+                <div className="min-h-100 rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentStepId}
@@ -351,7 +351,7 @@ const PassportGuide = () => {
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={goBack}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface-raised px-5 py-2.5 text-sm font-semibold text-default"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span className="hidden md:inline-block">Back</span>
@@ -361,7 +361,7 @@ const PassportGuide = () => {
                   )}
 
                   {/* Step Indicator */}
-                  <span className="text-sm font-medium text-gray-500">
+                  <span className="text-sm font-medium text-subtle">
                     Step {currentStep + 1} of {STEP_IDS.length}
                   </span>
 
@@ -374,8 +374,8 @@ const PassportGuide = () => {
                       disabled={!canGoNext()}
                       className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                         canGoNext()
-                          ? "bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-md"
-                          : "cursor-not-allowed bg-gray-200 text-gray-400"
+                          ? "bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-md"
+                          : "cursor-not-allowed bg-line text-faint"
                       }`}
                     >
                       <span className="hidden md:inline-block">Continue</span>

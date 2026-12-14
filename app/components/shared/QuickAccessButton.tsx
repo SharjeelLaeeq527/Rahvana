@@ -80,7 +80,7 @@ export function QuickAccessButton({
           onClick={handleToggle}
           disabled={isPending}
           aria-label={pinned ? "Remove from Favorites" : "Add to Favorites"}
-          className={`relative flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rahvana-primary/50 ${
+          className={`relative flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
             pinned
               ? "text-brand-text hover:text-danger"
               : "text-muted-foreground bg-transparent hover:text-brand-text"
@@ -124,10 +124,10 @@ export function QuickAccessButton({
         onClick={handleToggle}
         disabled={isPending}
         aria-label={pinned ? "Remove from Favorites" : "Add to Favorites"}
-        className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rahvana-primary/50 ${
+        className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
           pinned
-            ? "border border-rahvana-primary/20 bg-rahvana-primary/10 text-brand-text hover:border-danger/25 hover:bg-danger-soft hover:text-danger"
-            : "text-muted-foreground border-border border bg-transparent hover:border-rahvana-primary/30 hover:bg-rahvana-primary/10 hover:text-brand-text"
+            ? "border border-primary/20 bg-primary/10 text-brand-text hover:border-danger/25 hover:bg-danger-soft hover:text-danger"
+            : "text-muted-foreground border-border border bg-transparent hover:border-primary/30 hover:bg-primary/10 hover:text-brand-text"
         } ${isPending ? "cursor-wait opacity-60" : "cursor-pointer"} ${className}`}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -169,7 +169,7 @@ export function QuickAccessButton({
         </AnimatePresence>
       </motion.button>
 
-      {/* Tooltip */}
+      {/* Tooltip: a fixed dark bubble in both themes (its text colours assume a dark background). */}
       <div
         className={`absolute top-full z-[999] mt-3 hidden w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-slate-700 bg-slate-800 p-3 text-xs text-white shadow-xl group-hover:block ${
           className.includes("!text-white") ? "right-0" : "left-0"

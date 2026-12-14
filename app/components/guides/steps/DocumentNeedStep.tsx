@@ -54,34 +54,34 @@ const GRADIENT_STYLES: Record<
   { bg: string; border: string; iconBg: string; iconColor?: string }
 > = {
   green: {
-    bg: "bg-[linear-gradient(135deg,hsl(150_60%_96%),hsl(168_50%_93%))]",
-    border: "border-[hsl(168_60%_80%)]",
-    iconBg: "bg-[hsl(168_60%_90%)]",
-    iconColor: "text-[hsl(168_80%_25%)]",
+    bg: "bg-linear-to-br from-success-soft to-brand-soft",
+    border: "border-primary/30",
+    iconBg: "bg-brand-soft",
+    iconColor: "text-brand-text",
   },
   orange: {
-    bg: "bg-[linear-gradient(135deg,hsl(35_80%_96%),hsl(25_70%_93%))]",
-    border: "border-[hsl(35_70%_80%)]",
-    iconBg: "bg-[hsl(35_70%_90%)]",
-    iconColor: "text-[hsl(35_80%_35%)]",
+    bg: "bg-warning-soft",
+    border: "border-warning/30",
+    iconBg: "bg-warning-soft",
+    iconColor: "text-warning",
   },
   blue: {
-    bg: "bg-[linear-gradient(135deg,hsl(210_70%_96%),hsl(220_60%_93%))]",
-    border: "border-[hsl(210_60%_80%)]",
-    iconBg: "bg-[hsl(210_60%_90%)]",
-    iconColor: "text-[hsl(210_80%_40%)]",
+    bg: "bg-info-soft",
+    border: "border-info/30",
+    iconBg: "bg-info-soft",
+    iconColor: "text-info",
   },
   purple: {
-    bg: "bg-[linear-gradient(135deg,hsl(270_70%_97%),hsl(280_60%_94%))]",
-    border: "border-[hsl(270_60%_80%)]",
-    iconBg: "bg-[hsl(270_60%_92%)]",
-    iconColor: "text-[hsl(270_80%_40%)]",
+    bg: "bg-[var(--rv-purple-bg)]",
+    border: "border-[var(--rv-purple)]/30",
+    iconBg: "bg-[var(--rv-purple-bg)]",
+    iconColor: "text-[var(--rv-purple)]",
   },
   rose: {
-    bg: "bg-[linear-gradient(135deg,hsl(340_70%_97%),hsl(350_60%_94%))]",
-    border: "border-[hsl(340_60%_80%)]",
-    iconBg: "bg-[hsl(340_60%_92%)]",
-    iconColor: "text-[hsl(340_80%_40%)]",
+    bg: "bg-[var(--rv-rose-bg)]",
+    border: "border-[var(--rv-rose)]/30",
+    iconBg: "bg-[var(--rv-rose-bg)]",
+    iconColor: "text-[var(--rv-rose)]",
   },
 };
 
@@ -142,11 +142,11 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
     return (
       <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 pb-2">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight font-urdu-body">
+          <h2 className="text-3xl font-bold text-strong mb-3 tracking-tight font-urdu-body">
             {title}
           </h2>
           {description && (
-            <p className="text-slate-600 text-lg max-w-xl font-urdu-body">{description}</p>
+            <p className="text-subtle text-lg max-w-xl font-urdu-body">{description}</p>
           )}
         </div>
 
@@ -165,9 +165,9 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                     : "opacity-0 translate-y-4 pointer-events-none hidden"
                 }`}
               >
-                <h3 className="text-xl font-bold text-slate-900 mb-4 font-urdu-body">{q.title}</h3>
+                <h3 className="text-xl font-bold text-strong mb-4 font-urdu-body">{q.title}</h3>
                 {q.description && (
-                  <p className="text-sm text-slate-500 mb-4 font-urdu-body">{q.description}</p>
+                  <p className="text-sm text-subtle mb-4 font-urdu-body">{q.description}</p>
                 )}
 
                 <div
@@ -187,7 +187,7 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
 
                     const bgClass = option.color?.includes("from-")
                       ? `bg-linear-to-br ${option.color}`
-                      : GRADIENT_STYLES[option.color]?.bg || "bg-slate-50";
+                      : GRADIENT_STYLES[option.color]?.bg || "bg-surface-sunken";
 
                     // Support specialized layouts from Step1 Application Methods if features array exists
                     if (option.features && option.features.length > 0) {
@@ -198,7 +198,7 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                           className={`group relative w-full text-left rounded-xl border-2 transition-all duration-300 overflow-hidden ${
                             isOptSelected
                               ? "border-primary shadow-md ring-2 ring-primary/10 scale-[1.02]"
-                              : "border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md"
+                              : "border-line hover:border-line-strong shadow-sm hover:shadow-md"
                           }`}
                         >
                           {option.badge && (
@@ -227,7 +227,7 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                                   key={idx}
                                   className="flex items-center gap-2 text-xs text-white/90 font-medium font-urdu-body"
                                 >
-                                  <div className="w-1 h-1 rounded-full bg-white/80"></div>
+                                  <div className="w-1 h-1 rounded-full bg-surface-raised/80"></div>
                                   {feature}
                                 </li>
                               ))}
@@ -253,14 +253,14 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                             : "border-transparent opacity-90 hover:opacity-100 hover:shadow-md"
                         }`}
                       >
-                        <div className="w-10 h-10 shrink-0 rounded-lg bg-white/60 flex items-center justify-center shadow-sm backdrop-blur-sm mb-3">
+                        <div className="w-10 h-10 shrink-0 rounded-lg bg-surface-raised/60 flex items-center justify-center shadow-sm backdrop-blur-sm mb-3">
                           <Icon className={`w-5 h-5 ${iconColor}`} />
                         </div>
                         <div className="w-full min-w-0">
-                          <h4 className="font-bold text-slate-900 leading-tight mb-1 wrap-break-words font-urdu-body">
+                          <h4 className="font-bold text-strong leading-tight mb-1 wrap-break-words font-urdu-body">
                             {option.title}
                           </h4>
-                          <p className="text-slate-600 leading-relaxed text-xs font-medium wrap-break-words font-urdu-body">
+                          <p className="text-subtle leading-relaxed text-xs font-medium wrap-break-words font-urdu-body">
                             {option.description}
                           </p>
                         </div>
@@ -270,8 +270,8 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                 </div>
 
                 {q.note && internalStep === stepNumber && (
-                  <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-100 flex gap-3 text-slate-600 text-xs shadow-sm">
-                    <AlertCircle className="w-4 h-4 text-slate-400 shrink-0" />
+                  <div className="mt-4 p-3 bg-surface-sunken rounded-lg border border-line flex gap-3 text-subtle text-xs shadow-sm">
+                    <AlertCircle className="w-4 h-4 text-faint shrink-0" />
                     <SafeHtml as="p" className="font-urdu-body" html={q.note} />
                   </div>
                 )}
@@ -284,7 +284,7 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
           <div className="mt-10 flex justify-between items-center">
             <button
               onClick={handleBack}
-              className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 font-semibold text-sm cursor-pointer transition-colors ${
+              className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-line-strong bg-surface-raised text-default font-semibold text-sm cursor-pointer transition-colors ${
                 internalStep <= 1 ? "invisible" : ""
               }`}
               disabled={internalStep <= 1}
@@ -310,8 +310,8 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                   disabled={!isAnswered}
                   className={`flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors ${
                     isAnswered
-                      ? "bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-md hover:scale-[1.03] cursor-pointer"
-                      : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                      ? "bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-md hover:scale-[1.03] cursor-pointer"
+                      : "bg-line text-faint cursor-not-allowed"
                   }`}
                 >
                   {t("wizard.common.continue")} <ArrowRight className="w-4 h-4" />
@@ -328,14 +328,14 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
   return (
     <div>
       <h2
-        className="text-[1.75rem] font-extrabold text-[hsl(220_20%_10%)]
+        className="text-[1.75rem] font-extrabold text-strong
                      mb-1 font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif] font-urdu-body"
       >
         {title}
       </h2>
 
       <p
-        className="text-[0.95rem] text-[hsl(215_16%_47%)]
+        className="text-[0.95rem] text-subtle
                     mb-5 leading-normal font-urdu-body"
       >
         {description}
@@ -356,9 +356,9 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
           const isSelected = selected === option.id;
           const isThreeCols = options.length % 3 === 0;
 
-          const activeBorder = "border-[hsl(168_80%_30%)]";
-          const activeBg = "bg-[linear-gradient(135deg,hsl(168_60%_95%),hsl(168_50%_90%))]";
-          const activeShadow = "shadow-[0_0_0_3px_hsl(168_80%_30%/0.15)]";
+          const activeBorder = "border-primary";
+          const activeBg = "bg-linear-to-br from-brand-soft to-primary/15";
+          const activeShadow = "ring-3 ring-primary/15";
 
           return (
             <motion.button
@@ -387,16 +387,16 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
                 <div
                   className={`rounded-[10px] flex items-center justify-center flex-shrink-0
                     ${isThreeCols ? "w-10 h-10 md:w-8 md:h-8" : "w-10 h-10"}
-                    ${isSelected ? "bg-[hsl(168_60%_88%)]" : styles.iconBg}`}
+                    ${isSelected ? "bg-brand-soft" : styles.iconBg}`}
                 >
                   <Icon
                     className={`
                       ${isThreeCols ? "w-5 h-5 md:w-4 md:h-4" : "w-5 h-5"}
-                      ${isSelected ? "text-[hsl(168_80%_25%)]" : "text-[hsl(220_20%_30%)]"}`}
+                      ${isSelected ? "text-brand-text" : "text-default"}`}
                   />
                 </div>
                 <h3
-                  className={`font-bold text-[hsl(220_20%_10%)]
+                  className={`font-bold text-strong
                               font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif] font-urdu-body
                               ${isThreeCols ? "text-[0.95rem] md:text-sm" : "text-[0.95rem]"}`}
                 >
@@ -407,7 +407,7 @@ const DocumentNeedStep = ({ selected, onSelect, data, onNext }: DocumentNeedStep
               {/* Description */}
               <p
                 className="text-[0.8rem]
-                             text-[hsl(215_16%_50%)]
+                             text-subtle
                              leading-[1.3] font-urdu-body"
               >
                 {option.description}

@@ -29,11 +29,11 @@ export interface PccRequestRow {
 export function CollapsibleAdminNotes({ notes }: { notes: string }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="mt-2 overflow-hidden rounded-lg border border-teal-100">
+    <div className="mt-2 overflow-hidden rounded-lg border border-primary/30">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between bg-teal-50/70 px-3 py-2 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none"
+        className="flex w-full items-center justify-between bg-brand-soft/70 px-3 py-2 text-xs font-bold text-brand-text transition-colors hover:bg-brand-soft focus:outline-none"
       >
         <span>Admin Message</span>
         <ChevronDown
@@ -41,7 +41,7 @@ export function CollapsibleAdminNotes({ notes }: { notes: string }) {
         />
       </button>
       {isOpen && (
-        <div className="border-t border-line bg-surface-raised px-3 py-2.5 text-xs leading-relaxed text-default">
+        <div className="border-t border-primary/30 bg-surface-raised px-3 py-2.5 text-xs leading-relaxed text-default">
           {notes}
         </div>
       )}
@@ -51,10 +51,10 @@ export function CollapsibleAdminNotes({ notes }: { notes: string }) {
 
 export function PccRequestCard({ req }: { req: PccRequestRow }) {
   return (
-    <div className="rounded-xl border border-line bg-surface-sunken p-4 transition hover:bg-surface-raised">
+    <div className="rounded-xl border border-line bg-surface-sunken/50 p-4 transition hover:bg-surface-sunken">
       <div className="mb-2 flex items-start justify-between">
         <div>
-          <span className="rounded bg-teal-50 px-2 py-0.5 font-mono text-xs font-bold text-teal-700">
+          <span className="rounded bg-brand-soft px-2 py-0.5 font-mono text-xs font-bold text-brand-text">
             {req.request_id}
           </span>
           <h4 className="mt-1 font-semibold text-strong">{req.full_name}</h4>
@@ -68,12 +68,12 @@ export function PccRequestCard({ req }: { req: PccRequestRow }) {
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
             req.status === "completed"
-              ? "bg-green-100 text-green-700"
+              ? "bg-success-soft text-success"
               : req.status === "in_progress"
-                ? "bg-blue-100 text-blue-700"
+                ? "bg-info-soft text-info"
                 : req.status === "action_required"
-                  ? "bg-red-100 text-red-700"
-                  : "bg-amber-100 text-amber-700"
+                  ? "bg-danger-soft text-danger"
+                  : "bg-warning-soft text-warning"
           }`}
         >
           {req.status?.replace("_", " ") || "Pending"}

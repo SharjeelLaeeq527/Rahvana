@@ -160,22 +160,22 @@ export function LetterModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-gray-200 max-h-[90vh] md:max-h-[95vh] p-0 gap-0">
+      <DialogContent className="bg-surface-raised w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-line max-h-[90vh] md:max-h-[95vh] p-0 gap-0">
         <div className="p-5 md:p-8 overflow-y-auto flex-1">
           <div className="flex items-center justify-between mb-3">
-            <DialogTitle className="text-xl md:text-2xl font-bold text-gray-900">
+            <DialogTitle className="text-xl md:text-2xl font-bold text-strong">
               Create Purpose Letter
             </DialogTitle>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors bg-gray-100"
+              className="p-2 hover:bg-surface-sunken rounded-full transition-colors bg-surface-sunken"
             >
-              <X size={24} className="text-gray-500" />
+              <X size={24} className="text-subtle" />
             </button>
           </div>
 
-          <div className="pb-4 text-sm text-gray-600">
+          <div className="pb-4 text-sm text-subtle">
             This letter is required to explain the reason for requesting a Police Verification
             Certificate.
           </div>
@@ -183,30 +183,30 @@ export function LetterModal({
           <form className="space-y-4 text-left">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">Full Name</label>
+                <label className="text-sm font-semibold text-subtle">Full Name</label>
                 <input
                   type="text"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="Enter full name"
-                  className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none transition-all"
+                  className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none transition-all"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">Relation</label>
+                <label className="text-sm font-semibold text-subtle">Relation</label>
                 <CustomDropdown
                   value={formData.relation}
                   onChange={(value) => setFormData((prev) => ({ ...prev, relation: value }))}
                   options={relationOptions}
                   placeholder="Select relation"
-                  className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
+                  className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-500">
+              <label className="text-sm font-semibold text-subtle">
                 Father/Guardian/Husband Name
               </label>
               <input
@@ -215,14 +215,14 @@ export function LetterModal({
                 value={formData.guardianName}
                 onChange={handleChange}
                 placeholder="Enter guardian name"
-                className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none transition-all"
+                className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none transition-all"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-500">
+              <label className="text-sm font-semibold text-subtle">
                 CNIC Number{" "}
-                {errors.cnic && <span className="text-red-500 text-xs ml-2">({errors.cnic})</span>}
+                {errors.cnic && <span className="text-danger text-xs ml-2">({errors.cnic})</span>}
               </label>
               <input
                 type="text"
@@ -231,12 +231,12 @@ export function LetterModal({
                 onChange={handleChange}
                 placeholder="42101-1234567-1"
                 maxLength={15}
-                className={`w-full p-3 rounded-xl border outline-none transition-all ${errors.cnic ? "border-red-500 focus:ring-1 focus:ring-red-500" : "border-gray-200 focus:border-primary"}`}
+                className={`w-full p-3 rounded-xl border outline-none transition-all ${errors.cnic ? "border-danger focus:ring-1 focus:ring-danger" : "border-line focus:border-primary"}`}
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-500">
+              <label className="text-sm font-semibold text-subtle">
                 Full Residential Address
               </label>
               <textarea
@@ -244,40 +244,40 @@ export function LetterModal({
                 value={formData.address}
                 onChange={handleChange}
                 placeholder="Enter your complete address"
-                className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none transition-all min-h-[100px]"
+                className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none transition-all min-h-[100px]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">Purpose</label>
+                <label className="text-sm font-semibold text-subtle">Purpose</label>
                 <CustomDropdown
                   value={formData.purpose}
                   onChange={(value) => setFormData((prev) => ({ ...prev, purpose: value }))}
                   options={purposeOptions}
                   placeholder="Select purpose"
-                  className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
+                  className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">District/Region</label>
+                <label className="text-sm font-semibold text-subtle">District/Region</label>
                 <input
                   type="text"
                   name="district"
                   value={formData.district}
                   onChange={handleChange}
                   placeholder="e.g. Karachi Central"
-                  className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none transition-all"
+                  className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">
+                <label className="text-sm font-semibold text-subtle">
                   Email Address{" "}
                   {errors.email && (
-                    <span className="text-red-500 text-xs ml-2">(Invalid format)</span>
+                    <span className="text-danger text-xs ml-2">(Invalid format)</span>
                   )}
                 </label>
                 <input
@@ -286,18 +286,18 @@ export function LetterModal({
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter email"
-                  className={`w-full p-3 rounded-xl border outline-none transition-all ${errors.email ? "border-red-500 focus:ring-1 focus:ring-red-500" : "border-gray-200 focus:border-primary"}`}
+                  className={`w-full p-3 rounded-xl border outline-none transition-all ${errors.email ? "border-danger focus:ring-1 focus:ring-danger" : "border-line focus:border-primary"}`}
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-500">Phone Number</label>
+                <label className="text-sm font-semibold text-subtle">Phone Number</label>
                 <input
                   type="text"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Enter phone number"
-                  className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none transition-all"
+                  className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none transition-all"
                 />
               </div>
             </div>
@@ -311,7 +311,7 @@ export function LetterModal({
                   !formData.fullName ||
                   !formData.cnic
                 }
-                className="flex-1 py-3 md:py-4 bg-gray-100 text-gray-600 font-bold rounded-2xl hover:bg-gray-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 py-3 md:py-4 bg-surface-sunken text-subtle font-bold rounded-2xl hover:bg-line transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Eye size={20} /> Preview
               </button>
@@ -323,7 +323,7 @@ export function LetterModal({
                   !formData.fullName ||
                   !formData.cnic
                 }
-                className="flex-1 py-3 md:py-4 bg-primary text-white font-bold rounded-2xl shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 py-3 md:py-4 bg-primary text-primary-foreground font-bold rounded-2xl shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download size={20} /> Download PDF
               </button>
@@ -375,16 +375,16 @@ export function PreviewModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] border border-gray-200 p-0 gap-0">
-        <div className="p-4 md:p-6 border-b border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white sticky top-0 z-10 gap-4 sm:gap-0">
+      <DialogContent className="bg-surface-raised w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] border border-line p-0 gap-0">
+        <div className="p-4 md:p-6 border-b border-line flex flex-col sm:flex-row items-start sm:items-center justify-between bg-surface-raised sticky top-0 z-10 gap-4 sm:gap-0">
           <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <DialogTitle className="text-lg md:text-xl font-bold text-gray-900 flex-1 sm:flex-none">
+            <DialogTitle className="text-lg md:text-xl font-bold text-strong flex-1 sm:flex-none">
               Letter Preview
             </DialogTitle>
             <button
               type="button"
               onClick={downloadPDF}
-              className="px-3 md:px-4 py-1.5 md:py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all flex items-center gap-2 shadow-sm whitespace-nowrap"
+              className="px-3 md:px-4 py-1.5 md:py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all flex items-center gap-2 shadow-sm whitespace-nowrap"
             >
               <Download size={16} /> <span className="hidden xs:inline">Download</span>
             </button>
@@ -392,13 +392,13 @@ export function PreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 sm:static p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="absolute top-4 right-4 sm:static p-2 hover:bg-surface-sunken rounded-full transition-colors"
           >
-            <X size={24} className="text-gray-500" />
+            <X size={24} className="text-subtle" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-0 md:p-8 bg-gray-50 flex justify-center">
-          <div className="shadow-none md:shadow-lg w-full max-w-[210mm] bg-white">
+        <div className="flex-1 overflow-y-auto p-0 md:p-8 bg-surface-sunken flex justify-center">
+          <div className="shadow-none md:shadow-lg w-full max-w-[210mm] bg-surface-raised">
             <LetterContent formData={formData} province={province} />
           </div>
         </div>
@@ -410,7 +410,7 @@ export function PreviewModal({
 function LetterContent({ formData, province }: { formData: FormData; province: string }) {
   return (
     <div
-      className="bg-white text-black min-h-auto md:min-h-[297mm] p-6 md:p-12 lg:p-[20mm]"
+      className="bg-surface-raised text-strong min-h-auto md:min-h-[297mm] p-6 md:p-12 lg:p-[20mm]"
       style={{
         fontFamily: "'Times New Roman', Times, serif",
         lineHeight: "1.6",
@@ -557,27 +557,27 @@ export function AuthorityLetterModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] p-0 gap-0">
-        <div className="p-5 md:p-8 overflow-y-auto bg-white flex-1">
+      <DialogContent className="bg-surface-raised w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] p-0 gap-0">
+        <div className="p-5 md:p-8 overflow-y-auto bg-surface-raised flex-1">
           <div className="flex items-center justify-between mb-3">
-            <DialogTitle className="text-xl md:text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-xl md:text-2xl font-bold text-strong">
               Create Authority Letter
             </DialogTitle>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 hover:bg-primary/30 rounded-full transition-colors bg-gray-100"
+              className="p-2 hover:bg-primary/30 rounded-full transition-colors bg-surface-sunken"
             >
-              <X size={24} className="text-gray-500 " />
+              <X size={24} className="text-subtle " />
             </button>
           </div>
 
-          <div className="pb-4 text-sm text-gray-600">
+          <div className="pb-4 text-sm text-subtle">
             This letter is required when a blood relative applies on applicant&apos;s behalf(if
             applicant is abroad).
           </div>
 
-          <div className="pb-4 text-sm text-gray-600">
+          <div className="pb-4 text-sm text-subtle">
             Note: The authority letter must be stamped by the relevant Embassy, otherwise it should
             be attested by two respectable persons who are known to the applicant.
           </div>
@@ -589,17 +589,17 @@ export function AuthorityLetterModal({
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Full Name</label>
+                  <label className="text-sm font-semibold text-subtle">Full Name</label>
                   <input
                     type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">CNIC</label>
+                  <label className="text-sm font-semibold text-subtle">CNIC</label>
                   <input
                     type="text"
                     name="cnic"
@@ -607,13 +607,13 @@ export function AuthorityLetterModal({
                     onChange={handleChange}
                     maxLength={15}
                     placeholder="XXXXX-XXXXXXX-X"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Relation Type</label>
+                  <label className="text-sm font-semibold text-subtle">Relation Type</label>
                   <CustomDropdown
                     value={formData.relationType}
                     onChange={(value) =>
@@ -621,11 +621,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationOptions}
                     placeholder="Select relation"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">
+                  <label className="text-sm font-semibold text-subtle">
                     Father/Guardian Name
                   </label>
                   <input
@@ -633,51 +633,51 @@ export function AuthorityLetterModal({
                     name="relationName"
                     value={formData.relationName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Passport No</label>
+                  <label className="text-sm font-semibold text-subtle">Passport No</label>
                   <input
                     type="text"
                     name="passportNo"
                     value={formData.passportNo}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Address Abroad</label>
+                  <label className="text-sm font-semibold text-subtle">Address Abroad</label>
                   <input
                     type="text"
                     name="abroadAddress"
                     value={formData.abroadAddress}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Stay Duration From</label>
+                  <label className="text-sm font-semibold text-subtle">Stay Duration From</label>
                   <input
                     type="date"
                     name="stayFrom"
                     value={formData.stayFrom}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Stay Duration To</label>
+                  <label className="text-sm font-semibold text-subtle">Stay Duration To</label>
                   <input
                     type="date"
                     name="stayTo"
                     value={formData.stayTo}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
@@ -689,17 +689,17 @@ export function AuthorityLetterModal({
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Full Name</label>
+                  <label className="text-sm font-semibold text-subtle">Full Name</label>
                   <input
                     type="text"
                     name="authFullName"
                     value={formData.authFullName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">CNIC</label>
+                  <label className="text-sm font-semibold text-subtle">CNIC</label>
                   <input
                     type="text"
                     name="authCnic"
@@ -707,13 +707,13 @@ export function AuthorityLetterModal({
                     onChange={handleChange}
                     maxLength={15}
                     placeholder="XXXXX-XXXXXXX-X"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">Relation Type</label>
+                  <label className="text-sm font-semibold text-subtle">Relation Type</label>
                   <CustomDropdown
                     value={formData.authRelationType}
                     onChange={(value) =>
@@ -721,11 +721,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationOptions}
                     placeholder="Select relation"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">
+                  <label className="text-sm font-semibold text-subtle">
                     Father/Guardian Name
                   </label>
                   <input
@@ -733,13 +733,13 @@ export function AuthorityLetterModal({
                     name="authRelationName"
                     value={formData.authRelationName}
                     onChange={handleChange}
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">
+                  <label className="text-sm font-semibold text-subtle">
                     Relationship to Applicant
                   </label>
                   <CustomDropdown
@@ -749,11 +749,11 @@ export function AuthorityLetterModal({
                     }
                     options={relationshipOptions}
                     placeholder="Select relationship"
-                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-white [&_button]:p-3"
+                    className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:rounded-xl [&_button]:bg-surface-raised [&_button]:p-3"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600">
+                  <label className="text-sm font-semibold text-subtle">
                     Office Location (City)
                   </label>
                   <input
@@ -762,19 +762,19 @@ export function AuthorityLetterModal({
                     value={formData.officeLocation}
                     onChange={handleChange}
                     placeholder="e.g. Quetta"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none"
+                    className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-600">
+                <label className="text-sm font-semibold text-subtle">
                   Residential Address (In Pakistan)
                 </label>
                 <textarea
                   name="authAddress"
                   value={formData.authAddress}
                   onChange={handleChange}
-                  className="w-full p-3 rounded-xl border border-gray-200 focus:border-primary outline-none min-h-[80px]"
+                  className="w-full p-3 rounded-xl border border-line focus:border-primary outline-none min-h-[80px]"
                 />
               </div>
             </div>
@@ -784,7 +784,7 @@ export function AuthorityLetterModal({
                 type="button"
                 onClick={onOpenPreview}
                 disabled={!formData.fullName || !formData.authFullName}
-                className="flex-1 py-3 md:py-4 bg-gray-100 text-gray-800 font-bold rounded-2xl hover:bg-gray-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 md:py-4 bg-surface-sunken text-strong font-bold rounded-2xl hover:bg-line transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Eye size={20} /> Preview
               </button>
@@ -792,7 +792,7 @@ export function AuthorityLetterModal({
                 type="button"
                 onClick={downloadPDF}
                 disabled={!formData.fullName || !formData.authFullName}
-                className="flex-1 py-3 md:py-4 bg-primary text-white font-bold rounded-2xl shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 md:py-4 bg-primary text-primary-foreground font-bold rounded-2xl shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Download size={20} /> Download PDF
               </button>
@@ -844,16 +844,16 @@ export function AuthorityLetterPreviewModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] p-0 gap-0 border border-gray-200">
-        <div className="p-4 md:p-6 border-b border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white sticky top-0 z-10 gap-4 sm:gap-0">
+      <DialogContent className="bg-surface-raised w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] md:max-h-[95vh] p-0 gap-0 border border-line">
+        <div className="p-4 md:p-6 border-b border-line flex flex-col sm:flex-row items-start sm:items-center justify-between bg-surface-raised sticky top-0 z-10 gap-4 sm:gap-0">
           <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <DialogTitle className="text-lg md:text-xl font-bold text-gray-800 flex-1 sm:flex-none">
+            <DialogTitle className="text-lg md:text-xl font-bold text-strong flex-1 sm:flex-none">
               Preview
             </DialogTitle>
             <button
               type="button"
               onClick={downloadPDF}
-              className="px-3 md:px-4 py-1.5 md:py-2 bg-primary text-white text-sm font-semibold rounded-lg flex items-center gap-2 whitespace-nowrap"
+              className="px-3 md:px-4 py-1.5 md:py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-lg flex items-center gap-2 whitespace-nowrap"
             >
               <Download size={16} /> <span className="hidden xs:inline">Download</span>
             </button>
@@ -861,13 +861,13 @@ export function AuthorityLetterPreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 sm:static p-2 hover:bg-gray-100 rounded-full"
+            className="absolute top-4 right-4 sm:static p-2 hover:bg-surface-sunken rounded-full"
           >
-            <X size={24} className="text-gray-500" />
+            <X size={24} className="text-subtle" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-0 md:p-8 bg-gray-50 flex justify-center">
-          <div className="shadow-none md:shadow-lg w-full max-w-[210mm] bg-white p-6 md:p-12 lg:p-20 min-h-auto md:min-h-[297mm] font-serif transition-all">
+        <div className="flex-1 overflow-y-auto p-0 md:p-8 bg-surface-sunken flex justify-center">
+          <div className="shadow-none md:shadow-lg w-full max-w-[210mm] bg-surface-raised p-6 md:p-12 lg:p-20 min-h-auto md:min-h-[297mm] font-serif transition-all">
             <AuthorityLetterContent formData={formData} province={province} />
           </div>
         </div>
@@ -885,7 +885,7 @@ function AuthorityLetterContent({
 }) {
   return (
     <div
-      className="space-y-6 md:space-y-8 text-black"
+      className="space-y-6 md:space-y-8 text-strong"
       style={{ fontSize: "12pt", lineHeight: "1.8" }}
     >
       <div className="text-right italic underline text-xs md:text-sm">
@@ -957,14 +957,14 @@ function AuthorityLetterContent({
 export function SindhApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 md:p-8 flex flex-col items-center text-center max-h-[90vh] md:max-h-[95vh] overflow-y-auto gap-0 border border-gray-200">
+      <DialogContent className="bg-surface-raised w-full max-w-lg rounded-3xl shadow-2xl p-6 md:p-8 flex flex-col items-center text-center max-h-[90vh] md:max-h-[95vh] overflow-y-auto gap-0 border border-line">
         <div className="w-16 h-16 md:w-20 md:h-20 bg-primary/10 rounded-full flex items-center justify-center mb-4 md:mb-6 flex-shrink-0">
           <Building2 className="text-primary w-8 h-8 md:w-10 md:h-10" />
         </div>
-        <DialogTitle className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
+        <DialogTitle className="text-xl md:text-2xl font-bold text-strong mb-2">
           Apply Online
         </DialogTitle>
-        <p className="text-gray-500 mb-6 md:mb-8 text-sm md:text-base leading-relaxed">
+        <p className="text-subtle mb-6 md:mb-8 text-sm md:text-base leading-relaxed">
           We are directly providing you with this official service. By clicking <b>Apply Now</b>,
           you will be redirected to the comprehensive Police Verification form. Provide accurate
           information to proceed.
@@ -974,7 +974,7 @@ export function SindhApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose:
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 md:py-4 bg-gray-100 text-gray-700 font-semibold rounded-2xl hover:bg-gray-200 transition-colors"
+            className="flex-1 py-3 md:py-4 bg-surface-sunken text-default font-semibold rounded-2xl hover:bg-line transition-colors"
           >
             Cancel
           </button>
@@ -1067,21 +1067,21 @@ export function PKMLocatorModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl p-0 max-h-[90vh] md:max-h-[95vh] flex flex-col overflow-hidden gap-0 border border-gray-200">
+      <DialogContent className="bg-surface-raised w-full max-w-3xl rounded-3xl shadow-2xl p-0 max-h-[90vh] md:max-h-[95vh] flex flex-col overflow-hidden gap-0 border border-line">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 md:top-6 md:right-6 p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors z-10"
+          className="absolute top-4 right-4 md:top-6 md:right-6 p-2 bg-surface-sunken hover:bg-line rounded-full transition-colors z-10"
         >
-          <X size={20} className="text-gray-500" />
+          <X size={20} className="text-subtle" />
         </button>
 
         <div className="flex-1 overflow-y-auto p-5 md:p-8">
           <div className="mb-6 md:mb-8 pr-10">
-            <DialogTitle className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
+            <DialogTitle className="text-xl md:text-2xl font-bold text-strong mb-2">
               Find Nearest PKM Center
             </DialogTitle>
-            <p className="text-gray-500 text-sm md:text-base">
+            <p className="text-subtle text-sm md:text-base">
               Locate the closest Police Khidmat Markaz for your character certificate.
             </p>
           </div>
@@ -1104,12 +1104,12 @@ export function PKMLocatorModal({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Or enter city/area"
-                    className="w-full p-3 md:p-4 pr-12 rounded-xl md:rounded-2xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all text-sm md:text-base"
+                    className="w-full p-3 md:p-4 pr-12 rounded-xl md:rounded-2xl border border-line focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all text-sm md:text-base"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="absolute right-1.5 md:right-2 top-1.5 md:top-2 p-1.5 md:p-2 rounded-lg md:rounded-xl bg-primary text-white hover:bg-primary/90 transition-all"
+                    className="absolute right-1.5 md:right-2 top-1.5 md:top-2 p-1.5 md:p-2 rounded-lg md:rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
                   >
                     {loading ? <Loader size="sm" /> : <Search className="w-4 h-4 md:w-5 md:h-5" />}
                   </button>
@@ -1118,7 +1118,7 @@ export function PKMLocatorModal({
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 p-4 rounded-xl bg-red-50 text-red-600 text-sm">
+              <div className="flex items-center gap-2 p-4 rounded-xl bg-danger-soft text-danger text-sm">
                 <AlertCircle size={18} />
                 {error}
               </div>
@@ -1129,14 +1129,14 @@ export function PKMLocatorModal({
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="space-y-4 pt-4 border-t border-gray-100 max-h-[40vh] pr-2"
+                  className="space-y-4 pt-4 border-t border-line max-h-[40vh] pr-2"
                 >
-                  <div className="flex items-center justify-between top-0 bg-white py-2">
-                    <h4 className="font-bold text-gray-800">Nearest Centers</h4>
+                  <div className="flex items-center justify-between top-0 bg-surface-raised py-2">
+                    <h4 className="font-bold text-strong">Nearest Centers</h4>
                     <button
                       type="button"
                       onClick={() => setNearestCenters([])}
-                      className="text-gray-400 hover:text-gray-600"
+                      className="text-faint hover:text-subtle"
                     >
                       <X size={18} />
                     </button>
@@ -1145,21 +1145,21 @@ export function PKMLocatorModal({
                     {nearestCenters.map((center, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-2xl bg-gray-50 border border-gray-100 flex items-start gap-4 hover:border-primary/20 transition-all"
+                        className="p-4 rounded-2xl bg-surface-sunken border border-line flex items-start gap-4 hover:border-primary/20 transition-all"
                       >
-                        <div className="p-3 rounded-xl bg-white text-primary shadow-sm">
+                        <div className="p-3 rounded-xl bg-surface-raised text-primary shadow-sm">
                           <Building2 size={20} />
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <h5 className="font-semibold text-gray-800 text-sm md:text-base pr-2">
+                            <h5 className="font-semibold text-strong text-sm md:text-base pr-2">
                               {center.name}
                             </h5>
                             <span className="text-[10px] md:text-xs font-bold text-primary bg-primary/5 px-2 py-1 rounded-full border border-primary/10 whitespace-nowrap">
                               ~{center.distance.toFixed(1)} km
                             </span>
                           </div>
-                          <p className="text-xs md:text-sm text-gray-500 mt-1">{center.address}</p>
+                          <p className="text-xs md:text-sm text-subtle mt-1">{center.address}</p>
                         </div>
                       </div>
                     ))}

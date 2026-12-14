@@ -650,6 +650,8 @@ html {
    - --tool-accent-ink: the accent for TEXT (accent-dark in light, a light mix in dark).
      Use it instead of var(--tool-accent-dark) for text.
    - --tool-accent-dark stays as is in dark: it is a button / band background with white text.
+   - --tool-accent-btn: a solid accent button with white text (accent-dark in light, the brighter
+     accent in dark so the button still stands out on a dark card).
    - --tool-accent-tint becomes a dark wash in dark (!important beats the inline value). */
 :root,
 .theme-light {
@@ -687,11 +689,186 @@ html {
 
 .tool-surface {
   --tool-accent-ink: var(--tool-accent-dark);
+  --tool-accent-btn: var(--tool-accent-dark);
 }
 
 .dark .tool-surface {
   --tool-accent-ink: color-mix(in srgb, var(--tool-accent) 45%, #ffffff);
+  --tool-accent-btn: var(--tool-accent);
   --tool-accent-tint: color-mix(in srgb, var(--tool-accent) 18%, var(--surface-raised)) !important;
+}
+
+/* Resources catalog cards (components/resources/catalog.tsx) carry their palette as inline
+   --cat-accent / --cat-accent-dark / --cat-accent-tint. Same rules as .tool-surface:
+   --cat-accent-ink is the accent for TEXT; the tint becomes a dark wash in dark. */
+.catalog-palette {
+  --cat-accent-ink: var(--cat-accent-dark);
+}
+
+.dark .catalog-palette {
+  --cat-accent-ink: color-mix(in srgb, var(--cat-accent) 45%, #ffffff);
+  --cat-accent-tint: color-mix(in srgb, var(--cat-accent) 18%, var(--surface-raised)) !important;
+}
+
+/* About page palette (app/(main)/about/page.tsx), scoped to .about-page. Light values are the
+   page's original design; dark maps them onto the global surface / text tokens.
+   --about-teal stays teal in dark (button / band background with white text);
+   --about-teal-ink is the teal for TEXT (brand-text in dark). The night band, its cards and
+   the avatar colours keep their values in both themes. */
+.about-page {
+  --about-paper: #faf7f2;
+  --about-sand: #f3ede3;
+  --about-mint: #edf6f5;
+  --about-mist: #f8f8f8;
+  --about-ink: #121e2e;
+  --about-body: #2a2a2a;
+  --about-teal: #0d7a75;
+  --about-teal-dark: #0a5c58;
+  --about-teal-ink: #0d7a75;
+  --about-teal-pale: #a8e8e5;
+  --about-rust: #b5451b;
+  --about-night: #121e2e;
+  --about-night-card: #1c2d40;
+  --about-night-hover: #243347;
+  --about-night-muted: #8fa3b8;
+  --about-aqua: #5ee7dc;
+  --about-aqua-ring: #2fd6c9;
+  --about-amber: #e8a020;
+  --about-rose: #d9406a;
+}
+
+.dark .about-page {
+  --about-paper: var(--surface);
+  --about-sand: var(--surface-sunken);
+  --about-mint: color-mix(in srgb, var(--about-teal) 14%, var(--surface));
+  --about-mist: var(--surface-sunken);
+  --about-ink: var(--text-strong);
+  --about-body: var(--text-default);
+  --about-teal-ink: var(--brand-text);
+  --about-rust: color-mix(in srgb, #b5451b 55%, #ffffff);
+  --about-night: #0d1526;
+}
+
+/* Upgrade modal tier palettes (app/components/entitlements/UpgradeModal.tsx). Light values are
+   the original pastel design; in dark the headers, pills and feature boxes become a dark wash of
+   the tier accent with light text. Buttons keep their gradients (white text) in both themes. */
+:root {
+  --up-free-header-from: #d0ece8;
+  --up-free-header-to: #a8d8d0;
+  --up-free-btn-from: #6aada4;
+  --up-free-btn-to: #3d8e86;
+  --up-free-btn-hover-from: #5a9d94;
+  --up-free-btn-hover-to: #2d7e76;
+  --up-free-pill-bg: #cce8e4;
+  --up-free-pill-text: #1e5e58;
+  --up-free-pill-ring: #8eccc6;
+  --up-free-check: #3d8e86;
+  --up-free-feature-bg: #eaf6f4;
+  --up-free-feature-ring: #aad8d2;
+  --up-free-ink: #1e5e58;
+  --up-free-label: #2d706a;
+  --up-free-title: #0f3a36;
+  --up-basic-header-from: #b8dcd8;
+  --up-basic-header-to: #8ac4bc;
+  --up-basic-btn-from: #4aada4;
+  --up-basic-btn-to: #1e8880;
+  --up-basic-btn-hover-from: #3a9d94;
+  --up-basic-btn-hover-to: #0e7870;
+  --up-basic-pill-bg: #b8e4de;
+  --up-basic-pill-text: #0f4040;
+  --up-basic-pill-ring: #78c8c0;
+  --up-basic-check: #1e8880;
+  --up-basic-feature-bg: #e4f4f2;
+  --up-basic-feature-ring: #98d0ca;
+  --up-basic-ink: #0f4040;
+  --up-basic-label: #186058;
+  --up-basic-title: #072c2a;
+  --up-premium-header-from: #e5e8ff;
+  --up-premium-header-to: #aeb9ff;
+  --up-premium-btn-from: #8a97ff;
+  --up-premium-btn-to: #5d6fe8;
+  --up-premium-btn-hover-from: #7a88f7;
+  --up-premium-btn-hover-to: #4f62d8;
+  --up-premium-pill-bg: #e6e9ff;
+  --up-premium-pill-text: #24327f;
+  --up-premium-pill-ring: #b8c0ff;
+  --up-premium-check: #5d6fe8;
+  --up-premium-feature-bg: #f2f4ff;
+  --up-premium-feature-ring: #d8ddff;
+  --up-premium-ink: #24327f;
+  --up-premium-label: #4152a4;
+  --up-premium-title: #1a2a66;
+  --up-executive-header-from: #f0dea0;
+  --up-executive-header-to: #d8b860;
+  --up-executive-btn-from: #b89030;
+  --up-executive-btn-to: #8a6810;
+  --up-executive-btn-hover-from: #a88020;
+  --up-executive-btn-hover-to: #7a5808;
+  --up-executive-pill-bg: #f0e0a0;
+  --up-executive-pill-text: #5a3808;
+  --up-executive-pill-ring: #d0b060;
+  --up-executive-check: #8a6810;
+  --up-executive-feature-bg: #fdf4d8;
+  --up-executive-feature-ring: #e4cc88;
+  --up-executive-ink: #5a3808;
+  --up-executive-label: #7a5818;
+  --up-executive-title: #3a2800;
+  --up-mode-prep: #0d7377;
+  --up-mode-prep-ink: #0d7377;
+  --up-mode-rapid: #6b5b7b;
+  --up-mode-rapid-ink: #6b5b7b;
+  --up-mode-mock: #9e4a5a;
+  --up-mode-mock-ink: #9e4a5a;
+}
+
+.dark {
+  --up-free-header-from: color-mix(in srgb, var(--up-free-btn-to) 22%, var(--surface-raised));
+  --up-free-header-to: color-mix(in srgb, var(--up-free-btn-to) 40%, var(--surface-raised));
+  --up-free-pill-bg: color-mix(in srgb, var(--up-free-btn-to) 30%, var(--surface-raised));
+  --up-free-pill-text: color-mix(in srgb, var(--up-free-btn-to) 35%, #ffffff);
+  --up-free-pill-ring: color-mix(in srgb, var(--up-free-btn-to) 60%, var(--surface-raised));
+  --up-free-check: color-mix(in srgb, var(--up-free-btn-to) 60%, #ffffff);
+  --up-free-feature-bg: color-mix(in srgb, var(--up-free-btn-to) 14%, var(--surface-raised));
+  --up-free-feature-ring: color-mix(in srgb, var(--up-free-btn-to) 35%, var(--surface-raised));
+  --up-free-ink: color-mix(in srgb, var(--up-free-btn-to) 35%, #ffffff);
+  --up-free-label: color-mix(in srgb, var(--up-free-btn-to) 40%, #ffffff);
+  --up-free-title: var(--text-strong);
+  --up-basic-header-from: color-mix(in srgb, var(--up-basic-btn-to) 22%, var(--surface-raised));
+  --up-basic-header-to: color-mix(in srgb, var(--up-basic-btn-to) 40%, var(--surface-raised));
+  --up-basic-pill-bg: color-mix(in srgb, var(--up-basic-btn-to) 30%, var(--surface-raised));
+  --up-basic-pill-text: color-mix(in srgb, var(--up-basic-btn-to) 35%, #ffffff);
+  --up-basic-pill-ring: color-mix(in srgb, var(--up-basic-btn-to) 60%, var(--surface-raised));
+  --up-basic-check: color-mix(in srgb, var(--up-basic-btn-to) 60%, #ffffff);
+  --up-basic-feature-bg: color-mix(in srgb, var(--up-basic-btn-to) 14%, var(--surface-raised));
+  --up-basic-feature-ring: color-mix(in srgb, var(--up-basic-btn-to) 35%, var(--surface-raised));
+  --up-basic-ink: color-mix(in srgb, var(--up-basic-btn-to) 35%, #ffffff);
+  --up-basic-label: color-mix(in srgb, var(--up-basic-btn-to) 40%, #ffffff);
+  --up-basic-title: var(--text-strong);
+  --up-premium-header-from: color-mix(in srgb, var(--up-premium-btn-to) 22%, var(--surface-raised));
+  --up-premium-header-to: color-mix(in srgb, var(--up-premium-btn-to) 40%, var(--surface-raised));
+  --up-premium-pill-bg: color-mix(in srgb, var(--up-premium-btn-to) 30%, var(--surface-raised));
+  --up-premium-pill-text: color-mix(in srgb, var(--up-premium-btn-to) 35%, #ffffff);
+  --up-premium-pill-ring: color-mix(in srgb, var(--up-premium-btn-to) 60%, var(--surface-raised));
+  --up-premium-check: color-mix(in srgb, var(--up-premium-btn-to) 60%, #ffffff);
+  --up-premium-feature-bg: color-mix(in srgb, var(--up-premium-btn-to) 14%, var(--surface-raised));
+  --up-premium-feature-ring: color-mix(in srgb, var(--up-premium-btn-to) 35%, var(--surface-raised));
+  --up-premium-ink: color-mix(in srgb, var(--up-premium-btn-to) 35%, #ffffff);
+  --up-premium-label: color-mix(in srgb, var(--up-premium-btn-to) 40%, #ffffff);
+  --up-premium-title: var(--text-strong);
+  --up-executive-header-from: color-mix(in srgb, var(--up-executive-btn-to) 22%, var(--surface-raised));
+  --up-executive-header-to: color-mix(in srgb, var(--up-executive-btn-to) 40%, var(--surface-raised));
+  --up-executive-pill-bg: color-mix(in srgb, var(--up-executive-btn-to) 30%, var(--surface-raised));
+  --up-executive-pill-text: color-mix(in srgb, var(--up-executive-btn-to) 35%, #ffffff);
+  --up-executive-pill-ring: color-mix(in srgb, var(--up-executive-btn-to) 60%, var(--surface-raised));
+  --up-executive-check: color-mix(in srgb, var(--up-executive-btn-to) 60%, #ffffff);
+  --up-executive-feature-bg: color-mix(in srgb, var(--up-executive-btn-to) 14%, var(--surface-raised));
+  --up-executive-feature-ring: color-mix(in srgb, var(--up-executive-btn-to) 35%, var(--surface-raised));
+  --up-executive-ink: color-mix(in srgb, var(--up-executive-btn-to) 35%, #ffffff);
+  --up-executive-label: color-mix(in srgb, var(--up-executive-btn-to) 40%, #ffffff);
+  --up-executive-title: var(--text-strong);
+  --up-mode-prep-ink: color-mix(in srgb, var(--up-mode-prep) 45%, #ffffff);
+  --up-mode-rapid-ink: color-mix(in srgb, var(--up-mode-rapid) 45%, #ffffff);
+  --up-mode-mock-ink: color-mix(in srgb, var(--up-mode-mock) 45%, #ffffff);
 }
 
 .dark input:-webkit-autofill,
@@ -812,9 +989,28 @@ html {
   --color-tool-cta: var(--tool-cta);
   --color-tool-scrim: var(--tool-scrim);
   --color-tool-accent-ink: var(--tool-accent-ink);
+  --color-tool-accent-btn: var(--tool-accent-btn);
   --color-tool-btn: var(--tool-btn);
   --color-tool-btn-hover: var(--tool-btn-hover);
   --color-tool-btn-text: var(--tool-btn-text);
+  --color-about-paper: var(--about-paper);
+  --color-about-sand: var(--about-sand);
+  --color-about-mint: var(--about-mint);
+  --color-about-mist: var(--about-mist);
+  --color-about-ink: var(--about-ink);
+  --color-about-body: var(--about-body);
+  --color-about-teal: var(--about-teal);
+  --color-about-teal-dark: var(--about-teal-dark);
+  --color-about-teal-ink: var(--about-teal-ink);
+  --color-about-teal-pale: var(--about-teal-pale);
+  --color-about-rust: var(--about-rust);
+  --color-about-night: var(--about-night);
+  --color-about-night-card: var(--about-night-card);
+  --color-about-night-muted: var(--about-night-muted);
+  --color-about-aqua: var(--about-aqua);
+  --color-about-aqua-ring: var(--about-aqua-ring);
+  --color-about-amber: var(--about-amber);
+  --color-about-rose: var(--about-rose);
 
   --animate-shimmer: shimmer 2.5s infinite;
 

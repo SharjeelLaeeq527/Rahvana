@@ -481,10 +481,10 @@ const ChildCitizenshipGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Screen for Citizenship Through a U.S. Citizen Parent
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 U.S. citizenship can be acquired at birth, granted automatically, or obtained
                 through naturalization. Answer these questions to see which pathway may apply.
               </p>
@@ -494,9 +494,9 @@ const ChildCitizenshipGuidePage = () => {
               const label = typeof q.label === "function" ? q.label(answers) : q.label;
               const cols = q.options.length >= 4 ? "sm:grid-cols-2" : "sm:grid-cols-3";
               return (
-                <div key={q.id} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6">
-                  <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-slate-800">
-                    <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-xs leading-none font-bold text-white">
+                <div key={q.id} className="rounded-2xl border border-line bg-surface-sunken/50 p-6">
+                  <h3 className="mb-4 flex items-start gap-2 text-base font-bold text-strong">
+                    <span className="mt-0.5 flex h-6 min-h-6 w-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-rahvana-primary text-xs leading-none font-bold text-white">
                       {idx + 1}
                     </span>
                     <span className="flex-1 leading-6">{label}</span>
@@ -511,13 +511,13 @@ const ChildCitizenshipGuidePage = () => {
                           onClick={() => handleEligibilitySelect(q.id, opt.value)}
                           className={`flex flex-col gap-1 rounded-xl border p-4 text-left transition-all duration-250 ${
                             selected
-                              ? "border-teal-500 bg-teal-50/50 shadow-sm ring-1 ring-teal-500"
-                              : "border-slate-200 bg-white hover:border-slate-300"
+                              ? "border-primary bg-brand-soft/50 shadow-sm ring-1 ring-primary"
+                              : "border-line bg-surface-raised hover:border-line-strong"
                           }`}
                         >
-                          <span className="text-sm font-bold text-slate-800">{opt.label}</span>
+                          <span className="text-sm font-bold text-strong">{opt.label}</span>
                           {opt.desc && (
-                            <span className="text-xs leading-normal text-slate-500">{opt.desc}</span>
+                            <span className="text-xs leading-normal text-subtle">{opt.desc}</span>
                           )}
                         </button>
                       );
@@ -533,10 +533,10 @@ const ChildCitizenshipGuidePage = () => {
                   const meta = getOutcomeMeta(outcome, answers);
                   const toneStyles =
                     meta.tone === "good"
-                      ? "border-emerald-200 bg-emerald-50/40 text-emerald-900"
+                      ? "border-success/25 bg-success-soft/40 text-success"
                       : meta.tone === "warn"
-                        ? "border-amber-200 bg-amber-50/40 text-amber-900"
-                        : "border-blue-200 bg-blue-50/40 text-blue-900";
+                        ? "border-warning/25 bg-warning-soft/40 text-warning"
+                        : "border-info/25 bg-info-soft/40 text-info";
                   return (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
@@ -547,9 +547,9 @@ const ChildCitizenshipGuidePage = () => {
                       <div className={`flex gap-4 rounded-2xl border p-5 ${toneStyles}`}>
                         <div className="mt-0.5">
                           {meta.tone === "good" ? (
-                            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
                           ) : (
-                            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" />
+                            <AlertTriangle className="h-5 w-5 shrink-0 text-warning" />
                           )}
                         </div>
                         <div className="flex flex-1 flex-col gap-1">
@@ -656,18 +656,18 @@ const ChildCitizenshipGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Compile Your Documents
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 Gather the records below to support the citizenship pathway you were routed to. Check
                 off each document as you acquire it.
               </p>
             </div>
 
             {(!outcome || outcome === "review" || outcome === "none") && (
-              <div className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50/40 p-4 text-amber-900">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <div className="flex gap-3 rounded-xl border border-warning/25 bg-warning-soft/40 p-4 text-warning">
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
                 <p className="text-xs leading-relaxed">
                   Showed the base documents because the screening did not identify a single clear
                   pathway. Complete the eligibility questions for a pathway-specific list.
@@ -684,15 +684,15 @@ const ChildCitizenshipGuidePage = () => {
                     onClick={() => handleToggleDoc(doc.id)}
                     className={`flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-all duration-200 ${
                       isChecked
-                        ? "border-teal-500/40 bg-teal-50/15"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-md"
+                        ? "border-primary/40 bg-brand-soft/15"
+                        : "border-line bg-surface-raised hover:border-line-strong hover:shadow-md"
                     }`}
                   >
                     <div
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         isChecked
-                          ? "border-teal-600 bg-teal-600 text-white"
-                          : "border-slate-300 bg-white"
+                          ? "border-primary bg-rahvana-primary text-white"
+                          : "border-line-strong bg-surface-raised"
                       }`}
                     >
                       {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -700,20 +700,20 @@ const ChildCitizenshipGuidePage = () => {
                     <div className="flex-1">
                       <div className="mb-1 flex items-center justify-between gap-4">
                         <span
-                          className={`text-sm font-bold ${isChecked ? "text-teal-900" : "text-slate-800"}`}
+                          className={`text-sm font-bold ${isChecked ? "text-brand-text" : "text-strong"}`}
                         >
                           {doc.name}
                         </span>
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
-                            doc.required ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"
+                            doc.required ? "bg-danger-soft text-danger" : "bg-warning-soft text-warning"
                           }`}
                         >
                           {doc.required ? "Required" : "If Applicable"}
                         </span>
                       </div>
                       <p
-                        className={`text-xs leading-relaxed ${isChecked ? "text-slate-600" : "text-slate-500"}`}
+                        className={`text-xs leading-relaxed ${isChecked ? "text-subtle" : "text-subtle"}`}
                       >
                         {doc.desc}
                       </p>
@@ -751,10 +751,10 @@ const ChildCitizenshipGuidePage = () => {
           return (
             <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
               <div>
-                <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+                <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                   Application Process
                 </h2>
-                <p className="text-sm text-red-600">
+                <p className="text-sm text-danger">
                   No roadmap data available. Please complete the eligibility screening first.
                 </p>
               </div>
@@ -766,14 +766,14 @@ const ChildCitizenshipGuidePage = () => {
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             {/* Route Indicator */}
             {outcome && outcome !== "review" && outcome !== "none" && (
-              <div className="mb-4 rounded-xl border border-teal-200 bg-teal-50/40 p-4">
+              <div className="mb-4 rounded-xl border border-primary/30 bg-brand-soft/40 p-4">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-text" />
                   <div>
-                    <h4 className="text-sm font-bold text-teal-900">
+                    <h4 className="text-sm font-bold text-brand-text">
                       {getOutcomeMeta(outcome, answers).title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-teal-800">
+                    <p className="mt-1 text-xs leading-relaxed text-brand-text">
                       Based on your eligibility answers, this is your suggested application pathway. 
                       You can expand other routes below to compare alternatives.
                     </p>
@@ -793,9 +793,9 @@ const ChildCitizenshipGuidePage = () => {
 
             {/* Alternative Routes Info */}
             {outcome && outcome !== "review" && outcome !== "none" && (
-              <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-                <h4 className="mb-1 text-sm font-bold text-slate-800">Need to See Other Routes?</h4>
-                <p className="text-xs leading-relaxed text-slate-500">
+              <div className="mt-6 rounded-xl border border-line bg-surface-sunken/50 p-4">
+                <h4 className="mb-1 text-sm font-bold text-strong">Need to See Other Routes?</h4>
+                <p className="text-xs leading-relaxed text-subtle">
                   This application process is tailored to your eligibility answers. If your situation changes or you want to explore alternatives, you can go back to the eligibility step and adjust your answers to view different pathways.
                 </p>
               </div>
@@ -815,16 +815,16 @@ const ChildCitizenshipGuidePage = () => {
         return (
           <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
             <div>
-              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-strong">
                 Review &amp; Finalize
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-subtle">
                 Run through this final checklist before you compile and submit your packet.
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
-              <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface-sunken/50 p-5">
+              <span className="text-xs font-bold tracking-wider text-subtle uppercase">
                 Final Checklist
               </span>
               <div className="flex flex-col gap-3">
@@ -833,13 +833,13 @@ const ChildCitizenshipGuidePage = () => {
                   return (
                     <label
                       key={idx}
-                      className="flex cursor-pointer items-start gap-3 text-slate-700 select-none"
+                      className="flex cursor-pointer items-start gap-3 text-default select-none"
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleToggleValidationCheck(item)}
-                        className="mt-1 h-4 w-4 cursor-pointer rounded accent-teal-600"
+                        className="mt-1 h-4 w-4 cursor-pointer rounded accent-primary"
                       />
                       <span className="text-xs leading-relaxed">{item}</span>
                     </label>
@@ -848,8 +848,8 @@ const ChildCitizenshipGuidePage = () => {
               </div>
             </div>
 
-            <div className="flex gap-4 rounded-2xl border border-red-200 bg-red-50/40 p-5 text-red-950">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+            <div className="flex gap-4 rounded-2xl border border-danger/25 bg-danger-soft/40 p-5 text-danger">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
               <div className="flex flex-1 flex-col gap-1">
                 <span className="text-sm font-bold">Important Reminder</span>
                 <span className="text-xs leading-relaxed opacity-90">
@@ -860,8 +860,8 @@ const ChildCitizenshipGuidePage = () => {
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-5">
+              <span className="text-xs font-bold tracking-wider text-subtle uppercase">
                 Official Sources
               </span>
               {(guideData.wizard.info_panel as any).validation.links.map(
@@ -871,7 +871,7 @@ const ChildCitizenshipGuidePage = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-semibold text-teal-700 underline hover:text-teal-800"
+                    className="text-xs font-semibold text-brand-text underline hover:text-brand-text"
                   >
                     {link.label}
                   </a>
@@ -889,7 +889,7 @@ const ChildCitizenshipGuidePage = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] pt-14">
+      <div className="flex min-h-screen items-center justify-center bg-surface pt-14">
         <Loader size="md" />
       </div>
     );
@@ -897,7 +897,7 @@ const ChildCitizenshipGuidePage = () => {
 
   return (
     <div
-      className={`flex min-h-screen flex-col bg-gray-50 pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
+      className={`flex min-h-screen flex-col bg-surface pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
     >
       <WizardHeader onWhatsThis={() => setShowWhatsThis(true)} title={guideData.wizard.title} />
 
@@ -920,23 +920,23 @@ const ChildCitizenshipGuidePage = () => {
             className="pointer-events-none fixed inset-0 z-0"
             style={{
               backgroundImage:
-                "linear-gradient(hsl(168 80% 30% / 0.02) 1px, transparent 1px), linear-gradient(90deg, hsl(168 80% 30% / 0.02) 1px, transparent 1px)",
+                "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
               backgroundSize: "48px 48px",
             }}
           />
 
           <div className="relative z-10 flex min-h-[500px] w-full flex-col items-center justify-start xl:items-start">
             <div className="w-full max-w-full md:max-w-3xl">
-              <div className="flex min-h-[420px] flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+              <div className="flex min-h-[420px] flex-col justify-between rounded-3xl border border-line bg-surface-raised p-6 shadow-sm sm:p-10">
                 <div>{renderStepContent()}</div>
 
-                <div className="mt-10 flex items-center justify-between border-t border-slate-100 pt-6">
+                <div className="mt-10 flex items-center justify-between border-t border-line pt-6">
                   {currentStep > 0 ? (
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={goBack}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface-raised px-5 py-2.5 text-xs font-semibold text-default transition-colors hover:bg-surface-sunken"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span className="hidden md:inline-block">Back</span>
@@ -945,7 +945,7 @@ const ChildCitizenshipGuidePage = () => {
                     <div />
                   )}
 
-                  <span className="text-xs font-semibold text-slate-400">
+                  <span className="text-xs font-semibold text-faint">
                     Step {currentStep + 1} of {STEP_IDS.length}
                   </span>
 
@@ -957,8 +957,8 @@ const ChildCitizenshipGuidePage = () => {
                       disabled={!canGoNext()}
                       className={`flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-semibold transition-all ${
                         canGoNext()
-                          ? "cursor-pointer bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-sm hover:from-teal-700 hover:to-teal-600"
-                          : "cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400"
+                          ? "cursor-pointer bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-sm hover:from-rahvana-primary-dark hover:to-rahvana-primary"
+                          : "cursor-not-allowed border border-line bg-surface-sunken text-faint"
                       } `}
                     >
                       <span className="hidden md:inline-block">Continue</span>
@@ -1007,7 +1007,7 @@ const ChildCitizenshipGuidePage = () => {
       />
 
       {isUploading && (
-        <div className="fixed bottom-4 right-4 z-50 rounded-lg bg-slate-900 px-4 py-2 text-xs text-white shadow-lg">
+        <div className="fixed bottom-4 right-4 z-50 rounded-lg bg-strong px-4 py-2 text-xs text-surface-raised shadow-lg">
           Uploading…
         </div>
       )}

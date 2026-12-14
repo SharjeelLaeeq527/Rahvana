@@ -23,34 +23,34 @@ interface ProvinceSelectionStepProps {
 
 const POSTAL_COLORS: Record<string, { bg: string; text: string; border: string; hover: string }> = {
   green: {
-    bg: "bg-emerald-50/70",
-    text: "text-emerald-700",
-    border: "border-emerald-200/50",
-    hover: "hover:border-emerald-300 hover:shadow-emerald-100/50",
+    bg: "bg-success-soft/70",
+    text: "text-success",
+    border: "border-success/25",
+    hover: "hover:border-success/25 hover:shadow-line/50",
   },
   rose: {
-    bg: "bg-rose-50/70",
-    text: "text-rose-700",
-    border: "border-rose-200/50",
-    hover: "hover:border-rose-300 hover:shadow-rose-100/50",
+    bg: "bg-danger-soft/70",
+    text: "text-danger",
+    border: "border-danger/25",
+    hover: "hover:border-danger/25 hover:shadow-line/50",
   },
   orange: {
-    bg: "bg-orange-50/70",
-    text: "text-orange-700",
-    border: "border-orange-200/50",
-    hover: "hover:border-orange-300 hover:shadow-orange-100/50",
+    bg: "bg-warning-soft/70",
+    text: "text-warning",
+    border: "border-warning/25",
+    hover: "hover:border-warning/25 hover:shadow-line/50",
   },
   purple: {
-    bg: "bg-violet-50/70",
-    text: "text-violet-700",
-    border: "border-violet-200/50",
-    hover: "hover:border-violet-300 hover:shadow-violet-100/50",
+    bg: "bg-[var(--rv-purple-bg)]/70",
+    text: "text-[var(--rv-purple)]",
+    border: "border-[var(--rv-purple)]/25",
+    hover: "hover:border-[var(--rv-purple)]/25 hover:shadow-line/50",
   },
   default: {
-    bg: "bg-slate-50/70",
-    text: "text-slate-700",
-    border: "border-slate-200/50",
-    hover: "hover:border-slate-300 hover:shadow-slate-100/50",
+    bg: "bg-surface-sunken/70",
+    text: "text-default",
+    border: "border-line/50",
+    hover: "hover:border-line-strong hover:shadow-line/50",
   },
 };
 
@@ -62,10 +62,10 @@ const ProvinceSelectionStep = ({ selected, onSelect, data }: ProvinceSelectionSt
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 pb-2">
       <div className="mb-6 md:mb-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2 md:mb-3 tracking-tight">
+        <h2 className="text-2xl md:text-3xl font-bold text-strong mb-2 md:mb-3 tracking-tight">
           {title}
         </h2>
-        <p className="text-slate-600 text-base md:text-lg max-w-xl">{description}</p>
+        <p className="text-subtle text-base md:text-lg max-w-xl">{description}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -94,21 +94,21 @@ const ProvinceSelectionStep = ({ selected, onSelect, data }: ProvinceSelectionSt
               <div className="flex items-center gap-3 sm:gap-4">
                 <div
                   className={`w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center transition-colors shadow-xs ${
-                    isSelected ? "bg-primary text-white" : `bg-white ${colorStyles.text} shadow-sm`
+                    isSelected ? "bg-primary text-primary-foreground" : `bg-surface-raised ${colorStyles.text} shadow-sm`
                   }`}
                 >
                   <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <span
                   className={`text-lg sm:text-xl font-bold ${
-                    isSelected ? "text-primary" : "text-slate-700"
+                    isSelected ? "text-primary" : "text-default"
                   }`}
                 >
                   {option.label}
                 </span>
               </div>
               {/* <ArrowRight className={`w-5 h-5 transition-transform ${
-                isSelected ? "text-primary translate-x-1" : "text-slate-300"
+                isSelected ? "text-primary translate-x-1" : "text-faint"
               }`} /> */}
             </motion.button>
           );

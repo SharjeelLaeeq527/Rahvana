@@ -17,8 +17,8 @@ export const CURRENCY_LABEL = "credits";
  * a bold, tabular teal number with a lighter label in the same teal.
  */
 const NUMBER_CLS =
-  "text-[15px] font-bold leading-none tabular-nums text-[#0d7377] dark:text-[#32e0c4]";
-const LABEL_CLS = "font-medium leading-none text-[#0d7377]/80 dark:text-[#32e0c4]/80";
+  "text-[15px] font-bold leading-none tabular-nums text-brand-text";
+const LABEL_CLS = "font-medium leading-none text-brand-text/80";
 
 export interface CreditTypeIconProps {
   kind: CreditIconKind;

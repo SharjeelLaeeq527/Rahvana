@@ -44,10 +44,10 @@ export default function Step1() {
   return (
     <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="mb-8">
-        <h2 className="text-3xl font-extrabold text-slate-900 mb-3">
+        <h2 className="text-3xl font-extrabold text-strong mb-3">
           Who is getting the certificate?
         </h2>
-        <p className="text-slate-600 text-lg">
+        <p className="text-subtle text-lg">
           Select the applicant&apos;s profile to determine the exact documents required at the
           vaccination center.
         </p>
@@ -65,7 +65,7 @@ export default function Step1() {
               className={`text-left p-6 rounded-2xl border-2 transition-all duration-200 group relative overflow-hidden ${
                 isSelected
                   ? "border-primary bg-primary/5 shadow-md shadow-primary/20 scale-[1.02]"
-                  : "border-slate-200 hover:border-primary/40 hover:bg-slate-50"
+                  : "border-line hover:border-primary/40 hover:bg-surface-sunken"
               }`}
             >
               {isSelected && (
@@ -74,22 +74,22 @@ export default function Step1() {
               <div
                 className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors ${
                   isSelected
-                    ? "bg-primary text-white shadow-md shadow-primary/30"
-                    : "bg-slate-100 text-slate-500 group-hover:bg-primary/10 group-hover:text-primary"
+                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/30"
+                    : "bg-surface-sunken text-subtle group-hover:bg-primary/10 group-hover:text-primary"
                 }`}
               >
                 <Icon className="w-6 h-6" />
               </div>
               <h3
                 className={`font-bold text-lg mb-2 ${
-                  isSelected ? "text-primary" : "text-slate-800"
+                  isSelected ? "text-primary" : "text-strong"
                 }`}
               >
                 {option.title}
               </h3>
               <p
                 className={`text-sm leading-relaxed ${
-                  isSelected ? "text-primary/80 font-medium" : "text-slate-500"
+                  isSelected ? "text-primary/80 font-medium" : "text-subtle"
                 }`}
               >
                 {option.desc}
@@ -101,29 +101,29 @@ export default function Step1() {
 
       {selectedType && selectedOptionData && (
         <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-success-soft border border-success/25 rounded-2xl p-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 opacity-10">
               <FileText className="w-24 h-24" />
             </div>
             <div className="relative z-10">
-              <h3 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-emerald-600" />
+              <h3 className="text-lg font-bold text-success mb-4 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-success" />
                 Required Documents Check
               </h3>
-              <p className="text-slate-700 mb-4 font-medium">
+              <p className="text-default mb-4 font-medium">
                 When you go to the vaccination center, YOU MUST bring:
               </p>
               <ul className="space-y-3">
                 {selectedOptionData.docs.map((doc, i) => (
                   <li key={i} className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-emerald-200 flex items-center justify-center shrink-0">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+                    <div className="w-6 h-6 rounded-full bg-success-soft flex items-center justify-center shrink-0">
+                      <div className="w-2.5 h-2.5 rounded-full bg-success" />
                     </div>
-                    <span className="font-bold text-emerald-950">{doc}</span>
+                    <span className="font-bold text-success">{doc}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 p-3 bg-white/60 rounded-lg text-sm text-emerald-800 font-medium">
+              <div className="mt-5 p-3 bg-surface-raised/60 rounded-lg text-sm text-success font-medium">
                 Make sure health workers record this document number in NIMS accurately!
               </div>
             </div>
@@ -131,14 +131,14 @@ export default function Step1() {
         </div>
       )}
 
-      <div className="mt-8 flex justify-end pt-6 border-t border-slate-100">
+      <div className="mt-8 flex justify-end pt-6 border-t border-line">
         <button
           onClick={handleNext}
           disabled={!selectedType}
           className={`px-8 py-3.5 rounded-xl font-medium transition-all flex items-center gap-2 ${
             selectedType
-              ? "bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-200"
-              : "bg-slate-100 text-slate-400 cursor-not-allowed"
+              ? "bg-strong hover:bg-default text-surface-raised shadow-lg shadow-line"
+              : "bg-surface-sunken text-faint cursor-not-allowed"
           }`}
         >
           Next

@@ -66,7 +66,7 @@ const WizardHeader = ({ onWhatsThis, title = "Guide" }: WizardHeaderProps) => {
   const pinned = guideInfo ? items.some((i) => i.id === guideInfo.id) : false;
 
   return (
-    <header className="fixed top-0 left-0 z-40 mt-16 flex h-14 w-full items-center bg-[linear-gradient(135deg,#0d7377,#14a0a6)] px-4 shadow-sm sm:px-6">
+    <header className="fixed top-0 left-0 z-40 mt-16 flex h-14 w-full items-center bg-linear-to-br from-rahvana-primary to-rahvana-primary-light px-4 shadow-sm sm:px-6">
       {/* Pinned Items button for large screens */}
       <div className="hidden w-[180px] shrink-0 items-center justify-end overflow-visible pr-2 md:flex [&_.group>div.absolute]:!top-10 [&_.group>div.absolute]:!right-auto [&_.group>div.absolute]:!left-full [&_.group>div.absolute]:!mt-0 [&_.group>div.absolute]:!-ml-20 [&_.group>div.absolute>div.absolute]:!right-auto [&_.group>div.absolute>div.absolute]:!left-4">
         {guideInfo && (
@@ -79,7 +79,7 @@ const WizardHeader = ({ onWhatsThis, title = "Guide" }: WizardHeaderProps) => {
             }}
             className={
               pinned
-                ? "!border-white/30 !bg-white/20 !text-white hover:!border-red-400/50 hover:!bg-red-500/20"
+                ? "!border-white/30 !bg-white/20 !text-white hover:!border-danger/50 hover:!bg-danger/20"
                 : "!border-white/15 !bg-white/10 !text-white/80 hover:!bg-white/20 hover:!text-white"
             }
           />
@@ -110,7 +110,7 @@ const WizardHeader = ({ onWhatsThis, title = "Guide" }: WizardHeaderProps) => {
             mode="icon"
             className={
               pinned
-                ? "!bg-white/30 !text-white hover:!bg-red-500/20"
+                ? "!bg-white/30 !text-white hover:!bg-danger/20"
                 : "!bg-white/10 !text-white/80 hover:!text-white"
             }
           />

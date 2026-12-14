@@ -287,7 +287,7 @@ const BirthCertificateGuidePage = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7fa] pt-14">
+      <div className="flex min-h-screen items-center justify-center bg-surface pt-14">
         <Loader size="md" />
       </div>
     );
@@ -302,7 +302,7 @@ const BirthCertificateGuidePage = () => {
       description="Unlock step-by-step guidance on obtaining your birth certificate — with wallet credits or a plan upgrade."
     >
       <div
-        className={`flex min-h-screen flex-col bg-[#f5f7fa] pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
+        className={`flex min-h-screen flex-col bg-surface pt-26 ${isUrdu ? "font-urdu-body" : ""}`}
         dir={isUrdu ? "rtl" : "ltr"}
       >
         <WizardHeader onWhatsThis={() => setShowWhatsThis(true)} title={wizardData.title} />
@@ -330,14 +330,14 @@ const BirthCertificateGuidePage = () => {
               className="pointer-events-none fixed inset-0 z-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(hsl(168 80% 30% / 0.02) 1px, transparent 1px), linear-gradient(90deg, hsl(168 80% 30% / 0.02) 1px, transparent 1px)",
+                  "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
                 backgroundSize: "48px 48px",
               }}
             />
 
             <div className="flex min-h-137.5 w-full flex-col items-center justify-center xl:min-h-137.5 xl:items-start">
               <div className="relative z-10 w-full max-w-full md:max-w-3xl">
-                <div className="min-h-100 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
+                <div className="min-h-100 rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentStepId}
@@ -357,7 +357,7 @@ const BirthCertificateGuidePage = () => {
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={goBack}
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 ${isUrdu ? "font-urdu-body" : ""}`}
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-surface-raised px-5 py-2.5 text-sm font-semibold text-default ${isUrdu ? "font-urdu-body" : ""}`}
                     >
                       <ArrowLeft className={`h-4 w-4 ${isUrdu ? "rotate-180" : ""}`} />{" "}
                       <span className="hidden md:inline-block">{t("wizard.common.back")}</span>
@@ -367,7 +367,7 @@ const BirthCertificateGuidePage = () => {
                   )}
 
                   <span
-                    className={`text-sm font-medium text-gray-500 ${isUrdu ? "font-urdu-body" : ""}`}
+                    className={`text-sm font-medium text-subtle ${isUrdu ? "font-urdu-body" : ""}`}
                   >
                     {t("wizard.common.stepProgress", {
                       current: currentStep + 1,
@@ -388,8 +388,8 @@ const BirthCertificateGuidePage = () => {
                         disabled={!canGoNext()}
                         className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold ${
                           canGoNext()
-                            ? "bg-linear-to-br from-teal-600 to-teal-500 text-white shadow-md"
-                            : "cursor-not-allowed bg-gray-200 text-gray-400"
+                            ? "bg-linear-to-br from-rahvana-primary to-rahvana-primary-light text-white shadow-md"
+                            : "cursor-not-allowed bg-line text-faint"
                         } ${isUrdu ? "font-urdu-body" : ""} `}
                       >
                         <span className="hidden md:inline-block">

@@ -185,13 +185,13 @@ export default function CreditInfoTooltip({
         }}
         className="
           inline-flex h-6 w-6 shrink-0 items-center justify-center
-          rounded-full border border-slate-300 bg-white
-          text-slate-600 shadow-sm
+          rounded-full border border-line-strong bg-surface-raised
+          text-subtle shadow-sm
           transition-colors duration-150
-          hover:border-[#0d7377] hover:bg-[#eaf5f4]
-          hover:text-[#0d7377]
+          hover:border-primary hover:bg-brand-soft
+          hover:text-brand-text
           focus-visible:outline-none
-          focus-visible:ring-2 focus-visible:ring-[#0d7377]/40
+          focus-visible:ring-2 focus-visible:ring-primary/40
           focus-visible:ring-offset-2
         "
       >

@@ -77,36 +77,36 @@ export default function LocationStep() {
         <div className="inline-flex items-center justify-center mb-4 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
           Location Details
         </div>
-        <h2 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight flex items-center gap-3">
+        <h2 className="text-3xl font-bold text-strong mb-3 tracking-tight flex items-center gap-3">
           <MapPin className="w-8 h-8 text-primary" />
           Where do you live?
         </h2>
-        <p className="text-slate-600 text-lg max-w-xl">
+        <p className="text-subtle text-lg max-w-xl">
           Your current residential address helps determine the nearest EPI vaccination centers.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 bg-white border border-slate-100 p-6 md:p-8 rounded-2xl shadow-sm"
+        className="space-y-6 bg-surface-raised border border-line p-6 md:p-8 rounded-2xl shadow-sm"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="md:col-span-2">
-            <label className="block text-sm font-bold text-slate-700 mb-2">Country</label>
+            <label className="block text-sm font-bold text-default mb-2">Country</label>
             <input
               type="text"
               value="Pakistan"
               disabled
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed focus:outline-hidden"
+              className="w-full px-4 py-3 rounded-xl border border-line bg-surface-sunken text-subtle cursor-not-allowed focus:outline-hidden"
             />
-            <p className="text-xs text-slate-500 mt-1.5">
+            <p className="text-xs text-subtle mt-1.5">
               This wizard is specifically for the Polio Vaccination Certificate in Pakistan.
             </p>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-sm font-bold text-slate-700 mb-2">
-              Province / Territory <span className="text-rose-500">*</span>
+            <label className="block text-sm font-bold text-default mb-2">
+              Province / Territory <span className="text-danger">*</span>
             </label>
             <CustomDropdown
               value={selectedProvince}
@@ -116,13 +116,13 @@ export default function LocationStep() {
                 label: province.name,
               }))}
               placeholder="Select Province / Territory"
-              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-slate-50 [&_button]:hover:bg-white"
+              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-surface-sunken [&_button]:hover:bg-surface-raised"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">
-              District <span className="text-rose-500">*</span>
+            <label className="block text-sm font-bold text-default mb-2">
+              District <span className="text-danger">*</span>
             </label>
             <CustomDropdown
               value={selectedDistrict}
@@ -133,13 +133,13 @@ export default function LocationStep() {
               }))}
               placeholder={selectedProvince ? "Select District" : "Select Province First"}
               disabled={!selectedProvince}
-              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-slate-50 [&_button]:hover:bg-white"
+              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-surface-sunken [&_button]:hover:bg-surface-raised"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">
-              City / Area <span className="text-rose-500">*</span>
+            <label className="block text-sm font-bold text-default mb-2">
+              City / Area <span className="text-danger">*</span>
             </label>
             <CustomDropdown
               value={selectedCity}
@@ -147,7 +147,7 @@ export default function LocationStep() {
               options={availableCities.map((city: string) => ({ value: city, label: city }))}
               placeholder={selectedDistrict ? "Select City / Area" : "Select District First"}
               disabled={!selectedDistrict}
-              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-slate-50 [&_button]:hover:bg-white"
+              className="w-full [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-surface-sunken [&_button]:hover:bg-surface-raised"
             />
           </div>
         </div>
@@ -163,11 +163,11 @@ export default function LocationStep() {
           </p>
         </div>
 
-        <div className="flex justify-between items-center pt-6 border-t border-slate-100 mt-8">
+        <div className="flex justify-between items-center pt-6 border-t border-line mt-8">
           <button
             type="button"
             onClick={handleBack}
-            className="text-slate-500 hover:text-slate-800 font-medium px-4 py-2 hover:bg-slate-50 rounded-lg transition-colors flex items-center gap-2"
+            className="text-subtle hover:text-strong font-medium px-4 py-2 hover:bg-surface-sunken rounded-lg transition-colors flex items-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -180,13 +180,13 @@ export default function LocationStep() {
             Back
           </button>
           <div className="flex items-center gap-4">
-            <div className="text-sm font-bold text-slate-400 uppercase tracking-widest hidden sm:block">
+            <div className="text-sm font-bold text-faint uppercase tracking-widest hidden sm:block">
               Step 2 of 5
             </div>
             <button
               type="submit"
               disabled={!isFormValid}
-              className="bg-primary hover:bg-primary/90 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-lg font-medium transition-colors shadow-md shadow-primary/20"
+              className="bg-primary hover:bg-primary/90 disabled:bg-line disabled:cursor-not-allowed text-primary-foreground px-6 py-2.5 rounded-lg font-medium transition-colors shadow-md shadow-primary/20"
             >
               Next
             </button>

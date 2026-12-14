@@ -23,10 +23,10 @@ const SUPPORT_ITEMS = [
 
 export function ExplorerSupportSection() {
   return (
-    <section className="border-t border-[var(--rv-line)] bg-white/70 px-4 py-16 sm:px-6 lg:px-12">
+    <section className="border-t border-[var(--rv-line)] bg-surface-raised/70 px-4 py-16 sm:px-6 lg:px-12">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--rahvana-primary)]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">
             Why follow a Rahvana journey
           </p>
           <h3 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[var(--rv-navy)] sm:text-4xl">
@@ -46,7 +46,7 @@ export function ExplorerSupportSection() {
             </Link> */}
             <Link
               href="/book-consultation"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--rv-line)] bg-white px-5 py-3 text-sm font-semibold text-[var(--rv-navy)] transition-colors hover:bg-[var(--rahvana-primary-pale)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--rv-line)] bg-surface-raised px-5 py-3 text-sm font-semibold text-[var(--rv-navy)] transition-colors hover:bg-[var(--rahvana-primary-pale)]"
             >
               <UserRoundCheck className="h-4 w-4" />
               Talk to an expert
@@ -60,9 +60,9 @@ export function ExplorerSupportSection() {
             return (
               <article
                 key={item.title}
-                className="rounded-[1.15rem] border border-[var(--rv-line)] bg-white p-5 shadow-[0_18px_42px_-34px_rgba(12,27,51,0.42)]"
+                className="rounded-[1.15rem] border border-[var(--rv-line)] bg-surface-raised p-5 shadow-[0_18px_42px_-34px_rgba(12,27,51,0.42)]"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-[var(--rahvana-primary)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-brand-text">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h4 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[var(--rv-navy)]">

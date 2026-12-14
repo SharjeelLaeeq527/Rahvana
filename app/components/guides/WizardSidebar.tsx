@@ -97,10 +97,10 @@ const WizardSidebar = ({
 
   return (
     <>
-      <aside className="flex w-full shrink-0 flex-col bg-white border-b xl:border-b-0 xl:border-r border-slate-200 rounded-xl my-3 xl:h-137.5">
+      <aside className="flex w-full shrink-0 flex-col bg-surface-raised border-b xl:border-b-0 xl:border-r border-line rounded-xl my-3 xl:h-137.5">
         {/* Add to Active Wizards Button */}
         {(!session || (!session.saved && !localSaved)) && (
-          <div className="p-4 border-b border-slate-200 rounded-t-xl">
+          <div className="p-4 border-b border-line rounded-t-xl">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -141,8 +141,8 @@ const WizardSidebar = ({
                     status === "active"
                       ? "bg-primary/10 cursor-pointer text-primary"
                       : status === "completed" || status === "available"
-                        ? "hover:bg-slate-50 cursor-pointer text-slate-700"
-                        : "opacity-50 cursor-not-allowed text-slate-500"
+                        ? "hover:bg-surface-sunken cursor-pointer text-default"
+                        : "opacity-50 cursor-not-allowed text-subtle"
                   }`}
                 >
                   <div className="shrink-0 mt-0.5">
@@ -165,16 +165,16 @@ const WizardSidebar = ({
                             ? "bg-primary shadow-md"
                             : status === "available"
                               ? "bg-primary/10"
-                              : "bg-slate-100"
+                              : "bg-surface-sunken"
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 ${
                             status === "active"
-                              ? "text-white"
+                              ? "text-primary-foreground"
                               : status === "available"
                                 ? "text-primary"
-                                : "text-slate-400"
+                                : "text-faint"
                           }`}
                         />
                       </div>
@@ -194,7 +194,7 @@ const WizardSidebar = ({
                       className={`text-xs mt-0.5 ${
                         status === "active" || status === "available"
                           ? "text-primary"
-                          : "text-slate-400"
+                          : "text-faint"
                       }`}
                     >
                       {status === "completed"
@@ -210,7 +210,7 @@ const WizardSidebar = ({
                 {index < steps.length - 1 && (
                   <div className="flex justify-start pl-6 py-0.5">
                     <div
-                      className={`w-0.5 h-4 ${index < maxReached ? "bg-primary" : "bg-slate-200"}`}
+                      className={`w-0.5 h-4 ${index < maxReached ? "bg-primary" : "bg-line"}`}
                     />
                   </div>
                 )}
@@ -220,14 +220,14 @@ const WizardSidebar = ({
         </nav>
 
         {/* Progress Bar */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50 rounded-b-xl">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-2 font-medium">
+        <div className="p-4 border-t border-line bg-surface-sunken rounded-b-xl">
+          <div className="flex items-center justify-between text-xs text-subtle mb-2 font-medium">
             <span>{t("wizard.common.overallProgress")}</span>
             <span className="text-primary bg-primary/10 px-2 py-0.5 rounded-full">
               {t("wizard.common.stepOf", { current: progress, total })}
             </span>
           </div>
-          <div className="w-full bg-slate-200 rounded-full h-1.5 animate-pulse">
+          <div className="w-full bg-line rounded-full h-1.5 animate-pulse">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${progressPercent}%` }}

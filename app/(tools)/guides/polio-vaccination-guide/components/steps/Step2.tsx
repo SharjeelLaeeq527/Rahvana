@@ -23,13 +23,13 @@ export default function Step2() {
   return (
     <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="mb-8">
-        <h2 className="text-3xl font-extrabold text-slate-900 mb-3">Where to Go?</h2>
-        <p className="text-slate-600 text-lg">
+        <h2 className="text-3xl font-extrabold text-strong mb-3">Where to Go?</h2>
+        <p className="text-subtle text-lg">
           Select your region to see where you can get vaccinated and registered on NIMS.
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 mb-8">
+      <div className="bg-surface-raised rounded-2xl border border-line shadow-sm p-4 md:p-6 mb-8">
         <Tabs
           defaultValue={selectedProv?.toLowerCase() || "punjab"}
           onValueChange={(val) => {
@@ -38,19 +38,19 @@ export default function Step2() {
           }}
           className="w-full"
         >
-          <TabsList className="flex flex-wrap h-auto bg-slate-100 p-1.5 rounded-xl mb-8">
+          <TabsList className="flex flex-wrap h-auto bg-surface-sunken p-1.5 rounded-xl mb-8">
             {PROVINCES.map((prov) => (
               <TabsTrigger
                 key={prov}
                 value={prov.toLowerCase()}
-                className="flex-1 min-w-fit px-4 py-2.5 rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary transition-all text-sm md:text-base"
+                className="flex-1 min-w-fit px-4 py-2.5 rounded-lg font-bold data-[state=active]:bg-surface-raised data-[state=active]:shadow-sm data-[state=active]:text-primary transition-all text-sm md:text-base"
               >
                 {prov}
               </TabsTrigger>
             ))}
           </TabsList>
 
-          <div className="bg-slate-50/50 rounded-2xl p-4 md:p-6 border border-slate-100 min-h-[200px] flex flex-col justify-center">
+          <div className="bg-surface-sunken/50 rounded-2xl p-4 md:p-6 border border-line min-h-[200px] flex flex-col justify-center">
             <TabsContent value="punjab" className="mt-0">
               <LocationInfo
                 title="Punjab"
@@ -105,21 +105,21 @@ export default function Step2() {
         </Tabs>
       </div>
 
-      <div className="bg-amber-50 rounded-xl p-5 border border-amber-100 flex items-start gap-3 mb-8">
-        <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+      <div className="bg-warning-soft rounded-xl p-5 border border-warning/25 flex items-start gap-3 mb-8">
+        <Info className="w-5 h-5 text-warning shrink-0 mt-0.5" />
         <div>
-          <h4 className="font-bold text-amber-900 mb-1">Important Note</h4>
-          <p className="text-amber-800 text-sm leading-relaxed">
+          <h4 className="font-bold text-warning mb-1">Important Note</h4>
+          <p className="text-warning text-sm leading-relaxed">
             Private hospitals can give polio vaccines, but ONLY government or recognized EPI teams
             can record it in NIMS. Ensure the center you visit has NIMS access to record your data.
           </p>
         </div>
       </div>
 
-      <div className="flex justify-between items-center pt-6 border-t border-slate-100 mt-auto">
+      <div className="flex justify-between items-center pt-6 border-t border-line mt-auto">
         <button
           onClick={() => setCurrentStep(1.75)}
-          className="text-slate-500 hover:text-slate-800 font-medium transition-colors px-4 py-2"
+          className="text-subtle hover:text-strong font-medium transition-colors px-4 py-2"
         >
           Back
         </button>
@@ -128,8 +128,8 @@ export default function Step2() {
           // disabled={!selectedProv}
           className={`px-8 py-3.5 rounded-xl font-medium transition-all flex items-center gap-2 ${
             selectedProv
-              ? "bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-200"
-              : "bg-slate-100 text-slate-400 cursor-not-allowed"
+              ? "bg-strong hover:bg-default text-surface-raised shadow-lg shadow-line"
+              : "bg-surface-sunken text-faint cursor-not-allowed"
           }`}
         >
           Continue
@@ -147,16 +147,16 @@ function LocationInfo({ title, points }: { title: string; points: string[] }) {
         <div className="p-2 bg-primary/10 rounded-lg text-primary">
           <MapPin className="w-6 h-6" />
         </div>
-        <h3 className="text-2xl font-bold text-slate-900">{title} Centers</h3>
+        <h3 className="text-2xl font-bold text-strong">{title} Centers</h3>
       </div>
       <ul className="grid gap-3 sm:grid-cols-1 md:grid-cols-2">
         {points.map((p, i) => (
           <li
             key={i}
-            className="flex items-start gap-3 p-4 bg-white border border-slate-100 shadow-sm rounded-xl transition-all hover:border-primary/20 hover:shadow-md"
+            className="flex items-start gap-3 p-4 bg-surface-raised border border-line shadow-sm rounded-xl transition-all hover:border-primary/20 hover:shadow-md"
           >
-            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-            <span className="text-slate-700 font-medium">{p}</span>
+            <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
+            <span className="text-default font-medium">{p}</span>
           </li>
         ))}
       </ul>

@@ -127,12 +127,12 @@ const ValidationStep = ({
     >
       {/* Title & Description */}
       <h2
-        className="text-[1.75rem] font-extrabold text-[hsl(220_20%_10%)]
+        className="text-[1.75rem] font-extrabold text-strong
                      mb-2 font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif]"
       >
         {title}
       </h2>
-      <p className="text-[0.95rem] text-[hsl(215_16%_47%)] mb-8">{description}</p>
+      <p className="text-[0.95rem] text-subtle mb-8">{description}</p>
 
       {/* Hidden file input for both button click and drag-and-drop */}
       <input
@@ -147,14 +147,14 @@ const ValidationStep = ({
       <div
         className={`p-6 rounded-xl border mb-8 transition-colors ${
           uploadedFile
-            ? "border-green-200 bg-green-50"
+            ? "border-success/25 bg-success-soft"
             : isDragging
               ? "border-primary bg-primary/5"
-              : "border-[hsl(214_32%_91%)] bg-white"
+              : "border-line bg-surface-raised"
         }`}
       >
         <h3
-          className="text-[1.1rem] font-bold text-[hsl(220_20%_10%)] mb-4
+          className="text-[1.1rem] font-bold text-strong mb-4
                        font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif]"
         >
           {uploadSection.title}
@@ -166,12 +166,12 @@ const ValidationStep = ({
           onDrop={handleDrop}
           className={`flex flex-col items-center gap-3 p-8 rounded-lg border-2 border-dashed transition-all duration-200 ${
             uploadedFile
-              ? "border-green-300 bg-green-100"
+              ? "border-success/25 bg-success-soft"
               : isDragging
                 ? "border-primary bg-primary/10 scale-[1.01]"
                 : isUploading
                   ? "border-primary/50 bg-primary/5"
-                  : "border-[hsl(214_32%_88%)] bg-[hsl(210_20%_99%)]"
+                  : "border-line bg-surface-raised"
           }`}
         >
           {isUploading ? (
@@ -182,32 +182,32 @@ const ValidationStep = ({
               >
                 Uploading & processing your document...
               </p>
-              <p className={`text-[0.78rem] text-slate-500 ${isUrdu ? "font-urdu-body" : ""}`}>
+              <p className={`text-[0.78rem] text-subtle ${isUrdu ? "font-urdu-body" : ""}`}>
                 Please wait, this may take a moment.
               </p>
             </>
           ) : uploadedFile ? (
             <>
-              <CheckCircle2 className="w-8 h-8 text-green-600" />
+              <CheckCircle2 className="w-8 h-8 text-success" />
               <p
-                className={`text-[0.9rem] text-green-700 font-semibold text-center ${isUrdu ? "font-urdu-body" : ""}`}
+                className={`text-[0.9rem] text-success font-semibold text-center ${isUrdu ? "font-urdu-body" : ""}`}
               >
                 {t("wizard.common.uploadSuccess")}
               </p>
-              <p className={`text-[0.78rem] text-green-600 ${isUrdu ? "font-urdu-body" : ""}`}>
+              <p className={`text-[0.78rem] text-success ${isUrdu ? "font-urdu-body" : ""}`}>
                 {t("wizard.common.secureStore")}
               </p>
             </>
           ) : (
             <>
               <Upload
-                className={`w-8 h-8 text-[hsl(215_16%_70%)] ${isDragging ? "text-primary scale-110" : ""} transition-all`}
+                className={`w-8 h-8 text-faint ${isDragging ? "text-primary scale-110" : ""} transition-all`}
               />
-              <p className="text-[0.9rem] text-[hsl(215_16%_47%)] text-center">
+              <p className="text-[0.9rem] text-subtle text-center">
                 {isDragging ? "Drop your file here" : uploadSection.description}
               </p>
               <p
-                className={`text-[0.78rem] text-[hsl(215_16%_60%)] ${isUrdu ? "font-urdu-body" : ""}`}
+                className={`text-[0.78rem] text-faint ${isUrdu ? "font-urdu-body" : ""}`}
               >
                 {t("wizard.common.acceptedFormats")} {uploadSection.formats}
               </p>
@@ -221,10 +221,10 @@ const ValidationStep = ({
             className={`px-6 py-2 rounded-xl text-[0.875rem] font-semibold transition-all
                         ${
                           uploadedFile
-                            ? "bg-green-100 text-green-700 border border-green-300 cursor-default"
+                            ? "bg-success-soft text-success border border-success/25 cursor-default"
                             : isUploading
                               ? "bg-primary/10 text-primary border border-primary/30 cursor-wait"
-                              : "bg-linear-to-br from-[#14a0a6] to-[#0d7377] text-white shadow-[0_2px_8px_hsl(168_80%_30%/0.3)] hover:shadow-[0_4px_12px_hsl(168_80%_30%/0.4)] cursor-pointer"
+                              : "bg-linear-to-br from-rahvana-primary-light to-rahvana-primary text-white shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 cursor-pointer"
                         }`}
           >
             {isUploading ? (
@@ -245,7 +245,7 @@ const ValidationStep = ({
           </motion.button>
 
           {/* Security Notice */}
-          <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-500 font-semibold mt-1">
+          <div className="flex items-center justify-center gap-1.5 text-[10px] text-subtle font-semibold mt-1">
             <Lock className="w-3.5 h-3.5 text-primary shrink-0" />
             <span className={isUrdu ? "font-urdu-body" : ""}>
               {t("documentVaultPage.components.uploadModal.securityNotice")}
@@ -262,7 +262,7 @@ const ValidationStep = ({
               className="cursor-pointer group flex"
               onClick={() => setShowValidations(!showValidations)}
             >
-              <h3 className="text-[1.15rem] font-bold text-[hsl(220_20%_10%)]">
+              <h3 className="text-[1.15rem] font-bold text-strong">
                 {checklistTitle} ({checkedCount}/{totalItems})
               </h3>
               <ChevronDown
@@ -276,7 +276,7 @@ const ValidationStep = ({
         {criticalRemaining > 0 && (
           <span
             className={`p-2 rounded-xl text-[10px] font-semibold
-                           bg-[hsl(0_84%_95%)] text-[hsl(0_70%_50%)] ${isUrdu ? "font-urdu-body" : ""}`}
+                           bg-danger-soft text-danger ${isUrdu ? "font-urdu-body" : ""}`}
           >
             {t("wizard.common.criticalIssues", {
               count: criticalRemaining,
@@ -284,7 +284,7 @@ const ValidationStep = ({
           </span>
         )}
         {!showValidations && (
-          <p className={`text-[0.85rem] text-slate-500 mt-2 ${isUrdu ? "font-urdu-body" : ""}`}>
+          <p className={`text-[0.85rem] text-subtle mt-2 ${isUrdu ? "font-urdu-body" : ""}`}>
             {t("wizard.common.clickToSeeValidations")}
           </p>
         )}
@@ -295,8 +295,8 @@ const ValidationStep = ({
         categories.map((category, ci) => (
           <div key={ci} className="mb-6">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-2 h-2 rounded-full bg-[hsl(168_80%_30%)]" />
-              <h4 className="text-[0.95rem] font-bold text-[hsl(220_20%_15%)]">{category.name}</h4>
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <h4 className="text-[0.95rem] font-bold text-strong">{category.name}</h4>
             </div>
 
             <div className="flex flex-col gap-2 pl-4">
@@ -309,24 +309,24 @@ const ValidationStep = ({
                     onClick={() => onToggleCheck(item.label)}
                     className={`flex items-center gap-3 p-2.5 rounded-lg cursor-pointer
                              transition-colors
-                             ${isChecked ? "bg-[hsl(168_60%_98%)]" : "bg-transparent"}`}
+                             ${isChecked ? "bg-brand-soft" : "bg-transparent"}`}
                   >
                     {/* Checkbox */}
                     <div
                       className={`w-5 h-5 flex items-center justify-center rounded-md border-2
                                    ${
                                      isChecked
-                                       ? "bg-[hsl(168_80%_30%)] border-[hsl(168_80%_30%)]"
-                                       : "bg-white border-[hsl(214_32%_85%)]"
+                                       ? "bg-primary border-primary"
+                                       : "bg-surface-raised border-line-strong"
                                    }`}
                     >
-                      {isChecked && <Check className="w-3.5 h-3.5 text-white" />}
+                      {isChecked && <Check className="w-3.5 h-3.5 text-primary-foreground" />}
                     </div>
 
                     {/* Label */}
                     <span
                       className={`text-[0.85rem] flex-1
-                                   ${isChecked ? "line-through text-[hsl(215_16%_55%)]" : "text-[hsl(220_20%_20%)]"}`}
+                                   ${isChecked ? "line-through text-subtle" : "text-default"}`}
                     >
                       {item.label}
                     </span>
@@ -335,7 +335,7 @@ const ValidationStep = ({
                     {item.critical && (
                       <span
                         className={`text-[0.72rem] font-semibold
-                                      ${isChecked ? "text-[hsl(168_80%_30%)]" : "text-[hsl(0_70%_50%)]"} ${isUrdu ? "font-urdu-body" : ""}`}
+                                      ${isChecked ? "text-brand-text" : "text-danger"} ${isUrdu ? "font-urdu-body" : ""}`}
                       >
                         {isChecked ? "✓" : t("wizard.common.critical")}
                       </span>

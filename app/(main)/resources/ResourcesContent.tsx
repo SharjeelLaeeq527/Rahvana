@@ -81,7 +81,7 @@ export default function ResourcesContent({ initialTab }: { initialTab: ResourceT
     <div
       role="tablist"
       aria-label="Resource type"
-      className="inline-flex gap-1 rounded-full border border-[#DDD9CE] bg-white p-1.5 shadow-[0_14px_40px_-16px_rgba(22,48,44,0.32)]"
+      className="inline-flex gap-1 rounded-full border border-tool-line bg-tool-card p-1.5 shadow-[0_14px_40px_-16px_rgba(22,48,44,0.32)]"
     >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
@@ -97,13 +97,13 @@ export default function ResourcesContent({ initialTab }: { initialTab: ResourceT
             aria-selected={isActive}
             onClick={() => handleTabChange(tab.id)}
             className={`relative flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 sm:px-6 ${
-              isActive ? "text-white" : "text-[#16302C]/60 hover:text-[#16302C]"
+              isActive ? "text-white" : "text-tool-ink/60 hover:text-tool-ink"
             }`}
           >
             {isActive && (
               <motion.span
                 layoutId="active-resource-tab"
-                className="absolute inset-0 rounded-full bg-[#0A4F49] shadow-sm"
+                className="absolute inset-0 rounded-full bg-rahvana-primary-dark shadow-sm"
                 transition={{ type: "spring", stiffness: 500, damping: 34 }}
               />
             )}
@@ -114,7 +114,7 @@ export default function ResourcesContent({ initialTab }: { initialTab: ResourceT
             {hasDot && (
               <span
                 aria-label="Has activity"
-                className="absolute top-1.5 right-2 z-10 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#C4534B]"
+                className="absolute top-1.5 right-2 z-10 h-2.5 w-2.5 rounded-full border-2 border-tool-card bg-danger"
               />
             )}
           </button>

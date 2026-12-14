@@ -199,13 +199,13 @@ export default function AboutPage() {
 
   return (
     <div
-      className={`${dmSans.variable} ${playfair.variable} relative min-h-screen bg-[#faf7f2] font-sans text-[#2a2a2a]`}
+      className={`${dmSans.variable} ${playfair.variable} about-page relative min-h-screen bg-about-paper font-sans text-about-body`}
     >
       {/* HERO */}
-      <section className="relative flex min-h-screen items-center overflow-hidden bg-[#faf7f2] px-8 pt-24 pb-20 md:px-12 lg:px-20 2xl:min-h-fit 2xl:py-40">
+      <section className="relative flex min-h-screen items-center overflow-hidden bg-about-paper px-8 pt-24 pb-20 md:px-12 lg:px-20 2xl:min-h-fit 2xl:py-40">
         {/* Decorative background elements for large screens */}
-        <div className="pointer-events-none absolute top-0 right-0 hidden h-[600px] w-[600px] translate-x-1/4 -translate-y-1/2 rounded-full bg-[#0d7a75]/5 blur-[120px] 2xl:block" />
-        <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#b5451b]/5 blur-[100px] 2xl:block" />
+        <div className="pointer-events-none absolute top-0 right-0 hidden h-[600px] w-[600px] translate-x-1/4 -translate-y-1/2 rounded-full bg-about-teal/5 blur-[120px] 2xl:block" />
+        <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-about-rust/5 blur-[100px] 2xl:block" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
           <motion.div
@@ -217,10 +217,10 @@ export default function AboutPage() {
           >
             <motion.h1
               variants={itemVariants}
-              className="text-center font-serif text-4xl leading-[1.1] font-bold text-[#121e2e] sm:text-5xl lg:text-6xl 2xl:text-7xl"
+              className="text-center font-serif text-4xl leading-[1.1] font-bold text-about-ink sm:text-5xl lg:text-6xl 2xl:text-7xl"
             >
               Some journeys begin with paperwork.{" "}
-              <em className="font-bold text-[#0d7a75] italic">Ours began</em> with distance.
+              <em className="font-bold text-about-teal-ink italic">Ours began</em> with distance.
             </motion.h1>
           </motion.div>
 
@@ -234,14 +234,14 @@ export default function AboutPage() {
             >
               <motion.div
                 variants={itemVariants}
-                className="inline-flex w-fit items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-2 text-xs font-semibold tracking-wider text-[#b5451b]"
+                className="inline-flex w-fit items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-2 text-xs font-semibold tracking-wider text-about-rust"
               >
                 <Heart size={14} className="fill-current" />
                 OUR STORY
               </motion.div>
               <motion.p
                 variants={itemVariants}
-                className="text-sm leading-relaxed text-gray-600 sm:text-base md:text-lg 2xl:text-xl"
+                className="text-sm leading-relaxed text-subtle sm:text-base md:text-lg 2xl:text-xl"
               >
                 Rahvana was built for the space between people who belong together, the weeks that
                 stretch too long, the forms that carry real lives, and the quiet hope families hold
@@ -253,7 +253,7 @@ export default function AboutPage() {
               >
                 <Link
                   href={explorejourneyHref}
-                  className="inline-flex transform items-center gap-2.5 rounded-full bg-[#0d7a75] px-8 py-4 text-sm font-medium text-white shadow-lg shadow-[#0d7a75]/20 transition-all hover:-translate-y-0.5 hover:bg-[#0a5c58] 2xl:px-10 2xl:py-5 2xl:text-base"
+                  className="inline-flex transform items-center gap-2.5 rounded-full bg-about-teal px-8 py-4 text-sm font-medium text-white shadow-lg shadow-about-teal/20 transition-all hover:-translate-y-0.5 hover:bg-about-teal-dark 2xl:px-10 2xl:py-5 2xl:text-base"
                 >
                   Start your journey <ArrowRight size={16} />
                 </Link>
@@ -279,15 +279,15 @@ export default function AboutPage() {
                   priority
                   className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
-                <div className="absolute bottom-8 left-8 flex items-center gap-4 rounded-2xl border border-white/20 bg-white/90 px-6 py-4 shadow-2xl backdrop-blur-md 2xl:bottom-12 2xl:left-12">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0d7a75] text-white shadow-inner 2xl:h-12 2xl:w-12">
+                <div className="absolute bottom-8 left-8 flex items-center gap-4 rounded-2xl border border-white/20 bg-surface-raised/90 px-6 py-4 shadow-2xl backdrop-blur-md 2xl:bottom-12 2xl:left-12">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-about-teal text-white shadow-inner 2xl:h-12 2xl:w-12">
                     <Heart size={20} />
                   </div>
                   <div>
                     <strong className="block text-sm font-bold text-[#121e2e] 2xl:text-base">
                       IR-1, IR-2, IR-5, & F-4
                     </strong>
-                    <span className="text-xs font-medium text-gray-500 2xl:text-sm">
+                    <span className="text-xs font-medium text-subtle 2xl:text-sm">
                       Guiding families home
                     </span>
                   </div>
@@ -299,15 +299,15 @@ export default function AboutPage() {
       </section>
 
       {/* FRAGMENTS */}
-      <section className="bg-[#faf7f2] px-8 py-16 text-center">
+      <section className="bg-about-paper px-8 py-16 text-center">
         <div className="mb-5 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
             Fragments From The Journey
           </span>
         </div>
-        <h2 className="mx-auto mb-14 font-serif text-3xl leading-tight font-bold text-[#121e2e] md:text-5xl">
+        <h2 className="mx-auto mb-14 font-serif text-3xl leading-tight font-bold text-about-ink md:text-5xl">
           Every immigration story is built on{" "}
-          <em className="font-normal text-[#0d7a75] italic">
+          <em className="font-normal text-about-teal-ink italic">
             moments that quietly shape a future.
           </em>
         </h2>
@@ -321,12 +321,12 @@ export default function AboutPage() {
             <motion.div
               key={i}
               whileHover={{ y: -10, rotate: 0, zIndex: 10 }}
-              className={`w-[78vw] shrink-0 snap-center border border-gray-100 bg-white p-3 pb-12 shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all sm:w-[54vw] md:w-[42vw] lg:w-auto lg:snap-align-none ${item.rotate}`}
+              className={`w-[78vw] shrink-0 snap-center border border-line bg-surface-raised p-3 pb-12 shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all sm:w-[54vw] md:w-[42vw] lg:w-auto lg:snap-align-none ${item.rotate}`}
             >
-              <div className="relative mb-6 aspect-square w-full overflow-hidden bg-gray-100">
+              <div className="relative mb-6 aspect-square w-full overflow-hidden bg-surface-sunken">
                 <Image src={item.img} alt={item.text} fill className="object-cover" />
               </div>
-              <p className="px-2 text-center text-sm leading-relaxed font-medium text-gray-600 italic">
+              <p className="px-2 text-center text-sm leading-relaxed font-medium text-subtle italic">
                 {item.text}
               </p>
             </motion.div>
@@ -343,29 +343,29 @@ export default function AboutPage() {
               onClick={() => scrollToFragment(i)}
               className={`rounded-full transition-all duration-300 ${
                 activeFragment === i
-                  ? "h-2 w-6 bg-[#0d7a75]"
-                  : "h-2 w-2 bg-[#0d7a75]/25 hover:bg-[#0d7a75]/50"
+                  ? "h-2 w-6 bg-about-teal"
+                  : "h-2 w-2 bg-about-teal/25 hover:bg-about-teal/50"
               }`}
             />
           ))}
         </div>
-        <p className="text-[11px] font-medium tracking-widest text-gray-400 uppercase lg:hidden">
+        <p className="text-[11px] font-medium tracking-widest text-faint uppercase lg:hidden">
           Swipe to explore
         </p>
       </section>
 
       {/* WHY WE BUILT THIS */}
-      <section className="bg-[#f3ede3] px-8 py-16 md:px-20">
+      <section className="bg-about-sand px-8 py-16 md:px-20">
         <div className="mx-auto max-w-3xl">
           <div className="mb-5 flex justify-start">
-            <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
               Why We Built This
             </span>
           </div>
-          <h2 className="mb-8 font-serif text-3xl leading-snug font-bold text-[#121e2e] md:text-4xl">
+          <h2 className="mb-8 font-serif text-3xl leading-snug font-bold text-about-ink md:text-4xl">
             The story behind Rahvana
           </h2>
-          <div className="space-y-5 leading-relaxed text-gray-600">
+          <div className="space-y-5 leading-relaxed text-subtle">
             <p>Behind every immigration case is a family trying to become whole again.</p>
             <p>
               Rahvana was built from that reality, not as an abstract idea, but as a response to
@@ -383,7 +383,7 @@ export default function AboutPage() {
               We&apos;re focused on a select set of family visa journeys — IR-1, IR-2, IR-5, and F-4—so we can go deep on each path and continue expanding further.
             </p>
           </div>
-          <div className="mt-10 rounded-r-xl border-l-4 border-[#0d7a75] bg-white p-5 text-lg leading-relaxed text-[#121e2e] italic shadow-sm md:p-7">
+          <div className="mt-10 rounded-r-xl border-l-4 border-about-teal bg-surface-raised p-5 text-lg leading-relaxed text-about-ink italic shadow-sm md:p-7">
             &quot;We wanted to build something that understood both things: the bureaucratic
             complexity and the human weight. A tool that holds your hand through the process without
             losing sight of why you&apos;re doing it.&quot;
@@ -392,15 +392,15 @@ export default function AboutPage() {
       </section>
 
       {/* EMOTIONAL REALITY */}
-      <section className="bg-[#121e2e] px-8 py-16 md:px-20">
+      <section className="bg-about-night px-8 py-16 md:px-20">
         <div className="mb-5 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
             What This Really Feels Like
           </span>
         </div>
         <h2 className="mx-auto mb-16 max-w-4xl text-center font-serif text-3xl leading-tight font-bold text-white md:text-5xl">
           The emotional reality of{" "}
-          <em className="font-normal text-[#0d7a75] italic">a family visa journey.</em>
+          <em className="font-normal text-about-teal-ink italic">a family visa journey.</em>
         </h2>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -438,39 +438,39 @@ export default function AboutPage() {
           ].map((item, i) => (
             <motion.div
               key={i}
-              whileHover={{ backgroundColor: "#243347" }}
-              className="rounded-2xl bg-[#1c2d40] p-7 text-left transition-colors"
+              whileHover={{ backgroundColor: "var(--about-night-hover)" }}
+              className="rounded-2xl bg-about-night-card p-7 text-left transition-colors"
             >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#2fd6c9]/25 text-[#5ee7dc] ring-1 ring-[#2fd6c9]/30">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-about-aqua-ring/25 text-about-aqua ring-1 ring-about-aqua-ring/30">
                 {item.icon}
               </div>
               <h3 className="mb-2.5 font-semibold text-white">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-[#8fa3b8]">{item.desc}</p>
+              <p className="text-sm leading-relaxed text-about-night-muted">{item.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* VALUES */}
-      <section className="bg-[#faf7f2] px-8 py-16 md:px-20">
+      <section className="bg-about-paper px-8 py-16 md:px-20">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-16 md:gap-20">
           <div>
             <div className="mb-5 flex justify-start">
-              <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
                 Our Values
               </span>
             </div>
-            <h2 className="mb-4 font-serif text-4xl leading-tight font-bold text-[#121e2e] md:text-5xl">
-              What we <em className="font-normal text-[#0d7a75] italic">believe.</em>
+            <h2 className="mb-4 font-serif text-4xl leading-tight font-bold text-about-ink md:text-5xl">
+              What we <em className="font-normal text-about-teal-ink italic">believe.</em>
             </h2>
-            <p className="text-[15px] leading-relaxed text-gray-500">
+            <p className="text-[15px] leading-relaxed text-subtle">
               Not a slide deck of corporate values. Just the things we genuinely hold to be true
               about building tools for people in hard situations.
             </p>
           </div>
           {/* MOBILE & TABLET: compact accordion stack */}
           <div className="flex w-full flex-col gap-4 lg:hidden">
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#0d7a75] p-7 text-white shadow-xl">
+            <div className="relative overflow-hidden rounded-[2rem] bg-about-teal p-7 text-white shadow-xl">
               <div className="relative z-10">
                 <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10">
                   <Trophy size={20} className="text-white/90" />
@@ -491,7 +491,7 @@ export default function AboutPage() {
                 return (
                   <div
                     key={`value-${i}`}
-                    className="overflow-hidden rounded-[1.5rem] border border-gray-100 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+                    className="overflow-hidden rounded-[1.5rem] border border-line bg-surface-raised shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
                   >
                     <button
                       type="button"
@@ -501,17 +501,17 @@ export default function AboutPage() {
                     >
                       <span
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-all duration-500 ${
-                          isOpen ? "bg-[#0d7a75] text-white" : "bg-[#0d7a75]/5 text-[#0d7a75]"
+                          isOpen ? "bg-about-teal text-white" : "bg-about-teal/5 text-about-teal-ink"
                         }`}
                       >
                         {item.icon}
                       </span>
-                      <span className="min-w-0 flex-1 text-[11px] font-bold tracking-[0.2em] text-[#0d7a75] uppercase">
+                      <span className="min-w-0 flex-1 text-[11px] font-bold tracking-[0.2em] text-about-teal-ink uppercase">
                         {item.label}
                       </span>
                       <ArrowRight
                         size={16}
-                        className={`shrink-0 text-[#0d7a75] transition-transform duration-300 ${
+                        className={`shrink-0 text-about-teal-ink transition-transform duration-300 ${
                           isOpen ? "rotate-90" : ""
                         }`}
                       />
@@ -521,7 +521,7 @@ export default function AboutPage() {
                       style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                     >
                       <div className="overflow-hidden">
-                        <h3 className="px-5 pb-6 font-serif text-xl leading-snug text-[#121e2e]">
+                        <h3 className="px-5 pb-6 font-serif text-xl leading-snug text-about-ink">
                           {item.text}
                         </h3>
                       </div>
@@ -537,7 +537,7 @@ export default function AboutPage() {
             {/* CARD 1: FOUNDATION (FEATURED) */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-[2rem] bg-[#0d7a75] p-8 text-white shadow-xl md:p-10 lg:col-span-2"
+              className="group relative overflow-hidden rounded-[2rem] bg-about-teal p-8 text-white shadow-xl md:p-10 lg:col-span-2"
             >
               <div className="relative z-10">
                 <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10">
@@ -556,15 +556,15 @@ export default function AboutPage() {
             {/* CARD 2: CLARITY */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)] md:p-10"
+              className="group relative overflow-hidden rounded-[2rem] border border-line bg-surface-raised p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)] md:p-10"
             >
-              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d7a75]/5 text-[#0d7a75] transition-all duration-500 group-hover:bg-[#0d7a75] group-hover:text-white">
+              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-about-teal/5 text-about-teal-ink transition-all duration-500 group-hover:bg-about-teal group-hover:text-white">
                 <Lightbulb size={20} />
               </div>
-              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-[#0d7a75] uppercase">
+              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-about-teal-ink uppercase">
                 Clarity
               </span>
-              <h3 className="mb-5 font-serif text-2xl leading-tight text-[#121e2e] md:text-3xl">
+              <h3 className="mb-5 font-serif text-2xl leading-tight text-about-ink md:text-3xl">
                 Clarity is a form of care.
               </h3>
             </motion.div>
@@ -572,15 +572,15 @@ export default function AboutPage() {
             {/* CARD 3: DISTANCE */}
             <motion.div
               variants={itemVariants}
-              className="group rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+              className="group rounded-[2rem] border border-line bg-surface-raised p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
             >
-              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d7a75]/5 text-[#0d7a75] transition-all duration-500 group-hover:bg-[#0d7a75] group-hover:text-white">
+              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-about-teal/5 text-about-teal-ink transition-all duration-500 group-hover:bg-about-teal group-hover:text-white">
                 <Heart size={20} />
               </div>
-              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-[#0d7a75] uppercase">
+              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-about-teal-ink uppercase">
                 Distance
               </span>
-              <h3 className="mb-4 font-serif text-2xl leading-tight text-[#121e2e]">
+              <h3 className="mb-4 font-serif text-2xl leading-tight text-about-ink">
                 Being far from your loved ones is already hard enough. The tools you use
                 shouldn&apos;t add to that burden.
               </h3>
@@ -589,15 +589,15 @@ export default function AboutPage() {
             {/* CARD 4: EVERY FILE */}
             <motion.div
               variants={itemVariants}
-              className="group rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+              className="group rounded-[2rem] border border-line bg-surface-raised p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
             >
-              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d7a75]/5 text-[#0d7a75] transition-all duration-500 group-hover:bg-[#0d7a75] group-hover:text-white">
+              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-about-teal/5 text-about-teal-ink transition-all duration-500 group-hover:bg-about-teal group-hover:text-white">
                 <FileText size={20} />
               </div>
-              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-[#0d7a75] uppercase">
+              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-about-teal-ink uppercase">
                 Every File
               </span>
-              <h3 className="mb-4 font-serif text-2xl leading-tight text-[#121e2e]">
+              <h3 className="mb-4 font-serif text-2xl leading-tight text-about-ink">
                 Every case number belongs to a real person with a real story.
               </h3>
             </motion.div>
@@ -605,15 +605,15 @@ export default function AboutPage() {
             {/* CARD 5: RESPECT */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+              className="group relative overflow-hidden rounded-[2rem] border border-line bg-surface-raised p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
             >
-              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d7a75]/5 text-[#0d7a75] transition-all duration-500 group-hover:bg-[#0d7a75] group-hover:text-white">
+              <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-about-teal/5 text-about-teal-ink transition-all duration-500 group-hover:bg-about-teal group-hover:text-white">
                 <Compass size={20} />
               </div>
-              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-[#0d7a75] uppercase">
+              <span className="mb-4 block text-[11px] font-bold tracking-[0.2em] text-about-teal-ink uppercase">
                 Respect
               </span>
-              <h3 className="mb-5 font-serif text-2xl leading-tight text-[#121e2e]">
+              <h3 className="mb-5 font-serif text-2xl leading-tight text-about-ink">
                 Good guidance respects your intelligence and your situation.
               </h3>
             </motion.div>
@@ -622,7 +622,7 @@ export default function AboutPage() {
       </section>
 
       {/* MEMORY TO MOVEMENT */}
-      <section className="bg-[#edf6f5] px-8 py-16 md:px-20">
+      <section className="bg-about-mint px-8 py-16 md:px-20">
         <div className="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2 md:gap-20">
           <div className="relative aspect-4/3 overflow-hidden rounded-2xl shadow-xl">
             <Image
@@ -634,25 +634,25 @@ export default function AboutPage() {
           </div>
           <div>
             <div className="mb-5 flex justify-start">
-              <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
                 From Memory To Movement
               </span>
             </div>
-            <h2 className="mb-5 font-serif text-3xl leading-tight font-bold text-[#121e2e] md:text-4xl">
+            <h2 className="mb-5 font-serif text-3xl leading-tight font-bold text-about-ink md:text-4xl">
               Memory is where the journey{" "}
-              <em className="font-normal text-[#0d7a75] italic">begins.</em>
+              <em className="font-normal text-about-teal-ink italic">begins.</em>
               <br />
               Rahvana is how it{" "}
-              <em className="font-normal text-[#0d7a75] italic">moves forward.</em>
+              <em className="font-normal text-about-teal-ink italic">moves forward.</em>
             </h2>
-            <p className="mb-8 text-[15px] leading-relaxed text-gray-600">
+            <p className="mb-8 text-[15px] leading-relaxed text-subtle">
               We&apos;re not here to keep you in the feeling of distance. We&apos;re here to help
               you close it. Every tool, every guide, every step in Rahvana is designed to move you
               forward, toward clarity, toward submission, toward reunion.
             </p>
             <Link
               href={explorejourneyHref}
-              className="inline-flex transform items-center gap-2.5 rounded-full bg-[#0d7a75] px-7 py-3.5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-[#0a5c58]"
+              className="inline-flex transform items-center gap-2.5 rounded-full bg-about-teal px-7 py-3.5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-about-teal-dark"
             >
               Start your journey <ArrowRight size={16} />
             </Link>
@@ -661,16 +661,16 @@ export default function AboutPage() {
       </section>
 
       {/* TEAM */}
-      <section className="bg-[#f8f8f8] px-8 py-16 text-center md:px-20">
+      <section className="bg-about-mist px-8 py-16 text-center md:px-20">
         <div className="mb-5 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#b5451b] px-4 py-1.5 text-[11px] font-semibold tracking-widest text-[#b5451b] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-about-rust px-4 py-1.5 text-[11px] font-semibold tracking-widest text-about-rust uppercase">
             The People Behind It
           </span>
         </div>
 
-        <h2 className="mb-14 font-serif text-3xl leading-tight font-bold text-[#121e2e] md:text-5xl">
+        <h2 className="mb-14 font-serif text-3xl leading-tight font-bold text-about-ink md:text-5xl">
           Built by people who{" "}
-          <em className="font-normal text-[#0d7a75] italic">have lived this too.</em>
+          <em className="font-normal text-about-teal-ink italic">have lived this too.</em>
         </h2>
 
         {/* ================================================================
@@ -687,7 +687,7 @@ export default function AboutPage() {
               name: "Hams",
               initials: "HL",
               image: "/assets/images/Hams.PNG",
-              color: "bg-[#0d7a75]",
+              color: "bg-about-teal",
               role: "Co-Founder",
               desc: "Rahvana exists because people deserve clarity during one of the most important processes of their lives. I've personally helped multiple people navigate these procedures and seen how overwhelming it can be, from trying to understand complicated requirements, second-guessing every step, and feeling completely alone. As a Co-Founder, my focus is making sure Rahvana is truly supportive, giving people clarity, structure, and peace of mind at every stage.",
             },
@@ -695,7 +695,7 @@ export default function AboutPage() {
               name: "Sharjeel",
               initials: "SL",
               image: "/assets/images/Sharjeel.PNG",
-              color: "bg-[#e8a020]",
+              color: "bg-about-amber",
               role: "Co-Founder",
               desc: "Rahvana came from a personal place. I watched someone close to me navigate the IR-1 process alone, confused, overwhelmed, and constantly unsure if they were doing things right. There was no real support, just paperwork and waiting. I built Rahvana so others wouldn't have to face that process without clarity and guidance.",
             },
@@ -703,7 +703,7 @@ export default function AboutPage() {
               name: "Javeria",
               initials: "JL",
               image: "/assets/images/Javeria.PNG",
-              color: "bg-[#d9406a]",
+              color: "bg-about-rose",
               role: "Co-Founder",
               desc: "Behind every decision is the responsibility to build something people can rely on. At Rahvana, that means making sure we grow sustainably while staying focused on what actually matters is helping people through a difficult process without adding financial stress or uncertainty. We keep that balance intact.",
             },
@@ -726,9 +726,9 @@ export default function AboutPage() {
                     "flex-grow 480ms cubic-bezier(0.4,0,0.2,1), opacity 350ms ease, filter 350ms ease, transform 350ms ease",
                   willChange: "flex-grow, opacity, filter, transform",
                 }}
-                className="min-h-[360px] flex-col overflow-hidden rounded-3xl border border-black/5 bg-white p-9 shadow-sm"
+                className="min-h-[360px] flex-col overflow-hidden rounded-3xl border border-line bg-surface-raised p-9 shadow-sm"
               >
-                <div className="relative mx-auto mb-7 flex h-30 w-30 flex-shrink-0 items-center justify-center overflow-hidden rounded-full shadow-lg ring-4 ring-[#0d7a75]/10">
+                <div className="relative mx-auto mb-7 flex h-30 w-30 flex-shrink-0 items-center justify-center overflow-hidden rounded-full shadow-lg ring-4 ring-about-teal/10">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -743,11 +743,11 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <p className="mb-1 overflow-hidden font-serif text-2xl font-bold text-ellipsis whitespace-nowrap text-[#121e2e]">
+                <p className="mb-1 overflow-hidden font-serif text-2xl font-bold text-ellipsis whitespace-nowrap text-about-ink">
                   {member.name}
                 </p>
 
-                <p className="mb-4 text-[11px] font-semibold tracking-[0.12em] text-[#0d7a75] uppercase">
+                <p className="mb-4 text-[11px] font-semibold tracking-[0.12em] text-about-teal-ink uppercase">
                   {member.role}
                 </p>
 
@@ -761,7 +761,7 @@ export default function AboutPage() {
                     overflow: "hidden",
                     textAlign: isHovered ? "center" : "left",
                   }}
-                  className="text-sm leading-relaxed text-gray-600"
+                  className="text-sm leading-relaxed text-subtle"
                 >
                   {member.desc}
                 </p>
@@ -786,7 +786,7 @@ export default function AboutPage() {
                 name: "Sharjeel",
                 initials: "SL",
                 image: "/assets/images/Sharjeel.PNG",
-                color: "bg-[#e8a020]",
+                color: "bg-about-amber",
                 role: "Co-Founder",
                 desc: "Rahvana came from a personal place. I watched someone close to me navigate the IR-1 process alone, confused, overwhelmed, and constantly unsure if they were doing things right. There was no real support, just paperwork and waiting. I built Rahvana so others wouldn't have to face that process without clarity and guidance.",
               },
@@ -794,7 +794,7 @@ export default function AboutPage() {
                 name: "Hams",
                 initials: "HL",
                 image: "/assets/images/Hams.PNG",
-                color: "bg-[#0d7a75]",
+                color: "bg-about-teal",
                 role: "Co-Founder",
                 desc: "Rahvana exists because people deserve clarity during one of the most important processes of their lives. I've personally helped multiple people navigate these procedures and seen how overwhelming it can be, from trying to understand complicated requirements, second-guessing every step, and feeling completely alone. As a Co-Founder, my focus is making sure Rahvana is truly supportive, giving people clarity, structure, and peace of mind at every stage.",
               },
@@ -802,16 +802,16 @@ export default function AboutPage() {
                 name: "Javeria",
                 initials: "JL",
                 image: "/assets/images/Javeria.PNG",
-                color: "bg-[#d9406a]",
+                color: "bg-about-rose",
                 role: "Co-Founder",
                 desc: "Behind every decision is the responsibility to build something people can rely on. At Rahvana, that means making sure we grow sustainably while staying focused on what actually matters is helping people through a difficult process without adding financial stress or uncertainty. We keep that balance intact.",
               },
             ].map((member, i) => (
               <div
                 key={`team-mobile-${i}`}
-                className="w-[82vw] shrink-0 snap-center rounded-3xl border border-black/5 bg-white p-8 shadow-sm sm:w-[62vw] md:w-[48vw]"
+                className="w-[82vw] shrink-0 snap-center rounded-3xl border border-line bg-surface-raised p-8 shadow-sm sm:w-[62vw] md:w-[48vw]"
               >
-                <div className="relative mx-auto mb-7 flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-full shadow-lg ring-4 ring-[#0d7a75]/10">
+                <div className="relative mx-auto mb-7 flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-full shadow-lg ring-4 ring-about-teal/10">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -826,13 +826,13 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <p className="mb-1 font-serif text-2xl font-bold text-[#121e2e]">{member.name}</p>
+                <p className="mb-1 font-serif text-2xl font-bold text-about-ink">{member.name}</p>
 
-                <p className="mb-5 text-[11px] font-semibold tracking-[0.12em] text-[#0d7a75] uppercase">
+                <p className="mb-5 text-[11px] font-semibold tracking-[0.12em] text-about-teal-ink uppercase">
                   {member.role}
                 </p>
 
-                <p className="text-left text-sm leading-relaxed text-gray-600">{member.desc}</p>
+                <p className="text-left text-sm leading-relaxed text-subtle">{member.desc}</p>
               </div>
             ))}
           </div>
@@ -847,25 +847,25 @@ export default function AboutPage() {
                 onClick={() => scrollToTeam(i)}
                 className={`rounded-full transition-all duration-300 ${
                   activeTeam === i
-                    ? "h-2 w-6 bg-[#0d7a75]"
-                    : "h-2 w-2 bg-[#0d7a75]/25 hover:bg-[#0d7a75]/50"
+                    ? "h-2 w-6 bg-about-teal"
+                    : "h-2 w-2 bg-about-teal/25 hover:bg-about-teal/50"
                 }`}
               />
             ))}
           </div>
 
-          <p className="text-[11px] font-medium tracking-widest text-gray-400 uppercase">
+          <p className="text-[11px] font-medium tracking-widest text-faint uppercase">
             Swipe to explore
           </p>
         </div>
       </section>
 
       {/* CTA BANNER */}
-      <section className="bg-[#0d7a75] px-8 py-16 text-center text-white md:py-20">
+      <section className="bg-about-teal px-8 py-16 text-center text-white md:py-20">
         <h2 className="mx-auto mb-5 max-w-4xl font-serif text-2xl leading-tight font-bold md:text-5xl">
           If this journey is part of
           <br />
-          your story too, <em className="font-normal text-[#a8e8e5] italic">we&apos;re here.</em>
+          your story too, <em className="font-normal text-about-teal-pale italic">we&apos;re here.</em>
         </h2>
         <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-white/75 md:text-lg">
           You don&apos;t have to figure it out alone. Rahvana walks with you through your family visa journey — one step, one form, one checkpoint at a time.
@@ -873,7 +873,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href={explorejourneyHref}
-            className="transform rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#0d7a75] transition-all hover:-translate-y-0.5 hover:shadow-xl"
+            className="transform rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-about-teal transition-all hover:-translate-y-0.5 hover:shadow-xl"
           >
             Start your journey →
           </Link>

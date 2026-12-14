@@ -48,16 +48,16 @@ const LocationStep = ({
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-      <h2 className="text-[1.75rem] font-extrabold text-[hsl(220_20%_10%)] mb-2 font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif]">
+      <h2 className="text-[1.75rem] font-extrabold text-strong mb-2 font-['Plus_Jakarta_Sans','Inter',system-ui,sans-serif]">
         {title}
       </h2>
 
-      <p className="text-[0.95rem] text-[hsl(215_16%_47%)] mb-8">{description}</p>
+      <p className="text-[0.95rem] text-subtle mb-8">{description}</p>
 
       <div className="flex flex-col gap-6 max-w-135">
         {/* Country */}
         <div>
-          <label className="block text-sm font-semibold text-[hsl(220_20%_20%)] mb-1.5">
+          <label className="block text-sm font-semibold text-default mb-1.5">
             Country
           </label>
 
@@ -65,16 +65,16 @@ const LocationStep = ({
             type="text"
             readOnly
             value={country}
-            className="w-full px-4 py-3 text-[0.9rem] border border-[hsl(214_32%_91%)] rounded-[10px] bg-[hsl(210_20%_98%)] text-[hsl(215_16%_47%)] cursor-default"
+            className="w-full px-4 py-3 text-[0.9rem] border border-line rounded-[10px] bg-surface-sunken text-subtle cursor-default"
           />
 
-          <p className="text-[0.78rem] text-[hsl(168_80%_30%)] mt-1.5">{countryNote}</p>
+          <p className="text-[0.78rem] text-brand-text mt-1.5">{countryNote}</p>
         </div>
 
         {/* Province */}
         <div>
-          <label className="block text-sm font-semibold text-[hsl(220_20%_20%)] mb-1.5">
-            Province / Territory <span className="text-[hsl(0_84%_60%)]">*</span>
+          <label className="block text-sm font-semibold text-default mb-1.5">
+            Province / Territory <span className="text-danger">*</span>
           </label>
 
           <CustomDropdown
@@ -92,8 +92,8 @@ const LocationStep = ({
 
         {/* City */}
         <div>
-          <label className="block text-sm font-semibold text-[hsl(220_20%_20%)] mb-1.5">
-            City / Area <span className="text-[hsl(0_84%_60%)]">*</span>
+          <label className="block text-sm font-semibold text-default mb-1.5">
+            City / Area <span className="text-danger">*</span>
           </label>
 
           <input
@@ -102,7 +102,7 @@ const LocationStep = ({
             value={city || ""}
             onChange={(e) => onCityChange(e.target.value)}
             disabled={!province}
-            className={`w-full px-4 py-3 text-[0.9rem] border border-[hsl(214_32%_91%)] rounded-[10px] bg-white text-[hsl(220_20%_10%)] focus:outline-none ${
+            className={`w-full px-4 py-3 text-[0.9rem] border border-line rounded-[10px] bg-surface-raised text-strong focus:outline-none ${
               !province ? "opacity-60 cursor-not-allowed" : "cursor-text"
             }`}
           />
@@ -110,8 +110,8 @@ const LocationStep = ({
 
         {/* District */}
         <div>
-          <label className="block text-sm font-semibold text-[hsl(220_20%_20%)] mb-1.5">
-            District <span className="text-[hsl(0_84%_60%)]">*</span>
+          <label className="block text-sm font-semibold text-default mb-1.5">
+            District <span className="text-danger">*</span>
           </label>
 
           <CustomDropdown
@@ -127,9 +127,9 @@ const LocationStep = ({
         </div>
 
         {/* Info Card */}
-        <div className="p-4 rounded-xl bg-[hsl(168_60%_96%)] border border-[hsl(168_50%_88%)] flex gap-3 items-start">
-          <Info className="w-4.5 h-4.5 text-[hsl(168_80%_30%)] shrink-0 mt-0.5" />
-          <p className="text-[0.83rem] leading-[1.6] text-[hsl(168_60%_20%)]">{locationNote}</p>
+        <div className="p-4 rounded-xl bg-brand-soft border border-primary/30 flex gap-3 items-start">
+          <Info className="w-4.5 h-4.5 text-brand-text shrink-0 mt-0.5" />
+          <p className="text-[0.83rem] leading-[1.6] text-brand-text">{locationNote}</p>
         </div>
       </div>
     </motion.div>

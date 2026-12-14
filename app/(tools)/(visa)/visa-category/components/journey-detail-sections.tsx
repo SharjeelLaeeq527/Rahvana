@@ -54,7 +54,7 @@ export function JourneyHeroImageCard({ journey }: { journey: JourneyDetailConten
       transition={{ duration: 0.45, ease: "easeOut" }}
       className="relative"
     >
-      <div className="overflow-hidden rounded-[1.45rem] border border-white bg-white shadow-[0_26px_70px_-42px_rgba(12,27,51,0.55)]">
+      <div className="overflow-hidden rounded-[1.45rem] border border-line bg-surface-raised shadow-[0_26px_70px_-42px_rgba(12,27,51,0.55)]">
         <div className="relative h-[350px] sm:h-[370px]">
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
@@ -66,7 +66,7 @@ export function JourneyHeroImageCard({ journey }: { journey: JourneyDetailConten
 
           {/* Journey code badge */}
           <div className="absolute top-5 left-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0D7377] px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-white uppercase shadow-[0_8px_24px_-10px_rgba(13,115,119,0.9)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-rahvana-primary px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-white uppercase shadow-[0_8px_24px_-10px_rgba(13,115,119,0.9)]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-white" />
               <span>{journey.code}</span>
             </div>
@@ -79,13 +79,13 @@ export function JourneyHeroImageCard({ journey }: { journey: JourneyDetailConten
 
 const STAGE_THEMES = [
   {
-    metaBg: "bg-[#AFDBDB]/45",
+    metaBg: "bg-primary/15",
   },
   {
-    metaBg: "bg-[#F4D9A6]/38",
+    metaBg: "bg-warning-soft",
   },
   {
-    metaBg: "bg-[#DB8090]/15",
+    metaBg: "bg-[var(--rv-rose-bg)]",
   },
 ] as const;
 
@@ -106,7 +106,7 @@ export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
   return (
     <section>
       <div className="flex items-center gap-3">
-        <Route className="h-5 w-5 text-[#0D7377]" />
+        <Route className="h-5 w-5 text-brand-text" />
 
         <h2 className="text-2xl font-bold tracking-[-0.03em] text-[var(--rv-navy)] sm:text-3xl">
           The Roadmap to Residency
@@ -115,11 +115,11 @@ export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
 
       <div ref={timelineRef} className="relative mt-7 space-y-6 pl-8">
         {/* Base timeline */}
-        <div className="absolute top-2 bottom-0 left-[10px] w-px bg-[#AFDBDB]" />
+        <div className="absolute top-2 bottom-0 left-[10px] w-px bg-primary/30" />
 
         {/* Active timeline */}
         <motion.div
-          className="absolute top-2 left-[10px] w-px origin-top bg-[#0D7377]"
+          className="absolute top-2 left-[10px] w-px origin-top bg-primary"
           style={{ bottom: 0, scaleY: lineScale }}
         />
 
@@ -134,18 +134,18 @@ export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
               delay: Math.min(index * 0.06, 0.24),
               ease: "easeOut",
             }}
-            className="relative overflow-hidden rounded-lg border border-[var(--rv-line)] bg-white p-5 shadow-[0_16px_38px_-32px_rgba(12,27,51,0.45)]"
+            className="relative overflow-hidden rounded-lg border border-[var(--rv-line)] bg-surface-raised p-5 shadow-[0_16px_38px_-32px_rgba(12,27,51,0.45)]"
           >
             {/* Timeline marker */}
             <span
-              className={`absolute top-6 -left-[31px] z-10 flex h-2.5 w-2.5 rounded-full ring-4 ring-[#f6f9ff] ${
-                index === 0 ? "bg-[#0D7377]" : "bg-[#89A4A0]"
+              className={`absolute top-6 -left-[31px] z-10 flex h-2.5 w-2.5 rounded-full ring-4 ring-surface ${
+                index === 0 ? "bg-primary" : "bg-line-strong"
               }`}
             />
 
             <div className="grid gap-5 xl:grid-cols-[1fr_0.82fr]">
               <div>
-                <p className="text-[10px] font-extrabold tracking-[0.18em] text-[#89A4A0] uppercase">
+                <p className="text-[10px] font-extrabold tracking-[0.18em] text-faint uppercase">
                   {step.stage}
                 </p>
 
@@ -197,10 +197,10 @@ function StageMeta({
 }) {
   return (
     <div className="flex items-start gap-2">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#0D7377]" />
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" />
 
       <div>
-        <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#89A4A0] uppercase">
+        <p className="text-[10px] font-extrabold tracking-[0.16em] text-faint uppercase">
           {label}
         </p>
 
@@ -212,9 +212,9 @@ function StageMeta({
 
 export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }) {
   return (
-    <aside className="h-fit rounded-lg border border-[var(--rv-line)] bg-white p-5 shadow-[0_18px_42px_-34px_rgba(12,27,51,0.42)] lg:sticky lg:top-24">
+    <aside className="h-fit rounded-lg border border-[var(--rv-line)] bg-surface-raised p-5 shadow-[0_18px_42px_-34px_rgba(12,27,51,0.42)] lg:sticky lg:top-24">
       <div className="flex items-center gap-2">
-        <ClipboardCheck className="h-5 w-5 text-[#0D7377]" />
+        <ClipboardCheck className="h-5 w-5 text-brand-text" />
 
         <h2 className="text-lg font-bold text-[var(--rv-navy)]">Quick Facts</h2>
       </div>
@@ -227,9 +227,9 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
             <p
               className={`text-right text-xs font-extrabold ${
                 index % 3 === 1
-                  ? "text-[#0D7377]"
+                  ? "text-brand-text"
                   : index % 3 === 2
-                    ? "text-[#89A4A0]"
+                    ? "text-faint"
                     : "text-[var(--rv-navy)]"
               }`}
             >
@@ -240,9 +240,9 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
       </div>
 
       {/* Callout */}
-      <div className="mt-5 rounded-lg bg-[#CDADCC]/25 p-4">
+      <div className="mt-5 rounded-lg bg-[var(--rv-purple-bg)] p-4">
         <div className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.18em] text-[var(--rv-navy)] uppercase">
-          <Lightbulb className="h-4 w-4 text-[#DB8090]" />
+          <Lightbulb className="h-4 w-4 text-[var(--rv-rose)]" />
           {journey.callout.eyebrow}
         </div>
 
@@ -274,7 +274,7 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
       {/* Eligibility CTA intentionally hidden for now */}
       {/* <Link
         href="/visa-eligibility"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0D7377] px-4 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#095D60]"
+        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-rahvana-primary px-4 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark"
       >
         Check My Eligibility
         <ArrowRight className="h-4 w-4" />
@@ -327,7 +327,7 @@ export function JourneyPreparationStack({ journey }: { journey: JourneyDetailCon
   if (!categories.length) return null;
 
   return (
-    <section className="overflow-hidden bg-white/80 px-4 py-16 sm:px-6 lg:px-12 lg:py-20">
+    <section className="overflow-hidden bg-surface-raised/80 px-4 py-16 sm:px-6 lg:px-12 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -335,7 +335,7 @@ export function JourneyPreparationStack({ journey }: { journey: JourneyDetailCon
           viewport={{ once: true, margin: "-80px" }}
           transition={softTween}
         >
-          <p className="text-xs font-bold tracking-[0.22em] text-[#89A4A0] uppercase">
+          <p className="text-xs font-bold tracking-[0.22em] text-faint uppercase">
             Journey preparation
           </p>
 
@@ -355,8 +355,8 @@ export function JourneyPreparationStack({ journey }: { journey: JourneyDetailCon
                 onClick={() => selectCategory(index)}
                 className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all duration-300 ${
                   index === activeIndex
-                    ? "bg-[#0D7377] text-white shadow-[0_10px_28px_-20px_rgba(13,115,119,0.75)]"
-                    : "bg-[#AFDBDB]/55 text-[var(--rv-navy)] hover:-translate-y-0.5 hover:bg-[#AFDBDB]"
+                    ? "bg-rahvana-primary text-white shadow-[0_10px_28px_-20px_rgba(13,115,119,0.75)]"
+                    : "bg-primary/20 text-[var(--rv-navy)] hover:-translate-y-0.5 hover:bg-primary/30"
                 }`}
               >
                 {category.title}
@@ -514,16 +514,16 @@ function PreparationCard({
 
   return (
     <article
-      className={`rounded-lg border border-[var(--rv-line)] bg-white p-7 shadow-[0_28px_70px_-46px_rgba(12,27,51,0.55)] transition-shadow duration-500 ${
+      className={`rounded-lg border border-[var(--rv-line)] bg-surface-raised p-7 shadow-[0_28px_70px_-46px_rgba(12,27,51,0.55)] transition-shadow duration-500 ${
         muted ? "opacity-90" : ""
       } ${className}`}
     >
       <div className="flex items-start justify-between gap-5">
-        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#AFDBDB]/55 text-[#0D7377]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary/20 text-brand-text">
           <Icon className="h-7 w-7" />
         </div>
 
-        <span className="text-sm font-extrabold text-[#89A4A0]">{compactLabel}</span>
+        <span className="text-sm font-extrabold text-faint">{compactLabel}</span>
       </div>
 
       <h3 className="mt-6 text-2xl font-bold tracking-[-0.03em] text-[var(--rv-navy)]">
@@ -534,8 +534,8 @@ function PreparationCard({
         {category.description}
       </p>
 
-      <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#CDADCC]/25 px-4 py-2 text-xs font-bold text-[var(--rv-navy)]">
-        <BadgeCheck className="h-4 w-4 text-[#0D7377]" />
+      <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--rv-purple-bg)] px-4 py-2 text-xs font-bold text-[var(--rv-navy)]">
+        <BadgeCheck className="h-4 w-4 text-brand-text" />
         Prepared inside the guided journey
       </div>
     </article>

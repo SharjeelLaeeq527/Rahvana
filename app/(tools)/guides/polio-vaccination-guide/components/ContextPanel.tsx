@@ -122,13 +122,13 @@ export default function ContextPanel() {
   return (
     <div className="h-full flex flex-col">
       {/* Tabs */}
-      <div className="flex border-b border-slate-200">
+      <div className="flex border-b border-line">
         <button
           onClick={() => setActiveTab("tips")}
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
             activeTab === "tips"
               ? "text-primary border-primary"
-              : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-50"
+              : "text-subtle border-transparent hover:text-strong hover:bg-surface-sunken"
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -141,7 +141,7 @@ export default function ContextPanel() {
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
             activeTab === "pitfalls"
               ? "text-primary border-primary"
-              : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-50"
+              : "text-subtle border-transparent hover:text-strong hover:bg-surface-sunken"
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -154,7 +154,7 @@ export default function ContextPanel() {
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors border-b-2 ${
             activeTab === "links"
               ? "text-primary border-primary"
-              : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-50"
+              : "text-subtle border-transparent hover:text-strong hover:bg-surface-sunken"
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -165,23 +165,23 @@ export default function ContextPanel() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-50/30">
+      <div className="flex-1 overflow-y-auto p-5 custom-scrollbar bg-surface-sunken/30">
         {activeTab === "tips" && (
           <div className="space-y-4">
             {context.tips && context.tips.length > 0 ? (
               context.tips.map((tip: string, index: number) => (
                 <div
                   key={index}
-                  className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm"
+                  className="flex gap-3 items-start bg-surface-raised p-3 rounded-xl border border-line shadow-sm"
                 >
                   <div className="shrink-0 w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
                     {index + 1}
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">{tip}</p>
+                  <p className="text-sm text-default leading-relaxed">{tip}</p>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-slate-500 text-center py-4">
+              <p className="text-sm text-subtle text-center py-4">
                 No tips available for this step.
               </p>
             )}
@@ -194,14 +194,14 @@ export default function ContextPanel() {
               context.pitfalls.map((pitfall: string, index: number) => (
                 <div
                   key={index}
-                  className="flex gap-3 p-3 rounded-xl bg-rose-50 border border-rose-100/50"
+                  className="flex gap-3 p-3 rounded-xl bg-danger-soft border border-danger/25"
                 >
-                  <AlertTriangle className="shrink-0 w-5 h-5 mt-0.5 text-rose-500" />
-                  <p className="text-sm text-slate-800 leading-relaxed font-medium">{pitfall}</p>
+                  <AlertTriangle className="shrink-0 w-5 h-5 mt-0.5 text-danger" />
+                  <p className="text-sm text-strong leading-relaxed font-medium">{pitfall}</p>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-slate-500 text-center py-4">
+              <p className="text-sm text-subtle text-center py-4">
                 No pitfalls specified for this step.
               </p>
             )}
@@ -217,16 +217,16 @@ export default function ContextPanel() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors group"
+                  className="flex items-center gap-3 p-3 bg-surface-raised hover:bg-surface-sunken border border-line rounded-lg transition-colors group"
                 >
                   <ExternalLink className="shrink-0 w-4 h-4 text-primary" />
-                  <span className="text-sm font-medium text-slate-700 group-hover:text-primary truncate">
+                  <span className="text-sm font-medium text-default group-hover:text-primary truncate">
                     {link.title}
                   </span>
                 </a>
               ))
             ) : (
-              <p className="text-sm text-slate-500 text-center py-4">
+              <p className="text-sm text-subtle text-center py-4">
                 No links available for this step.
               </p>
             )}
@@ -234,14 +234,14 @@ export default function ContextPanel() {
         )}
 
         {/* Fee Structure Section */}
-        <div className="mt-8 pb-4 border-t border-slate-200 pt-8">
+        <div className="mt-8 pb-4 border-t border-line pt-8">
           <div className="mb-6">
-            <h2 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Fee Structure</h2>
+            <h2 className="text-xl font-bold text-strong mb-2 tracking-tight">Fee Structure</h2>
           </div>
 
           <div className="mb-8">
-            {/* <h3 className="text-md font-bold text-slate-800 mb-3 flex items-center gap-2">
-              <History className="w-4 h-4 text-slate-400" />
+            {/* <h3 className="text-md font-bold text-strong mb-3 flex items-center gap-2">
+              <History className="w-4 h-4 text-faint" />
               Processing Tiers
             </h3> */}
             <div className="flex flex-col gap-3">
@@ -250,12 +250,12 @@ export default function ContextPanel() {
                   type: "Standard",
                   price: "100",
                   days: "Instant",
-                  badge: "bg-blue-100 text-blue-700",
+                  badge: "bg-info-soft text-info",
                 },
               ].map((tier, i) => (
                 <div
                   key={i}
-                  className="bg-white border text-center border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-sm"
+                  className="bg-surface-raised border text-center border-line rounded-xl p-4 flex items-center justify-between shadow-sm"
                 >
                   <div className="text-left flex flex-col gap-1 items-start">
                     <div
@@ -263,13 +263,13 @@ export default function ContextPanel() {
                     >
                       {tier.type}
                     </div>
-                    <p className="text-[0.75rem] text-slate-500 flex items-center gap-1">
+                    <p className="text-[0.75rem] text-subtle flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {tier.days}
                     </p>
                   </div>
-                  <div className="text-xl font-black text-slate-900">
-                    <span className="text-xs font-medium text-slate-400 mr-1 align-top relative top-0.5">
+                  <div className="text-xl font-black text-strong">
+                    <span className="text-xs font-medium text-faint mr-1 align-top relative top-0.5">
                       Rs.
                     </span>
                     {tier.price}
@@ -282,10 +282,10 @@ export default function ContextPanel() {
       </div>
 
       {/* Locate Nearest Center Button */}
-      {/* <div className="p-4 border-t border-slate-200 bg-white">
+      {/* <div className="p-4 border-t border-line bg-surface-raised">
         <button
           onClick={() => setShowOfficeModal(true)}
-          className="w-full py-3 px-4 bg-primary text-white rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md shadow-primary/20"
+          className="w-full py-3 px-4 bg-primary text-primary-foreground rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md shadow-primary/20"
         >
           <Activity className="w-5 h-5" />
           Locate Nearest Center
@@ -301,7 +301,7 @@ export default function ContextPanel() {
               className="absolute inset-0 bg-primary/20 backdrop-blur-sm"
               onClick={() => setShowOfficeModal(false)}
             />
-            <div className="relative bg-white w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl shadow-xl z-10 overflow-hidden">
+            <div className="relative bg-surface-raised w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl shadow-xl z-10 overflow-hidden">
               <div className="flex-1 overflow-y-auto p-0 custom-scrollbar">
                 <OfficeFinderStep onClose={() => setShowOfficeModal(false)} />
               </div>

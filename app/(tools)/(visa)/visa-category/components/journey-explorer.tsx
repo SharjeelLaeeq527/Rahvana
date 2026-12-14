@@ -13,8 +13,8 @@ const HERO_BADGES = [
     label: "Immediate-relative routes",
     icon: ShieldCheck,
     className:
-      "border-[var(--rahvana-primary-light)] bg-[var(--rahvana-primary-pale)] text-[var(--rahvana-primary-dark)]",
-    iconClassName: "text-[var(--rahvana-primary)]",
+      "border-primary/40 bg-brand-soft text-brand-text",
+    iconClassName: "text-brand-text",
   },
   {
     label: "Document-first roadmap",
@@ -61,14 +61,14 @@ export function JourneyExplorerPage() {
   return (
     <main className="guide-grid-bg bg-[var(--rv-sky)] text-[var(--rv-ink)]">
       <section className="relative overflow-hidden px-4 pb-14 pt-20 sm:px-6 lg:px-12 lg:pb-20 lg:pt-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(13,115,119,0.14),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.86),rgba(232,241,251,0.78))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_42%),linear-gradient(180deg,color-mix(in_srgb,var(--surface-raised)_86%,transparent),color-mix(in_srgb,var(--rv-sky)_78%,transparent))]" />
 
         <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-4xl text-4xl font-extrabold tracking-[-0.04em] text-[var(--rahvana-primary-dark)] sm:text-5xl lg:text-7xl"
+            className="max-w-4xl text-4xl font-extrabold tracking-[-0.04em] text-brand-text sm:text-5xl lg:text-7xl"
           >
             Explore your path to a new future
           </motion.h1>
@@ -87,11 +87,11 @@ export function JourneyExplorerPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: "easeOut" }}
-            className="mt-9 w-full max-w-3xl rounded-[1.4rem] border border-white/80 bg-white/85 p-3 shadow-[0_24px_60px_-34px_rgba(12,27,51,0.35)] backdrop-blur-xl"
+            className="mt-9 w-full max-w-3xl rounded-[1.4rem] border border-surface-raised/80 bg-surface-raised/85 p-3 shadow-[0_24px_60px_-34px_rgba(12,27,51,0.35)] backdrop-blur-xl"
           >
             <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-              <label className="flex min-h-14 items-center gap-3 rounded-2xl border border-[var(--rv-line)] bg-white px-4 text-left">
-                <Search className="h-5 w-5 shrink-0 text-[var(--rahvana-primary)]" />
+              <label className="flex min-h-14 items-center gap-3 rounded-2xl border border-[var(--rv-line)] bg-surface-raised px-4 text-left">
+                <Search className="h-5 w-5 shrink-0 text-brand-text" />
                 <input
                   type="search"
                   value={query}
@@ -137,8 +137,8 @@ export function JourneyExplorerPage() {
             </p>
           </div>
 
-          <div className="inline-flex w-fit items-center gap-3 rounded-full border border-[var(--rv-line)] bg-white px-4 py-2 text-sm font-semibold text-[var(--rv-navy)] shadow-[0_14px_35px_-28px_rgba(12,27,51,0.45)]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-[var(--rahvana-primary)]">
+          <div className="inline-flex w-fit items-center gap-3 rounded-full border border-[var(--rv-line)] bg-surface-raised px-4 py-2 text-sm font-semibold text-[var(--rv-navy)] shadow-[0_14px_35px_-28px_rgba(12,27,51,0.45)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--rahvana-primary-pale)] text-brand-text">
               <ShieldCheck className="h-4 w-4" />
             </span>
             Curated by route and readiness

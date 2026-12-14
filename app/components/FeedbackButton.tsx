@@ -381,8 +381,8 @@ export default function FeedbackButton({
           style={{
             // bottom: "calc(16px + env(safe-area-inset-bottom))",
             backgroundColor: inHero
-              ? "var(--feedback-button-hero, #71a1a1)"
-              : "var(--feedback-button-bg, #0d7377)",
+              ? "var(--feedback-button-hero, var(--rahvana-primary-light))"
+              : "var(--feedback-button-bg, var(--rahvana-primary))",
             boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
             transform: "translate3d(0,0,0)",
           }}
@@ -399,19 +399,19 @@ export default function FeedbackButton({
 
       {/* Feedback Modal */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="flex max-h-[85vh] w-[95vw] max-w-lg flex-col overflow-hidden rounded-2xl border-none bg-white p-0 shadow-2xl sm:w-full">
+        <DialogContent className="flex max-h-[85vh] w-[95vw] max-w-lg flex-col overflow-hidden rounded-2xl border-none bg-surface-raised p-0 shadow-2xl sm:w-full">
           <DialogDescription className="sr-only">
             Provide feedback about incorrect information, UI/UX issues, bugs, suggestions, or other
             feedback.
           </DialogDescription>
-          <DialogHeader className="flex shrink-0 flex-row items-center justify-between border-b border-slate-100 px-6 py-4">
-            <DialogTitle className="text-xl font-bold text-slate-900">Send Feedback</DialogTitle>
+          <DialogHeader className="flex shrink-0 flex-row items-center justify-between border-b border-line px-6 py-4">
+            <DialogTitle className="text-xl font-bold text-strong">Send Feedback</DialogTitle>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="shrink-0 rounded-lg p-2 transition-colors hover:bg-slate-100"
+              className="shrink-0 rounded-lg p-2 transition-colors hover:bg-surface-sunken"
             >
-              <X className="h-5 w-5 text-slate-500" />
+              <X className="h-5 w-5 text-subtle" />
             </button>
           </DialogHeader>
 
@@ -419,7 +419,7 @@ export default function FeedbackButton({
             <div className="scrollbar-premium min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-4">
               {/* Feedback Type */}
               <div className="mt-1">
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-default">
                   Feedback Type
                 </label>
                 <CustomDropdown
@@ -440,7 +440,7 @@ export default function FeedbackButton({
               {/* Step */}
               {steps.length > 0 && (
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-medium text-default">
                     Where did this happen?
                   </label>
                   <CustomDropdown
@@ -455,7 +455,7 @@ export default function FeedbackButton({
 
               {/* Description */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">Description</label>
+                <label className="mb-2 block text-sm font-medium text-default">Description</label>
                 <textarea
                   value={feedback.description}
                   onChange={(e) =>
@@ -464,7 +464,7 @@ export default function FeedbackButton({
                       description: e.target.value,
                     }))
                   }
-                  className="focus:ring-primary focus:border-primary min-h-[120px] w-full resize-y rounded-lg border border-slate-300 p-3 shadow-sm focus:ring-2"
+                  className="focus:ring-primary focus:border-primary min-h-[120px] w-full resize-y rounded-lg border border-line-strong p-3 shadow-sm focus:ring-2"
                   placeholder="Please describe your feedback in detail..."
                   required
                 />
@@ -472,8 +472,8 @@ export default function FeedbackButton({
 
               {/* Attachments */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
-                  Attachments <span className="font-normal text-slate-400">(optional)</span>
+                <label className="mb-2 block text-sm font-medium text-default">
+                  Attachments <span className="font-normal text-faint">(optional)</span>
                 </label>
 
                 <div
@@ -483,18 +483,18 @@ export default function FeedbackButton({
                   onClick={() => fileInputRef.current?.click()}
                   className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-all duration-200 ${
                     isDragging
-                      ? "scale-[0.99] border-[#0d7377] bg-[#0d7377]/5 shadow-sm"
-                      : "border-slate-300 bg-slate-50/50 hover:border-slate-400 hover:bg-slate-50"
+                      ? "scale-[0.99] border-primary bg-primary/5 shadow-sm"
+                      : "border-line-strong bg-surface-sunken/50 hover:border-line-strong hover:bg-surface-sunken"
                   }`}
                 >
-                  <Upload className="mx-auto mb-2 h-8 w-8 animate-pulse text-slate-400" />
-                  <p className="mt-1 text-sm text-slate-500">
+                  <Upload className="mx-auto mb-2 h-8 w-8 animate-pulse text-faint" />
+                  <p className="mt-1 text-sm text-subtle">
                     Screenshots help us understand the issue.
                   </p>
-                  <p className="text-sm font-medium text-slate-700">
+                  <p className="text-sm font-medium text-default">
                     Drag & drop files here or browse
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">PNG, JPG, PDF • Up to 10MB per file</p>
+                  <p className="mt-1 text-xs text-subtle">PNG, JPG, PDF • Up to 10MB per file</p>
                 </div>
                 <input
                   ref={fileInputRef}
@@ -510,12 +510,12 @@ export default function FeedbackButton({
                     {feedback.attachments.map((file, idx) => (
                       <div
                         key={`${file.name}-${idx}`}
-                        className="animate-in fade-in slide-in-from-top-1 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 duration-150"
+                        className="animate-in fade-in slide-in-from-top-1 flex items-center justify-between rounded-lg border border-line bg-surface-sunken px-3 py-2 text-sm text-default duration-150"
                       >
                         <span className="mr-2 flex-1 truncate" title={file.name}>
                           {file.name}
                         </span>
-                        <span className="mr-3 shrink-0 text-xs text-slate-400">
+                        <span className="mr-3 shrink-0 text-xs text-faint">
                           ({(file.size / 1024 / 1024).toFixed(2)} MB)
                         </span>
                         <button
@@ -524,7 +524,7 @@ export default function FeedbackButton({
                             e.stopPropagation();
                             handleRemoveFile(idx);
                           }}
-                          className="shrink-0 rounded-full p-1 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-500"
+                          className="shrink-0 rounded-full p-1 text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
                           title="Remove file"
                         >
                           <X className="h-4 w-4" />
@@ -537,18 +537,18 @@ export default function FeedbackButton({
             </div>
 
             {/* Actions */}
-            <div className="flex shrink-0 items-center justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4">
+            <div className="flex shrink-0 items-center justify-end gap-3 border-t border-line bg-surface-raised px-6 py-4">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="focus:ring-primary rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:ring-2 focus:ring-offset-2 focus:outline-none"
+                className="focus:ring-primary rounded-lg border border-line-strong bg-surface-raised px-4 py-2 text-sm font-medium text-default hover:bg-surface-sunken focus:ring-2 focus:ring-offset-2 focus:outline-none"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-primary hover:bg-primary/80 focus:ring-primary rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-white focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:opacity-50"
+                className="bg-primary hover:bg-primary/80 focus:ring-primary rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-primary-foreground focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:opacity-50"
               >
                 {isSubmitting ? "Submitting..." : "Submit Feedback"}
               </button>

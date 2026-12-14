@@ -25,10 +25,10 @@ export default function ConsultationRequestCard({ req }: Props) {
   const isCanceled = req.status === "canceled" || req.status === "cancelled";
 
   const badge = isCanceled
-    ? { icon: XCircle, label: "Canceled", cls: "bg-rose-50 text-rose-700 border-rose-200" }
+    ? { icon: XCircle, label: "Canceled", cls: "bg-danger-soft text-danger border-danger/25" }
     : req.status === "confirmed" && isUpcoming
-      ? { icon: CheckCircle2, label: "Confirmed", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" }
-      : { icon: Clock, label: "Pending", cls: "bg-amber-50 text-amber-700 border-amber-200" };
+      ? { icon: CheckCircle2, label: "Confirmed", cls: "bg-success-soft text-success border-success/25" }
+      : { icon: Clock, label: "Pending", cls: "bg-warning-soft text-warning border-warning/25" };
 
   const BadgeIcon = badge.icon;
   const slotDate = req.selected_slot ? new Date(req.selected_slot) : null;
@@ -37,7 +37,7 @@ export default function ConsultationRequestCard({ req }: Props) {
     <div className="rounded-xl border border-line bg-surface-raised p-4 shadow-sm">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-[#0d7377]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand-text">
             <Video size={16} />
           </div>
           <div>

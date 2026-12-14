@@ -65,7 +65,7 @@ test.each([
 ])("standalone %s page draws the band and the filters", (_name, Page) => {
   const html = render(Page, false);
   expect(html).toContain("mt-[55px]");
-  expect(html).toContain("bg-[#F6F4EF]");
+  expect(html).toContain("bg-tool-paper");
   expect(html).toContain('role="tablist"');
   expect(html).toContain('type="search"');
 });

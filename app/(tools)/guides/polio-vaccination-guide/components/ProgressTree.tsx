@@ -28,14 +28,14 @@ export default function ProgressTree() {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="p-4 border-b border-slate-200">
+      <div className="p-4 border-b border-line">
         <button
           onClick={addToActiveWizards}
           disabled={state.isAddedToActive}
           className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
             state.isAddedToActive
               ? "bg-primary/10 text-primary border border-primary/20 cursor-default"
-              : "bg-primary text-white hover:bg-primary/90"
+              : "bg-primary text-primary-foreground hover:bg-primary/90"
           }`}
         >
           <BookmarkPlus className="w-5 h-5" />
@@ -57,10 +57,10 @@ export default function ProgressTree() {
                   disabled={!isClickable}
                   className={`w-full flex items-start gap-3 p-2 rounded-lg text-left transition-colors ${
                     status === "complete"
-                      ? "hover:bg-slate-50 cursor-pointer text-slate-700"
+                      ? "hover:bg-surface-sunken cursor-pointer text-default"
                       : status === "current"
                         ? "bg-primary/10 cursor-pointer text-primary"
-                        : "opacity-50 cursor-not-allowed text-slate-500"
+                        : "opacity-50 cursor-not-allowed text-subtle"
                   }`}
                 >
                   <div className="shrink-0 mt-0.5">
@@ -71,12 +71,12 @@ export default function ProgressTree() {
                     ) : (
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                          status === "current" ? "bg-primary shadow-md" : "bg-slate-100"
+                          status === "current" ? "bg-primary shadow-md" : "bg-surface-sunken"
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 ${
-                            status === "current" ? "text-white" : "text-slate-400"
+                            status === "current" ? "text-primary-foreground" : "text-faint"
                           }`}
                         />
                       </div>
@@ -92,7 +92,7 @@ export default function ProgressTree() {
                     </p>
                     <p
                       className={`text-xs mt-0.5 ${
-                        status === "current" ? "text-primary" : "text-slate-400"
+                        status === "current" ? "text-primary" : "text-faint"
                       }`}
                     >
                       {status === "complete"
@@ -109,7 +109,7 @@ export default function ProgressTree() {
                   <div className="flex justify-start pl-6 py-0.5">
                     <div
                       className={`w-0.5 h-4 ${
-                        state.completedSteps.includes(step.id) ? "bg-primary" : "bg-slate-200"
+                        state.completedSteps.includes(step.id) ? "bg-primary" : "bg-line"
                       }`}
                     />
                   </div>
@@ -121,14 +121,14 @@ export default function ProgressTree() {
       </div>
 
       {/* Progress Summary */}
-      <div className="p-4 border-t border-slate-200 bg-slate-50">
-        <div className="flex items-center justify-between text-xs text-slate-500 mb-2 font-medium">
+      <div className="p-4 border-t border-line bg-surface-sunken">
+        <div className="flex items-center justify-between text-xs text-subtle mb-2 font-medium">
           <span>Overall Progress</span>
           <span className="text-primary bg-primary/10 px-2 py-0.5 rounded-full">
             {state.completedSteps.length} / {STEPS.length} Steps
           </span>
         </div>
-        <div className="w-full bg-slate-200 rounded-full h-1.5 animate-pulse">
+        <div className="w-full bg-line rounded-full h-1.5 animate-pulse">
           <div
             className="bg-primary h-1.5 rounded-full transition-all duration-500 shadow-sm"
             style={{

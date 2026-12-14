@@ -28,7 +28,7 @@ export interface MedicalAppointmentRow {
 
 export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAppointmentRow }) {
   return (
-    <div className="rounded-xl border border-line bg-surface-sunken p-4 transition hover:bg-surface-raised">
+    <div className="rounded-xl border border-line bg-surface-sunken/50 p-4 transition hover:bg-surface-sunken">
       <div className="mb-2 flex items-start justify-between">
         <div>
           <span className="font-semibold text-strong">
@@ -47,12 +47,12 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
             appointment.status === "completed"
-              ? "bg-green-100 text-green-700"
+              ? "bg-success-soft text-success"
               : appointment.status === "in_progress"
-                ? "bg-blue-100 text-blue-700"
+                ? "bg-info-soft text-info"
                 : appointment.status === "cancelled"
                   ? "bg-surface-sunken text-default"
-                  : "bg-amber-100 text-amber-700"
+                  : "bg-warning-soft text-warning"
           }`}
         >
           {appointment.status || "Pending"}
@@ -90,7 +90,7 @@ export function MedicalAppointmentCard({ appointment }: { appointment: MedicalAp
         </div>
       </div>
       {appointment.notes && (
-        <div className="mt-2 rounded bg-surface-sunken p-2 text-xs text-subtle">
+        <div className="mt-2 rounded bg-surface-sunken/50 p-2 text-xs text-subtle">
           <span className="font-semibold">Note:</span> {appointment.notes}
         </div>
       )}

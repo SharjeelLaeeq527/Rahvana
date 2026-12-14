@@ -17,14 +17,14 @@ export function JourneyDetailPage({ slug }: { slug: JourneySlug }) {
   }
 
   return (
-    <main className="guide-grid-bg bg-[#f6f9ff] text-[var(--rv-ink)]">
+    <main className="guide-grid-bg bg-surface text-[var(--rv-ink)]">
       <section className="relative overflow-hidden px-4 pb-14 pt-16 sm:px-6 lg:px-12 lg:pb-20 lg:pt-20">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(246,249,255,0.86))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--surface-raised)_92%,transparent),color-mix(in_srgb,var(--surface)_86%,transparent))]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_390px] lg:items-center">
           <div>
             <nav className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--rv-muted)]">
-              <Link href="/visa-category" className="hover:text-[var(--rahvana-primary)]">
+              <Link href="/visa-category" className="hover:text-brand-text">
                 All journeys
               </Link>
               <ArrowRight className="h-4 w-4" />
@@ -32,15 +32,15 @@ export function JourneyDetailPage({ slug }: { slug: JourneySlug }) {
             </nav>
 
             <div className="mb-4 flex flex-wrap gap-2">
-              <span className="rounded-full bg-[var(--rahvana-primary-pale)] px-3 py-1 text-[11px] font-bold text-[var(--rahvana-primary-dark)]">
+              <span className="rounded-full bg-[var(--rahvana-primary-pale)] px-3 py-1 text-[11px] font-bold text-brand-text">
                 {journey.heroEyebrow}
               </span>
-              <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[var(--rv-soft)] ring-1 ring-[var(--rv-line)]">
+              <span className="rounded-full bg-surface-raised px-3 py-1 text-[11px] font-bold text-[var(--rv-soft)] ring-1 ring-[var(--rv-line)]">
                 Status: Permanent Residency
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold tracking-[-0.04em] text-[var(--rahvana-primary-dark)] sm:text-5xl lg:text-[3.65rem] lg:leading-[0.98]">
+            <h1 className="max-w-3xl text-4xl font-extrabold tracking-[-0.04em] text-brand-text sm:text-5xl lg:text-[3.65rem] lg:leading-[0.98]">
               {journey.title}: {journey.subtitle}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--rv-soft)] sm:text-base">
