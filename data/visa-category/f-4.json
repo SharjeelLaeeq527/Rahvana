@@ -477,7 +477,7 @@
                     "id": "q2s5",
                     "label": "Adoption Timing",
                     "question": "Was each adoption completed before the adopted sibling turned 16, or before 18 under the qualifying sibling exception?",
-                    "helper": "An adoption generally counts only if it was completed before age 16. Under a narrow exception, an adoption before 18 also counts when a birth sibling was adopted before 16 by the same adoptive parents. A guardianship order is not an adoption.",
+                    "helper": "An adoption usually counts if the child was adopted before turning 16. An exception applies if the child was adopted before turning 18 and their brother or sister was adopted by the same parents before turning 16. A guardianship order does not count as an adoption.",
                     "type": "single",
                     "options": [
                       {
