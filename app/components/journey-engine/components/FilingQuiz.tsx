@@ -10,6 +10,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { FilingQuizResult } from "../hooks/useFilingQuiz";
+import { JOURNEY_OVERLAY_PAD } from "@/app/components/journey-engine/viewSpacing";
 
 interface FilingQuizProps {
   showQuiz: boolean;
@@ -59,7 +60,7 @@ export const FilingQuiz: React.FC<FilingQuizProps> = ({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center p-12">
+      <div className={`flex-1 min-h-0 overflow-y-auto flex flex-col items-center ${JOURNEY_OVERLAY_PAD}`}>
         <div className="w-full max-w-[540px]">
           {quizResult ? (
             <div className="animate-in slide-in-from-bottom-4 duration-500">

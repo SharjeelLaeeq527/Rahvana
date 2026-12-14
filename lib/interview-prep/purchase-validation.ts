@@ -10,6 +10,7 @@ import { hasStandaloneAccess } from '@/lib/wallet/state';
 import { resolveOwnedJourney, type JourneyRef } from '@/lib/journey/resolveOwnedJourney';
 import { canUse } from '@/lib/entitlements/helpers';
 import { normalizePlanTier } from '@/lib/entitlements/config';
+import { applyDevTierOverride } from '@/lib/dev/devTierOverride';
 
 /** Wallet catalog id of the standalone Interview Prep tool. */
 const WALLET_RESOURCE_ID = 'interview-prep';
@@ -323,7 +324,8 @@ export async function validateJourneySessionCreation(
   const raw = profile?.profile_details?.purchased_addons;
   const addons = Array.isArray(raw) ? raw.filter((a: unknown): a is string => typeof a === 'string') : [];
 
-  if (!canUse('basic_interview_prep', normalizePlanTier(journey.subscription_tier), addons)) {
+  const journeyTier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
+  if (!canUse('basic_interview_prep', journeyTier, addons)) {
     return {
       allowed: false,
       status: 403,

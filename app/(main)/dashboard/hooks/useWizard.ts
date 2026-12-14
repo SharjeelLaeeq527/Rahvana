@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo, useContext } from "react";
 import { useParams } from "next/navigation";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { E, msg } from "@/lib/errors";
@@ -9,6 +9,8 @@ import { mapDocumentNameToId } from "@/lib/document-vault/journey-mapping";
 import { getJourneyLockStatus } from "@/lib/journey-lock";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
+import { PlanContext } from "@/app/context/PlanContext";
+import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
 import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
 import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
@@ -112,6 +114,13 @@ export function useWizard(options: UseWizardOptions = {}) {
   const [error, setError] = useState<Error | null>(null);
 
   const {showToast} = useToast();
+
+  // Dev "preview as tier" toggle (local + staging only): replaces this journey's tier on
+  // the client so every screen that reads state.subscriptionTier follows the toggle.
+  const planCtx = useContext(PlanContext);
+  const devTierOverride = DEV_TIER_TOGGLE_ENABLED ? planCtx?.devOverride ?? null : null;
+  const devTierOverrideRef = useRef(devTierOverride);
+  devTierOverrideRef.current = devTierOverride;
 
   // Abort controller ref — cancelled on unmount to silence "Failed to fetch"
   // errors caused by in-flight requests surviving hot-reloads or navigation.
@@ -449,7 +458,7 @@ export function useWizard(options: UseWizardOptions = {}) {
         }
 
         // Restrict free plan users from marking steps as completed to avoid inserting journey into DB
-        const currentTier = (currentState.subscriptionTier || "free").toLowerCase();
+        const currentTier = (devTierOverrideRef.current || currentState.subscriptionTier || "free").toLowerCase();
         if (currentTier === "free") {
           showToast(
             "Please upgrade your plan to mark steps as completed and save your journey progress.",
@@ -628,7 +637,7 @@ export function useWizard(options: UseWizardOptions = {}) {
           showToast(msg(E.DASH_JOURNEY_STEP_LOCKED), "error", { duration: 4000 });
           return null;
         }
-        if ((currentState.subscriptionTier || "free").toLowerCase() === "free") {
+        if ((devTierOverrideRef.current || currentState.subscriptionTier || "free").toLowerCase() === "free") {
           showToast(
             "Please upgrade your plan to mark steps as completed and save your journey progress.",
             "error",
@@ -988,5 +997,10 @@ export function useWizard(options: UseWizardOptions = {}) {
   //   candidate_id: effectiveCandidateId). Without it, switching the active candidate left the
   //   actions bound to the previous candidate, so refetches/writes hit the wrong journey.
 
-  return { state, actions, isLoaded, hasExistingProgress, isSyncing, error };
+  const exposedState = useMemo(
+    () => (devTierOverride ? { ...state, subscriptionTier: devTierOverride } : state),
+    [state, devTierOverride]
+  );
+
+  return { state: exposedState, actions, isLoaded, hasExistingProgress, isSyncing, error };
 }

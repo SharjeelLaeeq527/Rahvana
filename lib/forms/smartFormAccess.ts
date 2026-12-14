@@ -4,6 +4,7 @@ import { canUse } from "@/lib/entitlements/helpers";
 import { resolveOwnedJourney, type JourneyRef } from "@/lib/journey/resolveOwnedJourney";
 import { hasStandaloneAccess } from "@/lib/wallet/state";
 import { smartFormResourceId } from "@/lib/wallet/catalog";
+import { applyDevTierOverride } from "@/lib/dev/devTierOverride";
 
 export const SMART_FORM_FEATURE = "smart_form_filler";
 
@@ -29,7 +30,8 @@ export async function canGenerateFullSmartForm(
     const journey = await resolveOwnedJourney(supabase, userId, input);
     if (!journey) return false;
     const addons = purchasedAddons.filter((a): a is string => typeof a === "string");
-    return canUse(SMART_FORM_FEATURE, normalizePlanTier(journey.subscription_tier), addons);
+    const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
+    return canUse(SMART_FORM_FEATURE, tier, addons);
   }
   const resourceId = smartFormResourceId(input.formCode);
   if (!resourceId) return false;

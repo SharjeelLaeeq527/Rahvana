@@ -27,6 +27,7 @@ import {
 import { ExpandableTooltip } from "@/app/components/shared/ExpandableTooltip";
 import { CaseHealthCalculation } from "@/app/components/case-health/CaseHealthCalculation";
 import type { EvidenceGapAnalysis } from "@/lib/journey/evidence-gap";
+import { JOURNEY_SECTION_X } from "@/app/components/journey-engine/viewSpacing";
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 
@@ -710,7 +711,7 @@ export function CaseHealthOverview({
               </button>
 
               {/* Header */}
-              <div className="px-8 pt-8 pb-6 border-b border-border bg-gradient-to-b from-primary/5 to-transparent">
+              <div className={`${JOURNEY_SECTION_X} pt-8 pb-6 border-b border-border bg-gradient-to-b from-primary/5 to-transparent`}>
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
                     <Shield className="w-8 h-8 text-primary" />

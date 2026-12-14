@@ -8,6 +8,7 @@ import { aggregateForStep } from "@/lib/journey/applicantStepProgressService";
 import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
 import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { createClient } from "@/lib/supabase/server";
+import { getDevTierOverride } from "@/lib/dev/devTierOverride";
 import type { CandidateProfile } from "@/types/candidate";
 import { E, msg, normalizeError } from "@/lib/errors";
 
@@ -226,7 +227,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     // Check journey subscription tier — free plan users cannot complete steps
     const journey = await db.getJourneyDB(chapter.journey_id);
-    if (!journey || !journey.subscription_tier || journey.subscription_tier === "free") {
+    // Dev tier bypass (local + staging only, see lib/dev/devTierOverride.ts); null on production.
+    const devTier = await getDevTierOverride();
+    const isFreeJourney = devTier
+      ? devTier === "free"
+      : !journey?.subscription_tier || journey.subscription_tier === "free";
+    if (!journey || isFreeJourney) {
       return NextResponse.json(
         { error: "Upgrade required to complete steps", code: "UPGRADE_REQUIRED" },
         { status: 403 }

@@ -335,25 +335,25 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           list. Changes save straight away.
         </p>
 
-        <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
-            <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="min-w-0 rounded-[12px] border border-white/10 bg-white/[0.05] p-2.5 sm:p-3">
+            <div className="text-[10px] font-bold tracking-wide break-words text-white/50 uppercase sm:tracking-wider">
               Coming now
             </div>
             <div className="mt-1 text-[14px] font-bold text-white">
               {comingNow} {comingNow === 1 ? "person" : "people"}
             </div>
           </div>
-          <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
-            <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
+          <div className="min-w-0 rounded-[12px] border border-white/10 bg-white/[0.05] p-2.5 sm:p-3">
+            <div className="text-[10px] font-bold tracking-wide break-words text-white/50 uppercase sm:tracking-wider">
               Joining later
             </div>
             <div className="mt-1 text-[14px] font-bold text-white">
               {joiningLater} {joiningLater === 1 ? "person" : "people"}
             </div>
           </div>
-          <div className="rounded-[12px] border border-white/10 bg-white/[0.05] p-3">
-            <div className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
+          <div className="min-w-0 rounded-[12px] border border-white/10 bg-white/[0.05] p-2.5 sm:p-3">
+            <div className="text-[10px] font-bold tracking-wide break-words text-white/50 uppercase sm:tracking-wider">
               Removed
             </div>
             <div className="mt-1 text-[14px] font-bold text-white">
@@ -368,7 +368,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#d0e4f7] bg-[#f8fbff] p-3.5">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[14px] font-bold text-[#0c1b33]">{principalName}</span>
                 <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
                   Sibling, main applicant

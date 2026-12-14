@@ -632,7 +632,23 @@ the account summary. This is the existing per-journey `journeys.subscription_tie
 payment architecture. **Inside the journey dashboards, gating goes through
 `useJourneyPlan(state)` (`app/context/useJourneyPlan.ts`, used by ~24 files)**, which evaluates
 every entitlement against that journey's own `state.subscriptionTier` rather than the account
-tier; use it (not raw `usePlan()`) for anything rendered inside a journey. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
+tier; use it (not raw `usePlan()`) for anything rendered inside a journey. **Dev tier toggle**
+(`PlanTierDevToggle`, local + staging only: `DEV_TIER_TOGGLE_ENABLED` =
+`NEXT_PUBLIC_ENVIRONMENT === "development"`): the picked tier is saved in localStorage
+(`rahvana_dev_tier_override`) and replaces the account tier (`PlanContext.tier`), every journey's
+tier in `useJourneyPlan`, and `useWizard`'s exposed `state.subscriptionTier`, so all journeys and
+step locks follow it without DB edits. **Server half** (`lib/dev/devTierOverride.ts`): the toggle
+also writes the `rahvana_dev_tier` cookie, and `applyDevTierOverride(realTier)` /
+`getDevTierOverride()` swap it in ONLY when `NEXT_PUBLIC_ENVIRONMENT === "development"` (the same
+single switch as the frontend toggle; production must keep it `production`); otherwise the real
+tier passes through unchanged. Wired into every server tier check:
+`verifyJourneyServiceAccess` (book-appointment, police-verification/apply, consultation,
+document-translation/upload; `spendJourneyServiceUse` uses the same tier), `canCheckUscisForJourney`,
+`canGenerateFullSmartForm` (journey scope), `resolveUsageTier` (journey + account scope; standalone
+stays credit-only), `validateJourneySessionCreation` (interview prep), and the free-tier block in
+`steps/[id]` + `steps/[id]/applicant-progress`. It never writes a tier: Stripe, provisioning,
+reconcile, `journeys/initialize` and candidate delete keep reading the DB. Test:
+`__tests__/security/dev-tier-override.test.ts`. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
 premium + IR-1 unpurchased -> locked; buy IR-1 -> unlocks; no journey tiers -> account
 fallback). **Only `journeys.subscription_tier` grants access.** The roster's `candidates[].tier`
 and the legacy stored `profile_details.journeyTiers` / `journey_tiers` map (no writer left) are
@@ -1836,6 +1852,15 @@ External: Stripe . Resend . EasyPost . Gemini . USCIS . GA4 . Sheets . OCR.space
   `NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit`.
 - **`data/roadmap.ts` is a trap** — it is legacy and NOT the live journey. So is
   `lib/steps.ts`. The live source is `data/visa-category/*.json`.
+- **Journey responsiveness lives in one file.** `app/components/journey-engine/viewSpacing.ts`
+  holds the shared class strings for BOTH dashboards (engine = IR-5 / IR-2 / F-4 / new
+  categories, spouse = IR-1 / CR-1): `JOURNEY_VIEW_TOP`, `JOURNEY_STEP_SHELL`, and the
+  responsive blocks `JOURNEY_OVERLAY_PAD` (full-screen wizard body), `JOURNEY_CARD_PAD` (big
+  card / decision panel), `JOURNEY_SECTION_X` (modal sections) and `JOURNEY_GRID_2` (one column
+  on phones, two from `sm`). Use them instead of a bare `p-12` / `p-8` / `px-8` /
+  `grid-cols-2` in a step tool, so one fix reaches every visa category. Both layouts' `.roadmap-main` also
+  carries `min-width: 0; overflow-x: clip`, so a tool wider than the phone never makes the page
+  scroll sideways.
 - **`lib/journeyHelpers.ts` does not exist** — `getActiveStepsForStage` lives under
   `app/components/journey-{engine,spouse}/journeyHelpers.ts` (two parallel copies).
 - **Two dashboard renderers** — `journey-spouse` (IR-1/CR-1) and `journey-engine`
