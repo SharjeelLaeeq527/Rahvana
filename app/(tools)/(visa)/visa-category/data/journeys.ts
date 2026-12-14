@@ -650,7 +650,7 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
         stage: "Stage 1",
         title: "Confirm eligibility and file Form I-130",
         summary:
-          "The U.S. citizen sibling files Form I-130, proving citizenship and that both siblings share at least one parent.",
+          "This step is done by the sponsoring sibling, the brother or sister who is the U.S. citizen. They file Form I-130 and prove two things: they are a U.S. citizen, and they share at least one parent with the sibling they are sponsoring.",
         detail:
           "Both siblings' birth certificates must show the common parent. Half, step and adopted siblings need extra records, such as the parents' marriage and divorce papers or the adoption decree. The filing date becomes the priority date.",
         metric: "Focus: common-parent evidence and I-130 petition",
