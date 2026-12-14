@@ -29,6 +29,6 @@ export async function canCheckUscisForJourney(
     .maybeSingle();
   const raw = profile?.profile_details?.purchased_addons;
   const addons = Array.isArray(raw) ? raw.filter((a: unknown): a is string => typeof a === "string") : [];
-  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
+  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id);
   return canUse(USCIS_JOURNEY_FEATURE, tier, addons);
 }

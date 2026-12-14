@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, useMemo, useContext } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { E, msg } from "@/lib/errors";
@@ -9,8 +9,7 @@ import { mapDocumentNameToId } from "@/lib/document-vault/journey-mapping";
 import { getJourneyLockStatus } from "@/lib/journey-lock";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useCandidate } from "@/app/context/CandidateContext";
-import { PlanContext } from "@/app/context/PlanContext";
-import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
+import { useJourneyDevTier } from "@/lib/dev/journeyDevTier";
 import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/journeyProfileBridge";
 import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
 import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
@@ -55,6 +54,8 @@ export interface WizardState {
   unresolvedTasks: string[];
   backendId?: string;
   subscriptionTier: string;
+  /** Set only while a dev tier override is active: the journey's real DB tier. */
+  realSubscriptionTier?: string;
   stepMap: Record<string, string>;
   /**
    * Per-step timestamps (ms epoch) for time-based case-strength gating.
@@ -115,10 +116,10 @@ export function useWizard(options: UseWizardOptions = {}) {
 
   const {showToast} = useToast();
 
-  // Dev "preview as tier" toggle (local + staging only): replaces this journey's tier on
-  // the client so every screen that reads state.subscriptionTier follows the toggle.
-  const planCtx = useContext(PlanContext);
-  const devTierOverride = DEV_TIER_TOGGLE_ENABLED ? planCtx?.devOverride ?? null : null;
+  // Dev tier toggle (local + staging only): an override set for THIS journey row replaces
+  // its tier on the client, so every screen that reads state.subscriptionTier follows it.
+  // The server reads the same cookie (lib/dev/devTierOverride.ts).
+  const devTierOverride = useJourneyDevTier(state.backendId);
   const devTierOverrideRef = useRef(devTierOverride);
   devTierOverrideRef.current = devTierOverride;
 
@@ -998,7 +999,10 @@ export function useWizard(options: UseWizardOptions = {}) {
   //   actions bound to the previous candidate, so refetches/writes hit the wrong journey.
 
   const exposedState = useMemo(
-    () => (devTierOverride ? { ...state, subscriptionTier: devTierOverride } : state),
+    () =>
+      devTierOverride
+        ? { ...state, subscriptionTier: devTierOverride, realSubscriptionTier: state.subscriptionTier }
+        : state,
     [state, devTierOverride]
   );
 

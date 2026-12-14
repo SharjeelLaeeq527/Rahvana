@@ -18,15 +18,12 @@ describe("Phase D: Per-Journey Entitlement Resolution & Cross-Category Access Co
     journeyTiers,
     accountTier,
     isCandidatePreview = false,
-    devOverride = null,
   }: {
     activeCategory: string;
     journeyTiers: Record<string, PlanTier>;
     accountTier: PlanTier;
     isCandidatePreview?: boolean;
-    devOverride?: PlanTier | null;
   }): PlanTier {
-    if (devOverride) return devOverride;
     if (isCandidatePreview) return "free";
 
     const normCat = getBaseVisaCategory(activeCategory);
@@ -135,17 +132,6 @@ describe("Phase D: Per-Journey Entitlement Resolution & Cross-Category Access Co
         isCandidatePreview: true,
       });
       expect(tier).toBe("free");
-    });
-
-    it("honors devOverride regardless of journey tiers", () => {
-      const tier = resolveEffectiveTier({
-        activeCategory: "IR-5",
-        journeyTiers,
-        accountTier: "free",
-        devOverride: "executive",
-      });
-      expect(tier).toBe("executive");
-      expect(canUse("mock_interview", tier, [])).toBe(true);
     });
   });
 });

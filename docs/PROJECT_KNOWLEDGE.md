@@ -632,22 +632,25 @@ the account summary. This is the existing per-journey `journeys.subscription_tie
 payment architecture. **Inside the journey dashboards, gating goes through
 `useJourneyPlan(state)` (`app/context/useJourneyPlan.ts`, used by ~24 files)**, which evaluates
 every entitlement against that journey's own `state.subscriptionTier` rather than the account
-tier; use it (not raw `usePlan()`) for anything rendered inside a journey. **Dev tier toggle**
-(`PlanTierDevToggle`, local + staging only: `DEV_TIER_TOGGLE_ENABLED` =
-`NEXT_PUBLIC_ENVIRONMENT === "development"`): the picked tier is saved in localStorage
-(`rahvana_dev_tier_override`) and replaces the account tier (`PlanContext.tier`), every journey's
-tier in `useJourneyPlan`, and `useWizard`'s exposed `state.subscriptionTier`, so all journeys and
-step locks follow it without DB edits. **Server half** (`lib/dev/devTierOverride.ts`): the toggle
-also writes the `rahvana_dev_tier` cookie, and `applyDevTierOverride(realTier)` /
-`getDevTierOverride()` swap it in ONLY when `NEXT_PUBLIC_ENVIRONMENT === "development"` (the same
-single switch as the frontend toggle; production must keep it `production`); otherwise the real
-tier passes through unchanged. Wired into every server tier check:
-`verifyJourneyServiceAccess` (book-appointment, police-verification/apply, consultation,
-document-translation/upload; `spendJourneyServiceUse` uses the same tier), `canCheckUscisForJourney`,
-`canGenerateFullSmartForm` (journey scope), `resolveUsageTier` (journey + account scope; standalone
-stays credit-only), `validateJourneySessionCreation` (interview prep), and the free-tier block in
-`steps/[id]` + `steps/[id]/applicant-progress`. It never writes a tier: Stripe, provisioning,
-reconcile, `journeys/initialize` and candidate delete keep reading the DB. Test:
+tier; use it (not raw `usePlan()`) for anything rendered inside a journey. **Dev tier toggle (per journey, local + staging only)**: `PlanTierDevToggle` is rendered only by
+the two journey dashboards (`RoadmapLayoutEngine` / `RoadmapLayoutSpouse`), never in the root layout
+or outside a journey. It shows the journey's real DB tier; picking another tier stores
+`<journeyId>_<tier>` in the session cookie `rahvana_dev_tier` (`lib/dev/devTierCookie.ts`, one entry
+per journey row). The cookie is the only store, read by the client (`lib/dev/journeyDevTier.ts`:
+`useJourneyDevTier(backendId)` in `useWizard` (exposed `state.subscriptionTier`, real tier in
+`state.realSubscriptionTier`) and in `useJourneyPlan` (by `state.backendId`)) and by the server
+(`lib/dev/devTierOverride.ts`: `applyDevTierOverride(realTier, journeyId)` /
+`getDevTierOverride(journeyId)`), so both always agree. Reset (x) or leaving the dashboard
+(`useClearJourneyDevTierOnExit`, StrictMode-safe) removes that journey's entry; a reload keeps it.
+`PlanContext` has no override (account tier, standalone pages and account-scope usage always use
+the DB). Enabled only when `NEXT_PUBLIC_ENVIRONMENT === "development"` (`DEV_TIER_TOGGLE_ENABLED`);
+production must keep it `production`. Server checks wired (each matches the cookie against the
+journey row it already verified): `verifyJourneyServiceAccess` (book-appointment,
+police-verification/apply, consultation, document-translation/upload; `spendJourneyServiceUse` uses
+the same tier), `canCheckUscisForJourney`, `canGenerateFullSmartForm` (journey scope),
+`resolveUsageTier` (journey scope only), `validateJourneySessionCreation` (interview prep), and the
+free-tier block in `steps/[id]` + `steps/[id]/applicant-progress`. It never writes a tier: Stripe,
+provisioning, reconcile, `journeys/initialize` and candidate delete keep reading the DB. Test:
 `__tests__/security/dev-tier-override.test.ts`. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
 premium + IR-1 unpurchased -> locked; buy IR-1 -> unlocks; no journey tiers -> account
 fallback). **Only `journeys.subscription_tier` grants access.** The roster's `candidates[].tier`

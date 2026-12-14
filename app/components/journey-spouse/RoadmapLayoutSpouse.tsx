@@ -8,6 +8,7 @@ import { getAppGroupItemLabel } from "@/lib/constants/journey-app-groups";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
 import { ChapterView } from "./ChapterView";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import { PlanTierDevToggle } from "@/app/components/entitlements/PlanTierDevToggle";
 import { getActiveStepsForStage } from "./journeyHelpers";
 import { ChevronRight, ArrowLeft, Check, X, LayoutDashboard } from "lucide-react";
 import { useToast } from "@/app/components/shared/ToastProvider";
@@ -200,6 +201,11 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
 
   return (
     <div className="animate-in fade-in flex min-h-screen w-full flex-col bg-background pt-16 font-sans text-foreground duration-500">
+      {/* DEV ONLY (local + staging): per-journey tier toggle, real DB tier by default */}
+      <PlanTierDevToggle
+        journeyId={state.backendId}
+        realTier={state.realSubscriptionTier ?? state.subscriptionTier}
+      />
       {/* Top Navigation */}
       <nav data-journey-header className="sticky top-16 z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-border bg-card/90 px-5">
         {/* Dynamic Back / Logo */}

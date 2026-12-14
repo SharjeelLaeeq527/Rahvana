@@ -324,7 +324,7 @@ export async function validateJourneySessionCreation(
   const raw = profile?.profile_details?.purchased_addons;
   const addons = Array.isArray(raw) ? raw.filter((a: unknown): a is string => typeof a === 'string') : [];
 
-  const journeyTier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
+  const journeyTier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id);
   if (!canUse('basic_interview_prep', journeyTier, addons)) {
     return {
       allowed: false,

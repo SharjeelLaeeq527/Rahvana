@@ -48,7 +48,7 @@ export async function resolveUsageTier(
     return {
       ok: true,
       scope,
-      tier: await applyDevTierOverride(normalizePlanTier(journey.subscription_tier)),
+      tier: await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id),
       walletPack: false,
     };
   }
@@ -57,5 +57,5 @@ export async function resolveUsageTier(
     return { ok: true, scope, tier: "free", walletPack: STANDALONE_WALLET_PACK_FEATURES.has(feature) };
   }
 
-  return { ok: true, scope, tier: await applyDevTierOverride(accountTier), walletPack: false };
+  return { ok: true, scope, tier: accountTier, walletPack: false };
 }

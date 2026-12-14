@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import { usePlan } from "@/app/context/PlanContext";
-import { PlanTier, TIER_ORDER, TIER_NAMES } from "@/lib/entitlements/config";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { normalizePlanTier, PlanTier, TIER_ORDER, TIER_NAMES } from "@/lib/entitlements/config";
 import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
+import {
+  setJourneyDevTier,
+  useClearJourneyDevTierOnExit,
+  useJourneyDevTier,
+} from "@/lib/dev/journeyDevTier";
 
 const TIER_COLORS: Record<PlanTier, { bg: string; text: string; ring: string; dot: string }> = {
   free: {
@@ -27,40 +32,55 @@ const TIER_COLORS: Record<PlanTier, { bg: string; text: string; ring: string; do
   },
 };
 
-export function PlanTierDevToggle() {
-  const { tier, realTier, devOverride, setDevOverride } = usePlan();
+type PlanTierDevToggleProps = {
+  /** The journey row id (useWizard `state.backendId`). The override applies to this journey only. */
+  journeyId?: string | null;
+  /** This journey's real DB tier (`state.realSubscriptionTier ?? state.subscriptionTier`). */
+  realTier?: string | null;
+};
+
+/**
+ * DEV ONLY (local + staging, DEV_TIER_TOGGLE_ENABLED). Rendered by the journey dashboards
+ * (RoadmapLayoutEngine / RoadmapLayoutSpouse) and nowhere else. Shows the journey's real
+ * DB tier; picking another tier applies it to THIS journey only, on the client and on
+ * the server (lib/dev/devTierOverride.ts). Reset (x) or leaving the dashboard restores
+ * the real tier. Never writes the DB or Stripe.
+ */
+export function PlanTierDevToggle({ journeyId, realTier: rawRealTier }: PlanTierDevToggleProps) {
+  const override = useJourneyDevTier(journeyId);
   const [expanded, setExpanded] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useClearJourneyDevTierOnExit(journeyId);
+  useEffect(() => setMounted(true), []);
 
-  if (!DEV_TIER_TOGGLE_ENABLED) return null;
+  if (!DEV_TIER_TOGGLE_ENABLED || !journeyId || !mounted) return null;
 
+  const realTier = normalizePlanTier(rawRealTier);
+  const tier = override ?? realTier;
   const colors = TIER_COLORS[tier];
-  const isOverriding = devOverride !== null;
+  const isOverriding = override !== null;
 
-  // Always set an explicit override: "real" is the account's category tier, which can
-  // differ from the journey on screen, so picking it must still force that tier there.
-  // The x on the pill clears the override.
   function selectTier(t: PlanTier) {
-    setDevOverride(t);
+    setJourneyDevTier(journeyId, t === realTier ? null : t);
     setExpanded(false);
   }
 
   function clearOverride(e: React.MouseEvent) {
     e.stopPropagation();
-    setDevOverride(null);
+    setJourneyDevTier(journeyId, null);
     setExpanded(false);
   }
 
-  return (
+  return createPortal(
     <div className="fixed bottom-5 left-5 z-[200] flex flex-col items-start gap-1.5 select-none">
-      {/* Tier picker */}
       {expanded && (
         <div className="flex flex-col gap-1 bg-[#181c25] border border-white/10 rounded-2xl p-2 shadow-2xl animate-in slide-in-from-bottom-2 fade-in duration-150">
           <div className="text-[9.5px] font-black uppercase tracking-widest text-white/30 px-2 pb-1">
-            Dev, preview as tier (journeys too)
+            Dev, this journey as tier
           </div>
           {TIER_ORDER.map((t) => {
             const c = TIER_COLORS[t];
-            const active = (devOverride ?? tier) === t;
+            const active = tier === t;
             return (
               <button
                 key={t}
@@ -83,12 +103,12 @@ export function PlanTierDevToggle() {
         </div>
       )}
 
-      {/* Pill trigger */}
       <button
         onClick={() => setExpanded((x) => !x)}
         className={`flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full font-bold text-[11.5px] shadow-lg transition-all ring-1
           ${colors.bg} ${colors.text} ${colors.ring}
           hover:brightness-110 active:scale-95`}
+        title={isOverriding ? `Real tier: ${TIER_NAMES[realTier]}` : "This journey's real tier"}
       >
         <span
           className={`w-2 h-2 rounded-full shrink-0 ${colors.dot} ${isOverriding ? "animate-pulse" : ""}`}
@@ -108,6 +128,7 @@ export function PlanTierDevToggle() {
           </>
         )}
       </button>
-    </div>
+    </div>,
+    document.body
   );
 }

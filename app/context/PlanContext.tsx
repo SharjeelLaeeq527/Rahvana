@@ -10,24 +10,7 @@ import {
   isAccessible,
   normalizePlanTier,
   FeatureEntitlement,
-  TIER_ORDER,
 } from "@/lib/entitlements/config";
-import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
-
-const DEV_TIER_OVERRIDE_KEY = "rahvana_dev_tier_override";
-// Read by the server (lib/dev/devTierOverride.ts, DEV_TIER_COOKIE); only honoured there
-// when the server-side bypass is enabled too. Not httpOnly on purpose: the toggle owns it.
-const DEV_TIER_COOKIE = "rahvana_dev_tier";
-
-function writeDevTierCookie(t: PlanTier | null) {
-  try {
-    document.cookie = t
-      ? `${DEV_TIER_COOKIE}=${t}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`
-      : `${DEV_TIER_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
-  } catch {
-    /* ignore */
-  }
-}
 import {
   canUse,
   isHidden,
@@ -41,18 +24,15 @@ import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
 import { parseJourneyKey } from "@/lib/candidate/candidateKeys";
 
 export interface PlanContextValue {
-  /** The real tier from DB for the active journey/category (unaffected by dev override). */
+  /** The real tier from DB for the active journey/category. */
   realTier: PlanTier;
-  /** Effective tier for the active journey — devOverride when set, otherwise realTier. */
+  /** Effective tier for the active journey/category (realTier, or free for a preview candidate). */
   tier: PlanTier;
   /** Highest active subscription tier across the user's journeys / account summary. */
   maxActiveJourneyTier: PlanTier;
   /** Per-category tiers map, e.g. { "IR-5": "premium", "IR-1": "free" }. */
   journeyTiers: Record<string, PlanTier>;
   isLoading: boolean;
-  /** Dev-only: override the active tier for UI testing. null = use real tier. */
-  devOverride: PlanTier | null;
-  setDevOverride: (t: PlanTier | null) => void;
   /** Add-on IDs purchased by this user (e.g. ["sponsor", "interview-prep"]). */
   purchasedAddons: string[];
   /** Re-fetch the user's plan from DB (call after successful payment). */
@@ -110,38 +90,6 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   const [journeyTiers, setJourneyTiers] = useState<Record<string, PlanTier>>({});
   const [purchasedAddons, setPurchasedAddons] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [devOverride, setDevOverrideState] = useState<PlanTier | null>(null);
-
-  // Dev tier override survives a reload (local + staging only; see DEV_TIER_TOGGLE_ENABLED).
-  useEffect(() => {
-    if (!DEV_TIER_TOGGLE_ENABLED) {
-      writeDevTierCookie(null); // never leave a dev cookie behind where the toggle is off
-      return;
-    }
-    try {
-      const saved = localStorage.getItem(DEV_TIER_OVERRIDE_KEY);
-      if (saved && (TIER_ORDER as string[]).includes(saved)) {
-        setDevOverrideState(saved as PlanTier);
-        writeDevTierCookie(saved as PlanTier);
-      } else {
-        writeDevTierCookie(null);
-      }
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const setDevOverride = useCallback((t: PlanTier | null) => {
-    if (!DEV_TIER_TOGGLE_ENABLED) return;
-    setDevOverrideState(t);
-    writeDevTierCookie(t);
-    try {
-      if (t) localStorage.setItem(DEV_TIER_OVERRIDE_KEY, t);
-      else localStorage.removeItem(DEV_TIER_OVERRIDE_KEY);
-    } catch {
-      /* ignore */
-    }
-  }, []);
   const [refreshCounter, setRefreshCounter] = useState(0);
 
   // Active category determination
@@ -183,7 +131,8 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   );
 
   const effectiveJourneyTier = isCandidatePreview ? "free" : realTier;
-  const tier: PlanTier = (DEV_TIER_TOGGLE_ENABLED ? devOverride : null) ?? effectiveJourneyTier;
+  // The dev tier toggle is per journey (lib/dev/journeyDevTier.ts), never account-wide.
+  const tier: PlanTier = effectiveJourneyTier;
   const maxActiveJourneyTier = accountTier;
 
   const refresh = useCallback(() => setRefreshCounter((n) => n + 1), []);
@@ -303,8 +252,6 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     maxActiveJourneyTier,
     journeyTiers,
     isLoading,
-    devOverride,
-    setDevOverride,
     purchasedAddons,
     refresh,
     entitlement: useCallback(

@@ -66,7 +66,7 @@ export async function PATCH(
 
     // 2. Same plan rule as POST /api/steps/[id]?action=complete
     // Dev tier bypass (local + staging only, see lib/dev/devTierOverride.ts); null on production.
-    const devTier = await getDevTierOverride();
+    const devTier = await getDevTierOverride(journey.id);
     const isFreeJourney = devTier
       ? devTier === "free"
       : !journey.subscription_tier || journey.subscription_tier === "free";

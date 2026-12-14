@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { normalizePlanTier, usePlan } from "./PlanContext";
 import { isAccessible, PlanTier } from "@/lib/entitlements/config";
-import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
+import { useJourneyDevTier } from "@/lib/dev/journeyDevTier";
 import {
   canUse,
   getEffectiveEntitlement,
@@ -17,6 +17,8 @@ import {
 export type JourneyPlanState = {
   subscription_tier?: string | null;
   subscriptionTier?: string | null;
+  /** Journey row id: selects this journey's dev tier override (local + staging only). */
+  backendId?: string | null;
 } | null | undefined;
 
 /**
@@ -25,8 +27,8 @@ export type JourneyPlanState = {
  */
 export function useJourneyPlan(state: JourneyPlanState) {
   const accountPlan = usePlan();
-  // Dev "preview as tier" toggle (local + staging only) wins over the journey's own tier.
-  const devOverride = DEV_TIER_TOGGLE_ENABLED ? accountPlan.devOverride : null;
+  // Dev tier toggle (local + staging only): an override set for THIS journey row wins.
+  const devOverride = useJourneyDevTier(state?.backendId);
   const tier = useMemo<PlanTier>(
     () => devOverride ?? normalizePlanTier(state?.subscription_tier ?? state?.subscriptionTier),
     [devOverride, state?.subscription_tier, state?.subscriptionTier]

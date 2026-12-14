@@ -49,11 +49,10 @@ export const F4_SALES_ENABLED =
  * lib/theme/darkReadyRoutes.ts ever render dark.
  */
 /**
- * Dev "preview as tier" toggle (PlanTierDevToggle). Only on local + staging, where
- * NEXT_PUBLIC_ENVIRONMENT is exactly "development"; never on production. When a tier
- * is picked it replaces the account tier AND every journey's tier on the client
- * (PlanContext, useJourneyPlan, useWizard state.subscriptionTier), and on the server
- * through the same env check (lib/dev/devTierOverride.ts).
+ * Dev tier toggle (PlanTierDevToggle), per journey: only on local + staging, where
+ * NEXT_PUBLIC_ENVIRONMENT is exactly "development"; never on production. Rendered only
+ * inside a journey dashboard; a picked tier applies to that journey row only, on the
+ * client (useWizard, useJourneyPlan) and the server (lib/dev/devTierOverride.ts).
  */
 export const DEV_TIER_TOGGLE_ENABLED = process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
 
