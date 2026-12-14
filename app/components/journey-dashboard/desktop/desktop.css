@@ -845,15 +845,15 @@
   --mute: #94a3b8;        /* was #6b7e90 */
 
   /* Surfaces & borders */
-  --surface: #111f20;
-  --surface-2: #1a2e30;
+  --surface: #111a2e;
+  --surface-2: #1e293b;
   --border-subtle: rgba(255, 255, 255, 0.12);
 
   /* Brand teal — keep hue, lighten for dark-bg legibility */
   --t1: #2dd4bf;          /* was #0d7377 */
   --t2: #14b8a6;          /* was #0d9488 */
   --t3: #0d9488;          /* was #0a5a5d */
-  --tint: #0f2a2a;        /* was #f4fafa */
+  --tint: #102438;        /* was #f4fafa */
 
   /* Semantic chips */
   --rose:  #3b1a1f;       /* was #fde8ec */
@@ -863,9 +863,9 @@
   --sand:  #d4a74a;       /* same warm gold */
 
   /* Locked chapter fill */
-  --locked-a: #243537;
-  --locked-m: #1e2d2f;
-  --locked-b: #182527;
+  --locked-a: #25334a;
+  --locked-m: #1c283b;
+  --locked-b: #151f30;
 
   /* Chapter colours */
   --rvd-ch0-col: #14b8a6;
@@ -900,7 +900,7 @@
 
 /* ── Structural backgrounds ─────────────────────────────────────────────── */
 .dark .rvd .frame {
-  background: #0f1a1b;
+  background: #0b1220;
   border-color: rgba(255, 255, 255, 0.07);
   box-shadow:
     0 1px 0 rgba(255,255,255,0.04) inset,
@@ -909,11 +909,11 @@
 }
 
 .dark .rvd .card {
-  background: #111f20;
+  background: #111a2e;
 }
 
 .dark .rvd .chip {
-  background: #1a2e30;
+  background: #1e293b;
   border-color: rgba(255,255,255,0.10);
 }
 
@@ -922,21 +922,21 @@
   color: var(--ink);
 }
 .dark .rvd .btn:hover:not(:disabled) {
-  background: #1a2e30;
+  background: #1e293b;
   border-color: rgba(255,255,255,0.20);
 }
 
 /* Journey-line step label text shadow — adapt to dark bg */
 .dark .rvd .jl .sl2 {
   text-shadow:
-    0 0 3px #0f1a1b,
-    0 0 3px #0f1a1b,
-    0 0 2px #0f1a1b;
+    0 0 3px #0b1220,
+    0 0 3px #0b1220,
+    0 0 2px #0b1220;
 }
 
 /* Step tracker nx badge */
 .dark .rvd .nx b {
-  background: #1a2e30;
+  background: #1e293b;
 }
 
 /* ── Liquid chapter cards, tooltips, popovers, ticket, calendar, fans ───── */
@@ -947,7 +947,7 @@
   background: linear-gradient(180deg, #1b1730, #231d3b);
 }
 .dark .rvd .lq .pill {
-  background: rgba(17, 31, 32, 0.85);
+  background: rgba(17, 26, 46, 0.85);
   color: var(--ink);
   border-color: var(--border-subtle);
 }
@@ -962,7 +962,7 @@
   border-color: var(--border-subtle);
 }
 .dark .rvd .jx {
-  background: rgba(26, 46, 48, 0.9);
+  background: rgba(30, 41, 59, 0.9);
   color: var(--ink);
 }
 .dark .rvd .tkbk:hover,
@@ -995,7 +995,7 @@
   color: var(--ink);
 }
 .dark .rvd .fan::before {
-  background: linear-gradient(180deg, rgba(17, 31, 32, 0.95), rgba(17, 31, 32, 0));
+  background: linear-gradient(180deg, rgba(17, 26, 46, 0.95), rgba(17, 26, 46, 0));
 }
 .dark .rvd .fan-i {
   background: var(--surface-2);
@@ -1003,10 +1003,10 @@
   color: var(--ink);
 }
 .dark .rvd .fan-i:hover {
-  background: #233d40;
+  background: #273549;
 }
 .dark .rvd .sg .sgk {
-  background: rgba(15, 26, 27, 0.82);
+  background: rgba(11, 18, 32, 0.84);
 }
 .dark .rvd .seg button.on {
   background: var(--surface-2);
@@ -1027,10 +1027,10 @@
   border-color: var(--border-subtle);
 }
 .dark .rvd-portal .px:hover {
-  background: #233d40 !important;
+  background: #273549 !important;
 }
 .dark .rvd-portal .cph {
-  background: linear-gradient(160deg, #102e2e, #172035);
+  background: linear-gradient(160deg, #13223b, #172035);
 }
 .dark .rvd-portal .chb {
   background: var(--surface);
@@ -1048,7 +1048,7 @@
   color: #d4a74a;
 }
 .dark .rvd-portal .na-f {
-  background: #0f2a2a;
+  background: #102438;
   border-color: rgba(45, 212, 191, 0.2);
 }
 .dark .rvd-portal .qn-toast {
