@@ -67,6 +67,10 @@ describe("isDarkReadyRoute", () => {
       "/visa-category/cr-2",
       "/visa-category/f-4",
       "/about",
+      "/privacy-policy",
+      "/terms",
+      "/cookie-policy",
+      "/acceptable-use",
       "/interview-prep",
       "/221g-action-planner",
       "/pdf-processing",
@@ -133,5 +137,6 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/visa-category/f4-journey")).toBe(false);
     expect(isDarkReadyRoute("/resources/pcc-sindh")).toBe(false);
     expect(isDarkReadyRoute("/about")).toBe(true);
+    expect(isDarkReadyRoute("/terms")).toBe(true);
   });
 });

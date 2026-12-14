@@ -44,6 +44,11 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/visa-category/cr-2",
   "/visa-category/f-4",
   "/about",
+  // Legal pages (Phase 7: terms-related pages)
+  "/privacy-policy",
+  "/terms",
+  "/cookie-policy",
+  "/acceptable-use",
   // Phase 6: tools on ToolLayout + the form wizard (whole route incl. sub-pages)
   "/interview-prep",
   "/221g-action-planner",

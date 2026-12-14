@@ -1147,7 +1147,7 @@ export function MultipleDocumentUploadModal({
                         status: uploadedTypes.includes(opt) ? "uploaded" : "none",
                       }))}
                       placeholder="Select type..."
-                      className="w-full [&_button]:rounded-xl [&_button]:border-2 [&_button]:border-[var(--hcl-e8f1fb)] [&_button]:bg-slate-50/50 [&_button]:focus:border-primary [&_button]:focus:ring-4 [&_button]:focus:ring-primary/10"
+                      className="w-full [&_button]:rounded-xl [&_button]:border-2 [&_button]:border-[var(--hcl-e8f1fb)] [&_button]:bg-surface/50 [&_button]:focus:border-primary [&_button]:focus:ring-4 [&_button]:focus:ring-primary/10"
                       disabled={uploading}
                     />
                   </div>

@@ -96,43 +96,43 @@ export const JourneyGuideOverlay: React.FC<JourneyGuideOverlayProps> = ({
   const notice = s.alert || s.warn;
 
   return (
-    <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-white font-sans duration-[0.28s] ease-in-out">
+    <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-background font-sans duration-[0.28s] ease-in-out">
       {/* Topbar: close + progress */}
-      <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
+      <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-border bg-card px-4 sm:gap-4 sm:px-6">
         <button
           onClick={onClose}
           aria-label="Close"
-          className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
+          className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-foreground/80 transition-all outline-none focus:ring-2"
         >
           <X size={16} strokeWidth={2} />
         </button>
-        <div className="h-[5px] min-w-4 flex-1 overflow-hidden rounded-[10px] bg-[#d0e4f7]">
+        <div className="h-[5px] min-w-4 flex-1 overflow-hidden rounded-[10px] bg-muted">
           <div
-            className="h-full bg-linear-to-r transition-all duration-500"
-            style={{ width: `${pct}%`, backgroundColor: "#0f766e" }}
+            className="h-full bg-primary transition-all duration-500"
+            style={{ width: `${pct}%` }}
           />
         </div>
-        <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+        <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-muted-foreground">
           {index + 1} / {total}
         </div>
       </div>
 
       {/* Body */}
       <div className="mx-auto w-full max-w-lg px-5 py-12">
-        <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
+        <div className="mb-2 text-[11px] font-bold tracking-widest text-primary uppercase">
           {eyebrowPrefix || `Step ${index + 1} of ${total}`}
         </div>
-        <h2 className="mb-2 text-2xl font-bold text-slate-900">{s.heading}</h2>
-        {body && <p className="mb-6 text-sm leading-relaxed text-slate-600">{body}</p>}
+        <h2 className="mb-2 text-2xl font-bold text-foreground">{s.heading}</h2>
+        {body && <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{body}</p>}
 
         {/* {s.info && (
-          <div className="mb-6 whitespace-pre-line rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-relaxed text-slate-700">
+          <div className="mb-6 whitespace-pre-line rounded-2xl border border-border bg-muted/40 p-5 text-sm leading-relaxed text-foreground/80">
             {s.info}
           </div>
         )} */}
 
         {notice && (
-          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900">
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-200">
             {notice}
           </div>
         )}
@@ -142,7 +142,7 @@ export const JourneyGuideOverlay: React.FC<JourneyGuideOverlayProps> = ({
             type="button"
             onClick={() => handleOpenGuide(s.guideUrl!)}
             onMouseEnter={() => preloadGuidePage(getOverlayPageRoute(s.guideUrl!) || s.guideUrl!)}
-            className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-teal-700 hover:underline"
+            className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-primary hover:underline"
           >
             Open the full guide <ArrowRight size={14} />
           </button>
@@ -152,7 +152,7 @@ export const JourneyGuideOverlay: React.FC<JourneyGuideOverlayProps> = ({
           {index > 0 && (
             <button
               onClick={() => setIndex((v) => Math.max(0, v - 1))}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-4 font-bold text-slate-600 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card p-4 font-bold text-foreground/80 transition-colors hover:bg-muted"
             >
               <ArrowLeft size={16} /> Back
             </button>
@@ -162,7 +162,7 @@ export const JourneyGuideOverlay: React.FC<JourneyGuideOverlayProps> = ({
               if (isLast) onClose();
               else setIndex((v) => Math.min(total - 1, v + 1));
             }}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 p-4 font-bold text-white transition-colors hover:bg-teal-800"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary p-4 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {isLast ? "Done" : s.nav?.next || "Next"}
             {!isLast && <ArrowRight size={16} />}
