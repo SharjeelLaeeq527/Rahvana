@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { getDevTierOverride } from "@/lib/dev/devTierOverride";
 import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
@@ -64,7 +65,12 @@ export async function PATCH(
     };
 
     // 2. Same plan rule as POST /api/steps/[id]?action=complete
-    if (!journey.subscription_tier || journey.subscription_tier === "free") {
+    // Dev tier bypass (local + staging only, see lib/dev/devTierOverride.ts); null on production.
+    const devTier = await getDevTierOverride();
+    const isFreeJourney = devTier
+      ? devTier === "free"
+      : !journey.subscription_tier || journey.subscription_tier === "free";
+    if (isFreeJourney) {
       return fail(403, "UPGRADE_REQUIRED", "Upgrade required to complete steps");
     }
 

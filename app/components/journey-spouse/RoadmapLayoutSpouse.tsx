@@ -688,6 +688,9 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
           width: 100%;
           max-width: 100%;
           box-sizing: border-box;
+          /* A tool wider than a phone screen must never make the whole page scroll sideways. */
+          min-width: 0;
+          overflow-x: clip;
         }
 
         .roadmap-main > * {

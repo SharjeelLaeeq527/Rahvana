@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { usePlan } from "@/app/context/PlanContext";
 import { PlanTier, TIER_ORDER, TIER_NAMES } from "@/lib/entitlements/config";
+import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
 
 const TIER_COLORS: Record<PlanTier, { bg: string; text: string; ring: string; dot: string }> = {
   free: {
@@ -30,15 +31,16 @@ export function PlanTierDevToggle() {
   const { tier, realTier, devOverride, setDevOverride } = usePlan();
   const [expanded, setExpanded] = useState(false);
 
-  const showToggle = process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
-
-  if (!showToggle) return null;
+  if (!DEV_TIER_TOGGLE_ENABLED) return null;
 
   const colors = TIER_COLORS[tier];
   const isOverriding = devOverride !== null;
 
+  // Always set an explicit override: "real" is the account's category tier, which can
+  // differ from the journey on screen, so picking it must still force that tier there.
+  // The x on the pill clears the override.
   function selectTier(t: PlanTier) {
-    setDevOverride(t === realTier ? null : t);
+    setDevOverride(t);
     setExpanded(false);
   }
 
@@ -54,11 +56,11 @@ export function PlanTierDevToggle() {
       {expanded && (
         <div className="flex flex-col gap-1 bg-[#181c25] border border-white/10 rounded-2xl p-2 shadow-2xl animate-in slide-in-from-bottom-2 fade-in duration-150">
           <div className="text-[9.5px] font-black uppercase tracking-widest text-white/30 px-2 pb-1">
-            Dev, preview as tier
+            Dev, preview as tier (journeys too)
           </div>
           {TIER_ORDER.map((t) => {
             const c = TIER_COLORS[t];
-            const active = tier === t;
+            const active = (devOverride ?? tier) === t;
             return (
               <button
                 key={t}

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { normalizePlanTier } from "@/lib/entitlements/config";
 import { canUse } from "@/lib/entitlements/helpers";
 import { resolveOwnedJourney } from "@/lib/journey/resolveOwnedJourney";
+import { applyDevTierOverride } from "@/lib/dev/devTierOverride";
 
 /** Live USCIS status inside a journey is the same plan feature as the roadmap step's tracking. */
 export const USCIS_JOURNEY_FEATURE = "tracker_reminders";
@@ -28,5 +29,6 @@ export async function canCheckUscisForJourney(
     .maybeSingle();
   const raw = profile?.profile_details?.purchased_addons;
   const addons = Array.isArray(raw) ? raw.filter((a: unknown): a is string => typeof a === "string") : [];
-  return canUse(USCIS_JOURNEY_FEATURE, normalizePlanTier(journey.subscription_tier), addons);
+  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
+  return canUse(USCIS_JOURNEY_FEATURE, tier, addons);
 }

@@ -4,6 +4,7 @@ import { normalizePlanTier, type PlanTier } from "@/lib/entitlements/config";
 import { resolveOwnedJourney, type JourneyRef } from "@/lib/journey/resolveOwnedJourney";
 import { getServiceRoleClient } from "@/lib/api/authGuards";
 import { consumeFeatureCredit } from "@/lib/usage/consumeFeatureCredit";
+import { applyDevTierOverride } from "@/lib/dev/devTierOverride";
 
 export type JourneyServiceAccess =
   | { allowed: true; journeyId: string; journeyType: string; tier: PlanTier; addons: string[] }
@@ -39,7 +40,7 @@ export async function verifyJourneyServiceAccess(
     ? raw.filter((a: unknown): a is string => typeof a === "string")
     : [];
 
-  const tier = normalizePlanTier(journey.subscription_tier);
+  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier));
   if (!canUse(feature, tier, addons)) {
     return {
       allowed: false,
