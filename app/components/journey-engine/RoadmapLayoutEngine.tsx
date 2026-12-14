@@ -274,7 +274,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
     <div className="animate-in fade-in flex min-h-screen w-full flex-col bg-[#f4f7fb] pt-16 font-sans text-[#1c2b3a] duration-500">
       {/* DEV ONLY (local + staging): per-journey tier toggle, real DB tier by default */}
       <PlanTierDevToggle
-        journeyId={state.backendId}
+        journeyKey={state.journeyKey}
         realTier={state.realSubscriptionTier ?? state.subscriptionTier}
       />
       {/* Top Navigation */}

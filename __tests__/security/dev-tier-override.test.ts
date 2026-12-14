@@ -1,8 +1,8 @@
 /**
  * Per-journey dev tier bypass (lib/dev/devTierOverride.ts + lib/dev/devTierCookie.ts):
  * the server only honours the `rahvana_dev_tier` cookie when
- * NEXT_PUBLIC_ENVIRONMENT=development (local + staging), and only for the journey row
- * the entry names. Everywhere else the real tier passes through unchanged.
+ * NEXT_PUBLIC_ENVIRONMENT=development (local + staging), and only for the journey
+ * (canonical journey key) the entry names. Everywhere else the real tier passes through unchanged.
  */
 let cookieValue: string | undefined;
 jest.mock("next/headers", () => ({
@@ -24,8 +24,8 @@ import {
   serializeDevTierCookie,
 } from "@/lib/dev/devTierCookie";
 
-const J1 = "3f1c2b4a-1111-4a2b-9c3d-000000000001";
-const J2 = "77de9a10-2222-4b3c-8d4e-000000000002";
+const J1 = "ir1";
+const J2 = "ir5_candidate2";
 const ORIGINAL_ENV = process.env.NEXT_PUBLIC_ENVIRONMENT;
 
 function setEnv(env: string | undefined) {
@@ -71,13 +71,17 @@ describe("cookie format", () => {
   });
 
   it("drops malformed entries", () => {
-    const map = parseDevTierCookie(`${J1}_superadmin.not a id_premium._executive.premium.${J2}_basic`);
+    const map = parseDevTierCookie(`${J1}_superadmin.not a key_premium._executive.premium.${J2}_basic`);
     expect(map).toEqual({ [J2]: "basic" });
   });
 
-  it("matches journey ids case-insensitively", () => {
-    expect(devTierForJourney({ [J1]: "basic" }, J1.toUpperCase())).toBe("basic");
-    expect(devTierForJourney({ [J1]: "basic" }, null)).toBeNull();
+  it("matches any stored form of the same journey, never another candidate", () => {
+    const map = { [J1]: "basic" as const, [J2]: "premium" as const };
+    expect(devTierForJourney(map, "IR1")).toBe("basic");
+    expect(devTierForJourney(map, "ir-1")).toBe("basic");
+    expect(devTierForJourney(map, "ir5_candidate-2")).toBe("premium");
+    expect(devTierForJourney(map, "ir5")).toBeNull();
+    expect(devTierForJourney(map, null)).toBeNull();
   });
 });
 
@@ -90,9 +94,11 @@ describe("applyDevTierOverride", () => {
   });
 
   it("applies only to the journey the entry names", async () => {
+    // journey_type as stored on a DB row: "IR1" and "ir1" are the same journey
     setEnv("development");
     cookieValue = `${J1}_executive`;
     expect(await applyDevTierOverride("free", J1)).toBe("executive");
+    expect(await applyDevTierOverride("free", "IR1")).toBe("executive");
     expect(await applyDevTierOverride("basic", J2)).toBe("basic");
     expect(await applyDevTierOverride("basic", null)).toBe("basic");
   });

@@ -6,10 +6,10 @@ import { DEV_TIER_COOKIE, devTierForJourney, parseDevTierCookie } from "@/lib/de
  * Server half of the per-journey dev "preview as tier" toggle (PlanTierDevToggle,
  * shown only inside a journey dashboard).
  *
- * The toggle stores `<journeyId>_<tier>` entries in the `rahvana_dev_tier` cookie
- * (lib/dev/devTierCookie.ts). Server checks pass a journey's REAL tier and its row id
- * through `applyDevTierOverride`, which swaps in the cookie tier ONLY for that same
- * journey row and only when the bypass is enabled. Account-level and standalone
+ * The toggle stores `<journeyKey>_<tier>` entries in the `rahvana_dev_tier` cookie
+ * (lib/dev/devTierCookie.ts). Server checks pass a journey's REAL tier and its
+ * `journey_type` through `applyDevTierOverride`, which swaps in the cookie tier ONLY for
+ * that same journey (canonical key) and only when the bypass is enabled. Account-level and standalone
  * checks never call this. Nothing is written: `journeys.subscription_tier`,
  * `user_profiles.subscription_tier` and Stripe stay as they are.
  *
@@ -25,12 +25,12 @@ export function isDevTierBypassEnabled(): boolean {
   return process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
 }
 
-/** The dev override tier for this journey row in this request, or null. */
-export async function getDevTierOverride(journeyId: string | null | undefined): Promise<PlanTier | null> {
-  if (!isDevTierBypassEnabled() || !journeyId) return null;
+/** The dev override tier for this journey (its journey_type) in this request, or null. */
+export async function getDevTierOverride(journeyType: string | null | undefined): Promise<PlanTier | null> {
+  if (!isDevTierBypassEnabled() || !journeyType) return null;
   try {
     const store = await cookies();
-    return devTierForJourney(parseDevTierCookie(store.get(DEV_TIER_COOKIE)?.value), journeyId);
+    return devTierForJourney(parseDevTierCookie(store.get(DEV_TIER_COOKIE)?.value), journeyType);
   } catch {
     // Outside a request scope (scripts, tests): no override.
     return null;
@@ -39,16 +39,16 @@ export async function getDevTierOverride(journeyId: string | null | undefined): 
 
 /**
  * The tier a server check should use for this journey: the dev override when the
- * bypass is on and the cookie holds a tier for THIS journey row, else `realTier`.
+ * bypass is on and the cookie holds a tier for THIS journey, else `realTier`.
  */
 export async function applyDevTierOverride(
   realTier: PlanTier,
-  journeyId: string | null | undefined
+  journeyType: string | null | undefined
 ): Promise<PlanTier> {
-  const override = await getDevTierOverride(journeyId);
+  const override = await getDevTierOverride(journeyType);
   if (!override || override === realTier) return realTier;
   console.warn(
-    `[dev-tier-bypass] journey ${journeyId}: checking as "${override}" instead of real tier "${realTier}"`
+    `[dev-tier-bypass] journey ${journeyType}: checking as "${override}" instead of real tier "${realTier}"`
   );
   return override;
 }

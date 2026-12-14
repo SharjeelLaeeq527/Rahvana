@@ -6,7 +6,7 @@ import { DEV_TIER_TOGGLE_ENABLED } from "@/lib/feature-flags";
 import {
   DEV_TIER_COOKIE,
   devTierForJourney,
-  isDevTierJourneyId,
+  devTierJourneyKey,
   parseDevTierCookie,
   serializeDevTierCookie,
   type DevTierMap,
@@ -50,21 +50,21 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** Set (tier) or clear (null) the override for one journey row. */
-export function setJourneyDevTier(journeyId: string | null | undefined, tier: PlanTier | null) {
-  if (!DEV_TIER_TOGGLE_ENABLED || !isDevTierJourneyId(journeyId)) return;
+/** Set (tier) or clear (null) the override for one journey (its journey key / journey_type). */
+export function setJourneyDevTier(journeyKey: string | null | undefined, tier: PlanTier | null) {
+  const key = devTierJourneyKey(journeyKey);
+  if (!DEV_TIER_TOGGLE_ENABLED || !key) return;
   const map = readMap();
-  const key = journeyId.toLowerCase();
   if (tier) map[key] = tier;
   else delete map[key];
   writeMap(map);
 }
 
-/** The override tier for this journey row, or null (always null where the toggle is off). */
-export function useJourneyDevTier(journeyId: string | null | undefined): PlanTier | null {
+/** The override tier for this journey (key / journey_type), or null (always null where the toggle is off). */
+export function useJourneyDevTier(journeyKey: string | null | undefined): PlanTier | null {
   const tier = useSyncExternalStore(
     subscribe,
-    () => devTierForJourney(readMap(), journeyId),
+    () => devTierForJourney(readMap(), journeyKey),
     () => null
   );
   return DEV_TIER_TOGGLE_ENABLED ? tier : null;
@@ -75,10 +75,10 @@ export function useJourneyDevTier(journeyId: string | null | undefined): PlanTie
 const mountedJourneys = new Map<string, number>();
 
 /** Clears this journey's override when its dashboard unmounts (navigating away, switching candidate). */
-export function useClearJourneyDevTierOnExit(journeyId: string | null | undefined) {
+export function useClearJourneyDevTierOnExit(journeyKey: string | null | undefined) {
   useEffect(() => {
-    if (!DEV_TIER_TOGGLE_ENABLED || !isDevTierJourneyId(journeyId)) return;
-    const key = journeyId.toLowerCase();
+    const key = devTierJourneyKey(journeyKey);
+    if (!DEV_TIER_TOGGLE_ENABLED || !key) return;
     mountedJourneys.set(key, (mountedJourneys.get(key) ?? 0) + 1);
     return () => {
       mountedJourneys.set(key, (mountedJourneys.get(key) ?? 1) - 1);
@@ -89,5 +89,5 @@ export function useClearJourneyDevTierOnExit(journeyId: string | null | undefine
         }
       }, 0);
     };
-  }, [journeyId]);
+  }, [journeyKey]);
 }

@@ -54,6 +54,8 @@ export interface WizardState {
   unresolvedTasks: string[];
   backendId?: string;
   subscriptionTier: string;
+  /** The journey's key (journey_type from initialize, e.g. "ir1", "ir5_candidate2"); also set for a free virtual journey. */
+  journeyKey?: string;
   /** Set only while a dev tier override is active: the journey's real DB tier. */
   realSubscriptionTier?: string;
   stepMap: Record<string, string>;
@@ -119,7 +121,7 @@ export function useWizard(options: UseWizardOptions = {}) {
   // Dev tier toggle (local + staging only): an override set for THIS journey row replaces
   // its tier on the client, so every screen that reads state.subscriptionTier follows it.
   // The server reads the same cookie (lib/dev/devTierOverride.ts).
-  const devTierOverride = useJourneyDevTier(state.backendId);
+  const devTierOverride = useJourneyDevTier(state.journeyKey);
   const devTierOverrideRef = useRef(devTierOverride);
   devTierOverrideRef.current = devTierOverride;
 
@@ -303,6 +305,7 @@ export function useWizard(options: UseWizardOptions = {}) {
         setState((prev) => ({
           ...prev,
           backendId: journey?.id || undefined,
+          journeyKey: journey?.journey_type || undefined,
           subscriptionTier: journey?.subscription_tier || "free", 
           stepMap,
           stepTimestamps,
@@ -838,8 +841,18 @@ export function useWizard(options: UseWizardOptions = {}) {
         (data?.case_data || []).forEach((cd: any) => {
           nextMeta[cd.data_key] = cd.data_value;
         });
+        // The row may be new (a free journey previewed as a paid tier with the dev
+        // toggle gets real rows), so take its id and step ids too.
+        const nextStepMap: Record<string, string> = {};
+        (data?.steps || []).forEach((s: any) => {
+          if (s.step_key && s.id) nextStepMap[s.step_key] = s.id;
+        });
         setState((prev) => ({
           ...prev,
+          backendId: data?.journey?.id || prev.backendId,
+          journeyKey: data?.journey?.journey_type || prev.journeyKey,
+          subscriptionTier: data?.journey?.subscription_tier || prev.subscriptionTier,
+          stepMap: Object.keys(nextStepMap).length ? { ...prev.stepMap, ...nextStepMap } : prev.stepMap,
           completedSteps: completed,
           applicantProgressByStep: perStep,
           metadata: { ...prev.metadata, ...nextMeta },
@@ -997,6 +1010,14 @@ export function useWizard(options: UseWizardOptions = {}) {
   // ^ effectiveCandidateId MUST be here: the actions close over it (cache-bust refetch posts
   //   candidate_id: effectiveCandidateId). Without it, switching the active candidate left the
   //   actions bound to the previous candidate, so refetches/writes hit the wrong journey.
+
+  // Dev tier toggle: a free journey has no DB row until it is previewed as a paid tier;
+  // initialize then creates one (DB tier stays free), so fetch it to get real step ids.
+  useEffect(() => {
+    if (!devTierOverride || devTierOverride === "free") return;
+    if (!isLoaded || state.backendId) return;
+    void actions.refreshProgress();
+  }, [devTierOverride, isLoaded, state.backendId, actions]);
 
   const exposedState = useMemo(
     () =>

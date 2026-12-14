@@ -30,7 +30,7 @@ export async function canGenerateFullSmartForm(
     const journey = await resolveOwnedJourney(supabase, userId, input);
     if (!journey) return false;
     const addons = purchasedAddons.filter((a): a is string => typeof a === "string");
-    const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id);
+    const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.journey_type);
     return canUse(SMART_FORM_FEATURE, tier, addons);
   }
   const resourceId = smartFormResourceId(input.formCode);

@@ -635,23 +635,28 @@ every entitlement against that journey's own `state.subscriptionTier` rather tha
 tier; use it (not raw `usePlan()`) for anything rendered inside a journey. **Dev tier toggle (per journey, local + staging only)**: `PlanTierDevToggle` is rendered only by
 the two journey dashboards (`RoadmapLayoutEngine` / `RoadmapLayoutSpouse`), never in the root layout
 or outside a journey. It shows the journey's real DB tier; picking another tier stores
-`<journeyId>_<tier>` in the session cookie `rahvana_dev_tier` (`lib/dev/devTierCookie.ts`, one entry
-per journey row). The cookie is the only store, read by the client (`lib/dev/journeyDevTier.ts`:
-`useJourneyDevTier(backendId)` in `useWizard` (exposed `state.subscriptionTier`, real tier in
-`state.realSubscriptionTier`) and in `useJourneyPlan` (by `state.backendId`)) and by the server
-(`lib/dev/devTierOverride.ts`: `applyDevTierOverride(realTier, journeyId)` /
-`getDevTierOverride(journeyId)`), so both always agree. Reset (x) or leaving the dashboard
-(`useClearJourneyDevTierOnExit`, StrictMode-safe) removes that journey's entry; a reload keeps it.
-`PlanContext` has no override (account tier, standalone pages and account-scope usage always use
-the DB). Enabled only when `NEXT_PUBLIC_ENVIRONMENT === "development"` (`DEV_TIER_TOGGLE_ENABLED`);
-production must keep it `production`. Server checks wired (each matches the cookie against the
-journey row it already verified): `verifyJourneyServiceAccess` (book-appointment,
+`<journeyKey>_<tier>` in the session cookie `rahvana_dev_tier` (`lib/dev/devTierCookie.ts`, one entry
+per journey, keyed by `canonicalJourneyKey`, e.g. `ir1`, `ir5_candidate2`). It is keyed by journey
+KEY, not row id, because a free journey has no DB row (`initialize` returns a virtual journey with
+`id: null`) but always has a key; `useWizard` keeps it as `state.journeyKey`. The cookie is the only
+store, read by the client (`lib/dev/journeyDevTier.ts`: `useJourneyDevTier(journeyKey)` in
+`useWizard` (exposed `state.subscriptionTier`, real tier in `state.realSubscriptionTier`) and in
+`useJourneyPlan` (by `state.journeyKey`)) and by the server (`lib/dev/devTierOverride.ts`:
+`applyDevTierOverride(realTier, journey_type)` / `getDevTierOverride(journey_type)`), so both always
+agree. A free journey previewed as a paid tier: `initialize` creates its real rows (DB tier stays
+`free`, the insert guard pins it) and `useWizard` refetches to get the step ids; after the override
+is gone, the usual free-branch cleanup deletes the row if it has no completed steps. Reset (x) or
+leaving the dashboard (`useClearJourneyDevTierOnExit`, StrictMode-safe) removes that journey's
+entry; a reload keeps it. `PlanContext` has no override (account tier, standalone pages and
+account-scope usage always use the DB). Enabled only when `NEXT_PUBLIC_ENVIRONMENT === "development"`
+(`DEV_TIER_TOGGLE_ENABLED`); production must keep it `production`. Server checks wired (each matches
+the cookie against the journey it already verified): `verifyJourneyServiceAccess` (book-appointment,
 police-verification/apply, consultation, document-translation/upload; `spendJourneyServiceUse` uses
 the same tier), `canCheckUscisForJourney`, `canGenerateFullSmartForm` (journey scope),
-`resolveUsageTier` (journey scope only), `validateJourneySessionCreation` (interview prep), and the
-free-tier block in `steps/[id]` + `steps/[id]/applicant-progress`. It never writes a tier: Stripe,
-provisioning, reconcile, `journeys/initialize` and candidate delete keep reading the DB. Test:
-`__tests__/security/dev-tier-override.test.ts`. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
+`resolveUsageTier` (journey scope only), `validateJourneySessionCreation` (interview prep), the
+free-tier block in `steps/[id]` + `steps/[id]/applicant-progress`, and `journeys/initialize` (row
+creation only). It never writes a tier: Stripe, provisioning, reconcile and candidate delete keep
+reading the DB. Test: `__tests__/security/dev-tier-override.test.ts`. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
 premium + IR-1 unpurchased -> locked; buy IR-1 -> unlocks; no journey tiers -> account
 fallback). **Only `journeys.subscription_tier` grants access.** The roster's `candidates[].tier`
 and the legacy stored `profile_details.journeyTiers` / `journey_tiers` map (no writer left) are

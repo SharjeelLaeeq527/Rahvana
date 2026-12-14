@@ -48,7 +48,7 @@ export async function resolveUsageTier(
     return {
       ok: true,
       scope,
-      tier: await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id),
+      tier: await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.journey_type),
       walletPack: false,
     };
   }

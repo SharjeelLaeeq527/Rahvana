@@ -40,7 +40,7 @@ export async function verifyJourneyServiceAccess(
     ? raw.filter((a: unknown): a is string => typeof a === "string")
     : [];
 
-  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.id);
+  const tier = await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.journey_type);
   if (!canUse(feature, tier, addons)) {
     return {
       allowed: false,

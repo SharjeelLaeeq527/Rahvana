@@ -33,8 +33,8 @@ const TIER_COLORS: Record<PlanTier, { bg: string; text: string; ring: string; do
 };
 
 type PlanTierDevToggleProps = {
-  /** The journey row id (useWizard `state.backendId`). The override applies to this journey only. */
-  journeyId?: string | null;
+  /** The journey key (useWizard `state.journeyKey`, e.g. "ir1"). Set for free journeys too. */
+  journeyKey?: string | null;
   /** This journey's real DB tier (`state.realSubscriptionTier ?? state.subscriptionTier`). */
   realTier?: string | null;
 };
@@ -46,14 +46,14 @@ type PlanTierDevToggleProps = {
  * the server (lib/dev/devTierOverride.ts). Reset (x) or leaving the dashboard restores
  * the real tier. Never writes the DB or Stripe.
  */
-export function PlanTierDevToggle({ journeyId, realTier: rawRealTier }: PlanTierDevToggleProps) {
-  const override = useJourneyDevTier(journeyId);
+export function PlanTierDevToggle({ journeyKey, realTier: rawRealTier }: PlanTierDevToggleProps) {
+  const override = useJourneyDevTier(journeyKey);
   const [expanded, setExpanded] = useState(false);
   const [mounted, setMounted] = useState(false);
-  useClearJourneyDevTierOnExit(journeyId);
+  useClearJourneyDevTierOnExit(journeyKey);
   useEffect(() => setMounted(true), []);
 
-  if (!DEV_TIER_TOGGLE_ENABLED || !journeyId || !mounted) return null;
+  if (!DEV_TIER_TOGGLE_ENABLED || !journeyKey || !mounted) return null;
 
   const realTier = normalizePlanTier(rawRealTier);
   const tier = override ?? realTier;
@@ -61,13 +61,13 @@ export function PlanTierDevToggle({ journeyId, realTier: rawRealTier }: PlanTier
   const isOverriding = override !== null;
 
   function selectTier(t: PlanTier) {
-    setJourneyDevTier(journeyId, t === realTier ? null : t);
+    setJourneyDevTier(journeyKey, t === realTier ? null : t);
     setExpanded(false);
   }
 
   function clearOverride(e: React.MouseEvent) {
     e.stopPropagation();
-    setJourneyDevTier(journeyId, null);
+    setJourneyDevTier(journeyKey, null);
     setExpanded(false);
   }
 
