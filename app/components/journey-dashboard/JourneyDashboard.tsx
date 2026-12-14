@@ -78,9 +78,6 @@ export interface JourneyDashboardProps extends Omit<DashboardSkinProps, "nav"> {
   /** Wizard state, for the toolbox modal's per-journey plan check. */
   state: unknown;
   onLaunchTool?: (componentKey: string) => void;
-  /** Pages this journey's plan does not include: their links open the upgrade prompt instead. */
-  pageLocks: { vault: boolean; wallet: boolean };
-  onUpgrade: (feature: string) => void;
   renderApTracker: () => ReactNode;
 }
 
@@ -98,7 +95,7 @@ function useIsDesktop(): boolean | null {
   return v;
 }
 
-export function JourneyDashboard({ state, onLaunchTool, pageLocks, onUpgrade, renderApTracker, ...props }: JourneyDashboardProps) {
+export function JourneyDashboard({ state, onLaunchTool, renderApTracker, ...props }: JourneyDashboardProps) {
   const router = useRouter();
   const isDesktop = useIsDesktop();
   const [groupId, setGroupId] = useState<string | null>(null);
@@ -117,14 +114,15 @@ export function JourneyDashboard({ state, onLaunchTool, pageLocks, onUpgrade, re
     openGroup: setGroupId,
     openRequests: () => setShowRequests(true),
     openFavourites: () => setShowFavourites(true),
+    // Both pages always open; a plan without the feature sees that page's own lock
+    // screen, checked against this journey's tier.
     openVault: () =>
-      pageLocks.vault
-        ? onUpgrade("document_vault")
-        : router.push(props.journeyId ? `/document-vault?journey=${encodeURIComponent(props.journeyId)}` : "/document-vault"),
+      router.push(props.journeyId ? `/document-vault?journey=${encodeURIComponent(props.journeyId)}` : "/document-vault"),
     openWallet: () =>
-      pageLocks.wallet
-        ? onUpgrade("portal_wallet")
-        : router.push(`/portal-wallet?candidate=${encodeURIComponent(walletCaseId)}`),
+      router.push(
+        `/portal-wallet?candidate=${encodeURIComponent(walletCaseId)}` +
+          (props.journeyId ? `&journeyId=${encodeURIComponent(props.journeyId)}` : "")
+      ),
     launchTool: launch,
     openApTracker: () => {
       const ap = props.tracking.ap;
@@ -247,7 +245,7 @@ function FavouritesPanel({
       <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 id="rv-fav-title" className="text-base font-bold text-foreground">
-            Journey favourites
+            Journey favorites
           </h2>
           <button
             type="button"

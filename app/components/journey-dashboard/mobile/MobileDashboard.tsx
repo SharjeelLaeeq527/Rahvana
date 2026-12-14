@@ -611,11 +611,19 @@ export function MobileDashboard(props: DashboardSkinProps) {
         <Journey total={path.length} current={curIdx >= 0 ? curIdx : hero.completedSteps} marks={marks} />
         <div className="c3">
           {chapters.map((c) => (
-            <span key={c.index} className={c.status === "current" ? "cur" : ""}>
+            <button
+              key={c.index}
+              type="button"
+              className={`cp${c.status === "current" ? " cur" : ""}`}
+              disabled={c.status === "locked"}
+              onClick={() => actions.onOpenChapter(c.index)}
+              aria-label={`Open chapter ${c.number}: ${c.title}${c.status === "locked" ? " (locked)" : ""}`}
+            >
               {c.status === "done" && <Icon n="check" />}
+              {c.status === "locked" && <Icon n="lock" />}
               {shortWord(c.title)}
               {c.status === "current" ? ` ${c.done} / ${c.total}` : ""}
-            </span>
+            </button>
           ))}
           {hero.next && !hero.readOnly && (
             <button type="button" className="hgo" onClick={actions.onContinue} aria-label={hero.upgradeRequired ? "Upgrade to continue" : `Continue: ${hero.next.stepName}`}>
@@ -1082,7 +1090,7 @@ function SheetBody({
     case "qa": {
       const items: { icon: IconName; label: string; bg: string; onClick: () => void }[] = [
         { icon: "chat", label: "Requests", bg: "var(--tl)", onClick: nav.openRequests },
-        { icon: "heart", label: "Favourites", bg: "var(--sand)", onClick: nav.openFavourites },
+        { icon: "heart", label: "Favorites", bg: "var(--sand)", onClick: nav.openFavourites },
         { icon: "lock", label: "Vault", bg: "var(--tm)", onClick: nav.openVault },
         { icon: "wallet", label: "Wallet", bg: "var(--tl)", onClick: nav.openWallet },
       ];

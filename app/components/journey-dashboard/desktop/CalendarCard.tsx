@@ -321,7 +321,7 @@ function AddEvent({
       </label>
       <div className="sws">
         {NOTE_COLORS.map((c) => (
-          <button key={c} type="button" style={{ ["--c" as string]: c }} aria-label={`Colour ${c}`} aria-pressed={c === color} className={c === color ? "on" : ""} onClick={() => setColor(c)} />
+          <button key={c} type="button" style={{ ["--c" as string]: c }} aria-label={`Color ${c}`} aria-pressed={c === color} className={c === color ? "on" : ""} onClick={() => setColor(c)} />
         ))}
       </div>
       <button type="button" className="aes" disabled={!ok} onClick={save}>

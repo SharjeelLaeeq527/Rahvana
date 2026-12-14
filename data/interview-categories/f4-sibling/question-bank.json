@@ -330,7 +330,7 @@
       "mockInterviewOrder": 14,
       "question": "Tell me something you remember about growing up with your sibling.",
       "sampleAnswer": "He helped me with mathematics homework every evening and took me to school on his bicycle.",
-      "guidance": "Share one short, true memory in your own words. Do not memorise a script.",
+      "guidance": "Share one short, true memory in your own words. Do not memorize a script.",
       "tooltip": "Personal details make a genuine relationship easy to see.",
       "conditions": {
         "requireIntake": [],
@@ -472,7 +472,7 @@
       "category": "Half Sibling Relationship",
       "priority": "high",
       "mockInterviewOrder": 19,
-      "question": "Your parents were not married when one of you was born. How was your father's relationship to that child recognised?",
+      "question": "Your parents were not married when one of you was born. How was your father's relationship to that child recognized?",
       "sampleAnswer": "My brother was born before my parents married. My father is named on his birth certificate, he raised him, and our parents married in 1981, which made him legitimate under local law.",
       "guidance": "Explain legitimation (usually parents' later marriage) or how the father acknowledged and supported the child.",
       "tooltip": "When the link is through the father and a child was born outside marriage, legitimation or a bona fide father-child relationship must be shown.",
@@ -568,8 +568,8 @@
       "priority": "high",
       "mockInterviewOrder": 22,
       "question": "Who was adopted, by whom, and at what age?",
-      "sampleAnswer": "I was adopted by my aunt and uncle, the petitioner's parents, in 1992 when I was 6. The adoption was finalised in court in Karachi.",
-      "guidance": "Give the adoption date, the age at adoption, and where it was finalised. Adoption must generally be before age 16.",
+      "sampleAnswer": "I was adopted by my aunt and uncle, the petitioner's parents, in 1992 when I was 6. The adoption was finalized in court in Karachi.",
+      "guidance": "Give the adoption date, the age at adoption, and where it was finalized. Adoption must generally be before age 16.",
       "tooltip": "An adoption-based sibling relationship needs a legal adoption that meets U.S. rules.",
       "conditions": {
         "requireIntake": [
@@ -1147,9 +1147,9 @@
       "category": "Travel & Immigration History",
       "priority": "medium",
       "mockInterviewOrder": 41,
-      "question": "Have you ever travelled to the United States?",
+      "question": "Have you ever traveled to the United States?",
       "sampleAnswer": "Yes, I visited my brother in Houston for one month in 2016 on a B-2 visitor visa and returned on time.",
-      "guidance": "Give dates, the visa type and how long you stayed. If you never travelled, say so simply.",
+      "guidance": "Give dates, the visa type and how long you stayed. If you never traveled, say so simply.",
       "tooltip": "Past travel is checked against entry and exit records.",
       "conditions": {
         "requireIntake": [
@@ -1304,7 +1304,7 @@
       "variations": [
         "Do you have any criminal record?",
         "Have you ever been in trouble with the police?",
-        "Were you ever convicted of an offence?"
+        "Were you ever convicted of an offense?"
       ]
     },
     {
@@ -1448,7 +1448,7 @@
       "priority": "low",
       "mockInterviewOrder": 51,
       "question": "What will happen to your home, job and property here after you move?",
-      "sampleAnswer": "I will resign from my job a month before travelling. Our house will be rented out, and my uncle will manage it.",
+      "sampleAnswer": "I will resign from my job a month before traveling. Our house will be rented out, and my uncle will manage it.",
       "guidance": "Show that you have planned the move. There is no need to sell everything.",
       "tooltip": "This is a planning question, not a test of ties to your home country.",
       "conditions": {

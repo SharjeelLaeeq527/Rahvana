@@ -5330,7 +5330,7 @@
                       "id": "custody-consent",
                       "icon": "court",
                       "title": "Legal Custody Decree or Non-Accompanying Parent Consent Letter (NOC)",
-                      "sub": "Required for minor children travelling without one biological parent",
+                      "sub": "Required for minor children traveling without one biological parent",
                       "tags": ["bene", "court", "govt"],
                       "external_href": "/guides/custody-consent-guide",
                       "status": "not-started",
@@ -7481,7 +7481,7 @@
                 "note": "Do not go to a general doctor or hospital for this, you must use a government-approved site for the certificate to be accepted.",
                 "visual": {
                   "title": "Approved Vaccination Sites",
-                  "sub": "Government immunization centres in major cities typically administer this vaccine and issue the official certificate. Contact your local district health office or check with your child's panel physician for the nearest site."
+                  "sub": "Government immunization centers in major cities typically administer this vaccine and issue the official certificate. Contact your local district health office or check with your child's panel physician for the nearest site."
                 }
               },
               {
@@ -7892,7 +7892,7 @@
             "Obtain required police, court, or other records based on the child's age and history",
             "Prepare English translations and photocopies",
             "Compare the originals with the documents submitted through CEAC",
-            "Organize the documents into clearly labelled sections"
+            "Organize the documents into clearly labeled sections"
           ],
           "tool_data": {
             "type": "gathering_checklist",
@@ -8424,7 +8424,7 @@
                         },
                         {
                           "t": "Suggested approach",
-                          "c": "<ul><li>Use lightweight folders or clearly labelled document sleeves.</li><li>Separate Passport and Appointment / Child's Civil Records / Relationship Evidence / Financial Sponsor / Conditional Records / Medical and Courier.</li><li>Keep each original or certified document together with its English translation and photocopy.</li><li>Keep conditional documents separate so they can be produced when relevant.</li></ul>"
+                          "c": "<ul><li>Use lightweight folders or clearly labeled document sleeves.</li><li>Separate Passport and Appointment / Child's Civil Records / Relationship Evidence / Financial Sponsor / Conditional Records / Medical and Courier.</li><li>Keep each original or certified document together with its English translation and photocopy.</li><li>Keep conditional documents separate so they can be produced when relevant.</li></ul>"
                         }
                       ]
                     },

@@ -7580,7 +7580,7 @@
           "step_number": 2,
           "step_name": "Obtain Polio Vaccination Certificate",
           "step_short_description": "Required polio vaccination and documentation for applicants examined in Pakistan",
-          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before travelling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
+          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before traveling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
           "who": "Each active applicant (Principal, Spouse, and Child)",
           "where": "U.S. Embassy-approved Panel Physician / District Health Office / NADRA NIMS Portal",
           "timeline": "Complete before travel to the United States; coordinate vaccination with the medical examination",
@@ -7745,7 +7745,7 @@
               {
                 "label": "Step 5 of 5",
                 "heading": "Check Pakistan's outbound travel certificate requirements",
-                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travellers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
+                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travelers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
                 "vLabel": "Pakistan International Travel",
                 "visual": {
                   "title": "How to obtain your Pakistan travel certificate",

@@ -45,7 +45,7 @@ import { resolveCaseStrengthProfile } from "@/lib/case-strength/categories";
 import type { ConsistencyFinding } from "@/lib/case-strength/consistency-intelligence";
 import { useDocumentVaultStore } from "@/lib/document-vault/store";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
-import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
+import { JourneyUpgradeModal } from "@/app/components/journey-dashboard/JourneyUpgradeModal";
 import APTrackingTool from "./APTrackingTool";
 import { STEP_PRIMARY_FEATURE } from "@/lib/entitlements/stepFeatureMap";
 import { getActiveStepsForStage } from "./journeyHelpers";
@@ -709,8 +709,6 @@ export function DashboardView({
     locks: {
       caseStrength: plan.isLocked("case_strength"),
       uscisCheck: plan.isLocked("tracker_reminders"),
-      vault: plan.isLocked("document_vault"),
-      wallet: plan.isLocked("portal_wallet"),
     },
     onUpgrade: setUpgradeModalFeature,
     renderApTracker: () => <APTrackingTool state={state} defaultExpanded />,
@@ -762,7 +760,11 @@ export function DashboardView({
   return (
     <div className="rv-dash-bg relative flex-1 px-2 py-3 sm:px-4">
       {upgradeModalFeature && (
-        <UpgradeModal feature={upgradeModalFeature} onClose={() => setUpgradeModalFeature(null)} />
+        <JourneyUpgradeModal
+          feature={upgradeModalFeature}
+          journeyTier={effectiveTier}
+          onClose={() => setUpgradeModalFeature(null)}
+        />
       )}
 
       <JourneyDashboard {...journeyDashboardProps} />

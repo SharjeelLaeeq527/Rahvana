@@ -803,11 +803,11 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
       await resend.emails.send({
         from: process.env.EMAIL_FROM!,
         to: customer.email,
-        subject: "Your Rahvana Subscription Has Been Cancelled",
+        subject: "Your Rahvana Subscription Has Been Canceled",
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #0d7377;">Subscription Cancelled</h1>
-            <p>Your Rahvana subscription has been cancelled. You will retain access until the end of your current billing period.</p>
+            <h1 style="color: #0d7377;">Subscription Canceled</h1>
+            <p>Your Rahvana subscription has been canceled. You will retain access until the end of your current billing period.</p>
             <p>If you change your mind, you can resubscribe at any time from your dashboard.</p>
             <a href="${process.env.NEXT_PUBLIC_APP_URL}/pricing"
                style="display:inline-block; padding: 12px 24px; background: #0d7377; color: white; border-radius: 24px; text-decoration: none; font-weight: bold;">

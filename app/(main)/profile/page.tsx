@@ -367,7 +367,7 @@ export default function ProfilePage() {
   const handleCancel = () => {
     setIsEditing(false);
     setErrors({});
-    showToast("Profile changes cancelled.", "info");
+    showToast("Profile changes canceled.", "info");
     reset();
   };
 

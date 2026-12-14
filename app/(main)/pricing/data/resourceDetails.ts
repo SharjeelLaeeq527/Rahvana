@@ -331,7 +331,7 @@ export const RESOURCE_DETAILS: Record<string, ResourceDetail> = {
     badge: "Clean Signatures",
     tagline: "A clean digital signature from a quick photo.",
     overview: [
-      "Forms often need a signature image, but a phone photo of your signature comes with a grey background and shadows that look messy on an official document. Snap & Sign cleans that up: it removes the background and gives you a crisp, transparent signature you can drop straight into your forms.",
+      "Forms often need a signature image, but a phone photo of your signature comes with a gray background and shadows that look messy on an official document. Snap & Sign cleans that up: it removes the background and gives you a crisp, transparent signature you can drop straight into your forms.",
       "Snap a photo of your handwritten signature on paper, upload it, and download a clean, ready-to-place signature image, no scanner or design tool needed.",
     ],
     highlights: [
@@ -547,7 +547,7 @@ export const RESOURCE_DETAILS: Record<string, ResourceDetail> = {
     ],
     highlights: [
       { icon: "CalendarCheck", title: "We do the booking", text: "Rahvana coordinates your appointment with an approved panel physician for you." },
-      { icon: "Stethoscope", title: "Approved panel clinics", text: "Booked only with embassy-authorised panel physicians for the immigrant visa exam." },
+      { icon: "Stethoscope", title: "Approved panel clinics", text: "Booked only with embassy-authorized panel physicians for the immigrant visa exam." },
       { icon: "Clock", title: "No waitlist chasing", text: "Skip the phone calls and back-and-forth, we line up the slot." },
       { icon: "BellRing", title: "Confirmation back to you", text: "You receive the confirmed date, time and clinic details once it's set." },
     ],
@@ -569,7 +569,7 @@ export const RESOURCE_DETAILS: Record<string, ResourceDetail> = {
     ],
     faqs: [
       ["Are government or clinic fees included?", "No. This covers the booking coordination only. The panel physician's exam fee is paid separately, directly to the clinic."],
-      ["Which doctor will I see?", "An embassy-approved panel physician authorised to perform the immigrant visa medical exam in your area."],
+      ["Which doctor will I see?", "An embassy-approved panel physician authorized to perform the immigrant visa medical exam in your area."],
       ["How fast can I get an appointment?", "It depends on the panel clinic's availability, but we line up the earliest workable slot and confirm it back to you."],
     ],
     media: [
@@ -589,7 +589,7 @@ export const RESOURCE_DETAILS: Record<string, ResourceDetail> = {
     ],
     highlights: [
       { icon: "Shield", title: "Done-for-you filing", text: "We submit and follow up on your Sindh PCC application on your behalf." },
-      { icon: "MapPin", title: "Sindh province", text: "Specialised handling for the Sindh police certificate workflow." },
+      { icon: "MapPin", title: "Sindh province", text: "Specialized handling for the Sindh police certificate workflow." },
       { icon: "FileCheck2", title: "Document checklist", text: "We tell you exactly what to provide before filing so nothing stalls." },
       { icon: "ClipboardCheck", title: "Status updates", text: "Stay informed as your application moves through the process." },
     ],

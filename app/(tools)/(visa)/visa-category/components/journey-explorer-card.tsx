@@ -80,23 +80,28 @@ export function ExplorerJourneyCard({
         {executiveNotice ? (
           executiveNotice
         ) : isExecutiveMaxed ? (
-          <>
-            {/* <div className="flex flex-col gap-2 rounded-2xl border border-teal-200/90 bg-teal-50/80 p-3.5 text-xs text-teal-900 dark:border-teal-900/50 dark:bg-teal-950/40 dark:text-teal-200"> */}
+          <div className="flex flex-col gap-3">
             <div className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" />
               <span className="leading-snug text-[13px]">
-                You already have a <strong>{card.title}</strong> journey (<strong>Executive</strong>{" "}
-                plan).
+                Your <strong>{card.title}</strong> journey is on <strong>Executive</strong>, our
+                highest plan. You have everything this journey offers.
               </span>
             </div>
-            {/* <Link
-              href="/my-journeys"
-              className="inline-flex items-center gap-1 font-semibold text-[#0d7377] hover:underline dark:text-teal-300"
-            >
-              Go to My Journeys →
-            </Link> */}
-            {/* </div> */}
-          </>
+            {/* Nothing left to buy, but the plans can still be looked at. */}
+            <div className="flex flex-col gap-3 sm:flex-row">
+                {onSelect && (
+                  <button
+                    type="button"
+                    onClick={onSelect}
+                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--rv-line)] bg-surface-raised px-5 py-3 text-xs font-semibold text-[var(--rv-navy)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rv-sky)]"
+                  >
+                    See what's included
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
+            </div>
+          </div>
         ) : isLive && card.href ? (
           <div className="flex flex-col gap-3 sm:flex-row">
             {/* Learn More */}

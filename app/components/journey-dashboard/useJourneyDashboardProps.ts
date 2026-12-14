@@ -76,7 +76,7 @@ export interface JourneyDashboardInputs {
   actions: DashboardActions;
   onLaunchTool?: (componentKey: string) => void;
   /** Features this journey's plan does not include (from useJourneyPlan). */
-  locks: { caseStrength: boolean; uscisCheck: boolean; vault: boolean; wallet: boolean };
+  locks: { caseStrength: boolean; uscisCheck: boolean };
   /** Open the upgrade prompt for an entitlement feature key. */
   onUpgrade: (feature: string) => void;
   /** The DashboardView's own AP tracking tool (engine or spouse copy). */
@@ -201,9 +201,7 @@ export function useJourneyDashboardProps(i: JourneyDashboardInputs): JourneyDash
     groups,
     personal,
     actions,
-    pageLocks: { vault: i.locks.vault, wallet: i.locks.wallet },
     renderApTracker: i.renderApTracker,
-    onUpgrade,
     state,
     onLaunchTool: i.onLaunchTool,
   };
