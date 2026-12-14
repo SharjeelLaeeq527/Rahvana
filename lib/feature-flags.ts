@@ -48,6 +48,14 @@ export const F4_SALES_ENABLED =
  * everywhere except production. Even when on, only routes listed in
  * lib/theme/darkReadyRoutes.ts ever render dark.
  */
+/**
+ * Dev tier toggle (PlanTierDevToggle), per journey: only on local + staging, where
+ * NEXT_PUBLIC_ENVIRONMENT is exactly "development"; never on production. Rendered only
+ * inside a journey dashboard; a picked tier applies to that journey row only, on the
+ * client (useWizard, useJourneyPlan) and the server (lib/dev/devTierOverride.ts).
+ */
+export const DEV_TIER_TOGGLE_ENABLED = process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
+
 export const DARK_MODE_ENABLED =
   process.env.NEXT_PUBLIC_ENABLE_DARK_MODE === "true" ||
   (process.env.NEXT_PUBLIC_ENABLE_DARK_MODE !== "false" &&

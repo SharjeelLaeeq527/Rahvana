@@ -38,6 +38,7 @@ import {
   isF4JourneyType,
 } from "@/lib/journey/f4ApplicantProjection";
 import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
+import { getDevTierOverride } from "@/lib/dev/devTierOverride";
 
 // The in-memory initialize cache (30s TTL) lives in lib/journey/initializeCache.ts so
 // other routes (derivatives, applicant progress, case_data/applicant) can invalidate it.
@@ -244,8 +245,15 @@ export async function POST(req: NextRequest) {
 
     const isPaid = Boolean(resolvedPaidTier);
 
+    // Dev tier toggle (local + staging only, lib/dev/devTierOverride.ts): a free journey
+    // previewed as a paid tier needs real rows so its steps and case data can be saved.
+    // The row is created like any journey and keeps subscription_tier "free" in the DB
+    // (the insert guard pins it too); no tier is ever written for the override.
+    const devTier = await getDevTierOverride(effectiveJourneyType);
+    const isDevPaidPreview = !isPaid && !!devTier && devTier !== "free";
+
     // Free plan users can preview Step 1, but NO journey record should be added to the DB
-    if (!isPaid) {
+    if (!isPaid && !isDevPaidPreview) {
       // Do NOT cache virtual free journeys so subsequent visits check freshly
       invalidateInitializeCacheForUser(user.id, effectiveJourneyType);
 

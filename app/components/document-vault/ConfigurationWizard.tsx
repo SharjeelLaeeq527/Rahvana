@@ -154,7 +154,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
 
                   return (
                     <div key={group.groupName} className="space-y-3 pt-4 border-t border-border">
-                      <h4 className="font-semibold text-sm text-slate-900 dark:text-white">
+                      <h4 className="font-semibold text-sm text-strong dark:text-white">
                         {group.groupName}
                       </h4>
                       {visibleFields.map((field) => {
@@ -178,7 +178,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                                     onChange={() => handleFlagChange(field.key, opt.value as any)}
                                     className="mr-3 accent-primary"
                                   />
-                                  <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                                  <span className="text-sm font-medium text-strong">
                                     {opt.label}
                                   </span>
                                 </label>
@@ -203,7 +203,7 @@ export function ConfigurationWizard({ userId, onComplete }: ConfigurationWizardP
                               }}
                             />
                             <div>
-                              <div className="font-medium text-slate-800 dark:text-slate-200">
+                              <div className="font-medium text-strong">
                                 {field.label}
                               </div>
                               {field.description && (

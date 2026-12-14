@@ -24,18 +24,15 @@ import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
 import { parseJourneyKey } from "@/lib/candidate/candidateKeys";
 
 export interface PlanContextValue {
-  /** The real tier from DB for the active journey/category (unaffected by dev override). */
+  /** The real tier from DB for the active journey/category. */
   realTier: PlanTier;
-  /** Effective tier for the active journey — devOverride when set, otherwise realTier. */
+  /** Effective tier for the active journey/category (realTier, or free for a preview candidate). */
   tier: PlanTier;
   /** Highest active subscription tier across the user's journeys / account summary. */
   maxActiveJourneyTier: PlanTier;
   /** Per-category tiers map, e.g. { "IR-5": "premium", "IR-1": "free" }. */
   journeyTiers: Record<string, PlanTier>;
   isLoading: boolean;
-  /** Dev-only: override the active tier for UI testing. null = use real tier. */
-  devOverride: PlanTier | null;
-  setDevOverride: (t: PlanTier | null) => void;
   /** Add-on IDs purchased by this user (e.g. ["sponsor", "interview-prep"]). */
   purchasedAddons: string[];
   /** Re-fetch the user's plan from DB (call after successful payment). */
@@ -93,7 +90,6 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   const [journeyTiers, setJourneyTiers] = useState<Record<string, PlanTier>>({});
   const [purchasedAddons, setPurchasedAddons] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [devOverride, setDevOverride] = useState<PlanTier | null>(null);
   const [refreshCounter, setRefreshCounter] = useState(0);
 
   // Active category determination
@@ -135,7 +131,8 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   );
 
   const effectiveJourneyTier = isCandidatePreview ? "free" : realTier;
-  const tier: PlanTier = devOverride ?? effectiveJourneyTier;
+  // The dev tier toggle is per journey (lib/dev/journeyDevTier.ts), never account-wide.
+  const tier: PlanTier = effectiveJourneyTier;
   const maxActiveJourneyTier = accountTier;
 
   const refresh = useCallback(() => setRefreshCounter((n) => n + 1), []);
@@ -255,8 +252,6 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     maxActiveJourneyTier,
     journeyTiers,
     isLoading,
-    devOverride,
-    setDevOverride,
     purchasedAddons,
     refresh,
     entitlement: useCallback(

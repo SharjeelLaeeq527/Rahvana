@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   BadgeCheck,
   ClipboardCheck,
@@ -91,13 +98,27 @@ const STAGE_THEMES = [
 
 export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
   const timelineRef = useRef<HTMLDivElement | null>(null);
+  const lastStageRef = useRef<HTMLElement | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 72%", "end 45%"],
+  // The line starts filling when the timeline top reaches 72% of the screen and is
+  // full exactly when the LAST stage card is centred on screen. Measured on every
+  // scroll so card heights, fonts and resizes never put it out of sync.
+  const { scrollY } = useScroll();
+  const scrollProgress = useTransform(scrollY, (y) => {
+    const timeline = timelineRef.current;
+    const last = lastStageRef.current;
+    if (!timeline || !last || typeof window === "undefined") return 0;
+    const vh = window.innerHeight;
+    const timelineTop = timeline.getBoundingClientRect().top + y;
+    const lastRect = last.getBoundingClientRect();
+    const lastCenter = lastRect.top + lastRect.height / 2 + y;
+    const start = timelineTop - vh * 0.72;
+    const end = lastCenter - vh * 0.5;
+    if (end <= start) return y >= end ? 1 : 0;
+    return Math.min(1, Math.max(0, (y - start) / (end - start)));
   });
 
-  const lineScale = useSpring(scrollYProgress, {
+  const lineScale = useSpring(scrollProgress, {
     stiffness: 90,
     damping: 24,
     mass: 0.35,
@@ -126,6 +147,7 @@ export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
         {steps.map((step, index) => (
           <motion.article
             key={step.stage + step.title}
+            ref={index === steps.length - 1 ? lastStageRef : undefined}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}

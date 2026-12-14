@@ -107,7 +107,7 @@ export function DocumentTableView({
   const getStatusBadge = (docDef: DocumentDefinition, uploadedDoc?: UploadedDocument) => {
     if (!uploadedDoc) {
       return (
-        <Badge className="bg-red-50 text-red-500 border-red-100 hover:bg-red-50 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800/50 font-bold">
+        <Badge className="bg-danger-soft text-danger border-danger/15 hover:bg-danger-soft font-bold">
           {t("documentVaultPage.components.tableView.missing")}
         </Badge>
       );
@@ -222,7 +222,7 @@ export function DocumentTableView({
                     <TableCell>
                       <div className="flex items-center gap-3 py-1">
                         <div
-                          className={`p-2 rounded-lg shrink-0 ${latestDoc ? "bg-emerald-50 text-emerald-600" : "bg-slate-100 text-slate-400"}`}
+                          className={`p-2 rounded-lg shrink-0 ${latestDoc ? "bg-success-soft text-success" : "bg-surface-sunken text-faint"}`}
                         >
                           <FileText className="w-4 h-4" />
                         </div>
@@ -247,7 +247,7 @@ export function DocumentTableView({
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-7 w-7 p-0 text-emerald-600"
+                                  className="h-7 w-7 p-0 text-success"
                                   onClick={() => {
                                     onRename?.(doc.category, doc.id, editValue);
                                     setEditingId(null);
@@ -258,7 +258,7 @@ export function DocumentTableView({
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-7 w-7 p-0 text-red-500"
+                                  className="h-7 w-7 p-0 text-danger"
                                   onClick={() => setEditingId(null)}
                                 >
                                   <X className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export function DocumentTableView({
                                   </TooltipContent>
                                 </Tooltip>
                                 {latestDoc?.applicantId && applicantLabels?.[latestDoc.applicantId] && (
-                                  <span className="inline-flex items-center rounded-full border border-[#d0e4f7] bg-[#f8fbff] px-2 py-0.5 text-[10.5px] font-semibold text-[#2d4a6e]">
+                                  <span className="inline-flex items-center rounded-full border border-[var(--hcl-d0e4f7)] bg-[var(--hcb-f8fbff)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--hcf-2d4a6e)]">
                                     {applicantLabels[latestDoc.applicantId]}
                                   </span>
                                 )}
@@ -294,7 +294,7 @@ export function DocumentTableView({
                                       }}
                                       title="Rename"
                                     >
-                                      <Edit2 className="w-3 h-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
+                                      <Edit2 className="w-3 h-3 text-faint hover:text-default" />
                                     </Button>
                                     <Button
                                       variant="ghost"
@@ -379,7 +379,7 @@ export function DocumentTableView({
                             {latestDoc.hasCompressedVersion && (
                               <>
                                 <span>•</span>
-                                <Badge className="h-4 px-1 text-[9px] bg-blue-100 text-blue-700 border-none hover:bg-blue-100">
+                                <Badge className="h-4 px-1 text-[9px] bg-info-soft text-info border-none hover:bg-info-soft">
                                   {t("documentVaultPage.components.tableView.zip")}
                                 </Badge>
                               </>
@@ -399,8 +399,8 @@ export function DocumentTableView({
                             getExpirationStatusColor(latestDoc) === "red"
                               ? "text-destructive font-medium"
                               : getExpirationStatusColor(latestDoc) === "yellow"
-                                ? "text-amber-600"
-                                : "text-emerald-600"
+                                ? "text-warning"
+                                : "text-success"
                           }`}
                         >
                           <Clock className="w-3 h-3" />
@@ -637,7 +637,7 @@ export function DocumentTableView({
                                     </>
                                   )}
                                   {latestDoc.hasCompressedVersion && (
-                                    <Badge className="h-4 px-1 text-[9px] bg-blue-100 text-blue-700 border-none hover:bg-blue-100">
+                                    <Badge className="h-4 px-1 text-[9px] bg-info-soft text-info border-none hover:bg-info-soft">
                                       {t("documentVaultPage.components.tableView.zip")}
                                     </Badge>
                                   )}
@@ -662,8 +662,8 @@ export function DocumentTableView({
                                   getExpirationStatusColor(latestDoc) === "red"
                                     ? "text-destructive font-medium"
                                     : getExpirationStatusColor(latestDoc) === "yellow"
-                                      ? "text-amber-600"
-                                      : "text-emerald-600"
+                                      ? "text-warning"
+                                      : "text-success"
                                 }`}
                               >
                                 <Clock className="w-3 h-3" />
@@ -691,7 +691,7 @@ export function DocumentTableView({
                             {docVariants.map((variant, idx) => (
                               <div
                                 key={variant.id}
-                                className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-slate-900 border shadow-sm group/variant"
+                                className="flex items-center justify-between p-3 rounded-lg bg-surface-raised border shadow-sm group/variant"
                               >
                                 <div className="flex items-center gap-4">
                                   <Badge
@@ -706,7 +706,7 @@ export function DocumentTableView({
                                       {idx === 0 && (
                                         <Badge
                                           variant="outline"
-                                          className="h-4 text-[8px] bg-emerald-50 text-emerald-600 border-emerald-200"
+                                          className="h-4 text-[8px] bg-success-soft text-success border-success/25"
                                         >
                                           Latest
                                         </Badge>
