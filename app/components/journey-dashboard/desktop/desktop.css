@@ -106,7 +106,7 @@
 .rvd .jl { position: relative; flex: 1; min-height: 0; width: 500px; margin: 6px 0 12px; }
 .rvd .jl > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: inherit; }
 .rvd .jl .sn { pointer-events: none; font-family: inherit; }
-.rvd .jl .sl2 { position: absolute; z-index: 3; padding: 0; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; line-height: 12px; font-weight: 500; color: #34495c; animation: rvd-fade .25s; text-shadow: 0 0 3px #f3f6f9, 0 0 3px #f3f6f9, 0 0 2px #f3f6f9; }
+.rvd .jl .sl2 { position: absolute; z-index: 3; padding: 0; transform-origin: 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; line-height: 12px; font-weight: 500; color: #34495c; animation: rvd-fade .25s; text-shadow: 0 0 3px #f3f6f9, 0 0 3px #f3f6f9, 0 0 2px #f3f6f9; }
 .rvd .jl .sl2.next { color: #7b8d9c; }
 .rvd .jl .sl2.current { color: var(--ink); font-weight: 700; }
 .rvd .jl .sl2:hover { color: var(--t1); text-decoration: underline; }
@@ -123,9 +123,9 @@
 .rvd .jl .jh { position: absolute; left: 12px; top: 6px; z-index: 4; pointer-events: none; }
 .rvd .jl .jh b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
 .rvd .jl .jh small { font-size: 11px; color: var(--mute); }
-.rvd .jt { position: absolute; z-index: 3; pointer-events: none; background: #fff; border-radius: 12px; padding: 7px 12px; box-shadow: 0 0 0 1px #14263a29, 0 10px 22px #14263a26; white-space: nowrap; max-width: 320px; }
-.rvd .jt b { display: block; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.rvd .jt small { font-size: 11px; color: var(--mute); }
+.rvd .jt { position: absolute; z-index: 3; pointer-events: none; background: #fff; border-radius: 12px; padding: 7px 12px; box-shadow: 0 0 0 1px #14263a29, 0 10px 22px #14263a26; width: max-content; max-width: 260px; white-space: normal; overflow-wrap: anywhere; }
+.rvd .jt b { display: block; font-size: 12.5px; line-height: 1.3; font-weight: 600; }
+.rvd .jt small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--mute); }
 .rvd .jt.dk { background: var(--ink); color: #fff; }
 .rvd .jt.dk small { color: #ffffffb8; }
 .rvd .jx { position: absolute; right: 8px; top: 6px; z-index: 4; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: var(--sh); }
