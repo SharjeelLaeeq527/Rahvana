@@ -244,10 +244,12 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
       <div className="mt-5 divide-y divide-[var(--rv-line)]">
         {journey.quickFacts.map((fact, index) => (
           <div key={fact.label} className="flex items-center justify-between gap-4 py-3">
-            <p className="text-xs font-semibold text-[var(--rv-muted)]">{fact.label}</p>
+            <p className="w-1/3 shrink-0 text-left text-xs font-semibold text-[var(--rv-muted)]">
+              {fact.label}
+            </p>
 
             <p
-              className={`text-right text-xs font-extrabold ${
+              className={`w-2/3 text-left text-xs font-extrabold ${
                 index % 3 === 1
                   ? "text-brand-text"
                   : index % 3 === 2
@@ -272,35 +274,10 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
           {journey.callout.title}
         </p>
 
-        <p className="mt-2 text-xs leading-5 text-[var(--rv-soft)]">{journey.callout.body}</p>
+        <p className="mt-2 text-xs leading-5 text-[var(--rv-soft)]">
+          {journey.callout.body}
+        </p>
       </div>
-
-      {/* Supporting resources intentionally hidden for now */}
-      {/* <div className="mt-5 space-y-3">
-        {journey.supportingResources.map((resource) => (
-          <div
-            key={resource.title}
-            className="rounded-lg border border-[var(--rv-line)] p-3"
-          >
-            <p className="text-sm font-bold text-[var(--rv-navy)]">
-              {resource.title}
-            </p>
-
-            <p className="mt-1 text-xs leading-5 text-[var(--rv-soft)]">
-              {resource.description}
-            </p>
-          </div>
-        ))}
-      </div> */}
-
-      {/* Eligibility CTA intentionally hidden for now */}
-      {/* <Link
-        href="/visa-eligibility"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-rahvana-primary px-4 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark"
-      >
-        Check My Eligibility
-        <ArrowRight className="h-4 w-4" />
-      </Link> */}
     </aside>
   );
 }
