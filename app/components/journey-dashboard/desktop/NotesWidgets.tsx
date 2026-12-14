@@ -208,7 +208,8 @@ function CategorySelect({ value, onChange }: { value: string; onChange: (color: 
         onClick={() => setOpen((o) => !o)}
       >
         <i />
-        {label}
+        <span className="cap">Category</span>
+        <b>{label}</b>
         <Icon n="chev" size={11} />
       </button>
       {open && (
@@ -438,6 +439,7 @@ function NoteComposer({
       <textarea
         ref={ref}
         className="nm-ta"
+        style={{ ["--c" as string]: color }}
         value={v}
         maxLength={NOTE_MAX_LENGTH}
         aria-label="New note"
@@ -483,6 +485,7 @@ function NoteDetail({
       <textarea
         ref={bodyRef}
         className="nm-ta"
+        style={{ ["--c" as string]: note.color }}
         value={v}
         maxLength={NOTE_MAX_LENGTH}
         aria-label="Note"

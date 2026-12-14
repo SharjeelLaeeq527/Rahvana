@@ -597,6 +597,11 @@ export function MobileDashboard(props: DashboardSkinProps) {
             <div className="hx">
               <small>{hero.next ? `Chapter ${hero.next.chapterIndex + 1}, step ${hero.next.stepNumber}` : "Your journey"}</small>
               <b>{hero.next ? hero.next.stepName : "Journey complete"}</b>
+              {hero.next?.forPerson && (
+                <p className="hfor">
+                  Next up for <strong>{hero.next.forPerson}</strong>
+                </p>
+              )}
               {hero.completedSteps === 0 && hero.next && (
                 <p className="ctx">Start here. Your case strength, tracking and key dates fill in as you complete steps.</p>
               )}

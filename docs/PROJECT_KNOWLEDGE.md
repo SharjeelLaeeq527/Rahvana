@@ -567,10 +567,24 @@ set ONLY in `FamilyUpdatesTool` (Add & Update Family Members, `step_2_f4_family_
 every add / coming-now switch / remove-with-reason saves straight away through
 `POST /api/candidate/derivatives`), never per step. The footer Next appears only when the
 parent step is complete. `useApplicantScopedWizard` (tools in a
-per-applicant step read/write the selected person). A derivative can carry `hasArrestRecord`
+per-applicant step read/write the selected person). **Per-person facts in `visible_when`:**
+applicant-scoped keys (`interviewOutcome`, `outcome221gSubtype`, ...) are saved per person, so a
+step whose `visible_when` names one (3.11 / 3.11b / 3.12 / 3.13) is shown when the case OR any one
+person matches (`getVisibilityViews` in `lib/journey/applicantFacts.ts`, used by
+`getActiveStepsForStage`), and on a per-applicant step only the people whose OWN facts match get a
+sub-task: `getStepApplicantRules` derives `applicantVisibleWhen.facts` from the step's
+`visible_when`, and callers attach each person's facts with `attachApplicantFacts`
+(`useActiveApplicantsSafe(metadata)` on the client, `loadApplicantFactsMetadata` in the step
+routes). So a family with mixed interview outcomes can finish 3.11 without the person who got a
+221(g). Server step rules come from the JSON first (`resolveServerStepRules`); seeded step
+metadata is never refreshed and is only a fallback. A derivative can carry `hasArrestRecord`
 (set with the "Has ever been arrested" checkbox in `FamilyUpdatesTool`); an
 `applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
 the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+A principal with no date of birth counts as 16+ for that flag (same as the client
+`deriveDerivativeCaseFlags`); the sibling's own DOB is entered in `FamilyUpdatesTool` (saved on the
+candidate via `updateCandidate`, which resolves true once the server saved it), which also edits a
+derivative's DOB.
 The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 

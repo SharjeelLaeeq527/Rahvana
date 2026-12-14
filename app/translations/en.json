@@ -4408,7 +4408,7 @@
     "workingOnFor": "You are working on this step for",
     "formsFilledBy": "Forms filled by {name}",
     "nextPerson": "Next: {name}",
-    "missingDob": "Add a date of birth for {name} to see age-based tasks.",
+    "missingDob": "Add a date of birth for {name} in Add & Update Family Members to see age-based tasks.",
     "relation": {
       "Principal": "You",
       "Spouse": "Spouse",

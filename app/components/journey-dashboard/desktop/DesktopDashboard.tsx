@@ -640,6 +640,11 @@ export function DesktopDashboard(props: DashboardSkinProps) {
                       {hero.totalSteps > 0 && <span>{hero.completedSteps} of {hero.totalSteps} steps done</span>}
                     </div>
                     <h1 title={hero.next.stepName}>{hero.next.stepName}</h1>
+                    {hero.next.forPerson && (
+                      <p className="hfor">
+                        Next up for <b>{hero.next.forPerson}</b>
+                      </p>
+                    )}
                     {fresh && (
                       <p className="hint">
                         Start here. Your roadmap has {hero.totalSteps} steps across {chapters.length} chapters, and your case

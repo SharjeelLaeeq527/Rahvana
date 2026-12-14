@@ -255,6 +255,8 @@
 /* context for empty / first-visit states */
 .rvm .ctx { display: block; font-size: 12px; line-height: 1.4; font-weight: 500; color: var(--mu); }
 .rvm .hh .hx .ctx { margin-top: 6px; max-width: 240px; }
+.rvm .hh .hx .hfor { margin: 4px 0 0; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rvm .hh .hx .hfor strong { font-weight: 700; color: var(--ink); }
 .rvm .sv .ctx { max-width: 190px; margin-top: 4px; }
 .rvm .kd-e { margin-top: 10px; padding-top: 10px; border-top: 1px solid #13201f0f; }
 .rvm .ne { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }

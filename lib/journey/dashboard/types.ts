@@ -51,6 +51,8 @@ export interface DashboardHero {
     stepIndex: number;
     /** Guide / tool / portal this step offers, for the hero's second button. */
     action: StepAction | null;
+    /** Per-person step (F-4): who the next sub-task is for, shown as a subtitle. */
+    forPerson?: string;
   } | null;
   /** Position across all active steps, for "Step 28 of 34". */
   position: number;

@@ -63,7 +63,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
   const plan = useJourneyPlan(state);
   const effectiveTier = plan.tier;
   // F-4: principal + derivatives of the active sibling (empty for other categories)
-  const activeApplicants = useActiveApplicantsSafe();
+  const activeApplicants = useActiveApplicantsSafe(state.metadata);
   const [upgradeModalFeature, setUpgradeModalFeature] = useState<string | null>(null);
   const [expandedApplicantStepIds, setExpandedApplicantStepIds] = useState<Set<string>>(new Set());
 

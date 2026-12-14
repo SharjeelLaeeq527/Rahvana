@@ -12,6 +12,12 @@ export interface ApplicantVisibleWhen {
    */
   anyAgeIfArrested?: boolean;
   status?: Array<"active" | "joining_later">;
+  /**
+   * Per-person case facts the applicant must match, e.g. { interviewOutcome: ["approved"] }.
+   * Never written in the JSON: getStepApplicantRules derives it from the applicant-scoped
+   * keys of the step's own visible_when. Checked only when the applicant carries `facts`.
+   */
+  facts?: Record<string, unknown[]>;
 }
 
 export interface ApplicantStepState {
@@ -31,4 +37,9 @@ export interface JourneyApplicant {
   formsFilledBy?: string;
   status: JourneyApplicantStatus;
   statusReason?: string;
+  /**
+   * Transient, never saved: this person's applicant-scoped case facts (interview outcome,
+   * 221(g) subtype), attached by attachApplicantFacts for per-person visibility rules.
+   */
+  facts?: Record<string, unknown>;
 }

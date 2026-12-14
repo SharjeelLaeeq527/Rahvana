@@ -9,10 +9,6 @@ const H = 268;
 type Box = { x: number; y: number; w: number; h: number };
 const FULL: Box = { x: 0, y: 0, w: W, h: H };
 
-/** Names are drawn at the same angle, so they never touch while the dots are this far apart (px, perpendicular). */
-const MIN_PERP_PX = 12.5;
-const LABEL_MAX_CHARS = 30;
-
 /** Corner points of the line: flat, rise, flat, rise ... from bottom-left to top-right. */
 function cornerPoints(n: number): [number, number][] {
   if (n === 3) return [[36, 236], [186, 236], [316, 108], [460, 108]];
@@ -31,8 +27,6 @@ type Rect = { x: number; y: number; w: number; h: number };
 type Pt = [number, number];
 type Size = { w: number; h: number };
 
-/** Shortest a zoomed step name may be cut to before it is left to the dot's number. */
-const MIN_STEP_LABEL_PX = 40;
 /** Clear space kept around the line, dots and other labels. */
 const LINE_PAD = 7;
 const LABEL_PAD = 4;
@@ -93,6 +87,17 @@ function pickSpot(candidates: Rect[], segs: [Pt, Pt][], obstacles: Rect[], bw: n
     }
   }
   return best ?? clampRect(candidates[0], bw, bh);
+}
+
+/** First candidate that touches nothing at all, or null when every one does. */
+function clearSpot(candidates: Rect[], segs: [Pt, Pt][], obstacles: Rect[], bw: number, bh: number): Rect | null {
+  for (const raw of candidates) {
+    const r = clampRect(raw, bw, bh);
+    if (segs.some(([p, q]) => segmentHitsRect(p, q, r, LINE_PAD))) continue;
+    if (obstacles.some((o) => rectOverlap(r, { x: o.x - LABEL_PAD, y: o.y - LABEL_PAD, w: o.w + 2 * LABEL_PAD, h: o.h + 2 * LABEL_PAD }) > 0)) continue;
+    return r;
+  }
+  return null;
 }
 
 /** Spots around an anchor point, nearest-feeling first. */
@@ -271,66 +276,12 @@ export function JourneyLine({
     else els.current.delete(key);
   };
 
-  // Names for the zoomed chapter, all at one angle, leaning away from the line:
-  // up-right on flat stretches, down-right (perpendicular) on rising ones.
-  // Parallel labels cannot overlap while the dots are MIN_PERP_PX apart
-  // across the label direction; tighter than that, only numbers show.
-  const labels = useMemo(() => {
-    if (!zoomed || !settled || focus === null) return [];
-    const steps = placed.filter((p) => p.seg === focus);
-    if (steps.length === 0) return [];
-    const [a, b] = [K[focus], K[focus + 1]];
-    const lineDeg = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
-    const flat = Math.abs(lineDeg) < 5;
-    const deg = flat ? -42 : lineDeg + 90;
-    const screen = steps.map((p) => toScreen(p.x, p.y));
-    if (steps.length > 1) {
-      const gap = Math.hypot(screen[1][0] - screen[0][0], screen[1][1] - screen[0][1]);
-      const perp = gap * Math.abs(Math.sin(((deg - lineDeg) * Math.PI) / 180));
-      if (perp < MIN_PERP_PX) return [];
-    }
-    // Each name may run only until it reaches the edge of the route area (the
-    // chapter cards sit right below it) or the zoom header above.
-    const rad = (deg * Math.PI) / 180;
-    const ux = Math.cos(rad);
-    const uy = Math.sin(rad);
-    const top = (sizes.jh?.h ?? 40) + 10;
-    const room = (x: number, y: number) => {
-      const sx = x + 13 * ux;
-      const sy = y + 13 * uy;
-      const lim: number[] = [];
-      if (ux > 1e-3) lim.push((size.w - 6 - sx) / ux);
-      if (ux < -1e-3) lim.push((sx - 6) / -ux);
-      if (uy > 1e-3) lim.push((size.h - 8 - sy) / uy);
-      if (uy < -1e-3) lim.push((sy - top) / -uy);
-      return Math.max(0, Math.min(...lim));
-    };
-    return steps.map((p, i) => ({ p, x: screen[i][0], y: screen[i][1], deg, maxW: Math.floor(room(screen[i][0], screen[i][1])) }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zoomed, settled, focus, placed, box, size, sizes.jh?.h]);
-  const showNumbers = zoomed && settled && labels.length === 0;
-
-  const tip = hover || (zoomed && showNumbers ? current && current.seg === focus ? current : null : !zoomed ? current : null);
+  // Steps of the zoomed chapter that get a (horizontal) name next to their dot.
+  const zoomSteps = zoomed && settled && focus !== null ? placed.filter((p) => p.seg === focus) : [];
+  const stepKey = (p: Placed) => `sl-${p.chapterIndex}-${p.stepIndex}`;
 
   const chapterSub = (c: DashboardChapter) =>
     c.status === "done" ? "Complete" : c.status === "upcoming" || c.status === "locked" ? "Upcoming" : `${c.done} of ${c.total} steps`;
-
-  const isHereTip = !!tip && tip.state === "current" && !hover;
-  const tipKey = tip ? (isHereTip ? "here" : `tip-${tip.chapterIndex}-${tip.stepIndex}`) : null;
-
-  // Measure after any render that can change a label's text or which labels show.
-  const chapterText = chapters.map((c) => `${c.title}|${chapterSub(c)}`).join("/");
-  useLayoutEffect(() => {
-    const next: Record<string, Size> = {};
-    els.current.forEach((el, key) => {
-      next[key] = { w: el.offsetWidth, h: el.offsetHeight };
-    });
-    setSizes((prev) => {
-      const merged = { ...prev, ...next };
-      const changed = Object.keys(next).some((k) => prev[k]?.w !== next[k].w || prev[k]?.h !== next[k].h);
-      return changed ? merged : prev;
-    });
-  }, [chapterText, tipKey, zoomed, focus]);
 
   // Everything the labels must stay clear of: the line, its corner dots and the current dot.
   const screenSegs: [Pt, Pt][] = K.slice(0, -1).map((pt, i) => [toScreen(pt[0], pt[1]) as Pt, toScreen(K[i + 1][0], K[i + 1][1]) as Pt]);
@@ -349,6 +300,62 @@ export function JourneyLine({
     const seg = K[t.seg] && K[t.seg + 1] ? K[t.seg][1] !== K[t.seg + 1][1] : false;
     return pickSpot(spotsAround([sx, sy], s, 18, seg), screenSegs, [...dots, ...avoid], size.w, size.h);
   };
+
+  // Zoomed: horizontal step names, the current step first, each in the first spot
+  // beside its dot that touches no line, dot, other name, header or close button.
+  // A name with no clear spot is left out (its dot keeps the number and the hover bubble).
+  const stepRects = new Map<string, Rect>();
+  if (zoomSteps.length > 0 && focus !== null) {
+    const [a, b] = [screenSegs[focus][0], screenSegs[focus][1]];
+    const rising = Math.abs(a[1] - b[1]) > 1;
+    const stepDot = (p: Placed) => dotRect(p.x, p.y, p === current ? 14 : 9);
+    const fixed: Rect[] = [
+      ...dots,
+      ...zoomSteps.map(stepDot),
+      // Zoom header (top left) and close button (top right).
+      ...(sizes.jh ? [{ x: 12, y: 6, w: sizes.jh.w, h: sizes.jh.h }] : [{ x: 12, y: 6, w: 220, h: 36 }]),
+      { x: size.w - 42, y: 6, w: 34, h: 34 },
+    ];
+    const order = current && zoomSteps.includes(current) ? [current, ...zoomSteps.filter((p) => p !== current)] : zoomSteps;
+    const taken: Rect[] = [];
+    for (const p of order) {
+      const s = sizes[stepKey(p)];
+      if (!s) continue;
+      const [sx, sy] = toScreen(p.x, p.y);
+      const gap = (p === current ? 14 : 9) * fit + 3;
+      const near = spotsAround([sx, sy], s, gap, rising);
+      // Alternate sides so neighbors do not compete for the same spot.
+      const [first, second] = rising ? [near[3], near[2]] : [near[0], near[1]];
+      const pref = p.k % 2 === 0 ? [first, second] : [second, first];
+      const r = clearSpot([...pref, ...near], [screenSegs[focus]], [...fixed, ...taken], size.w, size.h);
+      if (r) {
+        taken.push(r);
+        stepRects.set(stepKey(p), r);
+      }
+    }
+  }
+  const currentNamed = !!current && stepRects.has(stepKey(current));
+
+  // Overview: the current step's "You are here" bubble. Zoomed: hover only, plus the
+  // current step's bubble when its name found no clear spot.
+  const tip = hover || (!zoomed ? current : current && current.seg === focus && settled && !currentNamed ? current : null);
+  const isHereTip = !!tip && tip.state === "current" && !hover;
+  const tipKey = tip ? (isHereTip ? "here" : `tip-${tip.chapterIndex}-${tip.stepIndex}`) : null;
+
+  // Measure after any render that can change a label's text or which labels show.
+  const chapterText = chapters.map((c) => `${c.title}|${chapterSub(c)}`).join("/");
+  const stepText = zoomSteps.map((p) => `${p.name}|${p.state}|${p.lock ? 1 : 0}`).join("/");
+  useLayoutEffect(() => {
+    const next: Record<string, Size> = {};
+    els.current.forEach((el, key) => {
+      next[key] = { w: el.offsetWidth, h: el.offsetHeight };
+    });
+    setSizes((prev) => {
+      const merged = { ...prev, ...next };
+      const changed = Object.keys(next).some((k) => prev[k]?.w !== next[k].w || prev[k]?.h !== next[k].h);
+      return changed ? merged : prev;
+    });
+  }, [chapterText, stepText, tipKey, zoomed, focus]);
 
   // 1. The "You are here" bubble on the overview (always shown, so it goes first).
   const hereSize = sizes.here;
@@ -378,9 +385,9 @@ export function JourneyLine({
   const tipRect = !tip
     ? null
     : isHereTip
-      ? hereRect ?? (sizes.here ? tipSpot(tip, sizes.here, []) : null)
+      ? hereRect ?? (sizes.here ? tipSpot(tip, sizes.here, [...stepRects.values()]) : null)
       : sizes[tipKey!]
-        ? tipSpot(tip, sizes[tipKey!], chapterRects.filter((r): r is Rect => !!r))
+        ? tipSpot(tip, sizes[tipKey!], [...chapterRects.filter((r): r is Rect => !!r), ...stepRects.values()])
         : null;
 
   if (chapters.length === 0 || placed.length === 0) return <div className="jl" ref={rootRef} />;
@@ -525,28 +532,36 @@ export function JourneyLine({
           );
         })}
 
-      {/* Step names in the zoomed chapter: alternate rows, never overlapping */}
-      {labels.map(({ p, x, y, deg, maxW }) => {
-        // No room for a readable name: the dot keeps its number and the hover bubble.
-        if (maxW < MIN_STEP_LABEL_PX) return null;
-        const text = p.name.length > LABEL_MAX_CHARS ? p.name.slice(0, LABEL_MAX_CHARS - 1).trimEnd() + "." : p.name;
-        const style = { left: x, top: y, maxWidth: maxW, transform: `rotate(${deg}deg) translate(13px, -50%)` };
+      {/* Step names in the zoomed chapter: horizontal, each in a clear spot beside its dot */}
+      {zoomSteps.map((p) => {
+        const key = stepKey(p);
+        const measured = !!sizes[key];
+        const r = stepRects.get(key);
+        // Measured but no clear spot: leave it to the dot's number and the hover bubble.
+        if (measured && !r) return null;
+        const style = {
+          left: r ? r.x : 0,
+          top: r ? r.y : 0,
+          // Hidden for the one frame before its size is known.
+          visibility: r ? undefined : ("hidden" as const),
+        };
         const lock = p.lock ? " lk" : "";
         // Not reached yet: readable, but not a link.
         return canOpen(p) ? (
           <button
-            key={`n${p.chapterIndex}-${p.stepIndex}`}
+            key={key}
+            ref={measureRef(key)}
             type="button"
             className={`sl2 ${p.state}${lock}`}
             style={style}
             onClick={() => onOpenStep(p.chapterIndex, p.stepIndex)}
             title={p.lock ? `${p.name} (needs ${planName(p.lock.requiredPlan)})` : p.name}
           >
-            {text}
+            {p.name}
           </button>
         ) : (
-          <span key={`n${p.chapterIndex}-${p.stepIndex}`} className={`sl2 ${p.state} na${lock}`} style={style} title={p.name}>
-            {text}
+          <span key={key} ref={measureRef(key)} className={`sl2 ${p.state} na${lock}`} style={style} title={p.name}>
+            {p.name}
           </span>
         );
       })}

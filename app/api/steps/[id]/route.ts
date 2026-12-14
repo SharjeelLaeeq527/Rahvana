@@ -6,6 +6,8 @@ import { stepCompletionEngine } from "@/lib/journey/service";
 import { resolveServerStepRules } from "@/lib/journey/applicantStepRules";
 import { aggregateForStep } from "@/lib/journey/applicantStepProgressService";
 import { buildApplicantRoster } from "@/lib/journey/applicantHelpers";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
+import { loadApplicantFactsMetadata } from "@/lib/journey/applicantFactsServer";
 import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { createClient } from "@/lib/supabase/server";
 import type { CandidateProfile } from "@/types/candidate";
@@ -15,7 +17,11 @@ import { E, msg, normalizeError } from "@/lib/errors";
  * For a per_applicant parent: { perApplicant: true, isComplete } from the server-side
  * aggregate. For every other step: { perApplicant: false }.
  */
-async function perApplicantGate(step: { step_key: string; metadata?: any }, journeyType: string) {
+async function perApplicantGate(
+  step: { step_key: string; metadata?: any },
+  journeyType: string,
+  journeyId: string
+) {
   const rules = resolveServerStepRules(step, journeyType);
   if (rules.scope !== "per_applicant") return { perApplicant: false as const };
 
@@ -29,7 +35,12 @@ async function perApplicantGate(step: { step_key: string; metadata?: any }, jour
   const details = (profileRow?.profile_details || {}) as { candidates?: unknown };
   const roster = Array.isArray(details.candidates) ? (details.candidates as CandidateProfile[]) : [];
   const candidate = findApplicantOwnerForJourneyKey(roster, journeyType);
-  const progress = aggregateForStep(rules, step.metadata, buildApplicantRoster(candidate));
+  // Per-person facts (own interview outcome) decide who a post-interview step is for.
+  const applicants = attachApplicantFacts(
+    buildApplicantRoster(candidate),
+    await loadApplicantFactsMetadata(supabase, journeyId)
+  );
+  const progress = aggregateForStep(rules, step.metadata, applicants);
   return { perApplicant: true as const, isComplete: progress.isComplete };
 }
 
@@ -146,7 +157,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       const chapter = await db.getChapterDB(existing.chapter_id);
       const journey = chapter ? await db.getJourneyDB(chapter.journey_id) : null;
       if (journey) {
-        const gate = await perApplicantGate(existing, journey.journey_type);
+        const gate = await perApplicantGate(existing, journey.journey_type, journey.id);
         if (gate.perApplicant) {
           return NextResponse.json(
             {
@@ -233,7 +244,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       );
     }
 
-    const gate = await perApplicantGate(step, journey.journey_type);
+    const gate = await perApplicantGate(step, journey.journey_type, journey.id);
     if (gate.perApplicant && !gate.isComplete) {
       return NextResponse.json(
         {

@@ -11,6 +11,7 @@ import {
   getActiveStepsForStage,
 } from "./journeyHelpers";
 import { useCandidate } from "@/app/context/CandidateContext";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { getNextTodoApplicantForStep } from "@/lib/journey/applicantHelpers";
 import { isPerApplicantStep } from "@/lib/journey/applicantScope";
@@ -699,7 +700,11 @@ export function DashboardView({
   // F-4: identify the person on the next-up card. What counts as "next" is unchanged
   // (first incomplete PARENT step); only the hero copy and Continue target change.
   const { t } = useLanguage();
-  const activeApplicants = candidateCtx?.activeApplicants;
+  const ctxApplicants = candidateCtx?.activeApplicants;
+  const activeApplicants = useMemo(
+    () => attachApplicantFacts(ctxApplicants ?? [], state.metadata),
+    [ctxApplicants, state.metadata]
+  );
   const nextApplicant = useMemo(() => {
     const step = nextActionData?.step;
     if (!step || !isPerApplicantStep(step)) return null;
@@ -711,14 +716,11 @@ export function DashboardView({
   }, [nextActionData, state.applicantProgressByStep, activeApplicants]);
   const heroNextAction = useMemo(() => {
     if (!nextActionData || !nextApplicant) return nextActionData;
-    const baseName = nextActionData.step.step_name || (nextActionData.step as any).name || "";
-    return {
-      ...nextActionData,
-      step: {
-        ...nextActionData.step,
-        step_name: `${baseName} - ${t("journeyApplicants.nextPerson", { name: nextApplicant.fullName })}`,
-      },
-    };
+    // The step name stays the heading; the person is a separate subtitle. Same fallback as
+    // the step screens: a person with no saved name shows their relation ("You", "Spouse").
+    const personName =
+      nextApplicant.fullName?.trim() || t(`journeyApplicants.relation.${nextApplicant.relation}`);
+    return { ...nextActionData, forPerson: personName };
   }, [nextActionData, nextApplicant, t]);
 
   const [nvcCaseNum, setNvcCaseNum] = useState<string | undefined>(undefined);

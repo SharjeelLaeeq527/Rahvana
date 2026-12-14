@@ -78,6 +78,103 @@ function formatDob(dob?: string): string | null {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
+/** A real calendar date (YYYY-MM-DD), not in the future. */
+function isValidPastDob(dob: string, todayMax: string): boolean {
+  return calculateUtcAge(dob) !== null && dob <= todayMax;
+}
+
+/**
+ * Shows "Born <date>" with an Edit link, or an "Add date of birth" link when none is
+ * saved. Age-based tasks (police certificate from 16) need every person's date of birth.
+ */
+function DobEditor({
+  dob,
+  personName,
+  disabled,
+  todayMax,
+  suffix,
+  onSave,
+}: {
+  dob?: string;
+  personName: string;
+  disabled: boolean;
+  todayMax: string;
+  suffix?: string;
+  onSave: (dob: string) => Promise<boolean>;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(dob || "");
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async () => {
+    const trimmed = value.trim();
+    if (!isValidPastDob(trimmed, todayMax)) {
+      setError("Enter a valid date of birth that is not in the future.");
+      return;
+    }
+    setError(null);
+    if (await onSave(trimmed)) setEditing(false);
+  };
+
+  if (!editing) {
+    return (
+      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] text-subtle">
+        {dob ? (
+          <span>
+            Born {formatDob(dob)}
+            {suffix || ""}
+          </span>
+        ) : (
+          <span>No date of birth saved. Age-based tasks need it.</span>
+        )}
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => {
+            setValue(dob || "");
+            setError(null);
+            setEditing(true);
+          }}
+          className="font-semibold text-brand-text underline-offset-2 hover:underline disabled:opacity-60"
+        >
+          {dob ? "Edit" : "Add date of birth"}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+      <input
+        type="date"
+        value={value}
+        max={todayMax}
+        disabled={disabled}
+        aria-label={`${personName}'s date of birth`}
+        onChange={(e) => setValue(e.target.value)}
+        className="rounded-[8px] border border-line bg-surface px-2 py-1 text-[12.5px] text-strong"
+      />
+      <button
+        type="button"
+        disabled={disabled || !value}
+        onClick={() => void save()}
+        className="rounded-[8px] bg-primary px-3 py-1 text-[12px] font-semibold text-primary-foreground disabled:opacity-60"
+      >
+        Save
+      </button>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => setEditing(false)}
+        className="text-[12px] font-semibold text-subtle hover:underline"
+      >
+        Cancel
+      </button>
+      {error && <span className="w-full text-[12px] text-danger">{error}</span>}
+    </div>
+  );
+}
+
 export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
   tool,
   state,
@@ -266,6 +363,43 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
     );
   };
 
+  const handleSetDob = (person: JourneyApplicant, dob: string): Promise<boolean> =>
+    persist(
+      derivatives.map((d) => (d.id === person.id ? { ...d, dateOfBirth: dob } : d)),
+      person.id,
+      `Saved ${person.fullName}'s date of birth.`
+    );
+
+  /**
+   * The sibling's own date of birth lives on the candidate profile. Without it the police
+   * certificate step cannot tell whether they are 16 or older.
+   */
+  const principalDob = candidateCtx?.activeCandidate?.dateOfBirth;
+  const handleSetPrincipalDob = async (dob: string): Promise<boolean> => {
+    const candidateId = candidateCtx?.activeCandidate?.id;
+    if (!candidateId || !candidateCtx?.updateCandidate) {
+      setErrorMsg("Could not find your sibling's profile. Refresh the page and try again.");
+      return false;
+    }
+    if (guard && !guard()) return false;
+    setErrorMsg(null);
+    setSavedNote(null);
+    setSavingKey("principal");
+    try {
+      const ok = await candidateCtx.updateCandidate(candidateId, { dateOfBirth: dob });
+      if (!ok) {
+        setErrorMsg("Not saved. Check your connection and try again.");
+        return false;
+      }
+      // Age-based steps (police certificate) recount who they are for
+      if (actions.refreshProgress) await actions.refreshProgress();
+      setSavedNote(`Saved ${principalName}'s date of birth.`);
+      return true;
+    } finally {
+      setSavingKey(null);
+    }
+  };
+
   const handleConfirmRemove = async (person: JourneyApplicant) => {
     if (!removing?.reason) return;
     const ok = await persist(
@@ -373,7 +507,17 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
                   Sibling, main applicant
                 </span>
+                {savingKey === "principal" && (
+                  <Loader2 size={14} className="animate-spin text-subtle" aria-label="Saving" />
+                )}
               </div>
+              <DobEditor
+                dob={principalDob}
+                personName={principalName}
+                disabled={busy}
+                todayMax={todayMax}
+                onSave={handleSetPrincipalDob}
+              />
             </div>
             <span className="text-[12px] font-semibold text-[#6b8097]">Always coming now</span>
           </div>
@@ -410,14 +554,18 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                         <Loader2 size={14} className="animate-spin text-[#6b8097]" aria-label="Saving" />
                       )}
                     </div>
-                    {person.dateOfBirth && (
-                      <div className="mt-0.5 text-[12px] text-[#6b8097]">
-                        Born {formatDob(person.dateOfBirth)}
-                        {rel === "Child" && age !== null && age >= 18
+                    <DobEditor
+                      dob={person.dateOfBirth}
+                      personName={person.fullName}
+                      disabled={busy}
+                      todayMax={todayMax}
+                      suffix={
+                        rel === "Child" && age !== null && age >= 18
                           ? " - check them in Child Age Watch"
-                          : ""}
-                      </div>
-                    )}
+                          : ""
+                      }
+                      onSave={(dob) => handleSetDob(person, dob)}
+                    />
                     <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-[#3a4f63]">
                       <input
                         type="checkbox"

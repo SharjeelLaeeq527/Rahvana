@@ -139,12 +139,16 @@ export function createFakeSupabase(tables: Record<string, Row[]>, options: FakeO
       return { data: first, error: null };
     };
 
+    /** Column value; "a.b.c" follows an embedded resource, like PostgREST's !inner filters. */
+    const field = (r: Row, k: string): unknown =>
+      k.includes(".") ? k.split(".").reduce<any>((o, part) => (o == null ? o : o[part]), r) : r[k];
+
     const b: any = {
       select: () => b,
-      eq: (k: string, v: unknown) => (filters.push((r) => r[k] === v), b),
-      neq: (k: string, v: unknown) => (filters.push((r) => r[k] !== v), b),
-      is: (k: string, v: unknown) => (filters.push((r) => (r[k] ?? null) === v), b),
-      in: (k: string, vs: unknown[]) => (filters.push((r) => vs.includes(r[k])), b),
+      eq: (k: string, v: unknown) => (filters.push((r) => field(r, k) === v), b),
+      neq: (k: string, v: unknown) => (filters.push((r) => field(r, k) !== v), b),
+      is: (k: string, v: unknown) => (filters.push((r) => (field(r, k) ?? null) === v), b),
+      in: (k: string, vs: unknown[]) => (filters.push((r) => vs.includes(field(r, k))), b),
       like: (k: string, p: string) => (filters.push((r) => likeToRegex(p).test(String(r[k] ?? ""))), b),
       ilike: (k: string, p: string) =>
         (filters.push((r) => likeToRegex(p, "i").test(String(r[k] ?? ""))), b),

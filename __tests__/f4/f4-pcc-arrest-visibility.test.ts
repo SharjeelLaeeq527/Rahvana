@@ -89,3 +89,26 @@ describe("F-4 step 3.3 police certificate: under-16 with an arrest record", () =
     ).toBe(false);
   });
 });
+
+describe("F-4 step 3.3 police certificate: sibling with no date of birth on file", () => {
+  // The sibling's own DOB is often not saved. Hiding the police certificate step on that
+  // guess left adult siblings without it.
+  it("still shows the step (server flag matches the client helper)", () => {
+    const principal = person({ id: "principal", relation: "Principal", dateOfBirth: undefined });
+    expect(computeF4VisibilityFlags([principal], NOW).has_applicant_needing_pcc).toBe(true);
+    expect(deriveDerivativeCaseFlags([], NOW, undefined).has_applicant_needing_pcc).toBe(true);
+  });
+
+  it("does not treat a derivative with no DOB as 16+", () => {
+    const principal = person({ id: "principal", relation: "Principal", dateOfBirth: "2012-01-01" });
+    const noDobChild = person({ dateOfBirth: undefined });
+    expect(computeF4VisibilityFlags([principal, noDobChild], NOW).has_applicant_needing_pcc).toBe(false);
+  });
+
+  it("asks for the sibling's DOB on the step instead of silently dropping them", () => {
+    const principal = person({ id: "principal", relation: "Principal", dateOfBirth: undefined });
+    expect(getApplicantsMissingDobForStep(pccStep, [principal]).map((p) => p.id)).toEqual([
+      "principal",
+    ]);
+  });
+});
