@@ -80,9 +80,34 @@ describe("detectF4EligibilityRisks: adoption and father branches", () => {
     expect(ids({ q2: { q2s1: "half_father", q2s2: "no", q2s3: "bona_fide", q2s2b: "sequential" } })).toEqual([]);
   });
 
-  it("flags overlapping marriages for review", () => {
-    expect(ids({ q2: { q2s1: "half_father", q2s2: "yes", q2s2b: "overlapping" } })).toEqual([
+});
+
+describe("detectF4EligibilityRisks: quest screens added in the Dec 2026 rewrite", () => {
+  it("flags overlapping paternal marriages from q2s2c", () => {
+    expect(ids({ q2: { q2s1: "half_father", q2s2: "yes", q2s2b: "yes", q2s2c: "overlapping" } })).toEqual([
       "f4_father_overlapping_marriages:warning",
+    ]);
+  });
+
+  it("flags an earlier marriage that did not end before the later one (q2s2b)", () => {
+    expect(ids({ q2: { q2s1: "half_father", q2s2: "yes", q2s2b: "no", q2s2c: "no_overlap" } })).toEqual([
+      "f4_prior_marriage_not_ended:warning",
+    ]);
+  });
+
+  it("flags a guardianship order instead of a court adoption as critical (q2s5d)", () => {
+    expect(
+      ids({ q2: { q2s1: "adopted", q2s5: "yes", q2s5b: "yes", q2s5c: "yes", q2s5d: "no" } })
+    ).toEqual(["f4_adoption_not_court_decree:critical"]);
+  });
+
+  it("warns when a continuing step-family relationship is not documented (q2s4c)", () => {
+    const base = { q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing" };
+    expect(ids({ q2: { ...base, q2s4c: "relationship_no_evidence" } })).toEqual([
+      "f4_step_relationship_undocumented:warning",
+    ]);
+    expect(ids({ q2: { ...base, q2s4c: "yes" } })).toEqual([
+      "f4_step_relationship_continuing:advisory",
     ]);
   });
 });

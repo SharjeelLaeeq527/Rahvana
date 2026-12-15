@@ -73,7 +73,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   const [selectedChapterIdx, setSelectedChapterIdx] = useState<number>(0);
   // F-4: person whose sub-task is open on a per_applicant step (null otherwise)
   const [selectedApplicantId, setSelectedApplicantId] = useState<string | null>(null);
-  const activeApplicants = useActiveApplicantsSafe();
+  const activeApplicants = useActiveApplicantsSafe(state.metadata);
   const { t } = useLanguage();
   const [activeToolKey, setActiveToolKey] = useState<string | null>(null);
   // When a tool is launched from a specific roadmap step (e.g. the Medical/PCC module

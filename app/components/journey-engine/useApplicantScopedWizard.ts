@@ -5,18 +5,25 @@ import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { JourneyApplicant } from "@/types/applicant";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { isApplicantScopedKey } from "@/lib/journey/applicantDataKeys";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
 
 /**
  * Principal + derivatives of the active candidate, or [] outside a CandidateProvider
  * (same defensive pattern StepView/DashboardView already use for useCandidate()).
+ * Pass the journey's (unscoped) metadata to attach each person's facts (interview
+ * outcome, 221(g) subtype), so per-person steps list only the people they apply to.
  */
-export function useActiveApplicantsSafe(): JourneyApplicant[] {
+export function useActiveApplicantsSafe(
+  metadata?: Record<string, unknown> | null
+): JourneyApplicant[] {
+  let applicants: JourneyApplicant[];
   try {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    return useCandidate().activeApplicants ?? [];
+    applicants = useCandidate().activeApplicants ?? [];
   } catch {
-    return [];
+    applicants = [];
   }
+  return useMemo(() => attachApplicantFacts(applicants, metadata), [applicants, metadata]);
 }
 
 type ActionsLike = {

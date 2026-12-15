@@ -29,6 +29,7 @@ function toolHasOwnPersonActions(tool: any, stepKey: string): boolean {
   return false;
 }
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import {
   ArrowLeft,
@@ -366,10 +367,12 @@ export const StepView: React.FC<StepViewProps> = ({
 }) => {
   // ── F-4 per-applicant scope (no-op for case-scoped steps and IR-1/IR-2/IR-5) ──
   const { t } = useLanguage();
-  const ctxApplicants = useActiveApplicantsSafe();
+  const ctxApplicants = useActiveApplicantsSafe(rawState.metadata);
   const activeApplicants = useMemo(
     () =>
-      ctxApplicants.length > 0 ? ctxApplicants : resolveApplicantsList(null, rawState.metadata),
+      ctxApplicants.length > 0
+        ? ctxApplicants
+        : attachApplicantFacts(resolveApplicantsList(null, rawState.metadata), rawState.metadata),
     [ctxApplicants, rawState.metadata]
   );
   const rawChapters = data.chapters || (data as any).stages;

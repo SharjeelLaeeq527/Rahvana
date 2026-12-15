@@ -118,8 +118,11 @@ interface CandidateContextType {
     visaCategory?: string;
   }) => Promise<CandidateProfile>;
 
-  /** Update an existing candidate's editable information (name, photo, details). */
-  updateCandidate: (id: string, updates: Partial<CandidateProfile>) => void;
+  /**
+   * Update an existing candidate's editable information (name, photo, details). Local
+   * state changes at once; resolves true once the server has saved it.
+   */
+  updateCandidate: (id: string, updates: Partial<CandidateProfile>) => Promise<boolean>;
 
   /** Remove a candidate profile. Resolves true when the server removed it. */
   removeCandidate: (id: string) => Promise<boolean>;
@@ -438,7 +441,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
 
   // ── Update Candidate ──────────────────────────────────────────────────────
   const updateCandidate = useCallback(
-    (id: string, updates: Partial<CandidateProfile>) => {
+    (id: string, updates: Partial<CandidateProfile>): Promise<boolean> => {
       // Identity and billing fields are server-owned; never apply or send them.
       const editable: Partial<CandidateProfile> = { ...updates };
       delete editable.id;
@@ -460,7 +463,7 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
         // The stored label is server-owned too (the display label comes from customName).
         const serverUpdates: Partial<CandidateProfile> = { ...editable };
         delete serverUpdates.label;
-        fetch("/api/candidate/create", {
+        return fetch("/api/candidate/create", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "update", candidateId: id, updates: serverUpdates }),
@@ -473,12 +476,16 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
                 (typeof err?.error === "string" && err.error) || "Could not save the change.",
                 "error"
               );
+              return false;
             }
+            return true;
           })
           .catch((err) => {
             console.error("[CandidateContext] Network error updating candidate:", err);
+            return false;
           });
       }
+      return Promise.resolve(false);
     },
     [user?.id, updateProfile, showToast]
   );

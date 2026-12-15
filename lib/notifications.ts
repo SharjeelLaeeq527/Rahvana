@@ -261,10 +261,10 @@ export async function sendAppointmentNotification(data: AppointmentNotificationD
         <p style="margin-top: 24px;">Best regards,<br/><strong>The Rahvana Team</strong></p>
       `;
     } else if (status === "cancelled") {
-      subject = `${candidatePrefix}Your Appointment Request Has Been Cancelled`;
+      subject = `${candidatePrefix}Your Appointment Request Has Been Canceled`;
       bodyHtml = `
         <p>Dear ${fullName},</p>
-        <p>Your appointment request has been cancelled.</p>
+        <p>Your appointment request has been canceled.</p>
         
         <div style="background-color: #f9fafb; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin: 24px 0;">
           <h2 style="color: #0d7377; margin-top: 0; font-size: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Request Details</h2>
@@ -360,8 +360,8 @@ function getAppointmentNotificationContent(
       };
     case "cancelled":
       return {
-        title: "Appointment Cancelled",
-        body: `Your ${service} appointment request has been cancelled. If you believe this was an error, please contact our support team.`,
+        title: "Appointment Canceled",
+        body: `Your ${service} appointment request has been canceled. If you believe this was an error, please contact our support team.`,
         priority: "critical",
         actionLabel: "Contact Support",
         actionUrl: "/#contact",
@@ -673,10 +673,10 @@ export async function sendConsultationNotification(data: ConsultationNotificatio
         <p>Please log in to your account or visit the consultation portal to provide this information so we can finalize your booking.</p>
       `;
     } else if (status === "canceled") {
-      subject = `Consultation Request Cancelled - Ref: ${referenceId}`;
+      subject = `Consultation Request Canceled - Ref: ${referenceId}`;
       bodyHtml = `
         <p>Dear ${fullName},</p>
-        <p>We are writing to let you know that your consultation request with reference <span style="font-family: monospace; font-size: 14px; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;">${referenceId}</span> has been cancelled.</p>
+        <p>We are writing to let you know that your consultation request with reference <span style="font-family: monospace; font-size: 14px; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;">${referenceId}</span> has been canceled.</p>
         
         ${
           adminNotes
@@ -761,8 +761,8 @@ function getConsultationNotificationContent(
       };
     case "canceled":
       return {
-        title: "Consultation Cancelled",
-        body: `Your consultation request for "${category}" has been cancelled. ${adminNotes ? `Reason: ${adminNotes}` : "Please contact support for details."}`,
+        title: "Consultation Canceled",
+        body: `Your consultation request for "${category}" has been canceled. ${adminNotes ? `Reason: ${adminNotes}` : "Please contact support for details."}`,
         priority: "critical",
         actionLabel: "Contact Support",
         actionUrl: "/#contact",
@@ -1671,7 +1671,7 @@ export async function sendPoliceVerificationNotification(data: PoliceVerificatio
         <div style="background-color: #f9fafb; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin: 24px 0;">
           <h3 style="color: #0d7377; margin-top: 0; font-size: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Request Summary</h3>
           <p style="margin: 8px 0;"><strong>Tracking ID:</strong> <span style="font-family: monospace; font-size: 14px; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;">${requestId || "N/A"}</span></p>
-          <p style="margin: 8px 0;"><strong>Status:</strong> <span style="color: #dc2626; font-weight: 600;">ACTION REQUIRED / CANCELLED</span></p>
+          <p style="margin: 8px 0;"><strong>Status:</strong> <span style="color: #dc2626; font-weight: 600;">ACTION REQUIRED / CANCELED</span></p>
         </div>
         
         ${

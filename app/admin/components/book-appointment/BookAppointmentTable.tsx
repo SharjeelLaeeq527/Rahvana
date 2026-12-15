@@ -82,27 +82,27 @@ interface Appointment {
 
 const CANCELLATION_TEMPLATES = [
   {
-    value: "Dear Applicant, your appointment booking request has been cancelled as a duplicate request was already found in our system. Please check your existing appointment status or contact support if you believe this is an error.",
+    value: "Dear Applicant, your appointment booking request has been canceled as a duplicate request was already found in our system. Please check your existing appointment status or contact support if you believe this is an error.",
     label: "Duplicate Request",
   },
   {
-    value: "Dear Applicant, we were unable to verify the payment for your appointment. As a result, your booking request has been cancelled. Please initiate a new request and ensure the payment is processed correctly.",
+    value: "Dear Applicant, we were unable to verify the payment for your appointment. As a result, your booking request has been canceled. Please initiate a new request and ensure the payment is processed correctly.",
     label: "Payment Failed",
   },
   {
-    value: "Dear Applicant, the passport details or copy provided in your application do not match our validation criteria or are invalid. Your appointment request has been cancelled. Please re-apply with accurate passport details and a clear scanned copy.",
+    value: "Dear Applicant, the passport details or copy provided in your application do not match our validation criteria or are invalid. Your appointment request has been canceled. Please re-apply with accurate passport details and a clear scanned copy.",
     label: "Invalid Passport Details",
   },
   {
-    value: "Dear Applicant, your appointment request has been cancelled because the required documents (scanned passport, K-1 letter, or confirmation letter) are missing, incomplete, or illegible. Please submit a new request with clear and complete documentation.",
+    value: "Dear Applicant, your appointment request has been canceled because the required documents (scanned passport, K-1 letter, or confirmation letter) are missing, incomplete, or illegible. Please submit a new request with clear and complete documentation.",
     label: "Missing/Unclear Documents",
   },
   {
-    value: "Dear Applicant, as per your request, your appointment booking has been cancelled. If you wish to reschedule in the future, please submit a new request through our portal.",
+    value: "Dear Applicant, as per your request, your appointment booking has been canceled. If you wish to reschedule in the future, please submit a new request through our portal.",
     label: "Client Requested Cancellation",
   },
   {
-    value: "Dear Applicant, your appointment request has been cancelled due to incorrect or invalid details submitted in the form. Please review your details and submit a new request with accurate information.",
+    value: "Dear Applicant, your appointment request has been canceled due to incorrect or invalid details submitted in the form. Please review your details and submit a new request with accurate information.",
     label: "Incorrect/Invalid Information",
   },
   { value: "other", label: "Other (Custom note)" },
@@ -329,7 +329,7 @@ export default function BookAppointmentTable() {
                 { value: "pending", label: "Pending" },
                 { value: "in_progress", label: "In Progress" },
                 { value: "completed", label: "Completed" },
-                { value: "cancelled", label: "Cancelled" },
+                { value: "cancelled", label: "Canceled" },
               ]}
               placeholder="Filter by status"
               className="w-40 [&_button]:w-full [&_button]:min-w-0"
@@ -955,7 +955,7 @@ export default function BookAppointmentTable() {
                               { value: "pending", label: "Pending" },
                               { value: "in_progress", label: "In Progress" },
                               { value: "completed", label: "Completed" },
-                              { value: "cancelled", label: "Cancelled" },
+                              { value: "cancelled", label: "Canceled" },
                             ]}
                             className="w-32 [&_button]:w-full [&_button]:min-w-0"
                           />

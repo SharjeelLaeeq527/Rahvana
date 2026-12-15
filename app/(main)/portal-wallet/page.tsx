@@ -20,6 +20,7 @@ import { useToast } from "@/app/components/shared/ToastProvider";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { usePlan } from "@/app/context/PlanContext";
 import { PageGate } from "@/app/components/entitlements/PageGate";
+import { createClient } from "@/lib/supabase/client";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import {
   canonicalJourneyKey,
@@ -1049,17 +1050,58 @@ const PortalWallet: React.FC = () => {
 };
 
 /**
+ * Tier of the journey the page was opened from (`?journeyId=`, sent by the journey
+ * dashboard), so the lock screen matches that journey's plan. `undefined` while
+ * loading; `null` when there is no journey id (or it is not the user's), which
+ * keeps the account-plan check.
+ */
+function useOpenedFromJourneyTier(): string | null | undefined {
+  const [tier, setTier] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    const journeyId = new URLSearchParams(window.location.search).get("journeyId");
+    if (!journeyId) {
+      setTier(null);
+      return;
+    }
+    let cancelled = false;
+    createClient()
+      .from("journeys")
+      .select("subscription_tier")
+      .eq("id", journeyId)
+      .maybeSingle()
+      .then(({ data }: { data: { subscription_tier: string | null } | null }) => {
+        if (!cancelled) setTier(data ? (data.subscription_tier ?? "free") : null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return tier;
+}
+
+/**
  * Portal wallet is part of the journey plans (Basic and up, `portal_wallet`).
  * The gate wraps the whole page so nothing (credentials included) loads when locked.
  */
-const PortalWalletPage: React.FC = () => (
-  <PageGate
-    feature="portal_wallet"
-    title="Portal Wallet Locked"
-    description="Upgrade your journey plan to keep your NVC, CEAC and courier logins safe in one place."
-  >
-    <PortalWallet />
-  </PageGate>
-);
+const PortalWalletPage: React.FC = () => {
+  const journeyTier = useOpenedFromJourneyTier();
+  if (journeyTier === undefined) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-surface-sunken">
+        <Loader size="lg" text="Loading..." subText="" />
+      </div>
+    );
+  }
+  return (
+    <PageGate
+      feature="portal_wallet"
+      planTier={journeyTier}
+      title="Portal Wallet Locked"
+      description="Upgrade your journey plan to keep your NVC, CEAC and courier logins safe in one place."
+    >
+      <PortalWallet />
+    </PageGate>
+  );
+};
 
 export default PortalWalletPage;

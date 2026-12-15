@@ -111,7 +111,7 @@ errors do **not** fail the build (run `npx tsc --noEmit` manually to check types
 | `app/`          | Next.js App Router. Route groups `(auth)`, `(main)`, `(tools)` (with nested `(tools)/(visa)` and `(tools)/(courier-registration)`), plus `admin/` and `book-consultation/`; `app/api/*` route handlers (~165 `route.ts` across ~45 groups); `app/components/*` (feature components, incl. `journey-engine/`, `journey-spouse/`, `case-health/`, `candidate/`, `payment/`, `followup/`, `visa-checker/`, `chat/`, `seo/`, `Contact/`; `journey-v3/` is a leftover holding only `RegisterReceiptStep.tsx`); `app/context/*` (global providers); `app/constants/`, `app/routes/ProtectedRoute.tsx`; `app/translations/*` (i18n JSON). |
 | `components/`   | Shared/reusable UI: `ui/` (shadcn primitives), `magicui/`, `pricing/`, `resources/`, `tools/`, `chat/`, `blog/`, `policy/`, `seo/`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `lib/`          | **The business-logic core.** Engines and services: journey, entitlements, autoFill, case-strength, ir1-engine, document-vault, document-ocr, notifications/reminders, ceac-tracking, security, guides, plan, usage, supabase clients, stripe, payments, email, interview-prep, questionnaire, visa-checker, profile, api (route guards), easypost, blog, policies, etc. (see 14).                                                                                                                                                                                                                                                  |
-| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk; `f-4` is in progress: routed at `/visa-category/f4-journey` behind `F4_ENABLED`, all three chapters are F-4 content with per-applicant steps (Chapter 2 fact-checked Dec 2026, Chapter 3 not yet reviewed), plan in `docs/f4-implementation-tasks.md`). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
+| `data/`         | Static domain config. **`visa-category/*.json`** = the live journey source of truth (`ir-1`, `ir-2`, `ir-5`, `f-1`, and student journeys for australia, canada, china, germany, italy, uk; `f-4` is in progress: routed at `/visa-category/f4-journey` behind `F4_ENABLED`, all three chapters are F-4 content with per-applicant steps (Chapters 2 and 3 fact-checked Dec 2026), plan in `docs/f4-implementation-tasks.md`). `roadmap.ts` = **legacy** old-schema data used only by home/marketing pages. Also `interview-categories/*`, `visa-checker/*`, and many guide/data JSON files.                                                                                                                                                                                                                                                                          |
 | `types/`        | Shared TypeScript types (`profile.ts` = MasterProfile, `journey-support.ts`, `roadmap.ts`, `notifications.ts`, etc.).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `backend/`      | Python FastAPI service: `app/api/v1/*` endpoints, `app/services/*`, `app/core/form_configs/*` (USCIS form field maps), `data/` (visa bulletin + `iv_data.json`), `modnet/` (git submodule, background-removal model).                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `supabase/`     | `migrations/*` SQL (~97 files) — the database schema, RLS policies, triggers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -333,14 +333,21 @@ hardcoded step positions). Old-dashboard items not yet ported are drafted in `do
 **Dashboard plan locks** come from each DashboardView's `useJourneyPlan` (this journey's tier), passed
 as `locks` + `onUpgrade` into `useJourneyDashboardProps`: `case_strength` locked -> the card shows
 `lockedCaseHealthPreview` (a fixed sample, blurred, never the real score; questionnaires stay usable; Analysis opens
-the upgrade prompt); `tracker_reminders` locked -> Check USCIS opens the upgrade prompt; `document_vault` /
-`portal_wallet` locked -> those quick links open the upgrade prompt instead of navigating. The `/portal-wallet` page
+the upgrade prompt); `tracker_reminders` locked -> Check USCIS opens the upgrade prompt. The Doc Vault /
+Portal wallet quick links always navigate, and each page shows its own `PageGate` lock screen checked
+against the journey's tier (vault: the `?journey=` row; wallet: `?journeyId=`, read in
+`useOpenedFromJourneyTier`, else the account plan). `PageGate` given a `planTier` passes it to its
+`UpgradeModal` as `currentTier`. The prompt is
+`journey-dashboard/JourneyUpgradeModal` (both DashboardViews): it offers tiers above THIS journey's tier (the
+plain `UpgradeModal` uses the account tier and closes itself when nothing is above it), and its Upgrade
+button opens `/pricing` for the journey's category (`lib/pricing/journeyUpgradeHref.ts`), which owns the
+journey-aware checkout. The `/portal-wallet` page
 itself is wrapped in `PageGate feature="portal_wallet"` (Basic+; nothing loads when locked). On the server,
 `/api/uscis-case-status` checks the plan only when the body carries a `journeyId` (the dashboard sends it):
 `lib/uscis/journeyStatusAccess.ts` `canCheckUscisForJourney` = owned journey + its tier + account add-ons, else 403
-`PLAN_REQUIRED`. Calls without a journey id are the standalone Case Status tool, which stays free (decided Nov 2026). The hero's second button is the current step's own
-guide / tool / portal (`lib/journey/dashboard/stepAction.ts` `resolveStepAction`, read from the step JSON:
-`tool_data.type`, `tool_data.launch_module`, `relevantTools`, `guide_card`; toolbox items open in-journey).
+`PLAN_REQUIRED`. Calls without a journey id are the standalone Case Status tool, which stays free (decided Nov 2026). The hero shows only the Continue button (the second
+"open this step's guide / tool / portal" button was removed Dec 2026; `resolveStepAction` in
+`lib/journey/dashboard/stepAction.ts` still fills `hero.next.action` but no skin renders it).
 Mobile has no header row (the page name sits in the active nav bubble) and fits every page to the screen
 (spacing tightens on short phones, then content scales to at most 82%); its calendar adds custom events too, and
 Nearby on the Help page lists only places recorded on the journey (interview location, medical clinic) with directions,
@@ -350,7 +357,7 @@ designs the board at 1340px, scaled to the screen, normally never below 82%. On 
 board (the full board would need < 90%) defaults to the **side layout** (`.frame.side`); larger screens keep tracking
 beside the calendar by default: case tracking becomes a full-height 300px column on the right, the left panel narrows to 430px (the
 journey line scales to it), the middle row keeps only the calendar, and the board is designed at 1520 x 540 so it scales
-larger (about 87% on a 1366x650 viewport instead of 82%). Customise > "Tracking as side column" (`Layout.trackPos`: `auto` = the
+larger (about 87% on a 1366x650 viewport instead of 82%). Customize > "Tracking as side column" (`Layout.trackPos`: `auto` = the
 small-screen default, or an explicit `side` / `row`; per journey in localStorage; shown whenever the board is short, on
 any screen) overrides it. Tracking beside the calendar
 steps through layouts before scaling further: compact (`.frame.cmp`, board < 760: the calendar gets the wider share of the middle row (1.3fr vs tracking
@@ -560,10 +567,24 @@ set ONLY in `FamilyUpdatesTool` (Add & Update Family Members, `step_2_f4_family_
 every add / coming-now switch / remove-with-reason saves straight away through
 `POST /api/candidate/derivatives`), never per step. The footer Next appears only when the
 parent step is complete. `useApplicantScopedWizard` (tools in a
-per-applicant step read/write the selected person). A derivative can carry `hasArrestRecord`
+per-applicant step read/write the selected person). **Per-person facts in `visible_when`:**
+applicant-scoped keys (`interviewOutcome`, `outcome221gSubtype`, ...) are saved per person, so a
+step whose `visible_when` names one (3.11 / 3.11b / 3.12 / 3.13) is shown when the case OR any one
+person matches (`getVisibilityViews` in `lib/journey/applicantFacts.ts`, used by
+`getActiveStepsForStage`), and on a per-applicant step only the people whose OWN facts match get a
+sub-task: `getStepApplicantRules` derives `applicantVisibleWhen.facts` from the step's
+`visible_when`, and callers attach each person's facts with `attachApplicantFacts`
+(`useActiveApplicantsSafe(metadata)` on the client, `loadApplicantFactsMetadata` in the step
+routes). So a family with mixed interview outcomes can finish 3.11 without the person who got a
+221(g). Server step rules come from the JSON first (`resolveServerStepRules`); seeded step
+metadata is never refreshed and is only a fallback. A derivative can carry `hasArrestRecord`
 (set with the "Has ever been arrested" checkbox in `FamilyUpdatesTool`); an
 `applicant_visible_when` with `anyAgeIfArrested: true` then ignores its `minAge` for that person, and
 the server flag `has_applicant_needing_pcc` (16+ OR arrested) gates the police certificate step 3.3.
+A principal with no date of birth counts as 16+ for that flag (same as the client
+`deriveDerivativeCaseFlags`); the sibling's own DOB is entered in `FamilyUpdatesTool` (saved on the
+candidate via `updateCandidate`, which resolves true once the server saved it), which also edits a
+derivative's DOB.
 The principal has no arrest field yet, so an arrested principal under 16 is not covered. Spec: `Docs/IR-1 Roadmap Journey/IR5_JOURNEY_ENABLEMENT_GUIDE.md`
 section 7.
 
@@ -675,7 +696,12 @@ single switch for "this category can hold several beneficiaries"; pricing, check
 and My Journeys all branch on it (do not add new `includes("ir5")` checks). The pricing page
 (`app/(main)/pricing/page.tsx`) has a beneficiary step: for IR-5 the user picks a parent count, and
 an account that already owns IR-5 chooses **Upgrade** (existing candidates, count forced to 1) vs
-**Add candidate** (`?action=add_candidate`, also deep-linked from My Journeys). Checkout
+**Add candidate** (`?action=add_candidate`, also deep-linked from My Journeys). A journey card already
+on Executive (nothing to buy) still offers "See what's included": it opens the plan screen in a view-only mode
+(`viewOnlyVisa` / `isViewOnly`: every plan button disabled, no beneficiary count, no review step, and the
+IR-1 Executive auto-switch to IR-5 is skipped). Only IR-1 can be "maxed": a multi-candidate journey
+(IR-5 / IR-2 / F-4) whose candidates are all on Executive is never blocked; the page switches to
+`add_candidate`, since adding another person is always possible. Checkout
 (`app/api/stripe/checkout`) receives `{ visaCategory, candidateCount, action }`: for
 multi-candidate categories the same-tier/downgrade guard and proration-upgrade path apply ONLY
 when `action === "upgrade"`; otherwise the purchase is an add-candidate purchase (any tier allowed),

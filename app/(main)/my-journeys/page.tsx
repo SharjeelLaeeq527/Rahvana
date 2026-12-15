@@ -137,7 +137,7 @@ const resolveJourneyMeta = (rawId: string): JourneyMeta & { canonicalId: string 
 
   return {
     name: prettyName,
-    description: "A personalised workspace to guide you through your immigration process.",
+    description: "A personalized workspace to guide you through your immigration process.",
     route: getJourneyHrefByType(canonical),
     image: "/assets/images/hero-journey.jpg",
     code: canonical.toUpperCase(),

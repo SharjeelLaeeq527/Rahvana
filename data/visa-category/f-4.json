@@ -7,7 +7,7 @@
     "status": "pending_legal_review",
     "reviewer": null,
     "reviewed_at": null,
-    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 have since been rewritten for F-4 with applicant_scope / per-applicant rules. Chapter 2 was fact-checked and proofread in Dec 2026 (I-601A vs I-601 for applicants abroad, CSPA age for 21+ derivative children, police certificate rule, passport validity per post, Visa Bulletin 'earlier than' cutoff); Chapter 3 has not had that review yet. Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md."
+    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 have since been rewritten for F-4 with applicant_scope / per-applicant rules. Chapter 2 was fact-checked and proofread in Dec 2026 (I-601A vs I-601 for applicants abroad, CSPA age for 21+ derivative children, police certificate rule, passport validity per post, Visa Bulletin 'earlier than' cutoff); Chapter 3 was fact-checked and proofread in Dec 2026 against the CDC polio addendum (updated Dec 10 2026), the Pakistan polio programme travel page, the Islamabad post instructions and Pakistan reciprocity schedule (via search; travel.state.gov blocks direct fetches), and the DOS 180-day administrative processing rule (fixed: chapter duration, police certificate residence and Islamabad refresh rules, CRC / FRC in lieu of birth certificates, passport validity wording, courier return wording). Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md."
   },
   "chapters": [
     {
@@ -491,6 +491,11 @@
                         "outcome": "next"
                       },
                       {
+                        "label": "No, an adoption was completed after these age limits",
+                        "value": "no",
+                        "outcome": "stop"
+                      },
+                      {
                         "label": "Not sure",
                         "value": "unsure",
                         "outcome": "review"
@@ -612,7 +617,7 @@
                     }
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"review\", title: \"Earlier marriage may have overlapped with a later marriage\", body: \"At least one earlier marriage may not have legally ended before a later marriage took place. The validity of the relevant marriages and their effect on the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"review\", title: \"Step-sibling relationship requires legal review\", body: \"The marriage that created the step-sibling relationship has ended. Although a continuing family relationship is reported, continuing contact or supporting evidence does not automatically establish F-4 eligibility. Obtain individual legal review of the circumstances and available evidence before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"Clarify whether adequate documentation exists for the continuing family relationship after the step-marriage ended. USCIS may consider letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"review\", title: \"Earlier marriage may have overlapped with a later marriage\", body: \"At least one earlier marriage may not have legally ended before a later marriage took place. The validity of the relevant marriages and their effect on the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5c'] === 'no') return { state: \"stop\", title: \"The siblings do not share a parent\", body: \"Adopted siblings qualify only when both were, at some point, the child of the same parent, by birth or by adoption. Without a shared parent there is no qualifying sibling relationship.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] !== 'yes') return { state: \"review\", title: \"Step-sibling relationship needs legal review and evidence\", body: \"The marriage that created the step-sibling relationship has ended, and the continuing family relationship is not yet documented. Gather evidence such as letters, emails, call records, photos, records of visits, or financial support, and obtain individual legal review before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"review\", title: \"Step-sibling relationship requires legal review\", body: \"The marriage that created the step-sibling relationship has ended. Although a continuing family relationship is reported, continuing contact or supporting evidence does not automatically establish F-4 eligibility. Obtain individual legal review of the circumstances and available evidence before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -7378,9 +7383,9 @@
       "chapter_key": "chapter_3",
       "chapter_number": 3,
       "chapter_name": "Chapter 3: Medical + Interview",
-      "chapter_description": "Case-level interview notification, followed by each applicant's medical examination, document preparation, interview attendance, and any additional processing (221(g)).",
+      "chapter_description": "After the interview appointment arrives, each applicant completes a medical examination, gathers documents, prepares for and attends the interview, and follows any additional processing (221(g)).",
       "timeline": "NVC generally sends the interview appointment notice approximately 2-3 months before the interview. Actual scheduling depends on visa availability and Embassy capacity.",
-      "estimated_duration_months": "18 - 24",
+      "estimated_duration_months": "2 - 4",
       "display_order": 3,
       "steps": [
         {
@@ -7507,7 +7512,7 @@
                   "items": [
                     "Your immigrant visa interview appointment letter",
                     "Your valid passport",
-                    "Six recently taken passport-sized colour photographs",
+                    "Six recently taken passport-sized color photographs",
                     "Your DS-260 confirmation page",
                     "A copy of your immunization or vaccination records",
                     "Medical records and test results relating to major illnesses, previous surgeries, or ongoing treatment"
@@ -7572,7 +7577,7 @@
           "step_number": 2,
           "step_name": "Obtain Polio Vaccination Certificate",
           "step_short_description": "Required polio vaccination and documentation for applicants examined in Pakistan",
-          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before travelling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
+          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before traveling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
           "who": "Each active applicant (Principal, Spouse, and Child)",
           "where": "U.S. Embassy-approved Panel Physician / District Health Office / NADRA NIMS Portal",
           "timeline": "Complete before travel to the United States; coordinate vaccination with the medical examination",
@@ -7737,7 +7742,7 @@
               {
                 "label": "Step 5 of 5",
                 "heading": "Check Pakistan's outbound travel certificate requirements",
-                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travellers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
+                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travelers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
                 "vLabel": "Pakistan International Travel",
                 "visual": {
                   "title": "How to obtain your Pakistan travel certificate",
@@ -7784,7 +7789,7 @@
           "step_type": "tool",
           "who": "Each active applicant aged 16 or older, and any younger applicant who has ever been arrested (Principal, Spouse, and Child)",
           "where": "Pakistan police authorities / Rahvana Sindh Service",
-          "timeline": "3-14 days",
+          "timeline": "Varies by province and police office",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
             "relation": ["Principal", "Spouse", "Child"],
@@ -7799,8 +7804,8 @@
           "is_required": true,
           "display_order": 3,
           "actions": [
-            "Apply at Police Khidmat Markaz or online",
-            "Provide CNIC, passport, affidavit if needed",
+            "Apply to the police office for the province on your CNIC (for example a Police Khidmat Markaz in Punjab)",
+            "Provide your CNIC, passport, and any other documents the police office asks for",
             "Submit your police certificate application",
             "Save your receipt or application reference number",
             "Track your application until the certificate is issued",
@@ -7919,7 +7924,7 @@
                   "title": "Basic eligibility",
                   "items": [
                     "Applicants aged 16 or older generally need police certificates",
-                    "Applicants aged 16 or older need a Pakistan police certificate if they have lived in Pakistan for at least six months",
+                    "Applicants aged 16 or older need a Pakistan police certificate if they have lived in Pakistan for more than six months",
                     "Additional certificates may be needed from other countries based on residence history",
                     "A police certificate may be required at any age if the applicant has been arrested or a police record may exist"
                   ]
@@ -7940,7 +7945,7 @@
                   "items": [
                     "Country of nationality: if you lived there for more than six months at any time",
                     "Current country of residence, if different from your nationality: if you lived there for more than six months",
-                    "Previous countries of residence: if you lived there for 12 months or more after turning 16",
+                    "Previous countries of residence: if you lived there for more than 12 months after turning 16",
                     "Any country or city where you were arrested: regardless of how long you lived there or your age at the time"
                   ]
                 },
@@ -7960,7 +7965,7 @@
                   "title": "Where to apply",
                   "sub": "Contact the relevant Police Facilitation Center or local police office for the application procedure in your province.",
                   "items": [
-                    "Sindh: Apply through the relevant Sindh Police office or Police Record Verification System",
+                    "Sindh: Apply through Sindh Police, or use Rahvana's Sindh application service",
                     "Punjab: Apply through a Punjab Police Khidmat Markaz",
                     "Other provinces: Contact the relevant provincial police authority for its current procedure"
                   ]
@@ -7997,7 +8002,7 @@
                     "You have checked whether any additional country-specific certificates are required"
                   ]
                 },
-                "note": "The Department of State generally considers police certificates valid for two years. Islamabad is stricter: if you are over 16 and submitted your certificate to NVC more than one year ago, get a more recent one for the interview. Also get a new certificate if you turned 16 after your case became documentarily complete, or if your certificate will expire before the interview.",
+                "note": "The Department of State generally considers police certificates valid for two years. Islamabad is stricter: if you are over 16, lived in the issuing country for more than a year, and submitted that certificate to NVC more than one year ago, get a more recent one for the interview. This applies to most applicants living in Pakistan. Also get a new certificate if you turned 16 after your case became documentarily complete, or if your certificate will expire before the interview.",
                 "alert": "Bring the original police certificate to your immigrant visa interview. For an updated certificate, follow the Islamabad instructions and your appointment letter on whether to upload it to CEAC or bring it to the interview.",
                 "nav": {
                   "back": true,
@@ -8126,7 +8131,7 @@
               },
               {
                 "label": "Step 6 of 6",
-                "heading": "After the exam, confirm your results",
+                "heading": "After the exam: confirm your results",
                 "instruction": "After your examination, the physician will either send the results directly to the U.S. Embassy or provide them to you in a sealed envelope. Confirm which process applies to you and when the results are expected to be ready.",
                 "vlabel": "Post-Exam",
                 "visual": "<div style=\"background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:14px 16px\"><div style=\"font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px\">Exam complete</div><div style=\"font-size:12px;color:var(--ink-soft);line-height:1.5\">If you receive a sealed envelope, do not open it. Bring it to your visa interview. You do not need to bring your X-rays to the interview unless you have tuberculosis (TB). Carry them with you on your first trip to the United States.</div></div>"
@@ -8238,7 +8243,7 @@
               "groups": [
                 {
                   "id": "civil",
-                  "label": "Bring, Original Civil & Relationship Documents",
+                  "label": "Bring: Original Civil & Relationship Documents",
                   "badge": "Required",
                   "items": [
                     {
@@ -8249,7 +8254,7 @@
                       "sections": [
                         {
                           "t": "What to bring",
-                          "c": "<p>Bring each applicant's current, unexpired original passport. It must be valid for at least six months beyond the intended date of entry into the United States. Also bring relevant prior passports containing previous U.S. visas or travel history.</p>"
+                          "c": "<p>Bring each applicant's current, unexpired original passport. Check the U.S. Embassy Islamabad instructions for passport validity; to be safe, make sure it is valid at least six months beyond your expected travel date. Also bring relevant prior passports containing previous U.S. visas or travel history.</p>"
                         },
                         {
                           "t": "Photocopy",
@@ -8273,7 +8278,7 @@
                         },
                         {
                           "t": "Important",
-                          "c": "<p>Pakistan's reciprocity schedule also lists certain NADRA records, such as a CRC (B-Form) or Family Registration Certificate (FRC), as alternate or supplementary civil records. Do not assume these automatically replace the birth certificate required by the Embassy; follow the documents accepted for your case.</p>"
+                          "c": "<p>Pakistan's reciprocity schedule says a NADRA Child Registration Certificate (CRC, B-Form) or Family Registration Certificate (FRC) may be used in lieu of a birth registration certificate. For an F-4 case the record must name the parents so the common parent is shown. An FRC lists only relatives registered with NADRA.</p>"
                         }
                       ]
                     },
@@ -8377,7 +8382,7 @@
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad asks applicants over 16 for a more recent certificate if the one submitted to NVC is more than one year old. Also get a new one if the applicant turned 16 after the case became documentarily complete, or if the certificate expires before the interview.</p>"
+                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad asks applicants over 16 for a more recent certificate if they lived in the issuing country for more than a year and the one submitted to NVC is more than one year old. Also get a new one if the applicant turned 16 after the case became documentarily complete, or if the certificate expires before the interview.</p>"
                         }
                       ]
                     },
@@ -8397,7 +8402,7 @@
                 },
                 {
                   "id": "financial",
-                  "label": "Bring, Financial & Sponsor Documents",
+                  "label": "Bring: Financial & Sponsor Documents",
                   "badge": "Required for family-based cases",
                   "items": [
                     {
@@ -8476,7 +8481,7 @@
                 },
                 {
                   "id": "interview-day",
-                  "label": "Bring, Interview Day and Conditional Documents",
+                  "label": "Bring: Interview Day and Conditional Documents",
                   "badge": "Required if applicable",
                   "items": [
                     {
@@ -8511,7 +8516,7 @@
                       "id": "photos",
                       "icon": "camera",
                       "title": "Two Recent Visa Photographs per Applicant",
-                      "sub": "Two identical 5 cm × 5 cm color photographs for each applicant",
+                      "sub": "Two identical 5 cm x 5 cm color photographs for each applicant",
                       "sections": [
                         {
                           "t": "What to bring",
@@ -8519,7 +8524,7 @@
                         },
                         {
                           "t": "Photo requirements",
-                          "c": "<p>Use a plain white or off-white background, a front-facing view, and the required 5 cm × 5 cm dimensions. Follow the official U.S. visa photograph requirements.</p>"
+                          "c": "<p>Use a plain white or off-white background, a front-facing view, and the required 5 cm x 5 cm dimensions. Follow the official U.S. visa photograph requirements.</p>"
                         }
                       ]
                     },
@@ -8599,7 +8604,7 @@
                 },
                 {
                   "id": "organization",
-                  "label": "Recommended, Organization Items",
+                  "label": "Recommended: Organization Items",
                   "badge": "Recommended",
                   "items": [
                     {
@@ -8844,7 +8849,7 @@
               "heading": "Step-by-step guide from arrival to outcome",
               "icon": "building",
               "cues": [
-                "Arrival timing and embassy entry is strict",
+                "Strict arrival timing and embassy entry rules",
                 "Security, biometrics, and document intake",
                 "Consular interview flow and common questions",
                 "Possible outcomes and next steps"
@@ -8860,7 +8865,7 @@
               },
               {
                 "label": "Step 2 of 8",
-                "heading": "Arrive early, Embassy entry is strict",
+                "heading": "Arrive early: Embassy entry is strict",
                 "instruction": "Arrive at the Diplomatic Shuttle Service building (Avenue 3, Quaid-i-Azam University Road, G-5) 30 minutes before your appointment. The shuttle takes you to the Embassy. Allow extra time for traffic.",
                 "vlabel": "Arrival Timing",
                 "note": "The Embassy is in the Diplomatic Enclave and can only be reached by the diplomatic shuttle. Follow the current shuttle and entry instructions provided by the Embassy.",
@@ -8908,7 +8913,7 @@
                 "heading": "Possible outcomes after the interview",
                 "instruction": "The officer will explain the next steps for your case. Your application may be approved, refused under a specific legal provision, or refused under Section 221(g) while additional documents or administrative processing are required. Follow the written instructions you receive.",
                 "vlabel": "Interview Outcomes",
-                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Possible case outcomes</div><div class=\"mock-row\">Approved, visa printing and issuance follow <span class=\"mock-badge-green\">Approved</span></div><div class=\"mock-row\">221(g), additional documents or administrative processing <span class=\"mock-badge-amber\">Further action</span></div><div class=\"mock-row\">Refused under another legal ground <span class=\"mock-badge-blue\">Refused</span></div></div>"
+                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Possible case outcomes</div><div class=\"mock-row\">Approved: visa printing and issuance follow <span class=\"mock-badge-green\">Approved</span></div><div class=\"mock-row\">221(g): additional documents or administrative processing <span class=\"mock-badge-amber\">Further action</span></div><div class=\"mock-row\">Refused under another legal ground <span class=\"mock-badge-blue\">Refused</span></div></div>"
               }
             ],
             "checklists": [
@@ -8925,7 +8930,7 @@
                   "Birth certificates of all the principal applicant's children",
                   "Original police certificates, where required",
                   "DS-260 confirmation page",
-                  "Two recent 5 cm × 5 cm photographs per applicant",
+                  "Two recent 5 cm x 5 cm photographs per applicant",
                   "Required English translations and photocopies",
                   "Form I-864 and sponsor evidence, as applicable",
                   "Joint sponsor documents, if applicable",
@@ -8941,10 +8946,10 @@
                 "items": [
                   "Arriving without the printed appointment letter",
                   "Bringing electronic devices, backpacks, briefcases, cloth bags or zip folders (the Embassy has no storage for them)",
-                  "Disorganized packet, makes document retrieval slow and stressful",
+                  "A disorganized packet, which makes finding documents slow and stressful",
                   "Answers inconsistent with DS-260 information",
                   "Giving incomplete, inconsistent, or speculative answers instead of answering directly and truthfully",
-                  "Arriving late, embassy entry is strictly time-controlled",
+                  "Arriving late (embassy entry is strictly time-controlled)",
                   "Failing to bring the petitioner's original or certified birth certificate",
                   "Bringing only CEAC printouts instead of required original or certified civil records",
                   "Using an expired or no-longer-valid police certificate",
@@ -8956,9 +8961,9 @@
               "Arrive at the shuttle service building 30 minutes before your appointment",
               "Carry your documents in a plastic bag, organized with labeled tabs",
               "Answer only what is asked, concisely and truthfully",
-              "Stay calm, nervousness is normal and expected",
+              "Stay calm; nervousness is normal and expected",
               "Have originals on top and copies in a separate section",
-              "If unsure of an answer, say so calmly, do not guess"
+              "If unsure of an answer, say so calmly; do not guess"
             ],
             "outcomes": [
               {
@@ -9028,13 +9033,13 @@
               {
                 "id": "approved",
                 "label": "Approved",
-                "description": "The officer approved your visa application. The Embassy will keep your passport to issue the visa and then return it to you by courier.",
+                "description": "The officer approved your visa application. The Embassy keeps your passport to print the visa, then returns it through the pick-up location or delivery option you registered.",
                 "icon": "check-circle"
               },
               {
                 "id": "221g",
                 "label": "221(g) Refusal",
-                "description": "The officer issued a 221(g) notice. This is not a final denial, your case may require additional documents or further review.",
+                "description": "The officer issued a 221(g) notice. This is not a final denial; your case may require additional documents or further review.",
                 "badge": "More steps ahead",
                 "badgeType": "amber",
                 "icon": "clipboard"
@@ -9064,11 +9069,11 @@
                 {
                   "id": "further_review",
                   "label": "My case was placed in further review / administrative processing",
-                  "sub": "No specific documents were requested, the case just needs more time"
+                  "sub": "No specific documents were requested; the case just needs more time"
                 },
                 {
                   "id": "both",
-                  "label": "Both, documents requested and further review",
+                  "label": "Both: documents requested and further review",
                   "sub": "Documents were requested and the case also requires additional review"
                 },
                 {
@@ -9160,7 +9165,7 @@
                 ]
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice; always verify with official sources."
           }
         },
         {
@@ -9210,12 +9215,12 @@
             ],
             "congratulations": {
               "eyebrow": "Visa approved",
-              "title": "Your visa has been approved, congratulations.",
+              "title": "Congratulations, your visa has been approved.",
               "body": "The consular officer has approved your immigrant visa. Your passport will be returned through the courier service you registered with. Track the shipment, verify your visa details once received, and prepare for your move."
             },
             "checklist": [
               "Log into your USVisaScheduling account and review your delivery details",
-              "Track the shipment, delivery typically takes a few business days",
+              "Track the shipment; delivery time varies, so check the portal for updates",
               "When received, verify your name, date of birth, and visa category",
               "Check the visa expiration date and enter the United States before it expires",
               "Review any annotations or special instructions printed on your visa",
@@ -9313,7 +9318,7 @@
               }
             ],
             "explainer": {
-              "eyebrow": "221(g), Document Submission Required",
+              "eyebrow": "221(g): Document Submission Required",
               "title": "The embassy needs specific documents from you",
               "body": "A 221(g) notice is not a final refusal. The officer requires additional documents or information before a decision can be made. Gather exactly what was requested, submit via the method stated in the notice as soon as possible, and log your submission below. Once submitted, your case moves into consular review."
             },
@@ -9349,9 +9354,9 @@
               ]
             },
             "action_steps": [
-              "Read the 221(g) letter from start to finish, every word matters",
-              "List every item requested, do not guess or assume scope",
-              "Gather each item exactly as specified, format, translation, notarization if required",
+              "Read the 221(g) letter from start to finish; every word matters",
+              "List every item requested; do not guess or assume scope",
+              "Gather each item exactly as specified (format, translation, notarization if required)",
               "Submit by the method and to the address stated in the notice",
               "Keep a copy of everything you submit",
               "Log the submission date and method in the tracker below"
@@ -9362,7 +9367,7 @@
                 "type": "sky",
                 "icon": "info",
                 "items": [
-                  "Submit exactly what was requested, nothing more, nothing less",
+                  "Submit exactly what was requested: nothing more, nothing less",
                   "If the notice specifies a method (drop box, mail, email), use that method",
                   "Submit the requested documents as soon as possible. Documents sent within one year of the refusal are reconsidered without a new application fee. If nothing is sent within one year, your immigrant visa registration can be terminated",
                   "Keep a complete copy of everything you submit",
@@ -9376,12 +9381,12 @@
                 "items": [
                   "After submission, the consular section reviews what you sent. Some cases also need further administrative processing",
                   "CEAC may show 'Refused' while your case is being reviewed. This is normal for a 221(g) case and is not a final decision",
-                  "Processing time varies according to the individual circumstances of the case, and no fixed completion date can be guaranteed.",
-                  "If the refusal is overcome and the visa is issued, the passport will be returned through the registered passport delivery or pickup process."
+                  "Processing time varies with the circumstances of each case, and no fixed completion date can be guaranteed",
+                  "If the refusal is overcome and the visa is issued, the passport is returned through the pick-up location or delivery option you registered"
                 ]
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice; always verify with official sources."
           },
           "citations": [
             {

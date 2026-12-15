@@ -312,7 +312,7 @@
     {
       "id": "rule-no-us-history-basic-review",
       "name": "No prior U.S. travel - basic admissibility and expectation review",
-      "description": "Children who never travelled to the U.S. still need preparation for standard travel, status, and future-plan questions.",
+      "description": "Children who never traveled to the U.S. still need preparation for standard travel, status, and future-plan questions.",
       "priority": "medium",
       "condition": {
         "type": "AND",

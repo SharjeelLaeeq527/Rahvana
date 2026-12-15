@@ -24,7 +24,8 @@ export interface F4VisibilityProjection {
  * - Excludes removed derivatives from all counts/flags.
  * - Only active non-removed derivatives satisfy spouse/child task visibility so
  *   a parent whose only derivative is "joining_later" does not stay blocked with 0 active tasks.
- * - Uses UTC age >= 16 (never CSPA) and ignores missing/invalid DOBs.
+ * - Uses UTC age >= 16 (never CSPA). A derivative with a missing/invalid DOB is ignored;
+ *   the principal with no DOB counts as 16+.
  */
 export function computeF4VisibilityFlags(
   applicants: JourneyApplicant[],
@@ -45,10 +46,14 @@ export function computeF4VisibilityFlags(
   );
   const derivative_count = nonRemovedDerivatives.length;
 
+  // The sibling (principal) with no date of birth on file counts as 16+: an F-4
+  // beneficiary is nearly always an adult, and hiding the police certificate step on a
+  // guess is worse than showing it (same rule as deriveDerivativeCaseFlags).
   const has_applicant_age_16_plus = applicants.some((a) => {
     if (a.removed || a.status !== "active") return false;
     const age = calculateUtcAge(a.dateOfBirth, now);
-    return age !== null && age >= 16;
+    if (age === null) return a.relation === "Principal";
+    return age >= 16;
   });
 
   const has_applicant_needing_pcc =

@@ -13,6 +13,8 @@ import {
   buildApplicantRoster,
 } from "@/lib/journey/applicantHelpers";
 import { recomputePerApplicantParent } from "@/lib/journey/applicantStepProgressService";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
+import { loadApplicantFactsMetadata } from "@/lib/journey/applicantFactsServer";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import type { CandidateProfile } from "@/types/candidate";
 
@@ -94,7 +96,12 @@ export async function PATCH(
     if (rules.scope !== "per_applicant") {
       return fail(400, "CASE_SCOPED_STEP", "This step is not tracked per applicant.");
     }
-    const applicants = buildApplicantRoster(candidate);
+    // Attach each person's facts (e.g. their own interview outcome): step 3.11 is only
+    // for the people who were approved, 3.11b only for those with a 221(g).
+    const applicants = attachApplicantFacts(
+      buildApplicantRoster(candidate),
+      await loadApplicantFactsMetadata(supabase, journey.id)
+    );
     const applicant = applicants.find((a) => a.id === applicantId);
     if (
       !applicant ||

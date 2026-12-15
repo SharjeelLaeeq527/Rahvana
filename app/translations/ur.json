@@ -4447,7 +4447,7 @@
     "workingOnFor": "آپ یہ مرحلہ اس کے لیے مکمل کر رہے ہیں",
     "formsFilledBy": "فارم {name} بھریں گے",
     "nextPerson": "اگلا: {name}",
-    "missingDob": "عمر پر مبنی کاموں کے لیے {name} کی تاریخ پیدائش درج کریں۔",
+    "missingDob": "عمر پر مبنی کاموں کے لیے Add & Update Family Members میں {name} کی تاریخ پیدائش درج کریں۔",
     "relation": {
       "Principal": "آپ",
       "Spouse": "شریکِ حیات",

@@ -361,7 +361,7 @@ export function DesktopDashboard(props: DashboardSkinProps) {
   const groupCount = (id: string) => groups.find((g) => g.id === id)?.items.length ?? 0;
   const quick: { label: string; icon: IconName; color: string; onClick: () => void }[] = [
     { label: "My requests", icon: "chat", color: "var(--roseD)", onClick: nav.openRequests },
-    { label: "Favourites", icon: "heart", color: "var(--sand)", onClick: nav.openFavourites },
+    { label: "Favorites", icon: "heart", color: "var(--sand)", onClick: nav.openFavourites },
     { label: "Doc Vault", icon: "vault", color: "var(--t3)", onClick: nav.openVault },
     { label: "Portal wallet", icon: "wallet", color: "var(--blueD)", onClick: nav.openWallet },
   ];
@@ -524,7 +524,7 @@ export function DesktopDashboard(props: DashboardSkinProps) {
         ))}
         <nav className="qa" aria-label="Shortcuts">
           {quick.map((q) =>
-            q.label === "Favourites" ? (
+            q.label === "Favorites" ? (
               <div key={q.label} className="qi-w">
                 <button type="button" className={`qi${fanOpen ? " on" : ""}`} aria-expanded={fanOpen} onClick={() => setFanOpen((v) => !v)}>
                   <i style={{ color: q.color }}>
@@ -640,6 +640,11 @@ export function DesktopDashboard(props: DashboardSkinProps) {
                       {hero.totalSteps > 0 && <span>{hero.completedSteps} of {hero.totalSteps} steps done</span>}
                     </div>
                     <h1 title={hero.next.stepName}>{hero.next.stepName}</h1>
+                    {hero.next.forPerson && (
+                      <p className="hfor">
+                        Next up for <b>{hero.next.forPerson}</b>
+                      </p>
+                    )}
                     {fresh && (
                       <p className="hint">
                         Start here. Your roadmap has {hero.totalSteps} steps across {chapters.length} chapters, and your case
@@ -661,22 +666,6 @@ export function DesktopDashboard(props: DashboardSkinProps) {
                     {primaryLabel}
                     {!hero.readOnly && hero.next && !hero.upgradeRequired && <Icon n="arrow" size={16} />}
                   </button>
-                  {hero.next?.action && !hero.readOnly && (
-                    <button
-                      type="button"
-                      className="btn"
-                      title={hero.next.action.label}
-                      onClick={() => {
-                        const a = hero.next!.action!;
-                        if (a.kind === "tool") nav.launchTool(a.componentKey);
-                        else if (a.kind === "link") window.open(a.href, "_blank", "noopener,noreferrer");
-                        else actions.onOpenStep(hero.next!.chapterIndex, hero.next!.stepIndex);
-                      }}
-                    >
-                      {hero.next.action.label}
-                      {hero.next.action.kind === "link" && <Icon n="ext" size={14} />}
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -745,9 +734,9 @@ export function DesktopDashboard(props: DashboardSkinProps) {
                 <button
                   type="button"
                   className="lyb"
-                  aria-label="Customise dashboard"
+                  aria-label="Customize dashboard"
                   aria-expanded={menuOpen}
-                  title="Customise"
+                  title="Customize"
                   onClick={() => setMenuOpen((v) => !v)}
                 >
                   <Icon n="layout" size={18} />
