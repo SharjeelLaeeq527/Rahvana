@@ -77,13 +77,13 @@ export function ApplicantStepActions({
     }
   };
 
-  const shell = `mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#eef3fa] pt-3 ${className}`;
+  const shell = `mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 ${className}`;
 
   if (rosterLater) {
     return (
       <div className={shell}>
-        <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[12.5px] leading-snug text-amber-900">
-          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+        <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[12.5px] leading-snug text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-200">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
           <span>
             <strong>{t("journeyApplicants.joiningLaterTitle", { name })}</strong>{" "}
             {t("journeyApplicants.joiningLaterBody")}
@@ -96,14 +96,14 @@ export function ApplicantStepActions({
   if (stepLater) {
     return (
       <div className={shell}>
-        <p className="text-[12.5px] text-amber-900">
+        <p className="text-[12.5px] text-amber-900 dark:text-amber-200">
           {t("journeyApplicants.stepJoiningLater", { name })}
         </p>
         <button
           type="button"
           disabled={busy}
           onClick={() => run(onReopen)}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3.5 text-[12.5px] font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3.5 text-[12.5px] font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50 dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-950/60"
         >
           {t("journeyApplicants.resumeApplicant", { name })}
         </button>
@@ -127,12 +127,12 @@ export function ApplicantStepActions({
                 if (next) onSelectApplicant?.(next.id);
               })
             }
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#520a50] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#3f073e] disabled:opacity-50"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--rv-ch2)] dark:bg-purple-800 px-4 text-[13px] font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-50"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             {markLabel || t("journeyApplicants.markDone", { name })}
           </button>
-          {hint && <div className="mt-1.5 text-[11.5px] text-[#6b8097]">{hint}</div>}
+          {hint && <div className="mt-1.5 text-[11.5px] text-muted-foreground">{hint}</div>}
         </div>
       </div>
     );
@@ -146,20 +146,20 @@ export function ApplicantStepActions({
           <button
             type="button"
             onClick={() => onSelectApplicant(next.id)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#520a50] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#3f073e]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--rv-ch2)] dark:bg-purple-800 px-4 text-[13px] font-semibold text-white transition-colors hover:opacity-90"
           >
             {t("journeyApplicants.goToPerson", { name: nameOf(next) })}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         ) : (
-          <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#a8d9be] bg-[#e8f5ef] px-4 text-[13px] font-semibold text-[#15744f]">
+          <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-4 text-[13px] font-semibold text-emerald-700 dark:border-emerald-800/50 dark:bg-emerald-950/40 dark:text-emerald-300">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             {summary.isComplete
               ? t("journeyApplicants.allDone", { count: String(summary.counted) })
               : t("journeyApplicants.personDone", { name })}
           </span>
         )}
-        <span className="text-[12px] font-medium text-[#15744f]">
+        <span className="text-[12px] font-medium text-emerald-700 dark:text-emerald-400">
           {next ? t("journeyApplicants.personDone", { name }) : ""}
         </span>
       </div>
@@ -167,7 +167,7 @@ export function ApplicantStepActions({
         type="button"
         disabled={busy}
         onClick={() => run(onReopen)}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-[#55697e] underline-offset-2 hover:underline disabled:opacity-50"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-muted-foreground underline-offset-2 hover:underline disabled:opacity-50"
         title={t("journeyApplicants.markTodoFor", { name })}
       >
         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

@@ -114,10 +114,10 @@ export function AppGroupGrid({
       {/* ── One compact row: title on the left, phone-style folders on the right ── */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <h3 className="text-base font-bold text-foreground">
             Journey Toolbox &amp; Services
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-muted-foreground">
             Integrated tools, guides, and services for this journey
           </p>
         </div>
@@ -140,7 +140,7 @@ export function AppGroupGrid({
                 className="group flex w-[68px] cursor-pointer flex-col items-center gap-1.5 focus:outline-hidden"
               >
                 <span
-                  className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs transition-all group-hover:-translate-y-0.5 group-hover:border-[#0d7377]/40 group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-[#0d7377]/40 dark:border-slate-800 dark:bg-slate-900"
+                  className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-card p-1.5 shadow-xs transition-all group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-primary/40"
                   aria-hidden="true"
                 >
                   {previewItems.map((item, idx) => {
@@ -148,7 +148,7 @@ export function AppGroupGrid({
                     return (
                       <span
                         key={idx}
-                        className="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800"
+                        className="flex h-6 w-6 items-center justify-center rounded-lg bg-muted"
                         style={{ color: group.color }}
                       >
                         <ThumbIcon className="h-3.5 w-3.5" />
@@ -157,7 +157,7 @@ export function AppGroupGrid({
                   })}
                 </span>
 
-                <span className="w-full truncate text-center text-[11px] font-semibold text-slate-600 group-hover:text-[#0d7377] dark:text-slate-300 dark:group-hover:text-teal-400">
+                <span className="w-full truncate text-center text-[11px] font-semibold text-muted-foreground group-hover:text-primary">
                   {group.title}
                 </span>
               </button>

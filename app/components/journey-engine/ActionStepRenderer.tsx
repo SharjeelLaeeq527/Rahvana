@@ -107,44 +107,44 @@ const getTrackingStatusDisplay = (status: any) => {
     pre_transit: {
       icon: <Clock size={16} />,
       label: "Pre-Transit",
-      color: "text-yellow-700",
-      bgColor: "bg-yellow-50",
+      color: "text-yellow-700 dark:text-yellow-300",
+      bgColor: "bg-yellow-50 dark:bg-yellow-950/40",
     },
     in_transit: {
       icon: <Truck size={16} />,
       label: "In Transit",
-      color: "text-blue-700",
-      bgColor: "bg-blue-50",
+      color: "text-blue-700 dark:text-blue-300",
+      bgColor: "bg-blue-50 dark:bg-blue-950/40",
     },
     out_for_delivery: {
       icon: <MapPin size={16} />,
       label: "Out for Delivery",
-      color: "text-blue-700",
-      bgColor: "bg-blue-50",
+      color: "text-blue-700 dark:text-blue-300",
+      bgColor: "bg-blue-50 dark:bg-blue-950/40",
     },
     delivered: {
       icon: <CheckCircle size={16} />,
       label: "Delivered",
-      color: "text-green-700",
-      bgColor: "bg-green-50",
+      color: "text-green-700 dark:text-green-300",
+      bgColor: "bg-green-50 dark:bg-green-950/40",
     },
     available_for_pickup: {
       icon: <Package size={16} />,
       label: "Available for Pickup",
-      color: "text-purple-700",
-      bgColor: "bg-purple-50",
+      color: "text-purple-700 dark:text-purple-300",
+      bgColor: "bg-purple-50 dark:bg-purple-950/40",
     },
     failure: {
       icon: <AlertCircle size={16} />,
       label: "Delivery Failed",
-      color: "text-red-700",
-      bgColor: "bg-red-50",
+      color: "text-red-700 dark:text-red-300",
+      bgColor: "bg-red-50 dark:bg-red-950/40",
     },
     unknown: {
       icon: <Loader size={16} />,
       label: "Pending Status",
-      color: "text-gray-700",
-      bgColor: "bg-gray-50",
+      color: "text-gray-700 dark:text-slate-300",
+      bgColor: "bg-gray-50 dark:bg-slate-800/60",
     },
   };
 
@@ -167,17 +167,17 @@ function PlanTierBadge({ tier }: { tier: PlanTier | null }) {
 
   const styles: Record<string, { wrapper: string; iconClass: string; label: string }> = {
     basic: {
-      wrapper: "border-[#a8d4d4] bg-[#e8f4f4] shadow-sm",
+      wrapper: "border-[#a8d4d4] bg-[#e8f4f4] dark:border-teal-700/60 dark:bg-teal-950/50 shadow-sm",
       iconClass: "plan-icon plan-icon--basic",
       label: "Basic",
     },
     premium: {
-      wrapper: "border-[#c0c0cc] bg-[#f0f0f0] shadow-sm",
+      wrapper: "border-[#c0c0cc] bg-[#f0f0f0] dark:border-slate-600 dark:bg-slate-800 shadow-sm",
       iconClass: "plan-icon plan-icon--premium",
       label: "Premium",
     },
     executive: {
-      wrapper: "border-[#e8c96a] bg-[#fdf6e3] shadow-sm",
+      wrapper: "border-[#e8c96a] bg-[#fdf6e3] dark:border-amber-600/60 dark:bg-amber-950/50 shadow-sm",
       iconClass: "plan-icon plan-icon--executive",
       label: "Executive",
     },
@@ -705,6 +705,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         }
         .asr-title--ch1 { color: var(--rv-ch1); }
         .asr-title--ch2 { color: #27192e; }
+        .dark .asr-title--ch2 { color: var(--foreground); }
         .asr-title--default { color: var(--rv-ch1-text); }
  
         /* ── Description ── */
@@ -746,9 +747,9 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           color: var(--rv-ch1-text);
         }
         .asr-chip--ch2 {
-          background: #f4e6f3;
-          border-color: #d5abd2;
-          color: #520a50;
+          background: var(--rv-ch2-chip-bg);
+          border-color: var(--rv-ch2-chip-border);
+          color: var(--rv-ch2-chip-text);
         }
  
         /* ── Hero Section ── */
@@ -848,8 +849,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           margin-top: 12px;
         }
         .asr-card {
-          background: #fff;
-          border: 1px solid #d7e3ef;
+          background: var(--card);
+          border: 1px solid var(--rv-line);
           border-radius: clamp(14px, 3vw, 20px);
           padding: clamp(14px, 2.5vw, 20px);
           box-shadow: 0 8px 20px rgba(12,27,51,0.04);
@@ -857,13 +858,13 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-card__title {
           font-size: 15px;
           font-weight: 700;
-          color: #0c1b33;
+          color: var(--rv-navy);
           margin-bottom: 6px;
         }
         .asr-card__sub {
           font-size: 13px;
           line-height: 1.55;
-          color: #6b8097;
+          color: var(--rv-muted);
           margin-bottom: 14px;
         }
  
@@ -883,17 +884,17 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #6b8097;
+          color: var(--rv-muted);
         }
         .asr-input {
           padding: 12px 14px;
-          border: 1px solid var(--rv-ch1-feature-bg);
+          border: 1px solid var(--rv-line);
           border-radius: 10px;
           font-size: clamp(13px, 1.8vw, 14px);
           font-family: inherit;
           transition: border-color 0.2s, box-shadow 0.2s;
-          color: var(--rv-ch1-text);
-          background: #fff;
+          color: var(--rv-ink);
+          background: var(--card);
           outline: none;
           width: 100%;
           box-sizing: border-box;
@@ -919,11 +920,11 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           display: flex;
           gap: 12px;
           align-items: flex-start;
-          background: #e8f5ef;
-          border: 1px solid #b8dbc8;
+          background: var(--rv-green-bg);
+          border: 1px solid color-mix(in srgb, var(--rv-green) 35%, transparent);
           border-radius: 14px;
           padding: clamp(12px, 2vw, 14px) 16px;
-          color: #15744f;
+          color: var(--rv-green);
           font-size: clamp(12px, 1.6vw, 13px);
           margin-top: 12px;
         }
@@ -976,8 +977,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         /* ── Action Items Section ── */
         .asr-action-items {
           margin-top: 16px;
-          background: #fff;
-          border: 1px solid #d7e3ef;
+          background: var(--card);
+          border: 1px solid var(--rv-line);
           border-radius: clamp(16px, 3vw, 22px);
           padding: clamp(14px, 2.5vw, 20px);
           box-shadow: 0 8px 22px rgba(12,27,51,0.04);
@@ -987,7 +988,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-weight: 800;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #6b8097;
+          color: var(--rv-muted);
           margin-bottom: 12px;
         }
         .asr-action-item {
@@ -995,8 +996,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           gap: 12px;
           padding: 12px;
           border-radius: 14px;
-          background: #fbfdff;
-          border: 1px solid #e5edf6;
+          background: var(--muted);
+          border: 1px solid var(--rv-line);
           margin-top: 8px;
         }
         .asr-action-item:first-child { margin-top: 0; }
@@ -1004,7 +1005,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           flex: 1;
           font-size: clamp(12px, 1.6vw, 13px);
           line-height: 1.55;
-          color: #6b8097;
+          color: var(--rv-muted);
           min-width: 0;
         }
         .asr-action-item__title {
@@ -1012,14 +1013,14 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-size: clamp(13px, 1.8vw, 14px);
           font-weight: 700;
           margin-bottom: 2px;
-          color: #0c1b33;
+          color: var(--rv-navy);
         }
  
         /* ── Full-Screen Guide Modal ── */
         .asr-guide-modal {
           position: fixed;
           inset: 0;
-          background: white;
+          background: var(--background);
           z-index: 200;
           display: flex;
           flex-direction: column;
@@ -1030,11 +1031,11 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           display: flex;
           align-items: center;
           height: clamp(56px, 8vw, 72px);
-          border-bottom: 1px solid var(--rv-ch1-feature-bg);
+          border-bottom: 1px solid var(--rv-line);
           padding: 0 clamp(12px, 3vw, 24px);
           gap: 16px;
           flex-shrink: 0;
-          background: white;
+          background: var(--card);
         }
         .asr-guide-close-btn {
           width: 36px;
@@ -1077,7 +1078,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-guide-body {
           flex: 1;
           overflow-y: auto;
-          background: #fafcff;
+          background: var(--background);
           padding: clamp(20px, 4vw, 48px) clamp(12px, 4vw, 32px) clamp(24px, 4vw, 40px);
           display: flex;
           flex-direction: column;
@@ -1094,34 +1095,34 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-weight: 800;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #2f6fd4;
+          color: var(--rv-blue);
           margin-bottom: 12px;
         }
         .asr-guide-step-title {
           font-size: clamp(18px, 3.5vw, 26px);
           font-weight: 900;
-          color: #0c1b33;
+          color: var(--rv-navy);
           margin-bottom: 10px;
           line-height: 1.3;
         }
         .asr-guide-step-text {
           font-size: clamp(13px, 1.8vw, 14px);
-          color: #3a4f63;
+          color: var(--rv-soft);
           line-height: 1.7;
           margin-bottom: 18px;
         }
         .asr-browser-mock {
-          border: 1.5px solid #d7e3ef;
+          border: 1.5px solid var(--rv-line);
           border-radius: 10px;
           overflow: hidden;
-          background: #fff;
+          background: var(--card);
           box-shadow: 0 14px 32px rgba(12,27,51,0.08);
           margin-bottom: 18px;
         }
         .asr-browser-bar {
           height: 34px;
-          background: #eef3fa;
-          border-bottom: 1px solid #d7e3ef;
+          background: var(--muted);
+          border-bottom: 1px solid var(--rv-line);
           display: flex;
           align-items: center;
           gap: 7px;
@@ -1140,10 +1141,10 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           display: flex;
           align-items: center;
           padding: 0 10px;
-          background: #fff;
+          background: var(--card);
           border-radius: 8px;
           font-size: 10px;
-          color: #6b8097;
+          color: var(--rv-muted);
           font-family: monospace;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1152,8 +1153,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         }
         .asr-browser-content {
           min-height: clamp(160px, 30vw, 280px);
-          background: linear-gradient(180deg, #fcfeff 0%, #f7fbff 100%);
-          color: #6b8097;
+          background: var(--background);
+          color: var(--rv-muted);
           font-size: 13px;
           display: flex;
           justify-content: center;
@@ -1163,9 +1164,9 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-guide-note {
           padding: 12px 14px;
           border-radius: 14px;
-          background: #fef8e8;
-          border: 1px solid #f0d98a;
-          color: #8a6200;
+          background: var(--rv-amber-bg);
+          border: 1px solid color-mix(in srgb, var(--rv-amber) 35%, transparent);
+          color: var(--rv-amber);
           font-size: clamp(12px, 1.6vw, 13px);
           line-height: 1.55;
           margin-bottom: 20px;
@@ -1179,8 +1180,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-btn--back {
           padding: 12px 20px;
           background: transparent;
-          color: #3a4f63;
-          border: 1.5px solid #d7e3ef;
+          color: var(--rv-soft);
+          border: 1.5px solid var(--rv-line);
           border-radius: 10px;
           font-weight: 700;
           cursor: pointer;
@@ -1189,12 +1190,12 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-family: inherit;
           white-space: nowrap;
         }
-        .asr-btn--back:hover { border-color: #3a4f63; color: #0c1b33; }
+        .asr-btn--back:hover { border-color: var(--rv-soft); color: var(--rv-navy); }
         .asr-btn--next {
           flex: 1;
           min-width: 120px;
           padding: 12px 20px;
-          background: #2f6fd4;
+          background: var(--rv-blue);
           border: none;
           border-radius: 10px;
           color: #fff;
@@ -1205,12 +1206,12 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-family: inherit;
           text-align: center;
         }
-        .asr-btn--next:hover { background: #2460bb; transform: translateY(-2px); }
+        .asr-btn--next:hover { background: var(--rv-blue-dark); transform: translateY(-2px); }
         .asr-btn--done {
           flex: 1;
           min-width: 120px;
           padding: 12px 20px;
-          background: #15744f;
+          background: var(--rv-green);
           border: none;
           border-radius: 10px;
           color: #fff;
@@ -1221,7 +1222,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           font-family: inherit;
           text-align: center;
         }
-        .asr-btn--done:hover { background: #0e5c3c; transform: translateY(-2px); }
+        .asr-btn--done:hover { opacity: 0.9; transform: translateY(-2px); }
  
         /* ── Guide Choice Modal (overlay) ── */
         .asr-overlay {
@@ -1235,7 +1236,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           padding: clamp(12px, 4vw, 24px);
         }
         .asr-choice-modal {
-          background: #fff;
+          background: var(--card);
+          border: 1px solid var(--border);
           border-radius: clamp(16px, 3vw, 24px);
           padding: clamp(20px, 5vw, 40px);
           max-width: 500px;
@@ -1247,14 +1249,14 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-choice-modal__heading {
           font-size: clamp(20px, 4vw, 26px);
           font-weight: 900;
-          color: #0c1b33;
+          color: var(--rv-navy);
           margin-bottom: 12px;
           line-height: 1.3;
           text-align: center;
         }
         .asr-choice-modal__sub {
           font-size: clamp(13px, 2vw, 15px);
-          color: #3a4f63;
+          color: var(--rv-soft);
           line-height: 1.6;
           text-align: center;
           margin-bottom: 28px;
@@ -1269,8 +1271,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           align-items: center;
           gap: 16px;
           padding: clamp(12px, 2.5vw, 18px) clamp(14px, 2.5vw, 20px);
-          background: #fff;
-          border: 2px solid #d7e3ef;
+          background: var(--card);
+          border: 2px solid var(--rv-line);
           border-radius: 16px;
           cursor: pointer;
           transition: border-color 0.2s;
@@ -1278,13 +1280,13 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           width: 100%;
           font-family: inherit;
         }
-        .asr-choice-option:hover { border-color: #2f6fd4; }
+        .asr-choice-option:hover { border-color: var(--rv-blue); }
         .asr-choice-icon {
           width: clamp(40px, 7vw, 48px);
           height: clamp(40px, 7vw, 48px);
           min-width: clamp(40px, 7vw, 48px);
           border-radius: 12px;
-          background: #e8f1fb;
+          background: var(--rv-sky);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1293,12 +1295,12 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         .asr-choice-label {
           font-size: clamp(13px, 2vw, 15px);
           font-weight: 700;
-          color: #0c1b33;
+          color: var(--rv-navy);
           margin-bottom: 2px;
         }
         .asr-choice-sub {
           font-size: clamp(11px, 1.5vw, 13px);
-          color: #6b8097;
+          color: var(--rv-muted);
         }
  
         /* ── Animations ── */
@@ -1339,13 +1341,13 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         )} */}
         {/* Title */}
         <h1
-          className={`page-title mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight ${isChapter1 ? "text-[#0c1b33]" : isChapter2 ? "text-[#27192e]" : "text-[#0c1b33]"}`}
+          className={`page-title mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight ${isChapter1 ? "text-[#0c1b33] dark:text-foreground" : isChapter2 ? "text-[#27192e] dark:text-foreground" : "text-[#0c1b33] dark:text-foreground"}`}
         >
           {step.step_name}
         </h1>
 
         {/* Subtitle */}
-        <p className="page-desc mb-2.5 max-w-full text-[15px] leading-[1.7] text-[#3a4f63] sm:mb-4 md:max-w-[560px] md:text-[16px]">
+        <p className="page-desc mb-2.5 max-w-full text-[15px] leading-[1.7] text-[#3a4f63] dark:text-muted-foreground sm:mb-4 md:max-w-[560px] md:text-[16px]">
           {step.step_description}
         </p>
 
@@ -1357,9 +1359,9 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                 key={idx}
                 className="rounded-full border px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase"
                 style={{
-                  backgroundColor: isChapter1 ? "#f3f0fb" : isChapter2 ? "#f4e6f3" : "#f0f1fb",
-                  borderColor: isChapter1 ? "#c9bef2" : isChapter2 ? "#d5abd2" : "#d0e4f7",
-                  color: isChapter1 ? "#4a2d8a" : isChapter2 ? "#520a50" : "#2d4a6e",
+                  backgroundColor: isChapter1 ? "var(--rv-ch1-chip-bg)" : isChapter2 ? "var(--rv-ch2-chip-bg)" : "var(--rv-ch3-chip-bg)",
+                  borderColor: isChapter1 ? "var(--rv-ch1-chip-border)" : isChapter2 ? "var(--rv-ch2-chip-border)" : "var(--rv-ch3-chip-border)",
+                  color: isChapter1 ? "var(--rv-ch1-chip-text)" : isChapter2 ? "var(--rv-ch2-chip-text)" : "var(--rv-ch3-chip-text)",
                 }}
               >
                 {chip.label}
@@ -1645,7 +1647,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {/* Guide Card */}
             <div
               style={{
-                background: "#fff",
+                background: "var(--card)",
                 border: `1px solid ${COLORS.line}`,
                 borderRadius: "20px",
                 padding: isMobile ? "14px" : "18px",
@@ -1700,7 +1702,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                 style={{
                   width: "100%",
                   background: COLORS.sky,
-                  color: "#1a3054",
+                  color: "var(--rv-navy)",
                   border: "none",
                   borderRadius: "14px",
                   padding: "15px 18px",
@@ -1724,7 +1726,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {actionData.dropdown_card && (
               <div
                 style={{
-                  background: "#fff",
+                  background: "var(--card)",
                   border: `1px solid ${COLORS.line}`,
                   borderRadius: "20px",
                   padding: isMobile ? "14px" : "18px",
@@ -1871,7 +1873,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             {actionData.mailing_card && !actionData.dropdown_card && (
               <div
                 style={{
-                  background: "#fff",
+                  background: "var(--card)",
                   border: `1px solid ${COLORS.line}`,
                   borderRadius: "20px",
                   padding: isMobile ? "14px" : "18px",
@@ -1959,7 +1961,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                         fontFamily: "inherit",
                         transition: "border-color 0.2s",
                         color: COLORS.ink,
-                        background: "#fff",
+                        background: "var(--card)",
                         outline: "none",
                         boxShadow: carrierError ? "0 0 0 3px rgba(239, 68, 68, 0.12)" : "none",
                       }}
@@ -2029,7 +2031,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                         fontFamily: "inherit",
                         transition: "border-color 0.2s",
                         color: COLORS.ink,
-                        background: "#fff",
+                        background: "var(--card)",
                         outline: "none",
                         boxShadow: trackingError ? "0 0 0 3px rgba(239, 68, 68, 0.12)" : "none",
                       }}
@@ -2073,7 +2075,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     style={{
                       width: "100%",
                       background: COLORS.sky,
-                      color: "#1a3054",
+                      color: "var(--rv-navy)",
                       border: "none",
                       borderRadius: "14px",
                       padding: "15px 18px",
@@ -2114,8 +2116,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
               style={{
                 marginTop: "12px",
                 padding: "13px 15px",
-                background: "#fefce8",
-                border: "1px solid #fde68a",
+                background: "var(--rv-amber-bg)",
+                border: "1px solid color-mix(in srgb, var(--rv-amber) 35%, transparent)",
                 borderRadius: "12px",
               }}
             >
@@ -2147,8 +2149,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
               style={{
                 marginTop: "12px",
                 padding: "13px 15px",
-                background: "#fefce8",
-                border: "1px solid #fde68a",
+                background: "var(--rv-amber-bg)",
+                border: "1px solid color-mix(in srgb, var(--rv-amber) 35%, transparent)",
                 borderRadius: "12px",
               }}
             >
@@ -2180,8 +2182,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
               style={{
                 marginTop: "12px",
                 padding: "11px 14px",
-                background: "#fefce8",
-                border: "1px solid #fde68a",
+                background: "var(--rv-amber-bg)",
+                border: "1px solid color-mix(in srgb, var(--rv-amber) 35%, transparent)",
                 borderRadius: "12px",
                 display: "flex",
                 alignItems: "flex-start",
@@ -2242,7 +2244,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                 gap: "12px",
                 alignItems: "flex-start",
                 background: COLORS.greenbg,
-                border: "1px solid #b8dbc8",
+                border: "1px solid color-mix(in srgb, var(--rv-green) 35%, transparent)",
                 borderRadius: "14px",
                 padding: "14px 16px",
                 color: COLORS.green,
@@ -2422,7 +2424,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             id="g1651-requirements-section"
             style={{
               marginTop: "16px",
-              background: "#ffffff",
+              background: "var(--card)",
               border: "1.5px solid rgba(130, 132, 191, 0.35)",
               borderRadius: "22px",
               padding: isMobile ? "16px" : "22px",
@@ -2446,8 +2448,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     width: "36px",
                     height: "36px",
                     borderRadius: "12px",
-                    background: "#f1f5f9",
-                    border: "1px solid #e2e8f0",
+                    background: "var(--muted)",
+                    border: "1px solid var(--border)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -2491,10 +2493,10 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                   fontSize: "12px",
                   fontWeight: 600,
                   color: COLORS.muted,
-                  background: "#f8fafc",
+                  background: "var(--muted)",
                   padding: "6px 12px",
                   borderRadius: "10px",
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid var(--border)",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
@@ -2508,9 +2510,9 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
 
             <div
               style={{
-                background: "#f8fafc",
+                background: "var(--muted)",
                 borderRadius: "12px",
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--border)",
                 padding: "11px 14px",
                 marginBottom: "12px",
               }}
@@ -2538,8 +2540,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             >
               <div
                 style={{
-                  background: "#fbfdff",
-                  border: "1px solid #e5edf6",
+                  background: "var(--muted)",
+                  border: "1px solid var(--rv-line)",
                   borderRadius: "14px",
                   padding: "12px 14px",
                   display: "flex",
@@ -2551,7 +2553,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     width: "22px",
                     height: "22px",
                     borderRadius: "50%",
-                    background: "#e2e8f0",
+                    background: "var(--border)",
                     color: COLORS.ink,
                     display: "flex",
                     alignItems: "center",
@@ -2571,8 +2573,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
 
               <div
                 style={{
-                  background: "#fbfdff",
-                  border: "1px solid #e5edf6",
+                  background: "var(--muted)",
+                  border: "1px solid var(--rv-line)",
                   borderRadius: "14px",
                   padding: "12px 14px",
                   display: "flex",
@@ -2584,7 +2586,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     width: "22px",
                     height: "22px",
                     borderRadius: "50%",
-                    background: "#e2e8f0",
+                    background: "var(--border)",
                     color: COLORS.ink,
                     display: "flex",
                     alignItems: "center",
@@ -2607,7 +2609,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                         background: "none",
                         border: "none",
                         padding: "0 2px",
-                        color: "#2563eb",
+                        color: "var(--rv-blue)",
                         fontWeight: 700,
                         textDecoration: "underline",
                         textUnderlineOffset: "3px",
@@ -2631,7 +2633,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       style={{
                         background: "rgba(37, 99, 235, 0.08)",
                         border: "1px solid rgba(37, 99, 235, 0.22)",
-                        color: "#2563eb",
+                        color: "var(--rv-blue)",
                         borderRadius: "6px",
                         padding: "2px 8px",
                         fontSize: "11px",
@@ -2650,7 +2652,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
-                        color: "#64748b",
+                        color: "var(--rv-muted)",
                         fontSize: "11px",
                         textDecoration: "underline",
                         display: "inline-flex",
@@ -2666,8 +2668,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
 
               <div
                 style={{
-                  background: "#fbfdff",
-                  border: "1px solid #e5edf6",
+                  background: "var(--muted)",
+                  border: "1px solid var(--rv-line)",
                   borderRadius: "14px",
                   padding: "12px 14px",
                   display: "flex",
@@ -2679,7 +2681,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     width: "22px",
                     height: "22px",
                     borderRadius: "50%",
-                    background: "#e2e8f0",
+                    background: "var(--border)",
                     color: COLORS.ink,
                     display: "flex",
                     alignItems: "center",
@@ -2699,8 +2701,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
 
               <div
                 style={{
-                  background: "#fbfdff",
-                  border: "1px solid #e5edf6",
+                  background: "var(--muted)",
+                  border: "1px solid var(--rv-line)",
                   borderRadius: "14px",
                   padding: "12px 14px",
                   display: "flex",
@@ -2712,7 +2714,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     width: "22px",
                     height: "22px",
                     borderRadius: "50%",
-                    background: "#e2e8f0",
+                    background: "var(--border)",
                     color: COLORS.ink,
                     display: "flex",
                     alignItems: "center",
@@ -2736,8 +2738,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
               style={{
                 marginBottom: "12px",
                 padding: "13px 15px",
-                background: "#eff6ff",
-                border: "1px solid #bfdbfe",
+                background: "var(--rv-sky)",
+                border: "1px solid var(--rv-line)",
                 borderRadius: "12px",
                 display: "flex",
                 alignItems: "center",
@@ -2769,8 +2771,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
               style={{
                 padding: "10px 14px",
                 borderRadius: "10px",
-                background: "#f8fafc",
-                border: "1px solid #e2e8f0",
+                background: "var(--muted)",
+                border: "1px solid var(--border)",
                 fontSize: "12px",
                 color: COLORS.muted,
                 lineHeight: 1.55,
@@ -2787,7 +2789,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
           <section
             style={{
               marginTop: "16px",
-              background: "#fff",
+              background: "var(--card)",
               border: `1px solid ${COLORS.line}`,
               borderRadius: "22px",
               padding: isMobile ? "14px" : "20px",
@@ -2815,8 +2817,8 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                   gap: "12px",
                   padding: "12px",
                   borderRadius: "14px",
-                  background: "#fbfdff",
-                  border: `1px solid #e5edf6`,
+                  background: "var(--muted)",
+                  border: "1px solid var(--rv-line)",
                   marginTop: idx === 0 ? "0" : "8px",
                 }}
               >
@@ -2851,12 +2853,12 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
         filteredSteps &&
         filteredSteps.length > 0 &&
         createPortal(
-          <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[120] flex flex-col bg-[#fafcff] duration-[0.28s] ease-in-out">
+          <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[120] flex flex-col bg-background duration-[0.28s] ease-in-out">
             {/* Guide Topbar */}
-            <div className="flex h-[54px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-[#fafcff] px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
+            <div className="flex h-[54px] shrink-0 items-center gap-3 border-b border-border bg-card px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
               <button
                 onClick={() => setShowGuide(false)}
-                className="hover:bg-primary/20 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all sm:h-9 sm:w-9"
+                className="hover:bg-primary/20 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-muted-foreground transition-all sm:h-9 sm:w-9"
                 aria-label="Close guide"
               >
                 <X size={16} strokeWidth={2} />
@@ -2871,13 +2873,13 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                 />
               </div>
 
-              <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+              <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-muted-foreground">
                 {guideStep + 1} / {filteredSteps.length}
               </div>
             </div>
 
             {/* Guide Body */}
-            <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto bg-white p-4 pt-5 sm:p-[48px_24px_40px]">
+            <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto bg-background p-4 pt-5 sm:p-[48px_24px_40px]">
               <div className="flex w-full max-w-[580px] flex-col">
                 {filteredSteps[guideStep] && (
                   <>
@@ -2885,30 +2887,30 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       {filteredSteps[guideStep]?.label}
                     </div>
 
-                    <h2 className="mb-2 text-[clamp(20px,3.2vw,26px)] leading-[1.3] font-black text-[#0c1b33]">
+                    <h2 className="mb-2 text-[clamp(20px,3.2vw,26px)] leading-[1.3] font-black text-foreground">
                       {filteredSteps[guideStep]?.title}
                     </h2>
 
                     <div
-                      className="mb-5 text-[14px] leading-[1.7] text-[#3a4f63]"
+                      className="mb-5 text-[14px] leading-[1.7] text-muted-foreground"
                       dangerouslySetInnerHTML={{
                         __html: filteredSteps[guideStep]?.text || "",
                       }}
                     />
 
                     {/* Browser Mockup */}
-                    <div className="relative mb-5 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm">
+                    <div className="relative mb-5 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                       {filteredSteps[guideStep]?.url && (
-                        <div className="flex h-[34px] items-center gap-1.5 border-b border-slate-200/80 bg-[#eef3fa] px-3">
+                        <div className="flex h-[34px] items-center gap-1.5 border-b border-border bg-muted px-3">
                           <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#f26b6b]" />
                           <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#f5c56a]" />
                           <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#63c48f]" />
-                          <div className="ml-2 flex h-5 max-w-[160px] items-center overflow-hidden rounded-md bg-white px-2.5 font-mono text-[10px] text-ellipsis whitespace-nowrap text-slate-500 sm:max-w-none">
+                          <div className="ml-2 flex h-5 max-w-[160px] items-center overflow-hidden rounded-md bg-card px-2.5 font-mono text-[10px] text-ellipsis whitespace-nowrap text-muted-foreground sm:max-w-none">
                             {filteredSteps[guideStep]?.url}
                           </div>
                         </div>
                       )}
-                      <div className="relative flex min-h-[200px] items-center justify-center bg-gradient-to-b from-[#fcfeff] to-[#f7fbff] text-slate-400 sm:min-h-[280px]">
+                      <div className="relative flex min-h-[200px] items-center justify-center bg-muted/40 text-muted-foreground sm:min-h-[280px]">
                         {(() => {
                           const stepItem = filteredSteps[guideStep];
                           const imgSrc =
@@ -2922,7 +2924,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                           if (imgSrc) {
                             return (
                               <div
-                                className="relative w-full overflow-hidden bg-[#f8f9fb]"
+                                className="relative w-full overflow-hidden bg-muted"
                                 style={{ aspectRatio: "4/3" }}
                               >
                                 <ZoomableGuideImage
@@ -2948,7 +2950,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
 
                     {/* Important Note */}
                     {filteredSteps[guideStep]?.note && (
-                      <div className="mb-5 flex flex-col gap-1.5 rounded-[12px] border border-[#f0c878]/50 bg-[#fffdf5] p-3.5 text-[13px] leading-relaxed text-[#7a5800] sm:p-4">
+                      <div className="mb-5 flex flex-col gap-1.5 rounded-[12px] border border-amber-300/60 bg-amber-50 p-3.5 text-[13px] leading-relaxed text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200 sm:p-4">
                         <span className="font-bold">Important:</span>
                         <span>{filteredSteps[guideStep]?.note}</span>
                       </div>
@@ -2959,7 +2961,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       {guideStep > 0 && (
                         <button
                           onClick={handlePrevGuide}
-                          className="cursor-pointer rounded-[14px] border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-[#3a4f63] transition-all hover:border-slate-300 hover:bg-slate-50 sm:text-sm"
+                          className="cursor-pointer rounded-[14px] border border-border bg-card px-5 py-3 text-xs font-semibold text-foreground transition-all hover:bg-muted sm:text-sm"
                         >
                           ← Back
                         </button>
@@ -2967,7 +2969,7 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                       {guideStep < filteredSteps.length - 1 ? (
                         <button
                           onClick={handleNextGuide}
-                          className="flex-1 cursor-pointer rounded-[14px] bg-[#0d7377] px-6 py-3 text-center text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-px hover:bg-[#095457] sm:text-sm"
+                          className="flex-1 cursor-pointer rounded-[14px] bg-primary px-6 py-3 text-center text-xs font-bold text-primary-foreground shadow-sm transition-all hover:-translate-y-px hover:opacity-90 sm:text-sm"
                         >
                           Next →
                         </button>
@@ -3000,23 +3002,23 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
             onClick={() => setShowGuideChoice(false)}
           >
             <div
-              className="animate-in zoom-in-95 relative w-full max-w-[440px] rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl duration-200 sm:p-8"
+              className="animate-in zoom-in-95 relative w-full max-w-[440px] rounded-3xl border border-border bg-card p-6 shadow-2xl duration-200 sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setShowGuideChoice(false)}
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-slate-100 text-slate-500 transition-all hover:bg-slate-200 hover:text-slate-700"
+                className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-muted-foreground transition-all hover:bg-muted/80 hover:text-foreground"
                 aria-label="Close modal"
               >
                 <X size={16} strokeWidth={2} />
               </button>
 
               <div className="mb-6 pr-6 pl-2 text-center">
-                <h2 className="mb-1.5 text-xl leading-tight font-black text-[#0c1b33] sm:text-2xl">
+                <h2 className="mb-1.5 text-xl leading-tight font-black text-foreground sm:text-2xl">
                   Choose Your Guide
                 </h2>
-                <p className="text-xs leading-relaxed text-[#6b8097] sm:text-sm">
+                <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   Select how you would like to proceed with your form
                 </p>
               </div>
@@ -3029,16 +3031,16 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     setShowGuideChoice(false);
                     setShowGuide(true);
                   }}
-                  className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 border-slate-200/80 bg-white p-4 text-left transition-all hover:border-[#0d7377] hover:bg-teal-50/40"
+                  className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition-all hover:border-primary hover:bg-primary/5"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0d7377] transition-colors group-hover:bg-[#0d7377] group-hover:text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0d7377] dark:bg-teal-950/50 dark:text-teal-300 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <Printer size={22} strokeWidth={2} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="mb-0.5 text-sm font-bold text-[#0c1b33] transition-colors group-hover:text-[#0d7377] sm:text-base">
+                    <div className="mb-0.5 text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-base">
                       View Print Guide
                     </div>
-                    <div className="text-xs text-[#6b8097] sm:text-sm">
+                    <div className="text-xs text-muted-foreground sm:text-sm">
                       Step-by-step guide to print your form
                     </div>
                   </div>
@@ -3051,16 +3053,16 @@ export const ActionStepRenderer: React.FC<ActionStepRendererProps> = ({
                     setShowGuideChoice(false);
                     setShowGuide(true);
                   }}
-                  className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 border-slate-200/80 bg-white p-4 text-left transition-all hover:border-[#0d7377] hover:bg-teal-50/40"
+                  className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition-all hover:border-primary hover:bg-primary/5"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0d7377] transition-colors group-hover:bg-[#0d7377] group-hover:text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0d7377] dark:bg-teal-950/50 dark:text-teal-300 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <Download size={22} strokeWidth={2} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="mb-0.5 text-sm font-bold text-[#0c1b33] transition-colors group-hover:text-[#0d7377] sm:text-base">
+                    <div className="mb-0.5 text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-base">
                       View Download Guide
                     </div>
-                    <div className="text-xs text-[#6b8097] sm:text-sm">
+                    <div className="text-xs text-muted-foreground sm:text-sm">
                       Step-by-step guide to download your form
                     </div>
                   </div>
