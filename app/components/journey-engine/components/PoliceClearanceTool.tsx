@@ -124,8 +124,8 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
         </div>
       </div>
 
-      <div className="bg-slate-50 border rounded-2xl p-6 mb-6">
-        <div className="text-sm font-bold flex items-center gap-2 mb-4">
+      <div className="bg-slate-50 dark:bg-card border dark:border-border rounded-2xl p-6 mb-6">
+        <div className="text-sm font-bold flex items-center gap-2 mb-4 text-foreground">
           <Search size={16} /> {data.trackingCard.title}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -137,12 +137,12 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
             return (
               <div key={f.id} className="flex flex-col gap-1">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-muted-foreground uppercase">
                     {f.label}
                   </label>
                   {!isDate && (
                     <span
-                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-slate-400"}`}
+                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-slate-400 dark:text-muted-foreground"}`}
                     >
                       {currentVal.length}/{MAX_LEN}
                     </span>
@@ -166,8 +166,8 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                     }
                     setPccData({ ...pccData, [f.id]: val });
                   }}
-                  className={`p-3 border rounded-xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm ${
-                    errors[f.id] ? "border-red-500 bg-red-50/30" : "border-slate-200"
+                  className={`p-3 border rounded-xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm bg-background text-foreground ${
+                    errors[f.id] ? "border-red-500 bg-red-50/30 dark:bg-rose-950/30" : "border-slate-200 dark:border-border"
                   }`}
                 />
                 {errors[f.id] && (
@@ -226,10 +226,10 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
       </div>
 
       {pccSaved && !pccReceived && (
-        <div className="bg-amber-50 border border-amber-200 p-5 rounded-2xl flex flex-col gap-4">
+        <div className="bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/50 p-5 rounded-2xl flex flex-col gap-4">
           <div>
-            <div className="text-sm font-bold text-amber-900 mb-1">📌 {data.pendingCard.title}</div>
-            <div className="text-xs text-amber-800 leading-relaxed">{data.pendingCard.body}</div>
+            <div className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-1">📌 {data.pendingCard.title}</div>
+            <div className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">{data.pendingCard.body}</div>
           </div>
           <button
             onClick={async () => {
@@ -252,16 +252,16 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
       )}
 
       {pccReceived && (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl flex flex-col gap-4">
+        <div className="bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/50 p-5 rounded-2xl flex flex-col gap-4">
           <div>
-            <div className="text-sm font-bold text-emerald-900 mb-1 flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-emerald-600" /> {data.receivedCard.title}
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-200 mb-1 flex items-center gap-2">
+              <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400" /> {data.receivedCard.title}
             </div>
-            <div className="text-xs text-emerald-800 leading-relaxed">{data.receivedCard.body}</div>
+            <div className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">{data.receivedCard.body}</div>
           </div>
           {isPccUploaded ? (
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-emerald-700 font-semibold text-[13px] bg-emerald-100/50 py-3 px-4 rounded-xl border border-emerald-200">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-[13px] bg-emerald-100/50 dark:bg-emerald-950/50 py-3 px-4 rounded-xl border border-emerald-200 dark:border-emerald-800/50">
                 <CheckCircle2 size={16} strokeWidth={2.5} />
                 Saved successfully to Vault
               </div>
@@ -276,7 +276,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                     showToast(msg(E.VAULT_NOT_CONFIGURED), "error");
                   }
                 }}
-                className="w-full bg-emerald-600/10 text-emerald-700 py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-emerald-200 transition-all hover:bg-emerald-600/20 active:scale-[0.98]"
+                className="w-full bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-emerald-200 dark:border-emerald-800/50 transition-all hover:bg-emerald-600/20 active:scale-[0.98]"
               >
                 <Upload size={16} /> Replace Document
               </button>
@@ -302,15 +302,15 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
       )}
 
       {isPccOverlayOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-white dark:bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b dark:border-border flex items-center gap-4">
             <button
               onClick={() => setIsPccOverlayOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-slate-100 dark:bg-muted flex items-center justify-center hover:bg-slate-200 dark:hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-slate-600 dark:text-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-slate-100 dark:bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -318,7 +318,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-slate-400 dark:text-muted-foreground">
               {pccOverlayStep + 1} / {currentSteps.length}
             </div>
           </div>
@@ -327,10 +327,10 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 {currentSteps[pccOverlayStep].label}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-foreground mb-2">
                 {currentSteps[pccOverlayStep].heading}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed mb-8">
                 {currentSteps[pccOverlayStep].instruction}
               </p>
 
@@ -360,7 +360,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                 {pccOverlayStep > 0 && (
                   <button
                     onClick={() => setPccOverlayStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border dark:border-border rounded-xl font-bold text-slate-600 dark:text-foreground hover:bg-slate-50 dark:hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
@@ -373,7 +373,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
                       setIsPccOverlayOpen(false);
                     }
                   }}
-                  className="flex-1 bg-slate-900 text-white p-4 rounded-xl font-bold hover:bg-slate-800 transition-colors"
+                  className="flex-1 bg-slate-900 dark:bg-primary text-white p-4 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-primary/90 transition-colors"
                 >
                   {pccOverlayStep === currentSteps.length - 1 ? "Finish Guide" : "Next →"}
                 </button>
