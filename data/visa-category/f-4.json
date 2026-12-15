@@ -6957,16 +6957,18 @@
           "step_short_description": "Final quality check & submission",
           "step_description": "Complete a final review before submitting your case to NVC. Confirm that each applicant's required IV fee is Paid and DS-260 is Submitted, verify that all required civil documents are uploaded for the correct applicant, and check that every financial sponsor's Affidavit of Support and supporting evidence are complete. Then press Submit Documents separately in the CEAC Affidavit of Support Documents and Civil Documents sections.",
           "step_type": "tool",
-          "who": "Petitioner, principal sibling, and accompanying derivatives",
+          "who": "Petitioner, principal sibling, accompanying derivatives, and required financial sponsors",
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 12,
           "actions": [
-            "Verify file assignments",
-            "Confirm doc types",
-            "Check translation pairing",
-            "Submit via CEAC"
+            "Verify applicant and sponsor file assignments",
+            "Confirm all required fees are Paid and DS-260 forms are Submitted",
+            "Check document types, completeness, and translation pairing",
+            "Submit the Affidavit of Support Documents section in CEAC",
+            "Submit the Civil Documents section in CEAC",
+            "Confirm both sections show Submitted"
           ],
           "tool_data": {
             "id": "step_2_8",
@@ -7000,7 +7002,7 @@
               ],
               "button_label": "Start Submission Guide"
             },
-            "correctionsNote": "Before you submit: if NVC rejects a document, you must fix it and press Submit Documents again, and the case goes back into NVC's review queue. Double-check every accompanying applicant's files before submitting.",
+            "correctionsNote": "If NVC identifies an incorrect or missing document, read the instructions in CEAC, upload the corrected or additional document, and press Submit Documents again in the relevant section. NVC must review the corrected submission before the case can be considered documentarily complete.",
             "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
             "checklist_items": [
               "The $120 AOS case fee and every accompanying applicant's $325 IV fee show Paid",
@@ -7008,7 +7010,7 @@
               "All required files uploaded and assigned to the right family member or sponsor",
               "Certified English translations paired in the same file/slot with non-English originals",
               "Form I-864 and tax evidence reflect the full accompanying family size",
-              "Both CEAC AOS and Civil Documents tabs clicked Submit Documents (not left in Uploaded)"
+              "Both CEAC AOS and Civil Documents sections have clicked Submit Documents (not left in Uploaded)"
             ]
           },
           "applicant_scope": "case",
@@ -7020,7 +7022,7 @@
           "step_number": 13,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
-          "step_description": "Your documents are submitted. NVC reviews every applicant's DS-260, the Affidavit of Support package, and civil documents, then emails you when the case is documentarily complete or posts a message in CEAC if something must be corrected. Check the NVC Timeframes page for current review times.",
+          "step_description": "Your required documents have been submitted to NVC. NVC reviews the submitted DS-260 applications, Affidavit of Support package, financial evidence, and civil documents to determine whether the case is documentarily complete (DQ). If something is missing or incorrect, NVC will notify you through CEAC and email with instructions for correction. Check the NVC Timeframes page for current document-review times. For F-4 cases, DQ does not guarantee an immediate interview; your Priority Date must also be current and an interview appointment must be available.",
           "step_type": "tool",
           "who": "NVC",
           "where": "NVC Review",
@@ -7085,8 +7087,8 @@
             "whileYouWait": {
               "title": "While you wait",
               "items": [
-                "Monitor the email address registered with CEAC for both petitioner and principal sibling",
-                "Check CEAC messages per applicant: NVC can reject one derivative's civil document while accepting everyone else's",
+                "Monitor the email addresses registered with CEAC for the principal applicant, petitioner, and any designated agent or attorney",
+                "Check the CEAC summary and individual applicant and financial sponsor document statuses. NVC may accept some submissions while requesting corrections for another applicant or sponsor.",
                 "Keep organized copies of everything submitted in both AOS and Civil Documents tabs",
                 "Keep passports valid and watch INA 203(g) / CSPA messages; avoid re-uploading files unless NVC specifically asks"
               ]
@@ -7119,13 +7121,13 @@
             "correctionsAlert": {
               "title": "If NVC requests corrections or additional documents",
               "items": [
-                "Read the NVC message in CEAC and the Response Note next to the rejected document carefully to see which specific applicant or sponsor slot NVC flagged",
+                "Read the CEAC message and Response Note carefully to identify the applicant, financial sponsor, or document that needs attention",
                 "Replace only the specific document(s) flagged; do not re-upload accepted documents for other family members",
                 "Upload the corrected file under the exact same person and document type slot",
                 "Resubmit promptly and click Submit Documents again so NVC places the correction in the review queue"
               ]
             },
-            "correctionsNote": "Note: After you correct documents and press Submit Documents again, your case goes back into NVC's review queue. Take the time to get each correction right before resubmitting.",
+            "correctionsNote": "After correcting or adding documents, press Submit Documents again in the relevant CEAC section. NVC must review the updated submission before determining whether the case is documentarily complete.",
             "disclaimer": "Rahvana provides structured guidance only. NVC review timelines vary. Monitor your registered email and CEAC messages directly.",
             "id": "step_2_9",
             "type": "awaiting_review"
@@ -7139,7 +7141,7 @@
           "step_number": 14,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
-          "step_description": "Your case is documentarily qualified (DQ) once NVC accepts the package for the principal sibling and all accompanying derivatives. Record your DQ date to activate tracking; note that F-4 interview scheduling still depends on your Final Action Date being current.",
+          "step_description": "NVC has reviewed the required fees, applications, Affidavit of Support documents, and civil documents for the applicants intending to immigrate and determined that your case is documentarily complete (DQ). Record the DQ date stated in NVC's confirmation. For F-4 cases, interview scheduling also requires visa availability under the Final Action Dates chart and depends on U.S. Embassy Islamabad's appointment capacity.",
           "step_type": "tool",
           "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "Email + CEAC",
@@ -7147,18 +7149,18 @@
           "is_required": true,
           "display_order": 14,
           "actions": [
-            "Receive DQ confirmation email from NVC",
-            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show as reviewed with no open correction requests (CEAC shows status Paid and document status Complete when NVC is done)",
-            "Record your DQ date below",
-            "Monitor the F-4 Final Action Date and prepare for interview"
+            "Receive NVC's Documentarily Complete confirmation",
+            "Verify that all required applicant and financial sponsor submissions have been accepted, with no outstanding corrections",
+            "Record the DQ date stated in NVC's confirmation",
+            "Monitor the F-4 Final Action Date and interview scheduling updates"
           ],
           "tool_data": {
             "id": "step_2_10",
             "type": "dq_recording",
             "title": "Record Documentary Qualification",
-            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. Interview scheduling depends on BOTH Documentary Qualification (all accompanying applicants accepted) AND a current F-4 Final Action Date, plus U.S. embassy capacity. Rahvana tracking is informational only.",
-            "subtitle": "Confirm NVC has emailed that your case is documentarily complete (CEAC shows Paid and document status Complete), then record that date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
-            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents; your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
+            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. DQ confirms that NVC has reviewed the required submissions for the applicants currently processing in the case. Interview scheduling also requires visa availability under the Final Action Dates chart and depends on U.S. Embassy Islamabad's appointment capacity. Rahvana tracking is informational only.",
+            "subtitle": "Record the DQ date stated in NVC's confirmation email after NVC has accepted the required submissions for the applicants currently processing. F-4 interview scheduling still requires visa availability under Chart A (Final Action Dates).",
+            "note": "DQ means NVC has reviewed the required submissions and determined that the case is documentarily complete. It does not mean an interview has been scheduled. For an F-4 case, a visa must also be available under the Final Action Dates chart, and NVC must have an interview appointment available from the U.S. Embassy."
           },
           "applicant_scope": "case",
           "dependencies": ["step_2_9"],
@@ -7169,10 +7171,10 @@
           "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
-          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only after your case is DQ'd AND your Priority Date is current under Chart A (Final Action Dates).",
+          "step_description": "Your F-4 case is documentarily qualified (DQ) and awaiting interview scheduling by NVC in coordination with U.S. Embassy Islamabad. NVC can schedule your interview only when your case is DQ and your Priority Date is current under Chart A (Final Action Dates).",
           "step_type": "tool",
-          "who": "NVC / U.S. Embassy Islamabad",
-          "where": "NVC scheduling queue",
+          "who": "Petitioner, principal sibling, and applicants intending to immigrate",
+          "where": "CEAC / Registered Email / IV Scheduling Status Tool",
           "estimated_duration_days": null,
           "is_required": true,
           "display_order": 15,
@@ -7180,7 +7182,7 @@
             "Confirm your F-4 Priority Date is current on Chart A (Final Action Dates)",
             "Track U.S. Embassy Islamabad Family-Sponsored Preference scheduling month",
             "Ensure every accompanying family member's passport remains valid",
-            "Watch email/CEAC for the Interview Letter listing all accompanying applicants"
+            "Monitor registered email addresses for NVC's Interview Letter and verify which applicants are included in the appointment"
           ],
           "tool_data": {
             "title": "Waiting for Interview Scheduling",
@@ -7211,8 +7213,8 @@
             },
             "whileYouWait": [
               "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
-              "Ensure passports for the principal sibling and all accompanying derivatives remain valid beyond the expected travel window",
-              "Verify CSPA sought-to-acquire requirements were satisfied within 1 year of Chart A visa availability for any aging-out children",
+              "Monitor passport expiry dates for the principal sibling and all applicants intending to immigrate. Renew passports in time for the interview and travel; Islamabad requires passports to be valid for at least six months beyond the intended U.S. entry date.",
+              "Review CSPA eligibility separately for each derivative child approaching age 21. Confirm the child's CSPA age and whether that child completed a qualifying sought-to-acquire action within the applicable one-year period after visa availability.",
               "Keep all civil originals organized. Police certificates are valid for 2 years: get a new one for anyone whose certificate has expired or will expire before the interview, or who has turned 16 since the case was documentarily complete, and bring the originals to the interview (do not send them to NVC). Wait for the Interview Letter before booking medical exams.",
               "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
@@ -7270,17 +7272,17 @@
           "step_short_description": "Interview appointment received",
           "step_description": "Your consular interview has been scheduled. Verify which family members appear on the NVC Interview Letter, record your appointment details, and unlock Chapter 3 (Medical + Interview).",
           "step_type": "tool",
-          "who": "Principal sibling and accompanying derivatives",
+          "who": "Principal sibling, applicants scheduled for interview, and petitioner",
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 16,
           "actions": [
-            "Receive NVC Interview Letter and verify all accompanying applicants listed",
+            "Receive the NVC Interview Letter and verify which applicants are scheduled for the interview",
             "Note interview date, time, and U.S. Embassy Islamabad location",
-            "Schedule medical examinations promptly for each interviewing applicant with an approved panel physician",
+            "Schedule medical examinations for each applicant attending this interview with a U.S. Embassy-approved panel physician in Pakistan",
             "Gather original civil and F-4 relationship documents",
-            "Contact NVC/embassy immediately if an accompanying derivative was omitted or is following to join"
+            "Contact U.S. Embassy Islamabad for instructions if an eligible derivative is missing from the appointment or needs to change between accompanying and follow-to-join"
           ],
           "tool_data": {
             "title": "Interview Appointment Received",
@@ -7315,6 +7317,10 @@
                 "letterDate": {
                   "label": "Date Letter Received",
                   "placeholder": ""
+                },
+                "interviewTime": {
+                  "label": "Interview Time",
+                  "placeholder": "As stated in your Interview Letter"
                 },
                 "embassy": {
                   "label": "Embassy / Consulate Location",
