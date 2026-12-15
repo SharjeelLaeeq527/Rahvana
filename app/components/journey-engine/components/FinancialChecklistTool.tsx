@@ -468,8 +468,8 @@ export const FinancialChecklistTool: React.FC<FinancialChecklistToolProps> = ({
   return (
     <div className="flex flex-col mt-3">
       {/* Scenario switcher */}
-      <div className="flex items-center gap-[12px] bg-white border-[1.5px] border-[#d0e4f7] rounded-[10px] p-[14px_18px] mb-[20px] flex-wrap">
-        <span className="text-[12px] font-semibold text-[#6b8097] whitespace-nowrap">
+      <div className="flex items-center gap-[12px] bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[10px] p-[14px_18px] mb-[20px] flex-wrap">
+        <span className="text-[12px] font-semibold text-[#6b8097] dark:text-muted-foreground whitespace-nowrap">
           Sponsorship structure:
         </span>
         <CustomDropdown
@@ -482,7 +482,7 @@ export const FinancialChecklistTool: React.FC<FinancialChecklistToolProps> = ({
             value: key,
             label: sc.label,
           }))}
-          className="flex-1 min-w-[180px] [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-[#f4f7fb] overflow-x-auto"
+          className="flex-1 min-w-[180px] [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-[#f4f7fb] dark:[&_button]:bg-muted overflow-x-auto"
         />
       </div>
 
@@ -490,8 +490,8 @@ export const FinancialChecklistTool: React.FC<FinancialChecklistToolProps> = ({
       {(() => {
         const sc = scenarios[selectedScenario] || scenarios["pet-only"];
         return (
-          <div className="bg-[#e8f1fb] border border-[#d0e4f7] rounded-[10px] p-[18px_20px] mb-[20px]">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-[#2f6fd4] mb-[10px]">
+          <div className="bg-[#e8f1fb] dark:bg-blue-950/30 border border-[#d0e4f7] dark:border-blue-800/40 rounded-[10px] p-[18px_20px] mb-[20px]">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-[#2f6fd4] dark:text-blue-400 mb-[10px]">
               Sponsorship Summary
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-[8px]">
@@ -507,12 +507,12 @@ export const FinancialChecklistTool: React.FC<FinancialChecklistToolProps> = ({
               ].map(([k, v], i) => (
                 <div
                   key={i}
-                  className="bg-white border border-[#d0e4f7] rounded-[10px] p-[10px_12px]"
+                  className="bg-white dark:bg-card border border-[#d0e4f7] dark:border-border rounded-[10px] p-[10px_12px]"
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6b8097] mb-[3px]">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6b8097] dark:text-muted-foreground mb-[3px]">
                     {k}
                   </div>
-                  <div className="text-[13px] font-semibold text-[#0c1b33]">{v}</div>
+                  <div className="text-[13px] font-semibold text-[#0c1b33] dark:text-foreground">{v}</div>
                 </div>
               ))}
             </div>

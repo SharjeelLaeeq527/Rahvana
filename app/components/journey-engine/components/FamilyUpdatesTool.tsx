@@ -363,23 +363,23 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         </div>
       </div>
 
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
+      <div className="rounded-[16px] border-[1.5px] border-border bg-card p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         {/* Family list */}
         <div className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#d0e4f7] bg-[#f8fbff] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-border bg-muted/50 p-3.5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[14px] font-bold text-[#0c1b33]">{principalName}</span>
-                <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+                <span className="text-[14px] font-bold text-foreground">{principalName}</span>
+                <span className="rounded-full bg-[#e8f1fb] dark:bg-blue-950/40 px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e] dark:text-blue-200">
                   Sibling, main applicant
                 </span>
               </div>
             </div>
-            <span className="text-[12px] font-semibold text-[#6b8097]">Always coming now</span>
+            <span className="text-[12px] font-semibold text-muted-foreground">Always coming now</span>
           </div>
 
           {visibleDerivatives.length === 0 && (
-            <div className="rounded-[10px] border border-dashed border-[#d0e4f7] bg-[#fafcff] p-4 text-center text-[13px] text-[#6b8097]">
+            <div className="rounded-[10px] border border-dashed border-border bg-muted/40 p-4 text-center text-[13px] text-muted-foreground">
               No husband, wife or children added. If your sibling is immigrating alone, there is
               nothing to add.
             </div>
@@ -394,37 +394,37 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
             return (
               <div
                 key={person.id}
-                className="rounded-[12px] border border-[#d0e4f7] bg-[#fafcff] p-3.5"
+                className="rounded-[12px] border border-border bg-muted/40 p-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[14px] font-bold text-[#0c1b33]">
+                      <span className="text-[14px] font-bold text-foreground">
                         {person.fullName}
                       </span>
-                      <span className="rounded-full bg-[#e8f1fb] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+                      <span className="rounded-full bg-[#e8f1fb] dark:bg-blue-950/40 px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e] dark:text-blue-200">
                         {rel}
                         {rel === "Child" && age !== null ? `, ${age}` : ""}
                       </span>
                       {rowBusy && (
-                        <Loader2 size={14} className="animate-spin text-[#6b8097]" aria-label="Saving" />
+                        <Loader2 size={14} className="animate-spin text-muted-foreground" aria-label="Saving" />
                       )}
                     </div>
                     {person.dateOfBirth && (
-                      <div className="mt-0.5 text-[12px] text-[#6b8097]">
+                      <div className="mt-0.5 text-[12px] text-muted-foreground">
                         Born {formatDob(person.dateOfBirth)}
                         {rel === "Child" && age !== null && age >= 18
                           ? " - check them in Child Age Watch"
                           : ""}
                       </div>
                     )}
-                    <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-[#3a4f63]">
+                    <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[12px] text-muted-foreground">
                       <input
                         type="checkbox"
                         checked={!!person.hasArrestRecord}
                         disabled={busy}
                         onChange={(e) => handleSetArrest(person, e.target.checked)}
-                        className="h-4 w-4 accent-[#520a50]"
+                        className="h-4 w-4 accent-[#520a50] dark:accent-[#d99dcf]"
                       />
                       <span>Has ever been arrested (police certificate needed at any age)</span>
                     </label>
@@ -434,7 +434,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                     <div
                       role="group"
                       aria-label={`Is ${person.fullName} coming now or joining later?`}
-                      className="inline-flex overflow-hidden rounded-[8px] border border-[#d0e4f7] bg-white text-[12px] font-semibold"
+                      className="inline-flex overflow-hidden rounded-[8px] border border-border bg-card text-[12px] font-semibold"
                     >
                       <button
                         type="button"
@@ -442,7 +442,9 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                         aria-pressed={!isLater}
                         onClick={() => handleSetComing(person, "active")}
                         className={`px-2.5 py-1.5 transition-colors disabled:opacity-60 ${
-                          !isLater ? "bg-[#e8f5ef] text-[#15744f]" : "text-[#3a4f63] hover:bg-[#f0f5fb]"
+                          !isLater
+                            ? "bg-[#e8f5ef] text-[#15744f] dark:bg-emerald-950/45 dark:text-emerald-300"
+                            : "text-muted-foreground hover:bg-muted"
                         }`}
                       >
                         Coming now
@@ -452,8 +454,10 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                         disabled={busy}
                         aria-pressed={isLater}
                         onClick={() => handleSetComing(person, "joining_later")}
-                        className={`border-l border-[#d0e4f7] px-2.5 py-1.5 transition-colors disabled:opacity-60 ${
-                          isLater ? "bg-[#fef8e8] text-[#8a6200]" : "text-[#3a4f63] hover:bg-[#f0f5fb]"
+                        className={`border-l border-border px-2.5 py-1.5 transition-colors disabled:opacity-60 ${
+                          isLater
+                            ? "bg-[#fef8e8] text-[#8a6200] dark:bg-amber-950/45 dark:text-amber-300"
+                            : "text-muted-foreground hover:bg-muted"
                         }`}
                       >
                         Joining later
@@ -463,7 +467,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => setRemoving(isRemoving ? null : { id: person.id, reason: null })}
-                      className="inline-flex items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"
+                      className="inline-flex items-center gap-1 rounded-[8px] border border-red-200 dark:border-red-800/50 bg-card px-2.5 py-1.5 text-[12px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-60"
                     >
                       <Trash2 size={13} />
                       <span>Remove</span>
@@ -472,15 +476,15 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 </div>
 
                 {isRemoving && (
-                  <div className="mt-3 rounded-[10px] border border-red-200 bg-white p-3">
-                    <div className="mb-2 text-[13px] font-bold text-[#0c1b33]">
+                  <div className="mt-3 rounded-[10px] border border-red-200 dark:border-red-800/50 bg-card p-3">
+                    <div className="mb-2 text-[13px] font-bold text-foreground">
                       Why is {person.fullName} leaving this case?
                     </div>
                     <div className="flex flex-col gap-1.5">
                       {REMOVAL_REASONS[rel].map((reason) => (
                         <label
                           key={reason}
-                          className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]"
+                          className="flex cursor-pointer items-center gap-2 text-[12.5px] text-muted-foreground"
                         >
                           <input
                             type="radio"
@@ -497,7 +501,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                       <button
                         type="button"
                         onClick={() => setRemoving(null)}
-                        className="rounded-[8px] border border-[#d0e4f7] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#3a4f63] hover:bg-[#f0f5fb]"
+                        className="rounded-[8px] border border-border bg-card px-3 py-1.5 text-[12px] font-semibold text-muted-foreground hover:bg-muted"
                       >
                         Cancel
                       </button>
@@ -519,15 +523,15 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
 
         {/* Removed people (history kept) */}
         {removedDerivatives.length > 0 && (
-          <div className="mt-4 rounded-[10px] border border-slate-200 bg-slate-50 p-3">
-            <div className="mb-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+          <div className="mt-4 rounded-[10px] border border-border bg-muted p-3">
+            <div className="mb-1.5 text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
               Removed from this case
             </div>
             <div className="flex flex-col gap-1.5">
               {removedDerivatives.map((person) => (
                 <div
                   key={person.id}
-                  className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-slate-600"
+                  className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-muted-foreground"
                 >
                   <span>
                     {person.fullName} ({person.relation}) - {person.statusReason || "Removed"}
@@ -536,7 +540,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => handleRestore(person)}
-                    className="font-semibold text-[#2f6fd4] hover:underline disabled:opacity-60"
+                    className="font-semibold text-[#2f6fd4] dark:text-blue-400 hover:underline disabled:opacity-60"
                   >
                     Restore
                   </button>
@@ -547,19 +551,19 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         )}
 
         {/* Add a family member */}
-        <div className="mt-5 rounded-[12px] border border-[#d0e4f7] p-4">
+        <div className="mt-5 rounded-[12px] border border-border p-4">
           <div className="mb-3 flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb]">
-              <UserCheck size={17} className="text-[#2f6fd4]" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb] dark:border-blue-800/50 dark:bg-blue-950/40">
+              <UserCheck size={17} className="text-[#2f6fd4] dark:text-blue-400" />
             </div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33]">Add husband, wife or child</h3>
+            <h3 className="text-[14px] font-bold text-foreground">Add husband, wife or child</h3>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="f4-new-relation"
-                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+                className="text-[11px] leading-4 font-bold tracking-wider text-muted-foreground uppercase"
               >
                 Relation
               </label>
@@ -576,7 +580,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 }}
                 options={RELATION_OPTIONS}
                 maxLabelWidth="max-w-full"
-                triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+                triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13px] font-medium text-foreground shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
               />
             </div>
 
@@ -584,7 +588,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
               <FieldLabel
                 htmlFor="f4-new-name"
                 title="Full Name"
-                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+                className="text-[11px] leading-4 font-bold tracking-wider text-muted-foreground uppercase"
               />
               <input
                 id="f4-new-name"
@@ -592,7 +596,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="e.g. Sara Ahmed"
-                className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+                className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13px] text-foreground outline-none focus:border-[#3b7dd8]"
               />
             </div>
 
@@ -601,7 +605,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 htmlFor="f4-new-dob"
                 title="Date of Birth"
                 required={newRelation === "Child"}
-                className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+                className="text-[11px] leading-4 font-bold tracking-wider text-muted-foreground uppercase"
               />
               <input
                 id="f4-new-dob"
@@ -610,12 +614,12 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 required={newRelation === "Child"}
                 max={todayMax}
                 onChange={(e) => setNewDob(e.target.value)}
-                className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13px] text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+                className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13px] text-foreground outline-none focus:border-[#3b7dd8]"
               />
               {newRelation === "Child" && (
                 <span
                   title="Under 21, or 21 and over if CSPA may protect them. Check the Child Age Watch (CSPA) step."
-                  className="truncate text-[11px] text-[#6b8097]"
+                  className="truncate text-[11px] text-muted-foreground"
                 >
                   Under 21, or 21+ if CSPA may apply
                 </span>
@@ -624,21 +628,21 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-muted-foreground">
               <input
                 type="checkbox"
                 checked={newStatus === "joining_later"}
                 onChange={(e) => setNewStatus(e.target.checked ? "joining_later" : "active")}
-                className="h-4 w-4 accent-[#520a50]"
+                className="h-4 w-4 accent-[#520a50] dark:accent-[#d99dcf]"
               />
               <span>Joining later (will not travel with your sibling at first)</span>
             </label>
-            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-[#3a4f63]">
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-muted-foreground">
               <input
                 type="checkbox"
                 checked={newArrest}
                 onChange={(e) => setNewArrest(e.target.checked)}
-                className="h-4 w-4 accent-[#520a50]"
+                className="h-4 w-4 accent-[#520a50] dark:accent-[#d99dcf]"
               />
               <span>Has ever been arrested</span>
             </label>
@@ -653,23 +657,23 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
               <span>{savingKey === "add" ? "Saving..." : "Add and save"}</span>
             </button>
           </div>
-          <p className="mt-2 text-[11.5px] text-[#6b8097]">
+          <p className="mt-2 text-[11.5px] text-muted-foreground">
             Adds them to DS-260, Civil Documents and the passport checks.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3 text-[12.5px] text-red-700">
+          <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 dark:border-red-800/50 dark:bg-red-950/35 p-3 text-[12.5px] text-red-700 dark:text-red-300">
             <AlertTriangle size={15} className="mt-0.5 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {warnings.length > 0 && (
-          <div className="mt-3 flex flex-col gap-1.5 rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] p-3 text-[12.5px] text-[#8a6200]">
+          <div className="mt-3 flex flex-col gap-1.5 rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] dark:border-amber-700/50 dark:bg-amber-950/35 p-3 text-[12.5px] text-[#8a6200] dark:text-amber-200">
             {warnings.map((w, idx) => (
               <div key={idx} className="flex items-start gap-2">
-                <AlertTriangle size={15} className="mt-0.5 shrink-0 text-[#b45309]" />
+                <AlertTriangle size={15} className="mt-0.5 shrink-0 text-[#b45309] dark:text-amber-300" />
                 <span>{w}</span>
               </div>
             ))}
@@ -677,26 +681,26 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
         )}
 
         {savedNote && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] dark:border-emerald-800/50 dark:bg-emerald-950/35 px-3.5 py-2.5 text-[13px] font-medium text-[#15744f] dark:text-emerald-300">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>{savedNote}</span>
           </div>
         )}
 
         {/* Contact details (saves on its own) */}
-        <label className="mt-5 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] p-3">
+        <label className="mt-5 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-border bg-muted/40 p-3">
           <input
             type="checkbox"
             checked={contactConfirmed}
             disabled={savingKey === "contact"}
             onChange={(e) => handleContactChange(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#520a50]"
+            className="mt-0.5 h-4 w-4 accent-[#520a50] dark:accent-[#d99dcf]"
           />
-          <span className="text-[13px] leading-[1.45] text-[#1c2b3a]">
+          <span className="text-[13px] leading-[1.45] text-foreground">
             Petitioner and beneficiary email and mailing addresses are current with USCIS and NVC,
             so the Welcome Letter will not be missed.
             {contactConfirmed && contactSavedAt && (
-              <span className="ml-1 text-[12px] text-[#15744f]">
+              <span className="ml-1 text-[12px] text-[#15744f] dark:text-emerald-400">
                 Saved {formatDob(contactSavedAt.slice(0, 10))}
               </span>
             )}
@@ -708,7 +712,7 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
             href="https://travel.state.gov/content/travel/en/us-visas/immigrate/national-visa-center/nvc-contact-information.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2f6fd4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2f6fd4] dark:text-blue-400 hover:underline"
           >
             <span>Open NVC Public Inquiry Form</span>
             <ExternalLink size={13} />
@@ -718,8 +722,8 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
 
       {/* Life Events Reference Cards */}
       {tool?.life_events && tool.life_events.length > 0 && (
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-5">
-          <div className="mb-3 text-[12px] font-bold tracking-wider text-[#6b8097] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-border bg-card p-5">
+          <div className="mb-3 text-[12px] font-bold tracking-wider text-muted-foreground uppercase">
             Life Events to Report During the Wait
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -728,12 +732,12 @@ export const FamilyUpdatesTool: React.FC<FamilyUpdatesToolProps> = ({
                 key={idx}
                 className={`rounded-[10px] border p-3.5 ${
                   evt.severity === "warning"
-                    ? "border-[#f0d98a] bg-[#fef8e8]"
-                    : "border-[#d0e4f7] bg-white"
+                    ? "border-[#f0d98a] bg-[#fef8e8] dark:border-amber-700/50 dark:bg-amber-950/35"
+                    : "border-border bg-muted/40"
                 }`}
               >
-                <div className="mb-1 text-[13px] font-bold text-[#0c1b33]">{evt.title}</div>
-                <p className="text-[12.5px] leading-[1.45] text-[#3a4f63]">{evt.detail}</p>
+                <div className="mb-1 text-[13px] font-bold text-foreground">{evt.title}</div>
+                <p className="text-[12.5px] leading-[1.45] text-muted-foreground">{evt.detail}</p>
               </div>
             ))}
           </div>

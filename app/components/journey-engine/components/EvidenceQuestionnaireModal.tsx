@@ -64,7 +64,7 @@ export function EvidenceQuestionnaireModal({
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl w-[95vw] p-0 overflow-hidden border-none rounded-[28px] shadow-2xl">
-        <div className="relative overflow-hidden bg-white">
+        <div className="relative overflow-hidden bg-white dark:bg-card">
           {/* Background Decorations */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl pointer-events-none" />
@@ -78,31 +78,31 @@ export function EvidenceQuestionnaireModal({
                     <ClipboardList size={24} />
                   </div>
                   <div>
-                    <DialogTitle className="text-xl font-bold text-[#0f1f38]">
+                    <DialogTitle className="text-xl font-bold text-[#0f1f38] dark:text-foreground">
                       Evidence Questionnaire
                     </DialogTitle>
-                    <p className="text-sm text-[#6b8097] mt-0.5">
+                    <p className="text-sm text-[#6b8097] dark:text-muted-foreground mt-0.5">
                       Tell us about evidence you have, even if not uploaded yet
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-full hover:bg-slate-100 transition-colors"
+                  className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-muted transition-colors"
                 >
-                  <X className="w-5 h-5 text-[#6b8097]" />
+                  <X className="w-5 h-5 text-[#6b8097] dark:text-muted-foreground" />
                 </button>
               </div>
 
               {/* Progress indicator */}
               <div className="flex items-center gap-3">
-                <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div className="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-muted overflow-hidden">
                   <div
                     className="h-full rounded-full bg-primary transition-all duration-300"
                     style={{ width: `${(answeredCount / totalQuestions) * 100}%` }}
                   />
                 </div>
-                <span className="text-xs font-medium text-[#6b8097]">
+                <span className="text-xs font-medium text-[#6b8097] dark:text-muted-foreground">
                   {answeredCount}/{totalQuestions}
                 </span>
               </div>
@@ -117,25 +117,25 @@ export function EvidenceQuestionnaireModal({
                 return (
                   <div
                     key={group}
-                    className="rounded-2xl border border-[#d0e4f7]/60 bg-[#f8fbff] overflow-hidden"
+                    className="rounded-2xl border border-[#d0e4f7]/60 dark:border-border bg-[#f8fbff] dark:bg-muted/30 overflow-hidden"
                   >
                     <button
                       onClick={() => toggleGroup(group)}
-                      className="w-full flex items-center justify-between px-5 py-4 hover:bg-[#f0f7ff] transition-colors"
+                      className="w-full flex items-center justify-between px-5 py-4 hover:bg-[#f0f7ff] dark:hover:bg-muted/50 transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-white border border-[#d0e4f7] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-xl bg-white dark:bg-card border border-[#d0e4f7] dark:border-border flex items-center justify-center">
                           <ClipboardList className="w-4 h-4 text-primary" />
                         </div>
                         <div className="text-left">
-                          <h4 className="text-sm font-semibold text-[#0f1f38]">{group}</h4>
-                          <p className="text-[11px] text-[#6b8097]">
+                          <h4 className="text-sm font-semibold text-[#0f1f38] dark:text-foreground">{group}</h4>
+                          <p className="text-[11px] text-[#6b8097] dark:text-muted-foreground">
                             {groupAnswered}/{questions.length} answered
                           </p>
                         </div>
                       </div>
                       <ChevronDown
-                        className="w-5 h-5 text-[#6b8097] transition-transform"
+                        className="w-5 h-5 text-[#6b8097] dark:text-muted-foreground transition-transform"
                         style={{ transform: isExpanded ? "rotate(180deg)" : "rotate(0)" }}
                       />
                     </button>
@@ -155,16 +155,16 @@ export function EvidenceQuestionnaireModal({
                                 key={q.id}
                                 className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
                                   local[q.id]
-                                    ? "bg-white border-primary/30 shadow-sm"
-                                    : "bg-white/60 border-[#d0e4f7]/40 hover:border-[#d0e4f7]"
+                                    ? "bg-white dark:bg-card border-primary/30 shadow-sm"
+                                    : "bg-white/60 dark:bg-card/60 border-[#d0e4f7]/40 dark:border-border hover:border-[#d0e4f7] dark:hover:border-primary/40"
                                 }`}
                               >
                                 <div className="flex-1 min-w-0 mr-4">
-                                  <p className="text-[13px] font-medium text-[#0f1f38]">
+                                  <p className="text-[13px] font-medium text-[#0f1f38] dark:text-foreground">
                                     {q.question}
                                   </p>
                                   {q.description && (
-                                    <p className="text-[11px] text-[#6b8097] mt-1 leading-relaxed">
+                                    <p className="text-[11px] text-[#6b8097] dark:text-muted-foreground mt-1 leading-relaxed">
                                       {q.description}
                                     </p>
                                   )}
@@ -172,7 +172,7 @@ export function EvidenceQuestionnaireModal({
                                 <div className="shrink-0 flex items-center gap-2">
                                   <span
                                     className={`text-[10px] font-bold uppercase transition-colors ${
-                                      local[q.id] ? "text-primary" : "text-slate-400"
+                                      local[q.id] ? "text-primary" : "text-slate-400 dark:text-muted-foreground"
                                     }`}
                                   >
                                     {local[q.id] ? "Yes" : "No"}
@@ -182,7 +182,7 @@ export function EvidenceQuestionnaireModal({
                                     className={`w-12 h-7 rounded-full transition-all duration-200 ${
                                       local[q.id]
                                         ? "bg-primary shadow-[0_2px_8px_rgba(13,148,136,0.3)]"
-                                        : "bg-slate-200"
+                                        : "bg-slate-200 dark:bg-muted"
                                     }`}
                                   >
                                     <div
@@ -209,10 +209,10 @@ export function EvidenceQuestionnaireModal({
             </div>
 
             {/* Footer */}
-            <div className="px-8 py-6 border-t border-[#d0e4f7]/50 flex gap-3">
+            <div className="px-8 py-6 border-t border-[#d0e4f7]/50 dark:border-border flex gap-3">
               <button
                 onClick={onClose}
-                className="flex-1 py-3 rounded-full border border-[#d0e4f7] text-sm font-semibold text-[#6b8097] hover:bg-slate-50 transition-colors"
+                className="flex-1 py-3 rounded-full border border-[#d0e4f7] dark:border-border text-sm font-semibold text-[#6b8097] dark:text-muted-foreground hover:bg-slate-50 dark:hover:bg-muted transition-colors"
               >
                 Cancel
               </button>
