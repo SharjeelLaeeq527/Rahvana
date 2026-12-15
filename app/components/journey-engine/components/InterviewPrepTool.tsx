@@ -178,9 +178,9 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
         </div>
       </div>
       {isPrepLaunched && (
-        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] rounded-[10px] p-[16px_18px] mb-5 animate-in fade-in slide-in-from-top-1">
-          <div className="text-[13px] font-bold text-[#15744f] mb-1">✓ Prep tool opened</div>
-          <div className="text-[12px] text-[#3a4f63] leading-relaxed">
+        <div className="bg-[#e8f5ef] dark:bg-emerald-950/35 border-[1.5px] border-[#a8d9be] dark:border-emerald-800/50 rounded-[10px] p-[16px_18px] mb-5 animate-in fade-in slide-in-from-top-1">
+          <div className="text-[13px] font-bold text-[#15744f] dark:text-emerald-300 mb-1">✓ Prep tool opened</div>
+          <div className="text-[12px] text-[#3a4f63] dark:text-emerald-200 leading-relaxed">
             Return here after your prep session. Review the readiness checklist below regularly
             before interview day.
           </div>
@@ -193,16 +193,16 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
           {readinessGrid.map((card: any, idx: number) => (
             <div
               key={idx}
-              className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-4.5"
+              className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-4.5"
             >
-              <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b8097] mb-2.5 border-b border-[#f1f5f9] pb-2">
+              <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b8097] dark:text-muted-foreground mb-2.5 border-b border-[#f1f5f9] dark:border-border pb-2">
                 {card.title}
               </div>
               <div className="flex flex-col gap-2">
                 {card.items.map((item: string, i: number) => (
                   <div key={i} className="flex items-start gap-2.5">
-                    <div className="w-[5px] h-[5px] rounded-full bg-purple-600 mt-[6.5px] shrink-0 opacity-70" />
-                    <span className="text-[13px] text-[#3a4f63] leading-snug">{item}</span>
+                    <div className="w-[5px] h-[5px] rounded-full bg-purple-600 dark:bg-purple-400 mt-[6.5px] shrink-0 opacity-70" />
+                    <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-snug">{item}</span>
                   </div>
                 ))}
               </div>

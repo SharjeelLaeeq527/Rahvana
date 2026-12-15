@@ -36,48 +36,44 @@ interface JourneyRiskCardProps {
 const SEV: Record<
   RiskFlag["severity"],
   {
-    rowBg: string;
-    rowBorder: string;
-    titleColor: string;
-    fg: string;
-    chipBg: string;
-    chipFg: string;
+    rowCls: string;
+    borderCls: string;
+    titleCls: string;
+    fgCls: string;
+    chipCls: string;
     label: string;
-    iconColor: string;
+    iconCls: string;
     Icon: React.ComponentType<{ size?: number; color?: string; className?: string }>;
   }
 > = {
   critical: {
-    rowBg: "#fff8f8",
-    rowBorder: "#fecaca",
-    titleColor: "#991b1b",
-    fg: "#7f1d1d",
-    chipBg: "#fee2e2",
-    chipFg: "#7f1d1d",
+    rowCls: "bg-[#fff8f8] dark:bg-rose-950/30 border-[#fecaca] dark:border-rose-900/50",
+    borderCls: "border-[#fecaca] dark:border-rose-900/50",
+    titleCls: "text-[#991b1b] dark:text-rose-200",
+    fgCls: "text-[#7f1d1d] dark:text-rose-300",
+    chipCls: "bg-[#fee2e2] dark:bg-rose-950/50 text-[#7f1d1d] dark:text-rose-200",
     label: "Critical",
-    iconColor: "#dc2626",
+    iconCls: "text-[#dc2626] dark:text-rose-400",
     Icon: ShieldAlert,
   },
   warning: {
-    rowBg: "#fffdf5",
-    rowBorder: "#fde68a",
-    titleColor: "#92400e",
-    fg: "#78350f",
-    chipBg: "#fef3c7",
-    chipFg: "#78350f",
+    rowCls: "bg-[#fffdf5] dark:bg-amber-950/30 border-[#fde68a] dark:border-amber-900/50",
+    borderCls: "border-[#fde68a] dark:border-amber-900/50",
+    titleCls: "text-[#92400e] dark:text-amber-200",
+    fgCls: "text-[#78350f] dark:text-amber-300",
+    chipCls: "bg-[#fef3c7] dark:bg-amber-950/50 text-[#78350f] dark:text-amber-200",
     label: "Warning",
-    iconColor: "#d97706",
+    iconCls: "text-[#d97706] dark:text-amber-400",
     Icon: AlertTriangle,
   },
   advisory: {
-    rowBg: "#f8fbff",
-    rowBorder: "#bfdbfe",
-    titleColor: "#1e40af",
-    fg: "#1e3a8a",
-    chipBg: "#dbeafe",
-    chipFg: "#1e3a8a",
+    rowCls: "bg-[#f8fbff] dark:bg-blue-950/30 border-[#bfdbfe] dark:border-blue-900/50",
+    borderCls: "border-[#bfdbfe] dark:border-blue-900/50",
+    titleCls: "text-[#1e40af] dark:text-blue-200",
+    fgCls: "text-[#1e3a8a] dark:text-blue-300",
+    chipCls: "bg-[#dbeafe] dark:bg-blue-950/50 text-[#1e3a8a] dark:text-blue-200",
     label: "Note",
-    iconColor: "#3b82f6",
+    iconCls: "text-[#3b82f6] dark:text-blue-400",
     Icon: Info,
   },
 };
@@ -98,7 +94,7 @@ function RiskIndicator({ count, color, label }: { count: number; color: string; 
           {count}
         </span>
       </div>
-      <span className="text-[7.5px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">
+      <span className="text-[7.5px] text-slate-400 dark:text-muted-foreground font-bold uppercase tracking-wider mt-0.5">
         {label}
       </span>
     </div>
@@ -110,26 +106,19 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
   const s = SEV[flag.severity];
   const Icon = s.Icon;
   return (
-    <div
-      className="rounded-[10px] border overflow-hidden"
-      style={{ borderColor: s.rowBorder, background: s.rowBg }}
-    >
+    <div className={`rounded-[10px] border overflow-hidden ${s.rowCls}`}>
       <button
-        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left hover:brightness-[0.98] transition-all"
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left hover:brightness-[0.98] dark:hover:brightness-110 transition-all"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Icon size={13} color={s.iconColor} />
-        <span
-          className="flex-1 text-[11.5px] font-semibold leading-snug"
-          style={{ color: s.titleColor }}
-        >
+        <Icon size={13} className={`shrink-0 ${s.iconCls}`} />
+        <span className={`flex-1 text-[11.5px] font-semibold leading-snug ${s.titleCls}`}>
           {flag.title}
         </span>
         <ChevronDown
           size={12}
-          color={s.iconColor}
-          className="shrink-0"
+          className={`shrink-0 ${s.iconCls}`}
           style={{
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 0.2s",
@@ -137,8 +126,8 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
         />
       </button>
       {open && (
-        <div className="px-3 pb-2.5 pt-0.5 border-t" style={{ borderColor: s.rowBorder }}>
-          <p className="text-[11px] leading-relaxed" style={{ color: s.fg }}>
+        <div className={`px-3 pb-2.5 pt-0.5 border-t ${s.borderCls}`}>
+          <p className={`text-[11px] leading-relaxed ${s.fgCls}`}>
             {flag.advisory}
           </p>
         </div>
@@ -229,12 +218,13 @@ export function JourneyRiskCard({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div className="rounded-2xl border border-slate-200 dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden">
       {/* ── Compact header (always visible) — matches DocCaseStrengthMeter ─── */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50/60 transition-colors"
-        style={{ background: open ? "white" : "#fafbfc" }}
+        className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50/60 dark:hover:bg-muted/50 transition-colors ${
+          open ? "bg-white dark:bg-card" : "bg-[#fafbfc] dark:bg-muted/30"
+        }`}
         aria-expanded={open}
       >
         {/* Indicator — matches ScoreRing dimensions in DocCaseStrengthMeter */}
@@ -255,10 +245,10 @@ export function JourneyRiskCard({
         )}
 
         <div className="flex-1 min-w-0">
-          <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400 leading-tight">
+          <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400 dark:text-muted-foreground leading-tight">
             {contextLabel}
           </div>
-          <div className="text-[13.5px] font-extrabold text-slate-900 leading-tight mt-0.5 truncate">
+          <div className="text-[13.5px] font-extrabold text-slate-900 dark:text-foreground leading-tight mt-0.5 truncate">
             Case Health Check
           </div>
           <div className="flex items-center gap-1.5 mt-1">
@@ -272,26 +262,25 @@ export function JourneyRiskCard({
             >
               {stateLabel}
             </span>
-            <span className="text-[10px] text-slate-500 truncate">{stateText}</span>
+            <span className="text-[10px] text-slate-500 dark:text-muted-foreground truncate">{stateText}</span>
           </div>
         </div>
         <ChevronDown
           size={15}
-          className="text-slate-400 shrink-0 transition-transform duration-200"
+          className="text-slate-400 dark:text-muted-foreground shrink-0 transition-transform duration-200"
           style={{ transform: open ? "rotate(180deg)" : "rotate(0)" }}
         />
       </button>
 
       {/* ── Expanded body ───────────────────────────────────────────────── */}
       {open && (
-        <div className="border-t border-slate-100 p-3 flex flex-col gap-2.5 bg-[#fafbfc]">
+        <div className="border-t border-slate-100 dark:border-border p-3 flex flex-col gap-2.5 bg-[#fafbfc] dark:bg-muted/20">
           {/* Severity counts row — only when risks present */}
           {hasAnsweredQuest && allFlags.length > 0 && (
             <div className="flex items-center gap-1.5 flex-wrap">
               {criticalCount > 0 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: SEV.critical.chipBg, color: SEV.critical.chipFg }}
+                  className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${SEV.critical.chipCls}`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                   {criticalCount} critical
@@ -299,8 +288,7 @@ export function JourneyRiskCard({
               )}
               {warningCount > 0 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: SEV.warning.chipBg, color: SEV.warning.chipFg }}
+                  className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${SEV.warning.chipCls}`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   {warningCount} warning
@@ -308,8 +296,7 @@ export function JourneyRiskCard({
               )}
               {advisoryCount > 0 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: SEV.advisory.chipBg, color: SEV.advisory.chipFg }}
+                  className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${SEV.advisory.chipCls}`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                   {advisoryCount} note
@@ -341,13 +328,13 @@ export function JourneyRiskCard({
           {hasAnsweredQuest && allFlags.length > 0 && onOpenEligibility && (
             <button
               onClick={onOpenEligibility}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-[10.5px] font-semibold text-slate-700"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-border bg-white dark:bg-card hover:bg-slate-50 dark:hover:bg-muted text-[10.5px] font-semibold text-slate-700 dark:text-foreground"
             >
               Review answers <ArrowRight size={11} />
             </button>
           )}
 
-          <p className="text-[9.5px] text-slate-400 text-center italic px-2">
+          <p className="text-[9.5px] text-slate-400 dark:text-muted-foreground text-center italic px-2">
             Advisory only, not legal advice.
           </p>
         </div>
