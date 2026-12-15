@@ -158,6 +158,30 @@ One PR each, in this order. Add the route to the list after its PR is merged.
 5. `app/components/journey-spouse/*`
 6. Portal wallet, wallet pages, pricing
 
+Progress:
+- [x] `app/components/journey-spouse/*` (IR-1 / CR-1 dashboard), route `/visa-category/ir1-journey`
+  dark-ready (journey-ui branch).
+- [x] Pricing (Phase 7 below).
+- [x] Document vault (`/document-vault` + `/document-vault/guide`, dark-ready):
+  `app/(tools)/document-vault`, `app/components/document-vault/*` and `progress-tree/ProgressTree`
+  (used by the vault wizard). Neutrals and status colours are tokens; the old `dark:slate-*`
+  variants were removed where the light class became a token. Brand literals use the generated
+  `--hc{b|l|f}-<hex>` vars (home block + a "Document vault colours" block in `globals.css`). The
+  teal header band, solid teal buttons and image overlays keep their literals (dark in both themes).
+- [x] Portal wallet (`/portal-wallet`, dark-ready): page, `portal-wallet/components/*` and
+  `app/components/portal-wallet/ImportUscisModal`, same approach (vars in the "Portal wallet colours"
+  block). The wallet illustration (`Walletswitcher`: leather, cards, gold stripe) and the teal
+  header keep their literal colours in both themes.
+- [x] Account pages (dark-ready): `/my-journeys` (+ `CandidateProfileLauncherModal`),
+  `/user-dashboard-v2`, `/wallet` (transactions) and `/payment/*` (success, cancel), plus the
+  shared `CustomDropdown`. Vars in the "Account pages colours" block. Kept literal on purpose:
+  journey card image overlays and their status badges, teal hero bands (white glass `bg-white/N`
+  at 40% or less stays white), the gold coin on the payment success page. Dark-teal text
+  (`text-rahvana-primary*`) gets `dark:text-brand-text`.
+- [ ] `app/components/journey-engine/*` (IR-5 / IR-2 / F-4 dashboards, largest folder left).
+- [x] `/user-dashboard` (was already on tokens; fixed an invalid `dark:text-teal-450`) and
+  `/guides/my-guides` (dark `bg-slate-900` button gets `dark:bg-rahvana-primary`).
+
 **Done when:** all routes above are in the list.
 
 ---
@@ -312,6 +336,29 @@ Progress:
   the original hex, dark = a navy tint for light fills and lines, a lighter tint for dark text.
   Shadows, SVG `fill=` / `stroke=` attributes and light text on coloured buttons keep their hex.
   To retune a dark colour, edit its value in that `.dark` block, not the TSX.
+
+---
+
+## Remaining work (audit 2026-12-12)
+
+Routes NOT yet in `darkReadyRoutes.ts`, with the rough count of hardcoded colours in each
+route folder (shared components it imports are extra). Converted routes are all in the list.
+
+- Journey dashboards (Phase 4, other dev): `/visa-category/ir5-journey`, `ir2-journey`,
+  `f4-journey`, `f1`, `germany-student` (`app/components/journey-engine`, about 5000).
+- Guides (other dev): `asset-document-guide` (140), `bona-marriage-guide` (111),
+  `police-certificate` (72), `educational-certificates-us-visa` (50), `visa-strength-guide` (49),
+  `employment-certificate-guide` (48).
+- Tools: `/visa-exploration` (292), `/visa-eligibility` (88), `/visa-case-strength-checker`
+  (+ `result`, `my-cases`, about 80), `/resources/[slug]` (77), `/courier-registration` (59),
+  `/custom-requirements` (39), `/view-security-questions` (24), `/visa-checker` (+ `result`),
+  `/passport-ocr`.
+- Marketing / legal: `/blog` + `/blog/[slug]` (`components/blog` 74), `/terms`,
+  `/privacy-policy`, `/cookie-policy`, `/acceptable-use` (`components/policy` 13),
+  `/ir-1-roadmap`, `/home-page`.
+- Skip (test / internal): `/test-option-a`, `/test-option-b`, `/progress-tree-demo`,
+  `/staging-access`, `/admin-login`; `/admin/*` stays light forever.
+- Phase 5: set `NEXT_PUBLIC_ENABLE_DARK_MODE=true` on Vercel production.
 
 ---
 

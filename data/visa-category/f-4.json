@@ -477,7 +477,7 @@
                     "id": "q2s5",
                     "label": "Adoption Timing",
                     "question": "Was each adoption completed before the adopted sibling turned 16, or before 18 under the qualifying sibling exception?",
-                    "helper": "An adoption generally counts only if it was completed before age 16. Under a narrow exception, an adoption before 18 also counts when a birth sibling was adopted before 16 by the same adoptive parents. A guardianship order is not an adoption.",
+                    "helper": "An adoption usually counts if the child was adopted before turning 16. An exception applies if the child was adopted before turning 18 and their brother or sister was adopted by the same parents before turning 16. A guardianship order does not count as an adoption.",
                     "type": "single",
                     "options": [
                       {
@@ -4537,11 +4537,11 @@
               }
             ],
             "notes_list": [
-              "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
+              "Your Priority Date is generally the date USCIS properly received your Form I-130 for filing. You can find it on your Form I-797 Receipt Notice or Approval Notice.",
               "Applicants born in Pakistan fall under the 'All Chargeability Areas Except Those Listed' column for the F4 category.",
-              "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
-              "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
-              "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control."
+              "Dates for Filing (Chart B) indicates when applicants may begin submitting their required immigrant visa documents to NVC, provided their Priority Date is earlier than the listed date and NVC has sent instructions.",
+              "Final Action Dates (Chart A) indicates when an immigrant visa number is available for final action. Your Priority Date must be earlier than the listed date (or the category must be marked 'C') for a visa number to be available. Interview scheduling also depends on NVC processing and appointment availability at the Embassy or Consulate.",
+              "INA 203(g): If you fail to apply for an immigrant visa within one year after NVC notifies you that a visa is available, your registration (petition) may be terminated. Reinstatement may be possible if, within two years of the notice, you establish that your failure to apply was due to circumstances beyond your control."
             ],
             "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
           }
@@ -4551,10 +4551,10 @@
           "step_number": 2,
           "step_name": "Add & Update Family Members",
           "step_short_description": "Who is coming now, who is joining later",
-          "step_description": "List everyone immigrating with your sibling: a husband or wife and unmarried children. Every step that is done once per person uses this list. Keep it current during the wait, and keep addresses and emails current with USCIS and NVC so you never miss your Welcome Letter.",
+          "step_description": "Keep a record of the principal sibling's spouse and qualifying unmarried children who may immigrate as derivatives under the F-4 petition. Track who plans to immigrate with the principal sibling and who plans to follow later. Update the roster when family circumstances change. Keep contact information current with USCIS while the petition is pending and with NVC once the immigrant visa case is created. A Rahvana roster update does not automatically update USCIS or NVC records.",
           "step_type": "tool",
           "who": "Petitioner and principal sibling",
-          "where": "Rahvana Roster / NVC Public Inquiry Form",
+          "where": "Rahvana Family Roster / CEAC / NVC Public Inquiry Form",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
@@ -4562,7 +4562,7 @@
           "is_required": true,
           "display_order": 2,
           "actions": [
-            "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
+            "Add the principal sibling's spouse and all potentially qualifying unmarried children to the Rahvana family roster",
             "Mark any derivative child who married as removed (a derivative child who marries no longer qualifies)",
             "Mark any family member planning to follow later as Joining Later",
             "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
@@ -4582,7 +4582,7 @@
             "type": "f4_family_updates",
             "eyebrow": "F-4 Family",
             "title": "Add & Update Family Members",
-            "subtitle": "Add your sibling's husband or wife and unmarried children, set who is coming now or joining later, and see which life events to report to USCIS or NVC.",
+            "subtitle": "Track the principal sibling's spouse and qualifying unmarried children, record who will immigrate now or follow later, and review family changes that may affect derivative eligibility.",
             "chips": [
               {
                 "label": "Derivative Roster",
@@ -4597,25 +4597,26 @@
                 "type": "role"
               }
             ],
+
             "life_events": [
               {
                 "title": "Principal sibling marries or divorces",
-                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A spouse from a marriage that takes place before the principal sibling is admitted to the U.S. can be added as a derivative; report it to NVC once the case is open.",
+                "detail": "The F-4 principal sibling may already be married or may marry during the wait. A spouse acquired before the principal sibling is admitted to the United States as a permanent resident may qualify as a derivative, even if the marriage takes place after I-130 filing. Report the marriage to NVC once the case is available for processing. If the principal sibling divorces, the former spouse generally loses eligibility as a spouse derivative. Review the eligibility of any children separately.",
                 "severity": "info"
               },
               {
-                "title": "New child born during the wait",
-                "detail": "Unmarried children born (or adopted under qualifying rules) after I-130 filing can be added as derivatives, as long as the child relationship exists before the principal sibling is admitted to the U.S.",
+                "title": "A child is born or adopted during the wait",
+                "detail": "A child born to or qualifyingly adopted by the principal sibling before the principal sibling is admitted to the United States may qualify as a derivative, provided the child meets the applicable immigration definition of a child. Certain stepchildren may also qualify if the marriage creating the step-relationship occurred before the child turned 18. Report qualifying children to NVC when the case is available for processing. Adoption and stepchild relationships have specific legal requirements, so seek advice if the relationship is not straightforward.",
                 "severity": "info"
               },
               {
-                "title": "Derivative child marries",
-                "detail": "A derivative child must be unmarried when the visa is issued and when they enter the U.S. A child who marries cannot immigrate as a derivative while married; remove them from the active roster. If the marriage legally ends first, they may qualify again if still under 21 by CSPA age, so get legal advice before relying on it.",
+                "title": "A derivative child marries",
+                "detail": "A derivative child must remain unmarried to qualify as a child for immigration purposes, even if CSPA protects the child's age. If the child marries, they generally lose derivative child status. A divorce before an immigrant visa becomes available may restore eligibility if the child's CSPA age is under 21 and all other requirements are met. A divorce after a visa becomes available generally does not restore child status. Do not permanently delete the family member from your records; mark the case for eligibility review.",
                 "severity": "warning"
               },
               {
-                "title": "Address, email, or death of petitioner/principal",
-                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner dies, an approved I-130 is automatically revoked. INA 204(l) helps only a beneficiary who was living in the U.S. at the time of death; a beneficiary abroad must ask USCIS for humanitarian reinstatement, and a substitute sponsor must file a new Form I-864. If the principal sibling dies, the derivatives usually lose their basis to immigrate. Get qualified legal advice in either case.",
+                "title": "Petitioner or principal sibling dies",
+                "detail": "A death can seriously affect the petition, but the outcome depends on who died and where the beneficiaries were residing. If the petitioner dies, an approved I-130 is generally automatically revoked. INA 204(l) may allow the case to continue if at least one beneficiary, including a derivative, was residing in the United States when the petitioner died and continues to reside there. If the petition was approved before the petitioner's death and INA 204(l) does not apply, the principal beneficiary may request discretionary humanitarian reinstatement; this is not available when the petitioner dies while the I-130 is pending. If the principal sibling dies, surviving derivatives may also qualify for INA 204(l) relief if its requirements are met. A required Form I-864 may need a substitute sponsor. Seek qualified immigration legal advice immediately.",
                 "severity": "warning"
               }
             ],
@@ -4688,7 +4689,7 @@
           "step_number": 4,
           "step_name": "Child Age Watch (CSPA)",
           "step_short_description": "Monitor derivative children under 21",
-          "step_description": "Unlike immediate relatives, an F-4 child's age does not freeze when the I-130 is filed. Track each derivative child's CSPA age using I-130 pending time, the Final Action Date cutoff, and the 1-year sought-to-acquire rule.",
+          "step_description": "F-4 derivative children do not have their age frozen when the I-130 is filed. Monitor each child's CSPA age by subtracting the I-130 pending time from their age when an immigrant visa becomes available under the Final Action Dates chart. Track the one-year sought-to-acquire requirement, marital status, and any Visa Bulletin retrogression that may affect eligibility.",
           "step_type": "tool",
           "who": "Petitioner and sibling parent",
           "where": "Rahvana F-4 CSPA Watch",
@@ -4705,10 +4706,12 @@
           "is_required": true,
           "display_order": 4,
           "actions": [
-            "Record each derivative child's date of birth and confirm unmarried status",
-            "Enter the I-130 Priority Date and Approval Date to calculate I-130 pending time credit",
-            "Track the CSPA protected-until date during the Visa Bulletin wait",
-            "Submit DS-260 or pay the IV fee within 1 year once the Final Action Date becomes current"
+            "Record each derivative child's date of birth and monitor their unmarried status",
+            "Enter the I-130 Priority Date (proper filing date) and Approval Date to calculate the petition's pending-time credit",
+            "Monitor the F-4 Final Action Dates chart using the case's applicable country of chargeability to identify the CSPA visa-availability date",
+            "Review each child's estimated CSPA age when a visa becomes available and track the applicable one-year sought-to-acquire period",
+            "Ensure each child individually completes a qualifying sought-to-acquire action, such as submitting their own completed DS-260 Part I or paying their own immigrant visa fee, within the applicable period",
+            "Reassess the CSPA calculation if the Final Action Date retrogresses, becomes unavailable, or becomes current again"
           ],
           "citations": [
             {
@@ -4725,7 +4728,7 @@
             "type": "f4_cspa_watch",
             "eyebrow": "F-4 Derivative Child Age Watch (CSPA)",
             "title": "Child Age Watch (CSPA)",
-            "subtitle": "Calculate each child's CSPA pending-time credit and 1-year sought-to-acquire deadline.",
+            "subtitle": "Estimate each child's CSPA age using the I-130 pending-time credit, monitor visa availability under the Final Action Dates chart, and track the sought-to-acquire requirement.",
             "chips": [
               {
                 "label": "Children Only",
@@ -4754,9 +4757,9 @@
           "step_number": 5,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
-          "step_description": "After USCIS sends the approved petition, NVC creates your case. For F-4, NVC contacts you to begin processing when a visa is available or expected within the next several months, with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
+          "step_description": "After USCIS approves your I-130 petition and sends it to the National Visa Center (NVC), NVC creates an immigrant visa case and sends a Welcome Letter containing your NVC Case Number and Invoice ID. This can happen before your F-4 Priority Date becomes current. NVC will notify you when you can begin paying fees and submitting documents. The principal sibling and eligible derivatives are processed under the same NVC case, but each applicant has separate application and document requirements.",
           "step_type": "tool",
-          "who": "Petitioner",
+          "who": "Petitioner and principal sibling",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
@@ -4783,7 +4786,7 @@
           "tool_data": {
             "id": "step_2_1",
             "title": "Access CEAC Case",
-            "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
+            "subtitle": "Use your NVC Case Number and Invoice ID to access your immigrant visa case in CEAC, review listed applicants, and monitor NVC instructions.",
             "alert_note": "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control.",
             "chips": [
               {
@@ -4819,12 +4822,12 @@
                 "label": "Step 1 of 5, Find your NVC Welcome Letter",
                 "heading": "Find your NVC Welcome Letter",
                 "screenTitle": "Find your NVC Welcome Letter",
-                "instruction": "After your I-130 is approved and your F-4 priority date reaches the Dates for Filing window, the National Visa Center (NVC) sends a Welcome Letter or email to the petitioner. One Welcome Letter covers the principal sibling and all eligible derivative family members on the case.",
+                "instruction": "After USCIS approves your I-130 and transfers the petition to NVC, NVC creates your immigrant visa case and sends a Welcome Letter by mail or email. You may receive this letter before your F-4 Priority Date becomes current. Keep it safe because it contains the information needed to access CEAC.",
                 "url": "NVC Welcome Communication",
                 "ss_label": "NVC Welcome Communication",
                 "ss_headline": "Notice of NVC Receipt",
-                "ss_desc": "Check both physical mail and email (including spam folders). Keep your email updated with NVC so you do not miss this notice.",
-                "note": "Check both physical mail and email. The subject line typically references your NVC Case Number.",
+                "ss_desc": "Check both physical mail and email, including spam folders. NVC sends the Welcome Letter after creating your case.",
+                "note": "Receiving the Welcome Letter does not necessarily mean you can immediately pay fees or submit documents. Follow NVC's instructions about when processing can begin.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step1/01-nvc-welcome-letter.png"
@@ -4928,7 +4931,7 @@
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
             "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
-            "alert_note": "CSPA Tip: For derivative children near 21, paying that child's own IV fee (or submitting that child's own DS-260) within 1 year of Final Action visa availability satisfies the CSPA sought-to-acquire rule. The principal's payment or DS-260 does not count for the child.",
+            "alert_note": "CSPA Tip: A derivative child who may qualify under CSPA must individually satisfy the sought-to-acquire requirement within the applicable one-year period. Qualifying actions include submitting that child's completed DS-260 Part I, paying that child's IV fee, or paying the AOS review fee if the child is listed on the Form I-864. The principal sibling's IV fee payment or DS-260 submission alone does not satisfy the child's requirement. CSPA eligibility and any applicable exceptions should be reviewed individually.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -5028,14 +5031,14 @@
               },
               {
                 "label": "Step 5 of 6, Submit payment",
-                "heading": "Submit payment from a U.S. bank account",
-                "screenTitle": "Submit payment from a U.S. bank account",
-                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; CEAC asks for the AOS and IV fees one at a time, and NVC says to allow about 10 calendar days for a payment to process before the next step unlocks. If the fee still shows unpaid after that, send your Pay.gov receipt to NVC through the Public Inquiry Form.",
+                "heading": "Submit payment using a U.S. bank account",
+                "screenTitle": "Submit payment using a U.S. bank account",
+                "instruction": "CEAC payments must be made in U.S. dollars using a checking or savings account held at a U.S. bank. Enter the required routing and account numbers and complete the payment process. The AOS and IV fees must be paid in separate transactions. After submitting payment, allow up to 10 calendar days for NVC to process it. You can print or email the payment receipt from CEAC. If the payment remains pending after 10 calendar days, send the receipt to NVC through the Public Inquiry Form.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
                 "ss_desc": "Submit Payment",
-                "note": "Do not close the browser tab during payment processing. DS-260 unlocks only after status shows Paid.",
+                "note": "Wait until the relevant fee status shows Paid before proceeding. Do not submit another payment simply because the first payment is still processing.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/05-payment-confirmation.png"
@@ -5103,7 +5106,7 @@
           "step_number": 7,
           "step_name": "Complete Form DS-260",
           "step_short_description": "Immigrant visa application for each applicant",
-          "step_description": "Every person immigrating on this F-4 petition files their own DS-260 in CEAC once their IV fee shows Paid. Prepare answers with the Autoform Filler for each applicant, submit in CEAC, and save the confirmation number.",
+          "step_description": "Each person applying for an immigrant visa under this F-4 case must complete a separate Form DS-260 in CEAC after that applicant's IV fee status shows Paid. This includes the principal sibling and each derivative who is ready to immigrate. Prepare the answers using Rahvana's DS-260 Autoform Filler, review them carefully, submit each application in CEAC, and save that applicant's confirmation page.",
           "step_type": "tool",
           "who": "Each applicant (parents/petitioner may assist minor children)",
           "where": "CEAC Portal",
@@ -5160,8 +5163,8 @@
               {
                 "label": "F-4 family DS-260 rules",
                 "items": [
-                  "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
-                  "A parent or legal guardian usually completes a young child's DS-260; anyone who helps fill it in must be listed as the preparer",
+                  "Principal sibling, spouse, and each derivative applying for an immigrant visa must submit a separate DS-260",
+                  "A parent or legal guardian may execute the DS-260 for a child under 14, or for an applicant physically incapable of completing it. Other people who assist with preparation should be identified as required by the form.",
                   "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
@@ -5341,10 +5344,7 @@
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
                       "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (check the embassy validity rule; 6+ months recommended)",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
@@ -5369,10 +5369,7 @@
                       "icon": "birth",
                       "title": "Applicant Birth Certificate",
                       "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5397,10 +5394,7 @@
                       "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
-                      "tags": [
-                        "pet",
-                        "govt"
-                      ],
+                      "tags": ["pet", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5488,10 +5482,7 @@
                       "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "applicant_relations": ["Principal", "Spouse", "Child"],
@@ -6245,14 +6236,9 @@
               },
               "pet-js2": {
                 "label": "Petitioner + 2 Joint Sponsors",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
-                "jointSponsors": [
-                  "Joint Sponsor 1",
-                  "Joint Sponsor 2"
-                ],
+                "jointSponsors": ["Joint Sponsor 1", "Joint Sponsor 2"],
                 "forms": "I-864 (x3)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
@@ -6974,7 +6960,7 @@
           "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
-          "step_description": "Your final quality check before sending documents to NVC. Confirm every accompanying applicant's IV fee and DS-260, verify every file is assigned to the right family member or sponsor, and submit both CEAC tabs.",
+          "step_description": "Complete a final review before submitting your case to NVC. Confirm that each applicant's required IV fee is Paid and DS-260 is Submitted, verify that all required civil documents are uploaded for the correct applicant, and check that every financial sponsor's Affidavit of Support and supporting evidence are complete. Then press Submit Documents separately in the CEAC Affidavit of Support Documents and Civil Documents sections.",
           "step_type": "tool",
           "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "CEAC Portal / Rahvana",

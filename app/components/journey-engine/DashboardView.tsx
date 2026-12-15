@@ -894,9 +894,9 @@ export function DashboardView({
   return (
     <div className="rv-dash-bg relative flex-1 px-2 py-3 sm:px-4">
       {upgradeModalFeature && (
-        <JourneyUpgradeModal
+        <UpgradeModal
           feature={upgradeModalFeature}
-          journeyTier={effectiveTier}
+          currentTier={effectiveTier}
           onClose={() => setUpgradeModalFeature(null)}
         />
       )}

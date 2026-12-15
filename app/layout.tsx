@@ -12,7 +12,6 @@ import { LanguageProvider } from "./context/LanguageContext";
 import { PlanProvider } from "./context/PlanContext";
 import { UserProfileProvider } from "./context/UserProfileContext";
 import { CandidateProvider } from "./context/CandidateContext";
-import { PlanTierDevToggle } from "./components/entitlements/PlanTierDevToggle"; // DEV ONLY — uncomment for local testing
 import { ToolsGuard } from "./(tools)/ToolsGuard";
 import { QuickAccessProvider } from "./context/QuickAccessContext";
 import { WalletProvider } from "./context/WalletContext";
@@ -201,8 +200,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </LanguageProvider>
                     </WalletProvider>
                   </QuickAccessProvider>
-                  <PlanTierDevToggle />
-                  {/* DEV ONLY — uncomment for local testing */}
                 </PlanProvider>
               </CandidateProvider>
             </UserProfileProvider>

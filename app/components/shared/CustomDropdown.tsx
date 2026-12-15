@@ -271,7 +271,7 @@ export const CustomDropdown = ({
                       "w-full min-w-0 cursor-pointer rounded-md px-3.5 py-2.5 text-sm font-medium text-default transition-colors select-none",
                       (index === active || checked) && !option.disabled && "bg-brand-soft text-brand font-semibold",
                       option.disabled &&
-                        "cursor-not-allowed text-faint opacity-60 hover:bg-amber-50/50 dark:hover:bg-amber-950/20"
+                        "cursor-not-allowed text-faint opacity-60 hover:bg-warning-soft/50"
                     )}
                   >
                     <div className="flex w-full min-w-0 items-center justify-between gap-2.5">
@@ -288,7 +288,7 @@ export const CustomDropdown = ({
                             {option.label}
                           </span>
                           {option.subLabel && (
-                            <span className="truncate text-[10.5px] font-normal text-amber-700 dark:text-amber-400/90">
+                            <span className="truncate text-[10.5px] font-normal text-warning">
                               {option.subLabel}
                             </span>
                           )}

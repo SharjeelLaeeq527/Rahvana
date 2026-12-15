@@ -25,26 +25,26 @@ interface ProgressTreeProps {
 const getStatusIcon = (status: StepStatus) => {
   switch (status) {
     case "completed":
-      return <CheckCircle2 className="w-5 h-5 text-green-600" />;
+      return <CheckCircle2 className="w-5 h-5 text-success" />;
     case "in-progress":
-      return <Clock className="w-5 h-5 text-blue-600 animate-pulse" />;
+      return <Clock className="w-5 h-5 text-info animate-pulse" />;
     case "locked":
-      return <Lock className="w-5 h-5 text-gray-400" />;
+      return <Lock className="w-5 h-5 text-faint" />;
     default:
-      return <Circle className="w-5 h-5 text-gray-400" />;
+      return <Circle className="w-5 h-5 text-faint" />;
   }
 };
 
 const getStatusColor = (status: StepStatus) => {
   switch (status) {
     case "completed":
-      return "border-green-500 bg-green-50";
+      return "border-green-500 bg-success-soft";
     case "in-progress":
-      return "border-blue-500 bg-blue-50";
+      return "border-blue-500 bg-info-soft";
     case "locked":
-      return "border-gray-300 bg-gray-50";
+      return "border-line-strong bg-surface";
     default:
-      return "border-gray-300 bg-white";
+      return "border-line-strong bg-surface-raised";
   }
 };
 
@@ -73,13 +73,13 @@ const TreeNode: React.FC<{
         <>
           {/* Horizontal line */}
           <div
-            className="absolute left-0 top-6 w-6 h-px bg-gray-300"
+            className="absolute left-0 top-6 w-6 h-px bg-line-strong"
             style={{ left: `${(level - 1) * 24}px` }}
           />
           {/* Vertical line */}
           {!isLast && (
             <div
-              className="absolute top-6 bottom-0 w-px bg-gray-300"
+              className="absolute top-6 bottom-0 w-px bg-line-strong"
               style={{ left: `${(level - 1) * 24}px` }}
             />
           )}
@@ -104,7 +104,7 @@ const TreeNode: React.FC<{
               e.stopPropagation();
               setIsExpanded(!isExpanded);
             }}
-            className="shrink-0 p-1 hover:bg-gray-200 rounded transition-colors"
+            className="shrink-0 p-1 hover:bg-surface-sunken rounded transition-colors"
           >
             {isExpanded ? (
               <ChevronDown className="w-4 h-4" />
@@ -122,9 +122,9 @@ const TreeNode: React.FC<{
           <h4
             className={cn(
               "font-semibold text-sm",
-              step.status === "completed" && "text-green-700",
-              step.status === "in-progress" && "text-blue-700",
-              step.status === "locked" && "text-gray-400"
+              step.status === "completed" && "text-success",
+              step.status === "in-progress" && "text-info",
+              step.status === "locked" && "text-faint"
             )}
           >
             {step.title}
@@ -133,7 +133,7 @@ const TreeNode: React.FC<{
             <p
               className={cn(
                 "text-xs mt-1",
-                step.status === "locked" ? "text-gray-400" : "text-gray-600"
+                step.status === "locked" ? "text-faint" : "text-default"
               )}
             >
               {step.description}
@@ -144,7 +144,7 @@ const TreeNode: React.FC<{
         {/* Completion badge */}
         {step.status === "completed" && (
           <div className="shrink-0">
-            <span className="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
+            <span className="inline-flex items-center gap-1 px-2 py-1 bg-success-soft text-success text-xs font-medium rounded-full">
               <Check className="w-3 h-3" />
               Done
             </span>
@@ -207,12 +207,12 @@ export const ProgressTree: React.FC<ProgressTreeProps> = ({
       {showProgress && (
         <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-gray-800">Overall Progress</h3>
-            <span className="text-sm font-medium text-gray-600">
+            <h3 className="font-semibold text-strong">Overall Progress</h3>
+            <span className="text-sm font-medium text-default">
               {completed} of {total} steps completed
             </span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+          <div className="w-full bg-surface-sunken rounded-full h-3 overflow-hidden">
             <div
               className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full transition-all duration-500 ease-out flex items-center justify-end pr-2"
               style={{ width: `${percentage}%` }}

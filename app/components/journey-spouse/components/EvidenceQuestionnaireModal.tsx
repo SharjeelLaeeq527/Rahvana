@@ -6,6 +6,7 @@ import { X, ClipboardList, ChevronDown } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap";
 import type { EvidenceQuestion } from "@/lib/journey/evidence-gap";
+import { JOURNEY_SECTION_X } from "@/app/components/journey-engine/viewSpacing";
 
 export interface EvidenceQuestionnaireModalProps {
   isOpen: boolean;
@@ -65,7 +66,7 @@ export function EvidenceQuestionnaireModal({
 
           <div className="relative">
             {/* Header */}
-            <div className="px-8 pt-8 pb-6">
+            <div className={`${JOURNEY_SECTION_X} pt-8 pb-6`}>
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
@@ -103,7 +104,7 @@ export function EvidenceQuestionnaireModal({
             </div>
 
             {/* Scrollable Content */}
-            <div className="overflow-y-auto max-h-[50vh] px-8 pb-6 space-y-4">
+            <div className={`overflow-y-auto max-h-[50vh] ${JOURNEY_SECTION_X} pb-6 space-y-4`}>
               {Object.entries(grouped).map(([group, questions]) => {
                 const groupAnswered = questions.filter((q) => local[q.id]).length;
                 const isExpanded = expandedGroups.has(group);
@@ -203,7 +204,7 @@ export function EvidenceQuestionnaireModal({
             </div>
 
             {/* Footer */}
-            <div className="px-8 py-6 border-t border-border/60 flex gap-3">
+            <div className={`${JOURNEY_SECTION_X} py-6 border-t border-border/60 flex gap-3`}>
               <button
                 onClick={onClose}
                 className="flex-1 py-3 rounded-full border border-border text-sm font-semibold text-muted-foreground hover:bg-muted transition-colors"

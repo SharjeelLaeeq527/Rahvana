@@ -184,7 +184,7 @@ export function DocumentPreviewModal({
         <DialogTitle className="sr-only">{displayTitle}</DialogTitle>
 
         {/* Header with Title */}
-        <div className="relative z-20 p-4 sm:p-6 border-b bg-slate-50 dark:bg-slate-900 flex justify-between items-center gap-4 shrink-0">
+        <div className="relative z-20 p-4 sm:p-6 border-b bg-surface flex justify-between items-center gap-4 shrink-0">
           <h2 className="text-lg sm:text-xl font-semibold line-clamp-1">{displayTitle}</h2>
           <Button
             variant="ghost"
@@ -198,7 +198,7 @@ export function DocumentPreviewModal({
         </div>
 
         {/* Preview Content */}
-        <div className="relative flex-1 overflow-auto bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-4">
+        <div className="relative flex-1 overflow-auto bg-surface-sunken flex items-center justify-center p-4">
           {isLoading && (
             <div className="text-center">
               <Loader size="md" text={t("documentVaultPage.components.previewModal.loading")} />
@@ -210,7 +210,7 @@ export function DocumentPreviewModal({
               {isPdf && (
                 <iframe
                   src={previewUrl}
-                  className="w-full h-full border-0 bg-white animate-in fade-in duration-300"
+                  className="w-full h-full border-0 bg-surface-raised animate-in fade-in duration-300"
                   style={{
                     transform: `scale(${zoom / 100})`,
                     transformOrigin: "center center",
@@ -279,7 +279,7 @@ export function DocumentPreviewModal({
 
         {/* Footer with Zoom controls */}
         {!isLoading && previewUrl && (isPdf || isImage) && (
-          <div className="flex items-center justify-center gap-2 p-4 border-t bg-slate-50 dark:bg-slate-900 shrink-0">
+          <div className="flex items-center justify-center gap-2 p-4 border-t bg-surface shrink-0">
             <Button variant="outline" size="sm" onClick={handleZoomOut} disabled={zoom <= 50}>
               <ZoomOut className="h-4 w-4" />
             </Button>

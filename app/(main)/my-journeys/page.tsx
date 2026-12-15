@@ -1216,7 +1216,7 @@ export default function MyJourneysPage() {
             <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-none sm:gap-3">
               <Button
                 onClick={startNewJourney}
-                className="group h-10 w-full bg-white px-4 text-sm font-semibold text-[#0A4F49] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-lg sm:h-11 sm:w-auto sm:px-5"
+                className="group h-10 w-full bg-surface-raised px-4 text-sm font-semibold text-[var(--hcf-0a4f49)] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-raised/90 hover:shadow-lg sm:h-11 sm:w-auto sm:px-5"
               >
                 <Plus className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
                 Start New Journey
@@ -1613,7 +1613,7 @@ function JourneyCard({
 
           <div className="flex items-center gap-1.5">
             {/* {isMultiCandidate && candidateCount && candidateCount > 0 ? (
-              <Badge className="rounded-full border border-teal-300/40 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold text-teal-300 shadow-lg backdrop-blur-md hover:bg-slate-950/80">
+              <Badge className="rounded-full border border-brand/40 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold text-teal-300 shadow-lg backdrop-blur-md hover:bg-slate-950/80">
                 <Users className="mr-1 h-3 w-3 text-teal-300" />
                 {candidateCount} {candidateCount === 1 ? "Profile" : "Profiles"}
               </Badge>
@@ -1631,9 +1631,9 @@ function JourneyCard({
                 onMouseDown={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}
                 title="Journey options"
-                className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-slate-950/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-teal-300 hover:bg-[#0d7377] active:scale-95 ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-slate-950/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-brand/40 hover:bg-[#0d7377] active:scale-95 ${
                   isMenuOpen
-                    ? "border-teal-300 bg-[#0d7377] opacity-100 ring-2 ring-teal-400/40"
+                    ? "border-brand/40 bg-[#0d7377] opacity-100 ring-2 ring-teal-400/40"
                     : "opacity-85 sm:opacity-0 sm:group-hover:opacity-100"
                 }`}
               >
@@ -1842,11 +1842,11 @@ function JourneyCard({
         )}
 
         {/* Activity */}
-        {/* <div className="relative mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
-          <div className="flex min-w-0 items-center gap-2.5 text-xs text-slate-500">
+        {/* <div className="relative mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
+          <div className="flex min-w-0 items-center gap-2.5 text-xs text-subtle">
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                isActiveJourney ? "bg-[#e8f6f6] text-[#0d7377]" : "bg-slate-100 text-slate-500"
+                isActiveJourney ? "bg-[var(--hcb-e8f6f6)] text-[var(--hcf-0d7377)]" : "bg-surface-sunken text-subtle"
               }`}
             >
               {progress >= 100 ? (
@@ -1857,10 +1857,10 @@ function JourneyCard({
             </span>
 
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.14em] text-faint uppercase">
                 Last updated
               </p>
-              <p className="truncate font-medium text-slate-600">{activity}</p>
+              <p className="truncate font-medium text-default">{activity}</p>
             </div>
           </div>
 
@@ -1957,20 +1957,20 @@ function JourneyCardsSkeleton() {
         >
           {/* Image skeleton */}
           <div className="relative h-58 overflow-hidden bg-muted/70">
-            <div className="absolute inset-0 animate-pulse bg-linear-to-r from-slate-200/60 via-slate-100/80 to-slate-200/60" />
+            <div className="absolute inset-0 animate-pulse bg-linear-to-r from-line/60 via-surface-sunken/80 to-line/60" />
 
             {/* Top badges */}
             <div className="absolute top-4 right-4 left-4 z-10 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="h-7 w-7 animate-pulse rounded-full bg-white/70" />
-                <div className="h-5 w-14 animate-pulse rounded-full bg-white/60" />
+                <div className="h-7 w-7 animate-pulse rounded-full bg-surface-raised/70" />
+                <div className="h-5 w-14 animate-pulse rounded-full bg-surface-raised/60" />
               </div>
-              <div className="h-7 w-7 animate-pulse rounded-full bg-white/70" />
+              <div className="h-7 w-7 animate-pulse rounded-full bg-surface-raised/70" />
             </div>
 
             {/* Bottom Title */}
             <div className="absolute right-5 bottom-4 left-5">
-              <div className="h-6 w-36 animate-pulse rounded-lg bg-white/75" />
+              <div className="h-6 w-36 animate-pulse rounded-lg bg-surface-raised/75" />
             </div>
           </div>
 
@@ -1979,13 +1979,13 @@ function JourneyCardsSkeleton() {
             <div className="my-0.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <div className="h-3 w-12 animate-pulse rounded-full bg-slate-200" />
-                  <div className="h-3.5 w-7 animate-pulse rounded-full bg-slate-200" />
+                  <div className="h-3 w-12 animate-pulse rounded-full bg-line" />
+                  <div className="h-3.5 w-7 animate-pulse rounded-full bg-line" />
                 </div>
-                <div className="h-3 w-16 animate-pulse rounded-full bg-slate-200" />
+                <div className="h-3 w-16 animate-pulse rounded-full bg-line" />
               </div>
 
-              <div className="h-1.5 w-full animate-pulse rounded-full bg-[#dceeed]/80" />
+              <div className="h-1.5 w-full animate-pulse rounded-full bg-[var(--hcb-dceeed)]/80" />
             </div>
           </CardContent>
         </Card>

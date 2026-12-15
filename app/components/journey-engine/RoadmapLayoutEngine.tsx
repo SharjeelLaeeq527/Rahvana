@@ -8,6 +8,7 @@ import { getAppGroupItemLabel } from "@/lib/constants/journey-app-groups";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
 import { ChapterView } from "./ChapterView";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
+import { PlanTierDevToggle } from "@/app/components/entitlements/PlanTierDevToggle";
 import { getActiveStepsForStage } from "./journeyHelpers";
 import { resolveCaseStrengthProfile } from "@/lib/case-strength/categories";
 import { ChevronRight, ArrowLeft, Check, X, LayoutDashboard } from "lucide-react";
@@ -271,6 +272,11 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
 
   return (
     <div className="animate-in fade-in flex min-h-screen w-full flex-col bg-[#f4f7fb] pt-16 font-sans text-[#1c2b3a] duration-500">
+      {/* DEV ONLY (local + staging): per-journey tier toggle, real DB tier by default */}
+      <PlanTierDevToggle
+        journeyKey={state.journeyKey}
+        realTier={state.realSubscriptionTier ?? state.subscriptionTier}
+      />
       {/* Top Navigation */}
       <nav
         data-journey-header
@@ -803,6 +809,9 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           width: 100%;
           max-width: 100%;
           box-sizing: border-box;
+          /* A tool wider than a phone screen must never make the whole page scroll sideways. */
+          min-width: 0;
+          overflow-x: clip;
         }
 
         .roadmap-main > * {

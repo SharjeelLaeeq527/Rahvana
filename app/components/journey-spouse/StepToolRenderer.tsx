@@ -1,6 +1,6 @@
 "use client";
 
-import { JOURNEY_STEP_SHELL } from "@/app/components/journey-engine/viewSpacing";
+import { JOURNEY_STEP_SHELL, JOURNEY_CARD_PAD, JOURNEY_OVERLAY_PAD, JOURNEY_GRID_2 } from "@/app/components/journey-engine/viewSpacing";
 import React from "react";
 import {
   Search,
@@ -274,7 +274,7 @@ export const InterviewSchedulingTool: React.FC<{ metadata: any }> = ({ metadata 
         <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
         In queue, awaiting interview letter
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className={`${JOURNEY_GRID_2} gap-4`}>
         <div className="p-4 bg-muted/40 border border-border rounded-xl">
           <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Official Status</div>
           <div className="text-lg font-bold text-foreground">{postData?.official || ""}</div>
@@ -528,7 +528,7 @@ export const MedicalExamTool: React.FC<{
       {!medSaved ? (
         <div className="relative bg-[var(--rv-launch-navy)] rounded-2xl border border-white/5 shadow-2xl overflow-hidden mb-4">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-teal-500 to-blue-500 opacity-75" />
-          <div className="p-8">
+          <div className={JOURNEY_CARD_PAD}>
             <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
               {data.decisionModule.eyebrow}
             </div>
@@ -598,7 +598,7 @@ export const MedicalExamTool: React.FC<{
               {medWizardStep + 1} / {currentSteps.length}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-12 flex flex-col items-center">
+          <div className={`flex-1 overflow-y-auto ${JOURNEY_OVERLAY_PAD} flex flex-col items-center`}>
             <div className="w-full max-w-lg">
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {medWizardStep + 1}, {medWizardMode === "service" ? "Service" : "Guide"}
@@ -621,7 +621,7 @@ export const MedicalExamTool: React.FC<{
               )}
 
               {s.form && (
-                <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className={`${JOURNEY_GRID_2} gap-4 mb-8`}>
                   <div className="flex flex-col gap-1">
                     <label className="text-[10px] font-bold text-muted-foreground uppercase">Date</label>
                     <input
@@ -805,7 +805,7 @@ export const PolioCertificateTool: React.FC<{
         ))}
       </div>
 
-      <div className="relative bg-[var(--rv-launch-navy)] rounded-2xl border border-white/5 shadow-2xl p-8 mb-4">
+      <div className={`relative bg-[var(--rv-launch-navy)] rounded-2xl border border-white/5 shadow-2xl ${JOURNEY_CARD_PAD} mb-4`}>
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-teal-500 via-amber-400 to-transparent opacity-75" />
         <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
           {data.launchModule.eyebrow}
@@ -884,7 +884,7 @@ export const PolioCertificateTool: React.FC<{
               {polioGuideStep + 1} / {data.guideSteps.length}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-12 flex flex-col items-center">
+          <div className={`flex-1 overflow-y-auto ${JOURNEY_OVERLAY_PAD} flex flex-col items-center`}>
             <div className="w-full max-lg">
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {polioGuideStep + 1}, {data.guideSteps[polioGuideStep].label}
@@ -1012,7 +1012,7 @@ export const PoliceClearanceTool: React.FC<{
         ))}
       </div>
 
-      <div className="relative bg-[var(--rv-launch-navy)] rounded-2xl border border-white/5 shadow-2xl p-8 mb-6 overflow-hidden">
+      <div className={`relative bg-[var(--rv-launch-navy)] rounded-2xl border border-white/5 shadow-2xl ${JOURNEY_CARD_PAD} mb-6 overflow-hidden`}>
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-blue-500 to-transparent opacity-75" />
         <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
           {data.decisionModule.eyebrow}
@@ -1238,7 +1238,7 @@ export const PoliceClearanceTool: React.FC<{
               {pccOverlayStep + 1} / {currentSteps.length}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-12 flex flex-col items-center">
+          <div className={`flex-1 overflow-y-auto ${JOURNEY_OVERLAY_PAD} flex flex-col items-center`}>
             <div className="w-full max-w-lg">
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {pccOverlayStep + 1}, {currentSteps[pccOverlayStep].label}

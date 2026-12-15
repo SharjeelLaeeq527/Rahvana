@@ -159,7 +159,7 @@ const UserDashboard = () => {
     },
     {
       title: "PCC Filing Sindh",
-      icon: <Shield className="h-5 w-5 text-teal-700 dark:text-teal-450" />,
+      icon: <Shield className="h-5 w-5 text-brand-text" />,
       status: "live" as const,
       count: pccRequests.length,
       countLabel: pccRequests.length === 1 ? "request filed" : "requests filed",
@@ -361,7 +361,7 @@ const UserDashboard = () => {
             <>
               {/* Static Header */}
               <div className="flex items-center gap-3 border-b border-line px-6 py-5 shrink-0 pr-12">
-                <Calendar className="h-6 w-6 text-emerald-600 flex-shrink-0" />
+                <Calendar className="h-6 w-6 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <div>
                   <DialogTitle className="text-xl font-bold text-strong">
                     Medical Appointments

@@ -349,7 +349,7 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
 
             {/* ── Footer Notice ── */}
             <div className="shrink-0 border-t border-slate-100 bg-slate-50/75 px-6 py-3.5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/75">
-              Tools launched here are bound to your active candidate profile and auto-sync progress.
+            Tools opened here are linked to your selected candidate profile. Your progress is saved automatically.
             </div>
           </div>
         </div>

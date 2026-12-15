@@ -653,7 +653,31 @@ the account summary. This is the existing per-journey `journeys.subscription_tie
 payment architecture. **Inside the journey dashboards, gating goes through
 `useJourneyPlan(state)` (`app/context/useJourneyPlan.ts`, used by ~24 files)**, which evaluates
 every entitlement against that journey's own `state.subscriptionTier` rather than the account
-tier; use it (not raw `usePlan()`) for anything rendered inside a journey. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
+tier; use it (not raw `usePlan()`) for anything rendered inside a journey. **Dev tier toggle (per journey, local + staging only)**: `PlanTierDevToggle` is rendered only by
+the two journey dashboards (`RoadmapLayoutEngine` / `RoadmapLayoutSpouse`), never in the root layout
+or outside a journey. It shows the journey's real DB tier; picking another tier stores
+`<journeyKey>_<tier>` in the session cookie `rahvana_dev_tier` (`lib/dev/devTierCookie.ts`, one entry
+per journey, keyed by `canonicalJourneyKey`, e.g. `ir1`, `ir5_candidate2`). It is keyed by journey
+KEY, not row id, because a free journey has no DB row (`initialize` returns a virtual journey with
+`id: null`) but always has a key; `useWizard` keeps it as `state.journeyKey`. The cookie is the only
+store, read by the client (`lib/dev/journeyDevTier.ts`: `useJourneyDevTier(journeyKey)` in
+`useWizard` (exposed `state.subscriptionTier`, real tier in `state.realSubscriptionTier`) and in
+`useJourneyPlan` (by `state.journeyKey`)) and by the server (`lib/dev/devTierOverride.ts`:
+`applyDevTierOverride(realTier, journey_type)` / `getDevTierOverride(journey_type)`), so both always
+agree. A free journey previewed as a paid tier: `initialize` creates its real rows (DB tier stays
+`free`, the insert guard pins it) and `useWizard` refetches to get the step ids; after the override
+is gone, the usual free-branch cleanup deletes the row if it has no completed steps. Reset (x) or
+leaving the dashboard (`useClearJourneyDevTierOnExit`, StrictMode-safe) removes that journey's
+entry; a reload keeps it. `PlanContext` has no override (account tier, standalone pages and
+account-scope usage always use the DB). Enabled only when `NEXT_PUBLIC_ENVIRONMENT === "development"`
+(`DEV_TIER_TOGGLE_ENABLED`); production must keep it `production`. Server checks wired (each matches
+the cookie against the journey it already verified): `verifyJourneyServiceAccess` (book-appointment,
+police-verification/apply, consultation, document-translation/upload; `spendJourneyServiceUse` uses
+the same tier), `canCheckUscisForJourney`, `canGenerateFullSmartForm` (journey scope),
+`resolveUsageTier` (journey scope only), `validateJourneySessionCreation` (interview prep), the
+free-tier block in `steps/[id]` + `steps/[id]/applicant-progress`, and `journeys/initialize` (row
+creation only). It never writes a tier: Stripe, provisioning, reconcile and candidate delete keep
+reading the DB. Test: `__tests__/security/dev-tier-override.test.ts`. Verified by `__tests__/candidate/candidate-entitlements.test.ts` (IR-5
 premium + IR-1 unpurchased -> locked; buy IR-1 -> unlocks; no journey tiers -> account
 fallback). **Only `journeys.subscription_tier` grants access.** The roster's `candidates[].tier`
 and the legacy stored `profile_details.journeyTiers` / `journey_tiers` map (no writer left) are
@@ -1862,6 +1886,15 @@ External: Stripe . Resend . EasyPost . Gemini . USCIS . GA4 . Sheets . OCR.space
   `NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit`.
 - **`data/roadmap.ts` is a trap** — it is legacy and NOT the live journey. So is
   `lib/steps.ts`. The live source is `data/visa-category/*.json`.
+- **Journey responsiveness lives in one file.** `app/components/journey-engine/viewSpacing.ts`
+  holds the shared class strings for BOTH dashboards (engine = IR-5 / IR-2 / F-4 / new
+  categories, spouse = IR-1 / CR-1): `JOURNEY_VIEW_TOP`, `JOURNEY_STEP_SHELL`, and the
+  responsive blocks `JOURNEY_OVERLAY_PAD` (full-screen wizard body), `JOURNEY_CARD_PAD` (big
+  card / decision panel), `JOURNEY_SECTION_X` (modal sections) and `JOURNEY_GRID_2` (one column
+  on phones, two from `sm`). Use them instead of a bare `p-12` / `p-8` / `px-8` /
+  `grid-cols-2` in a step tool, so one fix reaches every visa category. Both layouts' `.roadmap-main` also
+  carries `min-width: 0; overflow-x: clip`, so a tool wider than the phone never makes the page
+  scroll sideways.
 - **`lib/journeyHelpers.ts` does not exist** — `getActiveStepsForStage` lives under
   `app/components/journey-{engine,spouse}/journeyHelpers.ts` (two parallel copies).
 - **Two dashboard renderers** — `journey-spouse` (IR-1/CR-1) and `journey-engine`

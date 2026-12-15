@@ -227,7 +227,7 @@ export function LiveConfigPanel() {
                                   onChange={() => handleFlagChange(field.key, opt.value as any)}
                                   className="mr-3 accent-brand"
                                 />
-                                <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                                <span className="text-sm font-medium text-strong">
                                   {opt.label}
                                 </span>
                               </label>
@@ -251,7 +251,7 @@ export function LiveConfigPanel() {
                             }}
                           />
                           <div className="flex-1">
-                            <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                            <span className="text-sm font-medium text-strong">
                               {field.label}
                             </span>
                             {field.description && (
@@ -361,7 +361,7 @@ export function LiveConfigPanel() {
               <div>
                 <Label htmlFor="caseId" className="text-xs font-medium">
                   {t("documentVaultPage.components.liveConfigPanel.caseIdReq")}{" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id="caseId"
@@ -379,7 +379,7 @@ export function LiveConfigPanel() {
               <div>
                 <Label htmlFor="petitionerName" className="text-xs font-medium">
                   {t("documentVaultPage.components.liveConfigPanel.petitionerNameReq")}{" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id="petitionerName"
@@ -397,7 +397,7 @@ export function LiveConfigPanel() {
               <div>
                 <Label htmlFor="beneficiaryName" className="text-xs font-medium">
                   {t("documentVaultPage.components.liveConfigPanel.beneficiaryNameReq")}{" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id="beneficiaryName"
@@ -453,11 +453,11 @@ export function LiveConfigPanel() {
               </Button>
 
               {caseId && petitionerName && beneficiaryName && (
-                <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded p-2">
-                  <p className="text-xs text-blue-900 dark:text-blue-100 font-medium mb-1">
+                <div className="bg-info-soft border border-info/25 rounded p-2">
+                  <p className="text-xs text-info font-medium mb-1">
                     {t("documentVaultPage.components.liveConfigPanel.namingPreview")}
                   </p>
-                  <code className="text-xs text-blue-800 dark:text-blue-200 block break-all">
+                  <code className="text-xs text-info block break-all">
                     {caseId.replace(/[^a-zA-Z0-9]/g, "").toUpperCase()}_{"{ROLE}"}_
                     {petitionerName
                       .normalize("NFD")
@@ -473,8 +473,8 @@ export function LiveConfigPanel() {
               )}
 
               {(!caseId || !petitionerName || !beneficiaryName) && (
-                <div className="bg-red-50 dark:bg-red-900/50 border border-red-200 dark:border-red-800 rounded p-2">
-                  <p className="text-xs text-red-800 dark:text-red-200">
+                <div className="bg-danger-soft border border-danger/25 rounded p-2">
+                  <p className="text-xs text-danger">
                     {t("documentVaultPage.components.liveConfigPanel.requiredWarning")}
                     <br />
                     {t("documentVaultPage.components.liveConfigPanel.requiredWarningDesc")}
