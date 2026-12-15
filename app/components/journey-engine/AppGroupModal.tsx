@@ -36,9 +36,11 @@ import {
   Syringe,
   FileUp,
   Info,
+  Loader2,
 } from "lucide-react";
 import { AppGroup } from "@/types/app-groups";
 import { TOOL_FEATURE_MAP, getOverlayPageRoute } from "@/lib/constants/journey-app-groups";
+import { getEntitlement } from "@/lib/entitlements/config";
 import { preloadGuidePage } from "@/app/components/shared/GuidePageOverlay";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { ExpandableTooltip } from "@/app/components/shared/ExpandableTooltip";
@@ -49,6 +51,8 @@ import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 import type { QuickAccessScope } from "@/app/context/QuickAccessContext";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { AllServiceRequestsModal } from "./AllServiceRequestsModal";
+import { useJourneyFeatureAccess } from "@/app/hooks/useJourneyFeatureAccess";
+import { Loader } from "@/components/ui/spinner";
 
 interface AppGroupModalProps {
   group: AppGroup | null;
@@ -90,7 +94,17 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Info,
 };
 
-export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: AppGroupModalProps) {
+export function AppGroupModal(props: AppGroupModalProps) {
+  const { isOpen, group, ...modalProps } = props;
+  if (!isOpen || !group) return null;
+  return <OpenAppGroupModal {...modalProps} group={group} />;
+}
+
+type OpenAppGroupModalProps = Omit<AppGroupModalProps, "group" | "isOpen"> & {
+  group: AppGroup;
+};
+
+function OpenAppGroupModal({ group, onClose, onLaunchItem, state }: OpenAppGroupModalProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [mounted, setMounted] = useState(false);
   const [upgradeFeature, setUpgradeFeature] = useState<string | null>(null);
@@ -101,6 +115,13 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
 
   const { journeySlug } = useJourneyEnvironment();
   const journeyId: string | undefined = (state as { backendId?: string })?.backendId;
+
+  // Fetch feature access decisions from API
+  const {
+    isLoading: featureAccessLoading,
+    isAccessible,
+    getLockMessage,
+  } = useJourneyFeatureAccess(journeyId);
 
   // Favorite destination: return to this journey's dashboard.
   const journeyHref = journeySlug ? `/visa-category/${journeySlug}` : "/dashboard";
@@ -114,22 +135,16 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
     setMounted(true);
   }, []);
 
-  // The cross-journey request directory never outlives the folder that opened it.
-  useEffect(() => {
-    if (!isOpen) setShowAllRequests(false);
-  }, [isOpen]);
-
   // Warm the chunk AND the saved progress of every page-backed item (guides) as soon as
   // the folder opens, so launching one renders instantly instead of hitting a loader.
   useEffect(() => {
-    if (!isOpen || !group) return;
     const candidateId = activeCandidateId || "candidate-1";
     group.items.forEach((item) =>
       preloadGuidePage(getOverlayPageRoute(item.componentKey), candidateId)
     );
-  }, [isOpen, group, activeCandidateId]);
+  }, [group, activeCandidateId]);
 
-  if (!isOpen || !group || !mounted) return null;
+  if (!mounted) return null;
 
   const GroupIcon = ICON_MAP[group.iconName] || Wrench;
 
@@ -236,7 +251,11 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
 
             {/* ── Items Grid / List ── */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6">
-              {filteredItems.length === 0 ? (
+              {featureAccessLoading ? (
+                <div className="my-24 flex items-center justify-center">
+                  <Loader size="sm" text="Loading resources..." />
+                </div>
+              ) : filteredItems.length === 0 ? (
                 <div className="py-12 text-center">
                   <p className="text-sm font-medium text-slate-500">
                     No tools or items matched &quot;{searchQuery}&quot;
@@ -247,10 +266,23 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
                   {filteredItems.map((item) => {
                     const ItemIcon = ICON_MAP[item.iconName] || Wrench;
                     const featureKey = TOOL_FEATURE_MAP[item.componentKey];
-                    const isLocked = featureKey ? plan.isLocked(featureKey) : false;
+
+                    // Check both plan-based lock (legacy) and feature access lock (new)
+                    const isPlanLocked = featureKey ? plan.isLocked(featureKey) : false;
+                    const isFeatureAccessible = featureKey ? isAccessible(featureKey) : true;
+                    const featureLockMessage = featureKey ? getLockMessage(featureKey) : undefined;
+
+                    // Final lock determination: locked if plan rejects OR feature access rejects
+                    const isLocked = isPlanLocked || !isFeatureAccessible;
+                    const lockMessage =
+                      featureLockMessage ||
+                      (isPlanLocked && featureKey ? plan.lockHint(featureKey) : undefined);
+
                     const targetTier = featureKey
-                      ? plan.entitlement(featureKey)?.upgradeTarget
+                      ? (getEntitlement(featureKey, plan.tier).upgradeTarget ??
+                        plan.entitlement(featureKey)?.upgradeTarget)
                       : null;
+                    const badgeTier = plan.tier === "executive" ? null : targetTier;
 
                     return (
                       <div
@@ -279,7 +311,9 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
                             </div>
 
                             {isLocked ? (
-                              <JourneyPlanBadge tier={targetTier || "premium"} />
+                              badgeTier ? (
+                                <JourneyPlanBadge tier={badgeTier} />
+                              ) : null
                             ) : journeyScope ? (
                               <QuickAccessButton
                                 mode="icon"
@@ -306,7 +340,8 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
                           <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                             {isLocked ? (
                               <span className="capitalize">
-                                {targetTier ? `${targetTier} Plan` : "Upgrade Required"}
+                                {lockMessage ||
+                                  (targetTier ? `${targetTier} Plan` : "Not available yet")}
                               </span>
                             ) : (
                               <span>Auto-saves in Journey</span>
@@ -349,7 +384,7 @@ export function AppGroupModal({ group, isOpen, onClose, onLaunchItem, state }: A
 
             {/* ── Footer Notice ── */}
             <div className="shrink-0 border-t border-slate-100 bg-slate-50/75 px-6 py-3.5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/75">
-            Tools opened here are linked to your selected candidate profile. Your progress is saved automatically.
+              Progress in resources opened from this journey is automatically saved to your journey.
             </div>
           </div>
         </div>
