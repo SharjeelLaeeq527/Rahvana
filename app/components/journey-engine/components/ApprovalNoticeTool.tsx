@@ -40,7 +40,7 @@ const getPillStyle = (pill: string): React.CSSProperties => {
   const p = pill.toLowerCase();
   // Amber: dates, contacts, alerts
   if (p.includes("date") || p.includes("contact") || p.includes("alert") || p.includes("expire")) {
-    return { backgroundColor: "#fef8e8", borderColor: "#f0d98a", color: "#8a6200" };
+    return { backgroundColor: "var(--rv-amber-bg)", borderColor: "color-mix(in srgb, var(--rv-amber) 35%, transparent)", color: "var(--rv-amber)" };
   }
   // Purple: documents, receipts, numbers, IDs
   if (
@@ -50,7 +50,7 @@ const getPillStyle = (pill: string): React.CSSProperties => {
     p.includes("notice") ||
     p.includes("id")
   ) {
-    return { backgroundColor: "#f3f0fb", borderColor: "#c9bef2", color: "#4a2d8a" };
+    return { backgroundColor: "var(--rv-purple-bg)", borderColor: "color-mix(in srgb, var(--rv-purple) 35%, transparent)", color: "var(--rv-purple)" };
   }
   // Green: approval, saved, safe, petitioner, USCIS
   if (
@@ -63,7 +63,7 @@ const getPillStyle = (pill: string): React.CSSProperties => {
     p.includes("petitioner") ||
     p.includes("uscis")
   ) {
-    return { backgroundColor: "#e8f5ef", borderColor: "#a8d9be", color: "#15744f" };
+    return { backgroundColor: "var(--rv-green-bg)", borderColor: "color-mix(in srgb, var(--rv-green) 35%, transparent)", color: "var(--rv-green)" };
   }
   // Blue: prep, financial, mail, online, account, portal
   if (
@@ -74,9 +74,9 @@ const getPillStyle = (pill: string): React.CSSProperties => {
     p.includes("account") ||
     p.includes("portal")
   ) {
-    return { backgroundColor: "#e8f1fb", borderColor: "#d0e4f7", color: "#2d4a6e" };
+    return { backgroundColor: "var(--rv-sky)", borderColor: "var(--rv-line)", color: "var(--rv-navy)" };
   }
-  return { backgroundColor: "#f4f7fb", borderColor: "#d0e4f7", color: "#2d4a6e" }; // Default
+  return { backgroundColor: "var(--muted)", borderColor: "var(--rv-line)", color: "var(--rv-navy)" }; // Default
 };
 
 export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
@@ -203,10 +203,10 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
           fullWidth
             ? "border-[var(--rv-ch1)] bg-[var(--rv-ch1)] text-white shadow-[0_6px_20px_rgba(130,132,191,0.3)] hover:bg-[var(--rv-ch1-dark)]"
             : approvalDoc && !isBasic
-              ? "border-[#a8d9be] bg-[var(--rv-green-bg)] text-[var(--rv-green)] hover:border-[var(--rv-green)]"
+              ? "border-[#a8d9be] dark:border-emerald-700/60 bg-[var(--rv-green-bg)] text-[var(--rv-green)] hover:border-[var(--rv-green)]"
               : isBasic
                 ? "border-[rgba(130,132,191,0.4)] bg-[var(--rv-rose-bg)] text-[var(--rv-ch1)]"
-                : "border-[var(--rv-line)] bg-white text-[var(--rv-navy)] hover:border-[var(--rv-blue)] hover:text-[var(--rv-blue)]"
+                : "border-[var(--rv-line)] bg-card text-[var(--rv-navy)] hover:border-[var(--rv-blue)] hover:text-[var(--rv-blue)]"
         }`}
       >
         {isBasic ? (
@@ -245,7 +245,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
           if (guard && !guard()) return;
           setIsPreviewOpen(true);
         }}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-[8px] rounded-[10px] border-[1.5px] border-[var(--rv-line)] bg-white p-[14px_16px] text-[14.5px] font-semibold tracking-tight text-[var(--rv-navy)] transition-all hover:-translate-y-[1px] hover:border-[var(--rv-blue)] hover:text-[var(--rv-blue)] sm:w-auto sm:p-[12px_14px]"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-[8px] rounded-[10px] border-[1.5px] border-[var(--rv-line)] bg-card p-[14px_16px] text-[14.5px] font-semibold tracking-tight text-[var(--rv-navy)] transition-all hover:-translate-y-[1px] hover:border-[var(--rv-blue)] hover:text-[var(--rv-blue)] sm:w-auto sm:p-[12px_14px]"
       >
         <Eye size={15} className="stroke-[2.5px]" />
         Preview
@@ -260,12 +260,12 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
       }}
     >
       <span
-        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c5b9ff] bg-[#f0ebff] shadow-sm"
+        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#c5b9ff] bg-[#f0ebff] dark:border-purple-700/50 dark:bg-purple-950/50 shadow-sm"
         aria-hidden="true"
       >
         <span className="plan-icon plan-icon--premium scale-110" aria-hidden="true" />
       </span>
-      <p className="text-[12px] leading-[1.6]" style={{ color: "#5a3040" }}>
+      <p className="text-[12px] leading-[1.6] text-[#5a3040] dark:text-rose-200">
         Uploading your approval notice automatically saves it to the document vault and extracts key
         information, approval date, receipt number, and more. This feature is available on{" "}
         <strong>Premium and above</strong>.{" "}
@@ -415,33 +415,33 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
       {/* SAVE PANEL */}
       <section
         id="save-panel"
-        className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-[20px_16px_22px] shadow-[0_8px_24px_rgba(12,27,51,0.07)] sm:p-[22px]"
+        className="rounded-[16px] border-[1.5px] border-border bg-card p-[20px_16px_22px] shadow-[0_8px_24px_rgba(12,27,51,0.07)] sm:p-[22px]"
       >
         <div className="mb-[14px] flex items-start justify-between gap-[10px]">
-          <h3 className="min-w-0 flex-1 text-[19px] leading-[1.2] font-bold text-[#0c1b33] sm:text-[23px]">
+          <h3 className="min-w-0 flex-1 text-[19px] leading-[1.2] font-bold text-foreground sm:text-[23px]">
             {data.savePanel.title}
           </h3>
-          <div className="mt-[2px] shrink-0 rounded-full border border-[#d0e4f7] bg-[#e8f1fb] p-[6px_10px] text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#2d4a6e] uppercase sm:p-[7px_11px] sm:text-[11px]">
+          <div className="mt-[2px] shrink-0 rounded-full border border-[#d0e4f7] bg-[#e8f1fb] dark:border-blue-700/50 dark:bg-blue-950/40 p-[6px_10px] text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#2d4a6e] dark:text-blue-200 uppercase sm:p-[7px_11px] sm:text-[11px]">
             {data.savePanel.tag}
           </div>
         </div>
-        <p className="mb-[14px] max-w-[560px] text-[13px] leading-[1.68] text-[#3a4f63] sm:text-[14px]">
+        <p className="mb-[14px] max-w-[560px] text-[13px] leading-[1.68] text-muted-foreground sm:text-[14px]">
           {data.savePanel.copy}
         </p>
-        <div className="mb-[16px] flex items-center gap-1.5 text-[10px] font-semibold text-[#0c1b33]">
+        <div className="mb-[16px] flex items-center gap-1.5 text-[10px] font-semibold text-foreground">
           <Lock className="text-primary h-3.5 w-3.5 shrink-0" />
           <span className={isUrdu ? "font-urdu-body" : ""}>
             {t("documentVaultPage.components.uploadModal.securityNotice")}
           </span>
         </div>
-        <div className="flex flex-col gap-[16px] rounded-[14px] border-[1.5px] border-dashed border-[#b8d4f0] bg-linear-to-b from-[#fbfdff] to-[#f6faff] p-[18px]">
+        <div className="flex flex-col gap-[16px] rounded-[14px] border-[1.5px] border-dashed border-border bg-muted/40 p-[18px]">
           <div>
             {isApprovalSaved ? (
               <>
-                <div className="mb-[8px] text-[16px] font-bold text-[#0c1b33]">
+                <div className="mb-[8px] text-[16px] font-bold text-foreground">
                   {data.savePanel.uploadHead}
                 </div>
-                <p className="mb-[14px] text-[13px] leading-[1.65] text-[#3a4f63]">
+                <p className="mb-[14px] text-[13px] leading-[1.65] text-muted-foreground">
                   {data.savePanel.uploadCopy}
                 </p>
                 <div className="flex w-full flex-col gap-[10px] sm:flex-row">
@@ -449,14 +449,14 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                   <PreviewButton />
                 </div>
                 {isBasic && <UploadLockedNote />}
-                <div className="animate-in zoom-in-95 mt-4 rounded-[14px] border-[1.5px] border-[#a8d9be] bg-[#e8f5ef] p-[16px_18px] duration-200">
-                  <div className="mb-[10px] text-[11px] font-bold tracking-[0.08em] text-[#15744f] uppercase">
+                <div className="animate-in zoom-in-95 mt-4 rounded-[14px] border-[1.5px] border-[#a8d9be] bg-[#e8f5ef] dark:border-emerald-800/50 dark:bg-emerald-950/35 p-[16px_18px] duration-200">
+                  <div className="mb-[10px] text-[11px] font-bold tracking-[0.08em] text-[#15744f] dark:text-emerald-300 uppercase">
                     {data.savePanel.savedState.title}
                   </div>
-                  <div className="flex justify-between gap-[12px] border-b border-[#a8d9be] py-[7px]">
-                    <span className="text-[12px] text-[#3a4f63]">File</span>
+                  <div className="flex justify-between gap-[12px] border-b border-[#a8d9be] dark:border-emerald-800/40 py-[7px]">
+                    <span className="text-[12px] text-[#3a4f63] dark:text-muted-foreground">File</span>
                     <span
-                      className="max-w-[200px] truncate text-[12px] font-bold text-[#1c2b3a]"
+                      className="max-w-[200px] truncate text-[12px] font-bold text-[#1c2b3a] dark:text-foreground"
                       title={
                         approvalDoc?.originalFilename || (isBasic ? "Upload locked" : "Not saved")
                       }
@@ -464,15 +464,15 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       {approvalDoc?.originalFilename || (isBasic ? "" : "Not saved")}
                     </span>
                   </div>
-                  <div className="flex justify-between gap-[12px] border-b border-[#a8d9be] py-[7px]">
-                    <span className="text-[12px] text-[#3a4f63]">Approval date</span>
-                    <span className="text-[12px] font-bold text-[#1c2b3a]">
+                  <div className="flex justify-between gap-[12px] border-b border-[#a8d9be] dark:border-emerald-800/40 py-[7px]">
+                    <span className="text-[12px] text-[#3a4f63] dark:text-muted-foreground">Approval date</span>
+                    <span className="text-[12px] font-bold text-[#1c2b3a] dark:text-foreground">
                       {approvalDetails.approvalDate || "Not entered"}
                     </span>
                   </div>
                   <div className="flex justify-between gap-[12px] py-[7px]">
-                    <span className="text-[12px] text-[#3a4f63]">Receipt number</span>
-                    <span className="text-[12px] font-bold text-[#1c2b3a]">
+                    <span className="text-[12px] text-[#3a4f63] dark:text-muted-foreground">Receipt number</span>
+                    <span className="text-[12px] font-bold text-[#1c2b3a] dark:text-foreground">
                       {approvalDetails.receiptNumber || "Not entered"}
                     </span>
                   </div>
@@ -481,7 +481,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       if (guard && !guard()) return;
                       setIsApprovalModalOpen(true);
                     }}
-                    className="mt-3 flex min-h-[30px] items-center gap-1 text-[11px] font-bold text-[#2f6fd4] hover:underline"
+                    className="mt-3 flex min-h-[30px] items-center gap-1 text-[11px] font-bold text-[#2f6fd4] dark:text-blue-400 hover:underline"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -503,7 +503,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       if (guard && !guard()) return;
                       setIsApprovalModalOpen(true);
                     }}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-[8px] rounded-[10px] border-[1.5px] border-[var(--rv-ch1)] bg-white p-[14px_16px] text-[14.5px] font-semibold tracking-tight text-[var(--rv-ch1)] shadow-md transition-all hover:-translate-y-[1px] hover:bg-[var(--rv-ch1)]/5 sm:p-[12px_14px]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-[8px] rounded-[10px] border-[1.5px] border-[var(--rv-ch1)] bg-card p-[14px_16px] text-[14.5px] font-semibold tracking-tight text-[var(--rv-ch1)] shadow-md transition-all hover:-translate-y-[1px] hover:bg-[var(--rv-ch1)]/5 sm:p-[12px_14px]"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -535,9 +535,9 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                     if (guard && !guard()) return;
                     onSelectChapter?.(1);
                   }}
-                  className={`rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-[18px] text-left ${
+                  className={`rounded-[16px] border-[1.5px] border-border bg-card p-[18px] text-left ${
                     item.icon === "book"
-                      ? "cursor-pointer transition-all hover:-translate-y-[1px] hover:border-[#2f6fd4]"
+                      ? "cursor-pointer transition-all hover:-translate-y-[1px] hover:border-primary"
                       : "cursor-default"
                   }`}
                 >
@@ -545,10 +545,10 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                     <div
                       className={`mb-0 flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[10px] md:mb-[12px] ${
                         item.icon === "check"
-                          ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
+                          ? "border border-[#a8d9be] bg-[#e8f5ef] text-[#15744f] dark:border-emerald-700/50 dark:bg-emerald-950/40 dark:text-emerald-300"
                           : item.icon === "file"
-                            ? "border border-[#c9bef2] bg-[#f3f0fb] text-[#4a2d8a]"
-                            : "border border-[#f0d98a] bg-[#fef8e8] text-[#8a6200]"
+                            ? "border border-[#c9bef2] bg-[#f3f0fb] text-[#4a2d8a] dark:border-purple-700/50 dark:bg-purple-950/40 dark:text-purple-300"
+                            : "border border-[#f0d98a] bg-[#fef8e8] text-[#8a6200] dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-300"
                       }`}
                     >
                       {item.icon === "check" && (
@@ -583,16 +583,16 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       )}
                     </div>
                     {/* Mobile Title: Beside icon, split into 2 lines */}
-                    <div className="text-[15px] leading-[1.25] font-semibold text-[#0c1b33] md:hidden">
+                    <div className="text-[15px] leading-[1.25] font-semibold text-foreground md:hidden">
                       <div>{line1}</div>
                       <div>{line2}</div>
                     </div>
                     {/* Desktop Title: Original layout below icon, font-bold */}
-                    <div className="mb-[6px] hidden text-[15px] font-bold text-[#0c1b33] md:block">
+                    <div className="mb-[6px] hidden text-[15px] font-bold text-foreground md:block">
                       {item.title}
                     </div>
                   </div>
-                  <div className="text-[13px] leading-[1.6] text-[#3a4f63]">{item.copy}</div>
+                  <div className="text-[13px] leading-[1.6] text-muted-foreground">{item.copy}</div>
                 </button>
               );
             })}
@@ -641,16 +641,16 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
       </section> */}
 
       {/* PREP SECTION */}
-      <section className="rounded-[16px] border-[1.5px] border-[#e2e0f2] bg-[#fafcff] p-[20px_16px_22px] shadow-sm sm:p-[22px]">
+      <section className="rounded-[16px] border-[1.5px] border-border bg-card p-[20px_16px_22px] shadow-sm sm:p-[22px]">
         <div className="mb-[10px] flex items-start justify-between gap-[10px]">
-          <h3 className="min-w-0 flex-1 text-[19px] leading-[1.2] font-bold text-[#0c1b33] sm:text-[23px]">
+          <h3 className="min-w-0 flex-1 text-[19px] leading-[1.2] font-bold text-foreground sm:text-[23px]">
             {data.prepCards.title}
           </h3>
-          <div className="mt-[2px] shrink-0 rounded-full border border-[#e2e0f2] bg-white p-[6px_10px] text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#4e518c] uppercase sm:p-[7px_11px] sm:text-[11px]">
+          <div className="mt-[2px] shrink-0 rounded-full border border-[#e2e0f2] bg-muted p-[6px_10px] text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#4e518c] dark:border-purple-700/40 dark:text-[#a5a7e6] uppercase sm:p-[7px_11px] sm:text-[11px]">
             {data.prepCards.tag}
           </div>
         </div>
-        <p className="mb-[16px] max-w-[560px] text-[13px] leading-[1.68] text-[#3a4f63] sm:text-[14px]">
+        <p className="mb-[16px] max-w-[560px] text-[13px] leading-[1.68] text-muted-foreground sm:text-[14px]">
           {data.prepCards.copy}
         </p>
 
@@ -668,25 +668,25 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                   onSelectStep?.(1, 4);
                 }
               }}
-              className={`rounded-[16px] border-[1.5px] border-[#d0e4f7] p-[18px] text-left ${
+              className={`rounded-[16px] border-[1.5px] border-border p-[18px] text-left ${
                 card.type === "green"
-                  ? "bg-[#e8f5ef]"
+                  ? "bg-[#e8f5ef] dark:bg-emerald-950/35"
                   : card.type === "purple"
-                    ? "bg-[#f3f0fb]"
-                    : "bg-[#fef8e8]"
+                    ? "bg-[#f3f0fb] dark:bg-purple-950/35"
+                    : "bg-[#fef8e8] dark:bg-amber-950/35"
               } ${
                 card.icon === "book" || card.icon === "dollar"
-                  ? "cursor-pointer transition-all hover:-translate-y-[1px] hover:border-[#2f6fd4]"
+                  ? "cursor-pointer transition-all hover:-translate-y-[1px] hover:border-primary"
                   : "cursor-default"
               }`}
             >
               <div
-                className={`mb-[12px] flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border bg-white shadow-xs ${
+                className={`mb-[12px] flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border bg-card shadow-xs ${
                   card.type === "green"
-                    ? "border-[#a8d9be] text-[#15744f]"
+                    ? "border-[#a8d9be] text-[#15744f] dark:border-emerald-700/50 dark:text-emerald-300"
                     : card.type === "purple"
-                      ? "border-[#c9bef2] text-[#4a2d8a]"
-                      : "border-[#f0d98a] text-[#8a6200]"
+                      ? "border-[#c9bef2] text-[#4a2d8a] dark:border-purple-700/50 dark:text-purple-300"
+                      : "border-[#f0d98a] text-[#8a6200] dark:border-amber-700/50 dark:text-amber-300"
                 }`}
               >
                 {card.icon === "book" && (
@@ -718,8 +718,8 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                 )}
                 {card.icon === "mail" && <File size={18} className="stroke-linecap-round stroke-linejoin-round h-[18px] w-[18px] fill-none stroke-current stroke-[1.8px]"/>}
               </div>
-              <div className="mb-[6px] text-[15px] font-bold text-[#0c1b33]">{card.title}</div>
-              <div className="text-[13px] leading-[1.6] text-[#3a4f63]">{card.copy}</div>
+              <div className="mb-[6px] text-[15px] font-bold text-foreground">{card.title}</div>
+              <div className="text-[13px] leading-[1.6] text-muted-foreground">{card.copy}</div>
             </button>
           ))}
         </div>
@@ -728,17 +728,17 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
       {/* MODAL: ENTER NOTICE DETAILS */}
       <Dialog open={isApprovalModalOpen} onOpenChange={setIsApprovalModalOpen}>
         <DialogContent className="w-[calc(100%-24px)] max-w-[560px] border-none bg-transparent p-0 shadow-none sm:w-[calc(100%-40px)]">
-          <div className="animate-in zoom-in-95 max-h-[88vh] overflow-auto rounded-[18px] bg-white shadow-[0_24px_80px_rgba(12,27,51,0.24),0_4px_20px_rgba(12,27,51,0.14)] duration-200">
+          <div className="animate-in zoom-in-95 max-h-[88vh] overflow-auto rounded-[18px] border border-border bg-card shadow-[0_24px_80px_rgba(12,27,51,0.24),0_4px_20px_rgba(12,27,51,0.14)] duration-200">
             <div className="flex items-start justify-between gap-[16px] p-[24px_24px_0]">
               <div>
-                <h2 className="text-[24px] text-[#0c1b33]">{data.modal.title}</h2>
-                <div className="mt-[4px] text-[13px] leading-[1.6] text-[#6b8097]">
+                <h2 className="text-[24px] text-foreground">{data.modal.title}</h2>
+                <div className="mt-[4px] text-[13px] leading-[1.6] text-muted-foreground">
                   {data.modal.sub}
                 </div>
               </div>
               <button
                 onClick={() => setIsApprovalModalOpen(false)}
-                className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#eef3fa] transition-colors hover:bg-[#d0e4f7]"
+                className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80"
               >
                 <X size={16} strokeWidth={2} />
               </button>
@@ -747,7 +747,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
             <div className="p-[20px_24px_24px]">
               <div className="mb-[14px] flex flex-col gap-[6px]">
                 <label
-                  className="text-[11px] font-bold tracking-[0.08em] text-[#6b8097] uppercase"
+                  className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground uppercase"
                   htmlFor="approvalDate"
                 >
                   Approval date
@@ -763,13 +763,13 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       approvalDate: e.target.value,
                     })
                   }
-                  className="rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[11px_13px] text-[14px] text-[#1c2b3a] transition-all outline-none focus:border-[#2f6fd4] focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)]"
+                  className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_13px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)]"
                 />
               </div>
 
               <div className="mb-[14px] flex flex-col gap-[6px]">
                 <label
-                  className="text-[11px] font-bold tracking-[0.08em] text-[#6b8097] uppercase"
+                  className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground uppercase"
                   htmlFor="receiptNumber"
                 >
                   Receipt number
@@ -788,10 +788,10 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                     if (receiptError) setReceiptError("");
                   }}
                   placeholder="IOE1234567890"
-                  className={`rounded-[10px] border-[1.5px] bg-white p-[11px_13px] text-[14px] text-[#1c2b3a] transition-all outline-none focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)] ${
+                  className={`rounded-[10px] border-[1.5px] bg-background p-[11px_13px] text-[14px] text-foreground transition-all outline-none focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)] ${
                     receiptError
                       ? "border-red-500 focus:border-red-500"
-                      : "border-[#d0e4f7] focus:border-[#2f6fd4]"
+                      : "border-border focus:border-primary"
                   }`}
                 />
                 {receiptError && (
@@ -803,7 +803,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
 
               <div className="mb-[14px] flex flex-col gap-[6px]">
                 <label
-                  className="text-[11px] font-bold tracking-[0.08em] text-[#6b8097] uppercase"
+                  className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground uppercase"
                   htmlFor="priorityDate"
                 >
                   Priority date (optional)
@@ -819,18 +819,18 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       priorityDate: e.target.value,
                     })
                   }
-                  className="rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[11px_13px] text-[14px] text-[#1c2b3a] transition-all outline-none focus:border-[#2f6fd4] focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)]"
+                  className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_13px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(47,111,212,0.12)]"
                 />
               </div>
 
-              <div className="mb-4 text-[12px] leading-[1.5] text-[#6b8097]">
+              <div className="mb-4 text-[12px] leading-[1.5] text-muted-foreground">
                 {data.modal.helper}
               </div>
 
               <div className="mt-[8px] flex gap-[10px]">
                 <button
                   onClick={() => setIsApprovalModalOpen(false)}
-                  className="min-h-[48px] flex-1 rounded-[11px] border-[1.5px] border-[#d0e4f7] bg-[#f4f7fb] p-[14px_16px] text-[14px] font-bold text-[#0c1b33] transition-all hover:border-[#2f6fd4] hover:text-[#2f6fd4] sm:p-[13px_16px]"
+                  className="min-h-[48px] flex-1 rounded-[11px] border-[1.5px] border-border bg-muted p-[14px_16px] text-[14px] font-bold text-foreground transition-all hover:border-primary hover:text-primary sm:p-[13px_16px]"
                 >
                   Cancel
                 </button>
@@ -848,16 +848,16 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
 
       {/* OVERLAY: GUIDE TUTORIAL */}
       {isApprovalGuideOpen && (
-        <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-500 flex flex-col overflow-hidden bg-white font-sans text-[#0c1b33] duration-[0.28s] ease-in-out">
+        <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-500 flex flex-col overflow-hidden bg-background font-sans text-foreground duration-[0.28s] ease-in-out">
           {/* ── Progress bar header ── */}
-          <div className="flex shrink-0 items-center gap-4 border-b border-[#d0e4f7] bg-white px-5 py-4 sm:px-8 sm:py-5">
+          <div className="flex shrink-0 items-center gap-4 border-b border-border bg-card px-5 py-4 sm:px-8 sm:py-5">
             <button
               onClick={() => setIsApprovalGuideOpen(false)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[#f4f7fb]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-muted"
             >
-              <X size={16} strokeWidth={2} className="text-[#3a4f63]" />
+              <X size={16} strokeWidth={2} className="text-muted-foreground" />
             </button>
-            <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#d0e4f7]">
+            <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-border">
               <div
                 className="from-primary to-primary/70 h-full rounded-full bg-gradient-to-r transition-all duration-450 ease-in-out"
                 style={{
@@ -865,7 +865,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                 }}
               />
             </div>
-            <div className="shrink-0 text-[13px] font-semibold whitespace-nowrap text-[#6b8097]">
+            <div className="shrink-0 text-[13px] font-semibold whitespace-nowrap text-muted-foreground">
               {approvalGuideStep + 1} / {data.guideSteps.length}
             </div>
           </div>
@@ -879,41 +879,41 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
               <div className="text-primary mb-3 text-[11px] font-semibold tracking-widest uppercase">
                 {currentGuideStep.label}
               </div>
-              <h2 className="mb-2 text-[clamp(18px,3.2vw,26px)] leading-tight font-bold text-[#0c1b33]">
+              <h2 className="mb-2 text-[clamp(18px,3.2vw,26px)] leading-tight font-bold text-foreground">
                 {currentGuideStep.title}
               </h2>
-              <p className="mb-4 text-[13px] leading-relaxed text-[#3a4f63] sm:mb-[18px] sm:text-[14px]">
+              <p className="mb-4 text-[13px] leading-relaxed text-muted-foreground sm:mb-[18px] sm:text-[14px]">
                 {currentGuideStep.copy}
               </p>
 
               <div
                 className={
                   approvalGuideStep === 1
-                    ? "mb-4 overflow-hidden rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-linear-to-b from-white to-[#f7fbff] shadow-[0_2px_12px_rgba(12,27,51,0.06)] sm:mb-[18px]"
-                    : "mb-4 rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white p-[14px] shadow-[0_2px_12px_rgba(12,27,51,0.06)] sm:mb-[18px] sm:p-[18px]"
+                    ? "mb-4 overflow-hidden rounded-[10px] border-[1.5px] border-border bg-card shadow-[0_2px_12px_rgba(12,27,51,0.06)] sm:mb-[18px]"
+                    : "mb-4 rounded-[10px] border-[1.5px] border-border bg-card p-[14px] shadow-[0_2px_12px_rgba(12,27,51,0.06)] sm:mb-[18px] sm:p-[18px]"
                 }
               >
                 {approvalGuideStep === 1 && (
-                  <div className="flex min-w-0 items-center gap-1.5 border-b border-[#d0e4f7] bg-[#eef3fa] p-[8px_10px] sm:p-[10px_14px]">
+                  <div className="flex min-w-0 items-center gap-1.5 border-b border-border bg-muted p-[8px_10px] sm:p-[10px_14px]">
                     <div className="h-[9px] w-[9px] rounded-full bg-[#f87171]" />
                     <div className="h-[9px] w-[9px] rounded-full bg-[#fbbf24]" />
                     <div className="h-[9px] w-[9px] rounded-full bg-[#34d399]" />
-                    <div className="ml-auto min-w-0 truncate text-[9px] font-semibold tracking-[0.07em] text-[#6b8097] uppercase sm:text-[10px]">
+                    <div className="ml-auto min-w-0 truncate text-[9px] font-semibold tracking-[0.07em] text-muted-foreground uppercase sm:text-[10px]">
                       Rahvana/visa-category/ir1-journey
                     </div>
                   </div>
                 )}
                 <div className={approvalGuideStep === 1 ? "p-[14px] sm:p-[18px]" : ""}>
-                  <div className="mb-1 text-[10px] font-bold text-[#2f6fd4] uppercase">
+                  <div className="mb-1 text-[10px] font-bold text-[#2f6fd4] dark:text-blue-400 uppercase">
                     USCIS approval milestone
                   </div>
-                  <div className="mb-2 text-[14px] font-bold text-[#0c1b33] sm:text-[15px]">
+                  <div className="mb-2 text-[14px] font-bold text-foreground sm:text-[15px]">
                     {currentGuideStep.head}
                   </div>
                   {currentGuideStep.media ? (
                     currentGuideStep.media.frame === false ? (
                       <div
-                        className="relative mb-[14px] w-full overflow-hidden rounded-[12px] border border-[#d0e4f7]"
+                        className="relative mb-[14px] w-full overflow-hidden rounded-[12px] border border-border"
                         style={{ aspectRatio: "4/3" }}
                       >
                         <ZoomableGuideImage
@@ -923,7 +923,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                         />
                       </div>
                     ) : (
-                      <div className="mb-[14px] overflow-hidden rounded-[12px] border border-[#d0e4f7] bg-white">
+                      <div className="mb-[14px] overflow-hidden rounded-[12px] border border-border bg-card">
                         {currentGuideStep.media.type === "video" ? (
                           <video
                             autoPlay
@@ -950,7 +950,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                       </div>
                     )
                   ) : currentGuideStepBody ? (
-                    <div className="mb-2 text-[12px] text-[#3a4f63] sm:text-[13px]">
+                    <div className="mb-2 text-[12px] text-muted-foreground sm:text-[13px]">
                       {currentGuideStepBody}
                     </div>
                   ) : null}
@@ -969,7 +969,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
               </div>
 
               {currentGuideStep.note && (
-                <div className="mb-5 rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] px-3 py-2 text-[12px] leading-relaxed text-[#8a6200] sm:mb-[24px] sm:px-[14px] sm:py-[11px] sm:text-[13px]">
+                <div className="mb-5 rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] dark:border-amber-700/50 dark:bg-amber-950/35 px-3 py-2 text-[12px] leading-relaxed text-[#8a6200] dark:text-amber-300 sm:mb-[24px] sm:px-[14px] sm:py-[11px] sm:text-[13px]">
                   {currentGuideStep.note}
                 </div>
               )}
@@ -978,7 +978,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                 {approvalGuideStep > 0 && (
                   <button
                     onClick={() => setApprovalGuideStep((prev) => prev - 1)}
-                    className="min-h-[48px] shrink-0 cursor-pointer rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-transparent px-6 py-3.5 font-sans text-[14px] font-medium text-[#3a4f63] transition-all hover:border-[#3a4f63] hover:text-[#1c2b3a]"
+                    className="min-h-[48px] shrink-0 cursor-pointer rounded-[10px] border-[1.5px] border-border bg-transparent px-6 py-3.5 font-sans text-[14px] font-medium text-muted-foreground transition-all hover:border-foreground hover:text-foreground"
                   >
                     ← Back
                   </button>

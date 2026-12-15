@@ -94,13 +94,13 @@ export default function CaseRegistrationForm({
   const isComplete = nvcCaseNum && nvcInvoice && embassyCity && passportNumber && surname;
 
   return (
-    <Card className="border-2 border-teal-200 bg-teal-50/30">
+    <Card className="border-2 border-teal-200 dark:border-teal-800/50 bg-teal-50/30 dark:bg-teal-950/20">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
-          <FileText className="h-5 w-5 text-teal-600" />
+          <FileText className="h-5 w-5 text-teal-600 dark:text-teal-400" />
           Case Registration
           {isSaved && (
-            <Badge className="bg-green-100 text-green-800 ml-2">
+            <Badge className="bg-green-100 dark:bg-emerald-950/50 text-green-800 dark:text-emerald-300 ml-2">
               <CheckCircle className="h-3 w-3 mr-1" />
               Saved
             </Badge>
@@ -112,10 +112,10 @@ export default function CaseRegistrationForm({
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Info Box */}
-        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+        <div className="p-4 bg-blue-50 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-800/50 rounded-lg">
           <div className="flex gap-2">
-            <Info className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-            <div className="text-sm text-blue-900">
+            <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+            <div className="text-sm text-blue-900 dark:text-blue-200">
               <p className="font-semibold mb-1">Why do we need this?</p>
               <p className="opacity-80">
                 These details allow our admin team to track your case progress through the NVC and
@@ -281,7 +281,7 @@ export default function CaseRegistrationForm({
         </div>
 
         {!isComplete && (
-          <div className="flex items-center gap-2 text-xs text-amber-700">
+          <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-300">
             <AlertCircle className="h-3 w-3" />
             <span>Please fill in all required fields</span>
           </div>

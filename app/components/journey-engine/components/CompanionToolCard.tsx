@@ -20,14 +20,14 @@ export function CompanionToolCard({
 }) {
   return (
     <div
-      className={`flex flex-col gap-3 rounded-2xl border border-[#d0e4f7] bg-[#f5f9ff] p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-5 ${className}`}
+      className={`flex flex-col gap-3 rounded-2xl border border-[#d0e4f7] dark:border-border bg-[#f5f9ff] dark:bg-card p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-5 ${className}`}
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0d7377] text-white">
         <CalendarCheck className="h-5 w-5" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[14px] font-bold text-[#0f1f38]">{config.title}</div>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-[#3a4f63]">{config.body}</p>
+        <div className="text-[14px] font-bold text-[#0f1f38] dark:text-foreground">{config.title}</div>
+        <p className="mt-0.5 text-[13px] leading-relaxed text-[#3a4f63] dark:text-muted-foreground">{config.body}</p>
       </div>
       <button
         type="button"
