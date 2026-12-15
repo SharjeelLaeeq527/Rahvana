@@ -131,25 +131,23 @@ export function Ds260BaselineCapture({
   return (
     <div className="mt-[12px] mb-6" role="region" aria-label="Capture DS-260 dates for consistency">
       <div
-        className="rounded-[12px] border-[1.5px] p-4 sm:p-5"
-        style={{ background: "#fafaf9", borderColor: "#e7e5e4" }}
+        className="rounded-[12px] border-[1.5px] p-4 sm:p-5 bg-[#fafaf9] dark:bg-card border-[#e7e5e4] dark:border-border"
       >
         {/* Header */}
         <div className="mb-4">
           <div className="flex items-center gap-3 mb-2">
             <div
-              className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
-              style={{ background: "#eff6ff", border: "1px solid #bfdbfe" }}
+              className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 bg-[#eff6ff] dark:bg-blue-950/40 border border-[#bfdbfe] dark:border-blue-800/50"
             >
-              <CalendarDays size={18} color="#1e40af" />
+              <CalendarDays size={18} className="text-[#1e40af] dark:text-blue-400" />
             </div>
-            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] leading-snug">
+            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] dark:text-foreground leading-snug">
               {applicantLabel
                 ? `Confirm DS-260 dates for ${applicantLabel}`
                 : "Confirm these dates match your DS-260"}
             </h3>
           </div>
-          <p className="text-[12px] text-[#57534e] leading-relaxed">
+          <p className="text-[12px] text-[#57534e] dark:text-muted-foreground leading-relaxed">
             Enter the dates exactly as you put them on the DS-260. Rahvana compares them against
             what you filed on the I-130, any mismatch between the two forms is flagged so you can
             correct it before submitting. Independent of the DS-260 form data.
@@ -159,11 +157,10 @@ export function Ds260BaselineCapture({
         {/* If no I-130 baseline yet, tell the user to capture it first */}
         {!hasI130 && (
           <div
-            className="rounded-[10px] border p-3 mb-3 flex items-start gap-3"
-            style={{ background: "#fffbeb", borderColor: "#fde68a" }}
+            className="rounded-[10px] border p-3 mb-3 flex items-start gap-3 bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50"
           >
-            <ShieldAlert size={16} className="shrink-0 mt-0.5" color="#92400e" />
-            <p className="text-[12px] leading-relaxed" style={{ color: "#78350f" }}>
+            <ShieldAlert size={16} className="shrink-0 mt-0.5 text-[#92400e] dark:text-amber-400" />
+            <p className="text-[12px] leading-relaxed text-[#78350f] dark:text-amber-200">
               No I-130 baseline found. Save your key dates at the I-130 step (step 1.4) first so
               Rahvana can compare the two forms.
             </p>
@@ -174,7 +171,7 @@ export function Ds260BaselineCapture({
         <div className={`grid grid-cols-1 ${hasMarriageField ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 mb-3`}>
           {hasMarriageField && (
             <div className="flex flex-col gap-1">
-              <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+              <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
                 Marriage date
               </label>
               <input
@@ -182,18 +179,17 @@ export function Ds260BaselineCapture({
                 max={TODAY}
                 value={marriageDate}
                 onChange={(e) => setMarriageDate(e.target.value)}
-                className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white"
-                style={{ borderColor: "#d6d3d1" }}
+                className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
               />
               {i130Baseline?.marriageDate && (
-                <span className="text-[10px] text-[#78716c]">
+                <span className="text-[10px] text-[#78716c] dark:text-muted-foreground">
                   I-130: {i130Baseline.marriageDate}
                 </span>
               )}
             </div>
           )}
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
               Petitioner DOB
             </label>
             <input
@@ -201,17 +197,16 @@ export function Ds260BaselineCapture({
               max={TODAY}
               value={petitionerDob}
               onChange={(e) => setPetitionerDob(e.target.value)}
-              className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white"
-              style={{ borderColor: "#d6d3d1" }}
+              className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
             />
             {i130Baseline?.petitionerDateOfBirth && (
-              <span className="text-[10px] text-[#78716c]">
+              <span className="text-[10px] text-[#78716c] dark:text-muted-foreground">
                 I-130: {i130Baseline.petitionerDateOfBirth}
               </span>
             )}
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
               {isDerivative ? `${applicantLabel || "Applicant"} DOB` : "Beneficiary DOB"}
             </label>
             <input
@@ -219,11 +214,10 @@ export function Ds260BaselineCapture({
               max={TODAY}
               value={beneficiaryDob}
               onChange={(e) => setBeneficiaryDob(e.target.value)}
-              className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white"
-              style={{ borderColor: "#d6d3d1" }}
+              className="w-full rounded-md px-3 py-2 text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
             />
             {i130Baseline?.beneficiaryDateOfBirth && (
-              <span className="text-[10px] text-[#78716c]">
+              <span className="text-[10px] text-[#78716c] dark:text-muted-foreground">
                 I-130: {i130Baseline.beneficiaryDateOfBirth}
               </span>
             )}
@@ -243,7 +237,7 @@ export function Ds260BaselineCapture({
             {justSaved ? "Saved" : "Save & compare"}
           </button>
           {baseline?.capturedAt && (
-            <span className="text-[11px] text-[#78716c]">
+            <span className="text-[11px] text-[#78716c] dark:text-muted-foreground">
               Last saved: {new Date(baseline.capturedAt).toLocaleDateString()}
             </span>
           )}
@@ -255,8 +249,8 @@ export function Ds260BaselineCapture({
             {mismatches.length > 0 ? (
               <>
                 <div className="flex items-center gap-2">
-                  <ShieldAlert size={14} color="#991b1b" />
-                  <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#991b1b]">
+                  <ShieldAlert size={14} className="text-[#991b1b] dark:text-rose-400" />
+                  <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#991b1b] dark:text-rose-300">
                     {mismatches.length} field{mismatches.length === 1 ? "" : "s"} do not match the
                     I-130
                   </span>
@@ -264,25 +258,22 @@ export function Ds260BaselineCapture({
                 {mismatches.map((m) => (
                   <div
                     key={m.field}
-                    className="rounded-[10px] border p-3 flex items-start gap-3"
-                    style={{ background: "#fef2f2", borderColor: "#fecaca" }}
+                    className="rounded-[10px] border p-3 flex items-start gap-3 bg-[#fef2f2] dark:bg-rose-950/35 border-[#fecaca] dark:border-rose-900/50"
                   >
-                    <ShieldAlert size={16} className="shrink-0 mt-0.5" color="#991b1b" />
+                    <ShieldAlert size={16} className="shrink-0 mt-0.5 text-[#991b1b] dark:text-rose-400" />
                     <div className="min-w-0">
                       <h5
-                        className="text-[12.5px] font-semibold leading-snug"
-                        style={{ color: "#991b1b" }}
+                        className="text-[12.5px] font-semibold leading-snug text-[#991b1b] dark:text-rose-200"
                       >
                         {m.label} differs between forms
                       </h5>
-                      <p className="text-[12px] mt-1 leading-relaxed" style={{ color: "#7f1d1d" }}>
+                      <p className="text-[12px] mt-1 leading-relaxed text-[#7f1d1d] dark:text-rose-300">
                         I-130 says <strong>{m.i130Value}</strong>, DS-260 says{" "}
                         <strong>{m.ds260Value}</strong>. Correct one of them so both forms agree, inconsistencies between the I-130 and DS-260 are a leading cause of NVC
                         delays and interview questions.
                       </p>
                       <p
-                        className="text-[10.5px] mt-1.5 leading-relaxed italic opacity-80"
-                        style={{ color: "#7f1d1d" }}
+                        className="text-[10.5px] mt-1.5 leading-relaxed italic opacity-80 text-[#7f1d1d] dark:text-rose-300"
                       >
                         Source: 9 FAM 504.4; INA 212(a)(6)(C), material misrepresentation
                       </p>
@@ -293,11 +284,10 @@ export function Ds260BaselineCapture({
             ) : (
               matchedCount > 0 && (
                 <div
-                  className="rounded-[10px] border p-3 flex items-start gap-3"
-                  style={{ background: "#f0fdf4", borderColor: "#bbf7d0" }}
+                  className="rounded-[10px] border p-3 flex items-start gap-3 bg-[#f0fdf4] dark:bg-emerald-950/35 border-[#bbf7d0] dark:border-emerald-800/50"
                 >
-                  <CheckCircle2 size={16} className="shrink-0 mt-0.5" color="#15803d" />
-                  <p className="text-[12px] leading-relaxed" style={{ color: "#166534" }}>
+                  <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-[#15803d] dark:text-emerald-400" />
+                  <p className="text-[12px] leading-relaxed text-[#166534] dark:text-emerald-200">
                     All {matchedCount} compared field{matchedCount === 1 ? "" : "s"} match your
                     I-130. Keep these consistent on every later form.
                   </p>
@@ -307,7 +297,7 @@ export function Ds260BaselineCapture({
           </div>
         )}
 
-        <p className="text-[10.5px] text-[#78716c] mt-3 leading-relaxed italic">
+        <p className="text-[10.5px] text-[#78716c] dark:text-muted-foreground mt-3 leading-relaxed italic">
           Advisory only, not legal advice. Rahvana stores these values separately from the DS-260
           form data.
         </p>
