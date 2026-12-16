@@ -387,8 +387,9 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
 
                 {/* Divider */}
                 {portalType !== "NVC" && (
-                  <div className="flex items-center gap-2.5">
-                    <span className="shrink-0 text-[10px] font-semibold tracking-wider text-[var(--text-faint)] uppercase">
+                  <div className="flex items-start justify-start gap-2.5">
+                    <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
+                    <span className="text-[10px] font-semibold tracking-wider text-[var(--text-faint)] uppercase">
                       Security Questions
                     </span>
                     <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
