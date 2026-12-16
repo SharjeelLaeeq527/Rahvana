@@ -8,13 +8,17 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronRight,
   Info,
+  Pencil,
   ShieldAlert,
+  Users,
 } from "lucide-react";
 
 import WizardHeader from "../../../components/guides/WizardHeader";
 import WizardSidebar from "../../../components/guides/WizardSidebar";
 import WizardInfoPanel, { InfoPanelData } from "../../../components/guides/WizardInfoPanel";
+import SectionTabs from "@/app/components/shared/SectionTabs";
 
 import { NarrativeModal } from "../../(visa)/221g-action-planner/components/NarrativeModal";
 import { Loader } from "@/components/ui/spinner";
@@ -40,6 +44,12 @@ type GuideState = {
   documentNeed: Answers;
   checkedDocuments: string[];
   validationChecks: string[];
+  currentQuestionIndex: number;
+};
+
+type ExpandedDocumentSection = {
+  common: boolean;
+  relationship: boolean;
 };
 
 type GuideOption = {
@@ -106,6 +116,7 @@ const INITIAL_STATE: GuideState = {
   documentNeed: {},
   checkedDocuments: [],
   validationChecks: [],
+  currentQuestionIndex: 0,
 };
 
 // Data helpers
@@ -352,14 +363,18 @@ const F4SiblingRelationshipGuidePage = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [highestReachedStep, setHighestReachedStep] = useState(0);
   const [showWhatsThis, setShowWhatsThis] = useState(false);
+  const [state, setState] = useState<GuideState>(INITIAL_STATE);
   const [dontShowAgain, setDontShowAgain] = useState(
     typeof window !== "undefined" &&
       localStorage.getItem(`dont_show_${GUIDE_SLUG}_welcome`) === "true"
   );
   const [isSaved, setIsSaved] = useState(false);
   const [navigationHandled, setNavigationHandled] = useState(false);
-
-  const [state, setState] = useState<GuideState>(INITIAL_STATE);
+  const [expandedDocSection, setExpandedDocSection] = useState<ExpandedDocumentSection>({
+    common: true,
+    relationship: false,
+  });
+  const [expandedPakistanNotes, setExpandedPakistanNotes] = useState(false);
   const hasInitializedModal = useRef(false);
 
   // Session persistence
@@ -521,11 +536,11 @@ const F4SiblingRelationshipGuidePage = () => {
       setState((previous) => ({
         ...previous,
         documentNeed: nextAnswers,
-
-        // A new relationship means the old relationship checklist must
-        // not carry over into the new relationship.
+        currentQuestionIndex: Math.min(
+          previous.currentQuestionIndex + 1,
+          visibleQuestions.length - 1
+        ),
         checkedDocuments: relationshipChanged ? [] : previous.checkedDocuments,
-
         validationChecks: relationshipChanged ? [] : previous.validationChecks,
       }));
 
@@ -538,7 +553,7 @@ const F4SiblingRelationshipGuidePage = () => {
         saveWizardStep("validation", { checks: [] });
       }
     },
-    [state.documentNeed, saveWizardStep]
+    [state.documentNeed, saveWizardStep, visibleQuestions.length]
   );
 
   // Document and final review handlers
@@ -740,6 +755,9 @@ const F4SiblingRelationshipGuidePage = () => {
 
   const renderEligibilityStep = () => {
     const introNote = data.eligibility?.intro_note;
+    const currentQuestion = visibleQuestions[state.currentQuestionIndex];
+    const hasNextQuestion = state.currentQuestionIndex < visibleQuestions.length - 1;
+    const hasRelationship = !!relationship && relationship !== "unsure";
 
     return (
       <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-6 duration-300">
@@ -768,11 +786,19 @@ const F4SiblingRelationshipGuidePage = () => {
           </div>
         )}
 
-        <div className="flex flex-col gap-4">
-          <AnimatePresence mode="popLayout">
-            {visibleQuestions.map((question) => renderEligibilityQuestion(question))}
-          </AnimatePresence>
-        </div>
+        {/* Current question with progress */}
+        {currentQuestion && (
+          <div className="flex flex-col gap-3">
+            {visibleQuestions.length > 1 && (
+              <div className="flex items-center justify-between">
+                <span className="text-subtle text-xs font-semibold">
+                  Question {state.currentQuestionIndex + 1} of {visibleQuestions.length}
+                </span>
+              </div>
+            )}
+            {renderEligibilityQuestion(currentQuestion)}
+          </div>
+        )}
 
         {eligibilityResult && (
           <AnimatePresence mode="wait">
@@ -830,15 +856,46 @@ const F4SiblingRelationshipGuidePage = () => {
           </div>
         )}
 
-        {relationship && relationship !== "unsure" && (
-          <div className="border-line bg-surface-raised rounded-xl border p-4">
-            <span className="text-faint text-[10px] font-bold tracking-wider uppercase">
-              Selected relationship
-            </span>
+        {/* Navigation between questions - previous and next only */}
+        {visibleQuestions.length > 1 && (
+          <div className="flex items-center justify-between gap-3 pt-4">
+            <button
+              type="button"
+              onClick={() =>
+                setState((prev) => ({
+                  ...prev,
+                  currentQuestionIndex: Math.max(0, prev.currentQuestionIndex - 1),
+                }))
+              }
+              disabled={state.currentQuestionIndex === 0}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
+                state.currentQuestionIndex === 0
+                  ? "text-faint cursor-not-allowed"
+                  : "text-brand-text hover:bg-brand-soft/20 cursor-pointer"
+              }`}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </button>
 
-            <p className="text-strong mt-1 text-sm font-bold">
-              {getRelationshipLabel(relationship)}
-            </p>
+            {hasNextQuestion && (
+              <button
+                type="button"
+                onClick={() =>
+                  setState((prev) => ({
+                    ...prev,
+                    currentQuestionIndex: Math.min(
+                      visibleQuestions.length - 1,
+                      prev.currentQuestionIndex + 1
+                    ),
+                  }))
+                }
+                className="flex items-center gap-1.5 rounded-lg bg-brand-soft/20 px-3 py-2 text-xs font-semibold text-brand-text transition-all hover:bg-brand-soft/30 ml-auto"
+              >
+                <span className="hidden sm:inline">Next</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -911,55 +968,115 @@ const F4SiblingRelationshipGuidePage = () => {
           )
         ) : (
           <>
-            <div className="border-primary/20 bg-brand-soft/25 rounded-xl border p-4">
-              <span className="text-brand-text text-[10px] font-bold tracking-wider uppercase">
-                Your selected relationship
-              </span>
+            {/* Selected Relationship Summary */}
+<div className="flex items-center justify-between gap-4 rounded-xl border border-primary/15 bg-surface-raised px-4 py-3.5 shadow-sm">
+  <div className="flex min-w-0 items-center gap-3">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft/60">
+      <Users className="h-5 w-5 text-brand-text" />
+    </div>
 
-              <p className="text-strong mt-1 text-sm font-bold">
-                {getRelationshipLabel(relationship)}
-              </p>
+    <div className="min-w-0">
+      <p className="text-xs font-medium text-brand-text">
+        Selected relationship
+      </p>
+      <p className="mt-0.5 truncate text-sm font-semibold text-strong">
+        {getRelationshipLabel(relationship)}
+      </p>
+    </div>
+  </div>
 
-              <p className="text-subtle mt-1 text-xs leading-relaxed">
-                The checklist below combines common identity records with the evidence relevant to
-                this relationship. Items marked &quot;If Applicable&quot; or &quot;Supporting&quot;
-                depend on your circumstances.
-              </p>
-            </div>
+  <button
+    type="button"
+    onClick={() => goBack()}
+    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-brand-text transition-colors hover:bg-brand-soft/60 hover:text-brand-text-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+  >
+    <Pencil className="h-3.5 w-3.5" />
+    Edit
+  </button>
+</div>
 
-            <section className="flex flex-col gap-3">
-              <div>
-                <h3 className="text-strong text-base font-bold">Common Documents</h3>
-                <p className="text-subtle mt-1 text-xs">
-                  Review these records for every relationship type.
+            {/* Document Section Navigation */}
+            <SectionTabs
+              ariaLabel="Document sections"
+              activeTab={expandedDocSection.common ? "common" : "relationship"}
+              onChange={(section) =>
+                setExpandedDocSection({
+                  common: section === "common",
+                  relationship: section === "relationship",
+                })
+              }
+              tabs={[
+                {
+                  id: "common",
+                  label: "Common Documents",
+                  count: {
+                    current: state.checkedDocuments.filter((id) =>
+                      commonDocuments.find((document) => document.id === id)
+                    ).length,
+                    total: commonDocuments.length,
+                  },
+                },
+                ...(relationshipDocuments.length > 0
+                  ? [
+                      {
+                        id: "relationship" as const,
+                        label: checklist.heading,
+                        count: {
+                          current: state.checkedDocuments.filter((id) =>
+                            relationshipDocuments.find((document) => document.id === id)
+                          ).length,
+                          total: relationshipDocuments.length,
+                        },
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+
+            {/* Common Documents Section */}
+            {expandedDocSection.common && (
+              <motion.div
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex flex-col gap-3"
+              >
+                <p className="text-subtle text-xs leading-relaxed">
+                  Standard identity and relationship records required for all F-4 sibling petitions.
                 </p>
-              </div>
+                {commonDocuments.map(renderDocumentCard)}
+              </motion.div>
+            )}
 
-              {commonDocuments.map(renderDocumentCard)}
-            </section>
+            {/* Relationship-specific Documents Section */}
+            {expandedDocSection.relationship && relationshipDocuments.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex flex-col gap-3"
+              >
+                <p className="text-subtle text-xs leading-relaxed">
+                  {checklist.description}
+                </p>
+                {relationshipDocuments.map(renderDocumentCard)}
+              </motion.div>
+            )}
 
-            <section className="flex flex-col gap-3">
-              <div>
-                <h3 className="text-strong text-base font-bold">{checklist.heading}</h3>
-                <p className="text-subtle mt-1 text-xs leading-relaxed">{checklist.description}</p>
-              </div>
-
-              {relationshipDocuments.map(renderDocumentCard)}
-            </section>
-
+            {/* Secondary Evidence Info Section */}
             {secondaryEvidence && (
-              <div className="border-line bg-surface-sunken/50 rounded-2xl border p-5">
-                <div className="mb-2 flex items-center gap-2">
-                  <Info className="text-info h-4 w-4" />
+              <div className="border-line bg-surface-sunken/50 rounded-2xl border p-5 mt-4">
+                <div className="mb-3 flex items-start gap-2">
+                  <Info className="text-info mt-0.5 h-4 w-4 shrink-0" />
                   <h3 className="text-strong text-sm font-bold">{secondaryEvidence.heading}</h3>
                 </div>
 
-                <p className="text-subtle text-xs leading-relaxed">
+                <p className="text-subtle text-xs leading-relaxed mb-3">
                   {secondaryEvidence.description}
                 </p>
 
                 {Array.isArray(secondaryEvidence.examples) && (
-                  <ul className="mt-3 flex flex-col gap-2">
+                  <ul className="flex flex-col gap-2">
                     {secondaryEvidence.examples.map((example: string, index: number) => (
                       <li
                         key={index}
@@ -980,56 +1097,54 @@ const F4SiblingRelationshipGuidePage = () => {
               </div>
             )}
 
+            {/* Pakistan-Specific Notes - Collapsible */}
             {pakistanNotes.length > 0 && (
-              <section className="flex flex-col gap-3">
-                <h3 className="text-strong text-base font-bold">
-                  Pakistan-Specific Document Notes
-                </h3>
-
-                {pakistanNotes.map((note: any, index: number) => (
-                  <div
-                    key={note.title || index}
-                    className="border-line bg-surface-raised rounded-xl border p-4"
-                  >
-                    <h4 className="text-strong text-sm font-bold">{note.title}</h4>
-
-                    <p className="text-subtle mt-1 text-xs leading-relaxed">{note.description}</p>
+              <section className="flex flex-col gap-3 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setExpandedPakistanNotes(!expandedPakistanNotes)}
+                  aria-expanded={expandedPakistanNotes}
+                  className="flex items-start gap-3 text-left"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-strong text-sm font-bold">
+                      Pakistan-Specific Document Notes
+                    </h3>
+                    <p className="text-subtle text-xs leading-relaxed mt-1">
+                      Important document requirements and guidelines specific to Pakistan records.
+                    </p>
                   </div>
-                ))}
+                  <ChevronRight
+                    aria-hidden="true"
+                    className={`mt-1 h-4 w-4 shrink-0 text-brand-text transition-transform duration-200 ${
+                      expandedPakistanNotes ? "rotate-90" : ""
+                    }`}
+                  />
+                </button>
+
+                {expandedPakistanNotes && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex flex-col gap-3 ml-1"
+                  >
+                    {pakistanNotes.map((note: any, index: number) => (
+                      <div
+                        key={note.title || index}
+                        className="border-line bg-surface-raised rounded-xl border p-4"
+                      >
+                        <h4 className="text-strong text-xs font-bold uppercase tracking-wider text-subtle">
+                          {note.title}
+                        </h4>
+
+                        <p className="text-subtle mt-2 text-xs leading-relaxed">{note.description}</p>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
               </section>
             )}
-
-            <div className="border-line bg-surface-sunken/50 rounded-xl border p-4">
-              <div className="mb-1 flex items-center justify-between gap-3">
-                <span className="text-strong text-xs font-bold">Document collection progress</span>
-
-                <span className="text-subtle text-xs font-semibold tabular-nums">
-                  {
-                    allVisibleDocuments.filter((document) =>
-                      state.checkedDocuments.includes(document.id)
-                    ).length
-                  }{" "}
-                  / {allVisibleDocuments.length}
-                </span>
-              </div>
-
-              <div className="bg-surface-sunken h-2 overflow-hidden rounded-full">
-                <div
-                  className="bg-rahvana-primary h-full rounded-full transition-all duration-300"
-                  style={{
-                    width: `${
-                      allVisibleDocuments.length > 0
-                        ? (allVisibleDocuments.filter((document) =>
-                            state.checkedDocuments.includes(document.id)
-                          ).length /
-                            allVisibleDocuments.length) *
-                          100
-                        : 0
-                    }%`,
-                  }}
-                />
-              </div>
-            </div>
           </>
         )}
       </div>
