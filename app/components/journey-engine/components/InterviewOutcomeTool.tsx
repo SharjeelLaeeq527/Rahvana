@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { CheckCircle2, Clipboard, HelpCircle, ArrowRight, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, Clipboard, HelpCircle, ArrowRight, Lightbulb, XCircle } from "lucide-react";
 
 interface InterviewOutcomeToolProps {
   tool: any;
@@ -276,7 +276,7 @@ export const InterviewOutcomeTool: React.FC<InterviewOutcomeToolProps> = ({
         <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[24px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] mb-4 animate-in zoom-in-95 duration-300">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 bg-[var(--rv-sky)] text-[#0d7377] dark:text-teal-300 rounded-full flex items-center justify-center">
-              <Sparkles size={20} />
+              <Lightbulb size={20} />
             </div>
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--rv-muted)]">
