@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   BadgeCheck,
   ClipboardCheck,
@@ -91,13 +98,27 @@ const STAGE_THEMES = [
 
 export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
   const timelineRef = useRef<HTMLDivElement | null>(null);
+  const lastStageRef = useRef<HTMLElement | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 72%", "end 45%"],
+  // The line starts filling when the timeline top reaches 72% of the screen and is
+  // full exactly when the LAST stage card is centred on screen. Measured on every
+  // scroll so card heights, fonts and resizes never put it out of sync.
+  const { scrollY } = useScroll();
+  const scrollProgress = useTransform(scrollY, (y) => {
+    const timeline = timelineRef.current;
+    const last = lastStageRef.current;
+    if (!timeline || !last || typeof window === "undefined") return 0;
+    const vh = window.innerHeight;
+    const timelineTop = timeline.getBoundingClientRect().top + y;
+    const lastRect = last.getBoundingClientRect();
+    const lastCenter = lastRect.top + lastRect.height / 2 + y;
+    const start = timelineTop - vh * 0.72;
+    const end = lastCenter - vh * 0.5;
+    if (end <= start) return y >= end ? 1 : 0;
+    return Math.min(1, Math.max(0, (y - start) / (end - start)));
   });
 
-  const lineScale = useSpring(scrollYProgress, {
+  const lineScale = useSpring(scrollProgress, {
     stiffness: 90,
     damping: 24,
     mass: 0.35,
@@ -126,6 +147,7 @@ export function JourneyRoadmap({ steps }: { steps: JourneyStep[] }) {
         {steps.map((step, index) => (
           <motion.article
             key={step.stage + step.title}
+            ref={index === steps.length - 1 ? lastStageRef : undefined}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -222,10 +244,12 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
       <div className="mt-5 divide-y divide-[var(--rv-line)]">
         {journey.quickFacts.map((fact, index) => (
           <div key={fact.label} className="flex items-center justify-between gap-4 py-3">
-            <p className="text-xs font-semibold text-[var(--rv-muted)]">{fact.label}</p>
+            <p className="w-1/3 shrink-0 text-left text-xs font-semibold text-[var(--rv-muted)]">
+              {fact.label}
+            </p>
 
             <p
-              className={`text-right text-xs font-extrabold ${
+              className={`w-2/3 text-left text-xs font-extrabold ${
                 index % 3 === 1
                   ? "text-brand-text"
                   : index % 3 === 2
@@ -250,35 +274,10 @@ export function JourneyQuickFacts({ journey }: { journey: JourneyDetailContent }
           {journey.callout.title}
         </p>
 
-        <p className="mt-2 text-xs leading-5 text-[var(--rv-soft)]">{journey.callout.body}</p>
+        <p className="mt-2 text-xs leading-5 text-[var(--rv-soft)]">
+          {journey.callout.body}
+        </p>
       </div>
-
-      {/* Supporting resources intentionally hidden for now */}
-      {/* <div className="mt-5 space-y-3">
-        {journey.supportingResources.map((resource) => (
-          <div
-            key={resource.title}
-            className="rounded-lg border border-[var(--rv-line)] p-3"
-          >
-            <p className="text-sm font-bold text-[var(--rv-navy)]">
-              {resource.title}
-            </p>
-
-            <p className="mt-1 text-xs leading-5 text-[var(--rv-soft)]">
-              {resource.description}
-            </p>
-          </div>
-        ))}
-      </div> */}
-
-      {/* Eligibility CTA intentionally hidden for now */}
-      {/* <Link
-        href="/visa-eligibility"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-rahvana-primary px-4 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-rahvana-primary-dark"
-      >
-        Check My Eligibility
-        <ArrowRight className="h-4 w-4" />
-      </Link> */}
     </aside>
   );
 }

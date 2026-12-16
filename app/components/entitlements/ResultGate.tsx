@@ -213,7 +213,7 @@ export function ResultGate({
             {creditItem
               ? `Unlock ${creditItem.name} for ${creditItem.credits} credits and use it as often as you like.`
               : description ||
-                "You've completed every step. Your personalised results are waiting. Upgrading your plan unlocks them instantly, plus every tool behind them."}
+                "You've completed every step. Your personalized results are waiting. Upgrading your plan unlocks them instantly, plus every tool behind them."}
           </p>
 
           {/* Hint */}

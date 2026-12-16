@@ -1107,7 +1107,7 @@
       "maxLength": 400,
       "variations": [
         "What did you discuss most recently?",
-        "Can you summarise your last conversation?",
+        "Can you summarize your last conversation?",
         "What topics did you cover in your last chat?",
         "What was discussed during your most recent call or message?"
       ]

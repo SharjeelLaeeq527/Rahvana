@@ -537,7 +537,7 @@ export const en: Record<ErrorId, string> = {
   1505: "No file was selected. Please choose a PDF, PNG, or JPG file to upload.",
 
   // 1506 — Passport photo, photo failed format validation
-  1506: "Your photo doesn't meet the passport requirements. It should be a clear, front-facing colour photo with a plain light background.",
+  1506: "Your photo doesn't meet the passport requirements. It should be a clear, front-facing color photo with a plain light background.",
 
   // 1507 — Document translation, file exceeds size limit
   // Use msg(E.UPLOAD_FILE_TOO_LARGE, { maxSize: 10 }) to inject the limit

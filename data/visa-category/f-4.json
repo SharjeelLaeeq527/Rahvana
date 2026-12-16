@@ -7,7 +7,7 @@
     "status": "pending_legal_review",
     "reviewer": null,
     "reviewed_at": null,
-    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 have since been rewritten for F-4 with applicant_scope / per-applicant rules. Chapter 2 was fact-checked and proofread in Dec 2026 (I-601A vs I-601 for applicants abroad, CSPA age for 21+ derivative children, police certificate rule, passport validity per post, Visa Bulletin 'earlier than' cutoff); Chapter 3 has not had that review yet. Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md."
+    "notes": "Eligibility and relationship rules checked Dec 2026 against 8 CFR 204.2(g) and (d)(2), INA 101(b)(1), Matter of Li 20 I&N Dec. 700, the USCIS sibling page, the G-1055 fee schedule (I-130: $625 online, $675 paper) and the Dec 2026 Visa Bulletin (F4 All Chargeability final action 22OCT12). Built from the IR-2 Chapter 1 (same step keys, no I-130A), with the eligibility quest, document list and child-specific copy rewritten for F-4. Chapters 2 and 3 have since been rewritten for F-4 with applicant_scope / per-applicant rules. Chapter 2 was fact-checked and proofread in Dec 2026 (I-601A vs I-601 for applicants abroad, CSPA age for 21+ derivative children, police certificate rule, passport validity per post, Visa Bulletin 'earlier than' cutoff); Chapter 3 was fact-checked and proofread in Dec 2026 against the CDC polio addendum (updated Dec 10 2026), the Pakistan polio programme travel page, the Islamabad post instructions and Pakistan reciprocity schedule (via search; travel.state.gov blocks direct fetches), and the DOS 180-day administrative processing rule (fixed: chapter duration, police certificate residence and Islamabad refresh rules, CRC / FRC in lieu of birth certificates, passport validity wording, courier return wording). Legal content is pending qualified U.S. immigration legal review. See docs/f4-implementation-tasks.md."
   },
   "chapters": [
     {
@@ -477,7 +477,7 @@
                     "id": "q2s5",
                     "label": "Adoption Timing",
                     "question": "Was each adoption completed before the adopted sibling turned 16, or before 18 under the qualifying sibling exception?",
-                    "helper": "An adoption generally counts only if it was completed before age 16. Under a narrow exception, an adoption before 18 also counts when a birth sibling was adopted before 16 by the same adoptive parents. A guardianship order is not an adoption.",
+                    "helper": "An adoption usually counts if the child was adopted before turning 16. An exception applies if the child was adopted before turning 18 and their brother or sister was adopted by the same parents before turning 16. A guardianship order does not count as an adoption.",
                     "type": "single",
                     "options": [
                       {
@@ -489,6 +489,11 @@
                         "label": "Adopted at 16 or 17 by the same parents who adopted a birth sibling before 16",
                         "value": "sibling_exception",
                         "outcome": "next"
+                      },
+                      {
+                        "label": "No, an adoption was completed after these age limits",
+                        "value": "no",
+                        "outcome": "stop"
                       },
                       {
                         "label": "Not sure",
@@ -612,7 +617,7 @@
                     }
                   }
                 ],
-                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"review\", title: \"Earlier marriage may have overlapped with a later marriage\", body: \"At least one earlier marriage may not have legally ended before a later marriage took place. The validity of the relevant marriages and their effect on the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"review\", title: \"Step-sibling relationship requires legal review\", body: \"The marriage that created the step-sibling relationship has ended. Although a continuing family relationship is reported, continuing contact or supporting evidence does not automatically establish F-4 eligibility. Obtain individual legal review of the circumstances and available evidence before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; if (answers['q2s4c'] === 'unsure') return { state: \"caution\", title: \"Gather evidence of the continuing step-sibling relationship\", body: \"Clarify whether adequate documentation exists for the continuing family relationship after the step-marriage ended. USCIS may consider letters, emails, photos, records of visits, or evidence of financial support.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
+                "result_logic": "(function() { if (answers['q2s1'] === 'not_sibling') return { state: \"stop\", title: \"This relationship does not qualify as F-4\", body: \"Only a brother or sister who shares at least one parent with the U.S. citizen can be sponsored in this category. Cousins and in-laws do not qualify.\" }; if (answers['q2s2b'] === 'no') return { state: \"review\", title: \"Earlier marriage may have overlapped with a later marriage\", body: \"At least one earlier marriage may not have legally ended before a later marriage took place. The validity of the relevant marriages and their effect on the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'overlapping') return { state: \"review\", title: \"Paternal marriages overlapped\", body: \"The father's marriages may have overlapped. The validity of the relevant marriages and the claimed sibling relationship require individual legal review before filing.\" }; if (answers['q2s2c'] === 'unsure') return { state: \"review\", title: \"Paternal marriage history needs clarification\", body: \"Confirm whether the father's marriages to the two mothers overlapped and obtain the relevant marriage and prior-marriage termination records.\" }; if (answers['q2s3'] === 'no') return { state: \"stop\", title: \"Paternal half-sibling qualification not established\", body: \"The sibling born to unmarried parents was neither legitimated before 18 nor part of a recognized father-child relationship while unmarried and under 21. The sibling relationship does not qualify under this rule.\" }; if (answers['q2s4'] === 'no') return { state: \"stop\", title: \"Step-relationship created too late\", body: \"The marriage creating the step-relationship occurred after one sibling turned 18. This does not create a qualifying step-sibling relationship for F-4 purposes.\" }; if (answers['q2s5'] === 'no') return { state: \"stop\", title: \"Adoption does not meet F-4 rules\", body: \"An adoption that does not meet the age, custody, and residence rules does not create a qualifying sibling relationship.\" }; if (answers['q2s5b'] === 'no') return { state: \"stop\", title: \"Adoption custody and residence requirements not met\", body: \"The required two years of legal custody and two years of joint residence have not been established.\" }; if (answers['q2s5c'] === 'no') return { state: \"stop\", title: \"The siblings do not share a parent\", body: \"Adopted siblings qualify only when both were, at some point, the child of the same parent, by birth or by adoption. Without a shared parent there is no qualifying sibling relationship.\" }; if (answers['q2s5d'] === 'no') return { state: \"stop\", title: \"Adoption document does not establish a qualifying adoption\", body: \"The document described is a guardianship or informal custody arrangement rather than a qualifying formal adoption. The claimed sibling relationship cannot be established through that arrangement.\" }; if (answers['q2s5d'] === 'unsure') return { state: \"review\", title: \"Adoption document needs legal review\", body: \"Confirm whether the adoption document establishes a qualifying formal legal adoption under U.S. immigration law.\" }; if (answers['q2s4b'] === 'ended_no_relationship') return { state: \"stop\", title: \"Step-sibling relationship has ended\", body: \"The marriage creating the step-relationship has ended, and you have no continuing family relationship with the sibling. The step-sibling relationship does not qualify under F-4 rules.\" }; if (answers['q2s4b'] === 'ended_continuing' && answers['q2s4c'] !== 'yes') return { state: \"review\", title: \"Step-sibling relationship needs legal review and evidence\", body: \"The marriage that created the step-sibling relationship has ended, and the continuing family relationship is not yet documented. Gather evidence such as letters, emails, call records, photos, records of visits, or financial support, and obtain individual legal review before filing.\" }; if (answers['q2s4b'] === 'ended_continuing') return { state: \"review\", title: \"Step-sibling relationship requires legal review\", body: \"The marriage that created the step-sibling relationship has ended. Although a continuing family relationship is reported, continuing contact or supporting evidence does not automatically establish F-4 eligibility. Obtain individual legal review of the circumstances and available evidence before filing.\" }; if (answers['q2s1'] === 'unsure' || answers['q2s2'] === 'unsure' || answers['q2s2b'] === 'unsure' || answers['q2s3'] === 'unsure' || answers['q2s4'] === 'unsure' || answers['q2s4b'] === 'unsure' || answers['q2s5'] === 'unsure' || answers['q2s5b'] === 'unsure' || answers['q2s5c'] === 'unsure' || ['yes','unsure'].includes(answers['q2s6'])) return { state: \"review\", title: \"The sibling relationship needs legal review\", body: \"Some answers point to rules that need a closer look: unclear sibling relationship, overlapping marriages, a birth outside marriage without clear legitimation, a step-relationship timing issue, adoption requirements, or an adoption out of the family. These do not automatically rule the case out, but get legal advice before filing.\" }; return { state: \"pass\", title: \"The sibling relationship appears to qualify\", body: \"The petitioner and the beneficiary appear to share a parent under the rules for this relationship type. Continue to the evidence section.\" }; })()"
               },
               {
                 "id": "q3",
@@ -4532,11 +4537,11 @@
               }
             ],
             "notes_list": [
-              "Your Priority Date is the date USCIS properly received your Form I-130 (shown on your Form I-797C Receipt Notice and Form I-797 Approval Notice).",
+              "Your Priority Date is generally the date USCIS properly received your Form I-130 for filing. You can find it on your Form I-797 Receipt Notice or Approval Notice.",
               "Applicants born in Pakistan fall under the 'All Chargeability Areas Except Those Listed' column for the F4 category.",
-              "Dates for Filing (Chart B) shows when NVC generally invites you to pay fees, complete DS-260, and submit civil documents.",
-              "Final Action Dates (Chart A) shows when an immigrant visa number is actually available for interview scheduling and visa issuance.",
-              "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control."
+              "Dates for Filing (Chart B) indicates when applicants may begin submitting their required immigrant visa documents to NVC, provided their Priority Date is earlier than the listed date and NVC has sent instructions.",
+              "Final Action Dates (Chart A) indicates when an immigrant visa number is available for final action. Your Priority Date must be earlier than the listed date (or the category must be marked 'C') for a visa number to be available. Interview scheduling also depends on NVC processing and appointment availability at the Embassy or Consulate.",
+              "INA 203(g): If you fail to apply for an immigrant visa within one year after NVC notifies you that a visa is available, your registration (petition) may be terminated. Reinstatement may be possible if, within two years of the notice, you establish that your failure to apply was due to circumstances beyond your control."
             ],
             "disclaimer": "Rahvana provides structured educational guidance using published Visa Bulletin snapshots. Visa Bulletin dates move unpredictably each month; always verify current cutoffs at travel.state.gov."
           }
@@ -4546,10 +4551,10 @@
           "step_number": 2,
           "step_name": "Add & Update Family Members",
           "step_short_description": "Who is coming now, who is joining later",
-          "step_description": "List everyone immigrating with your sibling: a husband or wife and unmarried children. Every step that is done once per person uses this list. Keep it current during the wait, and keep addresses and emails current with USCIS and NVC so you never miss your Welcome Letter.",
+          "step_description": "Keep a record of the principal sibling's spouse and qualifying unmarried children who may immigrate as derivatives under the F-4 petition. Track who plans to immigrate with the principal sibling and who plans to follow later. Update the roster when family circumstances change. Keep contact information current with USCIS while the petition is pending and with NVC once the immigrant visa case is created. A Rahvana roster update does not automatically update USCIS or NVC records.",
           "step_type": "tool",
           "who": "Petitioner and principal sibling",
-          "where": "Rahvana Roster / NVC Public Inquiry Form",
+          "where": "Rahvana Family Roster / CEAC / NVC Public Inquiry Form",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
           "visible_when": {},
@@ -4557,7 +4562,7 @@
           "is_required": true,
           "display_order": 2,
           "actions": [
-            "Add your sibling's spouse or newborn unmarried children to the F-4 case roster",
+            "Add the principal sibling's spouse and all potentially qualifying unmarried children to the Rahvana family roster",
             "Mark any derivative child who married as removed (a derivative child who marries no longer qualifies)",
             "Mark any family member planning to follow later as Joining Later",
             "Keep petitioner and beneficiary email and mailing addresses current with USCIS/NVC"
@@ -4577,7 +4582,7 @@
             "type": "f4_family_updates",
             "eyebrow": "F-4 Family",
             "title": "Add & Update Family Members",
-            "subtitle": "Add your sibling's husband or wife and unmarried children, set who is coming now or joining later, and see which life events to report to USCIS or NVC.",
+            "subtitle": "Track the principal sibling's spouse and qualifying unmarried children, record who will immigrate now or follow later, and review family changes that may affect derivative eligibility.",
             "chips": [
               {
                 "label": "Derivative Roster",
@@ -4592,25 +4597,26 @@
                 "type": "role"
               }
             ],
+
             "life_events": [
               {
                 "title": "Principal sibling marries or divorces",
-                "detail": "Unlike F-1 or F-2B, an F-4 sibling CAN be married. A spouse from a marriage that takes place before the principal sibling is admitted to the U.S. can be added as a derivative; report it to NVC once the case is open.",
+                "detail": "The F-4 principal sibling may already be married or may marry during the wait. A spouse acquired before the principal sibling is admitted to the United States as a permanent resident may qualify as a derivative, even if the marriage takes place after I-130 filing. Report the marriage to NVC once the case is available for processing. If the principal sibling divorces, the former spouse generally loses eligibility as a spouse derivative. Review the eligibility of any children separately.",
                 "severity": "info"
               },
               {
-                "title": "New child born during the wait",
-                "detail": "Unmarried children born (or adopted under qualifying rules) after I-130 filing can be added as derivatives, as long as the child relationship exists before the principal sibling is admitted to the U.S.",
+                "title": "A child is born or adopted during the wait",
+                "detail": "A child born to or qualifyingly adopted by the principal sibling before the principal sibling is admitted to the United States may qualify as a derivative, provided the child meets the applicable immigration definition of a child. Certain stepchildren may also qualify if the marriage creating the step-relationship occurred before the child turned 18. Report qualifying children to NVC when the case is available for processing. Adoption and stepchild relationships have specific legal requirements, so seek advice if the relationship is not straightforward.",
                 "severity": "info"
               },
               {
-                "title": "Derivative child marries",
-                "detail": "A derivative child must be unmarried when the visa is issued and when they enter the U.S. A child who marries cannot immigrate as a derivative while married; remove them from the active roster. If the marriage legally ends first, they may qualify again if still under 21 by CSPA age, so get legal advice before relying on it.",
+                "title": "A derivative child marries",
+                "detail": "A derivative child must remain unmarried to qualify as a child for immigration purposes, even if CSPA protects the child's age. If the child marries, they generally lose derivative child status. A divorce before an immigrant visa becomes available may restore eligibility if the child's CSPA age is under 21 and all other requirements are met. A divorce after a visa becomes available generally does not restore child status. Do not permanently delete the family member from your records; mark the case for eligibility review.",
                 "severity": "warning"
               },
               {
-                "title": "Address, email, or death of petitioner/principal",
-                "detail": "Update contact info promptly with USCIS/NVC. If the petitioner dies, an approved I-130 is automatically revoked. INA 204(l) helps only a beneficiary who was living in the U.S. at the time of death; a beneficiary abroad must ask USCIS for humanitarian reinstatement, and a substitute sponsor must file a new Form I-864. If the principal sibling dies, the derivatives usually lose their basis to immigrate. Get qualified legal advice in either case.",
+                "title": "Petitioner or principal sibling dies",
+                "detail": "A death can seriously affect the petition, but the outcome depends on who died and where the beneficiaries were residing. If the petitioner dies, an approved I-130 is generally automatically revoked. INA 204(l) may allow the case to continue if at least one beneficiary, including a derivative, was residing in the United States when the petitioner died and continues to reside there. If the petition was approved before the petitioner's death and INA 204(l) does not apply, the principal beneficiary may request discretionary humanitarian reinstatement; this is not available when the petitioner dies while the I-130 is pending. If the principal sibling dies, surviving derivatives may also qualify for INA 204(l) relief if its requirements are met. A required Form I-864 may need a substitute sponsor. Seek qualified immigration legal advice immediately.",
                 "severity": "warning"
               }
             ],
@@ -4683,7 +4689,7 @@
           "step_number": 4,
           "step_name": "Child Age Watch (CSPA)",
           "step_short_description": "Monitor derivative children under 21",
-          "step_description": "Unlike immediate relatives, an F-4 child's age does not freeze when the I-130 is filed. Track each derivative child's CSPA age using I-130 pending time, the Final Action Date cutoff, and the 1-year sought-to-acquire rule.",
+          "step_description": "F-4 derivative children do not have their age frozen when the I-130 is filed. Monitor each child's CSPA age by subtracting the I-130 pending time from their age when an immigrant visa becomes available under the Final Action Dates chart. Track the one-year sought-to-acquire requirement, marital status, and any Visa Bulletin retrogression that may affect eligibility.",
           "step_type": "tool",
           "who": "Petitioner and sibling parent",
           "where": "Rahvana F-4 CSPA Watch",
@@ -4700,10 +4706,12 @@
           "is_required": true,
           "display_order": 4,
           "actions": [
-            "Record each derivative child's date of birth and confirm unmarried status",
-            "Enter the I-130 Priority Date and Approval Date to calculate I-130 pending time credit",
-            "Track the CSPA protected-until date during the Visa Bulletin wait",
-            "Submit DS-260 or pay the IV fee within 1 year once the Final Action Date becomes current"
+            "Record each derivative child's date of birth and monitor their unmarried status",
+            "Enter the I-130 Priority Date (proper filing date) and Approval Date to calculate the petition's pending-time credit",
+            "Monitor the F-4 Final Action Dates chart using the case's applicable country of chargeability to identify the CSPA visa-availability date",
+            "Review each child's estimated CSPA age when a visa becomes available and track the applicable one-year sought-to-acquire period",
+            "Ensure each child individually completes a qualifying sought-to-acquire action, such as submitting their own completed DS-260 Part I or paying their own immigrant visa fee, within the applicable period",
+            "Reassess the CSPA calculation if the Final Action Date retrogresses, becomes unavailable, or becomes current again"
           ],
           "citations": [
             {
@@ -4720,7 +4728,7 @@
             "type": "f4_cspa_watch",
             "eyebrow": "F-4 Derivative Child Age Watch (CSPA)",
             "title": "Child Age Watch (CSPA)",
-            "subtitle": "Calculate each child's CSPA pending-time credit and 1-year sought-to-acquire deadline.",
+            "subtitle": "Estimate each child's CSPA age using the I-130 pending-time credit, monitor visa availability under the Final Action Dates chart, and track the sought-to-acquire requirement.",
             "chips": [
               {
                 "label": "Children Only",
@@ -4749,9 +4757,9 @@
           "step_number": 5,
           "step_name": "Access CEAC Case",
           "step_short_description": "Secure case details & sign in",
-          "step_description": "After USCIS sends the approved petition, NVC creates your case. For F-4, NVC contacts you to begin processing when a visa is available or expected within the next several months, with one NVC Case Number and Invoice ID covering your sibling and all accompanying derivatives in CEAC.",
+          "step_description": "After USCIS approves your I-130 petition and sends it to the National Visa Center (NVC), NVC creates an immigrant visa case and sends a Welcome Letter containing your NVC Case Number and Invoice ID. This can happen before your F-4 Priority Date becomes current. NVC will notify you when you can begin paying fees and submitting documents. The principal sibling and eligible derivatives are processed under the same NVC case, but each applicant has separate application and document requirements.",
           "step_type": "tool",
-          "who": "Petitioner",
+          "who": "Petitioner and principal sibling",
           "where": "NVC Welcome Letter / ceac.state.gov",
           "applicant_scope": "case",
           "dependencies": ["step_2_f4_pd_wait"],
@@ -4778,7 +4786,7 @@
           "tool_data": {
             "id": "step_2_1",
             "title": "Access CEAC Case",
-            "subtitle": "Use your NVC Case Number and Invoice ID to access CEAC for your sibling and any accompanying family members.",
+            "subtitle": "Use your NVC Case Number and Invoice ID to access your immigrant visa case in CEAC, review listed applicants, and monitor NVC instructions.",
             "alert_note": "INA 203(g): registration is terminated if you do not apply for an immigrant visa within 1 year after NVC notifies you that a visa is available. It can be reinstated if, within 2 years of that notice, you show the failure was due to circumstances beyond your control.",
             "chips": [
               {
@@ -4814,12 +4822,12 @@
                 "label": "Step 1 of 5, Find your NVC Welcome Letter",
                 "heading": "Find your NVC Welcome Letter",
                 "screenTitle": "Find your NVC Welcome Letter",
-                "instruction": "After your I-130 is approved and your F-4 priority date reaches the Dates for Filing window, the National Visa Center (NVC) sends a Welcome Letter or email to the petitioner. One Welcome Letter covers the principal sibling and all eligible derivative family members on the case.",
+                "instruction": "After USCIS approves your I-130 and transfers the petition to NVC, NVC creates your immigrant visa case and sends a Welcome Letter by mail or email. You may receive this letter before your F-4 Priority Date becomes current. Keep it safe because it contains the information needed to access CEAC.",
                 "url": "NVC Welcome Communication",
                 "ss_label": "NVC Welcome Communication",
                 "ss_headline": "Notice of NVC Receipt",
-                "ss_desc": "Check both physical mail and email (including spam folders). Keep your email updated with NVC so you do not miss this notice.",
-                "note": "Check both physical mail and email. The subject line typically references your NVC Case Number.",
+                "ss_desc": "Check both physical mail and email, including spam folders. NVC sends the Welcome Letter after creating your case.",
+                "note": "Receiving the Welcome Letter does not necessarily mean you can immediately pay fees or submit documents. Follow NVC's instructions about when processing can begin.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step1/01-nvc-welcome-letter.png"
@@ -4923,7 +4931,7 @@
             "id": "step_2_2",
             "title": "Pay Your NVC Fees",
             "subtitle": "Pay one $120 AOS fee for the F-4 case and one $325 IV fee per accompanying applicant.",
-            "alert_note": "CSPA Tip: For derivative children near 21, paying that child's own IV fee (or submitting that child's own DS-260) within 1 year of Final Action visa availability satisfies the CSPA sought-to-acquire rule. The principal's payment or DS-260 does not count for the child.",
+            "alert_note": "CSPA Tip: A derivative child who may qualify under CSPA must individually satisfy the sought-to-acquire requirement within the applicable one-year period. Qualifying actions include submitting that child's completed DS-260 Part I, paying that child's IV fee, or paying the AOS review fee if the child is listed on the Form I-864. The principal sibling's IV fee payment or DS-260 submission alone does not satisfy the child's requirement. CSPA eligibility and any applicable exceptions should be reviewed individually.",
             "chips": [
               {
                 "label": "Petitioner",
@@ -5023,14 +5031,14 @@
               },
               {
                 "label": "Step 5 of 6, Submit payment",
-                "heading": "Submit payment from a U.S. bank account",
-                "screenTitle": "Submit payment from a U.S. bank account",
-                "instruction": "CEAC fee payments require a U.S. checking or savings account (routing and account number). Complete the payment flow and wait for the confirmation screen; CEAC asks for the AOS and IV fees one at a time, and NVC says to allow about 10 calendar days for a payment to process before the next step unlocks. If the fee still shows unpaid after that, send your Pay.gov receipt to NVC through the Public Inquiry Form.",
+                "heading": "Submit payment using a U.S. bank account",
+                "screenTitle": "Submit payment using a U.S. bank account",
+                "instruction": "CEAC payments must be made in U.S. dollars using a checking or savings account held at a U.S. bank. Enter the required routing and account numbers and complete the payment process. The AOS and IV fees must be paid in separate transactions. After submitting payment, allow up to 10 calendar days for NVC to process it. You can print or email the payment receipt from CEAC. If the payment remains pending after 10 calendar days, send the receipt to NVC through the Public Inquiry Form.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
                 "ss_desc": "Submit Payment",
-                "note": "Do not close the browser tab during payment processing. DS-260 unlocks only after status shows Paid.",
+                "note": "Wait until the relevant fee status shows Paid before proceeding. Do not submit another payment simply because the first payment is still processing.",
                 "media": {
                   "type": "img",
                   "src": "/assets/images/ir1-journey/c2_step2/05-payment-confirmation.png"
@@ -5098,7 +5106,7 @@
           "step_number": 7,
           "step_name": "Complete Form DS-260",
           "step_short_description": "Immigrant visa application for each applicant",
-          "step_description": "Every person immigrating on this F-4 petition files their own DS-260 in CEAC once their IV fee shows Paid. Prepare answers with the Autoform Filler for each applicant, submit in CEAC, and save the confirmation number.",
+          "step_description": "Each person applying for an immigrant visa under this F-4 case must complete a separate Form DS-260 in CEAC after that applicant's IV fee status shows Paid. This includes the principal sibling and each derivative who is ready to immigrate. Prepare the answers using Rahvana's DS-260 Autoform Filler, review them carefully, submit each application in CEAC, and save that applicant's confirmation page.",
           "step_type": "tool",
           "who": "Each applicant (parents/petitioner may assist minor children)",
           "where": "CEAC Portal",
@@ -5155,8 +5163,8 @@
               {
                 "label": "F-4 family DS-260 rules",
                 "items": [
-                  "Principal sibling, spouse, and every accompanying child each file a separate DS-260",
-                  "A parent or legal guardian usually completes a young child's DS-260; anyone who helps fill it in must be listed as the preparer",
+                  "Principal sibling, spouse, and each derivative applying for an immigrant visa must submit a separate DS-260",
+                  "A parent or legal guardian may execute the DS-260 for a child under 14, or for an applicant physically incapable of completing it. Other people who assist with preparation should be identified as required by the form.",
                   "Joining-later derivatives complete their DS-260 later when they are ready to immigrate"
                 ]
               },
@@ -5336,10 +5344,7 @@
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
                       "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (check the embassy validity rule; 6+ months recommended)",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
                       "required": true,
@@ -5364,10 +5369,7 @@
                       "icon": "birth",
                       "title": "Applicant Birth Certificate",
                       "sub": "Official long-form civil birth certificate listing full name, birth date and place, and both parents' names",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5392,10 +5394,7 @@
                       "icon": "birth",
                       "title": "Petitioner's Birth Certificate",
                       "sub": "U.S. citizen sibling's civil birth certificate showing at least one shared parent with the principal sibling",
-                      "tags": [
-                        "pet",
-                        "govt"
-                      ],
+                      "tags": ["pet", "govt"],
                       "external_href": "/guides/birth-certificate-guide",
                       "status": "not-started",
                       "required": true,
@@ -5483,10 +5482,7 @@
                       "icon": "divorce",
                       "title": "Prior Marriage Termination Documents",
                       "sub": "Final divorce decree, Union Council Effectiveness Certificate, or annulment for any prior marriage",
-                      "tags": [
-                        "bene",
-                        "govt"
-                      ],
+                      "tags": ["bene", "govt"],
                       "status": "not-started",
                       "required": false,
                       "applicant_relations": ["Principal", "Spouse", "Child"],
@@ -6240,14 +6236,9 @@
               },
               "pet-js2": {
                 "label": "Petitioner + 2 Joint Sponsors",
-                "sponsors": [
-                  "Petitioner"
-                ],
+                "sponsors": ["Petitioner"],
                 "householdMembers": [],
-                "jointSponsors": [
-                  "Joint Sponsor 1",
-                  "Joint Sponsor 2"
-                ],
+                "jointSponsors": ["Joint Sponsor 1", "Joint Sponsor 2"],
                 "forms": "I-864 (x3)",
                 "taxYears": 1,
                 "taxEvidenceLabel": "Most recent tax year for each sponsor"
@@ -6969,18 +6960,20 @@
           "step_number": 12,
           "step_name": "Review & Submit to NVC",
           "step_short_description": "Final quality check & submission",
-          "step_description": "Your final quality check before sending documents to NVC. Confirm every accompanying applicant's IV fee and DS-260, verify every file is assigned to the right family member or sponsor, and submit both CEAC tabs.",
+          "step_description": "Complete a final review before submitting your case to NVC. Confirm that each applicant's required IV fee is Paid and DS-260 is Submitted, verify that all required civil documents are uploaded for the correct applicant, and check that every financial sponsor's Affidavit of Support and supporting evidence are complete. Then press Submit Documents separately in the CEAC Affidavit of Support Documents and Civil Documents sections.",
           "step_type": "tool",
-          "who": "Petitioner, principal sibling, and accompanying derivatives",
+          "who": "Petitioner, principal sibling, accompanying derivatives, and required financial sponsors",
           "where": "CEAC Portal / Rahvana",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 12,
           "actions": [
-            "Verify file assignments",
-            "Confirm doc types",
-            "Check translation pairing",
-            "Submit via CEAC"
+            "Verify applicant and sponsor file assignments",
+            "Confirm all required fees are Paid and DS-260 forms are Submitted",
+            "Check document types, completeness, and translation pairing",
+            "Submit the Affidavit of Support Documents section in CEAC",
+            "Submit the Civil Documents section in CEAC",
+            "Confirm both sections show Submitted"
           ],
           "tool_data": {
             "id": "step_2_8",
@@ -7014,7 +7007,7 @@
               ],
               "button_label": "Start Submission Guide"
             },
-            "correctionsNote": "Before you submit: if NVC rejects a document, you must fix it and press Submit Documents again, and the case goes back into NVC's review queue. Double-check every accompanying applicant's files before submitting.",
+            "correctionsNote": "If NVC identifies an incorrect or missing document, read the instructions in CEAC, upload the corrected or additional document, and press Submit Documents again in the relevant section. NVC must review the corrected submission before the case can be considered documentarily complete.",
             "disclaimer": "Rahvana provides structured guidance only. Always confirm every accompanying applicant's submission status directly in CEAC after submitting.",
             "checklist_items": [
               "The $120 AOS case fee and every accompanying applicant's $325 IV fee show Paid",
@@ -7022,7 +7015,7 @@
               "All required files uploaded and assigned to the right family member or sponsor",
               "Certified English translations paired in the same file/slot with non-English originals",
               "Form I-864 and tax evidence reflect the full accompanying family size",
-              "Both CEAC AOS and Civil Documents tabs clicked Submit Documents (not left in Uploaded)"
+              "Both CEAC AOS and Civil Documents sections have clicked Submit Documents (not left in Uploaded)"
             ]
           },
           "applicant_scope": "case",
@@ -7034,7 +7027,7 @@
           "step_number": 13,
           "step_name": "Awaiting NVC Document Review",
           "step_short_description": "NVC processing & review",
-          "step_description": "Your documents are submitted. NVC reviews every applicant's DS-260, the Affidavit of Support package, and civil documents, then emails you when the case is documentarily complete or posts a message in CEAC if something must be corrected. Check the NVC Timeframes page for current review times.",
+          "step_description": "Your required documents have been submitted to NVC. NVC reviews the submitted DS-260 applications, Affidavit of Support package, financial evidence, and civil documents to determine whether the case is documentarily complete (DQ). If something is missing or incorrect, NVC will notify you through CEAC and email with instructions for correction. Check the NVC Timeframes page for current document-review times. For F-4 cases, DQ does not guarantee an immediate interview; your Priority Date must also be current and an interview appointment must be available.",
           "step_type": "tool",
           "who": "NVC",
           "where": "NVC Review",
@@ -7099,8 +7092,8 @@
             "whileYouWait": {
               "title": "While you wait",
               "items": [
-                "Monitor the email address registered with CEAC for both petitioner and principal sibling",
-                "Check CEAC messages per applicant: NVC can reject one derivative's civil document while accepting everyone else's",
+                "Monitor the email addresses registered with CEAC for the principal applicant, petitioner, and any designated agent or attorney",
+                "Check the CEAC summary and individual applicant and financial sponsor document statuses. NVC may accept some submissions while requesting corrections for another applicant or sponsor.",
                 "Keep organized copies of everything submitted in both AOS and Civil Documents tabs",
                 "Keep passports valid and watch INA 203(g) / CSPA messages; avoid re-uploading files unless NVC specifically asks"
               ]
@@ -7133,13 +7126,13 @@
             "correctionsAlert": {
               "title": "If NVC requests corrections or additional documents",
               "items": [
-                "Read the NVC message in CEAC and the Response Note next to the rejected document carefully to see which specific applicant or sponsor slot NVC flagged",
+                "Read the CEAC message and Response Note carefully to identify the applicant, financial sponsor, or document that needs attention",
                 "Replace only the specific document(s) flagged; do not re-upload accepted documents for other family members",
                 "Upload the corrected file under the exact same person and document type slot",
                 "Resubmit promptly and click Submit Documents again so NVC places the correction in the review queue"
               ]
             },
-            "correctionsNote": "Note: After you correct documents and press Submit Documents again, your case goes back into NVC's review queue. Take the time to get each correction right before resubmitting.",
+            "correctionsNote": "After correcting or adding documents, press Submit Documents again in the relevant CEAC section. NVC must review the updated submission before determining whether the case is documentarily complete.",
             "disclaimer": "Rahvana provides structured guidance only. NVC review timelines vary. Monitor your registered email and CEAC messages directly.",
             "id": "step_2_9",
             "type": "awaiting_review"
@@ -7153,7 +7146,7 @@
           "step_number": 14,
           "step_name": "Record Documentary Qualification",
           "step_short_description": "Record DQ date & activate tracking",
-          "step_description": "Your case is documentarily qualified (DQ) once NVC accepts the package for the principal sibling and all accompanying derivatives. Record your DQ date to activate tracking; note that F-4 interview scheduling still depends on your Final Action Date being current.",
+          "step_description": "NVC has reviewed the required fees, applications, Affidavit of Support documents, and civil documents for the applicants intending to immigrate and determined that your case is documentarily complete (DQ). Record the DQ date stated in NVC's confirmation. For F-4 cases, interview scheduling also requires visa availability under the Final Action Dates chart and depends on U.S. Embassy Islamabad's appointment capacity.",
           "step_type": "tool",
           "who": "Petitioner, principal sibling, and accompanying derivatives",
           "where": "Email + CEAC",
@@ -7161,18 +7154,18 @@
           "is_required": true,
           "display_order": 14,
           "actions": [
-            "Receive DQ confirmation email from NVC",
-            "Confirm in CEAC that all accompanying applicants' documents and Form I-864 show as reviewed with no open correction requests (CEAC shows status Paid and document status Complete when NVC is done)",
-            "Record your DQ date below",
-            "Monitor the F-4 Final Action Date and prepare for interview"
+            "Receive NVC's Documentarily Complete confirmation",
+            "Verify that all required applicant and financial sponsor submissions have been accepted, with no outstanding corrections",
+            "Record the DQ date stated in NVC's confirmation",
+            "Monitor the F-4 Final Action Date and interview scheduling updates"
           ],
           "tool_data": {
             "id": "step_2_10",
             "type": "dq_recording",
             "title": "Record Documentary Qualification",
-            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. Interview scheduling depends on BOTH Documentary Qualification (all accompanying applicants accepted) AND a current F-4 Final Action Date, plus U.S. embassy capacity. Rahvana tracking is informational only.",
-            "subtitle": "Confirm NVC has emailed that your case is documentarily complete (CEAC shows Paid and document status Complete), then record that date. F-4 interviews still require your Final Action Date (Chart A) to be current.",
-            "note": "Unlike Immediate Relative categories, an F-4 DQ notice means NVC finished reviewing your documents; your case still waits in the interview queue until your F-4 Priority Date is current under Chart A (Final Action Dates)."
+            "disclaimer": "F-4 is a family-preference category governed by monthly Visa Bulletin Final Action Date cutoffs. DQ confirms that NVC has reviewed the required submissions for the applicants currently processing in the case. Interview scheduling also requires visa availability under the Final Action Dates chart and depends on U.S. Embassy Islamabad's appointment capacity. Rahvana tracking is informational only.",
+            "subtitle": "Record the DQ date stated in NVC's confirmation email after NVC has accepted the required submissions for the applicants currently processing. F-4 interview scheduling still requires visa availability under Chart A (Final Action Dates).",
+            "note": "DQ means NVC has reviewed the required submissions and determined that the case is documentarily complete. It does not mean an interview has been scheduled. For an F-4 case, a visa must also be available under the Final Action Dates chart, and NVC must have an interview appointment available from the U.S. Embassy."
           },
           "applicant_scope": "case",
           "dependencies": ["step_2_9"],
@@ -7183,10 +7176,10 @@
           "step_number": 15,
           "step_name": "Waiting for Interview Scheduling",
           "step_short_description": "Interview scheduling queue",
-          "step_description": "Your case is documentarily qualified (DQ) and waiting in the interview queue at U.S. Embassy Islamabad. For F-4, NVC schedules the interview only after your case is DQ'd AND your Priority Date is current under Chart A (Final Action Dates).",
+          "step_description": "Your F-4 case is documentarily qualified (DQ) and awaiting interview scheduling by NVC in coordination with U.S. Embassy Islamabad. NVC can schedule your interview only when your case is DQ and your Priority Date is current under Chart A (Final Action Dates).",
           "step_type": "tool",
-          "who": "NVC / U.S. Embassy Islamabad",
-          "where": "NVC scheduling queue",
+          "who": "Petitioner, principal sibling, and applicants intending to immigrate",
+          "where": "CEAC / Registered Email / IV Scheduling Status Tool",
           "estimated_duration_days": null,
           "is_required": true,
           "display_order": 15,
@@ -7194,7 +7187,7 @@
             "Confirm your F-4 Priority Date is current on Chart A (Final Action Dates)",
             "Track U.S. Embassy Islamabad Family-Sponsored Preference scheduling month",
             "Ensure every accompanying family member's passport remains valid",
-            "Watch email/CEAC for the Interview Letter listing all accompanying applicants"
+            "Monitor registered email addresses for NVC's Interview Letter and verify which applicants are included in the appointment"
           ],
           "tool_data": {
             "title": "Waiting for Interview Scheduling",
@@ -7225,8 +7218,8 @@
             },
             "whileYouWait": [
               "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
-              "Ensure passports for the principal sibling and all accompanying derivatives remain valid beyond the expected travel window",
-              "Verify CSPA sought-to-acquire requirements were satisfied within 1 year of Chart A visa availability for any aging-out children",
+              "Monitor passport expiry dates for the principal sibling and all applicants intending to immigrate. Renew passports in time for the interview and travel; Islamabad requires passports to be valid for at least six months beyond the intended U.S. entry date.",
+              "Review CSPA eligibility separately for each derivative child approaching age 21. Confirm the child's CSPA age and whether that child completed a qualifying sought-to-acquire action within the applicable one-year period after visa availability.",
               "Keep all civil originals organized. Police certificates are valid for 2 years: get a new one for anyone whose certificate has expired or will expire before the interview, or who has turned 16 since the case was documentarily complete, and bring the originals to the interview (do not send them to NVC). Wait for the Interview Letter before booking medical exams.",
               "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
@@ -7284,17 +7277,17 @@
           "step_short_description": "Interview appointment received",
           "step_description": "Your consular interview has been scheduled. Verify which family members appear on the NVC Interview Letter, record your appointment details, and unlock Chapter 3 (Medical + Interview).",
           "step_type": "tool",
-          "who": "Principal sibling and accompanying derivatives",
+          "who": "Principal sibling, applicants scheduled for interview, and petitioner",
           "where": "Registered email + CEAC",
           "estimated_duration_days": 1,
           "is_required": true,
           "display_order": 16,
           "actions": [
-            "Receive NVC Interview Letter and verify all accompanying applicants listed",
+            "Receive the NVC Interview Letter and verify which applicants are scheduled for the interview",
             "Note interview date, time, and U.S. Embassy Islamabad location",
-            "Schedule medical examinations promptly for each interviewing applicant with an approved panel physician",
+            "Schedule medical examinations for each applicant attending this interview with a U.S. Embassy-approved panel physician in Pakistan",
             "Gather original civil and F-4 relationship documents",
-            "Contact NVC/embassy immediately if an accompanying derivative was omitted or is following to join"
+            "Contact U.S. Embassy Islamabad for instructions if an eligible derivative is missing from the appointment or needs to change between accompanying and follow-to-join"
           ],
           "tool_data": {
             "title": "Interview Appointment Received",
@@ -7329,6 +7322,10 @@
                 "letterDate": {
                   "label": "Date Letter Received",
                   "placeholder": ""
+                },
+                "interviewTime": {
+                  "label": "Interview Time",
+                  "placeholder": "As stated in your Interview Letter"
                 },
                 "embassy": {
                   "label": "Embassy / Consulate Location",
@@ -7386,9 +7383,9 @@
       "chapter_key": "chapter_3",
       "chapter_number": 3,
       "chapter_name": "Chapter 3: Medical + Interview",
-      "chapter_description": "Case-level interview notification, followed by each applicant's medical examination, document preparation, interview attendance, and any additional processing (221(g)).",
+      "chapter_description": "After the interview appointment arrives, each applicant completes a medical examination, gathers documents, prepares for and attends the interview, and follows any additional processing (221(g)).",
       "timeline": "NVC generally sends the interview appointment notice approximately 2-3 months before the interview. Actual scheduling depends on visa availability and Embassy capacity.",
-      "estimated_duration_months": "18 - 24",
+      "estimated_duration_months": "2 - 4",
       "display_order": 3,
       "steps": [
         {
@@ -7515,7 +7512,7 @@
                   "items": [
                     "Your immigrant visa interview appointment letter",
                     "Your valid passport",
-                    "Six recently taken passport-sized colour photographs",
+                    "Six recently taken passport-sized color photographs",
                     "Your DS-260 confirmation page",
                     "A copy of your immunization or vaccination records",
                     "Medical records and test results relating to major illnesses, previous surgeries, or ongoing treatment"
@@ -7580,7 +7577,7 @@
           "step_number": 2,
           "step_name": "Obtain Polio Vaccination Certificate",
           "step_short_description": "Required polio vaccination and documentation for applicants examined in Pakistan",
-          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before travelling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
+          "step_description": "Immigrant visa applicants examined in Pakistan must meet the CDC's polio vaccination requirement before traveling to the United States. Applicants must receive one dose of inactivated poliovirus vaccine (IPV) within the 12 months before travel. If the applicant has not received the required dose, the panel physician should administer it during the medical examination. Applicants should also obtain the appropriate vaccination documentation and follow Pakistan's separate polio certificate requirements for international departure.",
           "who": "Each active applicant (Principal, Spouse, and Child)",
           "where": "U.S. Embassy-approved Panel Physician / District Health Office / NADRA NIMS Portal",
           "timeline": "Complete before travel to the United States; coordinate vaccination with the medical examination",
@@ -7745,7 +7742,7 @@
               {
                 "label": "Step 5 of 5",
                 "heading": "Check Pakistan's outbound travel certificate requirements",
-                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travellers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
+                "instruction": "Pakistan has separate polio vaccination documentation requirements for international travelers departing the country. According to Pakistan's official polio programme, travellers of all ages should have a dose of bOPV or IPV between four weeks and 12 months before international travel. Visit your nearest District Health Office if you need vaccination or certificate assistance, and follow the current instructions for registering and downloading your digital certificate through NADRA's National Immunization Management System (NIMS) or the Pak Vaccination Pass.",
                 "vLabel": "Pakistan International Travel",
                 "visual": {
                   "title": "How to obtain your Pakistan travel certificate",
@@ -7792,7 +7789,7 @@
           "step_type": "tool",
           "who": "Each active applicant aged 16 or older, and any younger applicant who has ever been arrested (Principal, Spouse, and Child)",
           "where": "Pakistan police authorities / Rahvana Sindh Service",
-          "timeline": "3-14 days",
+          "timeline": "Varies by province and police office",
           "applicant_scope": "per_applicant",
           "applicant_visible_when": {
             "relation": ["Principal", "Spouse", "Child"],
@@ -7807,8 +7804,8 @@
           "is_required": true,
           "display_order": 3,
           "actions": [
-            "Apply at Police Khidmat Markaz or online",
-            "Provide CNIC, passport, affidavit if needed",
+            "Apply to the police office for the province on your CNIC (for example a Police Khidmat Markaz in Punjab)",
+            "Provide your CNIC, passport, and any other documents the police office asks for",
             "Submit your police certificate application",
             "Save your receipt or application reference number",
             "Track your application until the certificate is issued",
@@ -7927,7 +7924,7 @@
                   "title": "Basic eligibility",
                   "items": [
                     "Applicants aged 16 or older generally need police certificates",
-                    "Applicants aged 16 or older need a Pakistan police certificate if they have lived in Pakistan for at least six months",
+                    "Applicants aged 16 or older need a Pakistan police certificate if they have lived in Pakistan for more than six months",
                     "Additional certificates may be needed from other countries based on residence history",
                     "A police certificate may be required at any age if the applicant has been arrested or a police record may exist"
                   ]
@@ -7948,7 +7945,7 @@
                   "items": [
                     "Country of nationality: if you lived there for more than six months at any time",
                     "Current country of residence, if different from your nationality: if you lived there for more than six months",
-                    "Previous countries of residence: if you lived there for 12 months or more after turning 16",
+                    "Previous countries of residence: if you lived there for more than 12 months after turning 16",
                     "Any country or city where you were arrested: regardless of how long you lived there or your age at the time"
                   ]
                 },
@@ -7968,7 +7965,7 @@
                   "title": "Where to apply",
                   "sub": "Contact the relevant Police Facilitation Center or local police office for the application procedure in your province.",
                   "items": [
-                    "Sindh: Apply through the relevant Sindh Police office or Police Record Verification System",
+                    "Sindh: Apply through Sindh Police, or use Rahvana's Sindh application service",
                     "Punjab: Apply through a Punjab Police Khidmat Markaz",
                     "Other provinces: Contact the relevant provincial police authority for its current procedure"
                   ]
@@ -8005,7 +8002,7 @@
                     "You have checked whether any additional country-specific certificates are required"
                   ]
                 },
-                "note": "The Department of State generally considers police certificates valid for two years. Islamabad is stricter: if you are over 16 and submitted your certificate to NVC more than one year ago, get a more recent one for the interview. Also get a new certificate if you turned 16 after your case became documentarily complete, or if your certificate will expire before the interview.",
+                "note": "The Department of State generally considers police certificates valid for two years. Islamabad is stricter: if you are over 16, lived in the issuing country for more than a year, and submitted that certificate to NVC more than one year ago, get a more recent one for the interview. This applies to most applicants living in Pakistan. Also get a new certificate if you turned 16 after your case became documentarily complete, or if your certificate will expire before the interview.",
                 "alert": "Bring the original police certificate to your immigrant visa interview. For an updated certificate, follow the Islamabad instructions and your appointment letter on whether to upload it to CEAC or bring it to the interview.",
                 "nav": {
                   "back": true,
@@ -8134,7 +8131,7 @@
               },
               {
                 "label": "Step 6 of 6",
-                "heading": "After the exam, confirm your results",
+                "heading": "After the exam: confirm your results",
                 "instruction": "After your examination, the physician will either send the results directly to the U.S. Embassy or provide them to you in a sealed envelope. Confirm which process applies to you and when the results are expected to be ready.",
                 "vlabel": "Post-Exam",
                 "visual": "<div style=\"background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:14px 16px\"><div style=\"font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px\">Exam complete</div><div style=\"font-size:12px;color:var(--ink-soft);line-height:1.5\">If you receive a sealed envelope, do not open it. Bring it to your visa interview. You do not need to bring your X-rays to the interview unless you have tuberculosis (TB). Carry them with you on your first trip to the United States.</div></div>"
@@ -8246,7 +8243,7 @@
               "groups": [
                 {
                   "id": "civil",
-                  "label": "Bring, Original Civil & Relationship Documents",
+                  "label": "Bring: Original Civil & Relationship Documents",
                   "badge": "Required",
                   "items": [
                     {
@@ -8257,7 +8254,7 @@
                       "sections": [
                         {
                           "t": "What to bring",
-                          "c": "<p>Bring each applicant's current, unexpired original passport. It must be valid for at least six months beyond the intended date of entry into the United States. Also bring relevant prior passports containing previous U.S. visas or travel history.</p>"
+                          "c": "<p>Bring each applicant's current, unexpired original passport. Check the U.S. Embassy Islamabad instructions for passport validity; to be safe, make sure it is valid at least six months beyond your expected travel date. Also bring relevant prior passports containing previous U.S. visas or travel history.</p>"
                         },
                         {
                           "t": "Photocopy",
@@ -8281,7 +8278,7 @@
                         },
                         {
                           "t": "Important",
-                          "c": "<p>Pakistan's reciprocity schedule also lists certain NADRA records, such as a CRC (B-Form) or Family Registration Certificate (FRC), as alternate or supplementary civil records. Do not assume these automatically replace the birth certificate required by the Embassy; follow the documents accepted for your case.</p>"
+                          "c": "<p>Pakistan's reciprocity schedule says a NADRA Child Registration Certificate (CRC, B-Form) or Family Registration Certificate (FRC) may be used in lieu of a birth registration certificate. For an F-4 case the record must name the parents so the common parent is shown. An FRC lists only relatives registered with NADRA.</p>"
                         }
                       ]
                     },
@@ -8385,7 +8382,7 @@
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad asks applicants over 16 for a more recent certificate if the one submitted to NVC is more than one year old. Also get a new one if the applicant turned 16 after the case became documentarily complete, or if the certificate expires before the interview.</p>"
+                          "c": "<p>Check the validity of every certificate submitted to NVC. Islamabad asks applicants over 16 for a more recent certificate if they lived in the issuing country for more than a year and the one submitted to NVC is more than one year old. Also get a new one if the applicant turned 16 after the case became documentarily complete, or if the certificate expires before the interview.</p>"
                         }
                       ]
                     },
@@ -8405,7 +8402,7 @@
                 },
                 {
                   "id": "financial",
-                  "label": "Bring, Financial & Sponsor Documents",
+                  "label": "Bring: Financial & Sponsor Documents",
                   "badge": "Required for family-based cases",
                   "items": [
                     {
@@ -8484,7 +8481,7 @@
                 },
                 {
                   "id": "interview-day",
-                  "label": "Bring, Interview Day and Conditional Documents",
+                  "label": "Bring: Interview Day and Conditional Documents",
                   "badge": "Required if applicable",
                   "items": [
                     {
@@ -8519,7 +8516,7 @@
                       "id": "photos",
                       "icon": "camera",
                       "title": "Two Recent Visa Photographs per Applicant",
-                      "sub": "Two identical 5 cm × 5 cm color photographs for each applicant",
+                      "sub": "Two identical 5 cm x 5 cm color photographs for each applicant",
                       "sections": [
                         {
                           "t": "What to bring",
@@ -8527,7 +8524,7 @@
                         },
                         {
                           "t": "Photo requirements",
-                          "c": "<p>Use a plain white or off-white background, a front-facing view, and the required 5 cm × 5 cm dimensions. Follow the official U.S. visa photograph requirements.</p>"
+                          "c": "<p>Use a plain white or off-white background, a front-facing view, and the required 5 cm x 5 cm dimensions. Follow the official U.S. visa photograph requirements.</p>"
                         }
                       ]
                     },
@@ -8607,7 +8604,7 @@
                 },
                 {
                   "id": "organization",
-                  "label": "Recommended, Organization Items",
+                  "label": "Recommended: Organization Items",
                   "badge": "Recommended",
                   "items": [
                     {
@@ -8852,7 +8849,7 @@
               "heading": "Step-by-step guide from arrival to outcome",
               "icon": "building",
               "cues": [
-                "Arrival timing and embassy entry is strict",
+                "Strict arrival timing and embassy entry rules",
                 "Security, biometrics, and document intake",
                 "Consular interview flow and common questions",
                 "Possible outcomes and next steps"
@@ -8868,7 +8865,7 @@
               },
               {
                 "label": "Step 2 of 8",
-                "heading": "Arrive early, Embassy entry is strict",
+                "heading": "Arrive early: Embassy entry is strict",
                 "instruction": "Arrive at the Diplomatic Shuttle Service building (Avenue 3, Quaid-i-Azam University Road, G-5) 30 minutes before your appointment. The shuttle takes you to the Embassy. Allow extra time for traffic.",
                 "vlabel": "Arrival Timing",
                 "note": "The Embassy is in the Diplomatic Enclave and can only be reached by the diplomatic shuttle. Follow the current shuttle and entry instructions provided by the Embassy.",
@@ -8916,7 +8913,7 @@
                 "heading": "Possible outcomes after the interview",
                 "instruction": "The officer will explain the next steps for your case. Your application may be approved, refused under a specific legal provision, or refused under Section 221(g) while additional documents or administrative processing are required. Follow the written instructions you receive.",
                 "vlabel": "Interview Outcomes",
-                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Possible case outcomes</div><div class=\"mock-row\">Approved, visa printing and issuance follow <span class=\"mock-badge-green\">Approved</span></div><div class=\"mock-row\">221(g), additional documents or administrative processing <span class=\"mock-badge-amber\">Further action</span></div><div class=\"mock-row\">Refused under another legal ground <span class=\"mock-badge-blue\">Refused</span></div></div>"
+                "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Possible case outcomes</div><div class=\"mock-row\">Approved: visa printing and issuance follow <span class=\"mock-badge-green\">Approved</span></div><div class=\"mock-row\">221(g): additional documents or administrative processing <span class=\"mock-badge-amber\">Further action</span></div><div class=\"mock-row\">Refused under another legal ground <span class=\"mock-badge-blue\">Refused</span></div></div>"
               }
             ],
             "checklists": [
@@ -8933,7 +8930,7 @@
                   "Birth certificates of all the principal applicant's children",
                   "Original police certificates, where required",
                   "DS-260 confirmation page",
-                  "Two recent 5 cm × 5 cm photographs per applicant",
+                  "Two recent 5 cm x 5 cm photographs per applicant",
                   "Required English translations and photocopies",
                   "Form I-864 and sponsor evidence, as applicable",
                   "Joint sponsor documents, if applicable",
@@ -8949,10 +8946,10 @@
                 "items": [
                   "Arriving without the printed appointment letter",
                   "Bringing electronic devices, backpacks, briefcases, cloth bags or zip folders (the Embassy has no storage for them)",
-                  "Disorganized packet, makes document retrieval slow and stressful",
+                  "A disorganized packet, which makes finding documents slow and stressful",
                   "Answers inconsistent with DS-260 information",
                   "Giving incomplete, inconsistent, or speculative answers instead of answering directly and truthfully",
-                  "Arriving late, embassy entry is strictly time-controlled",
+                  "Arriving late (embassy entry is strictly time-controlled)",
                   "Failing to bring the petitioner's original or certified birth certificate",
                   "Bringing only CEAC printouts instead of required original or certified civil records",
                   "Using an expired or no-longer-valid police certificate",
@@ -8964,9 +8961,9 @@
               "Arrive at the shuttle service building 30 minutes before your appointment",
               "Carry your documents in a plastic bag, organized with labeled tabs",
               "Answer only what is asked, concisely and truthfully",
-              "Stay calm, nervousness is normal and expected",
+              "Stay calm; nervousness is normal and expected",
               "Have originals on top and copies in a separate section",
-              "If unsure of an answer, say so calmly, do not guess"
+              "If unsure of an answer, say so calmly; do not guess"
             ],
             "outcomes": [
               {
@@ -9036,13 +9033,13 @@
               {
                 "id": "approved",
                 "label": "Approved",
-                "description": "The officer approved your visa application. The Embassy will keep your passport to issue the visa and then return it to you by courier.",
+                "description": "The officer approved your visa application. The Embassy keeps your passport to print the visa, then returns it through the pick-up location or delivery option you registered.",
                 "icon": "check-circle"
               },
               {
                 "id": "221g",
                 "label": "221(g) Refusal",
-                "description": "The officer issued a 221(g) notice. This is not a final denial, your case may require additional documents or further review.",
+                "description": "The officer issued a 221(g) notice. This is not a final denial; your case may require additional documents or further review.",
                 "badge": "More steps ahead",
                 "badgeType": "amber",
                 "icon": "clipboard"
@@ -9072,11 +9069,11 @@
                 {
                   "id": "further_review",
                   "label": "My case was placed in further review / administrative processing",
-                  "sub": "No specific documents were requested, the case just needs more time"
+                  "sub": "No specific documents were requested; the case just needs more time"
                 },
                 {
                   "id": "both",
-                  "label": "Both, documents requested and further review",
+                  "label": "Both: documents requested and further review",
                   "sub": "Documents were requested and the case also requires additional review"
                 },
                 {
@@ -9168,7 +9165,7 @@
                 ]
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice; always verify with official sources."
           }
         },
         {
@@ -9218,12 +9215,12 @@
             ],
             "congratulations": {
               "eyebrow": "Visa approved",
-              "title": "Your visa has been approved, congratulations.",
+              "title": "Congratulations, your visa has been approved.",
               "body": "The consular officer has approved your immigrant visa. Your passport will be returned through the courier service you registered with. Track the shipment, verify your visa details once received, and prepare for your move."
             },
             "checklist": [
               "Log into your USVisaScheduling account and review your delivery details",
-              "Track the shipment, delivery typically takes a few business days",
+              "Track the shipment; delivery time varies, so check the portal for updates",
               "When received, verify your name, date of birth, and visa category",
               "Check the visa expiration date and enter the United States before it expires",
               "Review any annotations or special instructions printed on your visa",
@@ -9321,7 +9318,7 @@
               }
             ],
             "explainer": {
-              "eyebrow": "221(g), Document Submission Required",
+              "eyebrow": "221(g): Document Submission Required",
               "title": "The embassy needs specific documents from you",
               "body": "A 221(g) notice is not a final refusal. The officer requires additional documents or information before a decision can be made. Gather exactly what was requested, submit via the method stated in the notice as soon as possible, and log your submission below. Once submitted, your case moves into consular review."
             },
@@ -9357,9 +9354,9 @@
               ]
             },
             "action_steps": [
-              "Read the 221(g) letter from start to finish, every word matters",
-              "List every item requested, do not guess or assume scope",
-              "Gather each item exactly as specified, format, translation, notarization if required",
+              "Read the 221(g) letter from start to finish; every word matters",
+              "List every item requested; do not guess or assume scope",
+              "Gather each item exactly as specified (format, translation, notarization if required)",
               "Submit by the method and to the address stated in the notice",
               "Keep a copy of everything you submit",
               "Log the submission date and method in the tracker below"
@@ -9370,7 +9367,7 @@
                 "type": "sky",
                 "icon": "info",
                 "items": [
-                  "Submit exactly what was requested, nothing more, nothing less",
+                  "Submit exactly what was requested: nothing more, nothing less",
                   "If the notice specifies a method (drop box, mail, email), use that method",
                   "Submit the requested documents as soon as possible. Documents sent within one year of the refusal are reconsidered without a new application fee. If nothing is sent within one year, your immigrant visa registration can be terminated",
                   "Keep a complete copy of everything you submit",
@@ -9384,12 +9381,12 @@
                 "items": [
                   "After submission, the consular section reviews what you sent. Some cases also need further administrative processing",
                   "CEAC may show 'Refused' while your case is being reviewed. This is normal for a 221(g) case and is not a final decision",
-                  "Processing time varies according to the individual circumstances of the case, and no fixed completion date can be guaranteed.",
-                  "If the refusal is overcome and the visa is issued, the passport will be returned through the registered passport delivery or pickup process."
+                  "Processing time varies with the circumstances of each case, and no fixed completion date can be guaranteed",
+                  "If the refusal is overcome and the visa is issued, the passport is returned through the pick-up location or delivery option you registered"
                 ]
               }
             ],
-            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."
+            "disclaimer": "Rahvana provides structured guidance only. This is not legal advice; always verify with official sources."
           },
           "citations": [
             {

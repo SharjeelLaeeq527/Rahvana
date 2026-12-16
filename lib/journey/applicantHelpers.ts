@@ -94,11 +94,22 @@ export function applicantMatchesRule(
     const age = calculateUtcAge(applicant.dateOfBirth, now);
     if (age === null || age < rule.minAge) return false;
   }
+  // Per-person facts (e.g. this person's own interview outcome). Checked only when the
+  // caller attached facts (attachApplicantFacts); a person with no recorded value for a
+  // required key is not on the step yet.
+  if (rule?.facts && applicant.facts) {
+    for (const [key, allowed] of Object.entries(rule.facts)) {
+      if (!allowed.includes(applicant.facts[key])) return false;
+    }
+  }
   return true;
 }
 
 /** True when an arrest record lifts this rule's minimum age for the applicant. */
-function skipsAgeRule(applicant: JourneyApplicant, rule: ApplicantVisibleWhen | undefined): boolean {
+function skipsAgeRule(
+  applicant: JourneyApplicant,
+  rule: ApplicantVisibleWhen | undefined
+): boolean {
   return rule?.anyAgeIfArrested === true && applicant.hasArrestRecord === true;
 }
 
@@ -280,10 +291,7 @@ export function getApplicantAvatarPalette(index: number): ApplicantAvatarPalette
   return APPLICANT_AVATAR_PALETTES[Math.abs(index) % APPLICANT_AVATAR_PALETTES.length];
 }
 
-export function getApplicantInitials(
-  fullName?: string | null,
-  relation?: string | null
-): string {
+export function getApplicantInitials(fullName?: string | null, relation?: string | null): string {
   return (fullName || relation || "?")
     .trim()
     .split(/\s+/)

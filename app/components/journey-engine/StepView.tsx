@@ -29,6 +29,7 @@ function toolHasOwnPersonActions(tool: any, stepKey: string): boolean {
   return false;
 }
 import { useActiveApplicantsSafe, useApplicantScopedWizard } from "./useApplicantScopedWizard";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import {
   ArrowLeft,
@@ -366,10 +367,12 @@ export const StepView: React.FC<StepViewProps> = ({
 }) => {
   // ── F-4 per-applicant scope (no-op for case-scoped steps and IR-1/IR-2/IR-5) ──
   const { t } = useLanguage();
-  const ctxApplicants = useActiveApplicantsSafe();
+  const ctxApplicants = useActiveApplicantsSafe(rawState.metadata);
   const activeApplicants = useMemo(
     () =>
-      ctxApplicants.length > 0 ? ctxApplicants : resolveApplicantsList(null, rawState.metadata),
+      ctxApplicants.length > 0
+        ? ctxApplicants
+        : attachApplicantFacts(resolveApplicantsList(null, rawState.metadata), rawState.metadata),
     [ctxApplicants, rawState.metadata]
   );
   const rawChapters = data.chapters || (data as any).stages;
@@ -476,6 +479,7 @@ export const StepView: React.FC<StepViewProps> = ({
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const customScrollContainerRef = useRef<HTMLDivElement>(null);
+  const caseStrengthSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (scrollContainerRef.current) {
@@ -3899,7 +3903,10 @@ export const StepView: React.FC<StepViewProps> = ({
                     }}
                   />
                 )}
-                <div className="animate-in fade-in slide-in-from-bottom-6 flex w-full flex-col items-center px-3 duration-1000 sm:px-4 md:px-0">
+                <div
+                  ref={caseStrengthSectionRef}
+                  className="animate-in fade-in slide-in-from-bottom-6 flex w-full flex-col items-center px-3 duration-1000 sm:px-4 md:px-0"
+                >
                   {/* Questionnaire CTA - Commented out (dev option) */}
                   {/* {currentStep.step_key === "step_1_2" && !isDocQuestionnaireCompleted && (
                   <div className="max-w-3xl w-full mx-auto px-0 sm:px-2 md:px-4 pt-5 sm:pt-8 md:pt-14 pb-4 sm:pb-8 md:pb-12 flex flex-col gap-3">
@@ -3928,8 +3935,8 @@ export const StepView: React.FC<StepViewProps> = ({
                   {/* Case Strength Tool — fixed right panel at xl; inline below xl */}
                   {currentStep.step_key === "step_1_2" && (
                     <>
-                      {/* Reusable floating panel — auto fades when footer enters viewport */}
-                      <FloatingSidePanel>
+                      {/* Keep the panel fixed until the document section reaches its end. */}
+                      <FloatingSidePanel boundaryRef={caseStrengthSectionRef}>
                         <DocCaseStrengthMeter
                           documentItems={(currentStep as any).document_items}
                           uploadedDocuments={uploadedDocuments}

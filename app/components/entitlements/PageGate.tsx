@@ -95,7 +95,11 @@ export function PageGate({ feature, children, title, description, planTier, allo
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-sunken p-6">
       {showUpgradeModal && (
-        <UpgradeModal feature={feature} onClose={() => setShowUpgradeModal(false)} />
+        <UpgradeModal
+          feature={feature}
+          currentTier={planTier != null ? plan.tier : undefined}
+          onClose={() => setShowUpgradeModal(false)}
+        />
       )}
 
       {/* Decorative background elements */}

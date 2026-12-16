@@ -141,10 +141,10 @@ export function NotificationTestPanel() {
   return (
     <div className="fixed bottom-4 right-4 z-50 w-96">
       <Card className="border-purple-600 border-2 shadow-xl">
-        <CardHeader className="bg-purple-50 pb-3">
+        <CardHeader className="bg-purple-50 dark:bg-purple-950/40 pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <TestTube className="h-5 w-5 text-purple-600" />
+              <TestTube className="h-5 w-5 text-purple-600 dark:text-purple-400" />
               <CardTitle className="text-lg">
                 {t("documentVaultPage.components.notificationTestPanel.title")}
               </CardTitle>
@@ -169,19 +169,19 @@ export function NotificationTestPanel() {
             </div>
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div>
-                <span className="text-red-600 font-semibold">
+                <span className="text-danger font-semibold">
                   {notifications.filter((n) => n.severity === "error").length}
                 </span>{" "}
                 {t("documentVaultPage.components.notificationTestPanel.errors")}
               </div>
               <div>
-                <span className="text-yellow-600 font-semibold">
+                <span className="text-warning font-semibold">
                   {notifications.filter((n) => n.severity === "warning").length}
                 </span>{" "}
                 {t("documentVaultPage.components.notificationTestPanel.warnings")}
               </div>
               <div>
-                <span className="text-blue-600 font-semibold">
+                <span className="text-info font-semibold">
                   {notifications.filter((n) => n.severity === "info").length}
                 </span>{" "}
                 {t("documentVaultPage.components.notificationTestPanel.info")}
@@ -243,7 +243,7 @@ export function NotificationTestPanel() {
           </div>
 
           {/* Info */}
-          <div className="text-xs text-muted-foreground bg-blue-50 p-2 rounded">
+          <div className="text-xs text-muted-foreground bg-info-soft p-2 rounded">
             <strong>{t("documentVaultPage.components.notificationTestPanel.note")}</strong>{" "}
             {t("documentVaultPage.components.notificationTestPanel.tempChangeDesc")}{" "}
             {t("documentVaultPage.components.notificationTestPanel.refreshRestore")}

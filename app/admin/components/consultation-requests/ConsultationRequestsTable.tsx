@@ -55,27 +55,27 @@ import FieldLabel from "@/app/components/shared/FieldLabel";
 
 const CANCELLATION_TEMPLATES = [
   {
-    value: "Dear Client, your consultation request has been cancelled because the case details or stage description provided was incomplete or invalid. Please submit a new request with detailed and clear information about your case.",
+    value: "Dear Client, your consultation request has been canceled because the case details or stage description provided was incomplete or invalid. Please submit a new request with detailed and clear information about your case.",
     label: "Invalid Case Info",
   },
   {
-    value: "Dear Client, we were unable to verify the payment for your consultation request. As a result, the request has been cancelled. Please submit a new request and verify that the payment is completed.",
+    value: "Dear Client, we were unable to verify the payment for your consultation request. As a result, the request has been canceled. Please submit a new request and verify that the payment is completed.",
     label: "Payment Failed",
   },
   {
-    value: "Dear Client, as per your request, your consultation booking has been cancelled. If you need any assistance in the future, feel free to schedule another session.",
+    value: "Dear Client, as per your request, your consultation booking has been canceled. If you need any assistance in the future, feel free to schedule another session.",
     label: "Client Requested Cancellation",
   },
   {
-    value: "Dear Client, your consultation request has been cancelled because a duplicate booking was detected in our system for the same topic. Please refer to your primary booking.",
+    value: "Dear Client, your consultation request has been canceled because a duplicate booking was detected in our system for the same topic. Please refer to your primary booking.",
     label: "Duplicate Request",
   },
   {
-    value: "Dear Client, we were unable to schedule your consultation at the preferred slot, and did not receive a response to the alternative slots proposed within the required timeframe. Your request has been cancelled. Please re-schedule at your convenience.",
+    value: "Dear Client, we were unable to schedule your consultation at the preferred slot, and did not receive a response to the alternative slots proposed within the required timeframe. Your request has been canceled. Please re-schedule at your convenience.",
     label: "No Response to Alternatives",
   },
   {
-    value: "Dear Client, your consultation request has been cancelled due to incorrect or invalid information provided in the request form. Please re-apply with accurate information.",
+    value: "Dear Client, your consultation request has been canceled due to incorrect or invalid information provided in the request form. Please re-apply with accurate information.",
     label: "Incorrect/Invalid Information",
   },
   { value: "other", label: "Other (Custom note)" },

@@ -781,7 +781,7 @@ export function generateNarrative(
             `Interview notices go out in batches, you'll get an email and see a CEAC update when your date is assigned.`,
         action: holdActive
           ? "This is a good time to get ahead on interview prep, book your medical exam now if you haven't (it's valid 2 years) " +
-            "and get your interview document packet organised so you're ready the moment scheduling opens back up. " +
+            "and get your interview document packet organized so you're ready the moment scheduling opens back up. " +
             "Monitor pk.usembassy.gov for pause updates."
           : "Book your medical exam if you haven't already, it needs to be done before your interview. Chapter 3 covers exactly what to do.",
         estimate,
@@ -849,7 +849,7 @@ export function generateNarrative(
           : "Islamabad interview date assigned, getting ready.",
         why: pauseActive
           ? "Two things worth knowing right now. First, some Islamabad interviews scheduled after January 21, 2026 " +
-            "have been cancelled, it's worth confirming yours is still on via CEAC or by contacting the embassy directly. " +
+            "have been canceled, it's worth confirming yours is still on via CEAC or by contacting the embassy directly. " +
             "Second, even if your interview goes smoothly, cases are being placed into Administrative Processing rather than " +
             "receiving a visa stamp on the day, that's a policy situation, not anything to do with your case."
           : "After a successful interview, visa issuance usually takes 1-2 weeks. " +
@@ -934,7 +934,7 @@ export function generateNarrative(
           context =
             `Your case has been in Administrative Processing for ${pl(weeksWaiting, "week")} ` +
             `well into the range associated with Security Advisory Opinion (SAO) review, which can run 12-18 months. ` +
-            `This is a recognised category of delay, not a sign that something has gone wrong. ` +
+            `This is a recognized category of delay, not a sign that something has gone wrong. ` +
             (weeksWaiting >= AP_ESCALATION_THRESHOLDS.mandamusConsiderationWeeks
               ? `At this duration, it may be worth getting a consultation to talk through what options exist, there's no guaranteed fix, but it can help to have someone review your specific situation.`
               : `If you reach the 18-month mark without a resolution, getting a consultation to talk through your options is something to consider.`);

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Check, Info, Truck } from "lucide-react";
+import { JOURNEY_SECTION_X } from "@/app/components/journey-engine/viewSpacing";
 
 interface TrackVisaIssuanceToolProps {
   tool: any;
@@ -44,7 +45,7 @@ export const TrackVisaIssuanceTool: React.FC<TrackVisaIssuanceToolProps> = ({
                 if (guard && !guard()) return;
                 window.open(tool.launch_module.url, "_blank");
               }}
-              className="w-full sm:w-auto px-8 py-4 bg-[#3b7dd8] text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#3b7dd8]/90 transition-all shadow-[0_4px_20px_rgba(47,111,212,0.35)] hover:-translate-y-0.5 active:translate-y-0"
+              className={`w-full sm:w-auto ${JOURNEY_SECTION_X} py-4 bg-[#3b7dd8] text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#3b7dd8]/90 transition-all shadow-[0_4px_20px_rgba(47,111,212,0.35)] hover:-translate-y-0.5 active:translate-y-0`}
             >
               <span>{tool.launch_module.button_label}</span>
               <Truck size={18} />

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ClipboardList, ChevronDown } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { PHASE2_QUESTIONS, type Phase2Question } from "@/lib/case-strength";
+import { JOURNEY_SECTION_X } from "@/app/components/journey-engine/viewSpacing";
 
 export interface Phase2ModalProps {
   isOpen: boolean;
@@ -89,7 +90,7 @@ export function Phase2Modal({
 
           <div className="relative">
             {/* Header */}
-            <div className="px-8 pt-8 pb-6">
+            <div className={`${JOURNEY_SECTION_X} pt-8 pb-6`}>
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
@@ -127,7 +128,7 @@ export function Phase2Modal({
             </div>
 
             {/* Scrollable Content */}
-            <div className="overflow-y-auto max-h-[50vh] px-8 pb-6 space-y-4">
+            <div className={`overflow-y-auto max-h-[50vh] ${JOURNEY_SECTION_X} pb-6 space-y-4`}>
               {Object.entries(grouped).map(([group, questions]) => {
                 const visible = questions.filter(isVisible);
                 if (visible.length === 0) return null;
@@ -227,7 +228,7 @@ export function Phase2Modal({
             </div>
 
             {/* Footer */}
-            <div className="px-8 py-6 border-t border-[#d0e4f7]/50 dark:border-border flex gap-3">
+            <div className={`${JOURNEY_SECTION_X} py-6 border-t border-[#d0e4f7]/50 dark:border-border flex gap-3`}>
               <button
                 onClick={onClose}
                 className="flex-1 py-3 rounded-full border border-[#d0e4f7] dark:border-border text-sm font-semibold text-[#6b8097] dark:text-muted-foreground hover:bg-slate-50 dark:hover:bg-muted transition-colors"

@@ -740,6 +740,10 @@ function PricingContent() {
   // to journey selection without losing their current pick (it stays visibly
   // highlighted on the journey cards).
   const [isChangingJourney, setIsChangingJourney] = useState(false);
+  // Journey opened only to look at its plans: the user already holds its highest
+  // plan, so nothing on the plan screen can be bought.
+  const [viewOnlyVisa, setViewOnlyVisa] = useState<string | null>(null);
+  const isViewOnly = viewOnlyVisa !== null && viewOnlyVisa === visa;
   const billing = "monthly";
 
   const [selectedPlan, setSelectedPlan] = useState("premium");
@@ -1050,6 +1054,15 @@ function PricingContent() {
     }
   );
 
+  // Everyone already on Executive: nothing to upgrade, so the only purchase left is
+  // adding another person. Without this the page stayed on "upgrade" with the switch
+  // hidden and checkout went out untagged (neither upgrade nor add_candidate).
+  useEffect(() => {
+    if (hasActiveMultiCandidate && !canUpgradeMultiCandidate && multiCandidateAction !== "add_candidate") {
+      setMultiCandidateAction("add_candidate");
+    }
+  }, [hasActiveMultiCandidate, canUpgradeMultiCandidate, multiCandidateAction]);
+
   const isUpgradingCandidate = Boolean(
     (isMultiCandidate || isIr5) && canUpgradeMultiCandidate && multiCandidateAction === "upgrade"
   );
@@ -1080,12 +1093,13 @@ function PricingContent() {
   const isIr1Executive = journeyTiers.ir1?.toLowerCase() === "executive";
   const canUpgradeIr1 = Boolean(isIr1Purchased && !isIr1Executive);
 
-  // Auto-switch away from IR-1 ONLY if user already has executive plan (cannot upgrade)
+  // Auto-switch away from IR-1 ONLY if user already has executive plan (cannot upgrade),
+  // unless they chose to view its plans.
   useEffect(() => {
-    if (isIr1Executive && (visa.includes("IR-1") || visa.includes("CR-1"))) {
+    if (isIr1Executive && !isViewOnly && (visa.includes("IR-1") || visa.includes("CR-1"))) {
       setVisa("IR-5");
     }
-  }, [isIr1Executive, visa]);
+  }, [isIr1Executive, isViewOnly, visa]);
 
   // Reset eligibility confirmation when switching back to <= 2 total parents (IR-5 only)
   useEffect(() => {
@@ -1880,9 +1894,10 @@ function PricingContent() {
                   const isCardPaid = Boolean(cardBaseTier && cardBaseTier !== "free");
                   const isCardSelectedCategory =
                     journeyBaseCategory(card.code) === journeyBaseCategory(canonicalVisa);
-                  const isCardExecutiveMaxed =
-                    (isIr1Card && isIr1Executive) ||
-                    (isMultiCard && isMultiCandidateExecutive && card.code === visa);
+                  // Only a one-person journey (IR-1: one spouse) can be "maxed out". A
+                  // multi-candidate journey (IR-5, IR-2, F-4) can always add another person,
+                  // whatever plan the existing ones are on.
+                  const isCardExecutiveMaxed = !isMultiCard && isIr1Card && isIr1Executive;
 
                   const hasActiveCardJourney = isMultiCard
                     ? Boolean(
@@ -1921,9 +1936,12 @@ function PricingContent() {
                         topRightSlot={topRightSlot}
                         isExecutiveMaxed={isCardExecutiveMaxed}
                         onSelect={
-                          isLive && !isCardExecutiveMaxed
+                          isLive
                             ? () => {
                                 setVisa(card.code);
+                                // Already on the highest plan: open its plans to look only.
+                                setViewOnlyVisa(isCardExecutiveMaxed ? card.code : null);
+                                setPurchaseStep("browse");
                                 setIsChangingJourney(false);
                                 setCandidateCount(1);
                                 setIsEligibilityConfirmed(true);
@@ -1978,10 +1996,23 @@ function PricingContent() {
                     </h1>
 
                     <p className="page-description text-muted-foreground mt-2">
-                      Pick the level of guidance, tools, and support that fits your case.
+                      {isViewOnly
+                        ? "Compare what each plan includes for this journey."
+                        : "Pick the level of guidance, tools, and support that fits your case."}
                     </p>
                   </div>
                 </div>
+
+                {isViewOnly && (
+                  <div className="mt-4 flex items-start gap-2.5 rounded-[18px] border border-line bg-success-soft px-4 py-3 text-[13px] text-default">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                    <span>
+                      This journey is on <strong>Executive</strong>, our highest plan, so it already
+                      includes everything below. You can compare the plans here, but there is
+                      nothing to buy.
+                    </span>
+                  </div>
+                )}
 
                 {/* Controls Bar: Compare plans & Government fees on left, Action Switcher on right */}
                 <div className="mt-4 -ml-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -2004,7 +2035,13 @@ function PricingContent() {
 
                   {/* IR-5 / Multi-Candidate Action Switcher & Beneficiary Selector */}
                   <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                    {isMultiCandidate &&
+                    {isViewOnly && (
+                      <span className="rounded-full bg-teal-100 px-3 py-1 text-[11px] font-semibold text-teal-800 dark:bg-teal-900/50 dark:text-teal-200">
+                        Highest Plan (Executive)
+                      </span>
+                    )}
+                    {!isViewOnly &&
+                      isMultiCandidate &&
                       hasActiveMultiCandidate &&
                       (canUpgradeMultiCandidate ? (
                         <div className="bg-card border-border inline-flex shrink-0 rounded-xl border p-1 shadow-xs">
@@ -2034,13 +2071,18 @@ function PricingContent() {
                           </button>
                         </div>
                       ) : (
-                        <span className="rounded-full bg-teal-100 px-3 py-1 text-[11px] font-semibold text-teal-800 dark:bg-teal-900/50 dark:text-teal-200">
-                          Highest Plan (Executive)
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-[11px] font-semibold text-teal-800 dark:bg-teal-900/50 dark:text-teal-200"
+                          title={`Your current ${candidateTerm.plural.toLowerCase()} are already on Executive, so this adds a new one.`}
+                        >
+                          <Users className="h-3.5 w-3.5" />
+                          {candidateTerm.addAction}
                         </span>
                       ))}
 
                     {/* Beneficiary selector dropdown for IR-5 / Multi-Candidate Upgrade */}
-                    {isUpgradingCandidate &&
+                    {!isViewOnly &&
+                      isUpgradingCandidate &&
                       activeUpgradeCandidate &&
                       upgradableCategoryCandidates.length > 1 && (
                         <div className="flex shrink-0 items-center gap-1.5">
@@ -2090,7 +2132,7 @@ function PricingContent() {
           ═════════════════════════════════════════════════════════════════ */}
               <div className={`${W}`}>
                 {/* Multi-Candidate Selector, Action Switcher & Eligibility Disclaimer */}
-                {isMultiCandidate && !isUpgradingCandidate && (
+                {isMultiCandidate && !isUpgradingCandidate && !isViewOnly && (
                   <div className="mb-8 space-y-4">
                     {/* Candidate Selector Card - only shown when adding a candidate or on initial purchase */}
                     {!isUpgradingCandidate && (
@@ -2314,21 +2356,32 @@ function PricingContent() {
 
                         const planRank = TIER_RANK[plan.id] ?? 0;
 
-                        const isCurrentPlan =
-                          isUpgradingThisJourney && plan.id === selectedJourneyTier;
+                        // View only: the journey is on Executive; every plan is just shown.
+                        const isCurrentPlan = isViewOnly
+                          ? plan.id === "executive"
+                          : isUpgradingThisJourney && plan.id === selectedJourneyTier;
 
-                        const isDowngrade = isUpgradingThisJourney && planRank < activeTierRank;
+                        const isDowngrade = isViewOnly
+                          ? plan.id !== "executive"
+                          : isUpgradingThisJourney && planRank < activeTierRank;
 
                         const isUpgrade =
-                          isUpgradingThisJourney && activeTierRank > 0 && planRank > activeTierRank;
+                          !isViewOnly &&
+                          isUpgradingThisJourney &&
+                          activeTierRank > 0 &&
+                          planRank > activeTierRank;
 
-                        const upgradeDiff = getPlanUpgradeDiff(plan);
+                        const upgradeDiff = isViewOnly ? null : getPlanUpgradeDiff(plan);
 
                         return (
                           <article
                             key={plan.id}
                             className={`${tc.cardBg} relative flex flex-col rounded-[24px] border p-6 transition-all duration-200 ${
-                              isDowngrade
+                              isViewOnly
+                                ? isCurrentPlan
+                                  ? `${tc.selBorder} ${tc.ring}`
+                                  : tc.border
+                                : isDowngrade
                                 ? "cursor-not-allowed opacity-50"
                                 : `cursor-pointer ${
                                     isSelected
@@ -2337,7 +2390,7 @@ function PricingContent() {
                                   }`
                             }`}
                             onClick={() => {
-                              if (!isDowngrade) {
+                              if (!isDowngrade && !isViewOnly) {
                                 setSelectedPlan(plan.id);
                               }
                             }}
@@ -2359,7 +2412,7 @@ function PricingContent() {
                               )}
 
                               {/* Most popular badge */}
-                              {!isCurrentPlan && !isUpgrade && plan.recommended && !isDowngrade && (
+                              {!isViewOnly && !isCurrentPlan && !isUpgrade && plan.recommended && !isDowngrade && (
                                 <div
                                   className={`rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] uppercase ${tc.badgeBg} ${tc.badgeText}`}
                                 >
@@ -2368,7 +2421,7 @@ function PricingContent() {
                               )}
 
                               {/* Selected check */}
-                              {isSelected && !isCurrentPlan && !isDowngrade && (
+                              {!isViewOnly && isSelected && !isCurrentPlan && !isDowngrade && (
                                 <div
                                   className={`flex h-6 w-6 items-center justify-center rounded-full shadow-sm ${tc.btn}`}
                                 >
@@ -2527,7 +2580,9 @@ function PricingContent() {
                             >
                               {isCurrentPlan
                                 ? "Your Current Plan"
-                                : isDowngrade
+                                : isViewOnly
+                                  ? "Included in Executive"
+                                  : isDowngrade
                                   ? "Not Available"
                                   : isUpgrade
                                     ? isSelected
@@ -2547,6 +2602,7 @@ function PricingContent() {
                 {/* ═══════════════════════════════════════════════════════════════
             FREE PLAN STRIP
             ═══════════════════════════════════════════════════════════════ */}
+                {!isViewOnly && (
                 <div className="bg-muted/30 border-border mt-4 flex flex-col items-start justify-between gap-3 rounded-[18px] border px-5 py-4 sm:flex-row sm:items-center">
                   <div>
                     <p className="m-0 text-[14px] font-semibold">
@@ -2564,10 +2620,12 @@ function PricingContent() {
                     </button>
                   </Link>
                 </div>
+                )}
 
                 {/* ═══════════════════════════════════════════════════════════════
             HELP ME CHOOSE
             ═══════════════════════════════════════════════════════════════ */}
+                {!isViewOnly && (
                 <div className="mt-10">
                   <h3 className="m-0 mb-1 text-[17px] font-bold">Help me choose</h3>
 
@@ -2608,6 +2666,7 @@ function PricingContent() {
                     })}
                   </div>
                 </div>
+                )}
 
                 {/* ═══════════════════════════════════════════════════════════════
             FAQs — FULL WIDTH
@@ -2696,7 +2755,7 @@ function PricingContent() {
       {/* ═══════════════════════════════════════════════════════════════════════
           JOURNEY PLANS — ORDER REVIEW STEP
           ═══════════════════════════════════════════════════════════════════════ */}
-      {mode === "plans" && purchaseStep === "review" && (
+      {mode === "plans" && purchaseStep === "review" && !isViewOnly && (
         <div className="animate-in fade-in duration-300">
           <div className={`${W} pt-6`}>
             {/* Back button + visa selector */}

@@ -59,6 +59,8 @@ export interface NextActionLike {
   step: StepLike;
   chapterIdx: number;
   stepIdxInChapter: number;
+  /** Per-person step: display name of the next person still to do it. */
+  forPerson?: string;
 }
 
 /** The caller's journeyHelpers (engine or spouse copy). Method syntax on purpose. */
@@ -214,6 +216,7 @@ export function buildHero(args: {
           chapterTitle: cleanChapterTitle(chaptersOf(data)[next.chapterIdx], next.chapterIdx),
           stepIndex: next.stepIdxInChapter,
           action: resolveStepAction(next.step),
+          ...(next.forPerson ? { forPerson: next.forPerson } : {}),
         }
       : null,
     position: curIdx >= 0 ? curIdx + 1 : completed,

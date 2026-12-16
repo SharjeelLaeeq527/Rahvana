@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireActiveSession } from "@/lib/security/session-guard";
+import { getDevTierOverride } from "@/lib/dev/devTierOverride";
 import { findApplicantOwnerForJourneyKey } from "@/lib/candidate/candidateKeys";
 import { isF4JourneyType } from "@/lib/journey/f4ApplicantProjection";
 import { invalidateInitializeCacheForUser } from "@/lib/journey/initializeCache";
@@ -12,6 +13,8 @@ import {
   buildApplicantRoster,
 } from "@/lib/journey/applicantHelpers";
 import { recomputePerApplicantParent } from "@/lib/journey/applicantStepProgressService";
+import { attachApplicantFacts } from "@/lib/journey/applicantFacts";
+import { loadApplicantFactsMetadata } from "@/lib/journey/applicantFactsServer";
 import type { ApplicantStepStatus } from "@/types/applicant";
 import type { CandidateProfile } from "@/types/candidate";
 
@@ -64,7 +67,12 @@ export async function PATCH(
     };
 
     // 2. Same plan rule as POST /api/steps/[id]?action=complete
-    if (!journey.subscription_tier || journey.subscription_tier === "free") {
+    // Dev tier bypass (local + staging only, see lib/dev/devTierOverride.ts); null on production.
+    const devTier = await getDevTierOverride(journey.journey_type);
+    const isFreeJourney = devTier
+      ? devTier === "free"
+      : !journey.subscription_tier || journey.subscription_tier === "free";
+    if (isFreeJourney) {
       return fail(403, "UPGRADE_REQUIRED", "Upgrade required to complete steps");
     }
 
@@ -88,7 +96,12 @@ export async function PATCH(
     if (rules.scope !== "per_applicant") {
       return fail(400, "CASE_SCOPED_STEP", "This step is not tracked per applicant.");
     }
-    const applicants = buildApplicantRoster(candidate);
+    // Attach each person's facts (e.g. their own interview outcome): step 3.11 is only
+    // for the people who were approved, 3.11b only for those with a 221(g).
+    const applicants = attachApplicantFacts(
+      buildApplicantRoster(candidate),
+      await loadApplicantFactsMetadata(supabase, journey.id)
+    );
     const applicant = applicants.find((a) => a.id === applicantId);
     if (
       !applicant ||

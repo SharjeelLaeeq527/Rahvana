@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { normalizePlanTier, usePlan } from "./PlanContext";
 import { isAccessible, PlanTier } from "@/lib/entitlements/config";
+import { useJourneyDevTier } from "@/lib/dev/journeyDevTier";
 import {
   canUse,
   getEffectiveEntitlement,
@@ -16,6 +17,8 @@ import {
 export type JourneyPlanState = {
   subscription_tier?: string | null;
   subscriptionTier?: string | null;
+  /** Journey key (useWizard state.journeyKey): selects this journey's dev tier override (local + staging only). */
+  journeyKey?: string | null;
 } | null | undefined;
 
 /**
@@ -24,9 +27,11 @@ export type JourneyPlanState = {
  */
 export function useJourneyPlan(state: JourneyPlanState) {
   const accountPlan = usePlan();
+  // Dev tier toggle (local + staging only): an override set for THIS journey wins.
+  const devOverride = useJourneyDevTier(state?.journeyKey);
   const tier = useMemo<PlanTier>(
-    () => normalizePlanTier(state?.subscription_tier ?? state?.subscriptionTier),
-    [state?.subscription_tier, state?.subscriptionTier]
+    () => devOverride ?? normalizePlanTier(state?.subscription_tier ?? state?.subscriptionTier),
+    [devOverride, state?.subscription_tier, state?.subscriptionTier]
   );
   const purchasedAddons = accountPlan.purchasedAddons;
 

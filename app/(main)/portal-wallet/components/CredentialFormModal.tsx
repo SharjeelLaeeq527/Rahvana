@@ -262,23 +262,23 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
               <X size={16} />
             </button>
 
-            <div className="border-b border-slate-100 bg-white px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
+            <div className="border-b border-line bg-surface-raised px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
               <div className="flex items-center gap-3 pr-10">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 text-[#0d7377]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-[var(--hcf-0d7377)]">
                   {icon}
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base leading-tight font-bold text-[#0f172a] sm:text-lg">
+                    <h2 className="text-base leading-tight font-bold text-[var(--text-strong)] sm:text-lg">
                       {mode === "add" ? "Add" : "Edit"} {portalType} Credentials
                     </h2>
                     {activeCandidate && (
                       <span
                         className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
                         style={{
-                          background: "linear-gradient(135deg, #f0faf9, #e6f7f4)",
-                          color: "#0d7377",
-                          border: "1px solid #b8dfe0",
+                          background: "linear-gradient(135deg, var(--hcb-f0faf9), var(--hcb-e6f7f4))",
+                          color: "var(--hcf-0d7377)",
+                          border: "1px solid var(--hcl-b8dfe0)",
                         }}
                       >
                         {activeCandidate.fullName &&
@@ -288,7 +288,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-[12px] text-slate-500">
+                  <p className="mt-1 text-[12px] text-subtle">
                     Encrypted and stored securely in your portal vault.
                   </p>
                 </div>
@@ -301,7 +301,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                   <>
                     {/* Username */}
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[#0a1128] uppercase">
+                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[var(--hcf-0a1128)] uppercase">
                         Username / Email
                       </label>
                       <input
@@ -310,13 +310,13 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="Enter your portal username or email"
-                        className="h-10 w-full rounded-xl border border-[#e0f0f0] bg-[#f8fafa] px-3.5 text-[13px] text-[#0a1128] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] px-3.5 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                       />
                     </div>
 
                     {/* Password */}
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[#0a1128] uppercase">
+                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[var(--hcf-0a1128)] uppercase">
                         Password
                       </label>
                       <div className="relative">
@@ -326,12 +326,12 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder={"Enter your portal password"}
-                          className="h-10 w-full rounded-xl border border-[#e0f0f0] bg-[#f8fafa] px-3.5 pr-11 text-[13px] text-[#0a1128] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] px-3.5 pr-11 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute top-1/2 right-3 -translate-y-1/2 text-[#9ca3af] transition-colors hover:text-[#0d7377]"
+                          className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--text-faint)] transition-colors hover:text-[var(--hcf-0d7377)]"
                         >
                           {showPassword ? <Eye size={16} /> : <EyeOff size={16} />}
                         </button>
@@ -344,7 +344,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                   <>
                     {/* Case Number */}
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[#0a1128] uppercase">
+                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[var(--hcf-0a1128)] uppercase">
                         NVC Case Number
                       </label>
                       <input
@@ -358,13 +358,13 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                           setNvcCaseNumber(value);
                         }}
                         placeholder="Enter NVC case number"
-                        className="h-10 w-full rounded-xl border border-[#e0f0f0] bg-[#f8fafa] px-3.5 text-[13px] text-[#0a1128] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] px-3.5 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                       />
                     </div>
 
                     {/* Invoice ID */}
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[#0a1128] uppercase">
+                      <label className="mb-1.5 block text-[11px] font-semibold tracking-wide text-[var(--hcf-0a1128)] uppercase">
                         Invoice ID Number
                       </label>
                       <input
@@ -378,7 +378,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                           setNvcInvoiceId(value);
                         }}
                         placeholder="Enter invoice ID number"
-                        className="h-10 w-full rounded-xl border border-[#e0f0f0] bg-[#f8fafa] px-3.5 text-[13px] text-[#0a1128] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] px-3.5 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                       />
                     </div>
                   </>
@@ -387,11 +387,11 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                 {/* Divider */}
                 {portalType !== "NVC" && (
                   <div className="flex items-center gap-2.5">
-                    <div className="h-px flex-1 bg-[#e0f0f0]" />
-                    <span className="text-[10px] font-semibold tracking-wider text-[#9ca3af] uppercase">
+                    <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
+                    <span className="text-[10px] font-semibold tracking-wider text-[var(--text-faint)] uppercase">
                       Security Questions
                     </span>
-                    <div className="h-px flex-1 bg-[#e0f0f0]" />
+                    <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
                   </div>
                 )}
 
@@ -401,10 +401,10 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                     {securityQuestions.map((sq, index) => (
                       <div
                         key={index}
-                        className="space-y-2 rounded-xl border border-[#e0f0f0] bg-[#f8fafa] p-2.5 sm:p-3"
+                        className="space-y-2 rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] p-2.5 sm:p-3"
                       >
-                        <label className="block text-[10px] font-semibold tracking-wide text-[#67737e] uppercase">
-                          Question {index + 1} <span className="text-red-500">*</span>
+                        <label className="block text-[10px] font-semibold tracking-wide text-[var(--hcf-67737e)] uppercase">
+                          Question {index + 1} <span className="text-danger">*</span>
                         </label>
 
                         <CustomDropdown
@@ -423,7 +423,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                           value={sq.answer}
                           onChange={(e) => handleAnswerChange(index, e.target.value)}
                           placeholder="Your answer"
-                          className="h-9 w-full rounded-lg border border-[#e0f0f0] bg-white px-3 text-[12px] text-[#0a1128] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-[var(--hcl-e0f0f0)] bg-surface-raised px-3 text-[12px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                         />
                       </div>
                     ))}

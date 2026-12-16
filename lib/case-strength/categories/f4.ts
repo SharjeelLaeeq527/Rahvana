@@ -186,8 +186,23 @@ export function detectF4EligibilityRisks(
         source_basis: "INA 101(b)(1)(C)-(D); 8 CFR 204.2(f)(2)",
       });
     }
-    const marriages = get("q2", "q2s2b");
-    if (marriages === "overlapping" || isUnsure(marriages)) {
+    // q2s2b: did each earlier marriage legally end before the later one?
+    const priorMarriages = get("q2", "q2s2b");
+    if (priorMarriages === "no" || isUnsure(priorMarriages)) {
+      flags.push({
+        id: "f4_prior_marriage_not_ended",
+        title:
+          priorMarriages === "no"
+            ? "An earlier marriage may not have ended in time"
+            : "Confirm how earlier marriages ended",
+        severity: "warning",
+        advisory: `If an earlier marriage of the father or either mother had not legally ended before a later marriage, the later marriage, and so the sibling relationship, may not be recognized. Have this reviewed before filing, and add the divorce, annulment or death records in ${stepRefs.documents}.`,
+        source_basis: "INA 101(b)(1); 8 CFR 204.2(f)(2)",
+      });
+    }
+    // q2s2c: was the father married to both mothers at the same time?
+    const overlap = get("q2", "q2s2c");
+    if (overlap === "overlapping" || isUnsure(overlap)) {
       flags.push({
         id: "f4_father_overlapping_marriages",
         title: "Father's marriages may have overlapped",
@@ -230,6 +245,14 @@ export function detectF4EligibilityRisks(
           "When the marriage that created the step-relationship has ended, the relationship may still count only if a family relationship between the step-siblings continues. Have this reviewed before filing.",
         source_basis: "INA 101(b)(1)(B)",
       });
+    } else if (intact === "ended_continuing" && get("q2", "q2s4c") !== "yes") {
+      flags.push({
+        id: "f4_step_relationship_undocumented",
+        title: "Continuing step-family relationship is not documented",
+        severity: "warning",
+        advisory: `The marriage that created the step-relationship has ended, so the relationship counts only if the family relationship continued, and you do not yet have evidence of it. Gather contact, visits, support or shared family events, add them in ${stepRefs.documents}, and have the case reviewed before filing.`,
+        source_basis: "INA 101(b)(1)(B)",
+      });
     } else if (intact === "ended_continuing") {
       flags.push({
         id: "f4_step_relationship_continuing",
@@ -260,6 +283,12 @@ export function detectF4EligibilityRisks(
         "f4_adoption_no_common_parent",
         "Siblings do not share a parent",
         "Adopted siblings qualify only when both were, at some point, the child of the same parent, by birth or by adoption.",
+      ],
+      [
+        "q2s5d",
+        "f4_adoption_not_court_decree",
+        "Guardianship order is not an adoption",
+        "Only a final adoption decree from a court creates a qualifying adoption. A Pakistani guardianship order or an informal custody arrangement does not.",
       ],
     ];
     for (const [screen, id, title, advisory] of adoptionRules) {

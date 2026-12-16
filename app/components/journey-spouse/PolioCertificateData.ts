@@ -64,7 +64,7 @@ export const POLIO_CERTIFICATE_DATA = {
       note: "Do not go to a general doctor or hospital for this, you must use a government-approved site for the certificate to be accepted.",
       visual: {
         title: "Approved Vaccination Sites",
-        sub: "Government immunization centres in major cities typically administer this vaccine and issue the official certificate. Contact your local district health office or check with your panel physician for the nearest site.",
+        sub: "Government immunization centers in major cities typically administer this vaccine and issue the official certificate. Contact your local district health office or check with your panel physician for the nearest site.",
       },
     },
     {

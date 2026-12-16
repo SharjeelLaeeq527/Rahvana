@@ -24,9 +24,11 @@ const quests = (json: any): Quest[] => json.chapters[0].steps[0].quest_data.ques
 const q2 = quests(f4).find((q) => q.id === "q2")!;
 const visibleIds = (answers: QuestAnswers) =>
   visibleQuestScreenIndexes(q2.screens, answers).map((i) => q2.screens[i].id);
-const result = (answers: QuestAnswers) =>
-  new Function("answers", "return " + q2.result_logic)(pruneHiddenQuestAnswers(q2.screens, answers))
-    .state as string;
+const evaluate = (answers: QuestAnswers) =>
+  new Function("answers", "return " + q2.result_logic)(
+    pruneHiddenQuestAnswers(q2.screens, answers)
+  ) as { state: string; title: string };
+const result = (answers: QuestAnswers) => evaluate(answers).state;
 
 describe("questScreens helper", () => {
   const screens: ConditionalScreen[] = [
@@ -67,16 +69,18 @@ describe("F-4 q2: each relationship type sees only its own questions", () => {
   it.each([
     ["full", ["q2s1", "q2s6"]],
     ["half_mother", ["q2s1", "q2s6"]],
-    ["adopted", ["q2s1", "q2s5"]],
+    ["adopted", ["q2s1", "q2s5", "q2s5b", "q2s5c"]],
     ["unsure", ["q2s1"]],
   ])("%s", (type, expected) => {
     expect(visibleIds({ q2s1: type })).toEqual(expected);
   });
 
   it("half_father: father questions; legitimation only for a birth outside marriage", () => {
-    expect(visibleIds({ q2s1: "half_father", q2s2: "yes" })).toEqual(["q2s1", "q2s2", "q2s2b", "q2s6"]);
+    expect(visibleIds({ q2s1: "half_father", q2s2: "yes" })).toEqual([
+      "q2s1", "q2s2", "q2s2b", "q2s2c", "q2s6",
+    ]);
     expect(visibleIds({ q2s1: "half_father", q2s2: "no" })).toEqual([
-      "q2s1", "q2s2", "q2s2b", "q2s3", "q2s6",
+      "q2s1", "q2s2", "q2s2b", "q2s2c", "q2s3", "q2s6",
     ]);
   });
 
@@ -96,8 +100,18 @@ describe("F-4 q2: each relationship type sees only its own questions", () => {
   });
 
   it("adopted: the 'adoption document type' question only after a qualifying adoption", () => {
-    expect(visibleIds({ q2s1: "adopted", q2s5: "yes" })).toEqual(["q2s1", "q2s5", "q2s5b"]);
-    expect(visibleIds({ q2s1: "adopted", q2s5: "no" })).toEqual(["q2s1", "q2s5"]);
+    expect(visibleIds({ q2s1: "adopted", q2s5: "yes", q2s5b: "yes" })).toEqual([
+      "q2s1", "q2s5", "q2s5b", "q2s5c", "q2s5d",
+    ]);
+    expect(visibleIds({ q2s1: "adopted", q2s5: "yes", q2s5b: "no" })).toEqual([
+      "q2s1", "q2s5", "q2s5b", "q2s5c",
+    ]);
+    expect(visibleIds({ q2s1: "adopted", q2s5: "no" })).toEqual(["q2s1", "q2s5", "q2s5b", "q2s5c"]);
+  });
+
+  it("adopted: an adoption after the age limits can be answered", () => {
+    const q2s5 = q2.screens.find((s) => s.id === "q2s5")!;
+    expect(q2s5.options.map((o) => o.value)).toContain("no");
   });
 
   it("adopted never sees a father or step question", () => {
@@ -111,51 +125,55 @@ describe("F-4 q2: each relationship type sees only its own questions", () => {
 });
 
 describe("F-4 q2 results", () => {
+  const ADOPTED_OK = { q2s1: "adopted", q2s5: "yes", q2s5b: "yes", q2s5c: "yes", q2s5d: "yes" };
   it.each([
     [{ q2s1: "full", q2s6: "no" }, "pass"],
     [{ q2s1: "half_mother", q2s6: "no" }, "pass"],
-    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "yes", q2s6: "no" }, "pass"],
-    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "no", q2s6: "no" }, "stop"],
-    [{ q2s1: "half_father", q2s2: "no", q2s2b: "yes", q2s3: "yes", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "yes", q2s2c: "no_overlap", q2s6: "no" }, "pass"],
+    [{ q2s1: "half_father", q2s2: "yes", q2s2b: "no", q2s6: "no" }, "review"],
+    [{ q2s1: "half_father", q2s2: "no", q2s2b: "yes", q2s3: "legitimated", q2s6: "no" }, "pass"],
     [{ q2s1: "half_father", q2s2: "no", q2s2b: "yes", q2s3: "no", q2s6: "no" }, "stop"],
     [{ q2s1: "step", q2s4: "yes", q2s4b: "intact" }, "pass"],
-    [{ q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing", q2s4c: "yes" }, "pass"],
-    [{ q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing", q2s4c: "no" }, "stop"],
     [{ q2s1: "step", q2s4: "yes", q2s4b: "ended_no_relationship" }, "stop"],
     [{ q2s1: "step", q2s4: "no" }, "stop"],
-    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "yes" }, "pass"],
-    [{ q2s1: "adopted", q2s5: "yes", q2s5b: "no" }, "stop"],
+    [ADOPTED_OK, "pass"],
+    [{ ...ADOPTED_OK, q2s5b: "no" }, "stop"],
     [{ q2s1: "adopted", q2s5: "no" }, "stop"],
     [{ q2s1: "not_sibling" }, "stop"],
   ])("%j -> %s", (answers, want) => {
     expect(result(answers as QuestAnswers)).toBe(want);
   });
 
-  it("Critical gap #1: overlapping marriages should stop, not review", () => {
-    // Gap: Father married to both mothers at the same time = per-se ineligible
-    expect(result({ q2s1: "half_father", q2s2: "yes", q2s2b: "no", q2s6: "no" })).toBe("stop");
+  // Overlapping paternal marriages go to legal review, not a stop: a polygamous marriage
+  // can be valid where it took place (e.g. Pakistan), so it is not per se disqualifying.
+  it("overlapping paternal marriages need legal review", () => {
+    const base = { q2s1: "half_father", q2s2: "yes", q2s2b: "yes", q2s6: "no" };
+    expect(result({ ...base, q2s2c: "overlapping" })).toBe("review");
+    expect(result({ ...base, q2s2c: "unsure" })).toBe("review");
   });
 
-  it("Critical gap #2: half-sibling without legitimation or father-child relationship should stop", () => {
-    // Gap: When both legitimation and father-child relationship answers are 'no'
+  it("half-sibling without legitimation or father-child relationship stops", () => {
     expect(result({ q2s1: "half_father", q2s2: "no", q2s2b: "yes", q2s3: "no", q2s6: "no" })).toBe("stop");
   });
 
-  it("Critical gap #3: step-sibling relationship ending requires continuing evidence", () => {
-    // Gap: Ended step-relationships must have documented evidence of continuing family relationship
-    expect(result({ q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing", q2s4c: "no" })).toBe("stop");
-    expect(result({ q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing", q2s4c: "yes" })).toBe("pass");
+  it("an ended step-marriage always needs review; the evidence answer decides the advice", () => {
+    const base = { q2s1: "step", q2s4: "yes", q2s4b: "ended_continuing" };
+    const withEvidence = evaluate({ ...base, q2s4c: "yes" });
+    const noEvidence = evaluate({ ...base, q2s4c: "relationship_no_evidence" });
+    const unsure = evaluate({ ...base, q2s4c: "unsure" });
+    expect([withEvidence.state, noEvidence.state, unsure.state]).toEqual(["review", "review", "review"]);
+    expect(noEvidence.title).not.toBe(withEvidence.title);
+    expect(unsure.title).toBe(noEvidence.title);
   });
 
-  it("Critical gap #4: adoption requires formal court decree, not Pakistani guardianship", () => {
-    // Gap: Formal legal adoption (q2s5b: 'yes') vs guardianship order (q2s5b: 'no')
-    expect(result({ q2s1: "adopted", q2s5: "yes", q2s5b: "yes" })).toBe("pass");
-    expect(result({ q2s1: "adopted", q2s5: "yes", q2s5b: "no" })).toBe("stop");
+  it("adoption needs a court decree, not a guardianship order", () => {
+    expect(result({ ...ADOPTED_OK, q2s5d: "no" })).toBe("stop");
+    expect(result({ ...ADOPTED_OK, q2s5d: "unsure" })).toBe("review");
   });
 
-  it("step-sibling with no continuing relationship should stop", () => {
-    // Related to gap #3: relationships that ended with no continuing evidence
-    expect(result({ q2s1: "step", q2s4: "yes", q2s4b: "ended_no_relationship" })).toBe("stop");
+  it("adopted siblings who do not share a parent stop (never pass)", () => {
+    expect(result({ ...ADOPTED_OK, q2s5c: "no" })).toBe("stop");
+    expect(result({ ...ADOPTED_OK, q2s5c: "unsure" })).toBe("review");
   });
 
   it("a stale father answer does not affect an adopted sibling's result", () => {

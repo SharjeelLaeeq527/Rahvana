@@ -6,6 +6,7 @@ type RawStepRules = {
   step_key: string;
   applicant_scope?: string;
   applicant_visible_when?: unknown;
+  visible_when?: Record<string, unknown>;
 };
 
 const rulesCache = new Map<string, Map<string, RawStepRules>>();
@@ -29,13 +30,16 @@ function rawStepsFor(journeyType: string): Map<string, RawStepRules> {
   return map;
 }
 
-/** Scope rules for a seeded step: metadata first, then the JSON config by step_key. */
+/**
+ * Scope rules for a seeded step: the JSON config by step_key (the source of truth, same
+ * rules the client reads, including per-person facts derived from its visible_when), then
+ * the metadata copied onto the row at seed time. Seeded metadata is never refreshed, so it
+ * goes stale when the JSON changes.
+ */
 export function resolveServerStepRules(
   step: { step_key: string; metadata?: Record<string, unknown> | null },
   journeyType: string
 ): StepApplicantRules {
-  const fromMetadata = getStepApplicantRules(step);
-  if (step.metadata && "applicant_scope" in step.metadata) return fromMetadata;
   const raw = rawStepsFor(journeyType).get(step.step_key);
-  return raw ? getStepApplicantRules(raw as never) : fromMetadata;
+  return raw ? getStepApplicantRules(raw as never) : getStepApplicantRules(step);
 }

@@ -3,6 +3,7 @@
 import React from "react";
 import { X, CheckCircle2, ArrowRight } from "lucide-react";
 import { useToast } from "@/app/components/shared/ToastProvider";
+import { JOURNEY_CARD_PAD, JOURNEY_OVERLAY_PAD } from "@/app/components/journey-engine/viewSpacing";
 
 interface PolioCertificateToolProps {
   state: any;
@@ -44,7 +45,7 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380">
 
-      <div className="relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl p-8 mb-4">
+      <div className={`relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl ${JOURNEY_CARD_PAD} mb-4`}>
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-teal-500 via-amber-400 to-transparent opacity-75" />
         <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
           {data.launchModule.eyebrow}
@@ -116,7 +117,7 @@ export const PolioCertificateTool: React.FC<PolioCertificateToolProps> = ({
               {polioGuideStep + 1} / {data.guideSteps.length}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-12 flex flex-col items-center">
+          <div className={`flex-1 overflow-y-auto ${JOURNEY_OVERLAY_PAD} flex flex-col items-center`}>
             <div className="w-full max-w-lg">
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {polioGuideStep + 1}, {data.guideSteps[polioGuideStep].label}

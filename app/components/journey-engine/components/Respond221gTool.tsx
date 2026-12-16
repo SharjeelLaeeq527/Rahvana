@@ -8,6 +8,7 @@ import {
   FormSelections,
 } from "@/app/(tools)/(visa)/221g-action-planner/types/221g";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+import { JOURNEY_GRID_2 } from "@/app/components/journey-engine/viewSpacing";
 
 interface Respond221gToolProps {
   tool: any;
@@ -85,7 +86,7 @@ export const Respond221gTool: React.FC<Respond221gToolProps> = ({
 
         {!isSaved ? (
           <div className="p-5">
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className={`${JOURNEY_GRID_2} gap-3 mb-4`}>
               <div className="flex flex-col gap-1">
                 <label className="text-[10px] font-bold uppercase tracking-wide text-[#6b8097] dark:text-muted-foreground">
                   Date Submitted

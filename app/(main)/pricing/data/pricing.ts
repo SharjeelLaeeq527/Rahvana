@@ -313,7 +313,7 @@ export const ADDONS = [
     title: "221(g) Action Planner",
     price: 199,
     unit: "one-time",
-    copy: "Step-by-step next moves after 221(g) or Administrative Processing. Includes a personalised action roadmap.",
+    copy: "Step-by-step next moves after 221(g) or Administrative Processing. Includes a personalized action roadmap.",
     note: "Expires at the end of your visa journey",
   },
   // Temporarily hidden — Case Strength Analyzer add-on commented out.
@@ -566,7 +566,7 @@ export const FAQS: [string, string][] = [
   ],
   [
     "How long do I have access after purchasing?",
-    "Your plan covers your full immigration journey from the date of purchase. Once purchased, plans cannot be cancelled after the grace period. Please review features carefully before committing. You can upgrade to a higher tier at any time, and your journey data and progress are always preserved.",
+    "Your plan covers your full immigration journey from the date of purchase. Once purchased, plans cannot be canceled after the grace period. Please review features carefully before committing. You can upgrade to a higher tier at any time, and your journey data and progress are always preserved.",
   ],
   [
     "Do you offer refunds?",

@@ -91,31 +91,31 @@ type VerificationStatus = "pending" | "in_progress" | "completed" | "cancelled";
 
 const CANCELLATION_TEMPLATES = [
   {
-    value: "Dear Applicant, your police verification request has been cancelled due to incorrect or invalid CNIC/Passport numbers or issue/expiry dates. Please submit a new request with accurate official identification details.",
+    value: "Dear Applicant, your police verification request has been canceled due to incorrect or invalid CNIC/Passport numbers or issue/expiry dates. Please submit a new request with accurate official identification details.",
     label: "Invalid CNIC/Passport Details",
   },
   {
-    value: "Dear Applicant, your police verification request has been cancelled because the witness details provided (names, CNICs, contacts, or addresses) are incomplete, invalid, or could not be verified. Please submit a new request with valid and verifiable witness details.",
+    value: "Dear Applicant, your police verification request has been canceled because the witness details provided (names, CNICs, contacts, or addresses) are incomplete, invalid, or could not be verified. Please submit a new request with valid and verifiable witness details.",
     label: "Invalid Witness Info",
   },
   {
-    value: "Dear Applicant, your police verification request has been cancelled because the province or district selected does not match the stay details, current address, or utility bills provided. Please submit a new request ensuring matching location information.",
+    value: "Dear Applicant, your police verification request has been canceled because the province or district selected does not match the stay details, current address, or utility bills provided. Please submit a new request ensuring matching location information.",
     label: "District/Province Mismatch",
   },
   {
-    value: "Dear Applicant, we were unable to verify the payment for your police verification request. As a result, your request has been cancelled. Please submit a new request ensuring the payment is successfully processed.",
+    value: "Dear Applicant, we were unable to verify the payment for your police verification request. As a result, your request has been canceled. Please submit a new request ensuring the payment is successfully processed.",
     label: "Payment Failed",
   },
   {
-    value: "Dear Applicant, your request has been cancelled because a duplicate police verification application was already submitted and is being processed under a different request ID.",
+    value: "Dear Applicant, your request has been canceled because a duplicate police verification application was already submitted and is being processed under a different request ID.",
     label: "Duplicate Request",
   },
   {
-    value: "Dear Applicant, as per your request, your police verification request has been cancelled. If you wish to re-apply in the future, please submit a new request through our portal.",
+    value: "Dear Applicant, as per your request, your police verification request has been canceled. If you wish to re-apply in the future, please submit a new request through our portal.",
     label: "Client Requested Cancellation",
   },
   {
-    value: "Dear Applicant, your police verification request has been cancelled due to incorrect or invalid details provided in the form. Please submit a new application with correct details.",
+    value: "Dear Applicant, your police verification request has been canceled due to incorrect or invalid details provided in the form. Please submit a new application with correct details.",
     label: "Incorrect/Invalid Information",
   },
   { value: "other", label: "Other (Custom note)" },
@@ -362,7 +362,7 @@ export default function PoliceVerificationTable() {
                 { value: "pending", label: "Pending" },
                 { value: "in_progress", label: "In Progress" },
                 { value: "completed", label: "Completed" },
-                { value: "cancelled", label: "Cancelled" },
+                { value: "cancelled", label: "Canceled" },
               ]}
               placeholder="Filter by status"
               className="w-40 [&_button]:w-full [&_button]:min-w-0"
@@ -454,7 +454,7 @@ export default function PoliceVerificationTable() {
                                 { value: "pending", label: "Pending" },
                                 { value: "in_progress", label: "In Progress" },
                                 { value: "completed", label: "Completed" },
-                                { value: "cancelled", label: "Cancelled" },
+                                { value: "cancelled", label: "Canceled" },
                               ]}
                               className="w-32 [&_button]:h-8 [&_button]:w-full [&_button]:min-w-0 [&_button]:text-xs"
                             />
@@ -905,7 +905,7 @@ export default function PoliceVerificationTable() {
                       { value: "pending", label: "Pending" },
                       { value: "in_progress", label: "In Progress" },
                       { value: "completed", label: "Completed" },
-                      { value: "cancelled", label: "Cancelled" },
+                      { value: "cancelled", label: "Canceled" },
                     ]}
                     className="w-48 [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-white"
                   />

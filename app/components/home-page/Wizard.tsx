@@ -20,7 +20,7 @@ export function Wizard({ state, actions, isLoaded }: WizardProps) {
   const { t } = useLanguage();
 
   if (!isLoaded) {
-    return <div className="p-20 text-center text-slate-400">{t("wizard.loading")}</div>;
+    return <div className="p-20 text-center text-faint">{t("wizard.loading")}</div>;
   }
 
   const currentStage = roadmapData.stages[state.currentStage];
@@ -58,7 +58,7 @@ export function Wizard({ state, actions, isLoaded }: WizardProps) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
         <div className="flex-1">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-sm font-bold text-subtle uppercase tracking-wider">
               {t("wizard.progress.title")}
             </span>
             <span className="text-sm font-bold text-rahvana-primary">
@@ -69,7 +69,7 @@ export function Wizard({ state, actions, isLoaded }: WizardProps) {
               })}
             </span>
           </div>
-          <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div className="h-2 bg-surface-sunken rounded-full overflow-hidden">
             <div
               className="h-full bg-rahvana-primary transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
@@ -84,9 +84,9 @@ export function Wizard({ state, actions, isLoaded }: WizardProps) {
         </button>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-6 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm min-h-[600px] mb-12">
+      <div className="flex flex-col md:flex-row gap-6 bg-surface-raised border border-line rounded-xl overflow-hidden shadow-sm min-h-[600px] mb-12">
         {/* Sidebar */}
-        <aside className="w-full md:w-[320px] bg-slate-50 border-r border-slate-200 p-4 md:p-6 overflow-y-auto max-h-[800px]">
+        <aside className="w-full md:w-[320px] bg-surface border-r border-line p-4 md:p-6 overflow-y-auto max-h-[800px]">
           <ProgressTree
             state={state}
             onSelectStep={(stageIdx, stepIdx) => {
@@ -98,7 +98,7 @@ export function Wizard({ state, actions, isLoaded }: WizardProps) {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 md:p-8 bg-white overflow-y-auto">
+        <main className="flex-1 p-4 md:p-8 bg-surface-raised overflow-y-auto">
           <StepDetail
             step={currentStep}
             stage={currentStage}

@@ -173,7 +173,70 @@ export function NotesTab({
 
 type Filter = { kind: "all" } | { kind: "pinned" } | { kind: "cat"; color: string };
 
-/** Three-pane notes view: filters | list | the selected note. */
+/** Category picker: a compact dropdown that opens upward from the note footer. */
+function CategorySelect({ value, onChange }: { value: string; onChange: (color: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+  const label = noteCategoryLabel(value);
+  return (
+    <div
+      className="nm-cs"
+      ref={ref}
+      onKeyDown={(e) => {
+        // Escape closes the menu, not the whole notes window.
+        if (e.key === "Escape" && open) {
+          e.stopPropagation();
+          setOpen(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        className={`nm-csb${open ? " on" : ""}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Category: ${label}`}
+        style={{ ["--c" as string]: value }}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <i />
+        <span className="cap">Category</span>
+        <b>{label}</b>
+        <Icon n="chev" size={11} />
+      </button>
+      {open && (
+        <ul className="nm-csl" role="listbox" aria-label="Category">
+          {NOTE_CATEGORIES.map((c) => (
+            <li key={c.color} role="option" aria-selected={c.color === value}>
+              <button
+                type="button"
+                style={{ ["--c" as string]: c.color }}
+                onClick={() => {
+                  onChange(c.color);
+                  setOpen(false);
+                }}
+              >
+                <i />
+                {c.label}
+                {c.color === value && <Icon n="check" size={12} />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Three-pane notes view: filters | list | the selected note (or a new one being written). */
 export function NotesModal({
   personal,
   focusId,
@@ -187,11 +250,10 @@ export function NotesModal({
 }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>({ kind: "all" });
-  const [text, setText] = useState("");
-  const [newCat, setNewCat] = useState<string>(NOTE_COLORS[0]);
   const [selId, setSelId] = useState<string | null>(focusId ?? null);
+  // Writing a new note in the main pane. Starts there when there is nothing to read yet.
+  const [composing, setComposing] = useState(!focusId && personal.notes.length === 0);
   const [mounted, setMounted] = useState(false);
-  const newRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -201,9 +263,7 @@ export function NotesModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   useEffect(() => {
-    if (!mounted) return;
-    if (focusId) bodyRef.current?.focus();
-    else newRef.current?.focus();
+    if (mounted && focusId) bodyRef.current?.focus();
   }, [mounted, focusId]);
 
   const all = personal.notes;
@@ -220,15 +280,14 @@ export function NotesModal({
 
   if (!mounted) return null;
 
-  const add = () => {
-    const n = personal.addNote(text, newCat);
-    if (n) {
-      setText("");
-      setQ("");
-      setFilter({ kind: "all" });
-      setSelId(n.id);
-    }
-    newRef.current?.focus();
+  const save = (text: string, color: string) => {
+    const n = personal.addNote(text, color);
+    if (!n) return;
+    setComposing(false);
+    setQ("");
+    // Keep the current category view when the new note belongs to it.
+    if (filter.kind === "pinned" || (filter.kind === "cat" && filter.color !== n.color)) setFilter({ kind: "all" });
+    setSelId(n.id);
   };
   const isFilter = (f: Filter) =>
     f.kind === filter.kind && (f.kind !== "cat" || (filter.kind === "cat" && filter.color === f.color));
@@ -244,54 +303,32 @@ export function NotesModal({
                 {all.length} note{all.length === 1 ? "" : "s"}
               </p>
             </div>
-            <label className="nm-s">
-              <Icon n="search" size={14} />
-              <input value={q} placeholder="Search notes" aria-label="Search notes" onChange={(e) => setQ(e.target.value)} />
-            </label>
+            <span style={{ flex: 1 }} />
             <button type="button" className="nm-x" onClick={onClose} aria-label="Close">
               <Icon n="x" size={13} />
             </button>
           </div>
 
-          <div className="nm-new">
-            <input
-              ref={newRef}
-              value={text}
-              maxLength={NOTE_MAX_LENGTH}
-              placeholder="Take a note"
-              aria-label="Take a note"
-              autoComplete="off"
-              onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  add();
-                }
-              }}
-            />
-            <div className="nm-cats" role="radiogroup" aria-label="Category for the new note">
-              {NOTE_CATEGORIES.map((c) => (
-                <button
-                  key={c.color}
-                  type="button"
-                  role="radio"
-                  aria-checked={newCat === c.color}
-                  className={`ncat${newCat === c.color ? " on" : ""}`}
-                  style={{ ["--c" as string]: c.color }}
-                  onClick={() => setNewCat(c.color)}
-                >
-                  <i />
-                  {c.label}
-                </button>
-              ))}
-            </div>
-            <button type="button" className="nm-add" onClick={add} disabled={!text.trim()}>
-              Add
-            </button>
-          </div>
+          <label className="nm-s">
+            <Icon n="search" size={15} />
+            <input value={q} placeholder="Search notes" aria-label="Search notes" onChange={(e) => setQ(e.target.value)} />
+            {q && (
+              <button type="button" aria-label="Clear search" onClick={() => setQ("")}>
+                <Icon n="x" size={11} />
+              </button>
+            )}
+          </label>
 
           <div className="nm-b">
             <nav className="nm-side" aria-label="Filter notes">
+              <button
+                type="button"
+                className={`nm-newb${composing ? " on" : ""}`}
+                onClick={() => setComposing(true)}
+              >
+                <Icon n="plus" size={14} />
+                New note
+              </button>
               <button type="button" className={isFilter({ kind: "all" }) ? "on" : ""} onClick={() => setFilter({ kind: "all" })}>
                 All notes<em>{all.length}</em>
               </button>
@@ -312,20 +349,23 @@ export function NotesModal({
                   <em>{all.filter((n) => n.color === c.color).length}</em>
                 </button>
               ))}
-              <p className="nm-tip">Colour = category. Choose one when you add a note.</p>
+              <p className="nm-tip">Each color is a category. Pick one at the bottom of a note.</p>
             </nav>
 
             <div className="nm-list">
               {shown.length === 0 ? (
-                <p className="nm-e">{q ? `No notes match "${q}".` : all.length ? "No notes here yet." : "No notes yet. Add your first one above."}</p>
+                <p className="nm-e">{q ? `No notes match "${q}".` : all.length ? "No notes here yet." : "No notes yet. Write your first one on the right."}</p>
               ) : (
                 shown.map((n) => (
                   <button
                     key={n.id}
                     type="button"
-                    className={`nm-li${selected?.id === n.id ? " on" : ""}`}
+                    className={`nm-li${!composing && selected?.id === n.id ? " on" : ""}`}
                     style={{ ["--c" as string]: n.color }}
-                    onClick={() => setSelId(n.id)}
+                    onClick={() => {
+                      setComposing(false);
+                      setSelId(n.id);
+                    }}
                   >
                     <i className="dot" />
                     <span>
@@ -342,7 +382,14 @@ export function NotesModal({
             </div>
 
             <div className="nm-d">
-              {selected ? (
+              {composing ? (
+                <NoteComposer
+                  initialColor={filter.kind === "cat" ? filter.color : NOTE_COLORS[0]}
+                  canCancel={all.length > 0}
+                  onSave={save}
+                  onCancel={() => setComposing(false)}
+                />
+              ) : selected ? (
                 <NoteDetail
                   key={selected.id}
                   note={selected}
@@ -354,7 +401,7 @@ export function NotesModal({
                   }}
                 />
               ) : (
-                <p className="nm-e">Select a note to read or edit it.</p>
+                <p className="nm-e">Select a note to read or edit it, or start a new one.</p>
               )}
             </div>
           </div>
@@ -362,6 +409,62 @@ export function NotesModal({
       </div>
     </div>,
     document.body
+  );
+}
+
+/** The main pane as a blank page for a new note; saved with the button or Ctrl / Cmd + Enter. */
+function NoteComposer({
+  initialColor,
+  canCancel,
+  onSave,
+  onCancel,
+}: {
+  initialColor: string;
+  canCancel: boolean;
+  onSave: (text: string, color: string) => void;
+  onCancel: () => void;
+}) {
+  const [v, setV] = useState("");
+  const [color, setColor] = useState(initialColor);
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+  const save = () => {
+    if (v.trim()) onSave(v, color);
+  };
+  return (
+    <>
+      <span className="nm-dh">New note</span>
+      <textarea
+        ref={ref}
+        className="nm-ta"
+        style={{ ["--c" as string]: color }}
+        value={v}
+        maxLength={NOTE_MAX_LENGTH}
+        aria-label="New note"
+        placeholder="Start writing your note here."
+        onChange={(e) => setV(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            save();
+          }
+        }}
+      />
+      <div className="nm-f">
+        <small className="nm-hint">Ctrl + Enter to save</small>
+        <CategorySelect value={color} onChange={setColor} />
+        {canCancel && (
+          <button type="button" className="nm-tb" onClick={onCancel}>
+            Cancel
+          </button>
+        )}
+        <button type="button" className="nm-tb nm-save" onClick={save} disabled={!v.trim()}>
+          Save note
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -379,25 +482,10 @@ function NoteDetail({
   const [v, setV] = useState(note.text);
   return (
     <>
-      <div className="nm-cats" role="radiogroup" aria-label="Category">
-        {NOTE_CATEGORIES.map((c) => (
-          <button
-            key={c.color}
-            type="button"
-            role="radio"
-            aria-checked={note.color === c.color}
-            className={`ncat${note.color === c.color ? " on" : ""}`}
-            style={{ ["--c" as string]: c.color }}
-            onClick={() => onChange({ color: c.color })}
-          >
-            <i />
-            {c.label}
-          </button>
-        ))}
-      </div>
       <textarea
         ref={bodyRef}
         className="nm-ta"
+        style={{ ["--c" as string]: note.color }}
         value={v}
         maxLength={NOTE_MAX_LENGTH}
         aria-label="Note"
@@ -411,6 +499,7 @@ function NoteDetail({
       />
       <div className="nm-f">
         <time>{formatNoteTime(note.ts)}</time>
+        <CategorySelect value={note.color} onChange={(color) => onChange({ color })} />
         <button type="button" className={note.pinned ? "on" : ""} aria-label={note.pinned ? "Unpin" : "Pin"} title={note.pinned ? "Unpin" : "Pin"} onClick={() => onChange({ pinned: !note.pinned })}>
           <Icon n="pinTack" size={15} />
         </button>

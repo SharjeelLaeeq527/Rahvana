@@ -8,6 +8,7 @@ import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { E, msg } from "@/lib/errors";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
+import { JOURNEY_CARD_PAD, JOURNEY_OVERLAY_PAD } from "@/app/components/journey-engine/viewSpacing";
 
 interface PoliceClearanceToolProps {
   state: any;
@@ -96,7 +97,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
 
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380">
-      <div className="relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl p-8 mb-6 overflow-hidden">
+      <div className={`relative bg-[#0e1e38] rounded-2xl border border-white/5 shadow-2xl ${JOURNEY_CARD_PAD} mb-6 overflow-hidden`}>
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-blue-500 to-transparent opacity-75" />
         <div className="text-[10px] font-black tracking-widest uppercase text-white/30 mb-1">
           {data.decisionModule.eyebrow}
@@ -322,7 +323,7 @@ export const PoliceClearanceTool: React.FC<PoliceClearanceToolProps> = ({
               {pccOverlayStep + 1} / {currentSteps.length}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-12 flex flex-col items-center">
+          <div className={`flex-1 overflow-y-auto ${JOURNEY_OVERLAY_PAD} flex flex-col items-center`}>
             <div className="w-full max-w-lg">
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 {currentSteps[pccOverlayStep].label}

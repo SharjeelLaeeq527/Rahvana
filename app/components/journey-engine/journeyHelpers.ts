@@ -2,6 +2,7 @@ import { RoadmapDataV3, RoadmapStepV3, RoadmapChapterV3 } from "./types";
 import type { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import type { ApplicantRelation, JourneyApplicant } from "@/types/applicant";
 import { calculateUtcAge } from "@/lib/journey/applicantHelpers";
+import { getVisibilityViews } from "@/lib/journey/applicantFacts";
 
 /**
  * Get the display number for a step.
@@ -29,74 +30,16 @@ export function getActiveStepsForStage(
   if (!chapter) return [];
 
   const method = metadata?.filingMethod || filingMethodFallback || "online"; // Default to online if not set
+  // F-4: applicant-scoped values (interview outcome, 221(g) subtype) live per person under
+  // metadata.applicants. A step is visible when the case OR any one person matches.
+  const views = getVisibilityViews(metadata);
   // Filter steps by visibility and branch
   const filtered = chapter.steps.filter((step: RoadmapStepV3) => {
     const stepAny = step as any;
     // Check visible_when conditions (new priority system)
     const visibleWhen = stepAny.visible_when;
     if (visibleWhen && Object.keys(visibleWhen).length > 0) {
-      let isVisible = true;
-      for (const [key, value] of Object.entries(visibleWhen)) {
-        if (key === "filingMethod") {
-          if (value !== method) isVisible = false;
-        } else {
-          let stateValue = metadata?.[key];
-          if (key === "outcome221gSubtype") {
-            if (metadata?.twentyTwoOneGSelections?.admin_processing) {
-              if (stateValue === "docs_requested" || !stateValue) {
-                stateValue = "both";
-              }
-            }
-          }
-          if (key === "childAgeBand" && !stateValue) {
-            // 1. Check nested quest answers
-            stateValue =
-              metadata?.["questAnswers_eligibility-suite"]?.q2?.q2s2 ||
-              metadata?.questAnswers_eligibility_suite?.q2?.q2s2 ||
-              metadata?.questAnswers_eligibilitySuite?.q2?.q2s2;
-
-            // 2. Fallback if child_age_16_or_older is yes
-            if (
-              !stateValue &&
-              (metadata?.child_age_16_or_older === "yes" ||
-                metadata?.child_age_16_or_older === true)
-            ) {
-              stateValue = "16_17";
-            }
-
-            // 3. Fallback from candidate/beneficiary date of birth
-            if (!stateValue) {
-              const dob =
-                metadata?.child_date_of_birth ||
-                metadata?.beneficiary_date_of_birth ||
-                metadata?.dateOfBirth ||
-                metadata?.dob;
-              if (dob && typeof dob === "string") {
-                const birthDate = new Date(dob);
-                if (!isNaN(birthDate.getTime())) {
-                  const now = new Date();
-                  let age = now.getFullYear() - birthDate.getFullYear();
-                  const m = now.getMonth() - birthDate.getMonth();
-                  if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
-                    age--;
-                  }
-                  if (age < 14) stateValue = "under_14";
-                  else if (age < 16) stateValue = "14_15";
-                  else if (age < 18) stateValue = "16_17";
-                  else if (age < 21) stateValue = "18_20";
-                  else stateValue = "21_plus";
-                }
-              }
-            }
-          }
-          if (Array.isArray(value)) {
-            if (!value.includes(stateValue)) isVisible = false;
-          } else {
-            if (stateValue !== value) isVisible = false;
-          }
-        }
-      }
-      return isVisible;
+      return views.some((view) => matchesVisibleWhen(visibleWhen, view, method));
     }
     // Fallback to legacy 'branch' field
     const branch = stepAny.branch;
@@ -111,6 +54,75 @@ export function getActiveStepsForStage(
     return aOrder - bOrder;
   });
   return filtered;
+}
+
+/** Evaluates every condition of one step's visible_when against one metadata view. */
+function matchesVisibleWhen(
+  visibleWhen: Record<string, unknown>,
+  metadata: any,
+  method: string
+): boolean {
+  let isVisible = true;
+  for (const [key, value] of Object.entries(visibleWhen)) {
+    if (key === "filingMethod") {
+      if (value !== method) isVisible = false;
+    } else {
+      let stateValue = metadata?.[key];
+      if (key === "outcome221gSubtype") {
+        if (metadata?.twentyTwoOneGSelections?.admin_processing) {
+          if (stateValue === "docs_requested" || !stateValue) {
+            stateValue = "both";
+          }
+        }
+      }
+      if (key === "childAgeBand" && !stateValue) {
+        // 1. Check nested quest answers
+        stateValue =
+          metadata?.["questAnswers_eligibility-suite"]?.q2?.q2s2 ||
+          metadata?.questAnswers_eligibility_suite?.q2?.q2s2 ||
+          metadata?.questAnswers_eligibilitySuite?.q2?.q2s2;
+
+        // 2. Fallback if child_age_16_or_older is yes
+        if (
+          !stateValue &&
+          (metadata?.child_age_16_or_older === "yes" || metadata?.child_age_16_or_older === true)
+        ) {
+          stateValue = "16_17";
+        }
+
+        // 3. Fallback from candidate/beneficiary date of birth
+        if (!stateValue) {
+          const dob =
+            metadata?.child_date_of_birth ||
+            metadata?.beneficiary_date_of_birth ||
+            metadata?.dateOfBirth ||
+            metadata?.dob;
+          if (dob && typeof dob === "string") {
+            const birthDate = new Date(dob);
+            if (!isNaN(birthDate.getTime())) {
+              const now = new Date();
+              let age = now.getFullYear() - birthDate.getFullYear();
+              const m = now.getMonth() - birthDate.getMonth();
+              if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
+                age--;
+              }
+              if (age < 14) stateValue = "under_14";
+              else if (age < 16) stateValue = "14_15";
+              else if (age < 18) stateValue = "16_17";
+              else if (age < 21) stateValue = "18_20";
+              else stateValue = "21_plus";
+            }
+          }
+        }
+      }
+      if (Array.isArray(value)) {
+        if (!value.includes(stateValue)) isVisible = false;
+      } else {
+        if (stateValue !== value) isVisible = false;
+      }
+    }
+  }
+  return isVisible;
 }
 
 /**
@@ -242,9 +254,7 @@ export function getDocumentReviewProgress(step: any, metadata: any) {
   ).length;
 
   const isComplete =
-    requiredItems.length === 0
-      ? false
-      : requiredReviewedCount >= requiredItems.length;
+    requiredItems.length === 0 ? false : requiredReviewedCount >= requiredItems.length;
 
   return {
     reviewed: reviewedCount,
@@ -392,9 +402,7 @@ export function resolveApplicantsList(
     }
     return [candidateApplicants[0], ...metadata.f4Derivatives];
   }
-  const fallbackDerivatives = Array.isArray(metadata?.f4Derivatives)
-    ? metadata!.f4Derivatives
-    : [];
+  const fallbackDerivatives = Array.isArray(metadata?.f4Derivatives) ? metadata!.f4Derivatives : [];
   return [
     {
       id: "principal",

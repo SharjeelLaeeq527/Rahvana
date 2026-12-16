@@ -27,6 +27,7 @@ import { Planner221gLayout } from "@/app/(tools)/(visa)/221g-action-planner/comp
 // imported here rather than React.lazy — mirroring how the step-based Medical/PCC
 // overlays mount their tools.
 import BookConsultationTool from "@/components/tools/BookConsultationTool";
+import { JOURNEY_CARD_PAD } from "@/app/components/journey-engine/viewSpacing";
 
 // Lazy-load mode-aware tool components
 const SponsorshipCalculatorTool = React.lazy(
@@ -105,7 +106,7 @@ interface EmbeddedToolContainerProps {
 
 function ToolSkeleton() {
   return (
-    <div className="flex w-full animate-pulse flex-col gap-6 p-8">
+    <div className={`flex w-full animate-pulse flex-col gap-6 p-8 ${JOURNEY_CARD_PAD}`}>
       <div className="h-8 w-64 rounded-lg bg-muted" />
       <div className="h-4 w-96 rounded bg-muted/60" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

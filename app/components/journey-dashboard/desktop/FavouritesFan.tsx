@@ -76,12 +76,12 @@ export function FavouritesFan({
   };
 
   return (
-    <div ref={ref} className="fan" role="menu" aria-label="Journey favourites">
+    <div ref={ref} className="fan" role="menu" aria-label="Journey favorites">
       {isPending && list.length === 0 ? (
-        <div className="fan-msg">Loading favourites</div>
+        <div className="fan-msg">Loading favorites</div>
       ) : list.length === 0 ? (
         <div className="fan-msg">
-          <b>No favourites yet</b>
+          <b>No favorites yet</b>
           Tap the heart on any tool, guide or service in the toolbox to pin it here.
         </div>
       ) : (
@@ -114,7 +114,7 @@ export function FavouritesFan({
                   className="fan-i more"
                   style={{ ["--x" as string]: `${x}px`, ["--y" as string]: `${y}px`, animationDelay: `${shown.length * 35}ms` }}
                   onClick={onShowAll}
-                  aria-label={`Show all ${list.length} favourites`}
+                  aria-label={`Show all ${list.length} favorites`}
                 >
                   +{extra}
                   <span className="fan-l">Show all</span>

@@ -221,7 +221,7 @@
       "questions": [
         {
           "key": "us_travel_history",
-          "label": "Has the applicant ever travelled to the United States?",
+          "label": "Has the applicant ever traveled to the United States?",
           "type": "select",
           "required": true,
           "options": [

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { normalizePlanTier, type PlanTier } from "@/lib/entitlements/config";
 import { resolveOwnedJourney } from "@/lib/journey/resolveOwnedJourney";
+import { applyDevTierOverride } from "@/lib/dev/devTierOverride";
 
 /**
  * Where a usage check runs. The client only says WHERE it is; the server decides
@@ -47,7 +48,7 @@ export async function resolveUsageTier(
     return {
       ok: true,
       scope,
-      tier: normalizePlanTier(journey.subscription_tier),
+      tier: await applyDevTierOverride(normalizePlanTier(journey.subscription_tier), journey.journey_type),
       walletPack: false,
     };
   }

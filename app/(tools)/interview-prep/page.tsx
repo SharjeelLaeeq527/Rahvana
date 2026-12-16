@@ -1487,7 +1487,7 @@ export default function InterviewPreparation({
           standaloneToolId={isEmbedded ? undefined : "interview-prep"}
           standaloneGranted={standaloneGranted}
           title="Your Interview Prep Plan Is Ready"
-          description="Upgrade to Basic or above to unlock your personalised interview questions and preparation guide."
+          description="Upgrade to Basic or above to unlock your personalized interview questions and preparation guide."
           minHeight="400px"
         >
           <ResultPage
