@@ -1,0 +1,45 @@
+# Lives in the RAHVANA repo, not the library repo.
+#
+# When someone changes a component, lib/utils.ts or globals.css on Rahvana's main branch,
+# this tells the UI library repo to rebuild right away (workflow 1 there does the rebuild).
+#
+# Secret this needs, added to the RAHVANA repo
+# (Settings → Secrets and variables → Actions → New repository secret):
+#   UI_LIBRARY_TOKEN   fine-grained token with Contents: read and write on the library repo only
+
+name: Notify UI library
+
+on:
+  push:
+    branches: [main] # TODO: same branch as RAHVANA_BRANCH in the library's workflow
+    # Only runs when one of these changes. Keep it in step with the sparse-checkout list in the
+    # library's sync-and-deploy.yml. app/translations/ is left out on purpose: text changes are
+    # frequent and only affect LanguageToggle's preview, so the library's daily refresh picks them up.
+    paths:
+      - "components/ui/**"
+      - "lib/utils.ts"
+      - "app/globals.css"
+      - "app/context/LanguageContext.tsx"
+  workflow_dispatch: # lets you test it from the Actions tab
+
+# This workflow doesn't need any access to the Rahvana repo itself.
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell the library repo to rebuild
+        env:
+          GH_TOKEN: ${{ secrets.UI_LIBRARY_TOKEN }}
+          LIBRARY_REPO: HooriaLaeeq/rahvana-ui-library # the UI library repo. Change to the new owner after the transfer.
+          AFTER: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+        # Sends the "rahvana-components-changed" signal that workflow 1 listens for.
+        # The two commit IDs aren't needed yet; workflow 3 will use them to see which files changed.
+        run: |
+          gh api "repos/$LIBRARY_REPO/dispatches" \
+            -f event_type=rahvana-components-changed \
+            -f "client_payload[after]=$AFTER" \
+            -f "client_payload[before]=$BEFORE"
+          echo "Sent rebuild signal to $LIBRARY_REPO"
