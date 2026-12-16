@@ -1505,6 +1505,124 @@ const scenesChildCitizenship: Scene[] = [
   },
 ];
 
+const scenesF4Sibling: Scene[] = [
+  {
+    id: "welcome",
+    title: "Welcome to F-4 Sibling Guide",
+    description:
+      "USCIS requires evidence that the petitioner and beneficiary share a qualifying sibling relationship under U.S. immigration law.",
+    illustration: "welcome",
+  },
+  {
+    id: "what-is",
+    title: "Understand Your Relationship",
+    titleLines: ["Understand", "Your Relationship"],
+    description:
+      "Full siblings, half-siblings, step-siblings, and certain adopted siblings may qualify. Each relationship has different legal requirements and evidence.",
+    illustration: "document",
+  },
+  {
+    id: "pitfalls",
+    title: "Avoid Evidence Gaps",
+    titleLines: ["Avoid", "Evidence Gaps"],
+    description:
+      "Missing parent records, inconsistent names, overlapping marriages, or insufficient father-child evidence can make it harder to establish the relationship.",
+    illustration: "warning",
+  },
+  {
+    id: "workflow",
+    title: "Guided Relationship Workflow",
+    titleLines: ["Guided", "Relationship", "Workflow"],
+    description:
+      "Identify your sibling relationship, review the applicable legal requirements, collect supporting civil records, and check translations.",
+    illustration: "checklist",
+  },
+  {
+    id: "output",
+    title: "Your Document Checklist",
+    titleLines: ["Your Document", "Checklist"],
+    description:
+      "Get a practical, relationship-specific checklist of the records and supporting evidence relevant to your F-4 sibling petition.",
+    illustration: "output",
+  },
+  {
+    id: "wizard",
+    title: "How This Works",
+    extraContent: (
+      <div className="mt-6 mx-auto flex max-w-lg flex-col gap-4 text-left">
+        {[
+          "Identify whether you are full, half, step, or adopted siblings.",
+          "Check the legal requirements for your specific relationship.",
+          "Collect relevant birth, marriage, adoption, or supporting records.",
+          "Review name consistency, document availability, and translations.",
+        ].map((text, i) => (
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+            key={i}
+            className="flex items-start gap-4 rounded-2xl border border-primary/20 bg-surface-raised p-4 shadow-[0_10px_30px_-10px_rgba(13,115,119,0.08)]"
+          >
+            <div
+              className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md"
+              style={{
+                background: `linear-gradient(135deg, ${colors.deepTeal}, ${colors.softAqua})`,
+              }}
+            >
+              {i + 1}
+            </div>
+            <p
+              className="text-base font-semibold leading-snug md:text-[17px]"
+              style={{ color: colors.tealText }}
+            >
+              {text}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+    ),
+    illustration: "wizard",
+  },
+  {
+    id: "needs",
+    title: "What You'll Need",
+    extraContent: (
+      <div className="mx-auto mt-6 max-w-lg space-y-6 text-left">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[
+            "Both siblings' birth or civil records",
+            "Parents' marriage records, if applicable",
+            "Prior marriage termination records, if applicable",
+            "NADRA FRC or other supporting family records",
+            "Adoption or legitimation records, if applicable",
+            "Certified English translations of foreign-language documents",
+          ].map((item, i) => (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              key={i}
+              className="flex items-center gap-3 rounded-xl border border-[var(--rv-purple)]/25 bg-surface-raised p-4 shadow-sm"
+            >
+              <div
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: colors.dustyRose }}
+              />
+              <span
+                className="text-[15px] font-semibold leading-snug"
+                style={{ color: colors.tealText }}
+              >
+                {item}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    ),
+    illustration: "preparation",
+  },
+];
+
 interface NarrativeModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -1523,7 +1641,8 @@ interface NarrativeModalProps {
     | "interview-prep"
     | "step-parent"
     | "adoption"
-    | "child-citizenship";
+    | "child-citizenship"
+    | "f4-sibling";
 }
 
 const SCENE_DURATION = 9000;
@@ -1549,6 +1668,7 @@ export function NarrativeModal({
     "step-parent": scenesStepParent,
     adoption: scenesAdoption,
     "child-citizenship": scenesChildCitizenship,
+    "f4-sibling": scenesF4Sibling,
   } as const;
 
   const scenes = scenesByVariant[variant];
@@ -1584,6 +1704,7 @@ export function NarrativeModal({
     "step-parent": "Step-Parent",
     adoption: "Adoption",
     "child-citizenship": "Child Citizenship",
+    "f4-sibling": "F4 Sibling",
   };
   const docBadgeText = docBadgeTextByVariant[variant];
   const isGuideVariant = variant !== "221g";
