@@ -32,7 +32,7 @@ jobs:
       - name: Tell the library repo to rebuild
         env:
           GH_TOKEN: ${{ secrets.UI_LIBRARY_TOKEN }}
-          LIBRARY_REPO: HooriaLaeeq/rahvana-ui-library # the UI library repo. Change to the new owner after the transfer.
+          LIBRARY_REPO: HooriaLaeeq/rahvana-ui-library # the UI library repo.
           AFTER: ${{ github.sha }}
           BEFORE: ${{ github.event.before }}
         # Sends the "rahvana-components-changed" signal that workflow 1 listens for.
@@ -42,4 +42,4 @@ jobs:
             -f event_type=rahvana-components-changed \
             -f "client_payload[after]=$AFTER" \
             -f "client_payload[before]=$BEFORE"
-          echo "Sent rebuild signal to $LIBRARY_REPO"
+          echo "Sent rebuild signal to $LIBRARY_REPO" 
