@@ -524,21 +524,29 @@ const step_2_f4_wait_docs: StepChecker = ({ state }) => {
         >)
       : {};
 
+  const applicantsById = new Map(
+    resolveApplicantsList(undefined, md).map((a) => [a.id, a])
+  );
+
   let anyRecorded = false;
   for (const [appId, entry] of Object.entries(applicantsMeta)) {
     const wd = entry?.waitDocsStatus || entry?.waitDocs;
     if (!wd) continue;
     anyRecorded = true;
+    const person = applicantsById.get(appId);
+    const applicantLabel =
+      person?.fullName?.trim() ||
+      (appId === "principal" ? "Principal" : person?.relation || "Derivative");
     if (wd.passportStatus === "expired") {
       checks.push({
         level: "critical",
-        title: `Expired passport recorded (${appId === "principal" ? "Principal" : "Derivative"})`,
+        title: `Expired passport recorded (${applicantLabel})`,
         hint: "Renew this applicant's passport before NVC opens the case; an unexpired passport is required for DS-260 and visa issuance.",
       });
     } else if (wd.passportStatus === "expiring_soon") {
       checks.push({
         level: "warning",
-        title: `Passport expiring soon (${appId === "principal" ? "Principal" : "Derivative"})`,
+        title: `Passport expiring soon (${applicantLabel})`,
         hint: "Plan passport renewal early so at least 6 months of validity remains when NVC schedules your interview.",
       });
     } else if (wd.passportExpiryDate && /^\d{4}-\d{2}-\d{2}$/.test(wd.passportExpiryDate)) {
@@ -547,13 +555,13 @@ const step_2_f4_wait_docs: StepChecker = ({ state }) => {
       if (!Number.isNaN(expiryMs) && expiryMs < Date.now()) {
         checks.push({
           level: "critical",
-          title: `Passport expired (${wd.passportExpiryDate})`,
+          title: `Passport expired (${applicantLabel}, ${wd.passportExpiryDate})`,
           hint: "Renew this passport so your NVC and interview records are not delayed.",
         });
       } else if (!Number.isNaN(expiryMs) && expiryMs < sixMonthsMs) {
         checks.push({
           level: "warning",
-          title: `Passport expires within 6 months (${wd.passportExpiryDate})`,
+          title: `Passport expires within 6 months (${applicantLabel}, ${wd.passportExpiryDate})`,
           hint: "Renew this passport soon to satisfy the 6-month travel validity requirement.",
         });
       }
