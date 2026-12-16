@@ -146,10 +146,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
     <div className="min-h-screen w-full">
       {/* CHANGE 1: px-4 py-8 on mobile, md:px-6 md:py-12 on desktop */}
       <div className={`step mx-auto ${JOURNEY_STEP_SHELL} ${JOURNEY_VIEW_TOP}`}>
-        <h1 className="page-title mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight text-[#0c1b33]">
+        <h1 className="page-title text-foreground mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight">
           Monitor USCIS Case Status
         </h1>
-        <p className="page-desc mb-2.5 max-w-[620px] text-[15px] leading-[1.72] text-[#3a4f63] sm:mb-4">
+        <p className="page-desc text-muted-foreground mb-2.5 max-w-[620px] text-[15px] leading-[1.72] sm:mb-4">
           Stay prepared while USCIS reviews your case. Rahvana keeps the tracking context in one
           place, explains what the current status means, and gives you useful next-step prep so the
           waiting period does not become dead time.
@@ -226,7 +226,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
               {tool.future_timeline && (
                 <div className="mb-6">
                   <div className="mb-5">
-                    <div className="text-[16px] font-semibold leading-tight text-white">
+                    <div className="text-[16px] leading-tight font-semibold text-white">
                       What's Coming Next
                     </div>
                     <div
@@ -297,7 +297,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                                 boxShadow: isActive ? "0 8px 24px rgba(0,0,0,0.2)" : "none",
                               }}
                             >
-                              <span className="text-[13px] font-semibold leading-snug text-white">
+                              <span className="text-[13px] leading-snug font-semibold text-white">
                                 {item.title}
                               </span>
                               <span className="mt-auto flex flex-col items-center gap-2 pt-3">
@@ -391,7 +391,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     }
                   }}
                   onClick={() => { */}
-                  {/* }}
+                {/* }}
                 >
                   <svg
                     className="h-4 w-4"
@@ -443,7 +443,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         {/* Useful Right Now Panel */}
         {tool.useful_now && (
           <div
-            className="mb-8 rounded-[22px] bg-card/85 p-4 shadow-[0_8px_24px_rgba(12,27,51,0.07)] md:mb-6 md:p-8"
+            className="bg-card/85 mb-8 rounded-[22px] p-4 shadow-[0_8px_24px_rgba(12,27,51,0.07)] md:mb-6 md:p-8"
             style={{
               borderWidth: "1px",
               borderColor: launchAccentColor,
@@ -451,10 +451,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
           >
             <div className="mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="mb-1 text-[28px] leading-tight text-foreground md:text-[32px]">
+                <h2 className="text-foreground mb-1 text-[28px] leading-tight md:text-[32px]">
                   Useful Right Now
                 </h2>
-                <div className="max-w-[560px] text-[15px] leading-[1.7] text-muted-foreground">
+                <div className="text-muted-foreground max-w-[560px] text-[15px] leading-[1.7]">
                   These are focused, case-relevant resources you can use while USCIS is still
                   processing your petition.
                 </div>
@@ -481,7 +481,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                 return (
                   <div
                     key={i}
-                    className="flex h-full flex-col rounded-2xl bg-card p-3.5 shadow-[0_8px_24px_rgba(12,27,51,0.07)] transition hover:shadow-md sm:p-4"
+                    className="bg-card flex h-full flex-col rounded-2xl p-3.5 shadow-[0_8px_24px_rgba(12,27,51,0.07)] transition hover:shadow-md sm:p-4"
                     style={{
                       borderWidth: "1px",
                       borderColor: launchAccentColor,
@@ -492,10 +492,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </div>
-                    <div className="mb-1 text-[15px] leading-tight font-semibold text-foreground">
+                    <div className="text-foreground mb-1 text-[15px] leading-tight font-semibold">
                       {u.title}
                     </div>
-                    <div className="mb-4 flex-1 text-[13px] leading-[1.55] text-muted-foreground">
+                    <div className="text-muted-foreground mb-4 flex-1 text-[13px] leading-[1.55]">
                       {u.copy}
                     </div>
                     <Button
@@ -557,16 +557,18 @@ const TrackCaseStatusStep: React.FC<any> = ({
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                     alreadyReported
-                      ? "bg-[#d1f5e2] border-[#a8d9be] text-[#15744f] dark:bg-emerald-900/40 dark:border-emerald-700/50 dark:text-emerald-300"
-                      : "bg-[#fde8d4] border-[#e8a87c] text-[#b85c00] dark:bg-orange-900/40 dark:border-orange-700/50 dark:text-orange-300"
+                      ? "border-[#a8d9be] bg-[#d1f5e2] text-[#15744f] dark:border-emerald-700/50 dark:bg-emerald-900/40 dark:text-emerald-300"
+                      : "border-[#e8a87c] bg-[#fde8d4] text-[#b85c00] dark:border-orange-700/50 dark:bg-orange-900/40 dark:text-orange-300"
                   }`}
                 >
                   <Bell className="h-5 w-5" />
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                   <div
                     className={`mb-0.5 text-[15px] font-semibold ${
-                      alreadyReported ? "text-[#15744f] dark:text-emerald-300" : "text-[#7a3c00] dark:text-orange-200"
+                      alreadyReported
+                        ? "text-[#15744f] dark:text-emerald-300"
+                        : "text-[#7a3c00] dark:text-orange-200"
                     }`}
                   >
                     {alreadyReported
@@ -575,7 +577,9 @@ const TrackCaseStatusStep: React.FC<any> = ({
                   </div>
                   <div
                     className={`text-[13px] leading-[1.65] ${
-                      alreadyReported ? "text-[#2a6644] dark:text-emerald-200" : "text-[#8a4a00] dark:text-orange-300"
+                      alreadyReported
+                        ? "text-[#2a6644] dark:text-emerald-200"
+                        : "text-[#8a4a00] dark:text-orange-300"
                     }`}
                   >
                     {alreadyReported
@@ -593,12 +597,8 @@ const TrackCaseStatusStep: React.FC<any> = ({
                         border: "none",
                         cursor: "pointer",
                       }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.background = "#8a4400")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.background = "#b85c00")
-                      }
+                      onMouseEnter={(e) => (e.currentTarget.style.background = "#8a4400")}
+                      onMouseLeave={(e) => (e.currentTarget.style.background = "#b85c00")}
                       onClick={async () => {
                         if (actions?.updateMetadata) {
                           await actions.updateMetadata({
@@ -619,7 +619,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         })()}
         {/* Footer Note */}
         {tool.footer_note && (
-          <p className="footer-note pt-4 text-center text-[11.5px] text-muted-foreground">
+          <p className="footer-note text-muted-foreground pt-4 text-center text-[11.5px]">
             {tool.footer_note}
           </p>
         )}
