@@ -205,9 +205,9 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
       </div>
 
       {/* Warning: Do NOT get PCC or Medical early */}
-      <div className="flex items-start gap-3 rounded-[14px] border border-[#f0d98a] bg-[#fef8e8] p-4">
-        <ShieldAlert size={18} className="mt-0.5 shrink-0 text-[#b45309]" />
-        <div className="text-[13px] leading-[1.5] text-[#8a6200]">
+      <div className="flex items-start gap-3 rounded-[14px] border border-[#f0d98a] dark:border-amber-800/50 bg-[#fef8e8] dark:bg-amber-950/35 p-4">
+        <ShieldAlert size={18} className="mt-0.5 shrink-0 text-[#b45309] dark:text-amber-400" />
+        <div className="text-[13px] leading-[1.5] text-[#8a6200] dark:text-amber-200">
           <strong>Do not obtain Police Certificates or a Medical Exam yet.</strong> Pakistan Police
           Character Certificates and Panel Physician medical exams expire quickly. Wait until NVC
           opens your case (for PCC) and until your interview letter arrives (for medical).
@@ -215,12 +215,12 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
       </div>
 
       {/* Per-Applicant Form */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
+      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-card p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)] dark:shadow-none">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="f4-wait-passport-status"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase"
             >
               Passport Status
             </label>
@@ -235,12 +235,12 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
               }}
               options={PASSPORT_STATUS_OPTIONS}
               maxLabelWidth="max-w-full"
-              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] dark:text-foreground shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
             />
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase">
               Passport Expiry Date
             </span>
             <input
@@ -250,13 +250,13 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
                 isDirtyRef.current = true;
                 setPassportExpiryDate(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] dark:text-foreground outline-none focus:border-[#3b7dd8] dark:focus:border-blue-500"
             />
           </label>
         </div>
 
         {monthsLeft !== null && monthsLeft < 6 && (
-          <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3 text-[12.5px] text-red-700">
+          <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-red-200 dark:border-rose-800/50 bg-red-50 dark:bg-rose-950/35 p-3 text-[12.5px] text-red-700 dark:text-rose-200">
             <AlertTriangle size={15} className="mt-0.5 shrink-0" />
             <span>
               {monthsLeft < 0
@@ -270,7 +270,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="f4-wait-cnic-status"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase"
             >
               NADRA CNIC / CRC (B-Form)
             </label>
@@ -285,11 +285,11 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
               }}
               options={CNIC_BFORM_OPTIONS}
               maxLabelWidth="max-w-full"
-              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] dark:text-foreground shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
             />
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 self-end rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] px-3.5 py-2.5">
+          <label className="flex cursor-pointer items-center gap-2.5 self-end rounded-[10px] border border-[#d0e4f7] dark:border-border bg-[#f8fbff] dark:bg-muted/50 px-3.5 py-2.5">
             <input
               type="checkbox"
               checked={birthCertVerified}
@@ -299,7 +299,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
               }}
               className="h-4 w-4 accent-[#520a50]"
             />
-            <span className="text-[13px] font-medium text-[#1c2b3a]">
+            <span className="text-[13px] font-medium text-[#1c2b3a] dark:text-foreground">
               Official birth certificate &amp; FRC match passport spelling
             </span>
           </label>
@@ -310,7 +310,7 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
             type="button"
             onClick={() => persistWaitDocs(false)}
             disabled={pendingAction !== null}
-            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
+            className="rounded-[10px] border border-[#d0e4f7] dark:border-border bg-white dark:bg-muted px-4 py-2 text-[13px] font-semibold text-[#0c1b33] dark:text-foreground hover:bg-[#f4f7fb] dark:hover:bg-muted/80 disabled:opacity-50"
           >
             {pendingAction === "save" ? "Saving..." : "Save status"}
           </button>
@@ -330,14 +330,14 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
         />
 
         {errorMsg && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 dark:border-rose-800/50 bg-red-50 dark:bg-rose-950/35 px-3.5 py-2.5 text-[13px] font-medium text-red-700 dark:text-rose-200">
             <AlertTriangle size={16} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {savedMsg && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] dark:border-emerald-800/50 bg-[#e8f5ef] dark:bg-emerald-950/35 px-3.5 py-2.5 text-[13px] font-medium text-[#15744f] dark:text-emerald-300">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>{savedMsg}</span>
           </div>
@@ -345,14 +345,14 @@ export const WaitDocsValidityTool: React.FC<WaitDocsValidityToolProps> = ({
       </div>
 
       {tool?.guidelines && tool.guidelines.length > 0 && (
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-5">
-          <div className="mb-2 text-[12px] font-bold tracking-wider text-[#6b8097] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-[#fafcff] dark:bg-card p-5">
+          <div className="mb-2 text-[12px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase">
             Wait-Period Document Checklist Tips
           </div>
           <ul className="flex flex-col gap-1.5">
             {tool.guidelines.map((tip, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-[13px] text-[#3a4f63]">
-                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b8d4f0]" />
+              <li key={idx} className="flex items-start gap-2 text-[13px] text-[#3a4f63] dark:text-muted-foreground">
+                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b8d4f0] dark:bg-slate-600" />
                 <span>{tip}</span>
               </li>
             ))}

@@ -32,13 +32,13 @@ const LazyStepView = React.lazy(() =>
 function StepSkeleton() {
   return (
     <div className="flex-1 animate-pulse overflow-hidden p-4 sm:p-6 md:p-10">
-      <div className="mb-4 h-5 w-48 max-w-full rounded bg-slate-200" />
-      <div className="mb-3 h-8 w-full max-w-xs rounded bg-slate-200" />
-      <div className="mb-2 h-4 w-full max-w-lg rounded bg-slate-100" />
-      <div className="mb-8 h-4 w-full max-w-md rounded bg-slate-100" />
+      <div className="mb-4 h-5 w-48 max-w-full rounded bg-muted" />
+      <div className="mb-3 h-8 w-full max-w-xs rounded bg-muted" />
+      <div className="mb-2 h-4 w-full max-w-lg rounded bg-muted/60" />
+      <div className="mb-8 h-4 w-full max-w-md rounded bg-muted/60" />
       <div className="space-y-4">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-20 w-full rounded-xl bg-slate-100" />
+          <div key={i} className="h-20 w-full rounded-xl bg-muted/60" />
         ))}
       </div>
     </div>
@@ -270,11 +270,11 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
   })();
 
   return (
-    <div className="animate-in fade-in flex min-h-screen w-full flex-col bg-[#f4f7fb] pt-16 font-sans text-[#1c2b3a] duration-500">
+    <div className="animate-in fade-in flex min-h-screen w-full flex-col bg-background pt-16 font-sans text-foreground duration-500">
       {/* Top Navigation */}
       <nav
         data-journey-header
-        className="sticky top-16 z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-white px-5"
+        className="sticky top-16 z-40 flex h-[52px] shrink-0 items-center gap-3 border-b border-border bg-card px-5"
       >
         {/* Dynamic Back / Logo */}
         <div className="flex items-center gap-3">
@@ -287,7 +287,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
                     ? () => setActiveToolKey(null)
                     : handleBack
               }
-              className="hover:text-primary flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#d0e4f7] text-[#6b8097] transition-all hover:bg-[#f4f7fb] active:scale-95"
+              className="hover:text-primary flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border text-muted-foreground transition-all hover:bg-muted active:scale-95"
               title="Back"
             >
               <ArrowLeft size={14} strokeWidth={2.5} />
@@ -556,9 +556,9 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           min-height: 100dvh;
           width: 100%;
           max-width: 100%;
-          background: #f4f7fb;
+          background: var(--background);
           font-family: sans-serif;
-          color: #1c2b3a;
+          color: var(--foreground);
           animation: fadeIn 0.4s ease both;
         }
 
@@ -580,7 +580,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           width: 100%;
           overflow-x: hidden;
           overflow-y: visible;
-          background: #fff;
+          background: var(--card);
           box-shadow:
             0 2px 16px 0 rgba(16, 30, 54, 0.08),
             0 1.5px 4px 0 rgba(16, 30, 54, 0.04);
@@ -604,12 +604,12 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           width: 26px;
           height: 26px;
           border-radius: 50%;
-          border: 1px solid #d0e4f7;
+          border: 1px solid var(--border);
           background: transparent;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #6b8097;
+          color: var(--muted-foreground);
           cursor: pointer;
           transition:
             background 0.15s,
@@ -620,8 +620,8 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           line-height: 1;
         }
         .back-btn:hover {
-          background: #f4f7fb;
-          color: var(--primary, #2563eb);
+          background: var(--muted);
+          color: var(--primary);
         }
         .back-btn:active {
           transform: scale(0.93);
@@ -659,7 +659,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.05em;
-          color: #6b8097;
+          color: var(--muted-foreground);
           background: transparent;
           border: none;
           padding: 3px 5px;
@@ -678,11 +678,11 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           transition: color 0.15s;
         }
         .breadcrumb-link:hover {
-          color: var(--primary, #2563eb);
+          color: var(--primary);
         }
 
         .breadcrumb-current {
-          color: #3a4f63;
+          color: var(--foreground);
         }
 
         .bc-text {
@@ -729,20 +729,20 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           cursor: default;
         }
         .complete-btn--idle {
-          background: #fff;
-          border-color: #d0e4f7;
-          color: #3a4f63;
+          background: var(--card);
+          border-color: var(--border);
+          color: var(--foreground);
           box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
         .complete-btn--idle:hover {
-          border-color: var(--primary, #2563eb);
-          color: var(--primary, #2563eb);
+          border-color: var(--primary);
+          color: var(--primary);
         }
 
         .complete-btn--done {
-          background: #eaf7f2;
-          border-color: #b5e0d0;
-          color: #1a7a5e;
+          background: var(--success-soft);
+          border-color: var(--success);
+          color: var(--success);
           cursor: default;
         }
 
@@ -783,7 +783,7 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           border: none;
           background: transparent;
           border-radius: 50%;
-          color: #cbd5e1;
+          color: var(--muted-foreground);
           cursor: pointer;
           transition:
             background 0.15s,
@@ -792,8 +792,8 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           line-height: 1;
         }
         .reset-btn:hover {
-          background: #fef2f2;
-          color: #ef4444;
+          background: var(--danger-soft);
+          color: var(--danger);
         }
 
         .roadmap-main {
