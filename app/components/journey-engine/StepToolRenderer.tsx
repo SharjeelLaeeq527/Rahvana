@@ -75,11 +75,11 @@ export const AwaitingReviewStep: React.FC<{
 
       {/* Page Shell */}
       <div className={`mx-auto ${JOURNEY_STEP_SHELL}`}>
-        <h1 className="text-[clamp(28px,4vw,36px)] font-bold text-[#0c1b33] leading-[1.15] tracking-tight mb-[10px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[40ms]">
+        <h1 className="text-[clamp(28px,4vw,36px)] font-bold text-[#0c1b33] dark:text-foreground leading-[1.15] tracking-tight mb-[10px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[40ms]">
           {data.title}
         </h1>
 
-        <p className="text-[#3a4f63] text-[15px] leading-[1.7] mb-3.5 sm:mb-[22px] max-w-[500px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[80ms]">
+        <p className="text-[#3a4f63] dark:text-muted-foreground text-[15px] leading-[1.7] mb-3.5 sm:mb-[22px] max-w-[500px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[80ms]">
           {data.description}
         </p>
 
@@ -89,10 +89,10 @@ export const AwaitingReviewStep: React.FC<{
               key={i}
               className={`text-[11px] font-semibold upper tracking-[0.06em] px-[12px] py-[5px] rounded-full border whitespace-nowrap ${
                 chip.type === "nvc"
-                  ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]"
+                  ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-700/50"
                   : chip.type === "status"
-                    ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]"
-                    : "bg-[#e8f6f6] text-[#0d6b6b] border-[#9fd6d6]"
+                    ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-700/50"
+                    : "bg-[#e8f6f6] text-[#0d6b6b] border-[#9fd6d6] dark:bg-teal-950/40 dark:text-teal-200 dark:border-teal-700/50"
               }`}
             >
               {chip.label}
@@ -130,20 +130,20 @@ export const AwaitingReviewStep: React.FC<{
 
         {/* Info Card: What NVC is reviewing */}
         {data.reviewItems && (
-          <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px_22px] mb-[14px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] animate-in fade-in slide-in-from-top-2 duration-300 delay-[200ms]">
+          <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px_22px] mb-[14px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] animate-in fade-in slide-in-from-top-2 duration-300 delay-[200ms]">
             <div className="flex items-center gap-[10px] mb-[14px]">
-              <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] flex items-center justify-center shrink-0">
-                <Search size={17} className="text-[#2f6fd4]" strokeWidth={1.7} />
+              <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] dark:bg-blue-950/40 dark:border-blue-800/50 flex items-center justify-center shrink-0">
+                <Search size={17} className="text-[#2f6fd4] dark:text-blue-400" strokeWidth={1.7} />
               </div>
-              <h3 className="text-[14px] font-semibold text-[#0c1b33]">{data.reviewItems.title}</h3>
+              <h3 className="text-[14px] font-semibold text-foreground">{data.reviewItems.title}</h3>
             </div>
             <div className="flex flex-col gap-[7px]">
               {data.reviewItems.items?.map((item: any, i: number) => (
                 <div
                   key={i}
-                  className="flex items-start gap-[9px] text-[13px] text-[#3a4f63] leading-[1.5]"
+                  className="flex items-start gap-[9px] text-[13px] text-muted-foreground leading-[1.5]"
                 >
-                  <div className="w-[4px] h-[4px] rounded-full bg-[#b8d4f0] mt-[5px] shrink-0" />
+                  <div className="w-[4px] h-[4px] rounded-full bg-[#b8d4f0] dark:bg-blue-400/50 mt-[5px] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -155,12 +155,12 @@ export const AwaitingReviewStep: React.FC<{
         <div className="grid grid-cols-1 min-[520px]:grid-cols-2 gap-[14px] mb-[14px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[240ms]">
           {/* While You Wait */}
           {data.whileYouWait && (
-            <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px_22px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+            <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px_22px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
               <div className="flex items-center gap-[10px] mb-[14px]">
-                <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f5ef] border border-[#a8d9be] flex items-center justify-center shrink-0">
-                  <Clock size={17} className="text-[#15744f]" strokeWidth={1.7} />
+                <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f5ef] border border-[#a8d9be] dark:bg-emerald-950/40 dark:border-emerald-800/50 flex items-center justify-center shrink-0">
+                  <Clock size={17} className="text-[#15744f] dark:text-emerald-400" strokeWidth={1.7} />
                 </div>
-                <h3 className="text-[14px] font-semibold text-[#0c1b33]">
+                <h3 className="text-[14px] font-semibold text-foreground">
                   {data.whileYouWait.title}
                 </h3>
               </div>
@@ -168,9 +168,9 @@ export const AwaitingReviewStep: React.FC<{
                 {data.whileYouWait.items?.map((item: any, i: number) => (
                   <div
                     key={i}
-                    className="flex items-start gap-[9px] text-[13px] text-[#3a4f63] leading-[1.5]"
+                    className="flex items-start gap-[9px] text-[13px] text-muted-foreground leading-[1.5]"
                   >
-                    <div className="w-[4px] h-[4px] rounded-full bg-[#b8d4f0] mt-[5px] shrink-0" />
+                    <div className="w-[4px] h-[4px] rounded-full bg-[#b8d4f0] dark:bg-blue-400/50 mt-[5px] shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -180,16 +180,16 @@ export const AwaitingReviewStep: React.FC<{
 
           {/* Timeline */}
           {data.timeline && (
-            <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px_22px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
+            <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px_22px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]">
               <div className="flex items-center gap-[10px] mb-[14px]">
-                <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] flex items-center justify-center shrink-0">
-                  <Scale size={17} className="text-[#2f6fd4]" strokeWidth={1.7} />
+                <div className="w-[36px] h-[36px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] dark:bg-blue-950/40 dark:border-blue-800/50 flex items-center justify-center shrink-0">
+                  <Scale size={17} className="text-[#2f6fd4] dark:text-blue-400" strokeWidth={1.7} />
                 </div>
-                <h3 className="text-[14px] font-semibold text-[#0c1b33]">{data.timeline.title}</h3>
+                <h3 className="text-[14px] font-semibold text-foreground">{data.timeline.title}</h3>
               </div>
               <div className="flex flex-col gap-0 relative pl-[18px]">
                 {/* Vertical Line */}
-                <div className="absolute left-[6px] top-[10px] bottom-[10px] w-[2px] bg-[#d0e4f7] rounded-[2px]" />
+                <div className="absolute left-[6px] top-[10px] bottom-[10px] w-[2px] bg-border rounded-[2px]" />
 
                 <div className="flex flex-col gap-[10px]">
                   {data.timeline.steps?.map((step: any, i: number) => (
@@ -197,17 +197,17 @@ export const AwaitingReviewStep: React.FC<{
                       {step.status === "completed" ? (
                         <div className="w-[12px] h-[12px] rounded-full bg-[#15744f] shrink-0 z-10 ml-[-6px]" />
                       ) : step.status === "current" ? (
-                        <div className="w-[12px] h-[12px] rounded-full border-2 border-[#2f6fd4] bg-white shrink-0 z-10 ml-[-6px] animate-pulse-custom" />
+                        <div className="w-[12px] h-[12px] rounded-full border-2 border-[#2f6fd4] bg-card shrink-0 z-10 ml-[-6px] animate-pulse-custom" />
                       ) : (
-                        <div className="w-[12px] h-[12px] rounded-full bg-[#d0e4f7] shrink-0 z-10 ml-[-6px]" />
+                        <div className="w-[12px] h-[12px] rounded-full bg-border shrink-0 z-10 ml-[-6px]" />
                       )}
                       <span
                         className={`text-[12px] ${
                           step.status === "completed"
-                            ? "text-[#0e5c3c] font-semibold"
+                            ? "text-[#0e5c3c] dark:text-emerald-400 font-semibold"
                             : step.status === "current"
-                              ? "text-[#2f6fd4] font-semibold"
-                              : "text-[#6b8097]"
+                              ? "text-[#2f6fd4] dark:text-blue-400 font-semibold"
+                              : "text-muted-foreground"
                         }`}
                       >
                         {step.label}
@@ -223,10 +223,10 @@ export const AwaitingReviewStep: React.FC<{
 
         {/* Alert Card: Corrections */}
         {data.correctionsAlert && (
-          <div className="bg-[#fef8e8] border-[1.5px] border-[#f0d98a] rounded-[16px] p-[18px_20px] mb-[16px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[280ms]">
+          <div className="bg-[#fef8e8] border-[1.5px] border-[#f0d98a] dark:bg-amber-950/35 dark:border-amber-700/50 rounded-[16px] p-[18px_20px] mb-[16px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[280ms]">
             <div className="flex items-center gap-[9px] mb-[10px]">
               <span className="text-[18px]">📋</span>
-              <h3 className="text-[14px] font-semibold text-[#8a6200]">
+              <h3 className="text-[14px] font-semibold text-[#8a6200] dark:text-amber-300">
                 {data.correctionsAlert.title}
               </h3>
             </div>
@@ -234,9 +234,9 @@ export const AwaitingReviewStep: React.FC<{
               {data.correctionsAlert.items?.map((item: any, i: number) => (
                 <div
                   key={i}
-                  className="flex items-start gap-[8px] text-[13px] text-[#8a6200] leading-[1.5]"
+                  className="flex items-start gap-[8px] text-[13px] text-[#8a6200] dark:text-amber-200 leading-[1.5]"
                 >
-                  <div className="w-[4px] h-[4px] rounded-full bg-[#8a6200] mt-[5px] shrink-0" />
+                  <div className="w-[4px] h-[4px] rounded-full bg-[#8a6200] dark:bg-amber-400 mt-[5px] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -246,7 +246,7 @@ export const AwaitingReviewStep: React.FC<{
 
         {/* Disclaimer */}
         {data.disclaimer && (
-          <p className="text-[11.5px] text-[#6b8097] leading-[1.65] text-center pt-[4px] mt-[8px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[320ms]">
+          <p className="text-[11.5px] text-muted-foreground leading-[1.65] text-center pt-[4px] mt-[8px] animate-in fade-in slide-in-from-top-2 duration-300 delay-[320ms]">
             {data.disclaimer}
           </p>
         )}
@@ -294,19 +294,19 @@ export const DqRecordingTool: React.FC<StepToolRendererProps> = ({ dqState, acti
   // -----------------------------
   const isValid = dqDate && dqCategory && dqPost;
   const errorBorder = "border-red-500 focus:ring-red-500";
-  const normalBorder = "border-slate-300 focus:ring-blue-500";
+  const normalBorder = "border-border bg-background text-foreground focus:ring-blue-500";
 
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380">
       {/* HEADER */}
       <div className="flex gap-[7px] flex-wrap mb-[32px]">
-        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#fffbec] text-[#b38600] border border-[#e8d47a]">
+        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#fffbec] text-[#b38600] border border-[#e8d47a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/50">
           Major Milestone
         </span>
-        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#e8f1fb] text-[#2d4a6e] border border-[#d0e4f7]">
+        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#e8f1fb] text-[#2d4a6e] border border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-700/50">
           Tracking Active
         </span>
-        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#f3f0fb] text-[#4a2d8a] border border-[#c9bef2]">
+        <span className="text-[11px] font-semibold uppercase px-[12px] py-[3px] rounded-full bg-[#f3f0fb] text-[#4a2d8a] border border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-700/50">
           Dashboard Update
         </span>
       </div>
@@ -328,7 +328,7 @@ export const DqRecordingTool: React.FC<StepToolRendererProps> = ({ dqState, acti
 
       {/* FORM */}
       {!dqSaved ? (
-        <div className="bg-white border border-[#d0e4f7] rounded-[16px] p-[22px_24px] mb-[14px]">
+        <div className="bg-card border border-border rounded-[16px] p-[22px_24px] mb-[14px]">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] mb-[12px]">
             {/* DATE */}
             <div>
@@ -432,22 +432,22 @@ export const InterviewSchedulingTool: React.FC<{ metadata: any; tool?: any }> = 
   const postData = (data.schedulingData || (data as any).scheduling_data)?.[postKey];
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border p-5 rounded-2xl bg-white">
-      <div className="text-[10px] font-bold tracking-widest uppercase text-[#2d4a6e] mb-[6px]">
+    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border border-border p-5 rounded-2xl bg-card">
+      <div className="text-[10px] font-bold tracking-widest uppercase text-[#2d4a6e] dark:text-blue-300 mb-[6px]">
         Scheduling Status
       </div>
-      <div className="text-[20px] font-bold text-[#0c1b33] mb-4 flex items-center gap-2">
+      <div className="text-[20px] font-bold text-foreground mb-4 flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
         In queue, awaiting interview letter
       </div>
       <div className="grid grid-cols-2 gap-4">
-        <div className="p-4 bg-slate-50 border rounded-xl">
-          <div className="text-[10px] uppercase font-bold text-slate-500 mb-1">Official Status</div>
-          <div className="text-lg font-bold">{postData?.official || ""}</div>
+        <div className="p-4 bg-muted border border-border rounded-xl">
+          <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Official Status</div>
+          <div className="text-lg font-bold text-foreground">{postData?.official || ""}</div>
         </div>
-        <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl">
-          <div className="text-[10px] uppercase font-bold text-blue-600 mb-1">Trend</div>
-          <div className="text-lg font-bold">{postData?.trend || ""}</div>
+        <div className="p-4 bg-blue-50 border border-blue-100 dark:bg-blue-950/40 dark:border-blue-800/50 rounded-xl">
+          <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-300 mb-1">Trend</div>
+          <div className="text-lg font-bold text-foreground">{postData?.trend || ""}</div>
         </div>
       </div>
     </div>
@@ -514,10 +514,10 @@ export const AppointmentReceivedTool: React.FC<{
       </div>
 
       {!interviewSaved ? (
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[22px_24px] mb-[14px] shadow-sm">
+        <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[22px_24px] mb-[14px] shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] mb-[16px]">
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold text-slate-500 uppercase">
+              <label className="text-[11px] font-bold text-muted-foreground uppercase">
                 Interview Date
               </label>
               <input
@@ -528,7 +528,7 @@ export const AppointmentReceivedTool: React.FC<{
                   setInterviewDate(e.target.value);
                   setErrors((prev) => ({ ...prev, interviewDate: "" }));
                 }}
-                className={`p-2.5 border rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.interviewDate ? "border-red-500 bg-red-50/30" : ""}`}
+                className={`p-2.5 border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary/20 ${errors.interviewDate ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"}`}
               />
               {errors.interviewDate && (
                 <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -538,9 +538,9 @@ export const AppointmentReceivedTool: React.FC<{
             </div>
             <div className="flex flex-col gap-1">
               <div className="flex justify-between items-center">
-                <label className="text-[11px] font-bold text-slate-500 uppercase">Location</label>
+                <label className="text-[11px] font-bold text-muted-foreground uppercase">Location</label>
                 <span
-                  className={`text-[9px] font-medium ${consulateLocation.length >= 50 ? "text-red-500" : "text-slate-400"}`}
+                  className={`text-[9px] font-medium ${consulateLocation.length >= 50 ? "text-red-500" : "text-muted-foreground"}`}
                 >
                   {consulateLocation.length}/50
                 </span>
@@ -555,7 +555,7 @@ export const AppointmentReceivedTool: React.FC<{
                   setConsulateLocation(val);
                   setErrors((prev) => ({ ...prev, consulateLocation: "" }));
                 }}
-                className={`p-2.5 border rounded-lg focus:ring-2 focus:ring-primary/20 ${errors.consulateLocation ? "border-red-500 bg-red-50/30" : ""}`}
+                className={`p-2.5 border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary/20 ${errors.consulateLocation ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"}`}
               />
               {errors.consulateLocation && (
                 <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -594,12 +594,12 @@ export const AppointmentReceivedTool: React.FC<{
           </button>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 flex justify-between items-center shadow-sm">
+        <div className="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/35 dark:border-emerald-800/50 p-5 rounded-2xl mb-4 flex justify-between items-center shadow-sm">
           <div>
-            <div className="text-[10px] uppercase font-black text-emerald-800 mb-1">
+            <div className="text-[10px] uppercase font-black text-emerald-800 dark:text-emerald-300 mb-1">
               ✓ Interview Scheduled
             </div>
-            <div className="text-sm font-bold text-emerald-900">
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-100">
               {interviewDate} · {consulateLocation}
             </div>
           </div>
@@ -686,7 +686,7 @@ export const MedicalExamTool: React.FC<{
         {data.chips.map((chip: any, i: number) => (
           <span
             key={i}
-            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "med" ? "bg-teal-50 text-teal-700 border-teal-200" : "bg-blue-50 text-blue-700 border-blue-100"}`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "med" ? "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-200 dark:border-teal-700/50" : "bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-700/50"}`}
           >
             {chip.label}
           </span>
@@ -726,15 +726,15 @@ export const MedicalExamTool: React.FC<{
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl mb-4 shadow-sm flex justify-between items-center animate-in fade-in">
+        <div className="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/35 dark:border-emerald-800/50 p-5 rounded-2xl mb-4 shadow-sm flex justify-between items-center animate-in fade-in">
           <div>
-            <div className="text-[10px] font-black uppercase text-emerald-800 mb-1">
+            <div className="text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-300 mb-1">
               ✓ Medical Appointment Confirmed
             </div>
-            <div className="text-sm font-bold text-emerald-900">
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-100">
               {medDate} at {medTime}
             </div>
-            <div className="text-[10px] text-emerald-700 font-medium">{medClinic}</div>
+            <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">{medClinic}</div>
           </div>
           <button
             onClick={() => setMedSaved(false)}
@@ -746,15 +746,15 @@ export const MedicalExamTool: React.FC<{
       )}
 
       {isMedWizardOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border bg-card flex items-center gap-4">
             <button
               onClick={() => setIsMedWizardOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -762,7 +762,7 @@ export const MedicalExamTool: React.FC<{
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {medWizardStep + 1} / {currentSteps.length}
             </div>
           </div>
@@ -771,14 +771,14 @@ export const MedicalExamTool: React.FC<{
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {medWizardStep + 1}, {medWizardMode === "service" ? "Service" : "Guide"}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">{s.heading}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">{s.sub}</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">{s.heading}</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">{s.sub}</p>
 
               {(s as any).card && (
-                <div className="bg-slate-50 border rounded-2xl p-6 mb-8 shadow-sm">
-                  <div className="font-bold text-slate-900 mb-1">{(s as any).card.title}</div>
-                  <div className="text-sm text-slate-500 mb-6">{(s as any).card.description}</div>
-                  <button className="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 group">
+                <div className="bg-muted border border-border rounded-2xl p-6 mb-8 shadow-sm">
+                  <div className="font-bold text-foreground mb-1">{(s as any).card.title}</div>
+                  <div className="text-sm text-muted-foreground mb-6">{(s as any).card.description}</div>
+                  <button className="w-full bg-primary text-primary-foreground py-3 rounded-xl font-bold flex items-center justify-center gap-2 group">
                     {(s as any).card.buttonLabel}{" "}
                     <ExternalLink
                       size={16}
@@ -791,7 +791,7 @@ export const MedicalExamTool: React.FC<{
               {s.form && (
                 <div className="grid grid-cols-2 gap-4 mb-8">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase">Date</label>
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Date</label>
                     <input
                       type="date"
                       value={medDate}
@@ -800,7 +800,7 @@ export const MedicalExamTool: React.FC<{
                         setMedDate(e.target.value);
                         setMedErrors((prev) => ({ ...prev, medDate: "" }));
                       }}
-                      className={`p-3 border rounded-xl ${medErrors.medDate ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border rounded-xl bg-background text-foreground ${medErrors.medDate ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"}`}
                     />
                     {medErrors.medDate && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -809,7 +809,7 @@ export const MedicalExamTool: React.FC<{
                     )}
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase">Time</label>
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase">Time</label>
                     <input
                       type="text"
                       value={medTime}
@@ -819,7 +819,7 @@ export const MedicalExamTool: React.FC<{
                       }}
                       placeholder="hh:mm AM"
                       maxLength={8}
-                      className={`p-3 border rounded-xl font-mono ${medErrors.medTime ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border rounded-xl font-mono bg-background text-foreground ${medErrors.medTime ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"}`}
                     />
                     {medErrors.medTime && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -829,11 +829,11 @@ export const MedicalExamTool: React.FC<{
                   </div>
                   <div className="col-span-2 flex flex-col gap-1">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">
+                      <label className="text-[10px] font-bold text-muted-foreground uppercase">
                         Clinic / Physician Name
                       </label>
                       <span
-                        className={`text-[9px] font-medium ${medClinic.length >= 80 ? "text-red-500" : "text-slate-400"}`}
+                        className={`text-[9px] font-medium ${medClinic.length >= 80 ? "text-red-500" : "text-muted-foreground"}`}
                       >
                         {medClinic.length}/80
                       </span>
@@ -850,7 +850,7 @@ export const MedicalExamTool: React.FC<{
                         setMedClinic(val);
                         setMedErrors((prev) => ({ ...prev, medClinic: "" }));
                       }}
-                      className={`p-3 border rounded-xl ${medErrors.medClinic ? "border-red-500 bg-red-50/30" : ""}`}
+                      className={`p-3 border rounded-xl bg-background text-foreground ${medErrors.medClinic ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"}`}
                     />
                     {medErrors.medClinic && (
                       <span className="text-[9px] font-bold text-red-500 uppercase px-1">
@@ -865,7 +865,7 @@ export const MedicalExamTool: React.FC<{
                 {medWizardStep > 0 && (
                   <button
                     onClick={() => setMedWizardStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
@@ -967,7 +967,7 @@ export const PolioCertificateTool: React.FC<{
         {data.chips.map((chip: any, i: number) => (
           <span
             key={i}
-            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "med" ? "bg-teal-50 text-teal-700 border-teal-200" : "bg-amber-50 text-amber-700 border-amber-100"}`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "med" ? "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-200 dark:border-teal-700/50" : "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-700/50"}`}
           >
             {chip.label}
           </span>
@@ -995,16 +995,16 @@ export const PolioCertificateTool: React.FC<{
         </button>
       </div>
 
-      <div className="bg-white border-[1.5px] border-slate-200 p-6 rounded-2xl shadow-sm">
-        <div className="text-sm font-bold mb-4">{data.completionCard.title}</div>
+      <div className="bg-card border-[1.5px] border-border p-6 rounded-2xl shadow-sm">
+        <div className="text-sm font-bold text-foreground mb-4">{data.completionCard.title}</div>
         <div className="flex flex-col gap-3">
           {data.completionCard.items.map((item: string, i: number) => (
             <label
               key={i}
               className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                 polioChecks[i]
-                  ? "bg-[#0d7377]/10 border-[#0d7377]/30"
-                  : "hover:bg-slate-50 border-transparent"
+                  ? "bg-primary/10 border-primary/30"
+                  : "hover:bg-muted border-transparent"
               }`}
             >
               <input
@@ -1017,12 +1017,12 @@ export const PolioCertificateTool: React.FC<{
                   setPolioChecks(next);
                   await actions.updateMetadata({ polio_checks: next });
                 }}
-                className="mt-1 accent-[#0d7377]"
+                className="mt-1 accent-primary"
               />
 
               <span
                 className={`text-xs leading-tight ${
-                  polioChecks[i] ? "text-[#0d7377] font-bold" : "text-slate-600"
+                  polioChecks[i] ? "text-primary font-bold" : "text-muted-foreground"
                 }`}
               >
                 {item}
@@ -1033,15 +1033,15 @@ export const PolioCertificateTool: React.FC<{
       </div>
 
       {isPolioGuideOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300 bg-white">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border bg-card flex items-center gap-4">
             <button
               onClick={() => setIsPolioGuideOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -1049,7 +1049,7 @@ export const PolioCertificateTool: React.FC<{
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {polioGuideStep + 1} / {data.guideSteps.length}
             </div>
           </div>
@@ -1058,10 +1058,10 @@ export const PolioCertificateTool: React.FC<{
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {polioGuideStep + 1}, {data.guideSteps[polioGuideStep].label}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 {data.guideSteps[polioGuideStep].heading}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">
                 {data.guideSteps[polioGuideStep].instruction}
               </p>
 
@@ -1069,7 +1069,7 @@ export const PolioCertificateTool: React.FC<{
                 {polioGuideStep > 0 && (
                   <button
                     onClick={() => setPolioGuideStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
@@ -1093,7 +1093,7 @@ export const PolioCertificateTool: React.FC<{
                     }
                   }}
                   disabled={isSaving}
-                  className="flex-1 bg-slate-900 text-white p-4 rounded-xl font-bold hover:bg-slate-800 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="flex-1 bg-primary text-primary-foreground p-4 rounded-xl font-bold hover:opacity-90 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSaving
                     ? "Saving..."
@@ -1171,12 +1171,12 @@ export const PoliceClearanceTool: React.FC<{
   const currentSteps = pccOverlayMode === "service" ? data.serviceSteps : data.guideSteps;
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border p-6 rounded-2xl bg-white">
+    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 shadow-xs border border-border p-6 rounded-2xl bg-card">
       <div className="flex items-center gap-1.5 flex-wrap mb-3.5 sm:mb-8">
         {data.chips.map((chip: any, i: number) => (
           <span
             key={i}
-            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "pcc" ? "bg-blue-50 text-blue-700 border-blue-100" : "bg-purple-50 text-purple-700 border-purple-100"}`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.06em] px-[12px] py-[5px] rounded-full border ${chip.type === "pcc" ? "bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-700/50" : "bg-purple-50 text-purple-700 border-purple-100 dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-700/50"}`}
           >
             {chip.label}
           </span>
@@ -1211,8 +1211,8 @@ export const PoliceClearanceTool: React.FC<{
         </div>
       </div>
 
-      <div className="bg-slate-50 border rounded-2xl p-6 mb-6">
-        <div className="text-sm font-bold flex items-center gap-2 mb-4">
+      <div className="bg-muted border border-border rounded-2xl p-6 mb-6">
+        <div className="text-sm font-bold text-foreground flex items-center gap-2 mb-4">
           <Search size={16} /> {data.trackingCard.title}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -1224,12 +1224,12 @@ export const PoliceClearanceTool: React.FC<{
             return (
               <div key={f.id} className="flex flex-col gap-1">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <label className="text-[10px] font-bold text-muted-foreground uppercase">
                     {f.label}
                   </label>
                   {!isDate && (
                     <span
-                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-slate-400"}`}
+                      className={`text-[9px] font-medium ${currentVal.length >= MAX_LEN ? "text-red-500" : "text-muted-foreground"}`}
                     >
                       {currentVal.length}/{MAX_LEN}
                     </span>
@@ -1253,8 +1253,8 @@ export const PoliceClearanceTool: React.FC<{
                     }
                     setPccData({ ...pccData, [f.id]: val });
                   }}
-                  className={`p-3 border rounded-xl focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm ${
-                    errors[f.id] ? "border-red-500 bg-red-50/30" : "border-slate-200"
+                  className={`p-3 border rounded-xl bg-background text-foreground focus:ring-2 focus:ring-primary/20 outline-none transition-all font-mono text-sm ${
+                    errors[f.id] ? "border-red-500 bg-red-50/30 dark:bg-red-950/30" : "border-border"
                   }`}
                 />
                 {errors[f.id] && (
@@ -1306,17 +1306,17 @@ export const PoliceClearanceTool: React.FC<{
             }
           }}
           disabled={isSaving}
-          className="w-full bg-slate-900 text-white py-3.5 rounded-xl font-bold disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl font-bold hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {isSaving ? "Saving..." : data.trackingCard.buttonLabel}
         </button>
       </div>
 
       {pccSaved && !pccReceived && (
-        <div className="bg-amber-50 border border-amber-200 p-5 rounded-2xl flex flex-col gap-4">
+        <div className="bg-amber-50 border border-amber-200 dark:bg-amber-950/35 dark:border-amber-800/50 p-5 rounded-2xl flex flex-col gap-4">
           <div>
-            <div className="text-sm font-bold text-amber-900 mb-1">📌 {data.pendingCard.title}</div>
-            <div className="text-xs text-amber-800 leading-relaxed">{data.pendingCard.body}</div>
+            <div className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-1">📌 {data.pendingCard.title}</div>
+            <div className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">{data.pendingCard.body}</div>
           </div>
           <button
             onClick={async () => {
@@ -1339,16 +1339,16 @@ export const PoliceClearanceTool: React.FC<{
       )}
 
       {pccReceived && (
-        <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl flex flex-col gap-4">
+        <div className="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/35 dark:border-emerald-800/50 p-5 rounded-2xl flex flex-col gap-4">
           <div>
-            <div className="text-sm font-bold text-emerald-900 mb-1 flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-emerald-600" /> {data.receivedCard.title}
+            <div className="text-sm font-bold text-emerald-900 dark:text-emerald-200 mb-1 flex items-center gap-2">
+              <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400" /> {data.receivedCard.title}
             </div>
-            <div className="text-xs text-emerald-800 leading-relaxed">{data.receivedCard.body}</div>
+            <div className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">{data.receivedCard.body}</div>
           </div>
           {isPccUploaded ? (
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-emerald-700 font-semibold text-[13px] bg-emerald-100/50 py-3 px-4 rounded-xl border border-emerald-200">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-[13px] bg-emerald-100/50 dark:bg-emerald-900/40 py-3 px-4 rounded-xl border border-emerald-200 dark:border-emerald-800/50">
                 <CheckCircle2 size={16} strokeWidth={2.5} />
                 Saved successfully to Vault
               </div>
@@ -1363,7 +1363,7 @@ export const PoliceClearanceTool: React.FC<{
                     showToast("Document vault is not available", "error");
                   }
                 }}
-                className="w-full bg-emerald-600/10 text-emerald-700 py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-emerald-200 transition-all hover:bg-emerald-600/20 active:scale-[0.98]"
+                className="w-full bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-emerald-200 dark:border-emerald-800/50 transition-all hover:bg-emerald-600/20 active:scale-[0.98]"
               >
                 <Upload size={16} /> Replace Document
               </button>
@@ -1389,15 +1389,15 @@ export const PoliceClearanceTool: React.FC<{
       )}
 
       {isPccOverlayOpen && (
-        <div className="fixed inset-0 z-200 bg-white flex flex-col animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-6 border-b flex items-center gap-4">
+        <div className="fixed inset-0 z-200 bg-background flex flex-col animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-6 border-b border-border bg-card flex items-center gap-4">
             <button
               onClick={() => setIsPccOverlayOpen(false)}
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
             >
-              <X size={20} className="text-slate-600" />
+              <X size={20} className="text-muted-foreground" />
             </button>
-            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-500"
                 style={{
@@ -1405,7 +1405,7 @@ export const PoliceClearanceTool: React.FC<{
                 }}
               />
             </div>
-            <div className="text-xs font-bold text-slate-400">
+            <div className="text-xs font-bold text-muted-foreground">
               {pccOverlayStep + 1} / {currentSteps.length}
             </div>
           </div>
@@ -1414,10 +1414,10 @@ export const PoliceClearanceTool: React.FC<{
               <div className="text-[10px] font-bold text-primary uppercase mb-2">
                 Step {pccOverlayStep + 1}, {currentSteps[pccOverlayStep].label}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 {currentSteps[pccOverlayStep].heading}
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">
                 {currentSteps[pccOverlayStep].instruction}
               </p>
 
@@ -1425,7 +1425,7 @@ export const PoliceClearanceTool: React.FC<{
                 {pccOverlayStep > 0 && (
                   <button
                     onClick={() => setPccOverlayStep((v: number) => v - 1)}
-                    className="p-4 border rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="p-4 border border-border rounded-xl font-bold text-foreground hover:bg-muted transition-colors"
                   >
                     Back
                   </button>
@@ -1438,7 +1438,7 @@ export const PoliceClearanceTool: React.FC<{
                       setIsPccOverlayOpen(false);
                     }
                   }}
-                  className="flex-1 bg-slate-900 text-white p-4 rounded-xl font-bold hover:bg-slate-800 transition-colors"
+                  className="flex-1 bg-primary text-primary-foreground p-4 rounded-xl font-bold hover:opacity-90 transition-colors"
                 >
                   {pccOverlayStep === currentSteps.length - 1 ? "Finish Guide" : "Next →"}
                 </button>
@@ -1478,13 +1478,13 @@ export const GatheringChecklistTool: React.FC<{
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-380 font-sans">
       <div className="flex items-center gap-[12px] mb-[36px]">
-        <div className="flex-1 h-[5px] bg-[#d0e4f7] rounded-[10px] overflow-hidden">
+        <div className="flex-1 h-[5px] bg-border rounded-[10px] overflow-hidden">
           <div
             className="h-full bg-linear-to-r from-primary to-primary/70 rounded-[10px] transition-all duration-500 ease-in-out"
             style={{ width: `${pct}%` }}
           />
         </div>
-        <div className="text-[12px] font-[500] text-[#6b8097] whitespace-nowrap shrink-0">
+        <div className="text-[12px] font-[500] text-muted-foreground whitespace-nowrap shrink-0">
           {rev} of {total} packed
         </div>
       </div>
@@ -1493,16 +1493,16 @@ export const GatheringChecklistTool: React.FC<{
         {groups.map((group: any) => (
           <div key={group.id} className="mb-[28px] last:mb-0">
             <div className="flex items-center gap-[10px] mb-[12px]">
-              <span className="text-[11px] font-semibold tracking-[0.09em] uppercase text-[#6b8097]">
+              <span className="text-[11px] font-semibold tracking-[0.09em] uppercase text-muted-foreground">
                 {group.label}
               </span>
               <span
                 className={`text-[9px] font-semibold px-[9px] py-[2px] rounded-full border tracking-[0.06em] whitespace-nowrap ${
                   group.badge === "Required"
-                    ? "bg-[#ffeaea] text-[#a01c1c] border-[#f5bebe]"
+                    ? "bg-[#ffeaea] text-[#a01c1c] border-[#f5bebe] dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/50"
                     : group.badge === "Recommended"
-                      ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]"
-                      : "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
+                      ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50"
+                      : "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"
                 }`}
               >
                 {group.badge === "Required"
@@ -1511,7 +1511,7 @@ export const GatheringChecklistTool: React.FC<{
                     ? "Recommended"
                     : "Required if applicable"}
               </span>
-              <div className="flex-1 h-px bg-[#d0e4f7]" />
+              <div className="flex-1 h-px bg-border" />
             </div>
 
             <div className="flex flex-col gap-[9px]">
@@ -1536,32 +1536,32 @@ export const GatheringChecklistTool: React.FC<{
                     }}
                     className={`group border-[1.5px] rounded-[16px] px-[20px] py-[16px] flex items-center gap-[14px] cursor-pointer transition-all hover:-translate-y-[1px] ${
                       isRev
-                        ? "bg-[#e8f5ef] border-[#a8d9be]"
+                        ? "bg-[#e8f5ef] border-[#a8d9be] dark:bg-emerald-950/35 dark:border-emerald-800/50"
                         : isIP
-                          ? "bg-[#fef8e8] border-[#f0d98a]"
-                          : "bg-white border-[#d0e4f7] hover:border-[#2f6fd4] hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
+                          ? "bg-[#fef8e8] border-[#f0d98a] dark:bg-amber-950/35 dark:border-amber-800/50"
+                          : "bg-card border-border hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
                     }`}
                   >
                     <div
                       className={`w-[38px] h-[38px] rounded-[9px] border flex items-center justify-center shrink-0 transition-all ${
                         isRev
-                          ? "bg-[#e8f5ef] border-[#a8d9be] text-[#15744f]"
-                          : "bg-white border-[#d0e4f7] text-[#6b8097]"
+                          ? "bg-[#e8f5ef] border-[#a8d9be] text-[#15744f] dark:bg-emerald-950/50 dark:border-emerald-700/50 dark:text-emerald-300"
+                          : "bg-card border-border text-muted-foreground"
                       }`}
                     >
                       {status === "reviewed" ? (
                         <CheckCircle2 size={18} />
                       ) : (
-                        <div className="w-2 h-2 rounded-full bg-slate-300" />
+                        <div className="w-2 h-2 rounded-full bg-muted-foreground/40" />
                       )}
                     </div>
                     <div className="flex-1">
                       <div
-                        className={`text-[14px] font-semibold leading-tight ${isRev ? "text-[#0e5c3c]" : "text-[#0c1b33]"}`}
+                        className={`text-[14px] font-semibold leading-tight ${isRev ? "text-[#0e5c3c] dark:text-emerald-300" : "text-foreground"}`}
                       >
                         {item.title}
                       </div>
-                      <div className="text-[11px] text-[#6b8097] mt-0.5">{item.sub}</div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">{item.sub}</div>
                     </div>
                   </div>
                 );
