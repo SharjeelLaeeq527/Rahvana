@@ -1282,7 +1282,7 @@ export function SiteHeader({
                           aria-hidden="true"
                         />
                         {unreadCount > 0 && (
-                          <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-destructive text-[9px] font-medium text-white">
+                          <span className="bg-destructive absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 text-[9px] font-medium text-white">
                             {unreadCount > 9 ? "9+" : unreadCount}
                           </span>
                         )}
@@ -1358,8 +1358,8 @@ export function SiteHeader({
                                         </div>
                                         <div className="min-w-0 flex-1">
                                           {(n.candidate_role || n.candidate_name) && (
-                                            <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-bold tracking-wider text-brand-text uppercase">
-                                              <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                                            <span className="border-primary/20 bg-primary/10 text-brand-text mb-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase">
+                                              <span className="bg-brand h-1.5 w-1.5 rounded-full" />
                                               {n.candidate_name &&
                                               n.candidate_name !== n.candidate_role
                                                 ? `${n.candidate_role || "Beneficiary"}: ${n.candidate_name}`
@@ -1413,7 +1413,7 @@ export function SiteHeader({
                                         </div>
                                         <button
                                           onClick={() => dismissNotif(n.id)}
-                                          className="text-muted-foreground mt-0.5 shrink-0 text-[10px] hover:text-danger"
+                                          className="text-muted-foreground hover:text-danger mt-0.5 shrink-0 text-[10px]"
                                         >
                                           ✕
                                         </button>
@@ -1446,7 +1446,7 @@ export function SiteHeader({
                           <div className="border-border bg-muted/20 flex items-center justify-between border-t px-4 py-3">
                             {notifList.length > 0 && (
                               <button
-                                className="text-muted-foreground text-xs font-medium transition-colors hover:text-danger"
+                                className="text-muted-foreground hover:text-danger text-xs font-medium transition-colors"
                                 onClick={() => notifList.forEach((n: any) => dismissNotif(n.id))}
                               >
                                 Delete all
@@ -1499,7 +1499,7 @@ export function SiteHeader({
                       }
                     />
                     {quickAccessItems.length > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 bg-rahvana-primary text-[9px] font-medium text-white">
+                      <span className="bg-rahvana-primary absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/50 text-[9px] font-medium text-white">
                         {quickAccessItems.length > 9 ? "9+" : quickAccessItems.length}
                       </span>
                     )}
@@ -1579,7 +1579,7 @@ export function SiteHeader({
                               return (
                                 <div
                                   key={item.id}
-                                  className={`group relative flex aspect-square flex-col items-center justify-center rounded-xl border border-line transition-all duration-200 ${style.hoverBorder}`}
+                                  className={`group border-line relative flex aspect-square flex-col items-center justify-center rounded-xl border transition-all duration-200 ${style.hoverBorder}`}
                                   title={item.title}
                                 >
                                   <Link
@@ -1646,7 +1646,7 @@ export function SiteHeader({
                                   <div className="flex shrink-0 items-center gap-1">
                                     <button
                                       onClick={() => removeQuickAccessItem(item.id)}
-                                      className="text-muted-foreground rounded-md p-1.5 transition-colors hover:bg-danger-soft hover:text-danger"
+                                      className="text-muted-foreground hover:bg-danger-soft hover:text-danger rounded-md p-1.5 transition-colors"
                                       title="Unfavorite"
                                     >
                                       <HeartOff className="h-3.5 w-3.5" />
@@ -1671,7 +1671,7 @@ export function SiteHeader({
                         </Link>
                         {quickAccessItems.length > 0 && (
                           <button
-                            className="text-muted-foreground text-xs font-medium transition-colors hover:text-danger"
+                            className="text-muted-foreground hover:text-danger text-xs font-medium transition-colors"
                             onClick={async () => {
                               for (const item of quickAccessItems) {
                                 await removeQuickAccessItem(item.id);
@@ -1821,7 +1821,7 @@ export function SiteHeader({
                       <div className="py-2">
                         <button
                           onClick={() => setConfirmSignOutOpen(true)}
-                          className="flex w-full items-center gap-3 px-5 py-2.5 text-sm font-medium text-danger transition-colors hover:bg-danger-soft"
+                          className="text-danger hover:bg-danger-soft flex w-full items-center gap-3 px-5 py-2.5 text-sm font-medium transition-colors"
                         >
                           <LogOut className="h-4 w-4" />
                           Sign Out

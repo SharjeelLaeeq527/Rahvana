@@ -1,0 +1,1040 @@
+{
+  "title": "How to Prove Your Sibling Relationship for an F-4 Visa",
+  "subtitle": "USCIS Relationship Eligibility & Document Requirements (Pakistan)",
+
+  "wizard": {
+    "title": "Sibling Relationship Evidence Guide",
+    "subtitle": "USCIS Relationship Eligibility & Document Requirements (Pakistan)",
+    "last_verified": "December 16, 2026",
+
+    "whats_this": {
+      "heading": "Welcome to the Sibling Relationship Guide",
+      "sub": "USCIS Guidelines for F-4 Sibling Petitions",
+      "description": "When a U.S. citizen petitions for a brother or sister, USCIS must confirm that the relationship meets the definition of a sibling under U.S. immigration law. The documents you need depend on how you and your sibling are related. This guide helps you identify the applicable relationship rules and organize the supporting evidence.",
+      "quick_instructions": [
+        "Identify whether you are full, half, step, or adopted siblings.",
+        "Review the eligibility requirements for your specific relationship.",
+        "Prepare only the documents relevant to your relationship and circumstances.",
+        "Check the English translation requirements before submitting foreign-language records."
+      ],
+      "disclaimer": "This guide is for educational and document-preparation purposes. Completing the questions or gathering the listed documents does not establish eligibility or guarantee approval. USCIS makes the final decision after reviewing the petition and all relevant evidence."
+    },
+
+    "info_panel": {
+      "document_need": {
+        "tips": [
+          "A sibling relationship must be based on at least one common parent recognized under U.S. immigration law.",
+          "The evidence requirements differ for maternal half-siblings, paternal half-siblings, step-siblings, and adopted siblings.",
+          "Only a U.S. citizen who is at least 21 years old may petition for a brother or sister."
+        ],
+        "pitfalls": [
+          "Assuming that every half-sibling relationship follows the same documentation rules.",
+          "Treating a step-relationship or guardianship arrangement as automatically qualifying without checking the applicable legal requirements.",
+          "Proceeding without reviewing differences in the parents' names, marriage records, or the siblings' birth records."
+        ],
+        "links": [
+          {
+            "label": "USCIS – Bringing Siblings to the United States",
+            "url": "https://www.uscis.gov/family/family-us-citizens/siblings/bringing-siblings-live-united-states-permanent-residents"
+          },
+          {
+            "label": "8 CFR § 204.2 – Petitions for Relatives",
+            "url": "https://www.ecfr.gov/current/title-8/section-204.2"
+          }
+        ]
+      },
+
+      "roadmap": {
+        "tips": [
+          "Start with the birth certificates or other primary civil records for both siblings.",
+          "For paternal half-siblings, identify the marriage records and any prior-marriage termination documents that apply.",
+          "For step-siblings, keep the marriage record that created the relationship and, where relevant, evidence that the family relationship continued.",
+          "For adopted siblings, collect the adoption records and evidence needed to establish a qualifying adoption under U.S. immigration law.",
+          "In Pakistan, a NADRA Family Registration Certificate (FRC) can help corroborate family details, but it should not automatically be treated as a substitute for every required primary record."
+        ],
+        "pitfalls": [
+          "Submitting an FRC without checking whether the underlying birth, marriage, or adoption records are also needed.",
+          "Assuming secondary evidence automatically replaces a primary record that is missing or inconsistent.",
+          "Submitting records with unexplained differences in names, dates, parent details, or family relationships."
+        ],
+        "links": [
+          {
+            "label": "USCIS – Form I-130 Instructions",
+            "url": "https://www.uscis.gov/sites/default/files/document/forms/i-130instr.pdf"
+          },
+          {
+            "label": "U.S. Department of State – Pakistan Reciprocity Schedule",
+            "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html"
+          },
+          {
+            "label": "USCIS – DNA Evidence of Sibling Relationships",
+            "url": "https://www.uscis.gov/sites/default/files/USCIS/Laws/Memoranda/2018/2018-04-17-PM-DNA-Evidence-of-Sibling-Relationships.pdf"
+          }
+        ]
+      },
+
+      "translation_standards": {
+        "tips": [
+          "Every document submitted to USCIS in a foreign language must include a complete English translation.",
+          "The translator must certify that the translation is complete and accurate and that they are competent to translate into English.",
+          "Keep the original-language document together with its corresponding English translation."
+        ],
+        "pitfalls": [
+          "Submitting only an English translation without the original-language document.",
+          "Leaving out stamps, seals, handwritten notes, or other information appearing on the original record.",
+          "Using a translation certification that does not confirm both completeness and accuracy."
+        ],
+        "links": [
+          {
+            "label": "8 CFR § 103.2(b)(3) – Foreign Language Documents",
+            "url": "https://www.ecfr.gov/current/title-8/section-103.2"
+          },
+          {
+            "label": "USCIS – Form I-130 Instructions",
+            "url": "https://www.uscis.gov/sites/default/files/document/forms/i-130instr.pdf"
+          }
+        ]
+      },
+
+      "validation": {
+        "tips": [
+          "Check that both siblings' records establish the same claimed parent or qualifying legal family relationship.",
+          "Make sure differences in names or other personal details are supported by official records or a clear explanation.",
+          "Keep each original document, its translation, and any supporting explanation together.",
+          "Review the relationship-specific checklist rather than collecting unrelated documents."
+        ],
+        "pitfalls": [
+          "Assuming that having an FRC or two birth certificates automatically establishes the relationship.",
+          "Leaving unexplained inconsistencies between birth certificates, marriage certificates, adoption records, and other family documents.",
+          "Treating this guide's checklist as an official USCIS checklist or a guarantee of approval."
+        ],
+        "links": [
+          {
+            "label": "USCIS – Bringing Siblings to the United States",
+            "url": "https://www.uscis.gov/family/family-us-citizens/siblings/bringing-siblings-live-united-states-permanent-residents"
+          },
+          {
+            "label": "8 CFR § 204.2 – Petitions for Relatives",
+            "url": "https://www.ecfr.gov/current/title-8/section-204.2"
+          }
+        ]
+      }
+    }
+  },
+
+  "eligibility": {
+    "title": "Determine Your Sibling Relationship",
+    "subtitle": "Answer the questions below to identify the relationship rules that may apply to your F-4 sibling petition.",
+
+    "intro_note": {
+      "title": "Before You Begin",
+      "description": "This guide focuses on proving the sibling relationship. The petitioner must separately meet the F-4 petitioner requirements: they must be a U.S. citizen and at least 21 years old. If you have not confirmed this, review the F-4 Journey Eligibility step first in Chapter 1 Step 1.",
+      "link": {
+        "label": "Review F-4 Journey Eligibility",
+        "url": "/visa-category/f4-journey"
+      }
+    },
+
+    "questions": [
+      {
+        "id": "relationship_type",
+        "number": 1,
+        "title": "How are you and the beneficiary related?",
+        "description": "Choose the relationship that best describes the petitioner and the sibling beneficiary.",
+        "type": "single",
+        "required": true,
+        "options": [
+          {
+            "label": "Full siblings",
+            "value": "full",
+            "description": "You share the same biological mother and father."
+          },
+          {
+            "label": "Maternal half-siblings",
+            "value": "maternal_half",
+            "description": "You share the same biological mother but have different fathers."
+          },
+          {
+            "label": "Paternal half-siblings",
+            "value": "paternal_half",
+            "description": "You share the same biological father but have different mothers."
+          },
+          {
+            "label": "Step-siblings",
+            "value": "step",
+            "description": "Your relationship was created through the marriage of one sibling's parent to the other sibling's parent."
+          },
+          {
+            "label": "Adopted siblings",
+            "value": "adopted",
+            "description": "One or both siblings were adopted, and the claimed sibling relationship depends on an adoptive parent-child relationship."
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure",
+            "description": "You are uncertain which relationship category applies."
+          }
+        ]
+      },
+
+      {
+        "id": "paternal_birth_status",
+        "number": 2,
+        "title": "Were both siblings born within a legally valid marriage to the common father?",
+        "description": "This question appears only for paternal half-sibling cases. Each sibling's parent-child relationship with the common father must qualify under U.S. immigration law.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["paternal_half"]
+        },
+        "options": [
+          {
+            "label": "Yes, both siblings were born within a legally valid marriage",
+            "value": "both_marital"
+          },
+          {
+            "label": "No, at least one sibling was born outside a legally valid marriage",
+            "value": "one_or_both_outside"
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "paternal_marriage_history",
+        "number": 3,
+        "title": "Were there any earlier marriages involving the common father or either mother?",
+        "description": "This helps identify whether marriage certificates and prior-marriage termination records may be needed. If the validity or timing of any marriage is uncertain, seek individual legal review.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["paternal_half"]
+        },
+        "options": [
+          {
+            "label": "No, there were no earlier marriages",
+            "value": "none"
+          },
+          {
+            "label": "Yes, and all relevant earlier marriages legally ended before the later marriages",
+            "value": "ended_before"
+          },
+          {
+            "label": "An earlier marriage may have overlapped with a later marriage",
+            "value": "possible_overlap"
+          },
+          {
+            "label": "I am not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "paternal_out_of_wedlock_route",
+        "number": 4,
+        "title": "Was the sibling born outside marriage legally legitimated before turning 18?",
+        "description": "Answer this for each sibling whose relationship with the common father needs to be established. The applicable law and legal custody at the time of legitimation matter.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "paternal_birth_status": ["one_or_both_outside"]
+        },
+        "options": [
+          {
+            "label": "Yes, the sibling was legally legitimated before turning 18",
+            "value": "legitimated"
+          },
+          {
+            "label": "No, the sibling was not legally legitimated before turning 18",
+            "value": "not_legitimated"
+          },
+          {
+            "label": "Not sure whether legitimation occurred under the applicable law",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "paternal_bona_fide_relationship",
+        "number": 5,
+        "title": "If the sibling was not legitimated, was there a genuine father-child relationship before the sibling turned 21?",
+        "description": "This may include evidence of financial support, living together, parental involvement, schooling, medical care, correspondence, or other continuing interest in the child's welfare. The relationship must have existed while the child was unmarried and under 21.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "paternal_out_of_wedlock_route": ["not_legitimated"]
+        },
+        "options": [
+          {
+            "label": "Yes, a genuine father-child relationship existed",
+            "value": "yes"
+          },
+          {
+            "label": "No, such a relationship was not established",
+            "value": "no"
+          },
+          {
+            "label": "Not sure or evidence is incomplete",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "step_relationship_age",
+        "number": 6,
+        "title": "Were both siblings under 18 when the marriage creating the step-relationship took place?",
+        "description": "The marriage between the relevant parents must have established the step-sibling relationship before either sibling turned 18.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["step"]
+        },
+        "options": [
+          {
+            "label": "Yes, both siblings were under 18",
+            "value": "both_under_18"
+          },
+          {
+            "label": "No, one or both siblings were already 18 or older",
+            "value": "one_or_both_18"
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "step_marriage_status",
+        "number": 7,
+        "title": "Is the marriage that created the step-relationship still legally in effect?",
+        "description": "If the marriage ended through divorce, death, or legal separation, the step-sibling relationship may continue if a family relationship between the step-siblings continues in fact. An annulment or a question about the validity of the marriage requires separate legal review.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["step"],
+          "step_relationship_age": ["both_under_18"]
+        },
+        "options": [
+          {
+            "label": "Yes, the marriage is still in effect",
+            "value": "ongoing"
+          },
+          {
+            "label": "No, the marriage ended through divorce, death, or legal separation",
+            "value": "ended"
+          },
+          {
+            "label": "The marriage was annulled or its validity is disputed",
+            "value": "annulled_or_disputed"
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "step_continuing_relationship",
+        "number": 8,
+        "title": "If the marriage ended, does a family relationship between the step-siblings continue in fact?",
+        "description": "Examples of supporting evidence may include visits, correspondence, calls, photographs, shared family events, financial support, or affidavits from people with personal knowledge.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "step_marriage_status": ["ended"]
+        },
+        "options": [
+          {
+            "label": "Yes, the relationship continues",
+            "value": "continues"
+          },
+          {
+            "label": "No, the relationship has not continued",
+            "value": "does_not_continue"
+          },
+          {
+            "label": "Not sure or evidence is limited",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "adoption_type",
+        "number": 9,
+        "title": "What type of adoption arrangement applies?",
+        "description": "A qualifying adoptive sibling relationship depends on whether the adoption creates a parent-child relationship recognized under U.S. immigration law. Guardianship alone is not automatically an adoption.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["adopted"]
+        },
+        "options": [
+          {
+            "label": "One sibling was adopted by the parent of the other sibling",
+            "value": "one_adopted_into_family"
+          },
+          {
+            "label": "Both siblings were adopted by the same adoptive parent or parents",
+            "value": "both_adopted_same_parent"
+          },
+          {
+            "label": "One or both siblings were adopted by different parents",
+            "value": "different_adoptive_parents"
+          },
+          {
+            "label": "There is a guardianship arrangement, but no formal adoption",
+            "value": "guardianship_only"
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "adoption_age",
+        "number": 10,
+        "title": "How old was each adopted sibling when the adoption was completed?",
+        "description": "The general rule is adoption before age 16. A narrow exception permits adoption before age 18 when the adopted child is the natural sibling of a child adopted by the same adoptive parent or parents before age 16.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["adopted"],
+          "adoption_type": [
+            "one_adopted_into_family",
+            "both_adopted_same_parent",
+            "different_adoptive_parents"
+          ]
+        },
+        "options": [
+          {
+            "label": "All relevant adoptions were completed before the adopted child turned 16",
+            "value": "before_16"
+          },
+          {
+            "label": "An adoption was completed at age 16 or 17, and the sibling exception may apply",
+            "value": "sibling_exception"
+          },
+          {
+            "label": "An adoption was completed at age 18 or older",
+            "value": "18_or_older"
+          },
+          {
+            "label": "Not sure",
+            "value": "unsure"
+          }
+        ]
+      },
+
+      {
+        "id": "adoption_custody_residence",
+        "number": 11,
+        "title": "Have the 2-year legal custody and 2-year joint residence requirements been met for each adopted child?",
+        "description": "The adopted child generally must have been in the legal custody of the adoptive parent and lived with that parent for at least 2 years. The periods are assessed separately and do not have to overlap.",
+        "type": "single",
+        "required": true,
+        "show_if": {
+          "relationship_type": ["adopted"],
+          "adoption_type": [
+            "one_adopted_into_family",
+            "both_adopted_same_parent",
+            "different_adoptive_parents"
+          ],
+          "adoption_age": ["before_16", "sibling_exception"]
+        },
+        "options": [
+          {
+            "label": "Yes, both requirements are met",
+            "value": "both_met"
+          },
+          {
+            "label": "No, one or both requirements are not met",
+            "value": "not_met"
+          },
+          {
+            "label": "Not sure or records are incomplete",
+            "value": "unsure"
+          }
+        ]
+      }
+    ],
+
+    "results": {
+      "full": {
+        "state": "pass",
+        "title": "Full Sibling Relationship Identified",
+        "body": "Full siblings generally establish the relationship through records showing the same mother and father. Review the document checklist for the records needed to support the claimed relationship."
+      },
+      "maternal_half": {
+        "state": "pass",
+        "title": "Maternal Half-Sibling Relationship Identified",
+        "body": "Siblings who share the same mother may qualify even if they have different fathers or were born outside marriage. The main evidence should establish that both siblings have the same mother."
+      },
+      "paternal_half": {
+        "state": "conditional",
+        "title": "Paternal Half-Sibling Relationship Needs Additional Review",
+        "body": "Paternal half-siblings must each qualify as a child of the common father under U.S. immigration law. Marriage records, legitimation evidence, or evidence of a genuine father-child relationship may be needed depending on the circumstances."
+      },
+      "step": {
+        "state": "conditional",
+        "title": "Step-Sibling Relationship Needs Additional Review",
+        "body": "Both siblings must have been under 18 when the marriage creating the step-relationship took place. If that marriage later ended, evidence that the family relationship between the step-siblings continued in fact may also be relevant."
+      },
+      "adopted": {
+        "state": "conditional",
+        "title": "Adopted Sibling Relationship Needs Additional Review",
+        "body": "The adoption must meet the U.S. immigration definition of a qualifying adoption. The adoption timing, sibling exception where applicable, legal custody, joint residence, and effect of the adoption on prior parent-child relationships must be reviewed."
+      },
+      "unsure": {
+        "state": "review",
+        "title": "Relationship Type Needs Clarification",
+        "body": "The correct relationship category is not yet clear. Review the family records and consider obtaining legal advice before relying on a document checklist."
+      }
+    },
+
+    "review_flags": [
+      {
+        "id": "paternal_marriage_overlap",
+        "condition": "paternal_marriage_history == possible_overlap",
+        "severity": "review",
+        "title": "Possible overlapping marriages",
+        "message": "The validity of the relevant marriages may affect the relationship analysis. Obtain legal review of the marriage history before relying on this route."
+      },
+      {
+        "id": "paternal_marriage_unclear",
+        "condition": "paternal_marriage_history == unsure",
+        "severity": "review",
+        "title": "Marriage history needs clarification",
+        "message": "Confirm the relevant marriages, dates, and legal termination of earlier marriages before finalizing the evidence."
+      },
+      {
+        "id": "paternal_legitimation_unclear",
+        "condition": "paternal_out_of_wedlock_route == unsure",
+        "severity": "review",
+        "title": "Legitimation needs legal review",
+        "message": "Whether a child was legally legitimated depends on the applicable law and the circumstances, including legal custody at the time of legitimation."
+      },
+      {
+        "id": "paternal_no_relationship",
+        "condition": "paternal_bona_fide_relationship == no",
+        "severity": "critical",
+        "title": "Father-child relationship requirement may not be met",
+        "message": "If the sibling was neither legitimated under the applicable law nor able to establish the required bona fide father-child relationship, the paternal sibling route may not qualify. Obtain individual legal advice."
+      },
+      {
+        "id": "step_age_not_met",
+        "condition": "step_relationship_age == one_or_both_18",
+        "severity": "critical",
+        "title": "Step-relationship timing requirement may not be met",
+        "message": "A qualifying step-sibling relationship generally requires both siblings to have been under 18 when the marriage creating the relationship took place."
+      },
+      {
+        "id": "step_continuity_unclear",
+        "condition": "step_continuing_relationship == does_not_continue || step_continuing_relationship == unsure",
+        "severity": "review",
+        "title": "Continuing step-sibling relationship needs review",
+        "message": "If the marriage that created the step-relationship ended, the continuing family relationship between the step-siblings may be relevant. Review the facts and supporting evidence carefully."
+      },
+      {
+        "id": "step_annulment",
+        "condition": "step_marriage_status == annulled_or_disputed",
+        "severity": "review",
+        "title": "Marriage validity needs legal review",
+        "message": "An annulment or dispute over the validity of the marriage that created the step-relationship should be reviewed individually before determining whether a qualifying relationship was established."
+      },
+      {
+        "id": "adoption_guardianship_only",
+        "condition": "adoption_type == guardianship_only",
+        "severity": "critical",
+        "title": "Guardianship alone does not establish an adoptive sibling relationship",
+        "message": "A guardianship arrangement is not automatically a qualifying adoption under U.S. immigration law. The legal effect of the arrangement must be reviewed."
+      },
+      {
+        "id": "adoption_age_unclear",
+        "condition": "adoption_age == unsure || adoption_age == 18_or_older",
+        "severity": "review",
+        "title": "Adoption timing needs legal review",
+        "message": "The adoption age requirements are strict. The limited sibling exception applies only in specific circumstances and should be reviewed before filing."
+      },
+      {
+        "id": "adoption_custody_unmet",
+        "condition": "adoption_custody_residence == not_met || adoption_custody_residence == unsure",
+        "severity": "review",
+        "title": "Adoption custody or residence requirements need review",
+        "message": "The 2-year legal custody and 2-year joint residence requirements generally apply to the adopted child. Confirm the dates and supporting records."
+      }
+    ]
+  },
+
+  "document_checklists": {
+    "title": "Compile Your Relationship Evidence",
+    "subtitle": "Your checklist is based on the relationship you selected. You do not need to collect documents for unrelated relationship categories.",
+
+    "common": [
+      {
+        "id": "petitioner_birth_certificate",
+        "name": "Petitioner's Birth Certificate",
+        "description": "A copy of the petitioner's birth certificate or applicable civil record showing the petitioner's parent details.",
+        "required": true
+      },
+      {
+        "id": "beneficiary_birth_certificate",
+        "name": "Sibling Beneficiary's Birth Certificate",
+        "description": "A copy of the beneficiary's birth certificate or applicable civil record showing the beneficiary's parent details.",
+        "required": true
+      },
+      {
+        "id": "name_change_records",
+        "name": "Legal Name-Change Records",
+        "description": "Include official documents explaining any differences in the names of either sibling or the claimed common parent, where applicable.",
+        "required": "if_applicable"
+      },
+      {
+        "id": "supporting_family_records",
+        "name": "Supporting Family Records",
+        "description": "Relevant NADRA records, including an FRC where available, may help corroborate the family relationship. These records do not automatically replace the primary evidence required for the particular relationship.",
+        "required": "supporting"
+      }
+    ],
+
+    "by_relationship": {
+      "full": {
+        "heading": "Documents for Full Siblings",
+        "description": "For full siblings, the records should establish that both siblings have the same biological mother and father.",
+        "documents": [
+          {
+            "id": "full_both_birth_certificates",
+            "name": "Both Siblings' Birth Certificates",
+            "description": "Provide the petitioner's and beneficiary's birth certificates showing the same mother and father.",
+            "required": true
+          },
+          {
+            "id": "full_parent_name_evidence",
+            "name": "Evidence Explaining Parent Name Differences",
+            "description": "If the parents' names differ across records, provide official name-change or other reliable supporting documents that explain the differences.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "full_secondary_evidence",
+            "name": "Secondary Evidence or Record-Unavailability Documents",
+            "description": "If primary civil records are unavailable or considered unreliable, obtain evidence of unavailability where appropriate and provide credible secondary records.",
+            "required": "if_applicable"
+          }
+        ]
+      },
+
+      "maternal_half": {
+        "heading": "Documents for Maternal Half-Siblings",
+        "description": "For maternal half-siblings, the key evidence is that both siblings share the same biological mother. The different fathers do not by themselves prevent the relationship from qualifying.",
+        "documents": [
+          {
+            "id": "maternal_both_birth_certificates",
+            "name": "Both Siblings' Birth Certificates",
+            "description": "Provide both birth certificates showing the same mother's name and relevant parent details.",
+            "required": true
+          },
+          {
+            "id": "maternal_mother_name_evidence",
+            "name": "Mother's Name or Identity Evidence",
+            "description": "If the mother's name appears differently across the two records, include official name-change or identity records that explain the difference.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "maternal_frc",
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "description": "An FRC may help corroborate that both siblings are registered as children of the same mother. It is supporting evidence and is not automatically mandatory in every case.",
+            "required": "supporting"
+          },
+          {
+            "id": "maternal_secondary_evidence",
+            "name": "Secondary Evidence or Record-Unavailability Documents",
+            "description": "If a primary birth record is unavailable or unreliable, provide the issuing authority's unavailability statement where appropriate and credible secondary evidence.",
+            "required": "if_applicable"
+          }
+        ]
+      },
+
+      "paternal_half": {
+        "heading": "Documents for Paternal Half-Siblings",
+        "description": "For paternal half-siblings, the evidence must establish that both siblings qualify as children of the same father under U.S. immigration law. The required documents depend on the father's marriage history and each sibling's circumstances.",
+        "documents": [
+          {
+            "id": "paternal_both_birth_certificates",
+            "name": "Both Siblings' Birth Certificates",
+            "description": "Provide both birth certificates showing the common father's name and the relevant parent details.",
+            "required": true
+          },
+          {
+            "id": "paternal_father_marriage_certificates",
+            "name": "Father's Marriage Certificates",
+            "description": "Provide the father's marriage certificate to each sibling's mother where required to establish the relevant marital parent-child relationships.",
+            "required": true
+          },
+          {
+            "id": "paternal_prior_marriage_termination",
+            "name": "Prior Marriage Termination Records",
+            "description": "Provide divorce decrees, death certificates, or other official records showing the legal termination of relevant earlier marriages, where applicable.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "paternal_legitimation",
+            "name": "Legitimation Records",
+            "description": "If a sibling was born outside marriage but was legally legitimated, provide the relevant legal or official records and evidence addressing the applicable law and legal custody requirement.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "paternal_father_child_evidence",
+            "name": "Evidence of a Bona Fide Father-Child Relationship",
+            "description": "If a sibling was not legitimated before age 18, provide evidence that a genuine father-child relationship existed while the sibling was unmarried and under 21. Examples may include financial support, co-residence, school or medical records, correspondence, and evidence of parental involvement.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "paternal_name_evidence",
+            "name": "Evidence Explaining Differences in Names",
+            "description": "Provide official records or reliable supporting evidence explaining differences in the father's or siblings' names.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "paternal_secondary_evidence",
+            "name": "Secondary Evidence or Record-Unavailability Documents",
+            "description": "If relevant primary records are unavailable or unreliable, provide evidence of unavailability where appropriate and credible secondary evidence.",
+            "required": "if_applicable"
+          }
+        ]
+      },
+
+      "step": {
+        "heading": "Documents for Step-Siblings",
+        "description": "For step-siblings, the evidence must establish the marriage that created the step-relationship and show that both siblings were under 18 when that relationship was established.",
+        "documents": [
+          {
+            "id": "step_both_birth_certificates",
+            "name": "Both Siblings' Birth Certificates",
+            "description": "Provide both siblings' birth certificates to establish their identities, parentage, and ages when the step-relationship was created.",
+            "required": true
+          },
+          {
+            "id": "step_marriage_certificate",
+            "name": "Marriage Certificate Creating the Step-Relationship",
+            "description": "Provide the marriage certificate showing the marriage between the relevant parents that established the step-sibling relationship.",
+            "required": true
+          },
+          {
+            "id": "step_prior_marriage_termination",
+            "name": "Prior Marriage Termination Records",
+            "description": "Provide official documents showing that any relevant prior marriages of the natural parents or stepparent were legally terminated, where applicable.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "step_continuity_evidence",
+            "name": "Evidence of a Continuing Family Relationship",
+            "description": "If the marriage creating the step-relationship ended through divorce, death, or legal separation, provide evidence that the family relationship between the step-siblings continued in fact. Examples may include correspondence, calls, visits, photographs, shared family events, financial support, or affidavits from people with personal knowledge.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "step_secondary_evidence",
+            "name": "Secondary Evidence or Record-Unavailability Documents",
+            "description": "If a relevant primary record is unavailable or unreliable, provide evidence of unavailability where appropriate and credible secondary evidence.",
+            "required": "if_applicable"
+          }
+        ]
+      },
+
+      "adopted": {
+        "heading": "Documents for Adopted Siblings",
+        "description": "For an adoptive sibling relationship, the records must establish that the relevant adoption qualifies under U.S. immigration law. The required evidence depends on which sibling was adopted and whether the sibling exception applies.",
+        "documents": [
+          {
+            "id": "adopted_birth_records",
+            "name": "Original Birth Records for the Adopted Sibling or Siblings",
+            "description": "Provide the available original birth records showing the adopted child's birth parentage and identity.",
+            "required": true
+          },
+          {
+            "id": "adopted_final_decree",
+            "name": "Final Adoption Decree or Order",
+            "description": "Provide the final adoption decree or other relevant official evidence establishing a valid adoption under the applicable law.",
+            "required": true
+          },
+          {
+            "id": "adopted_parent_relationship",
+            "name": "Evidence of the Adoptive Parent-Child Relationship",
+            "description": "Provide records showing how the adopted sibling became the legal child of the adoptive parent or parents and how that creates the claimed sibling relationship.",
+            "required": true
+          },
+          {
+            "id": "adopted_age_evidence",
+            "name": "Evidence of the Child's Age at Adoption",
+            "description": "Provide records establishing the adopted child's age when the adoption was completed. The general rule is adoption before age 16. The limited sibling exception may permit adoption before age 18 in qualifying circumstances.",
+            "required": true
+          },
+          {
+            "id": "adopted_sibling_exception",
+            "name": "Evidence Supporting the Sibling Exception",
+            "description": "If relying on the age 16–17 exception, provide evidence that the adopted child is the natural sibling of a child adopted by the same adoptive parent or parents before age 16.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "adopted_legal_custody",
+            "name": "Evidence of at Least 2 Years of Legal Custody",
+            "description": "Provide court or other official records establishing that the adoptive parent had legal custody of the adopted child for at least 2 years.",
+            "required": true
+          },
+          {
+            "id": "adopted_joint_residence",
+            "name": "Evidence of at Least 2 Years of Joint Residence",
+            "description": "Provide reliable records showing that the adopted child lived with the adoptive parent for at least 2 years. The custody and residence periods are assessed separately and do not need to overlap.",
+            "required": true
+          },
+          {
+            "id": "adopted_prior_relationship_effect",
+            "name": "Documents Showing the Effect of the Adoption on Prior Parentage",
+            "description": "Provide relevant legal records where necessary to establish whether the adoption terminated a prior legal parent-child relationship and whether the claimed sibling relationship remains valid for immigration purposes.",
+            "required": "if_applicable"
+          },
+          {
+            "id": "adopted_guardianship_records",
+            "name": "Guardianship or Custody Records",
+            "description": "If the case involves a Pakistani guardianship arrangement, provide the complete court order and related records for legal review. A guardianship order alone does not automatically establish a qualifying adoption.",
+            "required": "if_applicable"
+          }
+        ]
+      }
+    },
+
+    "pakistan_document_notes": [
+      {
+        "title": "NADRA Family Registration Certificate (FRC)",
+        "description": "An FRC can help corroborate family composition and the registered relationships among family members. It is useful supporting evidence, but it does not automatically replace the primary records required for every sibling relationship."
+      },
+      {
+        "title": "Birth Registration Records and CRC/B-Form",
+        "description": "Use the available civil records for each sibling. The Pakistan Reciprocity Schedule identifies accepted civil-document options for immigrant visa processing. Check the applicable document instructions and do not assume one record will satisfy every USCIS evidence requirement."
+      },
+      {
+        "title": "Differences in Names",
+        "description": "Pakistani records may show names in different combinations or spellings. Where names differ, provide official name-change records or other reliable documents that explain the difference and connect the records."
+      },
+      {
+        "title": "Unavailable Civil Records",
+        "description": "If a primary record cannot be obtained, seek written confirmation from the relevant issuing authority where appropriate. USCIS may consider credible secondary evidence when primary evidence is unavailable or unreliable."
+      }
+    ],
+
+    "secondary_evidence": {
+      "heading": "If a Primary Record Is Unavailable",
+      "description": "USCIS may consider secondary evidence when primary evidence is unavailable or unreliable. Examples may include contemporaneous school, medical, religious, or other official records. Affidavits may also be considered when they meet the applicable requirements and are based on personal knowledge.",
+      "examples": [
+        "School admission or enrollment records showing parent details.",
+        "Medical or immunization records identifying a parent.",
+        "Religious records created around the time of the relevant event.",
+        "Government or household records that identify the family relationship.",
+        "Affidavits from people with personal knowledge of the relevant facts."
+      ],
+      "important_note": "Secondary evidence is evaluated on its reliability and relevance. It should not be treated as an automatic substitute for primary records simply because the primary documents contain inconsistencies."
+    }
+  },
+
+  "translation_standards": {
+    "title": "Ensure Translation Standards",
+    "subtitle": "Prepare complete English translations for every foreign-language document submitted to USCIS.",
+
+    "notice": {
+      "title": "Important Translation Requirement",
+      "description": "Any document submitted to USCIS in a foreign language must be accompanied by a full English translation. The translator must certify that the translation is complete and accurate and that they are competent to translate from the foreign language into English."
+    },
+
+    "steps": [
+      {
+        "number": 1,
+        "title": "Complete English Translation",
+        "description": "Translate the entire document, including relevant stamps, seals, handwritten entries, annotations, and other information appearing on the original."
+      },
+      {
+        "number": 2,
+        "title": "Translator Certification",
+        "description": "Include a signed statement confirming that the translation is complete and accurate and that the translator is competent to translate into English."
+      },
+      {
+        "number": 3,
+        "title": "Translator Information",
+        "description": "Include the translator's identifying and contact information with the certification so the translation can be associated with the person who prepared it."
+      },
+      {
+        "number": 4,
+        "title": "Keep Original and Translation Together",
+        "description": "Submit the original-language document together with its corresponding English translation. Make sure the pages and attachments are complete and readable."
+      }
+    ],
+
+    "sample_certification": "I certify that I am competent to translate from [Language] into English and that the attached translation is complete and accurate to the best of my knowledge and ability.",
+
+    "clarification": "USCIS requires a competent translator's certification of completeness and accuracy. The general regulation does not impose a universal requirement that the translator be a licensed professional, that the translation be notarized, or that every translator be an unrelated third party."
+  },
+
+  "final_review": {
+    "title": "Review & Finalize",
+    "subtitle": "Use this final review to check that the evidence for your selected sibling relationship is complete and organized.",
+
+    "common_checks": [
+      {
+        "id": "review_relationship_selected",
+        "label": "The correct sibling relationship category has been identified."
+      },
+      {
+        "id": "review_both_identity_records",
+        "label": "The petitioner's and beneficiary's identity and civil records are included."
+      },
+      {
+        "id": "review_common_parent",
+        "label": "The evidence establishes the claimed common parent or qualifying legal family relationship."
+      },
+      {
+        "id": "review_name_differences",
+        "label": "Any differences in names, spellings, dates, or parent details are explained with supporting records."
+      },
+      {
+        "id": "review_translations",
+        "label": "Every foreign-language document includes a complete English translation and translator certification."
+      },
+      {
+        "id": "review_readability",
+        "label": "All copies are complete, legible, and include relevant pages, stamps, seals, and attachments."
+      },
+      {
+        "id": "review_secondary_evidence",
+        "label": "Where primary records are unavailable or unreliable, the unavailability and supporting secondary evidence have been addressed."
+      }
+    ],
+
+    "relationship_checks": {
+      "full": [
+        {
+          "id": "review_full_common_parent",
+          "label": "Both birth certificates show the same mother and father."
+        }
+      ],
+      "maternal_half": [
+        {
+          "id": "review_maternal_common_mother",
+          "label": "Both siblings' records establish the same biological mother."
+        }
+      ],
+      "paternal_half": [
+        {
+          "id": "review_paternal_marriages",
+          "label": "The relevant marriage certificates and prior-marriage termination records are included, where applicable."
+        },
+        {
+          "id": "review_paternal_child_status",
+          "label": "For each sibling born outside marriage, the applicable legitimation or bona fide father-child relationship evidence has been reviewed."
+        }
+      ],
+      "step": [
+        {
+          "id": "review_step_age",
+          "label": "Records establish that both siblings were under 18 when the step-relationship was created."
+        },
+        {
+          "id": "review_step_marriage",
+          "label": "The marriage certificate creating the step-relationship and relevant prior-marriage termination records are included."
+        },
+        {
+          "id": "review_step_continuity",
+          "label": "If the marriage ended, evidence of the continuing family relationship between the step-siblings is included where applicable."
+        }
+      ],
+      "adopted": [
+        {
+          "id": "review_adoption_decree",
+          "label": "The final adoption decree or other relevant official adoption evidence is included."
+        },
+        {
+          "id": "review_adoption_age",
+          "label": "The adoption timing and any applicable sibling exception have been reviewed."
+        },
+        {
+          "id": "review_adoption_custody",
+          "label": "Evidence of at least 2 years of legal custody is included for each adopted child, where required."
+        },
+        {
+          "id": "review_adoption_residence",
+          "label": "Evidence of at least 2 years of joint residence is included for each adopted child, where required."
+        },
+        {
+          "id": "review_adoption_parentage",
+          "label": "The records establish the qualifying adoptive parent-child relationship and its effect on the claimed sibling relationship."
+        }
+      ]
+    },
+
+    "closing_notice": {
+      "title": "Important Reminder",
+      "description": "This guide helps you identify and organize documents that may support an F-4 sibling petition. It is not an official USCIS checklist, a legal eligibility determination, or a guarantee of approval. USCIS reviews each petition based on the applicable law, the facts of the case, and the evidence submitted."
+    }
+  },
+
+  "sources": [
+    {
+      "label": "USCIS – Bringing Siblings to Live in the United States",
+      "url": "https://www.uscis.gov/family/family-us-citizens/siblings/bringing-siblings-live-united-states-permanent-residents",
+      "purpose": "Petitioner requirements and initial sibling petition evidence."
+    },
+    {
+      "label": "8 CFR § 204.2 – Petitions for Relatives",
+      "url": "https://www.ecfr.gov/current/title-8/section-204.2",
+      "purpose": "Primary and secondary evidence for sibling, paternal half-sibling, step-sibling, and related family relationships."
+    },
+    {
+      "label": "9 FAM 102.8 – Family-Based Relationships",
+      "url": "https://fam.state.gov/fam/09FAM/09FAM010208.html",
+      "purpose": "Department of State guidance on sibling relationships, common-parent requirements, step-siblings, and adoptive siblings."
+    },
+    {
+      "label": "USCIS – Form I-130 Instructions",
+      "url": "https://www.uscis.gov/sites/default/files/document/forms/i-130instr.pdf",
+      "purpose": "Relationship-specific initial evidence and filing instructions."
+    },
+    {
+      "label": "USCIS – DNA Evidence of Sibling Relationships",
+      "url": "https://www.uscis.gov/sites/default/files/USCIS/Laws/Memoranda/2018/2018-04-17-PM-DNA-Evidence-of-Sibling-Relationships.pdf",
+      "purpose": "USCIS guidance on primary evidence, secondary evidence, and possible DNA evidence in sibling cases."
+    },
+    {
+      "label": "USCIS Policy Manual – Adoption Definition and Order Validity",
+      "url": "https://www.uscis.gov/policy-manual/volume-5-part-a-chapter-4",
+      "purpose": "Effect of a qualifying adoption on birth-parent and adoptive-parent relationships."
+    },
+    {
+      "label": "USCIS Policy Manual – Adoption Eligibility Requirements",
+      "url": "https://www.uscis.gov/policy-manual/volume-3-part-d-chapter-2",
+      "purpose": "Adoption timing, sibling exception, legal custody, and joint residence requirements."
+    },
+    {
+      "label": "U.S. Department of State – Pakistan Reciprocity Schedule",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html",
+      "purpose": "Pakistan-specific civil-document information, including birth and family records."
+    },
+    {
+      "label": "Matter of Mourillon, 18 I&N Dec. 122 (BIA 1981)",
+      "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2012/08/14/2882.pdf",
+      "purpose": "Continuing step-family relationship after the marriage creating the relationship ends."
+    },
+    {
+      "label": "8 CFR § 103.2 – Benefit Requests",
+      "url": "https://www.ecfr.gov/current/title-8/section-103.2",
+      "purpose": "Foreign-language document translation requirements."
+    }
+  ]
+}
