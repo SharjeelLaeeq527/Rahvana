@@ -19,7 +19,9 @@ import {
   upgradeCTA,
   getEffectiveEntitlement,
 } from "@/lib/entitlements/helpers";
-import { getBaseVisaCategory, UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/candidateSyncService";
+import { UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/candidateSyncService";
+import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
+import { parseJourneyKey } from "@/lib/candidate/candidateKeys";
 
 export interface PlanContextValue {
   /** The real tier from DB for the active journey/category (unaffected by dev override). */
@@ -97,12 +99,24 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   // Active category determination
   const activeCategory =
     candidateCtx?.activeCandidate?.visaCategory || candidateCtx?.activeJourneyBase;
+  // Journey base (CR-2 -> IR-2): a CR-2 child's plan lives on the IR-2 journey rows.
   const normalizedCategory = activeCategory
-    ? getBaseVisaCategory(activeCategory)
+    ? journeyBaseCategory(activeCategory)
     : UNKNOWN_VISA_CATEGORY;
 
   // Derive the active journey's specific real tier from journeyTiers or fallback
+  const activeJourneyKey = candidateCtx?.activeJourneyKey?.toLowerCase() ?? "";
   const realTier: PlanTier = useMemo(() => {
+    // Candidate 2+ (key "ir5_candidate2") use only their own journey row: one that
+    // was never bought, or was cancelled, must not borrow candidate-1's tier from
+    // the category entry below (which is built from primary rows only).
+    if (activeJourneyKey.includes("_")) {
+      return (
+        journeyTiers[activeJourneyKey] ??
+        journeyTiers[activeJourneyKey.replace(/[^a-z0-9]/g, "")] ??
+        "free"
+      );
+    }
     if (normalizedCategory !== UNKNOWN_VISA_CATEGORY && journeyTiers[normalizedCategory]) {
       return journeyTiers[normalizedCategory];
     }
@@ -112,14 +126,12 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     }
     // Legacy single-journey fallback
     return accountTier;
-  }, [normalizedCategory, journeyTiers, accountTier]);
+  }, [activeJourneyKey, normalizedCategory, journeyTiers, accountTier]);
 
-  // If candidate is in Free Preview mode, force effective tier to 'free'
+  // Respect the journey-level subscription (realTier).
+  // Only force 'free' if the candidate is explicitly marked in Free Preview mode.
   const isCandidatePreview = Boolean(
-    candidateCtx &&
-      (candidateCtx.activeCandidate?.isPreview ||
-        candidateCtx.activeCandidateTier === "free" ||
-        candidateCtx.activeCandidate?.tier === "free")
+    candidateCtx?.activeCandidate?.isPreview
   );
 
   const effectiveJourneyTier = isCandidatePreview ? "free" : realTier;
@@ -204,8 +216,12 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
               tiersMap[rawKey] = tier;
               tiersMap[cleanKey] = tier;
 
-              const baseCat = getBaseVisaCategory(j.journey_type);
-              if (baseCat !== UNKNOWN_VISA_CATEGORY) {
+              // Category entry = best slot-1 (base) journey of the category (variant rows
+              // such as "ir5" / "ir5-journey" collapse here). Slot 2+ rows are looked up
+              // by their own key. Keyed by journey base, so CR-2 shares IR-2's entry.
+              const parsed = parseJourneyKey(j.journey_type);
+              const baseCat = parsed.base;
+              if (baseCat !== UNKNOWN_VISA_CATEGORY && parsed.slot === 1) {
                 const currentRank = TIER_RANK[tiersMap[baseCat] || "free"] ?? 0;
                 const newRank = TIER_RANK[tier] ?? 0;
                 if (newRank >= currentRank) {

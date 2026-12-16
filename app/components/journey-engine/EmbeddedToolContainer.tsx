@@ -1,10 +1,10 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { MessageSquare, Wrench } from "lucide-react";
+import { MessageSquare, Wrench, Wand2, ChevronLeft, FileText, ArrowRight } from "lucide-react";
 import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 import { useCandidate } from "@/app/context/CandidateContext";
-import { usePlan } from "@/app/context/PlanContext";
+import { usePlan, PlanContext } from "@/app/context/PlanContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { useDocumentVaultStore } from "@/lib/document-vault/store";
 import {
@@ -18,6 +18,9 @@ import {
 import { getEffectiveDocDef } from "@/app/components/journey-engine/StepView";
 import { DocActionModal } from "./components/DocActionModal";
 import { DocumentUploadModal } from "@/app/components/document-vault/DocumentUploadModal";
+import { ToolSurfaceProvider } from "@/components/tools/layout";
+import { SponsorshipCalculatorLayout } from "@/components/tools/SponsorshipCalculatorLayout";
+import { Planner221gLayout } from "@/app/(tools)/(visa)/221g-action-planner/components/Planner221gLayout";
 // Consultation is opened directly from the journey Services toolbox and must appear
 // instantly as a full-screen overlay (no Suspense loading flash), so it is statically
 // imported here rather than React.lazy — mirroring how the step-based Medical/PCC
@@ -36,12 +39,13 @@ const DocumentTranslationTool = React.lazy(
 const PdfToolkitTool = React.lazy(() => import("@/components/tools/PdfToolkitTool"));
 const SnapAndSignTool = React.lazy(() => import("@/components/tools/SnapAndSignTool"));
 const DqStatusCheckTool = React.lazy(() => import("@/components/tools/DqStatusCheckTool"));
+const CspaAgeCheckerTool = React.lazy(() => import("@/components/tools/CspaAgeCheckerTool"));
 const MedicalAppointmentTool = React.lazy(
   () => import("@/components/tools/MedicalAppointmentTool")
 );
 const PccFilingTool = React.lazy(() => import("@/components/tools/PccFilingTool"));
-const InterviewPrepTool = React.lazy(() =>
-  import("./components/InterviewPrepTool").then((m) => ({ default: m.InterviewPrepTool }))
+const InterviewPreparationPage = React.lazy(() =>
+  import("@/app/(tools)/interview-prep/page").then((m) => ({ default: m.default }))
 );
 const Input221gTool = React.lazy(() =>
   import("./components/Input221gTool").then((m) => ({ default: m.Input221gTool }))
@@ -54,6 +58,7 @@ const MultiStepForm = React.lazy(() =>
     default: m.MultiStepForm,
   }))
 );
+const VisaFormSelector = React.lazy(() => import("@/app/(tools)/(visa)/visa-forms/page"));
 // const MedicalExamTool = React.lazy(() =>
 //   import("./components/MedicalExamTool").then((m) => ({ default: m.MedicalExamTool }))
 // );
@@ -75,6 +80,8 @@ const MultiStepForm = React.lazy(() =>
 
 import { GuidePageOverlay } from "@/app/components/shared/GuidePageOverlay";
 import { getOverlayPageRoute } from "@/lib/constants/journey-app-groups";
+import { resolveCategorySlug } from "@/lib/interview-prep/journey-category-map";
+import { CSPA_METADATA_KEY, cspaInputFromJourney } from "@/lib/tools/cspa/journeyPrefill";
 
 interface EmbeddedToolContainerProps {
   toolKey: string;
@@ -87,6 +94,10 @@ interface EmbeddedToolContainerProps {
    *  module cards), completing the service should also tick that step off. Passed by
    *  RoadmapLayoutEngine when a step card launches a tool via the shared breadcrumb. */
   autoCompleteStepKey?: string | null;
+  /** Opens another toolbox item in place of this one (the dashboard's launchTool).
+   *  When set, the service skin shows a switcher between the four services; the
+   *  target still goes through this container's plan gate. */
+  onSwitchTool?: (toolKey: string) => void;
 }
 
 function ToolSkeleton() {
@@ -132,6 +143,19 @@ function InlineJourneyGuidePage({
   );
 }
 
+/** Toolbox keys whose tool renders the shared ToolLayout (components/tools/layout). */
+const TOOL_LAYOUT_KEYS = new Set([
+  "interview_prep",
+  "action_221g",
+  "sponsorship_calculator",
+  "passport_photo",
+  "pdf_toolkit",
+  "snap_and_sign",
+  "dq_status_check",
+  "cspa_checker",
+  "visa_forms",
+]);
+
 function Journey221gEmbeddedTool({
   state,
   actions,
@@ -172,9 +196,9 @@ function Journey221gEmbeddedTool({
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+    <Planner221gLayout>
       {isEditing || !hasSavedSelections ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div>
           <div className="mb-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               221(g) Refusal Worksheet
@@ -197,21 +221,21 @@ function Journey221gEmbeddedTool({
           />
         </div>
       ) : (
-        <div className="flex flex-col gap-4 pt-3">
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between rounded-xl border border-[var(--tool-accent)]/25 bg-[var(--tool-accent-tint)] p-4">
             <div>
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-bold text-[var(--tool-accent-dark)]">
                 Action Plan generated for your logged 221(g) requirements
               </span>
             </div>
             <button
               onClick={() => setIsEditing(true)}
-              className="text-xs font-bold text-[#0d7377] hover:underline dark:text-teal-400"
+              className="text-xs font-bold text-[var(--tool-accent)] hover:underline"
             >
               Edit 221(g) Selections
             </button>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div>
             <Respond221gTool
               tool={{ type: "respond_221g" }}
               state={state || {}}
@@ -254,7 +278,7 @@ function Journey221gEmbeddedTool({
           }}
         />
       )}
-    </div>
+    </Planner221gLayout>
   );
 }
 
@@ -269,78 +293,43 @@ function JourneyVisaFormsEmbeddedTool({
   initialFormCode?: string;
   onClose?: () => void;
 }) {
-  const category = (journeyContext?.journeyCategory || "").toUpperCase();
-  const availableForms = React.useMemo(() => {
-    if (category.includes("IR-1") || category.includes("CR-1")) {
-      return [
-        { code: "i130", label: "I-130", title: "Petition for Alien Relative" },
-        { code: "i130a", label: "I-130A", title: "Supplemental Info for Spouse Beneficiary" },
-        { code: "ds260", label: "DS-260", title: "Online Immigrant Visa Application" },
-        { code: "i864", label: "I-864", title: "Affidavit of Support" },
-        { code: "i864ez", label: "I-864EZ", title: "Affidavit of Support (Short Form)" },
-        { code: "i864a", label: "I-864A", title: "Contract Between Sponsor & Household Member" },
-        { code: "g1450", label: "G-1450", title: "Credit Card Payment Authorization" },
-      ];
-    }
-    if (category.includes("IR-5")) {
-      return [
-        { code: "i130", label: "I-130", title: "Petition for Alien Relative (Parent)" },
-        { code: "ds260", label: "DS-260", title: "Online Immigrant Visa Application" },
-        { code: "i864", label: "I-864", title: "Affidavit of Support" },
-        { code: "i864ez", label: "I-864EZ", title: "Affidavit of Support (Short Form)" },
-        { code: "i864a", label: "I-864A", title: "Contract Between Sponsor & Household Member" },
-        { code: "g1450", label: "G-1450", title: "Credit Card Payment Authorization" },
-      ];
-    }
-    return [
-      { code: "i130", label: "I-130", title: "Petition for Alien Relative" },
-      { code: "ds260", label: "DS-260", title: "Online Immigrant Visa Application" },
-      { code: "i864", label: "I-864", title: "Affidavit of Support" },
-      { code: "g1450", label: "G-1450", title: "Credit Card Payment Authorization" },
-    ];
-  }, [category]);
-
-  const [selectedForm, setSelectedForm] = React.useState<string>(
-    initialFormCode || availableForms[0]?.code || "i130"
+  const [activeFormCode, setActiveFormCode] = React.useState<string | null>(
+    initialFormCode || null
   );
 
-  return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-2 sm:px-4">
-      {/* Form Picker Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        <span className="mr-1 shrink-0 text-xs font-bold tracking-wider text-slate-500 uppercase">
-          Visa Form:
-        </span>
-        {availableForms.map((form) => {
-          const isSelected = selectedForm === form.code;
-          return (
-            <button
-              key={form.code}
-              onClick={() => setSelectedForm(form.code)}
-              className={`shrink-0 cursor-pointer rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
-                isSelected
-                  ? "bg-[#0d7377] text-white shadow-xs"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-              }`}
-              title={form.title}
-            >
-              <span>{form.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <MultiStepForm
-          key={`${selectedForm}_${journeyContext?.candidateId || "candidate-1"}`}
-          formCode={selectedForm}
+  // When no specific form is active, render the exact same form selector used in standalone!
+  if (!activeFormCode) {
+    return (
+      <div className="w-full">
+        <VisaFormSelector
           mode="journey"
           journeyContext={journeyContext}
           journeyTier={effectiveJourneyTier}
-          isEmbedded={true}
-          onClose={onClose}
+          onSelectForm={(formCode) => setActiveFormCode(formCode)}
+          showHeader={true}
         />
       </div>
+    );
+  }
+
+  // ── Form editor: MultiStepForm ───────────────────────────────────────────────
+  return (
+    <div className="w-full">
+      <MultiStepForm
+        key={`${activeFormCode}_${journeyContext?.candidateId || "candidate-1"}`}
+        formCode={activeFormCode}
+        mode="journey"
+        journeyContext={{
+          ...journeyContext,
+          // Ensure subscriptionTier is always explicitly set so MultiStepForm
+          // never falls back to the account-level plan.tier.
+          subscriptionTier: effectiveJourneyTier,
+        }}
+        journeyTier={effectiveJourneyTier}
+        isEmbedded={true}
+        showHeader={false}
+        onClose={onClose}
+      />
     </div>
   );
 }
@@ -348,8 +337,13 @@ function JourneyVisaFormsEmbeddedTool({
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { useJourneyPlan } from "@/app/context/useJourneyPlan";
 import { TOOL_FEATURE_MAP } from "@/lib/constants/journey-app-groups";
+import {
+  SERVICE_TOOL_KEYS,
+  ServiceSwitcherContext,
+  type ServiceSwitcherValue,
+} from "@/components/tools/service-skin/ServiceSwitcherContext";
 import { useJourneyServiceStatus } from "@/lib/journey/useJourneyServiceStatus";
-import { Lock, ArrowRight } from "lucide-react";
+import { Lock } from "lucide-react";
 
 function LockedToolGate({
   featureKey,
@@ -413,9 +407,10 @@ export function EmbeddedToolContainer({
   data,
   onClose,
   autoCompleteStepKey,
+  onSwitchTool,
 }: EmbeddedToolContainerProps) {
   const { journeySlug, candidateId } = useJourneyEnvironment();
-  const { activeCandidate } = useCandidate();
+  const { activeCandidate, activeJourneyKey } = useCandidate();
   const { profile } = useUserProfile();
 
   const resolvedState = state as
@@ -428,10 +423,32 @@ export function EmbeddedToolContainer({
       }
     | undefined;
 
-  const effectiveJourneyTier =
-    resolvedState?.subscriptionTier ?? resolvedState?.subscription_tier ?? journeyTier ?? "free";
+  const accountPlan = usePlan();
+  const rawCandidateTier = activeCandidate?.tier;
+  const rawStateTier = resolvedState?.subscriptionTier ?? resolvedState?.subscription_tier;
+  // plan.journeyTiers is keyed by journey_type: look it up by the active candidate's
+  // journey key (category slot), not by candidate id / row id (those never matched).
+  const tierKey = (activeJourneyKey || "").toLowerCase();
+  const journeyTiersTier =
+    accountPlan?.journeyTiers?.[tierKey] ||
+    accountPlan?.journeyTiers?.[tierKey.replace(/[^a-z0-9]/g, "")];
 
-  const plan = useJourneyPlan(resolvedState || { subscriptionTier: effectiveJourneyTier });
+  const effectiveJourneyTier =
+    rawStateTier && rawStateTier !== "free"
+      ? rawStateTier
+      : rawCandidateTier && rawCandidateTier !== "free"
+        ? rawCandidateTier
+        : journeyTiersTier && journeyTiersTier !== "free"
+          ? journeyTiersTier
+          : journeyTier && journeyTier !== "free"
+            ? journeyTier
+            : (rawStateTier ?? rawCandidateTier ?? journeyTiersTier ?? journeyTier ?? "free");
+
+  const plan = useJourneyPlan({
+    ...resolvedState,
+    subscriptionTier: effectiveJourneyTier,
+    subscription_tier: effectiveJourneyTier,
+  });
   const featureKey = TOOL_FEATURE_MAP[toolKey];
   const isToolLocked = featureKey ? plan.isLocked(featureKey) : false;
 
@@ -565,49 +582,50 @@ export function EmbeddedToolContainer({
             ?.state ||
           "";
         return (
-          <SponsorshipCalculatorTool
-            isOpen={true}
-            onClose={onClose ?? (() => {})}
-            embedded
-            mode="journey"
-            journeyContext={journeyContext}
-            journeyTier={effectiveJourneyTier}
-            initialData={{
-              ...(draft?.data || savedResult?.raw || {}),
-              state: sponsorState,
-            }}
-            initialStep={draft?.stepIdx ?? (savedResult ? 10 : 0)}
-            lockState={Boolean(sponsorState)}
-            onProgressChange={(d) => {
-              (
-                actions as { updateMetadata?: (u: Record<string, unknown>) => void }
-              )?.updateMetadata?.({ sponsorshipDraft: d });
-            }}
-            onSave={(result) => {
-              (
-                actions as { updateMetadata?: (u: Record<string, unknown>) => void }
-              )?.updateMetadata?.({ sponsorshipResult: result, sponsorshipDraft: null });
-              // Auto-complete the originating step when launched from one.
-              if (autoCompleteStepKey) {
-                const alreadyComplete = (
-                  state as { completedSteps?: Set<string> } | undefined
-                )?.completedSteps?.has?.(autoCompleteStepKey);
-                if (!alreadyComplete) {
-                  (actions as { toggleComplete?: (id: string) => void })?.toggleComplete?.(
-                    autoCompleteStepKey
-                  );
+          <SponsorshipCalculatorLayout>
+            <SponsorshipCalculatorTool
+              isOpen={true}
+              onClose={onClose ?? (() => {})}
+              embedded
+              mode="journey"
+              journeyContext={journeyContext}
+              journeyTier={effectiveJourneyTier}
+              initialData={{
+                ...(draft?.data || savedResult?.raw || {}),
+                state: sponsorState,
+              }}
+              initialStep={draft?.stepIdx ?? (savedResult ? 10 : 0)}
+              lockState={Boolean(sponsorState)}
+              onProgressChange={(d) => {
+                (
+                  actions as { updateMetadata?: (u: Record<string, unknown>) => void }
+                )?.updateMetadata?.({ sponsorshipDraft: d });
+              }}
+              onSave={(result) => {
+                (
+                  actions as { updateMetadata?: (u: Record<string, unknown>) => void }
+                )?.updateMetadata?.({ sponsorshipResult: result, sponsorshipDraft: null });
+                // Auto-complete the originating step when launched from one.
+                if (autoCompleteStepKey) {
+                  const alreadyComplete = (
+                    state as { completedSteps?: Set<string> } | undefined
+                  )?.completedSteps?.has?.(autoCompleteStepKey);
+                  if (!alreadyComplete) {
+                    (actions as { toggleComplete?: (id: string) => void })?.toggleComplete?.(
+                      autoCompleteStepKey
+                    );
+                  }
                 }
-              }
-              onClose?.();
-            }}
-          />
+                onClose?.();
+              }}
+            />
+          </SponsorshipCalculatorLayout>
         );
       }
 
       case "passport_photo":
         return (
           <PassportPhotoTool
-            showHeader={false}
             showRequirements={true}
             mode="journey"
             journeyContext={journeyContext}
@@ -663,10 +681,26 @@ export function EmbeddedToolContainer({
           />
         );
 
-      // case "interview_prep":
-      //   return (
-
-      //   );
+      case "interview_prep": {
+        const interviewCategorySlug =
+          (data as any)?.categorySlug ||
+          (data as any)?.category_slug ||
+          resolveCategorySlug(journeyCategory) ||
+          "ir-1-spouse";
+        return (
+          <PlanContext.Provider value={plan}>
+            <div className="w-full">
+              <InterviewPreparationPage
+                isEmbedded={true}
+                journeyId={journeyContext.journeyId || journeyContext.backendId || null}
+                journeyCategory={journeyCategory}
+                categorySlug={interviewCategorySlug}
+                journeyTier={effectiveJourneyTier}
+              />
+            </div>
+          </PlanContext.Provider>
+        );
+      }
 
       case "action_221g":
         return (
@@ -689,6 +723,8 @@ export function EmbeddedToolContainer({
       case "birth_certificate_guide":
       case "frc_guide":
       case "marriage_guide":
+      case "step_parent_guide":
+      case "adoptive_parent_guide":
         return (
           <InlineJourneyGuidePage
             toolKey={toolKey}
@@ -719,47 +755,60 @@ export function EmbeddedToolContainer({
 
       case "pdf_toolkit":
         return (
-          <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-            <PdfToolkitTool
-              showHeader={false}
-              mode="journey"
-              journeyContext={journeyContext}
-              journeyTier={effectiveJourneyTier}
-            />
-          </div>
+          <PdfToolkitTool
+            mode="journey"
+            journeyContext={journeyContext}
+            journeyTier={effectiveJourneyTier}
+          />
         );
 
       case "snap_and_sign":
         return (
-          <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-            <SnapAndSignTool
-              showHeader={false}
-              showTips={true}
-              mode="journey"
-              journeyContext={journeyContext}
-              journeyTier={effectiveJourneyTier}
-            />
-          </div>
+          <SnapAndSignTool
+            showTips={true}
+            mode="journey"
+            journeyContext={journeyContext}
+            journeyTier={effectiveJourneyTier}
+          />
         );
 
       case "dq_status_check":
         return (
-          <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-            <DqStatusCheckTool
-              showHeader={false}
-              mode="journey"
-              journeyContext={journeyContext}
-              journeyTier={effectiveJourneyTier}
-            />
-          </div>
+          <DqStatusCheckTool
+            mode="journey"
+            journeyContext={journeyContext}
+            journeyTier={effectiveJourneyTier}
+          />
         );
+
+      case "cspa_checker": {
+        // Free tool. Pre-fill reads only THIS journey (its saved check, the eligibility quest
+        // answers) and the active candidate's date of birth when that candidate is the child.
+        const childDob =
+          activeCandidate?.relation === "Child" ? activeCandidate.dateOfBirth : undefined;
+        return (
+          <CspaAgeCheckerTool
+            mode="journey"
+            journeyContext={journeyContext}
+            journeyTier={effectiveJourneyTier}
+            initialInput={cspaInputFromJourney(resolvedState?.metadata, childDob)}
+            // A journey that already saved a check opens on the checker, not the intro.
+            skipIntro={!!resolvedState?.metadata?.[CSPA_METADATA_KEY]}
+            onSave={(record) => {
+              (
+                actions as { updateMetadata?: (u: Record<string, unknown>) => void }
+              )?.updateMetadata?.({ [CSPA_METADATA_KEY]: record });
+            }}
+          />
+        );
+      }
 
       case "visa_forms":
         return (
           <JourneyVisaFormsEmbeddedTool
             journeyContext={journeyContext}
             effectiveJourneyTier={effectiveJourneyTier}
-            initialFormCode={(data as any)?.formCode || (data as any)?.form_id || "i130"}
+            initialFormCode={(data as any)?.formCode || (data as any)?.form_id}
             onClose={onClose}
           />
         );
@@ -777,15 +826,37 @@ export function EmbeddedToolContainer({
     }
   };
 
+  // Service switcher (Consultation / Medical / Police / Translation). Switching re-launches
+  // through the dashboard, so the target is gated by this same container (LockedToolGate).
+  const isSkinnedService =
+    Object.values(SERVICE_TOOL_KEYS).includes(toolKey) || toolKey === "document_translation";
+  const serviceSwitcher: ServiceSwitcherValue | null =
+    onSwitchTool && isSkinnedService
+      ? {
+          select: (service) => onSwitchTool(SERVICE_TOOL_KEYS[service]),
+          isLocked: (service) => {
+            const key = TOOL_FEATURE_MAP[SERVICE_TOOL_KEYS[service]];
+            return key ? plan.isLocked(key) : false;
+          },
+        }
+      : null;
+
   const isDocTranslation = toolKey === "doc_translation" || toolKey === "document_translation";
+  // Tools on the shared ToolLayout draw their own band and bench edge to edge, exactly as on
+  // their standalone page, so the container adds no padding around them.
+  const isFullBleedTool = toolKey === "visa_forms" || TOOL_LAYOUT_KEYS.has(toolKey);
 
   return (
     <div
-      className={`animate-in fade-in w-full pb-10 duration-200 ${
-        isDocTranslation ? "pt-10" : "pt-4 sm:pt-6"
+      className={`animate-in fade-in w-full duration-200 ${
+        isFullBleedTool ? "pt-0 pb-0" : isDocTranslation ? "pt-10 pb-10" : "pt-4 pb-10 sm:pt-6"
       }`}
     >
-      <Suspense fallback={<ToolSkeleton />}>{renderToolComponent()}</Suspense>
+      {/* Every tool renders the same UI as on its standalone page; this tells the shared
+          layout it sits inside a journey (no site-header offset, no Quick Access bookmark). */}
+      <ToolSurfaceProvider placement="journey">
+        <Suspense fallback={<ToolSkeleton />}>{renderToolComponent()}</Suspense>
+      </ToolSurfaceProvider>
     </div>
   );
 }

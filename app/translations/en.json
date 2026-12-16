@@ -3616,7 +3616,7 @@
     "progressSteps": {
       "location": "Location",
       "amcInfo": "AMC Info",
-      "hi": "HI",
+      "hi": "Basic Info",
       "info": "Info",
       "passport": "Passport",
       "docs": "Docs",
@@ -3659,7 +3659,7 @@
         "tourist": "Tourist Visa",
         "other": "Other"
       },
-      " p": "Have you had medical examination done before for USA?",
+      "hadMedicalBefore": "Have you had medical examination done before for USA?",
       "selectYesNo": "Select Yes or No",
       "yes": "Yes",
       "no": "No",

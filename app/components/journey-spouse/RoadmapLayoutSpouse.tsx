@@ -6,7 +6,6 @@ import { DashboardView } from "./DashboardView";
 import { EmbeddedToolContainer } from "@/app/components/journey-engine/EmbeddedToolContainer";
 import { getAppGroupItemLabel } from "@/lib/constants/journey-app-groups";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
-import { JourneyFavoritesTray } from "@/app/components/journey-engine/JourneyFavoritesTray";
 import { ChapterView } from "./ChapterView";
 import { WizardState } from "@/app/(main)/dashboard/hooks/useWizard";
 import { getActiveStepsForStage } from "./journeyHelpers";
@@ -55,6 +54,12 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
   const [view, setView] = useState<ViewType>("dashboard");
   const [selectedChapterIdx, setSelectedChapterIdx] = useState<number>(0);
   const [activeToolKey, setActiveToolKey] = useState<string | null>(null);
+
+  const [activeToolAutoCompleteStep, setActiveToolAutoCompleteStep] = useState<string | null>(null);
+  const launchTool = (toolKey: string, autoCompleteStepKey?: string | null) => {
+    setActiveToolAutoCompleteStep(autoCompleteStepKey ?? null);
+    setActiveToolKey(toolKey);
+  };
   const [journeyOverlayName, setJourneyOverlayName] = useState<string | null>(null);
 
   useEffect(() => {
@@ -64,12 +69,6 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
     window.addEventListener("journey-overlay-name", handleOverlayName);
     return () => window.removeEventListener("journey-overlay-name", handleOverlayName);
   }, []);
-
-  const [activeToolAutoCompleteStep, setActiveToolAutoCompleteStep] = useState<string | null>(null);
-  const launchTool = (toolKey: string, autoCompleteStepKey?: string | null) => {
-    setActiveToolAutoCompleteStep(autoCompleteStepKey ?? null);
-    setActiveToolKey(toolKey);
-  };
 
   const { showToast } = useToast();
   const { user } = useAuth();
@@ -301,10 +300,6 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <JourneyPlanBadge tier={state.subscriptionTier} />
-          <JourneyFavoritesTray
-            journeyId={state.backendId}
-            onLaunchTool={(componentKey) => launchTool(componentKey)}
-          />
         </div>
 
         {/* Right-side toolbar */}
@@ -364,9 +359,11 @@ export default function RoadmapLayoutSpouse({ data, state, actions }: RoadmapLay
             toolKey={activeToolKey}
             onClose={() => setActiveToolKey(null)}
             autoCompleteStepKey={activeToolAutoCompleteStep}
+            onSwitchTool={(key) => launchTool(key)}
             data={data}
             state={state}
             actions={actions}
+            journeyTier={state.subscriptionTier}
           />
         ) : (
           <>

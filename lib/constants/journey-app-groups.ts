@@ -1,4 +1,6 @@
 import { AppGroup } from "@/types/app-groups";
+import { getGuideById, isGuideRelevantToVisaCategory } from "@/lib/guides/guideRegistry";
+import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 
 export const JOURNEY_APP_GROUPS: AppGroup[] = [
   {
@@ -32,6 +34,16 @@ export const JOURNEY_APP_GROUPS: AppGroup[] = [
         iconName: "Calculator",
         category: "tools",
         componentKey: "sponsorship_calculator",
+      },
+      {
+        // Free (TOOL_FEATURE_MAP null). Child categories only: CSPA age-out applies to a child.
+        id: "cspa-age-checker",
+        label: "CSPA Age-Out Checker",
+        description: "Check if your child can still apply as a child after turning 21.",
+        iconName: "CalendarCheck",
+        category: "tools",
+        componentKey: "cspa_checker",
+        visaCategories: ["IR-2", "CR-2"],
       },
       {
         id: "dq-status-check",
@@ -139,6 +151,30 @@ export const JOURNEY_APP_GROUPS: AppGroup[] = [
         category: "guides",
         componentKey: "polio_vaccination_guide",
       },
+      {
+        id: "step-parent-guide",
+        label: "Step-Parent Guide",
+        description: "USCIS roadmap for sponsoring step-parents and marriage rules.",
+        iconName: "BookOpen",
+        category: "guides",
+        componentKey: "step_parent_guide",
+      },
+      {
+        id: "adoptive-parent-guide",
+        label: "Adoptive Parent Guide",
+        description: "USCIS adoption criteria and legal guardianship requirements.",
+        iconName: "BookOpen",
+        category: "guides",
+        componentKey: "adoptive_parent_guide",
+      },
+      {
+        id: "child-citizenship-guide",
+        label: "Child Citizenship Guide",
+        description: "U.S. citizenship through a U.S. citizen parent: at birth, INA § 320, or INA § 322.",
+        iconName: "BookOpen",
+        category: "guides",
+        componentKey: "child_citizenship_guide",
+      },
     ],
   },
   {
@@ -191,6 +227,7 @@ export const TOOL_FEATURE_MAP: Record<string, string | null> = {
   interview_prep: "basic_interview_prep",
   sponsorship_calculator: "sponsorship_calc",
   dq_status_check: "dq_status_check",
+  cspa_checker: null,
   passport_photo: "photo_booth",
   pdf_toolkit: "pdf_toolkit",
   snap_and_sign: "snap_sign",
@@ -205,6 +242,9 @@ export const TOOL_FEATURE_MAP: Record<string, string | null> = {
   marriage_guide: "guide_nikah_nama",
   pcc_guide: "guide_police",
   polio_vaccination_guide: "polio_certificate",
+  step_parent_guide: null,
+  adoptive_parent_guide: null,
+  child_citizenship_guide: null,
 
   // Services
   expert_consultation: "expert_consultation",
@@ -212,7 +252,6 @@ export const TOOL_FEATURE_MAP: Record<string, string | null> = {
   medical_appointment: "medical_booking",
   doc_translation: "document_translation",
 };
-
 
 /**
  * Guide/service app-group items that are real pages under `app/(tools)/...`.
@@ -229,9 +268,28 @@ export const OVERLAY_PAGE_ROUTES: Record<string, string> = {
   marriage_guide: "/guides/nikah-nama-guide",
   pcc_guide: "/guides/police-verification-guide",
   polio_vaccination_guide: "/guides/polio-vaccination-guide",
+  step_parent_guide: "/guides/step-parent-guide",
+  adoptive_parent_guide: "/guides/adoptive-parent-guide",
+  child_citizenship_guide: "/guides/child-citizenship-guide",
 
   // Services that have their own tool page
   police_verification: "/police-verification",
+};
+
+/**
+ * Maps app-group component keys to their registered guide ID in guideRegistry.
+ */
+export const COMPONENT_KEY_TO_GUIDE_ID: Record<string, string> = {
+  passport_guide: "passport",
+  cnic_guide: "cnic",
+  birth_certificate_guide: "birth-certificate",
+  frc_guide: "frc",
+  marriage_guide: "marriage-certificate",
+  pcc_guide: "police-verification",
+  polio_vaccination_guide: "vaccinations",
+  step_parent_guide: "step-parent",
+  adoptive_parent_guide: "adoptive-parent",
+  child_citizenship_guide: "child-citizenship",
 };
 
 /** Returns the in-place overlay route for a componentKey, or null if it has none. */
@@ -249,5 +307,41 @@ export function getAppGroupItemLabel(componentKey: string): string {
     const item = group.items.find((i) => i.componentKey === componentKey);
     if (item) return item.label;
   }
-  return componentKey.replace(/_/g, " ").replace(/\w/g, (c) => c.toUpperCase());
+  return componentKey.replace(/_/g, " ").replace(/ \w/g, (c) => c.toUpperCase());
+}
+
+/**
+ * Returns journey app groups with the Guides group dynamically filtered
+ * to only include guides relevant to the given visa category.
+ *
+ * @param visaCategory The active visa category (e.g. "IR-5", "IR-1", "CR-1")
+ */
+export function getJourneyAppGroups(visaCategory?: string | null): AppGroup[] {
+  // No category = the full, unfiltered catalog (existing contract, tested in
+  // __tests__/guides/visa-category-mapping.test.ts). Inside a journey the category is known.
+  if (!visaCategory) return JOURNEY_APP_GROUPS;
+
+  // Category-scoped items (visaCategories) show only on a matching journey.
+  const base = getBaseVisaCategory(visaCategory);
+  const scoped = (group: AppGroup): AppGroup => ({
+    ...group,
+    items: group.items.filter((item) => !item.visaCategories || item.visaCategories.includes(base)),
+  });
+
+  return JOURNEY_APP_GROUPS.map((group) => {
+    if (group.id !== "guides") return scoped(group);
+
+    const filteredItems = group.items.filter((item) => {
+      const guideId = COMPONENT_KEY_TO_GUIDE_ID[item.componentKey];
+      if (!guideId) return true; // Keep unmapped guides by default
+      const guideMeta = getGuideById(guideId);
+      if (!guideMeta) return true;
+      return isGuideRelevantToVisaCategory(guideMeta, visaCategory);
+    });
+
+    return scoped({
+      ...group,
+      items: filteredItems,
+    });
+  });
 }

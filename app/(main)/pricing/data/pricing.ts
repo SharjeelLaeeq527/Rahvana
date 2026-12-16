@@ -138,8 +138,8 @@ export const CR2Plans: PlanData[] = [
   makePlan(
     "basic",
     "Basic",
-    200,
-    17,
+    349,
+    29,
     "Choose Basic",
     false,
     "The full self-guided roadmap. Every step visible with checklists and core tools.",
@@ -155,8 +155,8 @@ export const CR2Plans: PlanData[] = [
   makePlan(
     "premium",
     "Premium",
-    500,
-    42,
+    699,
+    58,
     "Choose Premium",
     true,
     "Guided confidence. Step-by-step instructions, document vault, tracking, and most productivity tools.",
@@ -175,8 +175,8 @@ export const CR2Plans: PlanData[] = [
   makePlan(
     "executive",
     "Executive",
-    900,
-    75,
+    1099,
+    92,
     "Choose Executive",
     false,
     "Full-suite support for when things get complicated. 221(g) planning, and more.",
@@ -331,9 +331,9 @@ export const ADDONS = [
     kind: "tools",
     title: "Photo Booth",
     price: 15,
-    unit: "for 2 credits",
+    unit: "for 2 photos",
     copy: "Make a fully compliant biometric passport or visa photo in minutes, no studio visit needed.",
-    note: "2 compliant photo outputs per purchase, on any plan",
+    note: "Each purchase gives you 2 photos. Buy again when both are used",
   },
   {
     id: "smart",
@@ -342,7 +342,7 @@ export const ADDONS = [
     price: 39,
     unit: "per form",
     copy: "Auto-fills your official USCIS form from your profile data and generates a ready-to-upload PDF.",
-    note: "One completed form per credit",
+    note: "One completed form per unlock",
   },
   {
     id: "sponsor",
@@ -387,7 +387,7 @@ export const ADDONS = [
     kind: "services",
     title: "Expert Consultation",
     price: 99,
-    unit: "for 1 credit",
+    unit: "per booking",
     copy: "Targeted 30-minute video session with a specialist for situation-specific guidance on your case.",
     note: "Scheduled within 3 business days",
   },
@@ -541,11 +541,11 @@ export const FAQS: [string, string][] = [
   ],
   [
     "Can I upgrade later?",
-    "Yes. You can upgrade from Basic to Premium or Executive at any time during your journey. Your existing progress, data, and add-ons carry over, so you only pay the difference.",
+    "Yes. You can upgrade from Basic to Premium or Executive at any time during your journey. Your existing progress, data, and purchases carry over, so you only pay the difference.",
   ],
   [
-    "What are add-ons and how do they work?",
-    "Add-ons are individual tools or services you can purchase on top of your plan. For example, if you're on Basic and need the Smart Form Filler, you can buy it for $39 without upgrading your entire plan. Add-ons are charged once and remain active for your journey.",
+    "Can I buy a single tool, guide or service?",
+    "Yes, with Rahvana credits ($1 = 1 credit). Top up your wallet, then unlock a tool or guide once from its own page (for example the Smart Form Filler for 39 credits) and it stays unlocked for your account. Services are paid with credits each time you book one. Inside a journey, your journey plan decides what is included. Credits never expire.",
   ],
   [
     "Is my data secure?",

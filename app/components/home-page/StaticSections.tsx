@@ -12,17 +12,17 @@ export function HomeSection({
     <section id="home" className="block">
       <div className="w-full px-6 py-8 md:py-12">
         {/* Hero */}
-        <div className="bg-linear-to-br from-[#0d9488]/10 to-[#f59e0b]/10 py-20 px-6 text-center rounded-xl mb-[60px]">
-          <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
+        <div className="mb-[60px] rounded-xl bg-linear-to-br from-[#0d9488]/10 to-[#f59e0b]/10 px-6 py-20 text-center">
+          <h1 className="mb-4 text-3xl leading-tight font-extrabold text-slate-900 md:text-5xl">
             Your U.S. visa journey, guided step-by-step
           </h1>
-          <p className="text-lg md:text-xl text-slate-500 mb-8 max-w-[700px] mx-auto">
+          <p className="mx-auto mb-8 max-w-[700px] text-lg text-slate-500 md:text-xl">
             Navigate complex immigration processes with confidence. From petition to visa, we`re
             with you every step of the way.
           </p>
-          <div className="flex gap-4 justify-center flex-wrap">
+          <div className="flex flex-wrap justify-center gap-4">
             <button
-              className="px-8 py-4 rounded-lg cursor-pointer text-base font-semibold transition-all no-underline bg-[#0d9488] text-white hover:bg-[#0f766e] hover:-translate-y-px hover:shadow-md"
+              className="cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
               onClick={() => onNavigate("journeys")}
               suppressHydrationWarning
             >
@@ -30,7 +30,7 @@ export function HomeSection({
             </button>
             {isSignedIn && (
               <button
-                className="px-8 py-4 rounded-lg cursor-pointer text-base font-semibold transition-all no-underline bg-[#0d9488] text-white hover:bg-[#0f766e] hover:-translate-y-px hover:shadow-md"
+                className="cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
                 onClick={() => onNavigate("dashboard")}
                 suppressHydrationWarning
               >
@@ -41,25 +41,25 @@ export function HomeSection({
         </div>
 
         {/* How It Works */}
-        <h2 className="text-center mb-10 text-3xl font-bold">How Rahvana Works</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5">
-            <h3 className="text-xl font-bold mb-3">1️⃣ Choose Your Journey</h3>
-            <p className="text-slate-500 mb-4">
+        <h2 className="mb-10 text-center text-3xl font-bold">How Rahvana Works</h2>
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">1. Choose Your Journey</h3>
+            <p className="mb-4 text-slate-500">
               Select your visa type (IR-1 spouse, IR-5 parents, K-1 fiancé, and more). We`ll show
               you exactly what to expect.
             </p>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5">
-            <h3 className="text-xl font-bold mb-3">2️⃣ Follow Step-by-Step</h3>
-            <p className="text-slate-500 mb-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">2. Follow Step-by-Step</h3>
+            <p className="mb-4 text-slate-500">
               Each journey is broken into clear stages and steps. No legal jargon-just plain
               guidance on what to do, when, and how.
             </p>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5">
-            <h3 className="text-xl font-bold mb-3">3️⃣ Track Your Progress</h3>
-            <p className="text-slate-500 mb-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">3. Track Your Progress</h3>
+            <p className="mb-4 text-slate-500">
               Mark steps complete, use integrated tools, watch tutorials, and see your progress
               grow. You`re never lost.
             </p>
@@ -67,50 +67,50 @@ export function HomeSection({
         </div>
 
         {/* Journey Preview */}
-        <h2 className="text-center mt-[60px] mb-10 text-3xl font-bold">Available Journeys</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 bg-[#10b981] text-white rounded-full text-xs font-semibold">
+        <h2 className="mt-[60px] mb-10 text-center text-3xl font-bold">Available Journeys</h2>
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="absolute top-4 right-4 rounded-full bg-[#10b981] px-3 py-1 text-xs font-semibold text-white">
               Active
             </div>
-            <h3 className="text-xl font-bold mb-3">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
-            <p className="text-slate-500 mb-4">
+            <h3 className="mb-3 text-xl font-bold">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
+            <p className="mb-4 text-slate-500">
               Bring your spouse to the U.S. via consular processing. Full roadmap for Pakistani
               beneficiaries.
             </p>
             <button
-              className="px-6 py-3 rounded-lg cursor-pointer text-[15px] font-semibold transition-all no-underline bg-[#0d9488] text-white hover:bg-[#0f766e] hover:-translate-y-px hover:shadow-md"
+              className="cursor-pointer rounded-lg bg-[#0d9488] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
               onClick={() => onNavigate("ir1-journey")}
               suppressHydrationWarning
             >
               Start Journey →
             </button>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 bg-slate-400 text-white rounded-full text-xs font-semibold">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="text-xl font-bold mb-3 text-black">👪 IR-5 Parents Visa</h3>
-            <p className="text-slate-500 mb-4">
+            <h3 className="mb-3 text-xl font-bold text-black">👪 IR-5 Parents Visa</h3>
+            <p className="mb-4 text-slate-500">
               Sponsor your parents to join you in the U.S. Complete petition and consular guide.
             </p>
             <button
-              className="px-6 py-3 rounded-lg text-[15px] font-semibold transition-all bg-white text-slate-800 border border-slate-200 hover:border-primary"
+              className="hover:border-primary rounded-lg border border-slate-200 bg-white px-6 py-3 text-[15px] font-semibold text-slate-800 transition-all"
               disabled
             >
               Coming Soon
             </button>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 bg-slate-400 text-white rounded-full text-xs font-semibold">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Coming Soon
             </div>
-            <h3 className="text-xl font-bold mb-3 text-black">💍 K-1 Fiancé Visa</h3>
-            <p className="text-slate-500 mb-4">
+            <h3 className="mb-3 text-xl font-bold text-black">💍 K-1 Fiancé Visa</h3>
+            <p className="mb-4 text-slate-500">
               Bring your fiancé to marry in the U.S. Petition through interview and adjustment.
             </p>
             <button
-              className="px-6 py-3 rounded-lg text-[15px] font-semibold transition-all bg-white text-slate-800 border border-slate-200 hover:border-primary"
+              className="hover:border-primary rounded-lg border border-slate-200 bg-white px-6 py-3 text-[15px] font-semibold text-slate-800 transition-all"
               disabled
             >
               Coming Soon
@@ -119,34 +119,34 @@ export function HomeSection({
         </div>
 
         {/* Helpful Tools */}
-        <h2 className="text-center mt-[60px] mb-10 text-3xl font-bold">
+        <h2 className="mt-[60px] mb-10 text-center text-3xl font-bold">
           Helpful Tools at Every Stage
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <h3 className="text-xl font-bold mb-3">📸 Photo Booth</h3>
-            <p className="text-slate-500 mb-4">Make a compliant passport/visa photo in minutes.</p>
-            <div className="inline-flex px-4 py-2 bg-primary/10 text-primary rounded-full text-xs font-semibold">
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">📸 Photo Booth</h3>
+            <p className="mb-4 text-slate-500">Make a compliant passport/visa photo in minutes.</p>
+            <div className="bg-primary/10 text-primary inline-flex rounded-full px-4 py-2 text-xs font-semibold">
               Free
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <h3 className="text-xl font-bold mb-3">📄 </h3>
-            <p className="text-slate-500 mb-4">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">📄 </h3>
+            <p className="mb-4 text-slate-500">
               CEAC-friendly filenames generated instantly from plain descriptions.
             </p>
-            <div className="inline-flex px-4 py-2 bg-primary/10 text-primary rounded-full text-xs font-semibold">
+            <div className="bg-primary/10 text-primary inline-flex rounded-full px-4 py-2 text-xs font-semibold">
               Free
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <h3 className="text-xl font-bold mb-3">🎯 Photo Booth </h3>
-            <p className="text-slate-500 mb-4">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">🎯 Photo Booth </h3>
+            <p className="mb-4 text-slate-500">
               50+ actual embassy questions with suggested answers and tips.
             </p>
-            <div className="inline-flex px-4 py-2 bg-orange-100 text-orange-500 rounded-full text-xs font-semibold">
+            <div className="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-semibold text-orange-500">
               ⭐ Premium
             </div>
           </div>
@@ -160,18 +160,18 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
   return (
     <section id="journeys" className="block">
       <div className="w-full px-6 py-8 md:py-12">
-        <h1 className="text-[40px] font-bold mb-4">Visa Category</h1>
-        <p className="text-slate-500 text-lg mb-12">
+        <h1 className="mb-4 text-[40px] font-bold">Visa Category</h1>
+        <p className="mb-12 text-lg text-slate-500">
           Choose your visa type to start your guided journey.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 bg-[#10b981] text-white rounded-full text-xs font-semibold">
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="absolute top-4 right-4 rounded-full bg-[#10b981] px-3 py-1 text-xs font-semibold text-white">
               Active
             </div>
-            <h3 className="text-xl font-bold mb-4">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
-            <div className="text-slate-500 mb-4">
+            <h3 className="mb-4 text-xl font-bold">🇺🇸 IR-1/CR-1 Spouse Visa</h3>
+            <div className="mb-4 text-slate-500">
               <p>
                 <strong>For:</strong> U.S. citizens petitioning foreign spouse
               </p>
@@ -187,7 +187,7 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
               stage-by-stage guidance, document vault, and tools.
             </p>
             <button
-              className="w-full mt-4 px-8 py-4 rounded-lg cursor-pointer text-base font-semibold transition-all no-underline bg-[#0d9488] text-white hover:bg-[#0f766e] hover:-translate-y-px hover:shadow-md"
+              className="mt-4 w-full cursor-pointer rounded-lg bg-[#0d9488] px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md"
               onClick={() => onNavigate("ir1-journey")}
               suppressHydrationWarning
             >
@@ -195,12 +195,12 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
             </button>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 bg-slate-400 text-white rounded-full text-xs font-semibold">
+          <div className="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">
               Waitlist
             </div>
-            <h3 className="text-xl font-bold mb-4">👪 IR-5 Parents Visa</h3>
-            <div className="text-slate-500 mb-4">
+            <h3 className="mb-4 text-xl font-bold">👪 IR-5 Parents Visa</h3>
+            <div className="mb-4 text-slate-500">
               <p>
                 <strong>For:</strong> U.S. Citizens (21+) petitioning parents
               </p>
@@ -216,7 +216,7 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
               applicants and NADRA document verification.
             </p>
             <button
-              className="w-full mt-4 px-8 py-4 rounded-lg text-base font-semibold transition-all bg-white text-slate-800 border border-slate-200 cursor-not-allowed"
+              className="mt-4 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-white px-8 py-4 text-base font-semibold text-slate-800 transition-all"
               disabled
             >
               Coming Soon
@@ -224,9 +224,9 @@ export function VisaCategorySection({ onNavigate }: { onNavigate: (section: stri
           </div>
         </div>
 
-        <div className="mt-10 bg-slate-50 border-2 border-dashed border-slate-200 text-center py-16 px-6 rounded-xl">
-          <h3 className="text-xl font-bold text-slate-400 mb-2">More Categories Coming Soon</h3>
-          <p className="text-slate-500 text-base">
+        <div className="mt-10 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-16 text-center">
+          <h3 className="mb-2 text-xl font-bold text-slate-400">More Categories Coming Soon</h3>
+          <p className="text-base text-slate-500">
             K-1 Fiancé, F2A Spouse/Child of LPR, and Student Visas are under development.
           </p>
         </div>
@@ -266,32 +266,32 @@ export function ToolsSection() {
   return (
     <section id="tools" className="block">
       <div className="w-full px-6 py-8 md:py-12">
-        <h1 className="text-[40px] font-bold mb-4">Immigration Tools</h1>
-        <p className="text-slate-500 text-lg mb-12">
+        <h1 className="mb-4 text-[40px] font-bold">Immigration Tools</h1>
+        <p className="mb-12 text-lg text-slate-500">
           Free technical tools to help you prepare your application documents.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool, idx) => (
             <div
               key={idx}
-              className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between"
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
               <div>
-                <h3 className="text-xl font-bold mb-3">{tool.title}</h3>
-                <p className="text-slate-500 mb-4">{tool.desc}</p>
-                <div className="flex gap-2 flex-wrap mt-3">
+                <h3 className="mb-3 text-xl font-bold">{tool.title}</h3>
+                <p className="mb-4 text-slate-500">{tool.desc}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
                   {tool.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
-                      className={`px-3 py-1 rounded-full text-[13px] font-semibold ${tag.color}`}
+                      className={`rounded-full px-3 py-1 text-[13px] font-semibold ${tag.color}`}
                     >
                       {tag.label}
                     </span>
                   ))}
                 </div>
               </div>
-              <button className="mt-6 px-6 py-3 rounded-lg cursor-pointer text-[15px] font-semibold transition-all no-underline bg-[#0d9488] text-white hover:bg-[#0f766e] hover:-translate-y-px hover:shadow-md w-fit">
+              <button className="mt-6 w-fit cursor-pointer rounded-lg bg-[#0d9488] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[#0f766e] hover:shadow-md">
                 Open Tool →
               </button>
             </div>
@@ -299,14 +299,14 @@ export function ToolsSection() {
         </div>
 
         <h3 className="mt-12 mb-6 text-xl font-bold">📝 Templates & Generators</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5">
-            <h3 className="text-xl font-bold mb-3">Cover Letter Generator</h3>
-            <p className="text-slate-500 mb-4 text-sm">
+        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <h3 className="mb-3 text-xl font-bold">Cover Letter Generator</h3>
+            <p className="mb-4 text-sm text-slate-500">
               Create perfect cover letters for USCIS and NVC packages. Pre-filled with
               Pakistan-specific requirements.
             </p>
-            <button className="px-5 py-2 rounded-lg text-[13px] font-semibold border border-slate-200 hover:border-[#0d9488] transition-colors">
+            <button className="rounded-lg border border-slate-200 px-5 py-2 text-[13px] font-semibold transition-colors hover:border-[#0d9488]">
               Start Generator
             </button>
           </div>
@@ -320,78 +320,78 @@ export function PricingSection() {
   return (
     <section id="pricing" className="block">
       <div className="w-full px-6 py-8 md:py-12">
-        <h1 className="text-[40px] font-bold mb-4 text-center">Plain Pricing</h1>
-        <p className="text-slate-500 text-lg mb-12 text-center">
+        <h1 className="mb-4 text-center text-[40px] font-bold">Plain Pricing</h1>
+        <p className="mb-12 text-center text-lg text-slate-500">
           Use the roadmap for free. Upgrade for automation and experts.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-[1100px] mx-auto">
-          <div className="bg-white border border-slate-200 rounded-xl p-8 shadow-sm text-center">
-            <h3 className="text-xl font-bold mb-2">Rahvana Core</h3>
-            <div className="text-[48px] font-bold text-[#0d9488] my-4">
-              $0 <span className="text-sm text-slate-400 font-normal">Free Forever</span>
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <h3 className="mb-2 text-xl font-bold">Rahvana Core</h3>
+            <div className="my-4 text-[48px] font-bold text-[#0d9488]">
+              $0 <span className="text-sm font-normal text-slate-400">Free Forever</span>
             </div>
-            <ul className="text-left my-8 space-y-3">
+            <ul className="my-8 space-y-3 text-left">
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Full IR-1/CR-1 Step Roadmap
+                <span className="font-bold text-green-500">✓</span> Full IR-1/CR-1 Step Roadmap
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Pakistan Specific Checklists
+                <span className="font-bold text-green-500">✓</span> Pakistan Specific Checklists
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Browser Progress Saving
+                <span className="font-bold text-green-500">✓</span> Browser Progress Saving
               </li>
             </ul>
-            <button className="w-full px-6 py-4 rounded-lg bg-white border border-slate-200 font-bold hover:border-[#0d9488] transition-colors">
+            <button className="w-full rounded-lg border border-slate-200 bg-white px-6 py-4 font-bold transition-colors hover:border-[#0d9488]">
               Get Started Free
             </button>
           </div>
 
-          <div className="bg-white border-2 border-[#0d9488] rounded-xl p-8 shadow-xl text-center relative scale-105">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0d9488] text-white px-4 py-1 rounded-full text-xs font-bold uppercase">
+          <div className="relative scale-105 rounded-xl border-2 border-[#0d9488] bg-white p-8 text-center shadow-xl">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#0d9488] px-4 py-1 text-xs font-bold text-white uppercase">
               Popular
             </div>
-            <h3 className="text-xl font-bold mb-2">Rahvana Plus</h3>
-            <div className="text-[48px] font-bold text-[#0d9488] my-4">
-              $9.99 <span className="text-sm text-slate-400 font-normal">one-time</span>
+            <h3 className="mb-2 text-xl font-bold">Rahvana Plus</h3>
+            <div className="my-4 text-[48px] font-bold text-[#0d9488]">
+              $9.99 <span className="text-sm font-normal text-slate-400">one-time</span>
             </div>
-            <ul className="text-left my-8 space-y-3">
+            <ul className="my-8 space-y-3 text-left">
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Everything in Core
+                <span className="font-bold text-green-500">✓</span> Everything in Core
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Cloud Backup (Cross-device)
+                <span className="font-bold text-green-500">✓</span> Cloud Backup (Cross-device)
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Form Filling Masterclass
+                <span className="font-bold text-green-500">✓</span> Form Filling Masterclass
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> NVC Document Verification
+                <span className="font-bold text-green-500">✓</span> NVC Document Verification
               </li>
             </ul>
-            <button className="w-full px-6 py-4 rounded-lg bg-[#0d9488] text-white font-bold hover:bg-[#0f766e] transition-colors shadow-lg">
+            <button className="w-full rounded-lg bg-[#0d9488] px-6 py-4 font-bold text-white shadow-lg transition-colors hover:bg-[#0f766e]">
               Upgrade to Plus →
             </button>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-8 shadow-sm text-center opacity-70">
-            <h3 className="text-xl font-bold mb-2">Rahvana Pro</h3>
-            <div className="text-[48px] font-bold text-slate-500 my-4">
-              $199 <span className="text-sm text-slate-400 font-normal">Expert Assitance</span>
+          <div className="rounded-xl border border-slate-200 bg-white p-8 text-center opacity-70 shadow-sm">
+            <h3 className="mb-2 text-xl font-bold">Rahvana Pro</h3>
+            <div className="my-4 text-[48px] font-bold text-slate-500">
+              $199 <span className="text-sm font-normal text-slate-400">Expert Assitance</span>
             </div>
-            <ul className="text-left my-8 space-y-3">
+            <ul className="my-8 space-y-3 text-left">
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Everything in Plus
+                <span className="font-bold text-green-500">✓</span> Everything in Plus
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Document Review by Experts
+                <span className="font-bold text-green-500">✓</span> Document Review by Experts
               </li>
               <li className="flex gap-2 text-sm">
-                <span className="text-green-500 font-bold">✓</span> Mock Interview Preparation
+                <span className="font-bold text-green-500">✓</span> Mock Interview Preparation
               </li>
             </ul>
             <button
-              className="w-full px-6 py-4 rounded-lg bg-white border border-slate-200 font-bold cursor-not-allowed"
+              className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-white px-6 py-4 font-bold"
               disabled
             >
               In Beta
@@ -416,23 +416,23 @@ export function IR1JourneyDetail({
   return (
     <section id="ir1-journey" className="block">
       <div className="w-full px-6 py-8 md:py-12">
-        <div className="max-w-5xl mx-auto mb-12">
-          <h1 className="text-5xl font-bold mb-4">IR-1/CR-1 Spouse Visa Journey</h1>
-          <p className="text-slate-500 mb-8 text-lg">
+        <div className="mx-auto mb-12 max-w-5xl">
+          <h1 className="mb-4 text-5xl font-bold">IR-1/CR-1 Spouse Visa Journey</h1>
+          <p className="mb-8 text-lg text-slate-500">
             Comprehensive roadmap for bringing your spouse to the United States via consular
             processing at U.S. Embassy Islamabad, Pakistan.
           </p>
 
           {/* Stage Overview */}
           <div className="mb-12">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-8 bg-[#0d9488] rounded-full" />
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <div className="mb-8 flex items-center gap-3">
+              <div className="h-8 w-1 rounded-full bg-[#0d9488]" />
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                 The 5 Stages of Your Journey
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {[
                 {
                   stage: "I",
@@ -470,28 +470,28 @@ export function IR1JourneyDetail({
                   color: "bg-rose-50 text-rose-600",
                 },
               ].map(({ stage, title, time, icon: Icon, color }) => (
-                <div key={stage} className="relative group">
-                  <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#0d9488]/30 hover:-translate-y-1 h-full flex flex-col">
+                <div key={stage} className="group relative">
+                  <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0d9488]/30 hover:shadow-md">
                     <div
-                      className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center mb-4 transition-transform group-hover:scale-110`}
+                      className={`h-10 w-10 rounded-xl ${color} mb-4 flex items-center justify-center transition-transform group-hover:scale-110`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    <span className="mb-1 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
                       Stage {stage}
                     </span>
-                    <h4 className="font-bold text-slate-800 text-[15px] mb-2 leading-tight">
+                    <h4 className="mb-2 text-[15px] leading-tight font-bold text-slate-800">
                       {title}
                     </h4>
-                    <div className="mt-auto pt-2 flex items-center gap-1.5 text-slate-500">
-                      <Loader2 className="w-3 h-3 animate-spin-slow" />
+                    <div className="mt-auto flex items-center gap-1.5 pt-2 text-slate-500">
+                      <Loader2 className="animate-spin-slow h-3 w-3" />
                       <span className="text-[11px] font-medium">{time}</span>
                     </div>
                   </div>
                   {/* Connectivity Line for Desktop */}
                   {stage !== "V" && (
-                    <div className="hidden lg:flex absolute top-1/2 left-[calc(100%+8px)] -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center w-6 h-6">
-                      <ArrowRight className="w-5 h-5 text-slate-300" />
+                    <div className="absolute top-1/2 left-[calc(100%+8px)] z-20 hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center lg:flex">
+                      <ArrowRight className="h-5 w-5 text-slate-300" />
                     </div>
                   )}
                 </div>
@@ -500,18 +500,18 @@ export function IR1JourneyDetail({
           </div>
 
           {!isSignedIn && (
-            <div className="bg-[#faba20] text-[#7c2d12] rounded-2xl p-6 mb-8 text-center shadow-sm">
-              <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="mb-8 rounded-2xl bg-[#faba20] p-6 text-center text-[#7c2d12] shadow-sm">
+              <div className="mb-4 flex items-center justify-center gap-2">
                 <span className="text-2xl" role="img" aria-label="lock">
                   🔒
                 </span>
                 <h4 className="text-2xl font-bold">Full Wizard Access</h4>
               </div>
-              <p className="mb-4 text-lg opacity-90 mx-auto">
+              <p className="mx-auto mb-4 text-lg opacity-90">
                 Sign in free to save your progress, mark steps complete, and use the document vault.
               </p>
               <button
-                className="px-8 py-3 rounded-xl bg-primary/90 text-white font-bold text-lg hover:bg-[#0f766e] transition-all shadow-lg active:scale-95"
+                className="bg-primary/90 rounded-xl px-8 py-3 text-lg font-bold text-white shadow-lg transition-all hover:bg-[#0f766e] active:scale-95"
                 onClick={onToggleAuth}
                 suppressHydrationWarning
               >

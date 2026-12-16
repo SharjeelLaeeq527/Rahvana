@@ -4,29 +4,38 @@ import { E, msg } from "@/lib/errors";
 import { checkFeatureUsage } from "@/lib/usage/checkFeatureUsage";
 import { type PlanTier, normalizePlanTier } from "@/lib/entitlements/config";
 import { getEffectiveEntitlement, getCreditPools, addonPoolKey } from "@/lib/entitlements/helpers";
+import { resolveUsageTier } from "@/lib/usage/resolveUsageTier";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { getPhotoBoothPack, spendPhotoBoothPhoto } from "@/lib/wallet/photoBoothPack";
+import { requireActiveSession } from "@/lib/security/session-guard";
+
+// The tier is always resolved server-side (lib/usage/resolveUsageTier.ts). A
+// `tier` sent by the client is ignored: it used to be trusted, which let any
+// user claim Executive and skip usage limits.
+
+/** Uses left in the legacy purchased add-on pools (0 when there are none). */
+async function legacyRemaining(userId: string, feature: string, tier: PlanTier, addons: string[]) {
+  const usage = await checkFeatureUsage(userId, feature, tier, addons);
+  return usage.allowed ? (usage.remaining ?? 0) : 0;
+}
 
 // GET /api/feature-usage?feature=xyz - Check feature usage for the authenticated user
 export async function GET(request: Request) {
   try {
     const supabase = await createClient();
 
-    // Authenticate user
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError || !user) {
-      return NextResponse.json(
-        { success: false, message: msg(E.AUTH_UNAUTHORIZED) },
-        { status: 401 }
-      );
-    }
+    const sessionGuard = await requireActiveSession(supabase, request);
+    if (!sessionGuard.ok) return sessionGuard.response;
+    const { user } = sessionGuard.context;
 
     const { searchParams } = new URL(request.url);
     const feature = searchParams.get("feature");
-    const requestedTier = searchParams.get("tier");
-    const journeyCategory = searchParams.get("journeyCategory");
+    const scopeInput = {
+      scope: searchParams.get("scope"),
+      journeyId: searchParams.get("journeyId"),
+      journeyCategory: searchParams.get("journeyCategory"),
+      candidateId: searchParams.get("candidateId"),
+    };
 
     if (!feature) {
       return NextResponse.json(
@@ -41,33 +50,39 @@ export async function GET(request: Request) {
       .eq("id", user.id)
       .single();
 
-    let userTier: PlanTier = normalizePlanTier(profile?.subscription_tier);
-
-    if (requestedTier) {
-      const normalizedRequested = normalizePlanTier(requestedTier);
-      if (normalizedRequested === userTier) {
-        userTier = normalizedRequested;
-      } else {
-        const { data: journeys } = await supabase
-          .from("journeys")
-          .select("journey_type, subscription_tier")
-          .eq("user_id", user.id);
-
-        const hasMatchingJourneyTier = (journeys ?? []).some(
-          (j: { journey_type?: string; subscription_tier?: string }) =>
-            normalizePlanTier(j.subscription_tier) === normalizedRequested ||
-            (journeyCategory &&
-              j.journey_type?.toUpperCase().includes(journeyCategory.toUpperCase()) &&
-              normalizePlanTier(j.subscription_tier) === normalizedRequested)
-        );
-
-        if (hasMatchingJourneyTier || process.env.NODE_ENV === "development" || normalizedRequested) {
-          userTier = normalizedRequested;
-        }
-      }
-    }
-
     const purchasedAddons: string[] = profile?.profile_details?.purchased_addons ?? [];
+    const resolved = await resolveUsageTier(
+      supabase,
+      user.id,
+      feature,
+      normalizePlanTier(profile?.subscription_tier),
+      purchasedAddons,
+      scopeInput
+    );
+    if (!resolved.ok) {
+      return NextResponse.json(
+        { success: false, message: resolved.message },
+        { status: resolved.status }
+      );
+    }
+    const userTier: PlanTier = resolved.tier;
+
+    // Standalone Photo Booth: photos bought with credits plus any legacy add-on pool.
+    if (resolved.walletPack) {
+      const pack = await getPhotoBoothPack(supabaseAdmin, user.id);
+      const remaining =
+        pack.remaining + (await legacyRemaining(user.id, feature, userTier, purchasedAddons));
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            feature,
+            usage: { allowed: remaining > 0, used: pack.used, limit: pack.limit, remaining },
+          },
+        },
+        { status: 200 }
+      );
+    }
 
     const usage = await checkFeatureUsage(user.id, feature, userTier, purchasedAddons);
 
@@ -91,19 +106,13 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
 
-    // Authenticate user
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError || !user) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const sessionGuard = await requireActiveSession(supabase, request);
+    if (!sessionGuard.ok) return sessionGuard.response;
+    const { user } = sessionGuard.context;
 
     // Parse request
     const body = await request.json();
-    const { feature, tier: requestedTier, journeyCategory } = body;
+    const { feature, scope, journeyId, journeyCategory, candidateId } = body ?? {};
 
     if (!feature) {
       return NextResponse.json({ success: false, message: "Feature is required" }, { status: 400 });
@@ -115,35 +124,41 @@ export async function POST(request: Request) {
       .eq("id", user.id)
       .single();
 
-    let userTier: PlanTier = normalizePlanTier(profile?.subscription_tier);
-
-    if (requestedTier) {
-      const normalizedRequested = normalizePlanTier(requestedTier);
-      if (normalizedRequested === userTier) {
-        userTier = normalizedRequested;
-      } else {
-        const { data: journeys } = await supabase
-          .from("journeys")
-          .select("journey_type, subscription_tier")
-          .eq("user_id", user.id);
-
-        const hasMatchingJourneyTier = (journeys ?? []).some(
-          (j: { journey_type?: string; subscription_tier?: string }) =>
-            normalizePlanTier(j.subscription_tier) === normalizedRequested ||
-            (journeyCategory &&
-              j.journey_type?.toUpperCase().includes(journeyCategory.toUpperCase()) &&
-              normalizePlanTier(j.subscription_tier) === normalizedRequested)
-        );
-
-        if (hasMatchingJourneyTier || process.env.NODE_ENV === "development" || normalizedRequested) {
-          userTier = normalizedRequested;
-        }
-      }
-    }
-
     const purchasedAddons: string[] = profile?.profile_details?.purchased_addons ?? [];
+    const resolved = await resolveUsageTier(
+      supabase,
+      user.id,
+      feature,
+      normalizePlanTier(profile?.subscription_tier),
+      purchasedAddons,
+      { scope, journeyId, journeyCategory, candidateId }
+    );
+    if (!resolved.ok) {
+      return NextResponse.json(
+        { success: false, message: resolved.message },
+        { status: resolved.status }
+      );
+    }
+    const userTier: PlanTier = resolved.tier;
 
     const entitlement = getEffectiveEntitlement(feature, userTier, purchasedAddons);
+
+    // Standalone Photo Booth: spend a photo bought with credits first; when those
+    // are used up, a legacy add-on pool (if any) is spent below.
+    if (resolved.walletPack) {
+      const spent = await spendPhotoBoothPhoto(supabaseAdmin, user.id);
+      if (spent.allowed || entitlement.state !== "limited") {
+        const remaining =
+          spent.remaining + (await legacyRemaining(user.id, feature, userTier, purchasedAddons));
+        return NextResponse.json({
+          success: true,
+          allowed: spent.allowed,
+          used: spent.used,
+          limit: spent.limit,
+          remaining,
+        });
+      }
+    }
 
     // Handle access types
     if (entitlement.state === "locked_upgrade" || entitlement.state === "executive_only") {

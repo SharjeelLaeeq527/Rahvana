@@ -15,6 +15,8 @@ import { ExpandableTooltip } from "@/app/components/shared/ExpandableTooltip";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { usePlan } from "@/app/context/PlanContext";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
+import { useStandaloneToolUnlock } from "@/lib/wallet/useStandaloneToolUnlock";
+import { getEntitlement } from "@/lib/entitlements/config";
 import { InterviewModeTabs } from "@/app/components/interview-prep/InterviewModeTabs";
 import { MobileBottomSheet } from "@/app/components/shared/table/MobileBottomSheet";
 
@@ -22,9 +24,24 @@ interface ResultPageProps {
   sessionId: string;
   results?: InterviewPrepOutput | null;
   onRestart: () => void;
+  /**
+   * True only for the standalone tool. Standalone ignores the plan tier (it is
+   * paid with credits even by plan holders): a wallet unlock or
+   * `standaloneGranted` gives full access, otherwise the free demo. Journey
+   * runs leave it false and keep the plan rule, never reading wallet unlocks.
+   */
+  isStandalone?: boolean;
+  /** Standalone only: a legacy purchase that covers this session's category. */
+  standaloneGranted?: boolean;
 }
 
-export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) => {
+export const ResultPage = ({
+  sessionId,
+  results,
+  onRestart,
+  isStandalone = false,
+  standaloneGranted = false,
+}: ResultPageProps) => {
   const { showToast } = useToast();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,42 +76,60 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
   const [showPrepUpgradeModal, setShowPrepUpgradeModal] = useState(false);
 
   const plan = usePlan();
+  const standaloneToolId = isStandalone ? "interview-prep" : undefined;
+  const walletUnlocked = useStandaloneToolUnlock(standaloneToolId).unlocked;
+  const standaloneFull = isStandalone && (walletUnlocked || standaloneGranted);
 
-  // Buying the Interview Prep add-on (any category) unlocks the full tool for
-  // every plan tier — plan.entitlement() resolves purchases to "full".
-  const prepFullAccess = plan.entitlement("basic_interview_prep").state === "full";
-  // Free-plan users without the add-on see the AI Answer Builder as a locked
-  // teaser; a category purchase removes the lock (full access, any plan).
-  const prepLockedForFreeUser = plan.tier === "free" && !prepFullAccess;
+  // Journey: plan.entitlement() (purchases resolve to "full"). Standalone: no
+  // plan tier at all - full with an unlock/purchase, else the free demo.
+  const entitlementFor = (feature: string) =>
+    isStandalone
+      ? standaloneFull
+        ? ({ state: "full" } as const)
+        : getEntitlement(feature, "free")
+      : plan.entitlement(feature);
+
+  const prepFullAccess = entitlementFor("basic_interview_prep").state === "full";
+  // Users without access see the AI Answer Builder as a locked teaser.
+  const prepLockedForFreeUser = isStandalone
+    ? !standaloneFull
+    : plan.tier === "free" && !prepFullAccess;
 
   const canSeePrepQuestion = useCallback(
     (question: GeneratedQuestion) => {
+      // CRITICAL: When standaloneGranted=true (legacy purchase or paid session),
+      // show ALL questions regardless of tier. This prevents only showing 5 free-tier
+      // questions after refresh when the session was purchased via credits.
+      if (isStandalone && standaloneGranted) {
+        return true;
+      }
+
       if (prepLockedForFreeUser) {
         return question.tier === "free";
       }
 
       return true;
     },
-    [prepLockedForFreeUser]
+    [prepLockedForFreeUser, isStandalone, standaloneGranted]
   );
 
   const canAccessRapidFire = (): boolean => {
-    const entitlement = plan.entitlement("interview_rapid_fire");
+    const entitlement = entitlementFor("interview_rapid_fire");
     return entitlement.state === "full" || entitlement.state === "limited";
   };
 
   const canAccessMockInterview = (): boolean => {
-    const entitlement = plan.entitlement("mock_interview");
+    const entitlement = entitlementFor("mock_interview");
     return entitlement.state === "full" || entitlement.state === "limited";
   };
 
   // Check if tier has limited access (should only see free-tier questions)
   const hasLimitedRapidFire = (): boolean => {
-    return plan.entitlement("interview_rapid_fire").state === "limited";
+    return entitlementFor("interview_rapid_fire").state === "limited";
   };
 
   const hasLimitedMockInterview = (): boolean => {
-    return plan.entitlement("mock_interview").state === "limited";
+    return entitlementFor("mock_interview").state === "limited";
   };
 
   // Filter questions for rapid fire mode - limited tiers only see free-tier questions
@@ -104,7 +139,7 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
     }
     return questionsList;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionsList, plan.tier, plan.purchasedAddons]);
+  }, [questionsList, plan.tier, plan.purchasedAddons, isStandalone, standaloneFull]);
 
   // Filter questions for mock mode - limited tiers only see free-tier questions
   const mockInterviewQuestions = useMemo(() => {
@@ -113,7 +148,7 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
     }
     return questionsList;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionsList, plan.tier, plan.purchasedAddons]);
+  }, [questionsList, plan.tier, plan.purchasedAddons, isStandalone, standaloneFull]);
 
   // Shuffle algorithm
   const shuffleQuestions = (questions: GeneratedQuestion[]): GeneratedQuestion[] => {
@@ -314,10 +349,11 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
 
   const handleCardClick = (event?: MouseEvent<HTMLDivElement>) => {
     if (event) {
-      const target = event.target as HTMLElement | null;
+      const target = event.target;
 
       if (
-        target?.closest(
+        target instanceof Element &&
+        target.closest(
           "button, a, input, textarea, select, option, [role='button'], [data-no-card-flip='true']"
         )
       ) {
@@ -370,6 +406,8 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
           sessionId={sessionId}
           questions={mockInterviewQuestions}
           onExit={handleMockInterviewPageExit}
+          isStandalone={isStandalone}
+          standaloneFull={standaloneFull}
         />
       </div>
     );
@@ -383,6 +421,9 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
         onExit={handleRapidFirePageExit}
         onSwitchToPrep={handleSwitchToPrep}
         savedAnswers={savedAnswers}
+        isStandalone={isStandalone}
+        standaloneFull={standaloneFull}
+        standaloneToolId={standaloneToolId}
       />
     );
   }
@@ -626,7 +667,6 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
                           transformStyle: "preserve-3d",
                           perspective: "1000px",
                         }}
-                        onClick={handleCardClick}
                       >
                         {/* Front of Card - Question */}
                         <div
@@ -635,6 +675,7 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
                             background:
                               "linear-gradient(145deg, #ffffff 0%, #fdfbf8 35%, #faf6f0 70%, #f7f1e8 100%)",
                           }}
+                          onClick={handleCardClick}
                         >
                           {/* Soft radial glow top-right */}
                           <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#afdbdb]/15 blur-2xl" />
@@ -679,7 +720,10 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
                         </div>
 
                         {/* Back of Card - Answer & Guidance */}
-                        <div className="absolute inset-0 flex rotate-y-180 flex-col overflow-visible rounded-2xl border border-teal-500/40 bg-linear-to-br from-teal-600 to-teal-800 p-4 text-white shadow-2xl backface-hidden sm:p-5 lg:p-7">
+                        <div
+                          className="absolute inset-0 flex rotate-y-180 flex-col overflow-visible rounded-2xl border border-teal-500/40 bg-linear-to-br from-teal-600 to-teal-800 p-4 text-white shadow-2xl backface-hidden sm:p-5 lg:p-7"
+                          onClick={handleCardClick}
+                        >
                           <div className="mb-2 flex items-start justify-between border-b border-white/10 pb-2 sm:mb-3">
                             <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-medium sm:px-3 sm:py-1">
                               {savedAnswers[selectedQuestion.id]
@@ -743,28 +787,33 @@ export const ResultPage = ({ sessionId, results, onRestart }: ResultPageProps) =
                             </div>
                           </ScrollArea>
 
-                          {/* Toggle button if answer is saved */}
-                          {savedAnswers[selectedQuestion.id] && (
-                            <div className="mt-2 mb-1 sm:mt-3">
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation(); // Prevent card flip when clicking toggle
-                                  setShowSampleAnswerInFlashcard((prev) => ({
-                                    ...prev,
-                                    [selectedQuestion.id]: !prev[selectedQuestion.id],
-                                  }));
-                                }}
-                                className="w-full text-xs font-medium text-teal-100 underline transition-colors hover:text-white sm:text-sm"
-                              >
-                                {showSampleAnswerInFlashcard[selectedQuestion.id]
-                                  ? "Hide Sample"
-                                  : "Compare"}
-                              </button>
-                            </div>
-                          )}
-
                           {/* Answer button on back of card */}
                           <div className="mt-3 flex gap-2 sm:mt-4">
+                            {savedAnswers[selectedQuestion.id] && (
+                              <div
+                                className="flex-1"
+                                data-no-card-flip="true"
+                                onClick={(e) => e.stopPropagation()}
+                                onPointerDown={(e) => e.stopPropagation()}
+                              >
+                                <Button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setShowSampleAnswerInFlashcard((prev) => ({
+                                      ...prev,
+                                      [selectedQuestion.id]: !prev[selectedQuestion.id],
+                                    }));
+                                  }}
+                                  className="w-full bg-white py-1 text-xs font-semibold text-teal-700 hover:bg-teal-50 sm:py-2 sm:text-sm"
+                                >
+                                  {showSampleAnswerInFlashcard[selectedQuestion.id]
+                                    ? "Hide Sample"
+                                    : "Compare"}
+                                </Button>
+                              </div>
+                            )}
                             <div
                               className="group relative flex-1 overflow-visible"
                               data-no-card-flip="true"

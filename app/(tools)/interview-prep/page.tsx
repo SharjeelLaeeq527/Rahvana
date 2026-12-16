@@ -2,12 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useRouter } from "next/navigation";
 import { ResultPage } from "./result/ResultPage";
 import { Loader } from "@/components/ui/spinner";
-import { InterviewPrepOutput } from "../../../lib/interview-prep/types";
+import { InterviewPrepOutput, type InterviewSession } from "../../../lib/interview-prep/types";
 import { useAuth } from "@/app/context/AuthContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
 import { mapProfileToGenericForm, mapFormToProfile } from "@/lib/autoFill/mapper";
@@ -20,15 +19,55 @@ import { DynamicQuestionStep } from "@/app/components/interview-prep/dynamic-que
 import { ConfirmationModal } from "@/app/components/shared/ConfirmationModal";
 import type { InterviewFormData } from "@/app/components/interview-prep/types";
 import { ResultGate } from "@/app/components/entitlements/ResultGate";
+import { CreditLaunchModal } from "@/app/components/wallet/CreditLaunchModal";
+import { useStandaloneToolUnlock } from "@/lib/wallet/useStandaloneToolUnlock";
+import { useWallet } from "@/app/context/WalletContext";
+import { usePlan } from "@/app/context/PlanContext";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { Users } from "lucide-react";
 import MyInterviewSessions from "./my-sessions/page";
-import { useJourneyEnvironment } from "@/lib/hooks/useJourneyEnvironment";
-import { resolveCategorySlug } from "@/lib/interview-prep/journey-category-map";
-
+import {
+  resolveCategorySlug,
+  isMultiCandidateCategorySlug,
+} from "@/lib/interview-prep/journey-category-map";
+import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 import type { DynamicQuestionnaire } from "@/data/interview-categories/schema";
 import { E, msg } from "@/lib/errors";
+import { ToolLayout, ToolPageFrame, type ToolFaq, type ToolRule } from "@/components/tools/layout";
+
+const RULES: ToolRule[] = [
+  { label: "How it works", value: "Answer a few questions about your case, then practice" },
+  { label: "Practice modes", value: "Prep guide, Rapid Fire and a timed Mock Interview" },
+  { label: "Cost", value: "200 credits per session, or included in a journey plan" },
+  { label: "Your progress", value: "Saved automatically; resume from My sessions" },
+];
+
+// Inside a journey sessions follow the journey plan and live under Session history.
+const JOURNEY_RULES: ToolRule[] = [
+  RULES[0],
+  RULES[1],
+  { label: "Cost", value: "Included in your journey plan" },
+  { label: "Your progress", value: "Saved automatically; resume from Session history" },
+];
+
+const FAQS: ToolFaq[] = [
+  {
+    question: "Where do the questions come from?",
+    answer:
+      "They are based on the questions consular officers commonly ask for your visa category, then tailored to the answers you give about your case.",
+  },
+  {
+    question: "Can I stop and continue later?",
+    answer:
+      "Yes. Your answers save as you go. Open My sessions to resume an unfinished session or review a finished one.",
+  },
+  {
+    question: "Does this guarantee my interview result?",
+    answer:
+      "No. It helps you practice clear, honest answers. The decision is always made by the consular officer.",
+  },
+];
 
 type PurchaseRequiredAddon = {
   id: string;
@@ -59,6 +98,7 @@ export interface InterviewPreparationProps {
   initialCategorySlug?: string | null;
   initialView?: "prep" | "sessions";
   onClose?: () => void;
+  journeyTier?: string | null;
 }
 
 export default function InterviewPreparation({
@@ -71,11 +111,21 @@ export default function InterviewPreparation({
   initialCategorySlug: propInitialCategorySlug,
   initialView = "prep",
   onClose,
+  journeyTier: propJourneyTier,
 }: InterviewPreparationProps = {}) {
   const router = useRouter();
   const journeyEnv = useJourneyEnvironment();
 
   const isEmbedded = Boolean(propIsEmbedded || journeyEnv.isInsideJourney);
+  // Standalone only: buying with credits replaces the per-category checkout.
+  // Journey runs pass null so they never read wallet unlocks.
+  const ipWallet = useStandaloneToolUnlock(isEmbedded ? null : "interview-prep");
+  const { refreshWallet } = useWallet();
+  const [showCreditModal, setShowCreditModal] = useState(false);
+  const createdSessionRef = useRef<InterviewSession | null>(null);
+  const plan = usePlan();
+  // Journey runs ask the categories API without wallet data.
+  const categoriesScopeQuery = isEmbedded ? "scope=journey" : "";
 
   const getEffectiveParam = (key: string): string | null => {
     if (toolHref && toolHref.includes("?")) {
@@ -89,6 +139,12 @@ export default function InterviewPreparation({
     }
     return null;
   };
+
+  const effectiveJourneyTier =
+    propJourneyTier ||
+    getEffectiveParam("journey_tier") ||
+    getEffectiveParam("tier") ||
+    null;
 
   const effectiveJourneyId =
     propJourneyId ||
@@ -174,20 +230,43 @@ export default function InterviewPreparation({
     null
   );
   const [isRedirectingSession, setIsRedirectingSession] = useState(false);
+  const [existingSessions, setExistingSessions] = useState<any[]>([]);
+  const [hoveredProgressIndex, setHoveredProgressIndex] = useState<number | null>(null);
 
   const { user } = useAuth();
   const { profile, isProfileLoading, updateProfile } = useUserProfile();
   const { showToast } = useToast();
-  const { activeCandidate, activeCandidateId, isMultiCandidate } = useCandidate();
+
+  let candidateCtx;
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    candidateCtx = useCandidate();
+  } catch {
+    candidateCtx = undefined;
+  }
+  const activeCandidate = candidateCtx?.activeCandidate;
+  const activeCandidateId =
+    candidateCtx?.activeCandidateId ||
+    journeyEnv.candidateId ||
+    getEffectiveParam("candidate_id") ||
+    "candidate-1";
+  const isMultiCandidate = candidateCtx?.isMultiCandidate || false;
 
   const STANDALONE_SESSION_KEY = "standalone_interview_prep_session_id";
   const getSessionIdKey = (cId: string) => `interviewPrepSessionId_${cId}`;
   const getSessionSourceKey = (cId: string) => `interviewPrepSessionSource_${cId}`;
   const getSessionJourneyKey = (cId: string) => `interviewPrepJourneyId_${cId}`;
+  const getStandaloneSessionKey = (cId: string) => `standalone_interview_prep_session_id_${cId}`;
 
   const getStoredSessionId = (cId: string, isJourney: boolean = false) => {
     if (typeof window === "undefined") return null;
     if (!isJourney) {
+      if (cId && cId !== "candidate-1") {
+        return (
+          localStorage.getItem(getStandaloneSessionKey(cId)) ||
+          localStorage.getItem(STANDALONE_SESSION_KEY)
+        );
+      }
       return localStorage.getItem(STANDALONE_SESSION_KEY);
     }
     return (
@@ -216,6 +295,9 @@ export default function InterviewPreparation({
     if (typeof window === "undefined") return;
     if (source === "tool" && !jId) {
       localStorage.setItem(STANDALONE_SESSION_KEY, sid);
+      if (cId) {
+        localStorage.setItem(getStandaloneSessionKey(cId), sid);
+      }
       return;
     }
     localStorage.setItem(getSessionIdKey(cId), sid);
@@ -234,6 +316,9 @@ export default function InterviewPreparation({
     if (typeof window === "undefined") return;
     if (!isJourney) {
       localStorage.removeItem(STANDALONE_SESSION_KEY);
+      if (cId) {
+        localStorage.removeItem(getStandaloneSessionKey(cId));
+      }
       return;
     }
     localStorage.removeItem(getSessionIdKey(cId));
@@ -269,6 +354,9 @@ export default function InterviewPreparation({
 
   const saveProgressToProfile = (currentFormData = formData) => {
     if (!user) return;
+    // CRITICAL: Standalone interview prep must NOT save to or overwrite the journey case profile!
+    // The user's prompt requires complete data isolation between standalone and journey prep.
+    if (!isJourneySession && !isEmbedded) return;
     try {
       const profileUpdate = mapFormToProfile(currentFormData as Record<string, unknown>);
       updateProfile(profileUpdate, { silent: true });
@@ -281,8 +369,9 @@ export default function InterviewPreparation({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [step]);
 
-  // Auto-fill profile data (from central context)
+  // Auto-fill profile data (from central context) - ONLY for Journey sessions
   useEffect(() => {
+    if (!isJourneySession && !isEmbedded) return;
     if (isProfileLoading || profileLoaded || !profile) return;
 
     const mappedData = mapProfileToGenericForm(profile, {
@@ -341,8 +430,12 @@ export default function InterviewPreparation({
       const shouldFilterExistingSessions = !isEmbedded && params.get("newSession") === "1";
 
       const [categoriesResponse, sessionsResponse] = await Promise.all([
-        fetch(`/api/interview-prep/categories?country=${encodeURIComponent(country)}`),
-        shouldFilterExistingSessions ? fetch("/api/interview-prep/user-sessions") : null,
+        fetch(
+          `/api/interview-prep/categories?country=${encodeURIComponent(country)}${
+            categoriesScopeQuery ? `&${categoriesScopeQuery}` : ""
+          }`
+        ),
+        !isEmbedded ? fetch("/api/interview-prep/user-sessions") : null,
       ]);
 
       const data = await categoriesResponse.json();
@@ -360,19 +453,28 @@ export default function InterviewPreparation({
           filteredCategories = loadedCategories.filter(
             (category) => category.categorySlug === targetCategorySlug
           );
-        } else if (shouldFilterExistingSessions && sessionsResponse?.ok) {
+        } else if (!isEmbedded && sessionsResponse?.ok) {
           const sessionsData = await sessionsResponse.json();
-          const usedCategorySlugs = new Set<string>(
-            Array.isArray(sessionsData.sessions)
-              ? sessionsData.sessions
-                  .map((session: { category_slug?: string }) => session.category_slug)
-                  .filter((slug: string | undefined): slug is string => Boolean(slug))
-              : []
-          );
+          const rawSessions = Array.isArray(sessionsData.sessions) ? sessionsData.sessions : [];
+          setExistingSessions(rawSessions);
 
-          filteredCategories = loadedCategories.filter(
-            (category) => !usedCategorySlugs.has(category.categorySlug)
-          );
+          if (shouldFilterExistingSessions) {
+            // Single-candidate categories (IR-1) filter out if any session exists.
+            // Multi-candidate categories (IR-5, IR-2) are NEVER filtered out because
+            // users can sponsor multiple candidates (Mother, Father, Stepparent, Adoptive Parent, etc.)
+            const usedCategorySlugs = new Set<string>();
+            for (const s of rawSessions) {
+              if (!s.category_slug) continue;
+              const isMulti = isMultiCandidateCategorySlug(s.category_slug);
+              if (!isMulti) {
+                usedCategorySlugs.add(s.category_slug);
+              }
+            }
+
+            filteredCategories = loadedCategories.filter(
+              (category) => !usedCategorySlugs.has(category.categorySlug)
+            );
+          }
         }
 
         setAvailableCategories(filteredCategories);
@@ -428,8 +530,28 @@ export default function InterviewPreparation({
   ) => {
     try {
       setSessionId(session.id);
+      const source = session.source || (isEmbedded ? "journey" : "tool");
+      setSessionSource(source);
+      setIsJourneySession(source === "journey");
+      if (source === "journey") {
+        setJourneyId(session.journey_id || null);
+      }
       const categorySlug = session.category_slug;
-      const category = getCategoryFn(categorySlug);
+      let category = getCategoryFn(categorySlug);
+
+      if (!category) {
+        try {
+          const catRes = await fetch(`/api/interview-prep/categories`);
+          const catResData = await catRes.json().catch(() => null);
+          if (catResData?.success && Array.isArray(catResData.categories)) {
+            category = catResData.categories.find(
+              (c: { categorySlug: string }) => c.categorySlug === categorySlug
+            );
+          }
+        } catch {
+          // ignore
+        }
+      }
 
       if (!category && availableCategories.length > 0) {
         clearStoredSession(activeCandidateId);
@@ -441,9 +563,9 @@ export default function InterviewPreparation({
 
         // Load questionnaire for the restored category
         const catDataResponse = await fetch(`/api/interview-prep?category_slug=${categorySlug}`);
-        const catData = await catDataResponse.json();
+        const catData = catDataResponse.ok ? await catDataResponse.json().catch(() => null) : null;
 
-        if (catData.success) {
+        if (catData?.success) {
           setQuestionnaire({
             categorySlug: category.categorySlug,
             version: catData.questionnaire?.version || "1.0.0",
@@ -486,6 +608,12 @@ export default function InterviewPreparation({
 
       if (response.ok && sessionData.session) {
         setSessionId(targetSessionId);
+        const source = sessionData.session.source || (isEmbedded ? "journey" : "tool");
+        setSessionSource(source);
+        setIsJourneySession(source === "journey");
+        if (source === "journey") {
+          setJourneyId(sessionData.session.journey_id || null);
+        }
         const categorySlug =
           sessionData.session.category_slug || targetCategorySlug || "ir-1-spouse";
 
@@ -571,8 +699,11 @@ export default function InterviewPreparation({
         if (jId || isEmbedded) {
           let journeyData: any = null;
           if (jId) {
+            const candParam = journeyEnv.candidateId || activeCandidateId;
             const journeyResponse = await fetch(
-              `/api/interview-prep/active-journey-session?journey_id=${encodeURIComponent(jId)}`
+              `/api/interview-prep/active-journey-session?journey_id=${encodeURIComponent(jId)}${
+                candParam ? `&candidate_id=${encodeURIComponent(candParam)}` : ""
+              }`
             );
             journeyData = await journeyResponse.json();
           }
@@ -593,13 +724,15 @@ export default function InterviewPreparation({
             const categorySlug =
               journeyData.session.category_slug || targetCategorySlug || "ir-1-spouse";
             const catDataResponse = await fetch(`/api/interview-prep?category_slug=${categorySlug}`);
-            const catData = await catDataResponse.json();
+            const catData = catDataResponse.ok ? await catDataResponse.json().catch(() => null) : null;
 
             if (catData.success) {
-              const categoriesResponse = await fetch(`/api/interview-prep/categories`);
+              const categoriesResponse = await fetch(
+              `/api/interview-prep/categories?${categoriesScopeQuery}`
+            );
               const categoriesData = await categoriesResponse.json();
 
-              if (categoriesData.success && categoriesData.categories) {
+              if (categoriesData?.success && categoriesData.categories) {
                 const category = categoriesData.categories.find(
                   (c: { categorySlug: string }) => c.categorySlug === categorySlug
                 );
@@ -652,7 +785,9 @@ export default function InterviewPreparation({
           }
 
           if (targetCategorySlug) {
-            const categoriesResponse = await fetch(`/api/interview-prep/categories`);
+            const categoriesResponse = await fetch(
+              `/api/interview-prep/categories?${categoriesScopeQuery}`
+            );
             const categoriesData = await categoriesResponse.json();
             if (categoriesData.success && categoriesData.categories) {
               setAvailableCategories(categoriesData.categories);
@@ -670,10 +805,10 @@ export default function InterviewPreparation({
           }
         }
 
-        // Check for sessionId parameter (completed session revisit)
+        // Check for sessionId parameter (session revisit or resume)
         if (sessionIdParam) {
           setLoading(true);
-          setLoadingMessage("Loading your completed interview...");
+          setLoadingMessage("Loading your interview session...");
           const userEmail =
             typeof window !== "undefined"
               ? localStorage.getItem("userEmail") || "test@example.com"
@@ -683,19 +818,45 @@ export default function InterviewPreparation({
           );
           const sessionData = await response.json();
 
-          if (response.ok && sessionData.session && sessionData.session.interview_prep_results) {
+          if (response.ok && sessionData.session) {
+            const sess = sessionData.session;
+            // Strict isolation: do not load journey sessions into standalone, or vice versa
+            if ((isEmbedded && sess.source === "tool") || (!isEmbedded && sess.source === "journey")) {
+              setLoading(false);
+              setLoadingMessage("");
+              setSessionRestorationAttempted(true);
+              return;
+            }
+
             setSessionId(sessionIdParam);
-            setGeneratedResults(sessionData.session.interview_prep_results.generated_questions);
-            setStep(questionnaire ? questionnaire.sections.length + 2 : 4);
+            const source = sess.source || (isEmbedded ? "journey" : "tool");
+            setSessionSource(source);
+            if (source === "journey") {
+              setIsJourneySession(true);
+              setJourneyId(sess.journey_id);
+            }
+            if (sess.candidate_id) {
+              setStoredSession(sess.candidate_id, sessionIdParam, source, sess.journey_id);
+            }
+
+            // If session already has generated results, show results step
+            if (sess.interview_prep_results) {
+              setGeneratedResults(sess.interview_prep_results.generated_questions);
+              setStep(questionnaire ? questionnaire.sections.length + 2 : 4);
+              setLoading(false);
+              setLoadingMessage("");
+              setSessionRestorationAttempted(true);
+              return;
+            }
+
+            // Incomplete session without results: restore questionnaire and any saved answers
+            await restoreSessionData(sess, (categorySlug: string) => {
+              const category = availableCategories.find((c) => c.categorySlug === categorySlug);
+              return category;
+            });
             setLoading(false);
             setLoadingMessage("");
             setSessionRestorationAttempted(true);
-
-            if (sessionData.session.source === "journey") {
-              setSessionSource("journey");
-              setIsJourneySession(true);
-              setJourneyId(sessionData.session.journey_id);
-            }
             return;
           }
         }
@@ -709,20 +870,26 @@ export default function InterviewPreparation({
           const sessionData = await response.json();
 
           if (response.ok && sessionData.session && sessionData.session.completed === false) {
-            const source = sessionData.session.source || savedSessionSource || (isEmbedded ? "journey" : "tool");
-            setSessionSource(source);
-            if (source === "journey") {
-              setIsJourneySession(true);
-              setJourneyId(sessionData.session.journey_id);
-            }
+            const session = sessionData.session;
+            // Strict isolation check: reject cross-source stored sessions
+            if ((isEmbedded && session.source === "tool") || (!isEmbedded && session.source === "journey")) {
+              clearStoredSession(activeCandidateId, isEmbedded);
+            } else {
+              const source = session.source || savedSessionSource || (isEmbedded ? "journey" : "tool");
+              setSessionSource(source);
+              if (source === "journey") {
+                setIsJourneySession(true);
+                setJourneyId(session.journey_id);
+              }
 
-            await restoreSessionData(sessionData.session, (categorySlug: string) => {
-              const category = availableCategories.find((c) => c.categorySlug === categorySlug);
-              return category;
-            });
-            setLoading(false);
-            setSessionRestorationAttempted(true);
-            return;
+              await restoreSessionData(session, (categorySlug: string) => {
+                const category = availableCategories.find((c) => c.categorySlug === categorySlug);
+                return category;
+              });
+              setLoading(false);
+              setSessionRestorationAttempted(true);
+              return;
+            }
           } else {
             clearStoredSession(activeCandidateId, isEmbedded);
           }
@@ -730,7 +897,12 @@ export default function InterviewPreparation({
 
         // Check database for latest incomplete tool session
         if (!savedSessionId && step === 0 && !isEmbedded && typeof window !== "undefined") {
-          const latestResponse = await fetch(`/api/interview-prep/latest-incomplete-session`);
+          const candParam = activeCandidateId;
+          const latestResponse = await fetch(
+            `/api/interview-prep/latest-incomplete-session${
+              candParam ? `?candidate_id=${encodeURIComponent(candParam)}` : ""
+            }`
+          );
           const latestData = await latestResponse.json();
 
           if (
@@ -892,33 +1064,26 @@ export default function InterviewPreparation({
     setRepurchaseAddonId(null);
   };
 
-  const redirectToInterviewPrepPurchase = (categoryAddonId: string) => {
+  const redirectToInterviewPrepPurchase = () => {
     if (!selectedCategory) {
       return;
     }
 
-    const categorySlug = selectedCategory.categorySlug;
-
-    localStorage.setItem("interview_prep_pending_category", categorySlug);
-
-    if (selectedCountry) {
-      localStorage.setItem("interview_prep_pending_country", selectedCountry);
+    // Standalone: unlock with credits instead (unlimited sessions, every category).
+    if (ipWallet.item) {
+      setShowCreditModal(true);
+      return;
     }
 
-    const params = new URLSearchParams({
-      mode: "tools",
-      addons: categoryAddonId,
-      step: "review",
-      interview_category: categorySlug,
-    });
-
-    router.push(`/pricing?${params.toString()}`);
+    // Inside a journey the journey plan decides access; per-category add-ons are no
+    // longer sold, so the way in is a plan upgrade.
+    router.push("/pricing?mode=plans");
   };
 
-  const handlePurchaseRequired = (addon: PurchaseRequiredAddon) => {
+  const handlePurchaseRequired = () => {
     setError(null);
     setRepurchaseAddonId(null);
-    redirectToInterviewPrepPurchase(addon.id);
+    redirectToInterviewPrepPurchase();
   };
 
   const handlePurchaseExhausted = (repurchase: PurchaseExhaustedData) => {
@@ -926,11 +1091,67 @@ export default function InterviewPreparation({
     setError(null);
 
     showToast(
-      "You have already used your purchased interview prep session for this category. Purchase another session to continue.",
+      "You have used the interview prep session your purchase included for this category.",
       "info"
     );
 
-    redirectToInterviewPrepPurchase(repurchase.addon_id);
+    redirectToInterviewPrepPurchase();
+  };
+
+  const activateSession = async (session: InterviewSession, categorySlug: string) => {
+    setSessionId(session.id);
+    const src = isEmbedded ? "journey" : "tool";
+    setSessionSource(src);
+    setIsJourneySession(isEmbedded);
+    setStoredSession(activeCandidateId, session.id, src, effectiveJourneyId);
+
+    const catDataResponse = await fetch(`/api/interview-prep?category_slug=${categorySlug}`);
+    const catData = await catDataResponse.json();
+
+    if (!catData.success) {
+      setError("Failed to load questionnaire");
+      return;
+    }
+
+    setQuestionnaire({
+      categorySlug,
+      version: catData.questionnaire?.version || "1.0.0",
+      lastUpdated: new Date().toISOString(),
+      sections: catData.questionnaire?.sections || [],
+    });
+
+    setError(null);
+    setStep(1);
+  };
+
+  const resolveTargetCandidateId = (categorySlug: string) => {
+    const isMulti = isMultiCandidateCategorySlug(categorySlug);
+    if (!isMulti || isEmbedded) {
+      return journeyEnv.candidateId || activeCandidateId || "candidate-1";
+    }
+
+    const catSessions = existingSessions.filter((s) => s.category_slug === categorySlug);
+    const usedCandIds = new Set(catSessions.map((s) => s.candidate_id || "candidate-1"));
+
+    // If currently active candidate in context hasn't used this category yet, use it
+    if (activeCandidateId && !usedCandIds.has(activeCandidateId)) {
+      return activeCandidateId;
+    }
+
+    // Otherwise calculate next candidate-N
+    let maxNum = 0;
+    for (const s of catSessions) {
+      const cId = s.candidate_id || "candidate-1";
+      const match = cId.match(/candidate-?([0-9]+)/i);
+      const num = match ? parseInt(match[1], 10) : 1;
+      if (num > maxNum) maxNum = num;
+    }
+    for (const cId of usedCandIds) {
+      const match = cId.match(/candidate-?([0-9]+)/i);
+      const num = match ? parseInt(match[1], 10) : 1;
+      if (num > maxNum) maxNum = num;
+    }
+    return `candidate-${Math.max(maxNum + 1, 1)}`;
   };
 
   const handleCategorySelectionNext = async () => {
@@ -939,19 +1160,31 @@ export default function InterviewPreparation({
       return;
     }
 
-    try {
-      if (selectedCategory.purchaseExhausted && selectedCategory.addonId) {
-        showToast(
-          "You have already used your purchased interview prep session for this category. Purchase another session to continue.",
-          "info"
-        );
-        redirectToInterviewPrepPurchase(selectedCategory.addonId);
-        return;
-      }
+    const isMulti = isMultiCandidateCategorySlug(selectedCategory.categorySlug);
+    const isNewSessionFlow =
+      !isEmbedded &&
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("newSession") === "1";
 
+    // In standalone mode, if the user doesn't already have an active session for this
+    // category and it requires purchase (no legacy prepaid session), open the credit modal.
+    // For multi-candidate categories in "new session" flow, starting a new candidate session
+    // always costs 200 credits if there is no legacy prepaid remaining.
+    if (
+      !isEmbedded &&
+      (isMulti
+        ? (isNewSessionFlow || selectedCategory.requiresPurchase)
+        : (!selectedCategory.activeSessionCount && selectedCategory.requiresPurchase))
+    ) {
+      setShowCreditModal(true);
+      return;
+    }
+
+    try {
       setLoading(true);
 
       const categorySlug = selectedCategory.categorySlug;
+      const targetCandidateId = resolveTargetCandidateId(categorySlug);
 
       const sessionResponse = await fetch("/api/interview-prep", {
         method: "POST",
@@ -964,64 +1197,41 @@ export default function InterviewPreparation({
           user_name: localStorage.getItem("userName") || "User",
           source: isEmbedded ? "journey" : "tool",
           journey_id: effectiveJourneyId || undefined,
+          journey_category: isEmbedded
+            ? propJourneyCategory || journeyEnv.journeyCategory || undefined
+            : undefined,
+          candidate_id: targetCandidateId,
+          forceNew: isNewSessionFlow,
         }),
       });
 
       const sessionResult = await sessionResponse.json();
 
       if (sessionResponse.status === 402) {
-        const purchaseError = sessionResult as PurchaseErrorResponse;
+        setShowCreditModal(true);
+        return;
+      }
 
-        if (purchaseError.error === "PURCHASE_REQUIRED" && purchaseError.addon) {
-          handlePurchaseRequired(purchaseError.addon);
-          return;
-        }
-
-        if (purchaseError.error === "PURCHASE_EXHAUSTED" && purchaseError.repurchase) {
-          handlePurchaseExhausted(purchaseError.repurchase);
-          return;
-        }
-
-        setError(purchaseError.message || msg(E.TOOL_INTERVIEW_SESSION_FAILED));
+      // Journey session refused by the server (not this user's journey, journey
+      // closed, or the journey plan does not include Interview Prep).
+      if (
+        isEmbedded &&
+        (sessionResponse.status === 403 || sessionResponse.status === 404) &&
+        typeof sessionResult?.message === "string"
+      ) {
+        setError(sessionResult.message);
         return;
       }
 
       if (!sessionResponse.ok || !sessionResult.success) {
-        setError(msg(E.TOOL_INTERVIEW_SESSION_FAILED));
+        setError(sessionResult.message || msg(E.TOOL_INTERVIEW_SESSION_FAILED));
         return;
       }
 
       // Session already exists
       if (sessionResult.alreadyExists) {
         if (sessionResult.source === "journey") {
-          const existingSession = sessionResult.session;
-          setSessionId(existingSession.id);
-          setSessionSource("journey");
-          setIsJourneySession(true);
-          setJourneyId(existingSession.journey_id || null);
-
-          setStoredSession(
-            activeCandidateId,
-            existingSession.id,
-            "journey",
-            existingSession.journey_id
-          );
-
-          const existCatDataResponse = await fetch(
-            `/api/interview-prep?category_slug=${categorySlug}`
-          );
-          const existCatData = await existCatDataResponse.json();
-
-          if (existCatData.success) {
-            setQuestionnaire({
-              categorySlug: selectedCategory.categorySlug,
-              version: existCatData.questionnaire?.version || "1.0.0",
-              lastUpdated: new Date().toISOString(),
-              sections: existCatData.questionnaire?.sections || [],
-            });
-            setError(null);
-            setStep(1);
-          }
+          await activateSession(sessionResult.session, categorySlug);
           return;
         }
 
@@ -1042,32 +1252,7 @@ export default function InterviewPreparation({
       }
 
       // New session created
-      const newSessionId = sessionResult.session.id;
-      setSessionId(newSessionId);
-
-      const src = isEmbedded ? "journey" : "tool";
-      setSessionSource(src);
-      setIsJourneySession(isEmbedded);
-
-      setStoredSession(activeCandidateId, newSessionId, src, effectiveJourneyId);
-
-      const catDataResponse = await fetch(`/api/interview-prep?category_slug=${categorySlug}`);
-      const catData = await catDataResponse.json();
-
-      if (!catData.success) {
-        setError("Failed to load questionnaire");
-        return;
-      }
-
-      setQuestionnaire({
-        categorySlug: selectedCategory.categorySlug,
-        version: catData.questionnaire?.version || "1.0.0",
-        lastUpdated: new Date().toISOString(),
-        sections: catData.questionnaire?.sections || [],
-      });
-
-      setError(null);
-      setStep(1);
+      await activateSession(sessionResult.session, categorySlug);
     } catch (err) {
       console.error("Error in category selection next:", err);
       setError(err instanceof Error ? err.message : msg(E.TOOL_INTERVIEW_SESSION_FAILED));
@@ -1172,6 +1357,26 @@ export default function InterviewPreparation({
   };
 
   // Render the appropriate step
+  // Legacy per-category purchase ("interview-prep:<slug>") or the bare
+  // all-categories add-on: standalone access to THIS category only.
+  // Legacy per-category purchases and the catalog-wide credit unlock both grant
+  // standalone access before a session exists.
+  const selectedSlug = selectedCategory?.categorySlug;
+  const hasLegacyCategoryPurchase =
+    !isEmbedded &&
+    !!selectedSlug &&
+    (plan.purchasedAddons.some(
+      (id) => id === "interview-prep" || id === `interview-prep:${selectedSlug}`
+    ) ||
+    ipWallet.unlocked);
+  // Every standalone session is paid before it is created: either by a legacy
+  // category purchase or by the session-specific credit deduction. Keep this
+  // session-scoped entitlement after refresh instead of relying on the
+  // catalog-wide wallet unlock, which does not represent session purchases.
+  const hasStandaloneSessionAccess =
+    !isEmbedded && sessionSource === "tool" && !!sessionId;
+  const standaloneGranted = hasLegacyCategoryPurchase || hasStandaloneSessionAccess;
+
   const renderStep = () => {
     if (isRedirectingSession) {
       return (
@@ -1219,7 +1424,7 @@ export default function InterviewPreparation({
             setAvailableCategories([]);
           }}
           onPurchaseAgain={
-            repurchaseAddonId ? () => redirectToInterviewPrepPurchase(repurchaseAddonId) : undefined
+            repurchaseAddonId ? () => redirectToInterviewPrepPurchase() : undefined
           }
           onOpenMySessions={() => {
             if (isEmbedded) {
@@ -1228,6 +1433,8 @@ export default function InterviewPreparation({
               router.push("/interview-prep/my-sessions");
             }
           }}
+          isJourney={isEmbedded || isJourneySession}
+          journeyTier={effectiveJourneyTier}
           error={error}
         />
       );
@@ -1277,6 +1484,8 @@ export default function InterviewPreparation({
       return (
         <ResultGate
           feature="basic_interview_prep"
+          standaloneToolId={isEmbedded ? undefined : "interview-prep"}
+          standaloneGranted={standaloneGranted}
           title="Your Interview Prep Plan Is Ready"
           description="Upgrade to Basic or above to unlock your personalised interview questions and preparation guide."
           minHeight="400px"
@@ -1284,6 +1493,8 @@ export default function InterviewPreparation({
           <ResultPage
             sessionId={sessionId}
             results={generatedResults}
+            isStandalone={!isEmbedded}
+            standaloneGranted={standaloneGranted}
             onRestart={() => {
               setStep(0);
               setSessionId(null);
@@ -1344,61 +1555,185 @@ export default function InterviewPreparation({
           ></div>
         </div>
 
-        {/* Desktop View */}
-        <div className="mt-4 hidden md:grid md:grid-cols-4 lg:grid-cols-5 gap-3">
+        {/* Desktop View: Single-Row Interactive Accordion Cards */}
+        <div
+          className="mt-4 hidden md:flex flex-row items-stretch gap-2 w-full py-1"
+          onMouseLeave={() => setHoveredProgressIndex(null)}
+        >
           {sections.map((section, index) => {
             const isActive = index === currentSectionIndex;
             const isCompleted = index < currentSectionIndex;
             const { color, lightColor } = getSectionColor(section.id);
+            const isHovered = hoveredProgressIndex === index;
+            const isOther = hoveredProgressIndex !== null && !isHovered;
+
+            // When hovered, expand the card smoothly; other cards shrink gracefully.
+            // Active (current) step gets slight natural weight if nothing is hovered.
+            let flexGrow = 1;
+            if (hoveredProgressIndex !== null) {
+              flexGrow = isHovered ? 2.4 : 0.65;
+            } else if (isActive) {
+              flexGrow = 1.35;
+            }
 
             return (
               <div
-                key={index}
-                className="p-3 rounded-lg text-center text-xs font-medium transition-all border-2"
-                style={
-                  isActive
-                    ? { backgroundColor: color, borderColor: color, color: "white" }
+                key={section.id || index}
+                onMouseEnter={() => setHoveredProgressIndex(index)}
+                className="group relative cursor-pointer overflow-hidden rounded-xl p-2.5 text-center transition-all border-2 flex flex-col justify-center select-none"
+                style={{
+                  flexGrow,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                  minWidth: "60px",
+                  backgroundColor: isActive
+                    ? color
                     : isCompleted
-                      ? { backgroundColor: lightColor, borderColor: lightColor, color }
-                      : { backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", color: "#64748b" }
-                }
+                      ? lightColor
+                      : "#f8fafc",
+                  borderColor: isActive
+                    ? color
+                    : isCompleted
+                      ? lightColor
+                      : "#e2e8f0",
+                  color: isActive ? "white" : isCompleted ? color : "#64748b",
+                  opacity: isOther ? 0.75 : 1,
+                  transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
+                  boxShadow: isHovered
+                    ? `0 6px 18px -4px ${color}35`
+                    : isActive
+                      ? `0 4px 12px -2px ${color}30`
+                      : "none",
+                  transition:
+                    "flex-grow 400ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms ease, opacity 280ms ease, box-shadow 280ms ease",
+                }}
               >
-                <div className="font-semibold truncate">
-                  {section.title.substring(0, 20)}
-                  {section.title.length > 20 ? "..." : ""}
+                <div
+                  className={`text-xs font-semibold leading-snug transition-all duration-300 ${
+                    isHovered || isActive ? "whitespace-normal line-clamp-2" : "truncate"
+                  }`}
+                  title={section.title}
+                >
+                  {section.title}
                 </div>
-                <div className="text-[10px] mt-1 opacity-80">Step {index + 1}</div>
+                <div
+                  className="text-[10px] mt-1 font-medium tracking-wide uppercase transition-opacity duration-200"
+                  style={{ opacity: isActive || isHovered ? 0.95 : 0.7 }}
+                >
+                  Step {index + 1}
+                </div>
               </div>
             );
           })}
 
           {/* Review Step Indicator */}
-          <div
-            className="p-3 rounded-lg text-center text-xs font-medium transition-all border-2"
-            style={
-              step === sections.length + 1
-                ? { backgroundColor: "#0d7377", borderColor: "#0d7377", color: "white" }
-                : step > sections.length + 1
-                  ? { backgroundColor: "#e8f6f6", borderColor: "#e8f6f6", color: "#0d7377" }
-                  : { backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", color: "#64748b" }
+          {(() => {
+            const reviewIndex = sections.length;
+            const isReviewActive = step === sections.length + 1;
+            const isReviewCompleted = step > sections.length + 1;
+            const isHovered = hoveredProgressIndex === reviewIndex;
+            const isOther = hoveredProgressIndex !== null && !isHovered;
+
+            let flexGrow = 1;
+            if (hoveredProgressIndex !== null) {
+              flexGrow = isHovered ? 2.2 : 0.65;
+            } else if (isReviewActive) {
+              flexGrow = 1.35;
             }
-          >
-            <div className="font-semibold">Review</div>
-            <div className="text-[10px] mt-1 opacity-80">Step {sections.length + 1}</div>
-          </div>
+
+            return (
+              <div
+                onMouseEnter={() => setHoveredProgressIndex(reviewIndex)}
+                className="group relative cursor-pointer overflow-hidden rounded-xl p-2.5 text-center transition-all border-2 flex flex-col justify-center select-none"
+                style={{
+                  flexGrow,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                  minWidth: "60px",
+                  backgroundColor: isReviewActive
+                    ? "#0d7377"
+                    : isReviewCompleted
+                      ? "#e8f6f6"
+                      : "#f8fafc",
+                  borderColor: isReviewActive
+                    ? "#0d7377"
+                    : isReviewCompleted
+                      ? "#e8f6f6"
+                      : "#e2e8f0",
+                  color: isReviewActive ? "white" : isReviewCompleted ? "#0d7377" : "#64748b",
+                  opacity: isOther ? 0.75 : 1,
+                  transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
+                  boxShadow: isHovered
+                    ? "0 6px 18px -4px rgba(13, 115, 119, 0.25)"
+                    : isReviewActive
+                      ? "0 4px 12px -2px rgba(13, 115, 119, 0.2)"
+                      : "none",
+                  transition:
+                    "flex-grow 400ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms ease, opacity 280ms ease, box-shadow 280ms ease",
+                }}
+              >
+                <div className="text-xs font-semibold truncate" title="Review">
+                  Review
+                </div>
+                <div
+                  className="text-[10px] mt-1 font-medium tracking-wide uppercase"
+                  style={{ opacity: isReviewActive || isHovered ? 0.95 : 0.7 }}
+                >
+                  Step {sections.length + 1}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Results Step Indicator */}
-          <div
-            className="p-3 rounded-lg text-center text-xs font-medium transition-all border-2"
-            style={
-              step === sections.length + 2
-                ? { backgroundColor: "#0d7377", borderColor: "#0d7377", color: "white" }
-                : { backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", color: "#64748b" }
+          {(() => {
+            const resultsIndex = sections.length + 1;
+            const isResultsActive = step === sections.length + 2;
+            const isHovered = hoveredProgressIndex === resultsIndex;
+            const isOther = hoveredProgressIndex !== null && !isHovered;
+
+            let flexGrow = 1;
+            if (hoveredProgressIndex !== null) {
+              flexGrow = isHovered ? 2.2 : 0.65;
+            } else if (isResultsActive) {
+              flexGrow = 1.35;
             }
-          >
-            <div className="font-semibold">Results</div>
-            <div className="text-[10px] mt-1 opacity-80">Step {sections.length + 2}</div>
-          </div>
+
+            return (
+              <div
+                onMouseEnter={() => setHoveredProgressIndex(resultsIndex)}
+                className="group relative cursor-pointer overflow-hidden rounded-xl p-2.5 text-center transition-all border-2 flex flex-col justify-center select-none"
+                style={{
+                  flexGrow,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                  minWidth: "60px",
+                  backgroundColor: isResultsActive ? "#0d7377" : "#f8fafc",
+                  borderColor: isResultsActive ? "#0d7377" : "#e2e8f0",
+                  color: isResultsActive ? "white" : "#64748b",
+                  opacity: isOther ? 0.75 : 1,
+                  transform: isHovered ? "translateY(-2px)" : isOther ? "scale(0.98)" : "translateY(0)",
+                  boxShadow: isHovered
+                    ? "0 6px 18px -4px rgba(13, 115, 119, 0.25)"
+                    : isResultsActive
+                      ? "0 4px 12px -2px rgba(13, 115, 119, 0.2)"
+                      : "none",
+                  transition:
+                    "flex-grow 400ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms ease, opacity 280ms ease, box-shadow 280ms ease",
+                }}
+              >
+                <div className="text-xs font-semibold truncate" title="Results">
+                  Results
+                </div>
+                <div
+                  className="text-[10px] mt-1 font-medium tracking-wide uppercase"
+                  style={{ opacity: isResultsActive || isHovered ? 0.95 : 0.7 }}
+                >
+                  Step {sections.length + 2}
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Mobile View with Sheet */}
@@ -1520,72 +1855,166 @@ export default function InterviewPreparation({
 
   return (
     <>
+      {showCreditModal && (
+        <CreditLaunchModal
+          item={{
+            ...(ipWallet.item || {
+              resourceType: "tool" as const,
+              resourceId: "interview-prep",
+              name: "Interview Prep",
+              credits: 200,
+              legacyAddonId: "interview-prep",
+              legacyGrantsUnlock: false,
+              launchable: false,
+            }),
+            name: selectedCategory
+              ? `Interview Prep (${selectedCategory.displayName || selectedCategory.categoryName})`
+              : "Interview Prep Session",
+            credits: 200,
+          }}
+          onClose={() => setShowCreditModal(false)}
+          onConfirm={async () => {
+            if (!selectedCategory) {
+              return { success: false, error: "Please select a category first." };
+            }
+            const targetCandidateId = resolveTargetCandidateId(selectedCategory.categorySlug);
+
+            const sessionResponse = await fetch("/api/interview-prep", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                category_slug: selectedCategory.categorySlug,
+                user_email: localStorage.getItem("userEmail") || "test@example.com",
+                user_name: localStorage.getItem("userName") || "User",
+                source: "tool",
+                candidate_id: targetCandidateId,
+                forceNew: true,
+              }),
+            });
+            const sessionResult = await sessionResponse.json();
+            if (sessionResponse.status === 402) {
+              return {
+                success: false,
+                error: "INSUFFICIENT_CREDITS",
+                required: sessionResult.required ?? 200,
+                available: sessionResult.available ?? 0,
+                deficit: sessionResult.deficit ?? 200,
+                topupAmount: sessionResult.topupAmount ?? 200,
+              };
+            }
+            if (!sessionResponse.ok || !sessionResult.success) {
+              return {
+                success: false,
+                error: sessionResult.message || msg(E.TOOL_INTERVIEW_SESSION_FAILED),
+              };
+            }
+
+            // Pre-load category questionnaire so Step 1 renders immediately upon modal close
+            const catDataResponse = await fetch(
+              `/api/interview-prep?category_slug=${selectedCategory.categorySlug}`
+            );
+            const catData = await catDataResponse.json();
+            if (catData.success && catData.questionnaire) {
+              setQuestionnaire({
+                categorySlug: selectedCategory.categorySlug,
+                version: catData.questionnaire?.version || "1.0.0",
+                lastUpdated: new Date().toISOString(),
+                sections: catData.questionnaire?.sections || [],
+              });
+            }
+
+            createdSessionRef.current = sessionResult.session;
+            return { success: true };
+          }}
+          onLaunched={() => {
+            setShowCreditModal(false);
+            void refreshWallet();
+            if (createdSessionRef.current && selectedCategory) {
+              const session = createdSessionRef.current;
+              createdSessionRef.current = null;
+              const sessionCandId = session.candidate_id || "candidate-1";
+
+              // A standalone session never adds a beneficiary to the journey roster: roster
+              // ids and category slots are assigned by the server (/api/candidate/create).
+              // Switch only when the session's candidate already exists on the roster.
+              if (
+                candidateCtx?.setActiveCandidateId &&
+                candidateCtx.candidates.some((c) => c.id === sessionCandId)
+              ) {
+                candidateCtx.setActiveCandidateId(sessionCandId, { silent: true });
+              }
+
+              setSessionId(session.id);
+              setSessionSource("tool");
+              setIsJourneySession(false);
+              setStoredSession(sessionCandId, session.id, "tool", null);
+              setExistingSessions((prev) => [session, ...prev]);
+              setError(null);
+              setStep(1);
+              showToast("Interview Prep session started! 200 credits deducted.", "success");
+            }
+          }}
+        />
+      )}
       {entryMode !== "tool" ? (
         <div className="site-main-px site-main-py mt-12 flex min-h-[60vh] items-center justify-center">
           <Loader size="md" text="Loading interview prep..." />
         </div>
       ) : (
         <>
-          <div className={`site-main-px ${isEmbedded ? "py-4" : "site-main-py"} ${isEmbedded ? "mt-2" : "mt-12"}`}>
-            {isEmbedded && (
-              <div className="mb-6 flex justify-center">
-                <div className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("prep")}
-                    className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-all ${
-                      viewMode === "prep"
-                        ? "bg-[#0d7377] text-white shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Interview Preparation
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("sessions")}
-                    className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-all ${
-                      viewMode === "sessions"
-                        ? "bg-[#0d7377] text-white shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Session History
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="text-center mb-8">
-              {isMultiCandidate && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary mb-3">
-                  <Users className="w-3.5 h-3.5" />
+          {/* One layout for the standalone page and the journey (EmbeddedToolContainer /
+              ToolPageOverlay set the placement). Only the shell is shared here; the steps and
+              the Prep / Rapid Fire / Mock modes are unchanged. */}
+          <ToolPageFrame>
+            <ToolLayout
+              theme="interview"
+              title="Interview Prep"
+              tagline={
+                selectedCategory
+                  ? selectedCategory.description
+                  : "Practice the questions a consular officer is likely to ask, based on your own case."
+              }
+              category={selectedCategory?.displayName}
+              priceOrDuration={isEmbedded ? undefined : "200 credits per session"}
+              quickAccessItem={{
+                id: "interview-prep",
+                title: "Interview Prep",
+                href: "/interview-prep",
+                icon_name: "MessageSquare",
+              }}
+              historyAction={{
+                label: isEmbedded ? "Session history" : "My sessions",
+                onClick: () =>
+                  isEmbedded
+                    ? setViewMode("sessions")
+                    : router.push("/interview-prep/my-sessions"),
+              }}
+              layout="single"
+              rules={isEmbedded ? JOURNEY_RULES : RULES}
+              faqs={FAQS}
+              disclaimer="Practice material based on common consular questions, not legal advice."
+            >
+              {isMultiCandidate && activeCandidate && (
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--tool-accent)]/20 bg-[var(--tool-accent-tint)] px-3 py-1 text-xs font-semibold text-[var(--tool-accent)]">
+                  <Users className="h-3.5 w-3.5" />
                   <span>
                     Beneficiary: {activeCandidate.fullName || activeCandidate.label} ({activeCandidate.relation})
                   </span>
                 </div>
               )}
-              <h1 className="text-3xl font-bold text-slate-900 mb-2">Interview Preparation Tool</h1>
-              <p className="text-slate-600">
-                {selectedCategory
-                  ? selectedCategory.description
-                  : "Prepare for your visa interview with personalized questions"}
-              </p>
-            </div>
 
-            {renderProgressSections()}
+              {renderProgressSections()}
 
-            <Card className="p-6 shadow-lg">
               {!initialCheckDone ? (
-                <div className="flex flex-col items-center justify-center py-12 space-y-4">
+                <div className="flex flex-col items-center justify-center space-y-4 py-12">
                   <Loader size="md" />
                   <p className="text-slate-600">{loadingMessage || "Loading..."}</p>
                 </div>
               ) : (
                 renderStep()
               )}
-            </Card>
-          </div>
+            </ToolLayout>
+          </ToolPageFrame>
 
           {/* Session Restoration Confirmation Modal */}
           <ConfirmationModal

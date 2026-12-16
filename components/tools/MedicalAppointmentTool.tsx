@@ -1,15 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { ToolModeProps } from "@/types/tool-mode";
 import { useResolveToolMode } from "@/lib/hooks/useResolveToolMode";
-import { usePlan, normalizePlanTier } from "@/app/context/PlanContext";
+import ServiceSkinShell from "@/components/tools/service-skin/ServiceSkinShell";
+import StandaloneRequestsView from "@/components/tools/service-skin/StandaloneRequestsView";
+import ServiceSubjectPicker, {
+  SOMEONE_ELSE_ID,
+} from "@/components/tools/service-skin/ServiceSubjectPicker";
+import {
+  SERVICE_SKIN_FAQ,
+  SERVICE_SKIN_TAGLINE,
+} from "@/components/tools/service-skin/serviceSkinCopy";
+import { normalizePlanTier } from "@/app/context/PlanContext";
 import type { PlanTier } from "@/lib/entitlements/config";
-import { isUnlimited } from "@/lib/entitlements/config";
-import { useFeatureAccess } from "@/lib/usage/useFeatureAccess";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { IR5_ENABLED } from "@/lib/feature-flags";
+import { IR2_ENABLED, IR5_ENABLED } from "@/lib/feature-flags";
 import { Input } from "@/components/ui/input";
 import { ResultGate } from "@/app/components/entitlements/ResultGate";
 import { Label } from "@/components/ui/label";
@@ -18,16 +24,18 @@ import { useAuth } from "@/app/context/AuthContext";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { useUserProfile } from "@/app/context/UserProfileContext";
+import { useWallet } from "@/app/context/WalletContext";
+import { serviceBookingErrorMessage } from "@/lib/wallet/client";
 import { mapProfileToGenericForm, mapFormToProfile } from "@/lib/autoFill/mapper";
 import MedicalAppointmentCard, {
   type MedicalAppointmentRow,
 } from "@/components/services/MedicalAppointmentCard";
-import { Crown, CreditCard, ShoppingBag, Sparkles, X } from "lucide-react";
-import { QuickAccessButton } from "@/app/components/shared/QuickAccessButton";
+import { Crown, CreditCard, ShoppingBag, Sparkles, X, Coins } from "lucide-react";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { PhoneInput } from "@/components/ui/phone-input";
 import type { Value as E164Number } from "react-phone-number-input";
 import { validatePhoneNumber, formatPhoneNumber } from "@/lib/validation/phone";
+import FieldLabel from "@/app/components/shared/FieldLabel";
 
 type Location = "karachi" | "lahore" | "islamabad";
 type IslamabadProvider = "amc" | "iom";
@@ -299,9 +307,10 @@ const BasicInfoStep = ({
           {isAMC && (
             <>
               <div className="space-y-2">
-                <Label htmlFor="interviewDate">
-                  {t("bookAppointment.basicInfoStep.interviewDate")}
-                </Label>
+                <FieldLabel
+                  htmlFor="interviewDate"
+                  title={t("bookAppointment.basicInfoStep.interviewDate")}
+                />
                 <Input
                   id="interviewDate"
                   name="interviewDate"
@@ -312,9 +321,10 @@ const BasicInfoStep = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="visaCategory">
-                  {t("bookAppointment.basicInfoStep.visaCategory")}
-                </Label>
+                <FieldLabel
+                  htmlFor="visaCategory"
+                  title={t("bookAppointment.basicInfoStep.visaCategory")}
+                />
                 <CustomDropdown
                   value={formData.visaCategory}
                   onChange={onSelectChange("visaCategory")}
@@ -330,9 +340,10 @@ const BasicInfoStep = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="hadMedicalBefore">
-                  {t("bookAppointment.basicInfoStep.hadMedicalBefore")}
-                </Label>
+                <FieldLabel
+                  htmlFor="hadMedicalBefore"
+                  title={t("bookAppointment.basicInfoStep.hadMedicalBefore")}
+                />
                 <CustomDropdown
                   value={formData.hadMedicalBefore}
                   onChange={onSelectChange("hadMedicalBefore")}
@@ -348,7 +359,10 @@ const BasicInfoStep = ({
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="primaryContact">{t("bookAppointment.basicInfoStep.mobileNo")}</Label>
+            <FieldLabel
+              htmlFor="primaryContact"
+              title={t("bookAppointment.basicInfoStep.mobileNo")}
+            />
             <PhoneInput
               id="primaryContact"
               value={formData.primaryContact || ""}
@@ -359,7 +373,7 @@ const BasicInfoStep = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email">{t("bookAppointment.basicInfoStep.email")}</Label>
+            <FieldLabel htmlFor="email" title={t("bookAppointment.basicInfoStep.email")} />
             <Input
               id="email"
               name="email"
@@ -373,7 +387,7 @@ const BasicInfoStep = ({
           {isAMC && (
             <>
               <div className="space-y-2">
-                <Label htmlFor="city">{t("bookAppointment.basicInfoStep.city")}</Label>
+                <FieldLabel htmlFor="city" title={t("bookAppointment.basicInfoStep.city")} />
                 <Input
                   id="city"
                   name="city"
@@ -384,7 +398,7 @@ const BasicInfoStep = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="caseRef">{t("bookAppointment.basicInfoStep.caseRef")}</Label>
+                <FieldLabel htmlFor="caseRef" title={t("bookAppointment.basicInfoStep.caseRef")} />
                 <Input
                   id="caseRef"
                   name="caseRef"
@@ -395,9 +409,10 @@ const BasicInfoStep = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="numberOfApplicants">
-                  {t("bookAppointment.basicInfoStep.numberOfApplicants")}
-                </Label>
+                <FieldLabel
+                  htmlFor="numberOfApplicants"
+                  title={t("bookAppointment.basicInfoStep.numberOfApplicants")}
+                />
                 <CustomDropdown
                   value={formData.numberOfApplicants}
                   onChange={onSelectChange("numberOfApplicants")}
@@ -437,7 +452,10 @@ const BasicInfoStep = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="visaType">{t("bookAppointment.basicInfoStep.visaType")}</Label>
+                <FieldLabel
+                  htmlFor="visaType"
+                  title={t("bookAppointment.basicInfoStep.visaType")}
+                />
                 <CustomDropdown
                   value={formData.visaType}
                   onChange={onSelectChange("visaType")}
@@ -445,6 +463,8 @@ const BasicInfoStep = ({
                     { value: "IR-1", label: t("bookAppointment.basicInfoStep.visaTypes.ir1") },
                     // IR-5 is hidden on production (see lib/feature-flags) until it launches.
                     ...(IR5_ENABLED ? [{ value: "IR-5", label: "IR-5 Parent Visa" }] : []),
+                    // IR-2 is hidden on production (see lib/feature-flags) until it launches.
+                    ...(IR2_ENABLED ? [{ value: "IR-2", label: "IR-2 Child Visa" }] : []),
                   ]}
                   placeholder={t("bookAppointment.basicInfoStep.selectVisaType")}
                   className="w-full [&_button]:w-full [&_button]:min-w-0"
@@ -530,15 +550,19 @@ interface ApplicantInfoProps {
 
 const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
   const { t } = useLanguage();
+  const today = new Date().toISOString().split("T")[0];
+  const isFutureDob = Boolean(applicant.dateOfBirth && applicant.dateOfBirth > today);
+
   return (
     <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:p-6">
       <h3 className="mb-4 text-lg font-semibold text-slate-900">Applicant {index + 1}</h3>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor={`applicant-${index}-surname`}>
-            {t("bookAppointment.personalInfoStep.surname")}
-          </Label>
+          <FieldLabel
+            htmlFor={`applicant-${index}-surname`}
+            title={t("bookAppointment.personalInfoStep.surname")}
+          />
           <Input
             id={`applicant-${index}-surname`}
             value={applicant.surname}
@@ -548,9 +572,10 @@ const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`applicant-${index}-givenName`}>
-            {t("bookAppointment.personalInfoStep.givenName")}
-          </Label>
+          <FieldLabel
+            htmlFor={`applicant-${index}-givenName`}
+            title={t("bookAppointment.personalInfoStep.givenName")}
+          />
           <Input
             id={`applicant-${index}-givenName`}
             value={applicant.givenName}
@@ -560,9 +585,10 @@ const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`applicant-${index}-gender`}>
-            {t("bookAppointment.personalInfoStep.gender")}
-          </Label>
+          <FieldLabel
+            htmlFor={`applicant-${index}-gender`}
+            title={t("bookAppointment.personalInfoStep.gender")}
+          />
           <CustomDropdown
             value={applicant.gender}
             onChange={(value) => onChange(index, "gender", value)}
@@ -577,15 +603,25 @@ const ApplicantInfo = ({ applicant, index, onChange }: ApplicantInfoProps) => {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`applicant-${index}-dateOfBirth`}>
-            {t("bookAppointment.personalInfoStep.dateOfBirth")}
-          </Label>
+          <FieldLabel
+            htmlFor={`applicant-${index}-dateOfBirth`}
+            title={t("bookAppointment.personalInfoStep.dateOfBirth")}
+          />
           <Input
             id={`applicant-${index}-dateOfBirth`}
             type="date"
+            max={today}
             value={applicant.dateOfBirth}
             onChange={(e) => onChange(index, "dateOfBirth", e.target.value)}
+            className={isFutureDob ? "border-red-500 focus-visible:ring-red-500" : ""}
           />
+          {isFutureDob && (
+            <p className="text-xs font-medium text-red-500">
+              {t("bookAppointment.validation.dobFuture") !== "bookAppointment.validation.dobFuture"
+                ? t("bookAppointment.validation.dobFuture")
+                : "Date of birth cannot be in the future"}
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -612,6 +648,14 @@ const PersonalInfoStep = ({
   onBack,
 }: PersonalInfoStepProps) => {
   const { t } = useLanguage();
+  const today = new Date().toISOString().split("T")[0];
+  const isPrimaryDobFuture = Boolean(formData.dateOfBirth && formData.dateOfBirth > today);
+  const hasApplicantDobFuture =
+    parseInt(formData.numberOfApplicants) > 1 &&
+    formData.applicants.some((a) => a.dateOfBirth && a.dateOfBirth > today);
+
+  const hasValidationError = Boolean(error || isPrimaryDobFuture || hasApplicantDobFuture);
+
   return (
     <div className="space-y-6">
       <div className="mb-6 flex items-center gap-2">
@@ -632,7 +676,7 @@ const PersonalInfoStep = ({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="surname">{t("bookAppointment.personalInfoStep.surname")}</Label>
+              <FieldLabel htmlFor="surname" title={t("bookAppointment.personalInfoStep.surname")} />
               <Input
                 id="surname"
                 name="surname"
@@ -643,7 +687,10 @@ const PersonalInfoStep = ({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="givenName">{t("bookAppointment.personalInfoStep.givenName")}</Label>
+              <FieldLabel
+                htmlFor="givenName"
+                title={t("bookAppointment.personalInfoStep.givenName")}
+              />
               <Input
                 id="givenName"
                 name="givenName"
@@ -654,7 +701,7 @@ const PersonalInfoStep = ({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="gender">{t("bookAppointment.personalInfoStep.gender")}</Label>
+              <FieldLabel htmlFor="gender" title={t("bookAppointment.personalInfoStep.gender")} />
               <CustomDropdown
                 value={formData.gender}
                 onChange={onSelectChange("gender")}
@@ -669,16 +716,27 @@ const PersonalInfoStep = ({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="dateOfBirth">
-                {t("bookAppointment.personalInfoStep.dateOfBirth")}
-              </Label>
+              <FieldLabel
+                htmlFor="dateOfBirth"
+                title={t("bookAppointment.personalInfoStep.dateOfBirth")}
+              />
               <Input
                 id="dateOfBirth"
                 name="dateOfBirth"
                 type="date"
+                max={today}
                 value={formData.dateOfBirth}
                 onChange={onChange}
+                className={isPrimaryDobFuture ? "border-red-500 focus-visible:ring-red-500" : ""}
               />
+              {isPrimaryDobFuture && (
+                <p className="text-xs font-medium text-red-500">
+                  {t("bookAppointment.validation.dobFuture") !==
+                  "bookAppointment.validation.dobFuture"
+                    ? t("bookAppointment.validation.dobFuture")
+                    : "Date of birth cannot be in the future"}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -714,7 +772,11 @@ const PersonalInfoStep = ({
           >
             {t("bookAppointment.personalInfoStep.prevBtn")}
           </Button>
-          <Button onClick={onNext} className="bg-teal-600 text-white hover:bg-teal-700">
+          <Button
+            onClick={onNext}
+            disabled={hasValidationError}
+            className="bg-teal-600 text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
             {t("bookAppointment.personalInfoStep.nextBtn")}
           </Button>
         </div>
@@ -743,9 +805,10 @@ const ApplicantPassportInfo = ({
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor={`applicant-${index}-passportNumber`}>
-            {t("bookAppointment.passportDetailsStep.passportNumber")}
-          </Label>
+          <FieldLabel
+            htmlFor={`applicant-${index}-passportNumber`}
+            title={t("bookAppointment.passportDetailsStep.passportNumber")}
+          />
           <Input
             id={`applicant-${index}-passportNumber`}
             value={applicant.passportNumber}
@@ -850,9 +913,10 @@ const PassportDetailsStep = ({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="passportNumber">
-                {t("bookAppointment.passportDetailsStep.passportNumber")}
-              </Label>
+              <FieldLabel
+                htmlFor="passportNumber"
+                title={t("bookAppointment.passportDetailsStep.passportNumber")}
+              />
               <Input
                 id="passportNumber"
                 name="passportNumber"
@@ -983,18 +1047,21 @@ const DocumentsStep = ({ formData, error, onFileChange, onNext, onBack }: Docume
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="space-y-2">
-            <Label>{t("bookAppointment.documentsStep.surname")}</Label>
+            <label htmlFor="surname">{t("bookAppointment.documentsStep.surname")}</label>
             <Input value={formData.surname} disabled className="bg-gray-50" />
           </div>
 
           <div className="space-y-2">
-            <Label>{t("bookAppointment.documentsStep.givenName")}</Label>
+            <label htmlFor="givenName">{t("bookAppointment.documentsStep.givenName")}</label>
             <Input value={formData.givenName} disabled className="bg-gray-50" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label>{t("bookAppointment.documentsStep.scannedPassport")}</Label>
+          <FieldLabel
+            htmlFor="scannedPassport"
+            title={t("bookAppointment.documentsStep.scannedPassport")}
+          />
           <label
             htmlFor="scannedPassport"
             className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 text-slate-500 transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-600"
@@ -1930,26 +1997,13 @@ const ReviewStep = ({
     </div>
   );
 };
-
 interface CheckoutStepProps {
   formData: FormData;
   error: string | null;
   loading: boolean;
-  tier: string;
-  isAMC: boolean;
-  isIOM: boolean;
-  onBack: () => void;
-  onSubmit: (e: React.FormEvent) => void;
-  formatDate: (dateString: string) => string;
-}
-
-interface CheckoutStepProps {
-  formData: FormData;
-  error: string | null;
-  loading: boolean;
-  tier: string;
-  remainingCredits: number | null;
-  creditsLoading: boolean;
+  walletBalance: number | null;
+  walletLoading: boolean;
+  onTopup: (amount: number) => void;
   isAMC: boolean;
   isIOM: boolean;
   onBack: () => void;
@@ -1961,18 +2015,18 @@ const CheckoutStep = ({
   formData,
   error,
   loading,
-  tier,
-  remainingCredits,
-  creditsLoading,
+  walletBalance,
+  walletLoading,
+  onTopup,
   isAMC,
   isIOM,
   onBack,
   onSubmit,
   formatDate,
 }: CheckoutStepProps) => {
-  const { t } = useLanguage();
-  const isExecutive = tier === "executive";
-  const hasCredit = !isExecutive && remainingCredits !== null && remainingCredits > 0;
+  const costCredits = 5;
+  const hasWalletCredits = walletBalance !== null && walletBalance >= costCredits;
+  const deficit = Math.max(costCredits, costCredits - (walletBalance ?? 0));
 
   return (
     <div className="space-y-6">
@@ -2031,8 +2085,8 @@ const CheckoutStep = ({
                 Secure Transaction
               </h5>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Your details are handled securely. One-time card payments are processed securely via
-                Stripe.
+                Standalone bookings are paid with your Rahvana Wallet credits ($1 = 1 credit). If
+                your balance is short, you can top up instantly via Stripe.
               </p>
             </div>
           </div>
@@ -2050,61 +2104,27 @@ const CheckoutStep = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-slate-600">1x Medical Exam Booking</span>
-                  <span className="font-bold text-slate-800">$5.00</span>
+                  <span className="font-bold text-slate-800">5 Credits ($5.00)</span>
                 </div>
 
-                {isExecutive && (
-                  <div className="flex items-center justify-between text-sm text-green-600">
-                    <span className="flex items-center gap-1 font-semibold">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Executive Tier Discount
-                    </span>
-                    <span className="font-bold">-$5.00</span>
-                  </div>
-                )}
-
-                {hasCredit && (
-                  <div className="flex items-center justify-between text-sm text-green-600">
-                    <span className="flex items-center gap-1 font-semibold">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Appointment Credit
-                    </span>
-                    <span className="font-bold">-$5.00</span>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-slate-600">Wallet Balance</span>
+                  <span className="font-bold text-slate-800">
+                    {walletLoading ? "..." : `${walletBalance ?? 0} Credits`}
+                  </span>
+                </div>
+                {hasWalletCredits && (
+                  <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                    <span className="font-medium">Balance After Booking</span>
+                    <span className="font-bold">{(walletBalance ?? 5) - costCredits} Credits</span>
                   </div>
                 )}
 
                 <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
                   <span className="text-base font-bold text-slate-900">Total Due</span>
-                  <span className="text-xl font-black text-slate-900">
-                    {isExecutive || hasCredit ? "$0.00" : "$5.00"}
-                  </span>
+                  <span className="text-xl font-black text-slate-900">5 Credits ($5.00)</span>
                 </div>
               </div>
-
-              {isExecutive ? (
-                <div className="mt-5 flex items-center gap-2 rounded-xl border border-amber-100 bg-amber-50 p-3">
-                  <Crown className="h-4 w-4 flex-shrink-0 text-amber-500" />
-                  <span className="text-[11px] font-bold text-amber-800">
-                    Free booking included with Executive plan.
-                  </span>
-                </div>
-              ) : hasCredit ? (
-                <div className="mt-5 flex items-center gap-2 rounded-xl border border-amber-100 bg-amber-50 p-3">
-                  <Crown className="h-4 w-4 flex-shrink-0 text-amber-500" />
-                  <span className="text-[11px] font-bold text-amber-800">
-                    1 of your {remainingCredits} appointment credit
-                    {remainingCredits === 1 ? "" : "s"} will be applied — no payment needed.
-                  </span>
-                </div>
-              ) : !creditsLoading ? (
-                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-100 p-3">
-                  <span className="text-[11px] font-bold text-slate-600">
-                    {remainingCredits === 0
-                      ? "No appointment credits left — a one-time $5 fee applies at secure checkout."
-                      : "A one-time $5 fee applies at secure checkout. Buy the appointment add-on to book free with credits next time."}
-                  </span>
-                </div>
-              ) : null}
             </div>
 
             {error && (
@@ -2113,7 +2133,7 @@ const CheckoutStep = ({
               </div>
             )}
 
-            <div className="mt-6 flex justify-between border-t border-slate-200 pt-6">
+            <div className="mt-6 flex flex-col-reverse justify-between border-t border-slate-200 pt-6">
               <Button
                 onClick={onBack}
                 variant="outline"
@@ -2122,17 +2142,15 @@ const CheckoutStep = ({
                 Back
               </Button>
               <Button
-                onClick={onSubmit}
+                onClick={hasWalletCredits ? onSubmit : () => onTopup(deficit)}
                 disabled={loading}
                 className="bg-teal-600 text-white hover:bg-teal-700"
               >
                 {loading
                   ? "Processing..."
-                  : isExecutive
-                    ? "Confirm Booking (Free)"
-                    : hasCredit
-                      ? "Confirm Booking (Free)"
-                      : "Proceed to Payment ($5)"}
+                  : hasWalletCredits
+                    ? "Pay 5 Credits & Confirm"
+                    : `Top up ${deficit} Credits to Book`}
               </Button>
             </div>
           </div>
@@ -2199,13 +2217,11 @@ export default function MedicalAppointmentTool({
     journeyTier: propJourneyTier,
   });
 
-  const accountPlan = usePlan();
+  // Effective tier — only evaluated for journey mode
   const rawJourneyTier = propJourneyTier ?? journeyTier ?? journeyContext?.subscriptionTier;
-
-  // 2) Effective tier — journey tier when embedded, account tier when standalone.
-  const effectiveTier: PlanTier = normalizePlanTier(isJourney ? rawJourneyTier : accountPlan.tier);
-
-  const { checkAccess, consumeAccess } = useFeatureAccess();
+  const journeyTierEffective: PlanTier | null =
+    isJourney && rawJourneyTier ? normalizePlanTier(rawJourneyTier) : null;
+  void journeyTierEffective;
   const [step, setStep] = useState(1);
   // Journey-only intro gate: the overlay first shows a "what is this service" screen
   // (no topbar progress) and only reveals the booking wizard once the user clicks Start.
@@ -2230,7 +2246,7 @@ export default function MedicalAppointmentTool({
     passportExpiryDate: "",
     caseNumber: "",
     preferredLocation: "",
-    destinationCountry: "",
+    destinationCountry: "United States",
     scannedPassport: null,
     kOneLetter: null,
     appointmentConfirmationLetter: null,
@@ -2249,44 +2265,30 @@ export default function MedicalAppointmentTool({
   const [error, setError] = useState<string | null>(null);
   const [profileLoaded, setProfileLoaded] = useState(false);
   const { user } = useAuth();
-  const { activeCandidate, activeCandidateId, isMultiCandidate } = useCandidate();
+  const { activeCandidate, activeCandidateId, isMultiCandidate, candidates } = useCandidate();
+  // Who this booking is for. In a journey it is the journey's own beneficiary (fixed).
+  // On the standalone page the user picks a beneficiary or "Someone else" (null = follow
+  // the active beneficiary).
+  const [bookingFor, setBookingFor] = useState<string | null>(null);
+  // Standalone "My requests" view (opened from the pane's requests icon).
+  const [showRequests, setShowRequests] = useState(false);
+  const subjectId = isJourney ? activeCandidateId : (bookingFor ?? activeCandidateId);
+  const isSomeoneElse = !isJourney && subjectId === SOMEONE_ELSE_ID;
+  const subject = isJourney
+    ? activeCandidate
+    : isSomeoneElse
+      ? null
+      : (candidates.find((c) => c.id === subjectId) ?? activeCandidate);
   const { t } = useLanguage();
   const { profile, isProfileLoading, updateProfile } = useUserProfile();
-  const { tier } = usePlan();
-
-  // Purchased appointment-credit balance, surfaced on the checkout step.
-  // null = no credit pool for this user (locked tiers without add-on); Executive is unlimited.
-  const [remainingCredits, setRemainingCredits] = useState<number | null>(null);
-  const [creditsLoading, setCreditsLoading] = useState(true);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadCredits = async () => {
-      if (isUnlimited("medical_booking", tier)) {
-        setRemainingCredits(null);
-        setCreditsLoading(false);
-        return;
-      }
-      setCreditsLoading(true);
-      const access = await checkAccess("medical_booking");
-      if (!isMounted) return;
-      const usage = access.data?.data?.usage;
-      setRemainingCredits(
-        access.allowed && usage?.remaining !== undefined ? usage.remaining : null
-      );
-      setCreditsLoading(false);
-    };
-
-    void loadCredits();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [checkAccess, tier]);
+  const wallet = useWallet();
+  // Standalone draft whose payment failed: a retry pays for this same booking
+  // (never a second one). Cleared once paid or when the user goes back to edit.
+  const pendingDraftRef = useRef<string | null>(null);
 
   const saveProgressToProfile = (currentFormData = formData) => {
-    if (!user) return;
+    // A booking for someone else must never overwrite the account holder's profile.
+    if (!user || isSomeoneElse) return;
     try {
       const cleanData: Record<string, unknown> = {
         primaryContact: currentFormData.primaryContact,
@@ -2313,7 +2315,7 @@ export default function MedicalAppointmentTool({
     }
   };
 
-  // Auto-fill profile data (prioritizing active candidate biographics)
+  // Auto-fill profile data (prioritizing the chosen beneficiary's biographics)
   useEffect(() => {
     if (isProfileLoading || !profile) return;
 
@@ -2336,26 +2338,36 @@ export default function MedicalAppointmentTool({
       visaCategory: formData.visaCategory || formData.visaType,
     });
 
+    // Someone else: keep only the account holder's contact details (they manage the booking).
+    if (isSomeoneElse || !subject) {
+      setFormData((prev) => ({
+        ...prev,
+        primaryContact: prev.primaryContact || String(mappedData.primaryContact || ""),
+        contactNumber: prev.contactNumber || String(mappedData.contactNumber || ""),
+        email: prev.email || String(mappedData.email || ""),
+      }));
+      setProfileLoaded(true);
+      return;
+    }
+
     const givenName =
-      activeCandidate.name?.first ||
-      (activeCandidate.fullName
-        ? activeCandidate.fullName.split(" ")[0]
-        : mappedData.givenName || "");
+      subject.name?.first ||
+      (subject.fullName ? subject.fullName.split(" ")[0] : mappedData.givenName || "");
     const surname =
-      activeCandidate.name?.last ||
-      (activeCandidate.fullName
-        ? activeCandidate.fullName.split(" ").slice(1).join(" ")
+      subject.name?.last ||
+      (subject.fullName
+        ? subject.fullName.split(" ").slice(1).join(" ")
         : mappedData.surname || "");
     const fullName =
-      activeCandidate.fullName ||
+      subject.fullName ||
       (mappedData.givenName && mappedData.surname
         ? `${mappedData.givenName} ${mappedData.surname}`.trim()
         : mappedData.fullName || "");
-    const passportNumber = activeCandidate.passportNumber || mappedData.passportNumber || "";
-    const dateOfBirth = activeCandidate.dateOfBirth || mappedData.dateOfBirth || "";
-    const caseNumber = activeCandidate.caseNumber || mappedData.caseNumber || "";
+    const passportNumber = subject.passportNumber || mappedData.passportNumber || "";
+    const dateOfBirth = subject.dateOfBirth || mappedData.dateOfBirth || "";
+    const caseNumber = subject.caseNumber || mappedData.caseNumber || "";
     const visaCategory =
-      activeCandidate.visaCategory || mappedData.visaCategory || mappedData.visaType || "IR-5";
+      subject.visaCategory || mappedData.visaCategory || mappedData.visaType || "IR-5";
 
     setFormData((prev) => ({
       ...prev,
@@ -2370,18 +2382,44 @@ export default function MedicalAppointmentTool({
       visaCategory: prev.visaCategory || visaCategory,
     }));
     setProfileLoaded(true);
-  }, [profile, isProfileLoading, activeCandidate]);
+  }, [profile, isProfileLoading, subject, isSomeoneElse]);
+
+  // Standalone "Booking for" change (step 1 only): clear the previous person's details so
+  // the next person's are filled in fresh and two people's data can never mix.
+  const changeBookingFor = (id: string) => {
+    if (isJourney || id === subjectId) return;
+    pendingDraftRef.current = null;
+    setError(null);
+    setFormData((prev) => ({
+      ...prev,
+      surname: "",
+      givenName: "",
+      fullName: "",
+      gender: "",
+      dateOfBirth: "",
+      passportNumber: "",
+      passportIssueDate: "",
+      passportExpiryDate: "",
+      caseNumber: "",
+      caseRef: "",
+      visaType: "",
+      visaCategory: "",
+    }));
+    setBookingFor(id);
+  };
 
   const isAMC = formData.location === "islamabad" && formData.islamabadProvider === "amc";
   const isIOM = formData.location === "islamabad" && formData.islamabadProvider === "iom";
   const isWilcare = formData.location === "karachi" || formData.location === "lahore";
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (error) setError(null);
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSelectChange = (name: keyof FormData) => (value: string) => {
+    if (error) setError(null);
     setFormData((prev) => {
       const updatedData = { ...prev, [name]: value };
 
@@ -2431,6 +2469,7 @@ export default function MedicalAppointmentTool({
   };
 
   const handleApplicantChange = (index: number, field: keyof Applicant, value: string) => {
+    if (error) setError(null);
     setFormData((prev) => {
       const updatedApplicants = [...prev.applicants];
       updatedApplicants[index] = {
@@ -2445,6 +2484,7 @@ export default function MedicalAppointmentTool({
   };
 
   const handleLocationChange = (location: Location) => {
+    if (error) setError(null);
     setFormData((prev) => ({ ...prev, location, islamabadProvider: "" }));
   };
 
@@ -2481,6 +2521,13 @@ export default function MedicalAppointmentTool({
       }
       setError(null);
       if (isIOM) {
+        setFormData((prev) => ({
+          ...prev,
+          destinationCountry: prev.destinationCountry || "United States",
+          preferredLocation: prev.preferredLocation || prev.location || "islamabad",
+          fullName: prev.fullName || `${prev.givenName || ""} ${prev.surname || ""}`.trim(),
+          visaType: prev.visaType || "Immigrant Visa",
+        }));
         setStep(9);
         return;
       }
@@ -2511,9 +2558,15 @@ export default function MedicalAppointmentTool({
     }
 
     if (step === 3) {
+      const today = new Date().toISOString().split("T")[0];
       // Validate primary applicant
       if (!formData.surname || !formData.givenName || !formData.gender || !formData.dateOfBirth) {
         setError(t("bookAppointment.validation.reqPrimaryApplicantFields"));
+        return;
+      }
+
+      if (formData.dateOfBirth > today) {
+        setError(t("bookAppointment.validation.dobFuture"));
         return;
       }
 
@@ -2529,6 +2582,16 @@ export default function MedicalAppointmentTool({
           ) {
             setError(
               t("bookAppointment.validation.reqApplicantIndexFields").replace(
+                "{index}",
+                (i + 1).toString()
+              )
+            );
+            return;
+          }
+
+          if (applicant.dateOfBirth > today) {
+            setError(
+              t("bookAppointment.validation.dobApplicantFuture").replace(
                 "{index}",
                 (i + 1).toString()
               )
@@ -2610,19 +2673,52 @@ export default function MedicalAppointmentTool({
 
     if (step === 9) {
       // IOM Info step
+      const today = new Date().toISOString().split("T")[0];
+      const fullName =
+        formData.fullName?.trim() || `${formData.givenName || ""} ${formData.surname || ""}`.trim();
+      const destinationCountry = formData.destinationCountry?.trim() || "United States";
+      const preferredLocation =
+        formData.preferredLocation?.trim() || formData.location?.trim() || "islamabad";
+      const visaType =
+        formData.visaType?.trim() || formData.visaCategory?.trim() || "Immigrant Visa";
+      const contactNumber = formData.contactNumber?.trim() || formData.primaryContact?.trim() || "";
+
       if (
-        !formData.fullName ||
-        !formData.passportNumber ||
-        !formData.dateOfBirth ||
-        !formData.visaType ||
-        !formData.contactNumber ||
-        !formData.email ||
-        !formData.preferredLocation ||
-        !formData.destinationCountry
+        !fullName ||
+        !formData.passportNumber?.trim() ||
+        !formData.dateOfBirth?.trim() ||
+        !visaType ||
+        !contactNumber ||
+        !formData.email?.trim() ||
+        !preferredLocation ||
+        !destinationCountry
       ) {
         setError(t("bookAppointment.validation.reqIomFields"));
         return;
       }
+
+      if (formData.dateOfBirth > today) {
+        setError(t("bookAppointment.validation.dobFuture"));
+        return;
+      }
+
+      const nameParts = fullName.split(" ");
+      const givenName = formData.givenName?.trim() || nameParts[0] || fullName;
+      const surname =
+        formData.surname?.trim() || nameParts.slice(1).join(" ") || nameParts[0] || fullName;
+
+      setFormData((prev) => ({
+        ...prev,
+        fullName,
+        givenName,
+        surname,
+        destinationCountry,
+        preferredLocation,
+        visaType,
+        contactNumber,
+        primaryContact: prev.primaryContact || contactNumber,
+      }));
+
       setError(null);
       setStep(7); // Go to review step
       return;
@@ -2635,112 +2731,122 @@ export default function MedicalAppointmentTool({
     setError(null);
 
     try {
-      // ── Entitlement check FIRST (before creating any row) ─────────────
-      const unlimited = isUnlimited("medical_booking", tier);
-      let hasCredit = false;
-      if (!isJourney && !unlimited) {
-        const access = await checkAccess("medical_booking");
-        hasCredit = access.allowed && access.data?.data?.usage?.allowed === true;
-      }
-      const mustPay = !isJourney && !unlimited && !hasCredit;
-
-      // First, submit appointment data to API to get the appointment ID
-      const appointmentResponse = await fetch("/api/book-appointment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...formData,
-          candidate_id: activeCandidateId || "candidate-1",
-          candidate_name:
-            activeCandidate.fullName ||
-            activeCandidate.label ||
-            `${formData.givenName} ${formData.surname}`.trim(),
-          // Origin tag: journey-embedded bookings are kept out of standalone My Resources.
-          ...(isJourney
-            ? { source: "journey", journey_slug: journeyContext?.journeySlug || null }
-            : { source: "standalone" }),
-          // Exclude file objects from the initial request
-          scannedPassport: undefined,
-          kOneLetter: undefined,
-          appointmentConfirmationLetter: undefined,
-          // Send applicants data separately to prevent circular references
-          applicants: formData.applicants,
-          // Draft flag: hidden until Stripe confirms payment (revealed by webhook)
-          awaitingPayment: mustPay,
-        }),
-      });
-
-      const appointmentResult = await appointmentResponse.json();
-
-      if (!appointmentResponse.ok) {
-        throw new Error(appointmentResult.error || t("bookAppointment.validation.submitError"));
-      }
-
-      const appointmentId = appointmentResult.id;
-      console.log("Appointment created successfully:", appointmentResult);
-
-      // Then upload documents separately if they exist
-      const uploadPromises = [];
-
-      if (formData.scannedPassport) {
-        const formDataUpload = new FormData();
-        formDataUpload.append("appointmentId", appointmentId);
-        formDataUpload.append("fileType", "scannedPassport");
-        formDataUpload.append("file", formData.scannedPassport);
-
-        uploadPromises.push(
-          fetch("/api/upload", {
-            method: "POST",
-            body: formDataUpload,
-          })
+      // Standalone: check the balance before creating anything, so a short balance
+      // leaves no hidden draft (or uploaded passport) behind.
+      if (!isJourney && (wallet.balance === null || wallet.balance < 5)) {
+        const deficit = Math.max(5, 5 - (wallet.balance ?? 0));
+        wallet.openTopup({ amount: deficit });
+        setError(
+          `You need 5 credits for this booking (Balance: ${wallet.balance ?? 0} credits). Please top up to proceed.`
         );
+        return;
       }
 
-      if (formData.kOneLetter) {
-        const formDataUpload = new FormData();
-        formDataUpload.append("appointmentId", appointmentId);
-        formDataUpload.append("fileType", "kOneLetter");
-        formDataUpload.append("file", formData.kOneLetter);
+      let appointmentId = pendingDraftRef.current;
+      if (!appointmentId) {
+        // First, submit appointment data to API to get the appointment ID
+        const appointmentResponse = await fetch("/api/book-appointment", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            candidate_id: subjectId || "candidate-1",
+            candidate_name:
+              subject?.fullName ||
+              subject?.label ||
+              formData.fullName ||
+              `${formData.givenName} ${formData.surname}`.trim(),
+            // Origin tag: journey-embedded bookings are kept out of standalone My Resources.
+            ...(isJourney
+              ? {
+                  source: "journey",
+                  journey_slug: journeyContext?.journeySlug || null,
+                  journey_id: journeyContext?.backendId || null,
+                  journey_category: journeyContext?.journeyCategory || null,
+                }
+              : { source: "standalone" }),
+            // Exclude file objects from the initial request
+            scannedPassport: undefined,
+            kOneLetter: undefined,
+            appointmentConfirmationLetter: undefined,
+            // Send applicants data separately to prevent circular references
+            applicants: formData.applicants,
+          }),
+        });
 
-        uploadPromises.push(
-          fetch("/api/upload", {
-            method: "POST",
-            body: formDataUpload,
-          })
-        );
-      }
+        const appointmentResult = await appointmentResponse.json();
 
-      if (formData.appointmentConfirmationLetter) {
-        const formDataUpload = new FormData();
-        formDataUpload.append("appointmentId", appointmentId);
-        formDataUpload.append("fileType", "appointmentConfirmationLetter");
-        formDataUpload.append("file", formData.appointmentConfirmationLetter);
-
-        uploadPromises.push(
-          fetch("/api/upload", {
-            method: "POST",
-            body: formDataUpload,
-          })
-        );
-      }
-
-      // Wait for all document uploads to complete
-      if (uploadPromises.length > 0) {
-        const uploadResults = await Promise.all(uploadPromises);
-        const uploadErrors = uploadResults.filter((res) => !res.ok);
-
-        if (uploadErrors.length > 0) {
-          const errorText = await uploadErrors[0].text();
-          throw new Error(errorText || t("bookAppointment.validation.uploadError"));
+        if (!appointmentResponse.ok) {
+          throw new Error(appointmentResult.error || t("bookAppointment.validation.submitError"));
         }
+
+        appointmentId = appointmentResult.id as string;
+        console.log("Appointment created successfully:", appointmentResult);
+
+        // Then upload documents separately if they exist
+        const uploadPromises = [];
+
+        if (formData.scannedPassport) {
+          const formDataUpload = new FormData();
+          formDataUpload.append("appointmentId", appointmentId);
+          formDataUpload.append("fileType", "scannedPassport");
+          formDataUpload.append("file", formData.scannedPassport);
+
+          uploadPromises.push(
+            fetch("/api/upload", {
+              method: "POST",
+              body: formDataUpload,
+            })
+          );
+        }
+
+        if (formData.kOneLetter) {
+          const formDataUpload = new FormData();
+          formDataUpload.append("appointmentId", appointmentId);
+          formDataUpload.append("fileType", "kOneLetter");
+          formDataUpload.append("file", formData.kOneLetter);
+
+          uploadPromises.push(
+            fetch("/api/upload", {
+              method: "POST",
+              body: formDataUpload,
+            })
+          );
+        }
+
+        if (formData.appointmentConfirmationLetter) {
+          const formDataUpload = new FormData();
+          formDataUpload.append("appointmentId", appointmentId);
+          formDataUpload.append("fileType", "appointmentConfirmationLetter");
+          formDataUpload.append("file", formData.appointmentConfirmationLetter);
+
+          uploadPromises.push(
+            fetch("/api/upload", {
+              method: "POST",
+              body: formDataUpload,
+            })
+          );
+        }
+
+        // Wait for all document uploads to complete
+        if (uploadPromises.length > 0) {
+          const uploadResults = await Promise.all(uploadPromises);
+          const uploadErrors = uploadResults.filter((res) => !res.ok);
+
+          if (uploadErrors.length > 0) {
+            const errorText = await uploadErrors[0].text();
+            throw new Error(errorText || t("bookAppointment.validation.uploadError"));
+          }
+        }
+        if (!isJourney) pendingDraftRef.current = appointmentId;
       }
 
-      // 3) MODE BRANCH at the credit gate (was: the unconditional credit/Stripe block).
+      // 3) MODE BRANCH at the credit gate.
       if (isJourney) {
-        // NO credits, NO Stripe. Access was already gated by StepView (tier guard before opening);
-        // here we simply finalize the request for the journey.
+        // NO credits, NO Stripe. Access was already gated by the journey;
+        // finalize the request for the journey.
         onSave?.({
           referenceId: appointmentId,
           referenceDate: formData.preferredAppointmentDate,
@@ -2752,62 +2858,29 @@ export default function MedicalAppointmentTool({
         return;
       }
 
-      // Must-pay path: row exists as hidden draft. Stripe reveals on payment.
-      if (mustPay) {
-        try {
-          const stripeRes = await fetch("/api/stripe/checkout", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ appointmentId }),
-          });
-          const stripeData = await stripeRes.json();
-          if (!stripeRes.ok) {
-            throw new Error(stripeData.error || "Failed to create checkout session");
-          }
-          if (stripeData.url) {
-            window.location.href = stripeData.url;
-            return;
-          }
-          throw new Error("No checkout URL returned");
-        } catch (stripeErr: unknown) {
-          console.error("Checkout redirection failed:", stripeErr);
-          setError(stripeErr instanceof Error ? stripeErr.message : "Checkout redirection failed");
-          setLoading(false);
-          return;
-        }
+      // Standalone mode: deduct 5 credits for this booking (charged at most once).
+      const deductResult = await wallet.deductServiceBooking(
+        "book-medical-appointment",
+        appointmentId
+      );
+
+      if (deductResult.body.success) {
+        pendingDraftRef.current = null;
+        setStep(10); // success step
+        return;
       }
 
-      // Free path: consume one credit (non-unlimited). Race fallback → Stripe.
-      let usedCredit = false;
-      if (!unlimited) {
-        const reservation = await consumeAccess("medical_booking");
-        if (!reservation.allowed || reservation.data?.allowed === false) {
-          try {
-            const stripeRes = await fetch("/api/stripe/checkout", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ appointmentId }),
-            });
-            const stripeData = await stripeRes.json();
-            if (stripeData.url) {
-              window.location.href = stripeData.url;
-              return;
-            }
-          } catch (fallbackErr) {
-            console.error("Credit fallback checkout failed:", fallbackErr);
-            setError("Could not consume your appointment credit. Please try again.");
-            setLoading(false);
-            return;
-          }
-        }
-        usedCredit = true;
-        if (reservation.data?.remaining !== undefined) {
-          setRemainingCredits(reservation.data.remaining);
-        }
+      if (deductResult.status === 402) {
+        const deficit = deductResult.body.deficit ?? 5;
+        wallet.openTopup({ amount: deductResult.body.topupAmount ?? deficit });
+        setError(
+          `Insufficient credits. Please top up ${deficit} credits to complete your booking.`
+        );
+        return;
       }
-      void usedCredit;
 
-      setStep(10);
+      console.error("Credit deduction failed:", deductResult.body.error);
+      setError(serviceBookingErrorMessage(deductResult.body.error));
     } catch (err: unknown) {
       console.error("Error submitting appointment:", err);
       const errorMessage = err instanceof Error ? err.message : "Unknown error";
@@ -2818,6 +2891,8 @@ export default function MedicalAppointmentTool({
   };
 
   const handleGoBack = () => {
+    // Editing after a failed payment books a fresh request with the new details.
+    pendingDraftRef.current = null;
     if (step === 9) {
       setStep(1);
     } else if (step > 1) {
@@ -2864,7 +2939,7 @@ export default function MedicalAppointmentTool({
       passportExpiryDate: "",
       caseNumber: "",
       preferredLocation: "",
-      destinationCountry: "",
+      destinationCountry: "United States",
       scannedPassport: null,
       kOneLetter: null,
       appointmentConfirmationLetter: null,
@@ -2975,9 +3050,9 @@ export default function MedicalAppointmentTool({
             formData={formData}
             error={error}
             loading={loading}
-            tier={tier}
-            remainingCredits={remainingCredits}
-            creditsLoading={creditsLoading}
+            walletBalance={wallet.balance}
+            walletLoading={wallet.isLoading}
+            onTopup={(amount) => wallet.openTopup({ amount })}
             isAMC={isAMC}
             isIOM={isIOM}
             onBack={handleGoBack}
@@ -3034,53 +3109,115 @@ export default function MedicalAppointmentTool({
   // skipped, so the visible wizard is steps 1–7; standalone still counts the checkout (1–8).
   const medTotalSteps = isJourney ? 7 : 8;
   const medCurrentStep = step >= 10 ? medTotalSteps : Math.min(step, medTotalSteps);
-  const medProgressPct = Math.min(100, Math.round((medCurrentStep / medTotalSteps) * 100));
 
-  // Journey intro screen (image 3): a "what is this service" hand-off shown before the
-  // booking wizard. No topbar progress bar / step count here — those appear once started.
+  // Journey intro screen: a "what is this service" hand-off shown before the booking wizard.
   const showIntro = isJourney && !started && step < 10;
-  if (showIntro) {
+
+  // Left-pane step list. Mirrors the real step order of this wizard:
+  //   standard: 1 location > 2 basic > 3 info > 4 passport > 5 docs > 6 when > 7 review > 8 checkout
+  //   IOM:      1 location > 9 IOM info > 7 review > 8 checkout
+  // Journey mode has no checkout step (the plan covers it).
+  const medStepLabels = isIOM
+    ? [
+        t("bookAppointment.progressSteps.location"),
+        t("bookAppointment.progressSteps.iomInfo"),
+        t("bookAppointment.progressSteps.review"),
+        ...(isJourney ? [] : ["Checkout"]),
+      ]
+    : [
+        t("bookAppointment.progressSteps.location"),
+        isAMC ? t("bookAppointment.progressSteps.amcInfo") : t("bookAppointment.progressSteps.hi"),
+        t("bookAppointment.progressSteps.info"),
+        t("bookAppointment.progressSteps.passport"),
+        t("bookAppointment.progressSteps.docs"),
+        t("bookAppointment.progressSteps.when"),
+        t("bookAppointment.progressSteps.review"),
+        ...(isJourney ? [] : ["Checkout"]),
+      ];
+  const iomStepIndex: Record<number, number> = { 1: 0, 9: 1, 7: 2, 8: 3 };
+  const medStepIndex = showIntro ? -1 : isIOM ? (iomStepIndex[step] ?? 0) : step - 1;
+  if (showRequests && !isJourney) {
     return (
-      <div
-        className={
-          embedded
+      <div className="mt-[55px] bg-white">
+        <StandaloneRequestsView service="medical" onBack={() => setShowRequests(false)} />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={
+        isJourney
+          ? embedded
             ? "w-full font-sans"
             : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-white font-sans duration-[0.28s] ease-in-out"
+          : "mt-[55px] bg-white"
+      }
+    >
+      {isJourney && !embedded && (
+        <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
+          >
+            <X size={16} strokeWidth={2} />
+          </button>
+          <div className="flex-1" />
+          {!showIntro && (
+            <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
+              Step {medCurrentStep} of {medTotalSteps}
+            </div>
+          )}
+        </div>
+      )}
+
+      <ServiceSkinShell
+        service="medical"
+        title="Medical appointment"
+        tagline={SERVICE_SKIN_TAGLINE.medical}
+        steps={medStepLabels}
+        current={medStepIndex}
+        done={step === 10}
+        heading={showIntro ? "Book your medical exam through Rahvana" : undefined}
+        subheading={
+          showIntro
+            ? "Rahvana will connect you with an embassy-approved physician in your area. Start the booking service below to choose your location and preferred date."
+            : undefined
+        }
+        kicker={showIntro ? "Rahvana booking service" : undefined}
+        timeEstimate="5 min"
+        faq={SERVICE_SKIN_FAQ.medical}
+        onRequests={!isJourney && user ? () => setShowRequests(true) : undefined}
+        layout={isJourney ? (embedded ? "embedded" : "overlay") : "page"}
+        topOffset={isJourney ? (embedded ? 0 : 64) : 60}
+        viewportOffset={isJourney ? (embedded ? 0 : 64) : 60}
+        paneFooter={
+          !isJourney && user ? (
+            <ServiceSubjectPicker
+              label="Booking for"
+              candidates={candidates}
+              value={subjectId}
+              onChange={changeBookingFor}
+              disabled={step !== 1}
+            />
+          ) : isMultiCandidate ? (
+            <div className="svk-for">
+              <span>Booking for</span>
+              <b>
+                {activeCandidate.label || "Beneficiary"} (
+                {activeCandidate.fullName ||
+                  (formData.givenName && formData.surname
+                    ? `${formData.givenName} ${formData.surname}`.trim()
+                    : "Primary Candidate")}
+                )
+              </b>
+            </div>
+          ) : undefined
         }
       >
-        {!embedded && (
-          <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
-            <button
-              onClick={onClose}
-              aria-label="Close"
-              className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
-            >
-              <X size={16} strokeWidth={2} />
-            </button>
-            <div className="flex-1" />
-            <QuickAccessButton
-              item={{
-                id: "service-book-medical-appointment",
-                title: "Book Medical Appointment",
-                href: "/book-appointment",
-                icon_name: "Clock",
-              }}
-              mode="icon"
-            />
-          </div>
-        )}
-        <div className="mx-auto w-full max-w-2xl px-5 py-12">
-          <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
-            Rahvana Booking Service
-          </div>
-          <h2 className="mb-2 text-2xl font-bold text-slate-900">
-            Book your medical exam through Rahvana
-          </h2>
-          <p className="mb-8 text-sm leading-relaxed text-slate-600">
-            Rahvana will connect you with an embassy-approved physician in your area. Start the
-            booking service below to choose your location and preferred date.
-          </p>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+        {showIntro ? (
+          <div>
             {existingRequests && existingRequests.length > 0 && (
               <div className="mb-6">
                 <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
@@ -3096,7 +3233,7 @@ export default function MedicalAppointmentTool({
             {statusLoading ? (
               <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
                 <svg
-                  className="h-4 w-4 animate-spin text-[#0d7377]"
+                  className="h-4 w-4 animate-spin text-teal-600"
                   viewBox="0 0 24 24"
                   fill="none"
                   aria-hidden="true"
@@ -3115,7 +3252,9 @@ export default function MedicalAppointmentTool({
                     d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
                   />
                 </svg>
-                <span className="text-sm text-slate-600">Checking your existing appointments…</span>
+                <span className="text-sm text-slate-600">
+                  Checking your existing appointments...
+                </span>
               </div>
             ) : locked ? (
               <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
@@ -3139,173 +3278,18 @@ export default function MedicalAppointmentTool({
               </div>
             ) : (
               <button
+                type="button"
                 onClick={() => setStarted(true)}
-                className="w-full cursor-pointer rounded-xl bg-teal-700 py-3.5 font-bold text-white transition-colors hover:bg-teal-800"
+                className="svk-btn svk-btn-pri w-full"
               >
                 Start Booking Service
               </button>
             )}
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={
-        isJourney
-          ? embedded
-            ? "w-full bg-slate-50 font-sans"
-            : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] overflow-y-auto bg-slate-50 font-sans duration-[0.28s] ease-in-out"
-          : "site-main-px site-main-py mt-[55px] min-h-screen bg-slate-50"
-      }
-    >
-      {isJourney && !embedded && (
-        <div className="sticky top-0 z-10 flex h-[64px] items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
-          {/* Close (left) */}
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="hover:bg-primary/10 focus:ring-primary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-[#f4f7fb] text-[#3a4f63] transition-all outline-none focus:ring-2"
-          >
-            <X size={16} strokeWidth={2} />
-          </button>
-          {/* Progress (center) */}
-          <div className="h-[5px] min-w-4 flex-1 overflow-hidden rounded-[10px] bg-[#d0e4f7]">
-            <div
-              className="h-full bg-linear-to-r transition-all duration-500"
-              style={{ width: `${medProgressPct}%`, backgroundColor: "#0f766e" }}
-            />
-          </div>
-          <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
-            Step {medCurrentStep} of {medTotalSteps}
-          </div>
-          {/* Quick access (right) */}
-          <QuickAccessButton
-            item={{
-              id: "service-book-medical-appointment",
-              title: "Book Medical Appointment",
-              href: "/book-appointment",
-              icon_name: "Clock",
-            }}
-            mode="icon"
-          />
-        </div>
-      )}
-      <div className={isJourney ? "mx-auto w-full max-w-4xl px-4 py-6" : "mx-auto max-w-4xl"}>
-        {/* Service heading + subtitle — always shown so the user immediately knows what this screen is. */}
-        <div className="mb-6 text-center sm:mb-8">
-          <h1 className="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-            {t("bookAppointment.title")}
-          </h1>
-          <p className="text-sm text-slate-600 sm:text-base">{t("bookAppointment.description")}</p>
-          {/* Active Candidate context indicator (Global Switcher reactive) */}
-          {isMultiCandidate && (
-            <div className="mt-3 flex justify-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50/90 px-3 py-1 text-xs font-semibold text-teal-800 shadow-sm backdrop-blur-sm">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-teal-500" />
-                <span>
-                  Booking for Beneficiary:{" "}
-                  <strong className="text-teal-900">
-                    {activeCandidate.label || "Beneficiary"} (
-                    {activeCandidate.fullName ||
-                      (formData.givenName && formData.surname
-                        ? `${formData.givenName} ${formData.surname}`.trim()
-                        : "Primary Candidate")}
-                    )
-                  </strong>
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* In-body quick access — standalone only (journey mode already has it in the topbar). */}
-          {!isJourney && (
-            <div className="mt-4 flex justify-center">
-              <QuickAccessButton
-                item={{
-                  id: "service-book-medical-appointment",
-                  title: t("bookAppointment.title") || "Book Medical Appointment",
-                  href: "/book-appointment",
-                  icon_name: "Clock",
-                }}
-              />
-            </div>
-          )}
-
-          {/* Credit visibility (standalone only — journey mode has no credits) */}
-          {!isJourney &&
-            (isUnlimited("medical_booking", tier) ? (
-              <div className="mt-4 flex justify-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                  <Crown className="h-3.5 w-3.5" />
-                  Executive — unlimited medical bookings
-                </span>
-              </div>
-            ) : creditsLoading ? null : (
-              <div className="mt-4 flex justify-center">
-                {remainingCredits !== null && remainingCredits > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    {remainingCredits} appointment {remainingCredits === 1 ? "credit" : "credits"}{" "}
-                    available
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-semibold text-gray-600">
-                    {remainingCredits === 0
-                      ? "No appointment credits left — $5 per booking"
-                      : "No appointment credits — $5 per booking"}
-                  </span>
-                )}
-              </div>
-            ))}
-
-          {step > 1 && step < 10 && step !== 9 && !isIOM && (!isJourney || embedded) && (
-            <div className="mt-6">
-              <div className="mb-2 flex justify-between px-1 text-[10px] text-slate-600 sm:px-0 sm:text-xs">
-                <span>{t("bookAppointment.progressSteps.location")}</span>
-                <span>
-                  {isAMC
-                    ? t("bookAppointment.progressSteps.amcInfo")
-                    : t("bookAppointment.progressSteps.hi")}
-                </span>
-                <span>{t("bookAppointment.progressSteps.info")}</span>
-                <span>{t("bookAppointment.progressSteps.passport")}</span>
-                <span>{t("bookAppointment.progressSteps.docs")}</span>
-                <span>{t("bookAppointment.progressSteps.when")}</span>
-                <span>{step === 8 ? "Checkout" : "Review"}</span>
-              </div>
-              <div className="h-2 w-full rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full bg-teal-600 transition-all duration-300"
-                  style={{ width: `${((step - 1) / 7) * 100}%` }}
-                ></div>
-              </div>
-            </div>
-          )}
-          {isIOM && (!isJourney || embedded) && (step === 9 || step === 7 || step === 8) && (
-            <div className="mt-6">
-              <div className="mb-2 flex justify-between text-xs text-slate-600">
-                <span>{t("bookAppointment.progressSteps.location")}</span>
-                <span>{t("bookAppointment.progressSteps.iomInfo")}</span>
-                <span>{t("bookAppointment.progressSteps.review")}</span>
-                <span>Checkout</span>
-              </div>
-              <div className="h-2 w-full rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full bg-teal-600 transition-all duration-300"
-                  style={{
-                    width: `${step === 9 ? 33 : step === 7 ? 66 : 100}%`,
-                  }}
-                ></div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <Card className="border-0 bg-white p-4 shadow-lg sm:p-8">{renderStep()}</Card>
-      </div>
+        ) : (
+          <div className="svk-med">{renderStep()}</div>
+        )}
+      </ServiceSkinShell>
     </div>
   );
 }

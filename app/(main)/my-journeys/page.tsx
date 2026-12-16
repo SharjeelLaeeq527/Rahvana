@@ -15,6 +15,7 @@ import {
   X,
   Loader2,
   MoreVertical,
+  Search,
 } from "lucide-react";
 import { useAuth } from "@/app/context/AuthContext";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -23,10 +24,8 @@ import { PlanContext } from "@/app/context/PlanContext";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { JourneyProgressRecord, listUserJourneys } from "@/lib/journey/journeyProgressService";
 import { createClient } from "@/lib/supabase/client";
-import {
-  getCandidateJourneyKey,
-  getBaseVisaCategory,
-} from "@/lib/candidate/candidateSyncService";
+import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
+import { findCandidateForJourneyKey, isSamePool } from "@/lib/candidate/candidateKeys";
 import { getJourneyHrefByType, ir1journeyHref, ir5journeyHref } from "@/lib/constants/routes";
 import { IR5_ENABLED } from "@/lib/feature-flags";
 import { Loader } from "@/components/ui/spinner";
@@ -35,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
 import { uploadJourneyImage } from "@/lib/journey/imageUploadHelper";
+import { FilterPanel, FilterField } from "@/app/components/shared/FilterPanel";
 
 const JOURNEY_ALIASES: Record<string, string> = {
   "ir-1": "ir1",
@@ -43,6 +43,12 @@ const JOURNEY_ALIASES: Record<string, string> = {
   "ir-1-spouse": "ir1",
   "ir-1-spouse-visa": "ir1",
   "ir-5": "ir5",
+  "ir-2": "ir2",
+  ir2: "ir2",
+  "ir2-child": "ir2",
+  "ir2-child-visa": "ir2",
+  "ir-2-child": "ir2",
+  "ir-2-child-visa": "ir2",
 };
 
 const normalizeJourneyId = (id: string): string => {
@@ -76,12 +82,26 @@ const JOURNEY_META: Record<string, JourneyMeta> = {
     image: "/assets/images/ir5-doc-vault-image.png",
     code: "IR-5",
   },
+  ir2: {
+    name: "IR-2 Child Visa",
+    description: "A guided immigration journey for unmarried children under 21 of U.S. citizens.",
+    route: "/visa-category/ir2-journey",
+    image: "/assets/images/ir2-doc-vault-image.jpg",
+    code: "IR-2",
+  },
 };
 
 const resolveJourneyMeta = (rawId: string): JourneyMeta & { canonicalId: string } => {
   const canonical = normalizeJourneyId(rawId);
   const baseVisa = getBaseVisaCategory(rawId);
-  const baseCanonical = baseVisa === "IR-5" ? "ir5" : baseVisa === "IR-1" ? "ir1" : canonical;
+  const baseCanonical =
+    baseVisa === "IR-5"
+      ? "ir5"
+      : baseVisa === "IR-1"
+        ? "ir1"
+        : baseVisa === "IR-2" || baseVisa === "CR-2"
+          ? "ir2"
+          : canonical;
 
   const meta = JOURNEY_META[baseCanonical] || JOURNEY_META[canonical];
 
@@ -206,7 +226,7 @@ const getJourneyStatus = (
   if (hasPaidTier || isExplicitlyActive || progress > 0) {
     return {
       label: "Active",
-      className: "border-[#5ce8d4]/30 bg-[#0d7377]/90 text-white",
+      className: "border-[#5ce8d4]/30 bg-primary/90 text-white",
       dotClassName: "bg-[#70f1dd]",
     };
   }
@@ -298,88 +318,58 @@ export default function MyJourneysPage() {
   const [dbCandidates, setDbCandidates] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [journeyFilters, setJourneyFilters] = useState<Record<string, string>>({
+    category: "all",
+    status: "all",
+    plan: "all",
+  });
+
+  // Journey card customizations (name / cover) are stored per journey ROW:
+  // profile.journeyCustomizations[<journeys.id>]. A row id belongs to exactly one card,
+  // so renaming one candidate's journey can never rename another card. Only cards with
+  // no DB row yet (profile fallback) use their canonical key. The candidate roster is
+  // NOT touched: the card name is not the beneficiary's legal name (fullName feeds the
+  // forms), and a parallel roster write rewrote profile_details and could undo this save.
+  const customizationKeyFor = (canonicalKey: string, journeyId?: string) =>
+    journeyId || canonicalKey || "";
 
   const handleUpdateJourneyName = useCallback(
-    async (canonicalKey: string, newName: string, candidateId?: string, journeyId?: string) => {
-      if (candidateId) {
-        updateCandidate(candidateId, { customName: newName, fullName: newName });
-      }
+    async (canonicalKey: string, newName: string, _candidateId?: string, journeyId?: string) => {
+      const key = customizationKeyFor(canonicalKey, journeyId);
+      if (!key) return;
       const existing = profile?.journeyCustomizations || {};
-      const updated = { ...existing };
-
-      if (candidateId) {
-        updated[candidateId] = {
-          ...existing[candidateId],
-          name: newName,
-          updatedAt: new Date().toISOString(),
-        };
-        updated[`ir5_${candidateId}`] = {
-          ...existing[`ir5_${candidateId}`],
-          name: newName,
-          updatedAt: new Date().toISOString(),
-        };
-      } else if (canonicalKey) {
-        updated[canonicalKey] = {
-          ...existing[canonicalKey],
-          name: newName,
-          updatedAt: new Date().toISOString(),
-        };
-      }
-
-      if (journeyId) {
-        updated[journeyId] = {
-          ...existing[journeyId],
-          name: newName,
-          updatedAt: new Date().toISOString(),
-        };
-      }
-
-      updateProfile({ journeyCustomizations: updated }, { immediate: true });
+      updateProfile(
+        {
+          // Only this card's entry: the profile merge keeps every other card's entry.
+          journeyCustomizations: {
+            [key]: { ...existing[key], name: newName, updatedAt: new Date().toISOString() },
+          },
+        },
+        { immediate: true, silent: true }
+      );
       showToast("Journey name updated!", "success");
     },
-    [profile?.journeyCustomizations, updateProfile, updateCandidate, showToast]
+    [profile?.journeyCustomizations, updateProfile, showToast]
   );
 
   const handleUpdateJourneyImage = useCallback(
-    async (canonicalKey: string, file: File, candidateId?: string, journeyId?: string) => {
+    async (canonicalKey: string, file: File, _candidateId?: string, journeyId?: string) => {
+      const key = customizationKeyFor(canonicalKey, journeyId);
+      if (!key) return;
       try {
-        const uploadKey = candidateId || canonicalKey || journeyId || "journey";
-        const { url } = await uploadJourneyImage(file, "journey", uploadKey);
+        const { url } = await uploadJourneyImage(file, "journey", key);
         if (url) {
-          if (candidateId) {
-            updateCandidate(candidateId, { avatarUrl: url });
-          }
           const existing = profile?.journeyCustomizations || {};
-          const updated = { ...existing };
-
-          if (candidateId) {
-            updated[candidateId] = {
-              ...existing[candidateId],
-              image: url,
-              updatedAt: new Date().toISOString(),
-            };
-            updated[`ir5_${candidateId}`] = {
-              ...existing[`ir5_${candidateId}`],
-              image: url,
-              updatedAt: new Date().toISOString(),
-            };
-          } else if (canonicalKey) {
-            updated[canonicalKey] = {
-              ...existing[canonicalKey],
-              image: url,
-              updatedAt: new Date().toISOString(),
-            };
-          }
-
-          if (journeyId) {
-            updated[journeyId] = {
-              ...existing[journeyId],
-              image: url,
-              updatedAt: new Date().toISOString(),
-            };
-          }
-
-          updateProfile({ journeyCustomizations: updated }, { immediate: true });
+          updateProfile(
+            {
+              // Only this card's entry: the profile merge keeps every other card's entry.
+              journeyCustomizations: {
+                [key]: { ...existing[key], image: url, updatedAt: new Date().toISOString() },
+              },
+            },
+            { immediate: true, silent: true }
+          );
           showToast("Journey cover photo updated!", "success");
         }
       } catch (err) {
@@ -387,7 +377,7 @@ export default function MyJourneysPage() {
         showToast("Failed to upload image. Please try again.", "error");
       }
     },
-    [profile?.journeyCustomizations, updateProfile, updateCandidate, showToast]
+    [profile?.journeyCustomizations, updateProfile, showToast]
   );
 
   const [launcherModal, setLauncherModal] = useState<{
@@ -426,7 +416,9 @@ export default function MyJourneysPage() {
       const [journeysQueryRes, progressData, profileRes] = await Promise.all([
         supabase
           .from("journeys")
-          .select("id, journey_type, subscription_tier, completed_steps_count, total_steps_count, updated_at, filing_method, status")
+          .select(
+            "id, journey_type, subscription_tier, completed_steps_count, total_steps_count, updated_at, filing_method, status"
+          )
           .eq("user_id", user.id)
           .order("updated_at", { ascending: false }),
         listUserJourneys(user.id).catch((err) => {
@@ -541,6 +533,7 @@ export default function MyJourneysPage() {
         candidateBadge?: string;
         candidateRelation?: string;
         isCurrentActive?: boolean;
+        journeyDbId?: string;
       };
       status: {
         label: string;
@@ -559,34 +552,48 @@ export default function MyJourneysPage() {
       const baseCategory = getBaseVisaCategory(j.journey_id);
       const canonical = normalizeJourneyId(j.journey_id);
       const meta = resolveJourneyMeta(j.journey_id);
-      const isIr5 = IR5_ENABLED && baseCategory === "IR-5";
+      const isMulti =
+        (IR5_ENABLED && baseCategory === "IR-5") ||
+        baseCategory === "IR-2" ||
+        baseCategory === "CR-2";
 
-      if (isIr5) {
+      if (isMulti) {
         // Multi-candidate (IR-5) candidate resolution:
-        // 1. Check if journey_id explicitly specifies candidate index (e.g. "ir5_candidate-2")
+        // 1. The roster candidate whose CATEGORY SLOT maps to this journey key ("ir5" ->
+        //    the IR-5 pool's slot 1, "ir5_candidate2" -> slot 2), whatever its account id.
+        const owner = findCandidateForJourneyKey(candidates, j.journey_id);
+        // Legacy rows without a roster owner: the id the key implied before slots existed,
+        // unless a roster candidate (of any category) already uses that id.
         const candIdMatch = (j.journey_id || "").match(/candidate[-_]?(\d+)/i);
-        const targetCandId = candIdMatch ? `candidate-${candIdMatch[1]}` : null;
+        const legacyId = candIdMatch ? `candidate-${candIdMatch[1]}` : null;
+        const targetCandId =
+          legacyId && !candidates.some((c) => c.id === legacyId) ? legacyId : null;
 
         // 2. Only consider candidates that are actually for IR-5 (or parents), NOT spouse/IR-1 candidates!
         const validIr5Candidates = candidates.filter((c) => {
           const cat = getBaseVisaCategory(c.visaCategory);
-          return (
-            cat === "IR-5" ||
-            c.relation === "Mother" ||
-            c.relation === "Father" ||
-            c.relation === "Stepparent" ||
-            c.relation === "AdoptiveParent" ||
-            (!c.visaCategory && c.relation !== "Spouse")
-          );
+          if (baseCategory === "IR-5") {
+            return (
+              cat === "IR-5" ||
+              c.relation === "Mother" ||
+              c.relation === "Father" ||
+              c.relation === "Stepparent" ||
+              c.relation === "AdoptiveParent" ||
+              (!c.visaCategory && c.relation !== "Spouse")
+            );
+          }
+          if (baseCategory === "IR-2" || baseCategory === "CR-2") {
+            return cat === "IR-2" || cat === "CR-2" || c.relation === "Child";
+          }
+          return cat === baseCategory;
         });
 
         // 3. Look up matching candidate profile
-        let cand = targetCandId
-          ? validIr5Candidates.find((c) => c.id.toLowerCase() === targetCandId.toLowerCase())
-          : null;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        let cand: any = owner && !assignedCandidateIds.has(owner.id) ? owner : null;
 
-        // 4. If no candidate suffix (e.g. legacy "IR-5"), pick the first candidate not yet assigned
-        if (!cand) {
+        // 4. Unowned base journey (legacy "IR-5"): the first IR-5 candidate not yet assigned
+        if (!cand && !candIdMatch) {
           cand = validIr5Candidates.find((c) => !assignedCandidateIds.has(c.id));
         }
 
@@ -596,7 +603,7 @@ export default function MyJourneysPage() {
           cand = {
             id: targetCandId || `candidate-${nextNum}`,
             label: `Candidate ${nextNum}`,
-            relation: "Other",
+            relation: baseCategory === "IR-2" || baseCategory === "CR-2" ? "Child" : "Other",
             fullName: "",
             isPrimary: assignedCandidateIds.size === 0,
             tier: (j.subscription_tier as any) || "free",
@@ -615,10 +622,17 @@ export default function MyJourneysPage() {
 
         // Strictly isolated lookup per candidate & per journey row
         // NEVER look up generic "IR-5" or "ir5" as that bleeds across candidate cards!
+        // The row id comes first (every save since Nov 2026 writes only that key). Older
+        // saves keyed on the candidate id are read only for a REAL roster candidate: a
+        // synthesized fallback id ("candidate-2") can equal another card's candidate and
+        // would show that card's name here.
+        const isRosterCandidate = candidates.some((c) => c.id === cand.id);
         const candCustom =
-          profile?.journeyCustomizations?.[cand.id] ||
-          profile?.journeyCustomizations?.[`ir5_${cand.id}`] ||
-          profile?.journeyCustomizations?.[j.id];
+          profile?.journeyCustomizations?.[j.id] ||
+          (isRosterCandidate
+            ? profile?.journeyCustomizations?.[cand.id] ||
+              profile?.journeyCustomizations?.[`ir5_${cand.id}`]
+            : undefined);
 
         const formattedRel = formatCandidateRelation(cand.relation);
         const defaultLabel = cand.label || `Candidate ${assignedCandidateIds.size}`;
@@ -628,11 +642,7 @@ export default function MyJourneysPage() {
             : null;
 
         const candName =
-          candCustom?.name ||
-          cand.customName ||
-          cand.fullName ||
-          specificRel ||
-          defaultLabel;
+          candCustom?.name || cand.customName || cand.fullName || specificRel || defaultLabel;
 
         const cardImage = candCustom?.image || cand.avatarUrl || meta.image;
 
@@ -646,8 +656,7 @@ export default function MyJourneysPage() {
           candRosterTier,
           journeyTiersTier:
             planCtx?.journeyTiers?.[j.journey_id] ||
-            planCtx?.journeyTiers?.[cand.id] ||
-            planCtx?.journeyTiers?.[`ir5_${cand.id}`],
+            planCtx?.journeyTiers?.[(j.journey_id || "").toLowerCase()],
         });
 
         const progress = getProgressPercent(j);
@@ -668,6 +677,7 @@ export default function MyJourneysPage() {
             candidateId: cand.id,
             candidateRelation: formattedRel || "Parent",
             isCurrentActive: Boolean(isCurrentActive),
+            journeyDbId: j.id,
           },
           status: getJourneyStatus(j, progress, candTier),
           subscriptionTier: candTier,
@@ -680,8 +690,10 @@ export default function MyJourneysPage() {
         // ONLY match a candidate if their category matches this journey's baseCategory
         // or if baseCategory is IR-1 and candidate relation is "Spouse".
         // NEVER match an IR-5 parent candidate!
+        // Matched on the category slot, so the second IR-2 child's card shows (and opens)
+        // the second child, not the first one of the category.
         const candForJourney =
-          candidates.find((c) => getBaseVisaCategory(c.visaCategory) === baseCategory) ||
+          findCandidateForJourneyKey(candidates, j.journey_id) ||
           (baseCategory === "IR-1" ? candidates.find((c) => c.relation === "Spouse") : null) ||
           null;
 
@@ -699,10 +711,8 @@ export default function MyJourneysPage() {
 
         // If no candidate matched, card name defaults to meta.name ("IR-1 Spouse Visa"),
         // NEVER to an IR-5 parent candidate!
-        const customName =
-          jCustom?.name || (candForJourney ? defaultCandName : meta.name);
-        const customImage =
-          jCustom?.image || candForJourney?.avatarUrl || meta.image;
+        const customName = jCustom?.name || (candForJourney ? defaultCandName : meta.name);
+        const customImage = jCustom?.image || candForJourney?.avatarUrl || meta.image;
 
         const candRosterTier =
           candForJourney?.tier ||
@@ -716,7 +726,7 @@ export default function MyJourneysPage() {
           candRosterTier,
           journeyTiersTier:
             planCtx?.journeyTiers?.[j.journey_id] ||
-            planCtx?.journeyTiers?.[baseCategory],
+            planCtx?.journeyTiers?.[(j.journey_id || "").toLowerCase()],
         });
 
         const progress = getProgressPercent(j);
@@ -740,6 +750,7 @@ export default function MyJourneysPage() {
             canonicalId: canonicalKey,
             candidateId: candForJourney?.id,
             isCurrentActive: Boolean(isCurrentActive),
+            journeyDbId: j.id,
           },
           status: getJourneyStatus(j, progress, jTier),
           subscriptionTier: jTier,
@@ -753,7 +764,11 @@ export default function MyJourneysPage() {
     if (profileVisa && result.length === 0) {
       const baseCategory = getBaseVisaCategory(profileVisa);
       const isIr5 = IR5_ENABLED && baseCategory === "IR-5";
-      const canonicalKey = isIr5 ? "ir5" : baseCategory === "IR-1" ? "ir1" : profileVisa.toLowerCase();
+      const canonicalKey = isIr5
+        ? "ir5"
+        : baseCategory === "IR-1"
+          ? "ir1"
+          : profileVisa.toLowerCase();
       const meta = resolveJourneyMeta(profileVisa);
       const fbCustom =
         profile?.journeyCustomizations?.[canonicalKey] ||
@@ -782,8 +797,7 @@ export default function MyJourneysPage() {
         dbJourneyTier: null,
         candRosterTier,
         journeyTiersTier:
-          planCtx?.journeyTiers?.[baseCategory] ||
-          planCtx?.journeyTiers?.[canonicalKey],
+          planCtx?.journeyTiers?.[baseCategory] || planCtx?.journeyTiers?.[canonicalKey],
       });
 
       result.push({
@@ -808,17 +822,21 @@ export default function MyJourneysPage() {
     // ── 3. Deterministic Sort: Never allow cards to jump positions ─────────────
     const VISA_ORDER: Record<string, number> = {
       "ir-1": 1,
-      "ir1": 1,
+      ir1: 1,
       "ir-5": 2,
-      "ir5": 2,
+      ir5: 2,
+      "ir-2": 2.5,
+      ir2: 2.5,
+      "cr-2": 2.6,
+      cr2: 2.6,
       "cr-1": 3,
-      "cr1": 3,
+      cr1: 3,
       "k-1": 4,
-      "k1": 4,
+      k1: 4,
       "b1/b2": 5,
-      "b1b2": 5,
+      b1b2: 5,
       "f-1": 6,
-      "f1": 6,
+      f1: 6,
     };
 
     const getCandidateSortIndex = (candId?: string): number => {
@@ -859,47 +877,164 @@ export default function MyJourneysPage() {
     planCtx?.journeyTiers,
   ]);
 
+  const categoryOptions = useMemo(() => {
+    const categories = Array.from(
+      new Set(visibleJourneys.map((journey) => journey.meta.code || journey.meta.canonicalId))
+    ).filter(Boolean);
+
+    return [
+      { value: "all", label: "All Categories" },
+      ...categories.map((category) => ({
+        value: category,
+        label: category.replace(/^([a-z])/, (letter) => letter.toUpper()),
+      })),
+    ];
+  }, [visibleJourneys]);
+
+  const statusOptions = useMemo(() => {
+    return [
+      { value: "all", label: "All Statuses" },
+      { value: "not_started", label: "Not Started" },
+      { value: "in_progress", label: "In Progress" },
+      { value: "completed", label: "Completed" },
+    ];
+  }, []);
+
+  const planOptions = useMemo(() => {
+    return [
+      { value: "all", label: "All Plans" },
+      { value: "basic", label: "Basic" },
+      { value: "premium", label: "Premium" },
+      { value: "executive", label: "Executive" },
+    ];
+  }, []);
+
+  const journeyFilterFields = useMemo<FilterField[]>(
+    () => [
+      {
+        key: "category",
+        label: "Visa Category",
+        options: categoryOptions,
+        value: journeyFilters.category,
+      },
+      {
+        key: "status",
+        label: "Status",
+        options: statusOptions,
+        value: journeyFilters.status,
+      },
+      {
+        key: "plan",
+        label: "Plan",
+        options: planOptions,
+        value: journeyFilters.plan,
+      },
+    ],
+    [categoryOptions, statusOptions, planOptions, journeyFilters]
+  );
+
+  const filteredJourneys = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return visibleJourneys.filter((journey) => {
+      const category = journey.meta.code || journey.meta.canonicalId;
+      const matchesCategory =
+        journeyFilters.category === "all" ||
+        category.toLowerCase() === journeyFilters.category.toLowerCase();
+      const rawStatus = journey.journey?.status?.toLowerCase();
+      const normalizedStatus =
+        journey.progress >= 100
+          ? "completed"
+          : rawStatus === "in_progress" || rawStatus === "active"
+            ? "in_progress"
+            : rawStatus === "completed"
+              ? "completed"
+              : "not_started";
+      const matchesStatus =
+        journeyFilters.status === "all" || normalizedStatus === journeyFilters.status;
+      const matchesPlan =
+        journeyFilters.plan === "all" ||
+        journey.subscriptionTier.toLowerCase() === journeyFilters.plan;
+      const matchesSearch =
+        !query ||
+        [
+          journey.meta.name,
+          journey.meta.code,
+          journey.meta.canonicalId,
+          journey.journey?.journey_id,
+        ]
+          .filter(Boolean)
+          .some((value) => String(value).toLowerCase().includes(query));
+
+      return matchesCategory && matchesStatus && matchesPlan && matchesSearch;
+    });
+  }, [visibleJourneys, searchQuery, journeyFilters]);
+
   const startNewJourney = () => {
     router.push("/visa-category");
+  };
+
+  const getJourneyUrl = (
+    meta: JourneyMeta & {
+      canonicalId: string;
+      candidateId?: string;
+      journeyDbId?: string;
+    }
+  ) => {
+    let targetCandidateId = meta.candidateId;
+
+    if (!targetCandidateId) {
+      const baseCategory = getBaseVisaCategory(meta.code || meta.canonicalId);
+      // Only a candidate of this journey's category pool; the journey page aligns the
+      // rest (last used in the category, else its first candidate).
+      const match =
+        (activeCandidate && isSamePool(activeCandidate.visaCategory, baseCategory)
+          ? activeCandidate
+          : null) ||
+        candidates.find((c) => isSamePool(c.visaCategory, baseCategory)) ||
+        (baseCategory === "IR-1" ? candidates.find((c) => c.relation === "Spouse") : null) ||
+        null;
+
+      if (match?.id) {
+        targetCandidateId = match.id;
+      }
+    }
+
+    const separator = meta.route.includes("?") ? "&" : "?";
+    let url = targetCandidateId
+      ? `${meta.route}${separator}candidateId=${encodeURIComponent(targetCandidateId)}`
+      : meta.route;
+
+    if (meta.journeyDbId) {
+      const sep = url.includes("?") ? "&" : "?";
+      url = `${url}${sep}journeyId=${encodeURIComponent(meta.journeyDbId)}`;
+    }
+
+    return url;
   };
 
   const handleOpenJourney = (
     meta: JourneyMeta & {
       canonicalId: string;
       candidateId?: string;
-    }
+      journeyDbId?: string;
+    },
+    e?: React.MouseEvent
   ) => {
-    // Netflix-style Candidate Profile Launcher Modal kept commented out for future use
-    /*
-    const isMultiCandidateCategory =
-      meta.canonicalId === "ir5" ||
-      meta.code.toUpperCase().includes("IR-5") ||
-      meta.code.toUpperCase().includes("IR5");
-
-    if (isMultiCandidateCategory && !meta.candidateId) {
-      setLauncherModal({
-        isOpen: true,
-        journeyCode: meta.code,
-        journeyName: meta.name,
-        journeyRoute: meta.route,
-      });
-      return;
-    }
-    */
-
     let targetCandidateId = meta.candidateId;
 
     // Safety fallback: if candidateId was not directly on meta, resolve the appropriate candidate
     if (!targetCandidateId) {
       const baseCategory = getBaseVisaCategory(meta.code || meta.canonicalId);
+      // Only a candidate of this journey's category pool; the journey page aligns the
+      // rest (last used in the category, else its first candidate).
       const match =
-        (activeCandidate && getBaseVisaCategory(activeCandidate.visaCategory) === baseCategory
+        (activeCandidate && isSamePool(activeCandidate.visaCategory, baseCategory)
           ? activeCandidate
           : null) ||
-        candidates.find((c) => getBaseVisaCategory(c.visaCategory) === baseCategory) ||
+        candidates.find((c) => isSamePool(c.visaCategory, baseCategory)) ||
         (baseCategory === "IR-1" ? candidates.find((c) => c.relation === "Spouse") : null) ||
-        candidates.find((c) => c.isPrimary) ||
-        candidates[0];
+        null;
 
       if (match?.id) {
         targetCandidateId = match.id;
@@ -910,7 +1045,15 @@ export default function MyJourneysPage() {
       setActiveCandidateId(targetCandidateId);
     }
 
-    router.push(meta.route);
+    const routeWithCandidate = getJourneyUrl(meta);
+
+    // Support Ctrl+Click, Cmd+Click (Mac), or middle mouse click (button === 1) to open in a new tab
+    if (e && (e.ctrlKey || e.metaKey || e.button === 1)) {
+      window.open(routeWithCandidate, "_blank");
+      return;
+    }
+
+    router.push(routeWithCandidate);
   };
 
   if (authLoading) {
@@ -922,7 +1065,7 @@ export default function MyJourneysPage() {
   }
 
   return (
-    <main className="relative overflow-hidden bg-[#f7fbfb]">
+    <main className="relative overflow-hidden bg-[#F6F4EF]">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
         <div className="grid-bg absolute inset-0" />
@@ -931,60 +1074,173 @@ export default function MyJourneysPage() {
 
         <div className="absolute top-36 -right-52 h-[560px] w-[560px] rounded-full bg-[#32e0c4]/10 blur-[150px]" />
 
-        <div className="absolute bottom-0 left-1/3 h-[400px] w-[400px] rounded-full bg-[#0d7377]/5 blur-[130px]" />
+        <div className="absolute bottom-0 left-1/3 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[130px]" />
 
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-white/80 to-transparent" />
       </div>
 
       <div className="relative z-10">
-        {/* Page header */}
-        <section className="site-main-px pt-16 md:pt-16 lg:pt-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <div className="max-w-6xl">
-                {/* <div className="mt-6 mb-4 flex items-center gap-2 text-sm font-semibold text-[#0d7377] md:mt-3 lg:mt-0">
-                  <span className="h-2 w-2 rounded-full bg-[#32e0c4] shadow-[0_0_0_5px_rgba(50,224,196,0.14)]" />
-                  Your immigration dashboard
-                </div> */}
+        {/* HERO SECTION */}
+        <section className="site-main-px relative mt-12 overflow-hidden bg-[#0A4F49] pt-8 pb-10 text-white sm:pt-10 sm:pb-20">
+          {/* Decorative SVG */}
+          <svg
+            className="pointer-events-none absolute hidden md:block md:right-[200px] lg:right-[300px] bottom-14 h-[160px] w-[150px] opacity-[.14]"
+            viewBox="160 70 840 850"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            {/* Compass Rings & Cardinal Ticks */}
+            <circle
+              cx="580"
+              cy="520"
+              r="370"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="6"
+              strokeDasharray="18 14"
+            />
+            <circle
+              cx="580"
+              cy="520"
+              r="295"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              opacity="0.7"
+            />
+            <line
+              x1="580"
+              y1="125"
+              x2="580"
+              y2="165"
+              stroke="currentColor"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+            <line
+              x1="975"
+              y1="520"
+              x2="935"
+              y2="520"
+              stroke="currentColor"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+            <line
+              x1="185"
+              y1="520"
+              x2="225"
+              y2="520"
+              stroke="currentColor"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
 
-                <h1 className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.05]">
-                  My Immigration{" "}
-                  <span className="bg-linear-to-r from-[#0a5a5d] via-[#0d7377] to-[#14a0a6] bg-clip-text text-transparent">
-                    Journeys
-                  </span>
-                </h1>
+            {/* Sweeping Flight Trajectory */}
+            <path
+              d="M 210 730 C 310 380, 620 210, 910 250"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeDasharray="24 18"
+            />
 
-                <p className="mt-5 max-w-5xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-                  Continue your active journeys, review your progress and manage every immigration
-                  journey from one secure workspace.
-                </p>
-              </div>
+            {/* Journey Waypoint Nodes */}
+            <circle cx="245" cy="640" r="18" fill="currentColor" />
+            <circle cx="245" cy="640" r="32" fill="none" stroke="currentColor" strokeWidth="5" />
+            <circle cx="520" cy="295" r="16" fill="currentColor" />
+            <circle cx="520" cy="295" r="28" fill="none" stroke="currentColor" strokeWidth="4" />
 
+            {/* Destination Pin */}
+            <g transform="translate(865, 165)">
+              <path
+                d="M45 0C20.1 0 0 20.1 0 45C0 78.8 45 120 45 120C45 120 90 78.8 90 45C90 20.1 69.9 0 45 0ZM45 62C35.6 62 28 54.4 28 45C28 35.6 35.6 28 45 28C54.4 28 62 35.6 62 45C62 54.4 54.4 62 45 62Z"
+                fill="currentColor"
+              />
+            </g>
+
+            {/* Rahvana Bird */}
+            <path
+              fill="currentColor"
+              fillRule="evenodd"
+              d="M236,880C228,876 222,867 222,860C222,854 229,840 237,832C244,824 270,806 281,801C284,800 296,794 300,792C307,789 328,781 348,774C352,772 358,770 360,770C361,769 364,768 366,768C367,768 370,767 371,766C372,766 376,764 380,763C383,762 387,761 390,760C392,760 397,758 401,757C405,756 413,754 418,753C424,751 429,750 430,750C432,750 448,740 452,735C454,734 458,730 462,728C482,713 509,687 523,667C529,659 529,657 523,657C518,657 500,652 492,648C487,646 474,640 469,637C449,626 418,594 404,570C400,564 399,562 389,556C359,535 336,510 321,479C307,452 300,426 300,400C300,383 301,378 306,374C311,370 319,373 326,381C327,383 330,386 331,387C332,389 333,390 333,390C333,391 335,394 338,398C340,403 342,406 342,407C342,407 344,411 346,416C348,421 352,429 354,434C356,440 358,445 359,446C359,448 361,452 363,457C365,462 367,469 369,472C371,476 372,480 372,481C372,481 373,484 374,486C377,493 378,496 379,500C380,502 383,507 384,511C386,514 387,517 387,518C387,518 388,521 390,525C392,529 394,533 395,535C397,540 397,541 402,550C421,585 441,608 468,626C475,631 496,642 498,642C498,642 500,643 502,643C509,646 526,650 532,650C535,650 535,650 541,639C544,632 546,626 546,626C546,625 546,624 547,623C548,622 552,609 557,591C563,564 561,527 551,502C540,474 522,455 487,434C485,433 465,423 462,421C454,418 432,409 421,405C417,403 412,401 410,400C409,400 405,398 403,397C398,396 393,393 382,388C368,382 366,381 361,378C358,376 356,375 355,375C355,375 352,374 350,372C347,371 345,369 344,368C308,347 280,314 266,276C263,267 258,251 257,245C256,242 254,236 254,233C249,216 247,184 248,161C249,142 252,136 259,132C269,127 278,135 293,159C311,187 325,207 337,220C339,223 344,229 347,232C366,254 396,279 416,290C419,291 422,293 424,294C428,297 442,303 451,308C462,313 471,317 476,319C490,325 493,326 502,331C507,333 516,338 520,340C525,343 531,346 533,347C540,351 550,358 560,365C566,369 572,374 573,375C580,380 602,402 609,412C620,427 622,430 630,446C635,457 637,462 643,480C646,488 649,504 653,525C659,563 660,567 668,567C671,567 673,566 675,566C676,565 677,564 678,564C680,564 710,541 728,525C732,522 744,511 754,501C779,477 785,472 798,464C816,454 834,449 854,452C869,454 879,458 892,469C898,474 902,476 913,477C935,480 943,482 943,485C942,487 935,491 930,492C921,494 907,500 894,507C880,515 866,529 858,544C852,555 846,567 846,569C846,570 846,571 845,572C845,572 843,576 842,581C839,589 838,592 835,600C835,602 833,606 832,610C831,615 826,630 822,640C810,675 776,713 739,732C735,734 731,737 730,737C729,738 721,742 714,744C678,758 649,762 609,760C585,759 577,758 568,757C521,751 463,751 439,757C434,758 402,783 383,800C377,805 370,810 368,813C359,820 353,825 340,836C312,859 289,874 269,880C261,883 242,883 236,880ZM259,873C275,872 299,859 323,840C328,836 334,831 337,829C339,826 348,819 355,813C366,803 377,794 395,780C396,778 398,777 399,776C400,775 403,773 406,770C415,763 417,761 409,763C406,764 398,767 391,769C373,773 378,772 340,785C336,786 332,787 331,788C330,788 328,789 326,790C308,797 285,807 276,812C248,829 231,848 231,861C231,866 237,873 243,874C245,874 247,874 248,875C248,875 250,875 251,874C252,874 256,874 259,873ZM652,751C666,749 677,747 683,745C697,741 700,740 711,736C717,734 723,731 725,730C726,730 727,729 728,729C728,729 731,728 733,726C736,724 738,723 739,723C740,723 759,710 766,704C774,697 788,683 791,678C798,669 804,659 804,659C804,658 805,657 805,656C807,654 816,632 820,622C821,617 823,612 823,611C824,610 826,603 828,596C830,589 833,579 835,574C837,568 839,562 840,561C840,560 841,557 842,556C842,555 843,553 844,552C856,529 871,512 888,502C897,497 911,490 914,489C923,488 921,485 911,485C900,484 895,481 884,473C874,466 870,463 860,461C848,458 829,459 816,464C797,472 785,481 746,520C739,527 730,535 726,538C722,541 715,546 710,551C679,575 669,579 661,574C652,568 650,562 643,521C635,473 625,446 601,414C593,404 573,384 561,375C548,365 523,350 510,344C508,343 505,341 504,341C489,333 476,327 475,327C474,327 471,326 468,324C464,323 459,320 455,318C411,299 383,280 352,248C325,221 316,208 282,157C266,133 260,132 257,154C255,168 257,210 260,222C260,224 262,229 262,234C265,245 268,257 273,269C274,272 276,276 276,277C279,287 291,309 301,321C309,332 337,357 340,357C341,357 344,359 347,361C350,363 357,367 362,369C376,376 392,384 392,384C393,384 396,385 399,387C405,390 424,398 432,401C435,402 441,404 446,407C452,409 456,411 457,411C457,411 459,412 461,412C462,413 468,416 474,419C489,426 491,427 498,431C536,456 554,479 565,519C567,526 567,529 567,554C567,581 567,589 563,600C562,601 562,604 561,606C561,609 559,615 557,620C555,626 552,632 552,633C552,635 549,639 547,643C545,647 544,650 544,651C545,651 552,651 559,651C594,651 625,641 668,615C673,612 678,609 679,609C680,608 683,607 686,605C691,602 694,602 694,604C694,605 678,617 667,624C654,633 636,642 627,646C596,656 584,659 556,660L538,660L534,666C530,672 530,673 522,682C518,686 513,692 511,695C507,699 488,718 481,723C474,729 462,738 460,740C457,742 454,745 455,745C455,746 463,745 472,745C492,743 529,745 557,748C576,750 595,752 602,752C612,753 645,752 652,751ZM390,545C390,544 390,543 389,542C386,537 378,518 371,501C369,495 365,486 363,482C362,477 359,470 357,466C356,462 353,455 351,450C349,445 347,440 347,438C335,406 319,380 312,381C310,381 309,382 309,388C308,395 309,420 310,424C311,425 312,429 312,431C312,433 314,438 314,440C315,442 317,447 318,449C324,472 342,502 359,520C374,536 390,549 390,545Z"
+            />
+          </svg>
+
+          <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-end sm:gap-8">
+            {/* Header Content */}
+            <div className="min-w-0 flex-1">
+              <h1 className="text-[clamp(2rem,7vw,2.75rem)] leading-tight font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.6rem] lg:leading-[1.05]">
+                My Journeys
+              </h1>
+
+              <p className="mt-5 max-w-5xl text-sm leading-6 text-white/90 sm:text-[15.5px] sm:leading-7 md:text-base">
+                Continue your active journeys, review your progress and manage every immigration
+                journey from one secure workspace.
+              </p>
+            </div>
+
+            {/* CTA */}
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-none sm:gap-3">
               <Button
                 onClick={startNewJourney}
-                className="group h-12 w-fit rounded-full border border-[#0d7377]/10 bg-[#0d7377] px-6 font-semibold text-white shadow-[0_12px_30px_rgba(13,115,119,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d] hover:shadow-[0_16px_38px_rgba(13,115,119,0.3)]"
+                className="group h-10 w-full bg-white px-4 text-sm font-semibold text-[#0A4F49] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-lg sm:h-11 sm:w-auto sm:px-5"
               >
                 <Plus className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
                 Start New Journey
               </Button>
             </div>
-
-            <div className="mt-10 h-px bg-linear-to-r from-transparent via-slate-200 to-transparent" />
           </div>
         </section>
 
         {/* Journey content */}
-        <section className="site-main-px pt-4 pb-24">
+        <section className="site-main-px relative z-20 -mt-8 pb-24 sm:-mt-10">
           <div className="mx-auto max-w-7xl">
+            <div className="mb-8 flex flex-row gap-4 sm:items-center">
+              <div className="relative flex-1">
+                <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400">
+                  <Search className="h-4 w-4" />
+                </div>
+                <input
+                  type="text"
+                  suppressHydrationWarning
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-10 text-sm shadow-[0_10px_30px_-12px_rgba(22,48,44,0.12)] transition-all outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 sm:py-4"
+                  placeholder="Search by journey name, type, or candidate name..."
+                />
+              </div>
+
+              <FilterPanel
+                fields={journeyFilterFields}
+                onFilterChange={(filters) => setJourneyFilters(filters)}
+                itemCount={filteredJourneys.length}
+                totalCount={visibleJourneys.length}
+                title="Filter Journeys"
+                align="right"
+              />
+            </div>
+
             {loading && journeys.length === 0 ? (
               <JourneyCardsSkeleton />
             ) : (
               <AnimatePresence mode="popLayout">
-                {visibleJourneys.length === 0 ? (
-                  <EmptyJourneyState onStartJourney={startNewJourney} />
+                {filteredJourneys.length === 0 ? (
+                  <EmptyJourneyState
+                    onStartJourney={startNewJourney}
+                    isFiltered={
+                      Boolean(searchQuery.trim()) ||
+                      Object.values(journeyFilters).some((value) => value !== "all")
+                    }
+                    onClearFilters={() => {
+                      setSearchQuery("");
+                      setJourneyFilters({ category: "all", status: "all", plan: "all" });
+                    }}
+                  />
                 ) : (
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {visibleJourneys.map(
+                    {filteredJourneys.map(
                       (
                         {
                           id,
@@ -1030,9 +1286,15 @@ export default function MyJourneysPage() {
                             activity={activity}
                             isMultiCandidate={false}
                             candidateCount={0}
-                            onOpen={() => handleOpenJourney(meta)}
+                            href={getJourneyUrl(meta)}
+                            onOpen={(e) => handleOpenJourney(meta, e)}
                             onUpdateJourneyName={(newName) =>
-                              handleUpdateJourneyName(meta.canonicalId, newName, meta.candidateId, id)
+                              handleUpdateJourneyName(
+                                meta.canonicalId,
+                                newName,
+                                meta.candidateId,
+                                id
+                              )
                             }
                             onUpdateJourneyImage={(file) =>
                               handleUpdateJourneyImage(meta.canonicalId, file, meta.candidateId, id)
@@ -1087,7 +1349,8 @@ interface JourneyCardProps {
   activity: string;
   candidateCount?: number;
   isMultiCandidate?: boolean;
-  onOpen: () => void;
+  href?: string;
+  onOpen: (e?: React.MouseEvent) => void;
   onUpdateJourneyName?: (newName: string) => Promise<void> | void;
   onUpdateJourneyImage?: (file: File) => Promise<void> | void;
 }
@@ -1102,6 +1365,7 @@ function JourneyCard({
   activity,
   candidateCount,
   isMultiCandidate,
+  href,
   onOpen,
   onUpdateJourneyName,
   onUpdateJourneyImage,
@@ -1134,10 +1398,10 @@ function JourneyCard({
 
   const isUnoptimized = Boolean(
     imgSrc &&
-      (imgSrc.startsWith("data:") ||
-        imgSrc.startsWith("blob:") ||
-        imgSrc.startsWith("/api/") ||
-        imgSrc.includes("/api/journey/media"))
+    (imgSrc.startsWith("data:") ||
+      imgSrc.startsWith("blob:") ||
+      imgSrc.startsWith("/api/") ||
+      imgSrc.includes("/api/journey/media"))
   );
 
   useEffect(() => {
@@ -1194,7 +1458,22 @@ function JourneyCard({
         ) {
           return;
         }
-        onOpen();
+        onOpen(e);
+      }}
+      onAuxClick={(e) => {
+        if (e.button === 1) {
+          const target = e.target as HTMLElement | SVGElement | null;
+          if (
+            target?.closest?.("button") ||
+            target?.closest?.("input") ||
+            isEditingName ||
+            isUploadingImage ||
+            isMenuOpen
+          ) {
+            return;
+          }
+          onOpen(e);
+        }
       }}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -1207,11 +1486,27 @@ function JourneyCard({
       className={`group relative flex h-full cursor-pointer flex-col gap-0 overflow-hidden rounded-3xl border p-0 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-[#14a0a6]/50 focus-visible:outline-none ${
         isActiveJourney
           ? meta.isCurrentActive
-            ? "border-[#0d7377]/40 bg-white/90 shadow-[0_20px_60px_rgba(13,115,119,0.18)] ring-2 ring-[#0d7377]/25 hover:border-[#0d7377]/60 hover:shadow-[0_28px_70px_rgba(13,115,119,0.24)]"
+            ? "border-primary/40 bg-white/90 shadow-[0_20px_60px_rgba(13,115,119,0.18)] ring-2 ring-primary/25 hover:border-primary/60 hover:shadow-[0_28px_70px_rgba(13,115,119,0.24)]"
             : "border-white/80 bg-white/75 shadow-[0_18px_55px_rgba(15,61,63,0.08)] hover:border-[#14a0a6]/30 hover:shadow-[0_28px_70px_rgba(13,115,119,0.16)]"
           : "border-slate-200/70 bg-slate-100/60 opacity-60 shadow-xs grayscale-[0.75] hover:border-slate-300 hover:opacity-95 hover:shadow-[0_18px_50px_rgba(15,61,63,0.1)] hover:grayscale-0"
       }`}
     >
+      {/* Native clickable link overlay so Ctrl+click, Cmd+click, and middle-click open in a new tab */}
+      {href && !isEditingName && (
+        <a
+          href={href}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute inset-0 z-0"
+          onClick={(e) => {
+            if (!e.ctrlKey && !e.metaKey && e.button !== 1) {
+              e.preventDefault();
+              onOpen(e);
+            }
+          }}
+        />
+      )}
+
       {/* Hidden File Input for Cover Photo */}
       <input
         type="file"
@@ -1258,7 +1553,7 @@ function JourneyCard({
         <div
           className={`absolute inset-0 transition-opacity duration-500 ${
             isActiveJourney
-              ? "bg-linear-to-br from-[#0d7377]/15 via-transparent to-[#32e0c4]/10"
+              ? "bg-linear-to-br from-primary/15 via-transparent to-[#32e0c4]/10"
               : "bg-transparent"
           }`}
         />
@@ -1305,9 +1600,9 @@ function JourneyCard({
                 onMouseDown={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}
                 title="Journey options"
-                className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-slate-950/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-teal-300 hover:bg-[#0d7377] active:scale-95 ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-slate-950/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-teal-300 hover:bg-primary active:scale-95 ${
                   isMenuOpen
-                    ? "border-teal-300 bg-[#0d7377] opacity-100 ring-2 ring-teal-400/40"
+                    ? "border-teal-300 bg-primary opacity-100 ring-2 ring-teal-400/40"
                     : "opacity-85 sm:opacity-0 sm:group-hover:opacity-100"
                 }`}
               >
@@ -1397,7 +1692,7 @@ function JourneyCard({
                 }}
                 onMouseDown={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}
-                className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d7377] text-white transition-colors hover:bg-[#14a0a6]"
+                className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white transition-colors hover:bg-[#14a0a6]"
                 title="Save Name"
               >
                 <Check className="h-3.5 w-3.5" />
@@ -1424,14 +1719,23 @@ function JourneyCard({
                   title={meta.name}
                   className="line-clamp-1 text-xl font-semibold tracking-[-0.02em] text-white md:text-[1.35rem]"
                 >
-                  {meta.name}
+                  {href ? (
+                    <a
+                      href={href}
+                      onClick={(e) => {
+                        if (!e.ctrlKey && !e.metaKey && e.button !== 1) {
+                          e.preventDefault();
+                          onOpen(e);
+                        }
+                      }}
+                      className="hover:underline focus:outline-none"
+                    >
+                      {meta.name}
+                    </a>
+                  ) : (
+                    meta.name
+                  )}
                 </h2>
-                {/* {meta.candidateRelation &&
-                  meta.candidateRelation.toLowerCase() !== meta.name.toLowerCase() && (
-                    <Badge className="shrink-0 rounded-full border border-teal-300/40 bg-teal-950/70 px-2 py-0.5 text-[10px] font-medium text-teal-200 backdrop-blur-md">
-                      {meta.candidateRelation}
-                    </Badge>
-                  )} */}
               </div>
             </div>
           )}
@@ -1446,9 +1750,9 @@ function JourneyCard({
 
         {/* Progress block / Multi-Candidate Profile summary */}
         {isMultiCandidate && candidateCount && candidateCount > 0 ? (
-          <div className="relative mt-1 flex items-center justify-between rounded-[20px] border border-[#0d7377]/10 bg-linear-to-br from-[#f2fbfb] to-white p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <div className="relative mt-1 flex items-center justify-between rounded-[20px] border border-primary/10 bg-linear-to-br from-[#f2fbfb] to-white p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#e8f6f6] text-[#0d7377] shadow-xs">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#e8f6f6] text-primary shadow-xs">
                 <Users className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -1460,7 +1764,7 @@ function JourneyCard({
                 </p>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0d7377]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0d7377] transition-colors group-hover:bg-[#0d7377] group-hover:text-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
               Launch <ArrowRight className="h-3 w-3" />
             </span>
           </div>
@@ -1496,7 +1800,7 @@ function JourneyCard({
                 }}
                 className={`relative h-full rounded-full ${
                   isActiveJourney
-                    ? "bg-linear-to-r from-[#0a5a5d] via-[#0d7377] to-[#32e0c4]"
+                    ? "bg-linear-to-r from-[#0a5a5d] via-primary to-[#32e0c4]"
                     : "bg-linear-to-r from-slate-400 to-slate-500"
                 }`}
               >
@@ -1511,7 +1815,7 @@ function JourneyCard({
           <div className="flex min-w-0 items-center gap-2.5 text-xs text-slate-500">
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                isActiveJourney ? "bg-[#e8f6f6] text-[#0d7377]" : "bg-slate-100 text-slate-500"
+                isActiveJourney ? "bg-[#e8f6f6] text-primary" : "bg-slate-100 text-slate-500"
               }`}
             >
               {progress >= 100 ? (
@@ -1532,8 +1836,8 @@ function JourneyCard({
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-all duration-300 group-hover:translate-x-0.5 ${
               isActiveJourney
-                ? "bg-[#0d7377] shadow-[0_8px_20px_rgba(13,115,119,0.22)] group-hover:bg-[#0a5a5d] group-hover:shadow-[0_10px_26px_rgba(13,115,119,0.3)]"
-                : "bg-slate-400 shadow-sm group-hover:bg-[#0d7377]"
+                ? "bg-primary shadow-[0_8px_20px_rgba(13,115,119,0.22)] group-hover:bg-[#0a5a5d] group-hover:shadow-[0_10px_26px_rgba(13,115,119,0.3)]"
+                : "bg-slate-400 shadow-sm group-hover:bg-primary"
             }`}
           >
             <ArrowRight className="h-4 w-4" />
@@ -1546,9 +1850,15 @@ function JourneyCard({
 
 interface EmptyJourneyStateProps {
   onStartJourney: () => void;
+  isFiltered?: boolean;
+  onClearFilters?: () => void;
 }
 
-function EmptyJourneyState({ onStartJourney }: EmptyJourneyStateProps) {
+function EmptyJourneyState({
+  onStartJourney,
+  isFiltered = false,
+  onClearFilters,
+}: EmptyJourneyStateProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -1558,40 +1868,43 @@ function EmptyJourneyState({ onStartJourney }: EmptyJourneyStateProps) {
         duration: 0.35,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative overflow-hidden rounded-[28px] border border-[#0d7377]/10 bg-white/85 shadow-[0_24px_70px_rgba(15,61,63,0.08)] backdrop-blur-xl"
+      className="relative overflow-hidden rounded-[28px] border border-primary/10 bg-white/85 shadow-[0_24px_70px_rgba(15,61,63,0.08)] backdrop-blur-xl"
     >
       {/* Subtle decorative glow */}
       <div className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-[#32e0c4]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#0d7377]/5 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
 
       <div className="relative flex flex-col items-center px-6 py-14 text-center sm:px-10 sm:py-16 lg:py-20">
         {/* Icon */}
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#0d7377]/10 bg-[#e8f6f6] text-[#0d7377] shadow-sm">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/10 bg-[#e8f6f6] text-primary shadow-sm">
           <Route className="h-6 w-6" />
         </div>
 
         {/* Content */}
         <div className="mt-6 max-w-xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#0d7377] uppercase">
-            No journeys yet
+          <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+            {isFiltered ? "No matching journeys" : "No journeys yet"}
           </p>
 
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-3xl">
-            Start your first immigration journey
+            {isFiltered
+              ? "Try a different search or filter"
+              : "Start your first immigration journey"}
           </h2>
 
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
-            Select your visa category and receive a clear, step-by-step roadmap for your immigration
-            process.
+            {isFiltered
+              ? "No journeys match the current criteria. Clear them to see all of your saved journeys."
+              : "Select your visa category and receive a clear, step-by-step roadmap for your immigration process."}
           </p>
         </div>
 
         {/* Action */}
         <Button
-          onClick={onStartJourney}
-          className="group mt-8 h-12 rounded-full bg-[#0d7377] px-6 font-semibold text-white shadow-[0_12px_28px_rgba(13,115,119,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d] hover:shadow-[0_16px_34px_rgba(13,115,119,0.28)]"
+          onClick={isFiltered ? onClearFilters : onStartJourney}
+          className="group mt-8 h-12 rounded-full bg-primary px-6 font-semibold text-white shadow-[0_12px_28px_rgba(13,115,119,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a5a5d] hover:shadow-[0_16px_34px_rgba(13,115,119,0.28)]"
         >
-          Start Your First Journey
+          {isFiltered ? "Clear Search & Filters" : "Start Your First Journey"}
           <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Button>
 

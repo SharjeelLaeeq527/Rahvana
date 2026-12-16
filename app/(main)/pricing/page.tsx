@@ -1,24 +1,15 @@
 "use client";
+import Header from "../../components/headers/Header";
 
 import React, { useEffect, useRef, useState, useMemo, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import CheckoutButton from "@/app/components/payment/CheckoutButton";
 import Link from "next/link";
 import {
-  // Brain, // unused — Case Strength Analyzer commented out
-  LifeBuoy,
-  MessageSquare,
   Zap,
-  Camera,
-  Wand2,
-  Calculator,
-  FileSearch,
   Users,
-  FileUp,
-  UserCheck,
-  Globe,
-  Stethoscope,
   ShieldCheck,
+  Coins,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -30,7 +21,9 @@ import {
   Plus,
   Heart,
   ChevronDown,
+  Info,
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { createClient } from "@/lib/supabase/client";
 import { E, msg, errorCode } from "@/lib/errors";
 import { VISA_CATEGORIES, HELPER_DATA, COMPARISON_GROUPS, ADDONS, FAQS } from "./data/pricing";
@@ -45,11 +38,21 @@ import { useToast } from "@/app/components/shared/ToastProvider";
 import { JourneyPlanBadge } from "@/app/components/shared/JourneyPlanBadge";
 import { CustomDropdown, type DropdownOption } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
+import { useWallet } from "@/app/context/WalletContext";
 import {
   isMultiCandidateCategory,
   getBaseVisaCategory,
-  getCandidateJourneyKey,
 } from "@/lib/candidate/candidateSyncService";
+import {
+  canonicalJourneyKey,
+  candidateIdNumber,
+  getCandidateSlot,
+  getJourneyKeyForCandidate,
+  isCategoryPrimary,
+  journeyKeyForSlot,
+  parseJourneyKey,
+  poolMembers,
+} from "@/lib/candidate/candidateKeys";
 import {
   calculateSubscriptionCycle,
   calculateUpgradeSchedule,
@@ -108,125 +111,50 @@ type TierKey = keyof typeof TIER;
    Only categories listed here are selectable in the UI, even though more
    exist in VISA_CATEGORIES (data/pricing.ts). Add an id here once that
    journey's content/roadmap is actually ready for users to pick. */
-const AVAILABLE_VISA_IDS: string[] = ["IR-1 / CR-1", "IR-5"];
+const AVAILABLE_VISA_IDS: string[] = ["IR-1 / CR-1", "IR-5", "IR-2 / CR-2"];
 
 /* ===========================================================================
-   ADDON CONFIG — icons + colors matching resources page system
-   =========================================================================== */
-type AddonConfigEntry = {
-  icon: React.ComponentType<{ className?: string }>;
-  iconBg: string;
-};
-
-const ADDON_CONFIG: Record<string, AddonConfigEntry> = {
-  "221g": { icon: LifeBuoy, iconBg: "bg-violet-600 dark:bg-violet-500" },
-  // Temporarily hidden — Case Strength Analyzer commented out.
-  // "case-strength": { icon: Brain, iconBg: "bg-violet-600 dark:bg-violet-500" },
-  "interview-prep": { icon: MessageSquare, iconBg: "bg-indigo-600 dark:bg-indigo-500" },
-  photo: { icon: Camera, iconBg: "bg-rose-600 dark:bg-rose-500" },
-  smart: { icon: Wand2, iconBg: "bg-cyan-600 dark:bg-cyan-500" },
-  sponsor: { icon: Calculator, iconBg: "bg-emerald-600 dark:bg-emerald-500" },
-  "doc-review": { icon: FileSearch, iconBg: "bg-amber-600 dark:bg-amber-500" },
-  consultation: { icon: Users, iconBg: "bg-indigo-600 dark:bg-indigo-500" },
-  translate: { icon: FileUp, iconBg: "bg-amber-600 dark:bg-amber-500" },
-  medical: { icon: Stethoscope, iconBg: "bg-rose-600 dark:bg-rose-500" },
-  pcc: { icon: ShieldCheck, iconBg: "bg-emerald-600 dark:bg-emerald-500" },
-  "case-manager": {
-    icon: UserCheck,
-    iconBg: "bg-indigo-600 dark:bg-indigo-500",
-  },
-  "civil-guid": { icon: Globe, iconBg: "bg-green-600 dark:bg-green-500" },
-};
-
-/* ===========================================================================
-   RESOURCE TABS + PLAN RECOMMENDATIONS
+   RESOURCE TABS
    ===========================================================================
-   The à la carte resources are split into three top-level tabs by add-on
-   `kind` (tools | services | guides), mirroring the /resources page. */
+   Standalone resources are split into three tabs by `kind` (tools | services |
+   guides), mirroring the /resources page. They are not sold here: tools and guides
+   unlock with wallet credits on their own page and services are paid per booking,
+   so this page only sells journey plans and these tabs link to the resources. */
 type ResourceMode = "tools" | "services" | "guides";
 
-// sessionStorage key for the persisted add-on cart — survives navigation to a
-// tool/service/guide detail page and back. Cleared after a successful checkout.
-const CART_STORAGE_KEY = "rahvana_pricing_cart_addons";
+// The add-on cart this page used to keep. Removed on load so a cart left over from
+// before can never ride along with a plan checkout.
+const LEGACY_CART_STORAGE_KEY = "rahvana_pricing_cart_addons";
 
 type ResourceTabInfo = { label: string; sub: string; heading: string; blurb: string };
+
+// Product decision: the pricing page now shows Journey Plans only. The Tools /
+// Guides / Services tabs (and their deep-links) are hidden — set back to true to
+// bring the individual-resource purchase tabs back. Relevant code is kept, gated.
+const SHOW_INDIVIDUAL_RESOURCE_TABS = false;
 
 const RESOURCE_TABS: Record<ResourceMode, ResourceTabInfo> = {
   tools: {
     label: "Tools",
     sub: "Self-serve tools",
-    heading: "Buy individual tools",
-    blurb: "Self-serve tools you can use right away, no full journey plan required.",
+    heading: "Individual tools",
+    blurb:
+      "Self-serve tools you can use without a journey plan. Unlock each one once with credits.",
   },
   services: {
     label: "Services",
     sub: "Expert help",
     heading: "Expert services",
-    blurb: "Human-delivered help when you want a specialist on your case.",
+    blurb:
+      "Human-delivered help when you want a specialist on your case. Paid with credits per request.",
   },
   guides: {
     label: "Guides",
     sub: "Step-by-step guides",
     heading: "Document guides",
-    blurb: "Country-specific, step-by-step guides for obtaining each required document.",
+    blurb:
+      "Country-specific, step-by-step guides for each required document. Unlock each one once with credits.",
   },
-};
-
-const PLAN_RECS: Record<string, string[]> = {
-  // "case-strength" temporarily hidden — Case Strength Analyzer commented out.
-  basic: ["smart", "sponsor", "interview-prep", "civil-guid"],
-  premium: ["interview-prep", "doc-review", "consultation", "221g"],
-  executive: ["case-manager", "consultation"],
-};
-
-const INTERVIEW_PREP_ADDON_PREFIX = "interview-prep:";
-
-const VISA_TO_INTERVIEW_CATEGORY: Record<string, string> = {
-  "IR-1 / CR-1": "ir-1-spouse",
-  "IR-5": "ir-5-parent",
-};
-
-const getCatalogAddonId = (addonId: string): string => {
-  const normalized = addonId.toLowerCase();
-
-  if (normalized.startsWith(INTERVIEW_PREP_ADDON_PREFIX)) {
-    return "interview-prep";
-  }
-
-  return normalized;
-};
-
-const resolveCheckoutAddonId = (addonId: string, interviewCategory: string | null): string => {
-  const normalized = addonId.toLowerCase();
-
-  if (normalized.startsWith(INTERVIEW_PREP_ADDON_PREFIX)) {
-    return normalized;
-  }
-
-  if (normalized === "interview-prep" && interviewCategory) {
-    return `${INTERVIEW_PREP_ADDON_PREFIX}${interviewCategory}`;
-  }
-
-  return normalized;
-};
-
-const mergeAddonSelections = (current: Set<string>, incoming: string[]): Set<string> => {
-  const next = new Set(current);
-
-  for (const incomingId of incoming) {
-    const catalogId = getCatalogAddonId(incomingId);
-
-    // Remove an existing generic/category-specific variant of the same catalog product.
-    for (const existingId of Array.from(next)) {
-      if (getCatalogAddonId(existingId) === catalogId) {
-        next.delete(existingId);
-      }
-    }
-
-    next.add(incomingId);
-  }
-
-  return next;
 };
 
 /* ===========================================================================
@@ -653,7 +581,7 @@ function BeneficiaryUpgradeSelectModal({
         {/* Header */}
         <div className="border-border from-muted/30 flex shrink-0 items-center justify-between border-b bg-gradient-to-b to-transparent px-5 py-4 sm:px-6 sm:py-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0d7377]/10 text-[#0d7377]">
+            <span className="bg-primary/10 text-primary flex h-8 w-8 items-center justify-center rounded-full">
               <Users className="h-4.5 w-4.5" />
             </span>
             <div>
@@ -706,7 +634,7 @@ function BeneficiaryUpgradeSelectModal({
                     <div
                       className={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold transition-all duration-200 sm:h-20 sm:w-20 sm:text-2xl ${
                         isSelected
-                          ? `bg-gradient-to-br ${gradient} ring-offset-card scale-105 text-white opacity-100 shadow-lg ring-4 ring-[#0d7377] ring-offset-2`
+                          ? `bg-gradient-to-br ${gradient} ring-offset-card ring-primary scale-105 text-white opacity-100 shadow-lg ring-4 ring-offset-2`
                           : `bg-gradient-to-br ${gradient} text-white opacity-75 shadow-xs group-hover:scale-105 group-hover:opacity-100 group-hover:shadow-md`
                       }`}
                     >
@@ -732,7 +660,7 @@ function BeneficiaryUpgradeSelectModal({
 
                     {/* Floating Selected Checkmark Badge */}
                     {isSelected && (
-                      <div className="ring-card animate-in zoom-in-75 absolute -right-1 -bottom-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[#0d7377] text-white shadow-xs ring-2 duration-150 sm:h-6 sm:w-6">
+                      <div className="ring-card animate-in zoom-in-75 bg-primary absolute -right-1 -bottom-1 z-10 flex h-5 w-5 items-center justify-center rounded-full text-white shadow-xs ring-2 duration-150 sm:h-6 sm:w-6">
                         <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </div>
                     )}
@@ -743,8 +671,8 @@ function BeneficiaryUpgradeSelectModal({
                     <span
                       className={`line-clamp-1 text-[13.5px] leading-tight font-bold transition-colors ${
                         isSelected
-                          ? "text-[#0d7377] dark:text-teal-400"
-                          : "text-foreground group-hover:text-[#0d7377]"
+                          ? "text-primary dark:text-teal-400"
+                          : "text-foreground group-hover:text-primary"
                       }`}
                       title={displayName}
                     >
@@ -782,16 +710,16 @@ function PricingContent() {
   const [userId, setUserId] = useState<string | null>(null);
   const [journeyTiers, setJourneyTiers] = useState<Record<string, string>>({});
   const [journeyStartDates, setJourneyStartDates] = useState<Record<string, string>>({});
+  const [userJourneys, setUserJourneys] = useState<any[]>([]);
   const [accountPlanPurchaseDate, setAccountPlanPurchaseDate] = useState<string | null>(null);
   const [isLoadingUser, setIsLoadingUser] = useState(true);
   const [isProcessingAutoCheckout, setIsProcessingAutoCheckout] = useState(false);
   const [isManualCheckoutLoading, setIsManualCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  const isAnyCheckoutLoading = isProcessingAutoCheckout || isManualCheckoutLoading;
-
   const [mode, setMode] = useState<"plans" | ResourceMode>("plans");
   const [purchaseStep, setPurchaseStep] = useState<"browse" | "review">("browse");
+  const [summaryInfoOpen, setSummaryInfoOpen] = useState(false);
 
   const [visa, setVisa] = useState<string>(() => {
     if (typeof window === "undefined") {
@@ -808,19 +736,16 @@ function PricingContent() {
   const billing = "monthly";
 
   const [selectedPlan, setSelectedPlan] = useState("premium");
-  const [selectedAddons, setSelectedAddons] = useState<Set<string>>(new Set());
-
-  const requestedInterviewCategory =
-    searchParams.get("interview_category") || VISA_TO_INTERVIEW_CATEGORY[visa] || null;
 
   const { showToast } = useToast();
   const { candidates, activeCandidate } = useCandidate();
+  const { openTopup } = useWallet();
 
-  // Multi-parent sponsorship state for IR-5
-  const [parentCount, setParentCount] = useState<number>(() => {
+  // Multi-candidate sponsorship state (IR-5 parents, IR-2/CR-2 children, etc.)
+  const [candidateCount, setCandidateCount] = useState<number>(() => {
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
-      const pParam = urlParams.get("parents") || urlParams.get("candidate_count");
+      const pParam = urlParams.get("candidate_count") || urlParams.get("parents");
       if (pParam) {
         const parsed = parseInt(pParam, 10);
         if (!isNaN(parsed) && parsed >= 1) return parsed;
@@ -828,24 +753,14 @@ function PricingContent() {
     }
     return 1;
   });
+  // Compatibility aliases for parent-specific references
+  // const parentCount = candidateCount;
+  // const setParentCount = setCandidateCount;
+
   const [isEligibilityConfirmed, setIsEligibilityConfirmed] = useState<boolean>(true);
-
-  const checkoutAddonIds = useMemo(
-    () =>
-      Array.from(selectedAddons).map((addonId) =>
-        resolveCheckoutAddonId(addonId, requestedInterviewCategory)
-      ),
-    [selectedAddons, requestedInterviewCategory]
-  );
-
-  const isAddonSelected = (catalogAddonId: string) =>
-    Array.from(selectedAddons).some(
-      (selectedId) => getCatalogAddonId(selectedId) === catalogAddonId
-    );
 
   const [comparePlansOpen, setComparePlansOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(-1);
-  const [allAddonsOpen, setAllAddonsOpen] = useState(false);
   const [checkoutCanceled, setCheckoutCanceled] = useState(false);
 
   // Derived category & candidate roster
@@ -854,14 +769,119 @@ function PricingContent() {
     visa && (visa.toUpperCase().includes("IR-5") || visa.toUpperCase().includes("IR5"))
   );
   const canonicalVisa = useMemo(() => getBaseVisaCategory(visa), [visa]);
+  // Base journey key of the selected category ("ir5" / "ir2" / "ir1"); an unknown or
+  // empty category keeps the historical IR-1 default.
+  const selectedBaseKey = useMemo(() => {
+    const key = journeyKeyForSlot(isIr5 ? "IR-5" : canonicalVisa, 1);
+    return key && key !== "unknown" ? key : "ir1";
+  }, [isIr5, canonicalVisa]);
+
+  // Dynamic terminology for multi-candidate categories (IR-5 Parents vs IR-2/CR-2 Children)
+  const candidateTerm = useMemo(() => {
+    if (isIr5) {
+      return {
+        singular: "Parent",
+        plural: "Parents",
+        addAction: "Add Another Parent",
+        headerTitle: "Beneficiary Parents Selection",
+        addHeaderTitle: "Add Additional Beneficiary Parent",
+        questionText:
+          "How many parents are you petitioning for? Select biological, step, or adoptive parents.",
+        addDescription:
+          "You are adding another parent beneficiary to your IR-5 petition. Choose how many additional parents and select their plan below.",
+        roadmapNote:
+          "Each parent receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
+      };
+    }
+    if (canonicalVisa === "IR-2" || canonicalVisa === "CR-2") {
+      return {
+        singular: "Child",
+        plural: "Children",
+        addAction: "Add Another Child",
+        headerTitle: "Beneficiary Children Selection",
+        addHeaderTitle: "Add Additional Beneficiary Child",
+        questionText:
+          "How many children are you petitioning for? Select biological, step, or adopted unmarried children under 21.",
+        addDescription:
+          "You are adding another child beneficiary to your IR-2 / CR-2 petition. Choose how many additional children and select their plan below.",
+        roadmapNote:
+          "Each child receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
+      };
+    }
+    return {
+      singular: "Beneficiary",
+      plural: "Beneficiaries",
+      addAction: "Add Another Beneficiary",
+      headerTitle: "Beneficiary Selection",
+      addHeaderTitle: "Add Additional Beneficiary",
+      questionText: "How many beneficiaries are you petitioning for?",
+      addDescription: "Choose how many beneficiaries and select their plan below.",
+      roadmapNote:
+        "Each beneficiary receives their own dedicated journey roadmap, document checklist, and secure vault under your account.",
+    };
+  }, [isIr5, canonicalVisa]);
 
   const categoryCandidates = useMemo(() => {
     if (!isMultiCandidate && !isIr5) return [];
-    return (candidates || []).filter((c) => {
-      const cVisa = getBaseVisaCategory(c.visaCategory);
-      return cVisa === canonicalVisa;
+
+    // Candidates of THIS category's pool (IR-2 and CR-2 children together), each joined
+    // to its own journey row by its category slot. An IR-2 child is never mistaken for an
+    // IR-5 parent, whatever its account-wide id.
+    const roster = candidates || [];
+    const members = poolMembers(roster, canonicalVisa);
+    const poolBase = parseJourneyKey(journeyKeyForSlot(canonicalVisa, 1)).base;
+    const poolRows = (userJourneys || []).filter(
+      (j) => parseJourneyKey(String(j.journey_type || "")).base === poolBase
+    );
+
+    const rowFor = (key: string) => {
+      const rows = poolRows.filter(
+        (j) => canonicalJourneyKey(String(j.journey_type || "")) === key
+      );
+      return rows.find((j) => (j.subscription_tier || "free") !== "free") || rows[0];
+    };
+
+    const merged = members.map((c) => {
+      const row = rowFor(getJourneyKeyForCandidate(c));
+      const rowTier = row?.subscription_tier || "free";
+      return {
+        ...c,
+        tier: rowTier !== "free" ? rowTier : c.tier || "free",
+        createdAt: c.createdAt || row?.created_at,
+      };
     });
-  }, [candidates, isMultiCandidate, isIr5, canonicalVisa]);
+
+    // Legacy rosters may miss a candidate whose journey exists (bought before the roster
+    // was saved). Show it under the id its key implied before category slots existed,
+    // but only when no roster candidate already uses that id.
+    const ownedKeys = new Set(merged.map((c) => getJourneyKeyForCandidate(c)));
+    for (const j of poolRows) {
+      const key = canonicalJourneyKey(String(j.journey_type || ""));
+      if (!key || ownedKeys.has(key)) continue;
+      const slot = parseJourneyKey(key).slot;
+      const legacyId = `candidate-${slot}`;
+      if (roster.some((c) => c.id === legacyId)) continue;
+      ownedKeys.add(key);
+      merged.push({
+        id: legacyId,
+        label: `Candidate ${slot}`,
+        relation: canonicalVisa === "IR-2" ? "Child" : "Other",
+        fullName: "",
+        visaCategory: canonicalVisa,
+        tier: j.subscription_tier || "free",
+        isPrimary: slot === 1,
+        isPreview: false,
+        colorTag: slot === 1 ? "purple" : "teal",
+        createdAt: j.created_at,
+      });
+    }
+
+    return merged.sort(
+      (a, b) =>
+        getCandidateSlot(a) - getCandidateSlot(b) ||
+        (candidateIdNumber(a.id) ?? 0) - (candidateIdNumber(b.id) ?? 0)
+    );
+  }, [candidates, userJourneys, isMultiCandidate, isIr5, canonicalVisa]);
 
   const getCandidateDisplayName = useCallback(
     (c: { fullName?: string; label?: string; relation?: string }) => {
@@ -882,13 +902,27 @@ function PricingContent() {
   );
 
   const getCandidateEffectiveTier = useCallback(
-    (c: { id: string; tier?: string; isPrimary?: boolean }) => {
+    (c: {
+      id: string;
+      tier?: string;
+      isPrimary?: boolean;
+      visaCategory?: string;
+      categorySlot?: number;
+    }) => {
       if (c.tier && c.tier !== "free") return c.tier.toLowerCase();
-      const jKey = getCandidateJourneyKey(canonicalVisa, c.id).toLowerCase();
-      if (journeyTiers[jKey] && journeyTiers[jKey] !== "free")
-        return journeyTiers[jKey].toLowerCase();
-      if (c.isPrimary && journeyTiers.ir5 && journeyTiers.ir5 !== "free")
-        return journeyTiers.ir5.toLowerCase();
+      const jKey = getJourneyKeyForCandidate({
+        ...c,
+        visaCategory: c.visaCategory || canonicalVisa,
+      }).toLowerCase();
+      const cleanKey = jKey.replace(/[-_]/g, "");
+      const altKey = jKey.includes("-") ? jKey.replace(/-/g, "_") : jKey.replace(/_/g, "-");
+
+      const foundTier = journeyTiers[jKey] || journeyTiers[cleanKey] || journeyTiers[altKey];
+      if (foundTier && foundTier !== "free") return foundTier.toLowerCase();
+
+      const baseKey = journeyKeyForSlot(canonicalVisa, 1);
+      if (isCategoryPrimary(c) && journeyTiers[baseKey] && journeyTiers[baseKey] !== "free")
+        return journeyTiers[baseKey].toLowerCase();
       return "free";
     },
     [canonicalVisa, journeyTiers]
@@ -905,6 +939,7 @@ function PricingContent() {
   const beneficiaryUpgradeOptions: DropdownOption[] = useMemo(() => {
     return upgradableCategoryCandidates.map((cand) => {
       const tier = getCandidateEffectiveTier(cand);
+      const isExecutive = tier === "executive";
       const name = getCandidateDisplayName(cand);
       const initial = (
         cand.relation && cand.relation !== "Other"
@@ -932,11 +967,13 @@ function PricingContent() {
               rose: "from-rose-500 to-pink-600 text-white",
               emerald: "from-emerald-600 to-teal-700 text-white",
             }[cand.colorTag]
-          : "from-[#0d7377] to-[#14919b] text-white";
+          : "from-primary to-[#14919b] text-white";
 
       const avatar = (
         <span
-          className={`flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br ${avatarBg} text-[10px] font-bold shadow-xs`}
+          className={`flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br ${avatarBg} text-[10px] font-bold shadow-xs ${
+            isExecutive ? "opacity-60 saturate-50" : ""
+          }`}
         >
           {cand.avatarUrl ? (
             <img
@@ -952,30 +989,44 @@ function PricingContent() {
 
       const rightBadge =
         tier && tier !== "free" ? (
-          <JourneyPlanBadge
-            tier={tier}
-            iconOnly={true}
-            className="!h-5 !w-5 shrink-0 [&>img]:!h-3 [&>img]:!w-3"
-          />
+          <div className="flex shrink-0 items-center gap-1.5">
+            {isExecutive && (
+              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">
+                Max Plan
+              </span>
+            )}
+            <JourneyPlanBadge
+              tier={tier}
+              iconOnly={true}
+              className="!h-5 !w-5 shrink-0 [&>img]:!h-3 [&>img]:!w-3"
+            />
+          </div>
         ) : null;
+
+      const disabledReason = isExecutive
+        ? `${name} is currently on the Executive plan (highest plan) and cannot be upgraded.`
+        : undefined;
 
       return {
         value: cand.id,
         label: name,
         icon: avatar,
         rightElement: rightBadge,
+        disabled: isExecutive,
+        disabledReason,
+        // subLabel: isExecutive ? "Executive plan (highest tier) · Cannot be upgraded" : undefined,
       };
     });
   }, [upgradableCategoryCandidates, getCandidateEffectiveTier, getCandidateDisplayName]);
 
   const [selectedUpgradeCandidateId, setSelectedUpgradeCandidateId] = useState<string | null>(null);
 
-  // Active upgrade candidate selection — ONLY picks among candidates with paid plans
+  // Active upgrade candidate selection — ONLY picks among candidates with paid plans that can be upgraded
   const activeUpgradeCandidate = useMemo(() => {
     if (upgradableCategoryCandidates.length === 0) return null;
     if (selectedUpgradeCandidateId) {
       const found = upgradableCategoryCandidates.find((c) => c.id === selectedUpgradeCandidateId);
-      if (found) return found;
+      if (found && getCandidateEffectiveTier(found) !== "executive") return found;
     }
     // Prefer first upgradable candidate (not executive)
     const upgradable = upgradableCategoryCandidates.find((c) => {
@@ -983,9 +1034,10 @@ function PricingContent() {
       return t !== "executive";
     });
     if (upgradable) return upgradable;
-    // Fall back to active candidate from context if in upgradable list
+    // Fall back to active candidate from context if in upgradable list and not executive
     const activeFromCtx = upgradableCategoryCandidates.find((c) => c.id === activeCandidate?.id);
-    if (activeFromCtx) return activeFromCtx;
+    if (activeFromCtx && getCandidateEffectiveTier(activeFromCtx) !== "executive")
+      return activeFromCtx;
     return upgradableCategoryCandidates[0];
   }, [
     upgradableCategoryCandidates,
@@ -1001,52 +1053,62 @@ function PricingContent() {
   }, [activeUpgradeCandidate, selectedUpgradeCandidateId]);
 
   const isAddingCandidate = searchParams.get("action") === "add_candidate";
-  const hasActiveIr5 = Boolean(
-    (journeyTiers.ir5 && journeyTiers.ir5 !== "free") || upgradableCategoryCandidates.length > 0
+  const hasActiveMultiCandidate = Boolean(
+    (journeyTiers[selectedBaseKey] && journeyTiers[selectedBaseKey] !== "free") ||
+    upgradableCategoryCandidates.length > 0
   );
-  const isIr5Executive = Boolean(
+  const isMultiCandidateExecutive = Boolean(
     upgradableCategoryCandidates.length > 0
       ? upgradableCategoryCandidates.every((c) => getCandidateEffectiveTier(c) === "executive")
-      : journeyTiers.ir5?.toLowerCase() === "executive"
+      : journeyTiers[selectedBaseKey]?.toLowerCase() === "executive"
   );
-  const canUpgradeIr5 = Boolean(
-    hasActiveIr5 &&
+  const canUpgradeMultiCandidate = Boolean(
+    hasActiveMultiCandidate &&
     (upgradableCategoryCandidates.length > 0
       ? upgradableCategoryCandidates.some((c) => {
           const t = getCandidateEffectiveTier(c);
           return t !== "executive";
         })
-      : !isIr5Executive)
+      : !isMultiCandidateExecutive)
   );
 
-  const [ir5Action, setIr5Action] = useState<"upgrade" | "add_candidate">(() => {
-    if (typeof window !== "undefined") {
-      const actionParam = new URLSearchParams(window.location.search).get("action");
-      if (actionParam === "add_candidate") return "add_candidate";
-      if (actionParam === "upgrade") return "upgrade";
+  const [multiCandidateAction, setMultiCandidateAction] = useState<"upgrade" | "add_candidate">(
+    () => {
+      if (typeof window !== "undefined") {
+        const actionParam = new URLSearchParams(window.location.search).get("action");
+        if (actionParam === "add_candidate") return "add_candidate";
+        if (actionParam === "upgrade") return "upgrade";
+      }
+      return "upgrade";
     }
-    return "upgrade";
-  });
+  );
 
-  const isUpgradingIr5 = Boolean(
-    (isMultiCandidate || isIr5) && canUpgradeIr5 && ir5Action === "upgrade"
+  const isUpgradingCandidate = Boolean(
+    (isMultiCandidate || isIr5) && canUpgradeMultiCandidate && multiCandidateAction === "upgrade"
   );
-  const isAddingAnotherParent = Boolean(
+  const isAddingAnotherCandidate = Boolean(
     (isMultiCandidate || isIr5) &&
-    (isAddingCandidate || (hasActiveIr5 && ir5Action === "add_candidate"))
+    (isAddingCandidate || (hasActiveMultiCandidate && multiCandidateAction === "add_candidate"))
   );
-  const existingPurchasedParents = useMemo(() => {
+  const existingPurchasedCandidates = useMemo(() => {
     if (!isIr5 && !isMultiCandidate) return 0;
     if (upgradableCategoryCandidates.length > 0) return upgradableCategoryCandidates.length;
-    if (hasActiveIr5) return 1;
+    if (hasActiveMultiCandidate) return 1;
     return 0;
-  }, [isIr5, isMultiCandidate, upgradableCategoryCandidates.length, hasActiveIr5]);
+  }, [isIr5, isMultiCandidate, upgradableCategoryCandidates.length, hasActiveMultiCandidate]);
 
-  const totalEffectiveParents = useMemo(() => {
-    return isAddingAnotherParent ? existingPurchasedParents + parentCount : parentCount;
-  }, [isAddingAnotherParent, existingPurchasedParents, parentCount]);
+  const totalEffectiveCandidates = useMemo(() => {
+    return isAddingAnotherCandidate ? existingPurchasedCandidates + candidateCount : candidateCount;
+  }, [isAddingAnotherCandidate, existingPurchasedCandidates, candidateCount]);
 
-  const parentMultiplier = (isMultiCandidate || isIr5) && !isUpgradingIr5 ? parentCount : 1;
+  const candidateMultiplier =
+    (isMultiCandidate || isIr5) && !isUpgradingCandidate ? candidateCount : 1;
+  // const parentMultiplier = candidateMultiplier;
+
+  // IR-5 statutory eligibility aliases
+  const isAddingAnotherParent = isAddingAnotherCandidate;
+  const totalEffectiveParents = totalEffectiveCandidates;
+
   const isIr1Purchased = Boolean(journeyTiers.ir1 && journeyTiers.ir1 !== "free");
   const isIr1Executive = journeyTiers.ir1?.toLowerCase() === "executive";
   const canUpgradeIr1 = Boolean(isIr1Purchased && !isIr1Executive);
@@ -1058,14 +1120,14 @@ function PricingContent() {
     }
   }, [isIr1Executive, visa]);
 
-  // Reset eligibility confirmation when switching back to <= 2 total parents
+  // Reset eligibility confirmation when switching back to <= 2 total parents (IR-5 only)
   useEffect(() => {
-    if (totalEffectiveParents <= 2) {
+    if (!isIr5 || totalEffectiveCandidates <= 2) {
       setIsEligibilityConfirmed(true);
     } else {
       setIsEligibilityConfirmed(false);
     }
-  }, [totalEffectiveParents]);
+  }, [isIr5, totalEffectiveCandidates]);
 
   const activeVisaCategory = useMemo(
     () => VISA_CATEGORIES.find((v) => v.id === visa) || VISA_CATEGORIES[0],
@@ -1079,26 +1141,23 @@ function PricingContent() {
     [visa]
   );
   const selectedJourneyTier = useMemo(() => {
-    if (isUpgradingIr5 && activeUpgradeCandidate) {
+    if (isUpgradingCandidate && activeUpgradeCandidate) {
       return getCandidateEffectiveTier(activeUpgradeCandidate);
     }
-    if (visa.toLowerCase().includes("5") || isIr5) {
-      return journeyTiers.ir5 ?? "free";
-    }
-    return journeyTiers.ir1 ?? "free";
+    // The selected category's base journey (IR-2 no longer falls back to IR-1's tier).
+    return journeyTiers[selectedBaseKey] ?? "free";
   }, [
-    isUpgradingIr5,
+    isUpgradingCandidate,
     activeUpgradeCandidate,
     getCandidateEffectiveTier,
-    visa,
-    isIr5,
+    selectedBaseKey,
     journeyTiers,
   ]);
 
-  // When viewing single-candidate journey or upgrading IR-5, ensure selectedPlan defaults to a valid upgrade tier
+  // When viewing single-candidate journey or upgrading IR-5 / IR-2, ensure selectedPlan defaults to a valid upgrade tier
   const isUpgradingThisJourney = useMemo(
-    () => (!isMultiCandidate && !isIr5 && canUpgradeIr1) || isUpgradingIr5,
-    [isMultiCandidate, isIr5, canUpgradeIr1, isUpgradingIr5]
+    () => (!isMultiCandidate && canUpgradeIr1) || isUpgradingCandidate,
+    [isMultiCandidate, canUpgradeIr1, isUpgradingCandidate]
   );
 
   // When viewing single-candidate journey or upgrading IR-5, ensure selectedPlan defaults to a valid upgrade tier
@@ -1119,21 +1178,27 @@ function PricingContent() {
   const activePlans = activeVisaCategory.plans;
   const paidPlans = activePlans.filter((p) => p.id !== "free");
   const currentPlanData = activePlans.find((p) => p.id === selectedPlan) || activePlans[2];
-  const activeAddons = ADDONS.filter((addon) => isAddonSelected(addon.id));
 
   const activeSubscriptionStartDate = useMemo(() => {
-    if (isUpgradingIr5 && activeUpgradeCandidate) {
+    if (isUpgradingCandidate && activeUpgradeCandidate) {
       if (activeUpgradeCandidate.createdAt) {
         return activeUpgradeCandidate.createdAt;
       }
+      const candKey = getJourneyKeyForCandidate({
+        ...activeUpgradeCandidate,
+        visaCategory: activeUpgradeCandidate.visaCategory || canonicalVisa,
+      }).toLowerCase();
+      const cleanKey = candKey.replace(/[-_]/g, "");
+      if (journeyStartDates[candKey]) return journeyStartDates[candKey];
+      if (journeyStartDates[cleanKey]) return journeyStartDates[cleanKey];
     }
-    const catKey = visa.toLowerCase().includes("5") || isIr5 ? "ir5" : "ir1";
+    const catKey = selectedBaseKey;
     return journeyStartDates[catKey] || accountPlanPurchaseDate || null;
   }, [
-    isUpgradingIr5,
+    isUpgradingCandidate,
     activeUpgradeCandidate,
-    visa,
-    isIr5,
+    canonicalVisa,
+    selectedBaseKey,
     journeyStartDates,
     accountPlanPurchaseDate,
   ]);
@@ -1185,22 +1250,16 @@ function PricingContent() {
     if (diff) {
       return diff.diffMonthly;
     }
-    return plan.monthlyPrice * parentMultiplier;
+    return plan.monthlyPrice * candidateMultiplier;
   };
 
   const summaryBase =
     mode === "plans" && currentPlanData.id !== "free"
       ? currentPlanUpgradeDiff
         ? currentPlanUpgradeDiff.diffAnnual
-        : currentPlanData.annualPrice * parentMultiplier
+        : currentPlanData.annualPrice * candidateMultiplier
       : 0;
-  const summaryAddonsTotal = activeAddons.reduce((s, a) => s + a.price, 0);
-  const summaryTotal = summaryBase + summaryAddonsTotal;
-
-  const reviewAddons = useMemo(
-    () => ADDONS.filter((a) => (PLAN_RECS[selectedPlan] || []).includes(a.id)),
-    [selectedPlan]
-  );
+  const summaryTotal = summaryBase;
 
   const resourcesForMode = useMemo(() => {
     if (mode === "plans") return [];
@@ -1217,7 +1276,7 @@ function PricingContent() {
 
   // Handlers
   const handleCheckout = useCallback(
-    async (uid: string, planOverride?: string, addonsOverride?: string[]) => {
+    async (uid: string, planOverride?: string) => {
       if (isProcessingAutoCheckout) return;
       setIsProcessingAutoCheckout(true);
       setCheckoutError(null);
@@ -1227,22 +1286,26 @@ function PricingContent() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             productTier: planOverride || (mode === "plans" ? selectedPlan : undefined),
-            addons: addonsOverride
-              ? addonsOverride.map((addonId) =>
-                  resolveCheckoutAddonId(addonId, requestedInterviewCategory)
-                )
-              : checkoutAddonIds,
             visaCategory: visa,
             billing,
             userId: uid,
-            candidateCount: isIr5 ? (isUpgradingIr5 ? 1 : parentCount) : 1,
+            candidateCount: isMultiCandidate ? (isUpgradingCandidate ? 1 : candidateCount) : 1,
             candidateId:
-              isUpgradingIr5 && activeUpgradeCandidate ? activeUpgradeCandidate.id : undefined,
-            action: isUpgradingIr5
+              isUpgradingCandidate && activeUpgradeCandidate
+                ? activeUpgradeCandidate.id
+                : undefined,
+            action: isUpgradingThisJourney
               ? "upgrade"
-              : isAddingCandidate || (isIr5 && hasActiveIr5 && ir5Action === "add_candidate")
+              : isAddingCandidate ||
+                  (hasActiveMultiCandidate && multiCandidateAction === "add_candidate")
                 ? "add_candidate"
                 : undefined,
+            upgradeTotal: currentPlanUpgradeDiff
+              ? currentPlanUpgradeDiff.totalNewCommitment
+              : undefined,
+            newMonthlyPrice: currentPlanUpgradeDiff
+              ? currentPlanUpgradeDiff.newMonthlyRate
+              : undefined,
           }),
         });
         const data = await res.json();
@@ -1281,41 +1344,25 @@ function PricingContent() {
     },
     [
       selectedPlan,
-      checkoutAddonIds,
-      requestedInterviewCategory,
       visa,
       billing,
       isIr5,
-      parentCount,
+      isMultiCandidate,
+      candidateCount,
       isProcessingAutoCheckout,
       isAddingCandidate,
-      hasActiveIr5,
+      hasActiveMultiCandidate,
+      activeUpgradeCandidate,
+      currentPlanUpgradeDiff,
+      isUpgradingCandidate,
+      isUpgradingThisJourney,
+      mode,
+      multiCandidateAction,
     ]
   );
 
-  const toggleAddon = (catalogAddonId: string) => {
-    setSelectedAddons((prev) => {
-      const next = new Set(prev);
-
-      const matchingSelections = Array.from(next).filter(
-        (selectedId) => getCatalogAddonId(selectedId) === catalogAddonId
-      );
-
-      if (matchingSelections.length > 0) {
-        matchingSelections.forEach((selectedId) => {
-          next.delete(selectedId);
-        });
-
-        return next;
-      }
-
-      next.add(resolveCheckoutAddonId(catalogAddonId, requestedInterviewCategory));
-
-      return next;
-    });
-  };
-
-  // Apply deep-link params (mode / plan / addons / visa) into state. This must
+  // Apply deep-link params (mode / plan / visa) into state. Old `addons=` links
+  // only pick the tab; add-ons are no longer sold here. This must
   // run ONLY when the URL actually changes — never when other state (e.g. the
   // recreated handleCheckout callback) changes, otherwise every user edit to the
   // selection would be instantly reverted back to the URL value. We key the
@@ -1327,43 +1374,31 @@ function PricingContent() {
     const visaCat = searchParams.get("visa");
     const modeParam = searchParams.get("mode");
     if (
-      modeParam === "plans" ||
-      modeParam === "tools" ||
-      modeParam === "services" ||
-      modeParam === "guides"
+      (modeParam === "plans" ||
+        modeParam === "tools" ||
+        modeParam === "services" ||
+        modeParam === "guides") &&
+      (SHOW_INDIVIDUAL_RESOURCE_TABS || modeParam === "plans")
     ) {
       setMode(modeParam);
-    } else if (modeParam === "resources") {
+    } else if (modeParam === "resources" && SHOW_INDIVIDUAL_RESOURCE_TABS) {
       // Legacy alias — route to the tab that owns the first deep-linked add-on.
       const firstAddon = addons?.split(",").filter(Boolean)[0];
       const found = firstAddon ? ADDONS.find((a) => a.id === firstAddon) : undefined;
       setMode((found?.kind as ResourceMode) ?? "tools");
     }
     if (plan) setSelectedPlan(plan);
-    // MERGE deep-linked add-ons into the existing cart (don't replace) — opening
-    // a tool's detail page and adding it should keep items already in the order.
-    const urlInterviewCategory =
-      searchParams.get("interview_category") || VISA_TO_INTERVIEW_CATEGORY[visaCat || visa] || null;
-
-    const urlAddons = (addons || "")
-      .split(",")
-      .filter(Boolean)
-      .map((addonId) => resolveCheckoutAddonId(addonId, urlInterviewCategory));
-
-    if (urlAddons.length) {
-      setSelectedAddons((prev) => mergeAddonSelections(prev, urlAddons));
-    }
     if (visaCat && AVAILABLE_VISA_IDS.includes(visaCat)) setVisa(visaCat);
     const parentsParam = searchParams.get("parents") || searchParams.get("candidate_count");
     if (parentsParam) {
       const parsed = parseInt(parentsParam, 10);
-      if (!isNaN(parsed) && parsed >= 1) setParentCount(parsed);
+      if (!isNaN(parsed) && parsed >= 1) setCandidateCount(parsed);
     }
     if (searchParams.get("action") === "add_candidate") {
-      setIr5Action("add_candidate");
-      setParentCount(1);
+      setMultiCandidateAction("add_candidate");
+      setCandidateCount(1);
     } else if (searchParams.get("action") === "upgrade") {
-      setIr5Action("upgrade");
+      setMultiCandidateAction("upgrade");
     }
     // Restore the order-summary (review) step when deep-linked back to it.
     if (searchParams.get("step") === "review") setPurchaseStep("review");
@@ -1385,49 +1420,19 @@ function PricingContent() {
     const autoCheckout = searchParams.get("auto_checkout") === "true";
     if (autoCheckout && userId && !isLoadingUser && !isProcessingAutoCheckout) {
       const plan = searchParams.get("plan");
-      const addons = searchParams.get("addons");
       window.history.replaceState({}, "", window.location.pathname);
-      handleCheckout(userId, plan || undefined, addons ? addons.split(",") : undefined);
+      handleCheckout(userId, plan || undefined);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParamsString, userId, isLoadingUser, handleCheckout, isProcessingAutoCheckout]);
 
-  // ── Cart persistence ─────────────────────────────────────────────────────
-  // The selected add-ons (the "cart") live in component state, so navigating to
-  // a tool/service/guide detail page (a separate route) would normally wipe
-  // them. Persist the cart in sessionStorage so it survives navigation, and
-  // restore it on mount. Hydrate via effect (not a lazy initializer) to avoid an
-  // SSR/client hydration mismatch.
   useEffect(() => {
     try {
-      const raw = sessionStorage.getItem(CART_STORAGE_KEY);
-      if (raw) {
-        const stored: string[] = JSON.parse(raw);
-        if (Array.isArray(stored) && stored.length) {
-          setSelectedAddons((prev) => new Set([...prev, ...stored]));
-        }
-      }
+      sessionStorage.removeItem(LEGACY_CART_STORAGE_KEY);
     } catch {
-      /* sessionStorage unavailable — non-fatal */
+      /* sessionStorage unavailable: non-fatal */
     }
   }, []);
-
-  // Persist on every change. Skip the very first run so the initial empty state
-  // doesn't clobber the cart before the hydration effect above has restored it.
-  const cartPersistInitialized = useRef(false);
-  useEffect(() => {
-    if (!cartPersistInitialized.current) {
-      cartPersistInitialized.current = true;
-      return;
-    }
-    try {
-      sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.from(selectedAddons)));
-      // Let other routes (e.g. resource detail CTAs) re-read the cart instantly.
-      window.dispatchEvent(new Event("rahvana-cart-change"));
-    } catch {
-      /* sessionStorage unavailable — non-fatal */
-    }
-  }, [selectedAddons]);
 
   // If the user redirects to Stripe and then hits Back, the page is restored
   // from the bfcache with these loading flags still true — leaving the order
@@ -1461,6 +1466,7 @@ function PricingContent() {
         ]);
 
         const journeys = journeysRes.data || [];
+        setUserJourneys(journeys);
         const profile = profileRes.data;
 
         const tiersMap: Record<string, string> = {};
@@ -1470,20 +1476,55 @@ function PricingContent() {
           const raw = String(journey.journey_type || "").toLowerCase();
           const tier = journey.subscription_tier || "free";
           tiersMap[raw] = tier;
-          if (journey.created_at) datesMap[raw] = journey.created_at;
-
-          if (raw.includes("5")) {
-            tiersMap["ir5"] = tiersMap["ir5"] || tier;
-            if (journey.created_at) datesMap["ir5"] = datesMap["ir5"] || journey.created_at;
+          tiersMap[raw.replace(/[-_]/g, "")] = tier;
+          tiersMap[raw.replace("-", "_")] = tier;
+          tiersMap[raw.replace("_", "-")] = tier;
+          if (journey.created_at) {
+            datesMap[raw] = journey.created_at;
+            datesMap[raw.replace(/[-_]/g, "")] = journey.created_at;
+            datesMap[raw.replace("-", "_")] = journey.created_at;
+            datesMap[raw.replace("_", "-")] = journey.created_at;
           }
-          if (raw.includes("1")) {
-            tiersMap["ir1"] = tiersMap["ir1"] || tier;
-            if (journey.created_at) datesMap["ir1"] = datesMap["ir1"] || journey.created_at;
+
+          // Base entries ("ir5", "ir1", "ir2") come from each category's slot-1 journey,
+          // parsed by category (no "contains 5 / contains 1" guessing, which filed IR-2
+          // and F-1 rows under the wrong category).
+          const parsed = parseJourneyKey(raw);
+          const baseKey = parsed.key ? journeyKeyForSlot(parsed.base, 1) : "";
+          if (baseKey && parsed.slot === 1) {
+            tiersMap[baseKey] = tier;
+            if (journey.created_at) datesMap[baseKey] = journey.created_at;
           }
         });
 
+        // Fallback for base keys if only candidate journeys exist
+        journeys.forEach(
+          (journey: { journey_type?: string; subscription_tier?: string; created_at?: string }) => {
+            const parsed = parseJourneyKey(String(journey.journey_type || ""));
+            if (!parsed.key) return;
+            const baseKey = journeyKeyForSlot(parsed.base, 1);
+            const tier = journey.subscription_tier || "free";
+            if (!tiersMap[baseKey] && tier !== "free") {
+              tiersMap[baseKey] = tier;
+              if (journey.created_at) datesMap[baseKey] = journey.created_at;
+            }
+          }
+        );
+
         setJourneyTiers(tiersMap);
         setJourneyStartDates(datesMap);
+
+        // Auto-select IR-5 if user has active IR-5 journey and no active IR-1 or explicit URL parameter
+        const hasActiveIr5InJourneys = Object.keys(tiersMap).some(
+          (k) => parseJourneyKey(k).base === "IR-5" && tiersMap[k] !== "free"
+        );
+        const hasActiveIr1InJourneys = Boolean(tiersMap.ir1 && tiersMap.ir1 !== "free");
+        if (hasActiveIr5InJourneys && !hasActiveIr1InJourneys && typeof window !== "undefined") {
+          const explicitVisaParam = new URLSearchParams(window.location.search).get("visa");
+          if (!explicitVisaParam) {
+            setVisa("IR-5");
+          }
+        }
 
         const purchaseDate =
           (profile?.profile_details as any)?.plan_purchase_date || profile?.created_at || null;
@@ -1532,32 +1573,30 @@ function PricingContent() {
       ) : userId ? (
         <CheckoutButton
           productTier={mode === "plans" && selectedPlan !== "free" ? selectedPlan : undefined}
-          addons={checkoutAddonIds}
           visaCategory={visa}
-          candidateCount={isIr5 ? (isUpgradingIr5 ? 1 : parentCount) : 1}
+          candidateCount={isMultiCandidate ? (isUpgradingCandidate ? 1 : candidateCount) : 1}
           candidateId={
-            isUpgradingIr5 && activeUpgradeCandidate ? activeUpgradeCandidate.id : undefined
+            isUpgradingCandidate && activeUpgradeCandidate ? activeUpgradeCandidate.id : undefined
           }
           action={
-            isUpgradingIr5
+            isUpgradingThisJourney
               ? "upgrade"
-              : isAddingCandidate || (isIr5 && hasActiveIr5 && ir5Action === "add_candidate")
+              : isAddingCandidate ||
+                  (hasActiveMultiCandidate && multiCandidateAction === "add_candidate")
                 ? "add_candidate"
                 : undefined
           }
+          upgradeTotal={currentPlanUpgradeDiff?.totalNewCommitment}
+          newMonthlyPrice={currentPlanUpgradeDiff?.newMonthlyRate}
           userId={userId}
           onLoadingChange={setIsManualCheckoutLoading}
           className="bg-primary hover:bg-primary/90 w-full rounded-full px-5 py-[11px] text-center text-[14px] font-semibold text-white"
         >
-          {isUpgradingIr5 || canUpgradeIr1
-            ? `Continue to Upgrade →`
-            : // : canUpgradeIr1
-              //   ? `Continue to Upgrade →`
-              `Continue to Secure Checkout →`}
+          {isUpgradingThisJourney ? `Continue to Upgrade →` : `Continue to Secure Checkout →`}
         </CheckoutButton>
       ) : (
         <Link
-          href={`/login?redirect=${encodeURIComponent(`/pricing?auto_checkout=true&plan=${selectedPlan}&addons=${checkoutAddonIds.join(",")}&visa=${encodeURIComponent(visa)}&candidate_count=${parentCount}${isUpgradingIr5 && activeUpgradeCandidate ? `&candidate_id=${encodeURIComponent(activeUpgradeCandidate.id)}` : ""}`)}`}
+          href={`/login?redirect=${encodeURIComponent(`/pricing?auto_checkout=true&plan=${selectedPlan}&visa=${encodeURIComponent(visa)}&candidate_count=${candidateCount}${isUpgradingCandidate && activeUpgradeCandidate ? `&candidate_id=${encodeURIComponent(activeUpgradeCandidate.id)}` : ""}`)}`}
           className="bg-primary hover:bg-primary/90 block w-full rounded-full px-5 py-[11px] text-center text-[14px] font-semibold text-white"
         >
           Sign in to Checkout ({activeExplorerCard?.code || activeVisaCategory.id}) →
@@ -1568,9 +1607,10 @@ function PricingContent() {
   );
 
   // Order-summary header — a cart glyph with a live item-count badge, matching
-  // the pattern shoppers expect from any standard cart. Reused by both the
-  // journey-review and resources summaries so the two never drift apart.
-  const summaryHeader = (count: number) => (
+  // the pattern shoppers expect from any standard cart. `info` (how the total is
+  // worked out) shows in a tooltip beside the title instead of repeating it in
+  // the summary body; it also opens on tap, since touch has no hover.
+  const summaryHeader = (count: number, info?: React.ReactNode) => (
     <div className="border-border mb-4 flex items-center gap-2.5 border-b pb-3">
       <span className="relative inline-flex shrink-0">
         <ShoppingCart className="text-primary h-[18px] w-[18px]" strokeWidth={2} />
@@ -1583,10 +1623,28 @@ function PricingContent() {
       <span className="text-muted-foreground text-[11px] font-bold tracking-widest uppercase">
         Order Summary
       </span>
-      {count > 0 && (
-        <span className="text-muted-foreground ml-auto text-[11px] font-medium">
-          {count} {count === 1 ? "item" : "items"}
-        </span>
+      {info && (
+        <TooltipProvider delayDuration={100}>
+          <Tooltip open={summaryInfoOpen} onOpenChange={setSummaryInfoOpen}>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={() => setSummaryInfoOpen((o) => !o)}
+                className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center border-0 bg-transparent p-0 transition-colors"
+                aria-label="How your total is calculated"
+              >
+                <Info className="h-3.5 w-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent
+              side="bottom"
+              align="start"
+              className="max-w-[260px] text-[11.5px] leading-relaxed"
+            >
+              {info}
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       )}
     </div>
   );
@@ -1620,26 +1678,30 @@ function PricingContent() {
   ) : userId ? (
     <CheckoutButton
       productTier={mode === "plans" && selectedPlan !== "free" ? selectedPlan : undefined}
-      addons={checkoutAddonIds}
       visaCategory={visa}
-      candidateCount={isIr5 ? (isUpgradingIr5 ? 1 : parentCount) : 1}
-      candidateId={isUpgradingIr5 && activeUpgradeCandidate ? activeUpgradeCandidate.id : undefined}
+      candidateCount={isMultiCandidate ? (isUpgradingCandidate ? 1 : candidateCount) : 1}
+      candidateId={
+        isUpgradingCandidate && activeUpgradeCandidate ? activeUpgradeCandidate.id : undefined
+      }
       action={
-        isUpgradingIr5
+        isUpgradingThisJourney
           ? "upgrade"
-          : isAddingCandidate || (isIr5 && hasActiveIr5 && ir5Action === "add_candidate")
+          : isAddingCandidate ||
+              (hasActiveMultiCandidate && multiCandidateAction === "add_candidate")
             ? "add_candidate"
             : undefined
       }
+      upgradeTotal={currentPlanUpgradeDiff?.totalNewCommitment}
+      newMonthlyPrice={currentPlanUpgradeDiff?.newMonthlyRate}
       userId={userId}
       onLoadingChange={setIsManualCheckoutLoading}
       className="bg-primary hover:bg-primary/90 w-full rounded-full px-4 py-2.5 text-center text-[13px] font-semibold text-white"
     >
-      {isUpgradingIr5 ? `Upgrade →` : canUpgradeIr1 ? `Upgrade →` : `Checkout →`}
+      {isUpgradingThisJourney ? `Upgrade →` : `Checkout →`}
     </CheckoutButton>
   ) : (
     <Link
-      href={`/login?redirect=${encodeURIComponent(`/pricing?auto_checkout=true&plan=${selectedPlan}&addons=${checkoutAddonIds.join(",")}&visa=${encodeURIComponent(visa)}&candidate_count=${parentCount}${isUpgradingIr5 && activeUpgradeCandidate ? `&candidate_id=${encodeURIComponent(activeUpgradeCandidate.id)}` : ""}`)}`}
+      href={`/login?redirect=${encodeURIComponent(`/pricing?auto_checkout=true&plan=${selectedPlan}&visa=${encodeURIComponent(visa)}&candidate_count=${candidateCount}${isUpgradingCandidate && activeUpgradeCandidate ? `&candidate_id=${encodeURIComponent(activeUpgradeCandidate.id)}` : ""}`)}`}
       className="bg-primary hover:bg-primary/90 block w-full rounded-full px-4 py-2.5 text-center text-[13px] font-semibold text-white"
     >
       Sign in ({activeExplorerCard?.code || activeVisaCategory.id}) →
@@ -1673,72 +1735,77 @@ function PricingContent() {
     </div>
   );
 
-  const reviewItemCount = (currentPlanData.id !== "free" ? 1 : 0) + activeAddons.length;
+  const reviewItemCount = currentPlanData.id !== "free" ? 1 : 0;
 
   return (
     <div className="text-foreground selection:bg-primary/20 min-h-[100dvh] overflow-x-hidden pb-12 font-sans sm:pb-20">
       {/* ── Mode Toggle ──────────────────────────────────────────────────────── */}
+      {/* The tab bar is hidden while the page sells journey plans only (a lone
+          "Journey Plans" tab added nothing). Toggle SHOW_INDIVIDUAL_RESOURCE_TABS
+          to bring it back with the resource tabs. */}
       <div className={`${W} pt-[88px] pb-0`}>
-        <nav
-          className="border-border/40 flex scrollbar-none items-center justify-between gap-4 overflow-x-auto border-b px-1 sm:justify-start sm:gap-8 md:grid md:grid-cols-4 md:gap-1 md:px-0"
-          aria-label="Pricing mode"
-        >
-          {(
-            [
-              {
-                id: "plans" as const,
-                label: "Journey Plans",
-                sub: "Full roadmap guidance",
-              },
-              {
-                id: "tools" as const,
-                label: RESOURCE_TABS.tools.label,
-                sub: RESOURCE_TABS.tools.sub,
-              },
-              {
-                id: "guides" as const,
-                label: RESOURCE_TABS.guides.label,
-                sub: RESOURCE_TABS.guides.sub,
-              },
-              {
-                id: "services" as const,
-                label: RESOURCE_TABS.services.label,
-                sub: RESOURCE_TABS.services.sub,
-              },
-            ] as const
-          ).map(({ id, label, sub }) => (
-            <button
-              key={id}
-              onClick={() => {
-                setMode(id);
-                setPurchaseStep("browse");
-              }}
-              className={`group relative shrink-0 cursor-pointer px-1 py-3 text-left text-sm transition-all md:rounded-t-[10px] md:px-6 md:pt-2 md:pb-3 ${
-                mode === id ? "md:bg-primary/[0.07]" : "hover:bg-muted/40"
-              }`}
-            >
-              <span
-                className={`block text-[13px] font-bold tracking-tight transition-colors sm:text-[15px] ${
-                  mode === id
-                    ? "text-primary"
-                    : "text-muted-foreground/60 group-hover:text-foreground"
+        {SHOW_INDIVIDUAL_RESOURCE_TABS && (
+          <nav
+            className="border-border/40 flex scrollbar-none items-center justify-between gap-4 overflow-x-auto border-b px-1 sm:justify-start sm:gap-8 md:grid md:grid-cols-4 md:gap-1 md:px-0"
+            aria-label="Pricing mode"
+          >
+            {(
+              [
+                {
+                  id: "plans" as const,
+                  label: "Journey Plans",
+                  sub: "Full roadmap guidance",
+                },
+                {
+                  id: "tools" as const,
+                  label: RESOURCE_TABS.tools.label,
+                  sub: RESOURCE_TABS.tools.sub,
+                },
+                {
+                  id: "guides" as const,
+                  label: RESOURCE_TABS.guides.label,
+                  sub: RESOURCE_TABS.guides.sub,
+                },
+                {
+                  id: "services" as const,
+                  label: RESOURCE_TABS.services.label,
+                  sub: RESOURCE_TABS.services.sub,
+                },
+              ] as const
+            ).map(({ id, label, sub }) => (
+              <button
+                key={id}
+                onClick={() => {
+                  setMode(id);
+                  setPurchaseStep("browse");
+                }}
+                className={`group relative shrink-0 cursor-pointer px-1 py-3 text-left text-sm transition-all md:rounded-t-[10px] md:px-6 md:pt-2 md:pb-3 ${
+                  mode === id ? "md:bg-primary/[0.07]" : "hover:bg-muted/40"
                 }`}
               >
-                {label}
-              </span>
-              <span
-                className={`mt-0.5 hidden text-[11px] font-medium transition-colors md:block ${
-                  mode === id ? "text-primary/60" : "text-muted-foreground/35"
-                }`}
-              >
-                {sub}
-              </span>
-              {mode === id && (
-                <span className="bg-primary absolute right-0 bottom-0 left-0 h-[2.5px] rounded-full md:bottom-[-2px] md:h-[3px] md:rounded-t-full" />
-              )}
-            </button>
-          ))}
-        </nav>
+                <span
+                  className={`block text-[13px] font-bold tracking-tight transition-colors sm:text-[15px] ${
+                    mode === id
+                      ? "text-primary"
+                      : "text-muted-foreground/60 group-hover:text-foreground"
+                  }`}
+                >
+                  {label}
+                </span>
+                <span
+                  className={`mt-0.5 hidden text-[11px] font-medium transition-colors md:block ${
+                    mode === id ? "text-primary/60" : "text-muted-foreground/35"
+                  }`}
+                >
+                  {sub}
+                </span>
+                {mode === id && (
+                  <span className="bg-primary absolute right-0 bottom-0 left-0 h-[2.5px] rounded-full md:bottom-[-2px] md:h-[3px] md:rounded-t-full" />
+                )}
+              </button>
+            ))}
+          </nav>
+        )}
       </div>
 
       {/* ── Checkout-canceled notice — shown when the user returns from Stripe
@@ -1775,7 +1842,12 @@ function PricingContent() {
               {/* Hero */}
               <div className={eyebrow}>Journey Plans</div>
 
-              <h1 className="page-heading m-0">Choose your immigration journey</h1>
+              <Header
+                title="Choose your immigration journey"
+                category="navSections"
+                fullWidth
+                noTopPadding
+              ></Header>
 
               <p className="page-description text-muted-foreground mt-2">
                 Select the journey that matches your immigration case to see the plans, tools, and
@@ -1802,8 +1874,10 @@ function PricingContent() {
                         );
                         if (ir1Card) setVisa(ir1Card.code);
                         setIsChangingJourney(false);
+                        setCandidateCount(1);
+                        setIsEligibilityConfirmed(true);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#0d7377] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1 font-semibold text-primary hover:underline"
                     >
                       Upgrade IR-1 Plan →
                     </button>
@@ -1828,7 +1902,43 @@ function PricingContent() {
                     card.code.includes("CR-1") ||
                     card.slug === "ir-1";
                   const isIr5Card = card.code.includes("IR-5") || card.slug === "ir-5";
-                  const isCardExecutiveMaxed = isIr1Card && isIr1Executive;
+                  const isIr2Card =
+                    card.code.includes("IR-2") ||
+                    card.code.includes("CR-2") ||
+                    card.slug === "ir-2";
+                  const isCardExecutiveMaxed =
+                    (isIr1Card && isIr1Executive) ||
+                    ((isIr5Card || isIr2Card) && isMultiCandidateExecutive && card.code === visa);
+
+                  const hasActiveCardJourney = isIr5Card
+                    ? Boolean(
+                        (journeyTiers.ir5 && journeyTiers.ir5 !== "free") ||
+                        (canonicalVisa === "IR-5" && upgradableCategoryCandidates.length > 0)
+                      )
+                    : isIr2Card
+                      ? Boolean(
+                          (journeyTiers.ir2 && journeyTiers.ir2 !== "free") ||
+                          (canonicalVisa === "IR-2" && upgradableCategoryCandidates.length > 0)
+                        )
+                      : false;
+
+                  const canUpgradeCard = isIr5Card
+                    ? canonicalVisa === "IR-5"
+                      ? canUpgradeMultiCandidate
+                      : Boolean(
+                          journeyTiers.ir5 &&
+                          journeyTiers.ir5 !== "free" &&
+                          journeyTiers.ir5.toLowerCase() !== "executive"
+                        )
+                    : isIr2Card
+                      ? canonicalVisa === "IR-2"
+                        ? canUpgradeMultiCandidate
+                        : Boolean(
+                            journeyTiers.ir2 &&
+                            journeyTiers.ir2 !== "free" &&
+                            journeyTiers.ir2.toLowerCase() !== "executive"
+                          )
+                      : false;
 
                   const topRightSlot = isSelected ? (
                     <span className="inline-flex items-center rounded-full bg-[#0d7a5c] p-1.5 text-[10.5px] font-bold tracking-wide text-white uppercase shadow-sm">
@@ -1840,12 +1950,11 @@ function PricingContent() {
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-emerald-800 uppercase shadow-sm">
                       Upgrade Available
                     </span>
-                  ) : // : hasActiveIr5 && isIr5Card ? (
-                  //   <span className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-100 px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-teal-800 uppercase shadow-sm">
-                  //     {canUpgradeIr5 ? "Upgrade or Add Parent" : "Active Plan"}
-                  //   </span>
-                  // )
-                  null;
+                  ) : (isIr5Card || isIr2Card) && hasActiveCardJourney && !isCardExecutiveMaxed ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-100 px-2.5 py-1 text-[10.5px] font-bold tracking-wide text-teal-800 uppercase shadow-sm">
+                      {canUpgradeCard ? "Upgrade Available" : "Active Plan"}
+                    </span>
+                  ) : null;
 
                   return (
                     <div key={card.code} className="relative rounded-[1.35rem]">
@@ -1859,6 +1968,8 @@ function PricingContent() {
                             ? () => {
                                 setVisa(card.code);
                                 setIsChangingJourney(false);
+                                setCandidateCount(1);
+                                setIsEligibilityConfirmed(true);
                               }
                             : undefined
                         }
@@ -1902,7 +2013,7 @@ function PricingContent() {
 
                     <h1 className="page-heading m-0">
                       Choose your plan for{" "}
-                      <span className="text-[#0d7377] dark:text-[#32e0c4]">
+                      <span className="text-primary dark:text-[#32e0c4]">
                         {activeExplorerCard
                           ? `${activeExplorerCard.code} ${activeExplorerCard.title}`
                           : activeVisaCategory.label}
@@ -1936,16 +2047,16 @@ function PricingContent() {
 
                   {/* IR-5 / Multi-Candidate Action Switcher & Beneficiary Selector */}
                   <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                    {isIr5 &&
-                      hasActiveIr5 &&
-                      (canUpgradeIr5 ? (
+                    {isMultiCandidate &&
+                      hasActiveMultiCandidate &&
+                      (canUpgradeMultiCandidate ? (
                         <div className="bg-card border-border inline-flex shrink-0 rounded-xl border p-1 shadow-xs">
                           <button
                             type="button"
-                            onClick={() => setIr5Action("upgrade")}
+                            onClick={() => setMultiCandidateAction("upgrade")}
                             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
-                              ir5Action === "upgrade"
-                                ? "bg-[#0d7377] text-white shadow-xs"
+                              multiCandidateAction === "upgrade"
+                                ? "bg-primary text-white shadow-xs"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
@@ -1954,15 +2065,15 @@ function PricingContent() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setIr5Action("add_candidate")}
+                            onClick={() => setMultiCandidateAction("add_candidate")}
                             className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
-                              ir5Action === "add_candidate"
-                                ? "bg-[#0d7377] text-white shadow-xs"
+                              multiCandidateAction === "add_candidate"
+                                ? "bg-primary text-white shadow-xs"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
                             <Users className="h-3.5 w-3.5" />
-                            <span>Add Another Parent</span>
+                            <span>{candidateTerm.addAction}</span>
                           </button>
                         </div>
                       ) : (
@@ -1971,12 +2082,12 @@ function PricingContent() {
                         </span>
                       ))}
 
-                    {/* Beneficiary selector dropdown for IR-5 Upgrade */}
-                    {isUpgradingIr5 &&
+                    {/* Beneficiary selector dropdown for IR-5 / Multi-Candidate Upgrade */}
+                    {isUpgradingCandidate &&
                       activeUpgradeCandidate &&
                       upgradableCategoryCandidates.length > 1 && (
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-muted-foreground text-[11.5px] font-medium shrink-0">
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <span className="text-muted-foreground shrink-0 text-[11.5px] font-medium">
                             Beneficiary:
                           </span>
                           <CustomDropdown
@@ -1986,7 +2097,7 @@ function PricingContent() {
                             placeholder="Select Beneficiary"
                             className="w-auto"
                             maxLabelWidth="max-w-[120px] sm:max-w-[160px]"
-                            triggerClassName="!min-h-[32px] !h-[32px] !w-auto !py-1 !px-2.5 !gap-1.5 !text-xs !font-bold !rounded-full !border !border-border !bg-card text-foreground shadow-xs hover:border-[#0d7377]/50"
+                            triggerClassName="!min-h-[32px] !h-[32px] !w-auto !py-1 !px-2.5 !gap-1.5 !text-xs !font-bold !rounded-full !border !border-border !bg-card text-foreground shadow-xs hover:border-primary/50"
                           />
                         </div>
                       )}
@@ -2021,32 +2132,34 @@ function PricingContent() {
           PLAN CARDS — FULL WIDTH
           ═════════════════════════════════════════════════════════════════ */}
               <div className={`${W}`}>
-                {/* IR-5 Multi-Parent Selector, Action Switcher & Eligibility Disclaimer */}
-                {isIr5 && !isUpgradingIr5 && (
+                {/* Multi-Candidate Selector, Action Switcher & Eligibility Disclaimer */}
+                {isMultiCandidate && !isUpgradingCandidate && (
                   <div className="mb-8 space-y-4">
-                    {/* Parent Selector Card - only shown when adding a candidate or on initial purchase */}
-                    {!isUpgradingIr5 && (
+                    {/* Candidate Selector Card - only shown when adding a candidate or on initial purchase */}
+                    {!isUpgradingCandidate && (
                       <div className="border-border bg-card rounded-[22px] border p-5 shadow-sm sm:p-6">
                         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                           <div className="lg:max-w-xl">
                             <div className="flex items-center gap-2">
-                              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0d7377]/10 text-[#0d7377]">
+                              <span className="bg-primary/10 text-primary flex h-7 w-7 items-center justify-center rounded-full">
                                 <Users className="h-4 w-4" />
                               </span>
                               <h3 className="text-foreground text-[17px] font-bold">
                                 {isAddingCandidate ||
-                                (hasActiveIr5 && ir5Action === "add_candidate")
-                                  ? "Add Additional Beneficiary Parent"
-                                  : "Beneficiary Parents Selection"}
+                                (hasActiveMultiCandidate &&
+                                  multiCandidateAction === "add_candidate")
+                                  ? candidateTerm.addHeaderTitle
+                                  : candidateTerm.headerTitle}
                               </h3>
-                              {/* <span className="rounded-full bg-[#0d7377]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0d7377]">
+                              {/* <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                                 IR-5 Visa
                               </span> */}
                             </div>
                             <p className="text-muted-foreground mt-1 text-[13px]">
-                              {isAddingCandidate || (hasActiveIr5 && ir5Action === "add_candidate")
-                                ? "You are adding another parent beneficiary to your IR-5 petition. Choose how many additional parents and select their plan below."
-                                : "How many parents are you petitioning for? Select biological, step, or adoptive parents."}
+                              {isAddingCandidate ||
+                              (hasActiveMultiCandidate && multiCandidateAction === "add_candidate")
+                                ? candidateTerm.addDescription
+                                : candidateTerm.questionText}
                             </p>
                           </div>
 
@@ -2057,18 +2170,19 @@ function PricingContent() {
                                 key={count}
                                 type="button"
                                 onClick={() => {
-                                  setParentCount(count);
-                                  if (count <= 2) {
+                                  setCandidateCount(count);
+                                  if (count <= 2 || !isIr5) {
                                     setIsEligibilityConfirmed(true);
                                   }
                                 }}
                                 className={`rounded-xl px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap transition-all sm:px-3.5 sm:py-2 sm:text-[13px] ${
-                                  parentCount === count
-                                    ? "bg-[#0d7377] text-white shadow-sm ring-2 ring-[#0d7377]/20"
+                                  candidateCount === count
+                                    ? "bg-primary ring-primary/20 text-white shadow-sm ring-2"
                                     : "border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground border"
                                 }`}
                               >
-                                {count} {count === 1 ? "Parent" : "Parents"}
+                                {count}{" "}
+                                {count === 1 ? candidateTerm.singular : candidateTerm.plural}
                               </button>
                             ))}
 
@@ -2076,32 +2190,32 @@ function PricingContent() {
                             <div className="border-border bg-muted/20 flex shrink-0 items-center rounded-xl border p-1">
                               <button
                                 type="button"
-                                disabled={parentCount <= 1}
+                                disabled={candidateCount <= 1}
                                 onClick={() => {
-                                  const next = Math.max(1, parentCount - 1);
-                                  setParentCount(next);
-                                  if (next <= 2) setIsEligibilityConfirmed(true);
+                                  const next = Math.max(1, candidateCount - 1);
+                                  setCandidateCount(next);
+                                  if (next <= 2 || !isIr5) setIsEligibilityConfirmed(true);
                                 }}
                                 className="text-muted-foreground hover:bg-card hover:text-foreground flex h-7 w-7 items-center justify-center rounded-lg disabled:opacity-30 disabled:hover:bg-transparent sm:h-8 sm:w-8"
-                                title="Decrease parent count"
+                                title={`Decrease ${candidateTerm.singular.toLowerCase()} count`}
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
                               <span className="text-foreground min-w-[26px] px-1 text-center text-[13px] font-bold sm:min-w-[30px] sm:px-2">
-                                {parentCount}
+                                {candidateCount}
                               </span>
                               <button
                                 type="button"
-                                disabled={parentCount >= 8}
+                                disabled={candidateCount >= 8}
                                 onClick={() => {
-                                  const next = Math.min(8, parentCount + 1);
-                                  setParentCount(next);
-                                  if (next > 2 && parentCount <= 2) {
+                                  const next = Math.min(8, candidateCount + 1);
+                                  setCandidateCount(next);
+                                  if (isIr5 && next > 2 && candidateCount <= 2) {
                                     setIsEligibilityConfirmed(false);
                                   }
                                 }}
                                 className="text-muted-foreground hover:bg-card hover:text-foreground flex h-7 w-7 items-center justify-center rounded-lg disabled:opacity-30 disabled:hover:bg-transparent sm:h-8 sm:w-8"
-                                title="Increase parent count"
+                                title={`Increase ${candidateTerm.singular.toLowerCase()} count`}
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -2113,37 +2227,15 @@ function PricingContent() {
                         <div className="border-border/60 text-muted-foreground mt-4 flex flex-wrap items-center justify-start gap-2 border-t pt-3 text-[12px]">
                           <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                           <span>
-                            <strong>100% Isolated Roadmaps & Document Vaults:</strong> Each parent
-                            receives their own dedicated journey roadmap, document checklist, and
-                            secure vault under your account.
+                            <strong>100% Isolated Roadmaps & Document Vaults:</strong>{" "}
+                            {candidateTerm.roadmapNote}
                           </span>
-
-                          {/* <div className="flex items-center gap-1.5">
-                            <Heart className="h-3.5 w-3.5 text-[#0d7377]" />
-                            <span>
-                              {parentCount === 1 ? (
-                                "Petitioning for 1 parent. Standard single-journey pricing applies."
-                              ) : (
-                                <>
-                                  Petitioning for{" "}
-                                  <strong className="text-foreground">{parentCount} parents</strong>{" "}
-                                  ({parentCount}x journey plan). Plan pricing adjusts automatically.
-                                </>
-                              )}
-                            </span>
-                          </div>
-                          {totalEffectiveParents > 2 && (
-                            <span className="font-medium text-amber-600 dark:text-amber-400">
-                              Requires step/adoptive parent eligibility confirmation (
-                              {totalEffectiveParents} total parents)
-                            </span>
-                          )} */}
                         </div>
                       </div>
                     )}
 
-                    {/* Disclaimer when totalEffectiveParents > 2 */}
-                    {!isUpgradingIr5 && totalEffectiveParents > 2 && (
+                    {/* Disclaimer when totalEffectiveParents > 2 (IR-5 statutory requirement) */}
+                    {!isUpgradingCandidate && isIr5 && totalEffectiveParents > 2 && (
                       <div
                         id="parent-eligibility-disclaimer"
                         className={`rounded-[22px] border p-5 transition-all duration-200 ${
@@ -2181,8 +2273,8 @@ function PricingContent() {
                                 }`}
                               >
                                 {isAddingAnotherParent
-                                  ? `${totalEffectiveParents} Total Parents (${parentCount} being added)`
-                                  : `${parentCount} Parents Selected`}
+                                  ? `${totalEffectiveParents} Total Parents (${candidateCount} being added)`
+                                  : `${candidateCount} Parents Selected`}
                               </span>
                             </div>
 
@@ -2221,7 +2313,7 @@ function PricingContent() {
                                   type="checkbox"
                                   checked={isEligibilityConfirmed}
                                   onChange={(e) => setIsEligibilityConfirmed(e.target.checked)}
-                                  className="border-border h-4 w-4 shrink-0 rounded text-[#0d7377] focus:ring-[#0d7377]"
+                                  className="border-border text-primary focus:ring-primary h-4 w-4 shrink-0 rounded"
                                 />
                                 <span className="text-[13px] leading-snug font-medium">
                                   I confirm that all beneficiary parents meet USCIS statutory
@@ -2346,24 +2438,27 @@ function PricingContent() {
                                 {/* Monthly price */}
                                 <div className="flex items-baseline gap-1">
                                   <span className="text-[34px] leading-none font-bold tracking-tight">
-                                    {upgradeDiff
-                                      ? `+$${upgradeDiff.diffMonthly}`
-                                      : `$${planDisplayPrice(plan)}`}
+                                    ${planDisplayPrice(plan)}
                                   </span>
 
                                   <span className="text-muted-foreground text-[12px]">/mo</span>
                                 </div>
 
-                                {/* Annual price */}
+                                {/* Annual price & 12-month upgrade breakdown */}
                                 <div className="text-muted-foreground text-[11px]">
                                   {upgradeDiff ? (
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                      <span className="font-bold text-emerald-700 dark:text-emerald-400">
-                                        ${upgradeDiff.diffAnnual} to upgrade
-                                      </span>
-                                      <span className="text-muted-foreground/60 line-through">
-                                        ${plan.annualPrice}
-                                      </span>
+                                    <div className="flex flex-col gap-0.5">
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                                          ${upgradeDiff.totalNewCommitment} total over 12 months
+                                        </span>
+                                        <span className="text-muted-foreground/60 line-through">
+                                          ${plan.annualPrice}
+                                        </span>
+                                      </div>
+                                      {/* <div className="text-[10.5px] text-muted-foreground font-medium">
+                                        ${upgradeDiff.targetPlanAnnual} new plan − ${upgradeDiff.paidSoFarAmount} paid till now
+                                      </div> */}
                                     </div>
                                   ) : isCurrentPlan ? (
                                     <span className="font-medium text-emerald-700 dark:text-emerald-400">
@@ -2371,13 +2466,16 @@ function PricingContent() {
                                     </span>
                                   ) : (
                                     <>
-                                      ${plan.annualPrice * parentMultiplier} total
-                                      {!isUpgradingIr5 && isIr5 && parentCount > 1 && (
-                                        <span>
-                                          {" "}
-                                          ({parentCount}x ${plan.annualPrice}/ea)
-                                        </span>
-                                      )}
+                                      ${plan.annualPrice * candidateMultiplier} for 12 months
+                                      {!isUpgradingCandidate &&
+                                        isMultiCandidate &&
+                                        candidateCount > 1 && (
+                                          <div>
+                                            ${plan.annualPrice} per{" "}
+                                            {candidateTerm.singular.toLowerCase()} x{" "}
+                                            {candidateCount} {candidateTerm.plural.toLowerCase()}
+                                          </div>
+                                        )}
                                     </>
                                   )}
                                 </div>
@@ -2466,8 +2564,8 @@ function PricingContent() {
                                   ? "Not Available"
                                   : isUpgrade
                                     ? isSelected
-                                      ? `Continue to Upgrade ($${upgradeDiff?.diffAnnual}) →`
-                                      : `Upgrade for $${upgradeDiff?.diffAnnual} →`
+                                      ? `Continue to Upgrade ($${upgradeDiff?.diffMonthly}/mo) →`
+                                      : `Upgrade for $${upgradeDiff?.diffMonthly}/mo →`
                                     : isSelected
                                       ? `Continue with ${plan.name} (${activeExplorerCard?.code || activeVisaCategory.id}) →`
                                       : plan.cta}
@@ -2680,7 +2778,7 @@ function PricingContent() {
                                  {getCandidateDisplayName(activeUpgradeCandidate)} 
                               </span>
                             ) : isIr5 && parentCount > 1 ? (
-                              <span className="rounded-full bg-[#0d7377]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0d7377]">
+                              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                                 {parentCount} Parents
                               </span>
                             ) : null} */}
@@ -2695,18 +2793,34 @@ function PricingContent() {
                           </div>
                           <div className="text-muted-foreground text-[12px]">
                             {currentPlanUpgradeDiff ? (
-                              <>
-                                /mo · ${currentPlanUpgradeDiff.diffAnnual} upgrade difference
-                                <span className="text-muted-foreground/60 ml-1.5 line-through">
-                                  ${currentPlanData.annualPrice}
-                                </span>
-                              </>
+                              <div className="flex flex-col items-end gap-0.5">
+                                <div>
+                                  /mo ·{" "}
+                                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                                    ${currentPlanUpgradeDiff.totalNewCommitment} total (12 mos)
+                                  </span>
+                                  <span className="text-muted-foreground/60 ml-1.5 line-through">
+                                    ${currentPlanData.annualPrice}
+                                  </span>
+                                </div>
+                                <div className="text-muted-foreground text-[10.5px]">
+                                  ${currentPlanUpgradeDiff.targetPlanAnnual} new plan − $
+                                  {currentPlanUpgradeDiff.paidSoFarAmount} paid till now
+                                </div>
+                              </div>
                             ) : (
                               <>
-                                /mo · ${currentPlanData.annualPrice * parentMultiplier} total
-                                {!isUpgradingIr5 && isIr5 && parentCount > 1 && (
-                                  <span> (${currentPlanData.annualPrice}/ea)</span>
-                                )}
+                                a month · ${currentPlanData.annualPrice * candidateMultiplier} for
+                                12 months
+                                {!isUpgradingCandidate &&
+                                  isMultiCandidate &&
+                                  candidateCount > 1 && (
+                                    <div>
+                                      ${currentPlanData.annualPrice} per{" "}
+                                      {candidateTerm.singular.toLowerCase()} x {candidateCount}{" "}
+                                      {candidateTerm.plural.toLowerCase()}
+                                    </div>
+                                  )}
                               </>
                             )}
                           </div>
@@ -2721,7 +2835,7 @@ function PricingContent() {
                               type="checkbox"
                               checked={isEligibilityConfirmed}
                               onChange={(e) => setIsEligibilityConfirmed(e.target.checked)}
-                              className="border-border mt-0.5 h-4 w-4 rounded text-[#0d7377] focus:ring-[#0d7377]"
+                              className="border-border mt-0.5 h-4 w-4 rounded text-primary focus:ring-primary"
                             />
                             <div>
                               <span className="text-foreground font-semibold">
@@ -2758,175 +2872,77 @@ function PricingContent() {
                   );
                 })()}
 
-                {/* Want to add extra help? */}
-                <div>
-                  <div className={eyebrow}>Optional add-ons</div>
-                  <h2 className="m-0 mb-1 text-[21px] font-bold">Want to add extra help?</h2>
-                  <p className="text-muted-foreground mb-5 text-[13.5px]">
-                    Add only what you need. Recommended for the {currentPlanData.name} plan, or
-                    browse all below.
+                {/* Single resources are paid with credits on their own pages. */}
+                <div className="border-border bg-muted/30 rounded-[18px] border border-dashed p-5">
+                  <div className={eyebrow}>Need just one thing?</div>
+                  <h2 className="m-0 mb-1 text-[18px] font-bold">
+                    Single tools, guides and services
+                  </h2>
+                  <p className="text-muted-foreground mb-4 text-[13.5px]">
+                    You can also buy these one at a time, without a journey plan. Tools and guides
+                    unlock once with Rahvana credits, and services are paid with credits each time
+                    you book one ($1 = 1 credit).
                   </p>
-
-                  {/* Recommended add-ons */}
-                  {reviewAddons.length > 0 && (
-                    <div className="mb-7">
-                      <div className="text-muted-foreground mb-3 text-[11px] font-bold tracking-widest uppercase">
-                        Recommended for {currentPlanData.name}
-                      </div>
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {reviewAddons.map((addon) => {
-                          const isAdded = isAddonSelected(addon.id);
-                          const cfg = ADDON_CONFIG[addon.id];
-                          const Icon = cfg?.icon ?? Wand2;
-                          return (
-                            <article
-                              key={addon.id}
-                              className={`resource-fcard transition-all ${isAdded ? "is-added shadow-md" : "hover:shadow-sm"}`}
-                            >
-                              <div
-                                className={`resource-fcard-frame ${
-                                  cfg?.iconBg.includes("emerald") || cfg?.iconBg.includes("cyan")
-                                    ? "bg-[#EEF6F0] text-[#3A6E4A]"
-                                    : cfg?.iconBg.includes("indigo") || cfg?.iconBg.includes("blue")
-                                      ? "bg-[#EAF1FB] text-[#1A5FA3]"
-                                      : cfg?.iconBg.includes("amber") ||
-                                          cfg?.iconBg.includes("yellow")
-                                        ? "bg-[#FBF2E3] text-[#9B6220]"
-                                        : cfg?.iconBg.includes("violet") ||
-                                            cfg?.iconBg.includes("purple")
-                                          ? "bg-[#F3EFFE] text-[#5C3DAA]"
-                                          : "bg-[#FEF0F0] text-[#903030]"
-                                }`}
-                              >
-                                <Icon className="h-7 w-7 opacity-70" />
-                              </div>
-
-                              <div className="resource-fcard-body">
-                                <h3 className="resource-fcard-name">{addon.title}</h3>
-                                <p className="resource-fcard-desc">{addon.copy}</p>
-
-                                <div className="resource-fcard-foot">
-                                  <div>
-                                    <div className="resource-fcard-price">${addon.price}</div>
-                                    <div className="resource-fcard-unit">{addon.unit}</div>
-                                  </div>
-                                  <button
-                                    title={isAdded ? "Added to order" : "Add to order"}
-                                    disabled={isAnyCheckoutLoading}
-                                    className={`resource-fbtn ${isAdded ? "is-added" : ""}`}
-                                    onClick={() => toggleAddon(addon.id)}
-                                  >
-                                    {isAdded ? "✓ Added to order" : "+ Add"}
-                                  </button>
-                                </div>
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* All other add-ons — collapsed by default */}
-                  <div className="border-border mt-4 border-t pt-4">
-                    <button
-                      className="group mb-0 flex w-full cursor-pointer items-center justify-between border-0 bg-transparent p-0"
-                      onClick={() => setAllAddonsOpen(!allAddonsOpen)}
-                    >
-                      <span className="text-muted-foreground group-hover:text-foreground text-[11px] font-bold tracking-widest uppercase transition-colors">
-                        All available add-ons
-                      </span>
-                      <span className="text-muted-foreground group-hover:text-foreground flex items-center gap-1.5 text-[12px] transition-colors">
-                        <span className="font-medium">
-                          {allAddonsOpen ? "Collapse" : "Show all"}
-                        </span>
-                        <IcoChevron
-                          className={`h-3.5 w-3.5 transition-transform duration-200 ${allAddonsOpen ? "rotate-180" : ""}`}
-                        />
-                      </span>
-                    </button>
-                    {allAddonsOpen && (
-                      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        {ADDONS.filter((a) => !(PLAN_RECS[selectedPlan] || []).includes(a.id)).map(
-                          (addon) => {
-                            const isAdded = isAddonSelected(addon.id);
-                            const cfg = ADDON_CONFIG[addon.id];
-                            const Icon = cfg?.icon ?? Wand2;
-                            return (
-                              <article
-                                key={addon.id}
-                                className={`resource-fcard transition-all ${isAdded ? "is-added shadow-md" : "hover:shadow-sm"}`}
-                              >
-                                <div
-                                  className={`resource-fcard-frame ${
-                                    cfg?.iconBg.includes("emerald") || cfg?.iconBg.includes("cyan")
-                                      ? "bg-[#EEF6F0] text-[#3A6E4A]"
-                                      : cfg?.iconBg.includes("indigo") ||
-                                          cfg?.iconBg.includes("blue")
-                                        ? "bg-[#EAF1FB] text-[#1A5FA3]"
-                                        : cfg?.iconBg.includes("amber") ||
-                                            cfg?.iconBg.includes("yellow")
-                                          ? "bg-[#FBF2E3] text-[#9B6220]"
-                                          : cfg?.iconBg.includes("violet") ||
-                                              cfg?.iconBg.includes("purple")
-                                            ? "bg-[#F3EFFE] text-[#5C3DAA]"
-                                            : "bg-[#FEF0F0] text-[#903030]"
-                                  }`}
-                                >
-                                  <Icon className="h-7 w-7 opacity-70" />
-                                </div>
-
-                                <div className="resource-fcard-body">
-                                  <h3 className="resource-fcard-name">{addon.title}</h3>
-                                  <p className="resource-fcard-desc">{addon.copy}</p>
-
-                                  <div className="resource-fcard-foot">
-                                    <div>
-                                      <div className="resource-fcard-price">${addon.price}</div>
-                                      <div className="resource-fcard-unit">{addon.unit}</div>
-                                    </div>
-
-                                    <button
-                                      title={isAdded ? "Added to order" : "Add to order"}
-                                      disabled={isAnyCheckoutLoading}
-                                      className={`resource-fbtn ${isAdded ? "is-added" : ""}`}
-                                      onClick={() => toggleAddon(addon.id)}
-                                    >
-                                      {isAdded ? "✓ Added to order" : "+ Add"}
-                                    </button>
-                                  </div>
-                                </div>
-                              </article>
-                            );
-                          }
-                        )}
-                      </div>
-                    )}
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { href: "/resources?tab=toolbox", label: "Browse tools" },
+                      { href: "/resources?tab=guides", label: "Browse guides" },
+                      { href: "/resources?tab=services", label: "Browse services" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-primary border-primary/30 hover:bg-primary/5 rounded-full border px-4 py-1.5 text-[12.5px] font-semibold transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
 
               {/* Right: sticky order summary */}
               <aside className="bg-card border-border rounded-[22px] border p-5 shadow-md lg:sticky lg:top-[88px]">
-                {summaryHeader(reviewItemCount)}
+                {summaryHeader(
+                  reviewItemCount,
+                  currentPlanUpgradeDiff ? (
+                    <>
+                      You pay ${planDisplayPrice(currentPlanData)} a month for the next 12 months,
+                      starting today. We take the new plan&apos;s 12-month price and subtract what
+                      you already paid. This plan replaces your current{" "}
+                      <span className="capitalize">{selectedJourneyTier}</span> plan.
+                    </>
+                  ) : (
+                    <>
+                      You pay $
+                      {currentPlanData.id !== "free" ? planDisplayPrice(currentPlanData) : 0} a
+                      month for 12 months
+                      {isMultiCandidate && candidateCount > 1
+                        ? `, covering all ${candidateCount} ${candidateTerm.plural.toLowerCase()}`
+                        : ""}
+                      . Government fees are not included.
+                    </>
+                  )
+                )}
 
                 <div className="border-border flex justify-between gap-3 border-b border-dashed py-2.5 text-[13px]">
                   <span className="text-muted-foreground">Visa</span>
                   <strong className="text-[12.5px]">{activeVisaCategory.label}</strong>
                 </div>
 
-                {isUpgradingIr5 && activeUpgradeCandidate ? (
+                {isUpgradingCandidate && activeUpgradeCandidate ? (
                   <div className="border-border flex justify-between gap-3 border-b border-dashed py-2.5 text-[13px]">
                     <span className="text-muted-foreground">Upgrading Target</span>
                     <strong className="text-[12.5px] text-emerald-700 dark:text-emerald-400">
                       {getCandidateDisplayName(activeUpgradeCandidate)}
                     </strong>
                   </div>
-                ) : isIr5 ? (
+                ) : isMultiCandidate ? (
                   <div className="border-border flex justify-between gap-3 border-b border-dashed py-2.5 text-[13px]">
                     <span className="text-muted-foreground">Beneficiaries</span>
                     <strong className="text-[12.5px]">
-                      {parentCount} {parentCount === 1 ? "Parent" : "Parents"}
+                      {candidateCount}{" "}
+                      {candidateCount === 1 ? candidateTerm.singular : candidateTerm.plural}
                     </strong>
                   </div>
                 ) : null}
@@ -2943,15 +2959,40 @@ function PricingContent() {
                         {currentPlanData.name}
                       </strong>
                       <span className="text-muted-foreground text-[11px]">
-                        ${planDisplayPrice(currentPlanData)}/mo · $
-                        {currentPlanUpgradeDiff
-                          ? currentPlanUpgradeDiff.diffAnnual
-                          : currentPlanData.annualPrice * parentMultiplier}{" "}
-                        {currentPlanUpgradeDiff ? "upgrade total" : "total"}
-                        {!currentPlanUpgradeDiff && isIr5 && parentCount > 1 && (
-                          <span> (${currentPlanData.annualPrice}/ea)</span>
+                        ${planDisplayPrice(currentPlanData)} a month
+                        {!currentPlanUpgradeDiff && isMultiCandidate && candidateCount > 1 && (
+                          <span>
+                            {" "}
+                            for {candidateCount} {candidateTerm.plural.toLowerCase()}
+                          </span>
                         )}
                       </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Simplified 12-month upgrade breakdown */}
+                {currentPlanUpgradeDiff && (
+                  <div className="border-border space-y-1.5 border-b border-dashed py-2.5 text-[12px]">
+                    <div className="text-muted-foreground flex justify-between">
+                      <span>{currentPlanData.name} Yearly Total</span>
+                      <span className="text-foreground font-medium">
+                        ${currentPlanUpgradeDiff.targetPlanAnnual}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+                      <span>
+                        Already paid ({currentPlanUpgradeDiff.monthsElapsed}{" "}
+                        {currentPlanUpgradeDiff.monthsElapsed === 1 ? "month" : "months"} on{" "}
+                        <span className="capitalize">{selectedJourneyTier}</span>)
+                      </span>
+                      <span className="font-medium">
+                        -${currentPlanUpgradeDiff.paidSoFarAmount}
+                      </span>
+                    </div>
+                    <div className="border-border/40 text-foreground flex justify-between border-t pt-1 font-semibold">
+                      <span>New 12-Month Total</span>
+                      <span>${currentPlanUpgradeDiff.totalNewCommitment}</span>
                     </div>
                   </div>
                 )}
@@ -2963,7 +3004,7 @@ function PricingContent() {
                         type="checkbox"
                         checked={isEligibilityConfirmed}
                         onChange={(e) => setIsEligibilityConfirmed(e.target.checked)}
-                        className="border-border h-3.5 w-3.5 shrink-0 rounded text-[#0d7377] focus:ring-[#0d7377]"
+                        className="border-border h-3.5 w-3.5 shrink-0 rounded text-primary focus:ring-primary"
                       />
                       <span
                         className={
@@ -2980,44 +3021,47 @@ function PricingContent() {
                   </div>
                 )} */}
 
-                {activeAddons.map((a) => (
-                  <div
-                    key={a.id}
-                    className="border-border flex justify-between gap-3 border-b border-dashed py-2 text-[13px]"
-                  >
-                    <span className="truncate pr-2 text-[12.5px]">{a.title}</span>
-                    <div className="shrink-0 text-right">
-                      <strong>${a.price}</strong>
-                      <button
-                        disabled={isAnyCheckoutLoading}
-                        className={`text-muted-foreground ml-2 transition-colors ${isAnyCheckoutLoading ? "cursor-not-allowed opacity-30" : "cursor-pointer hover:text-red-500"} text-[11px]`}
-                        onClick={() => toggleAddon(a.id)}
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  </div>
-                ))}
-
                 <div className="border-border mt-4 flex items-end justify-between border-t pt-4">
-                  <span className="text-muted-foreground text-[12px]">Total commitment</span>
-                  <span className="text-primary text-[28px] leading-none font-bold tracking-tight">
-                    ${summaryTotal}
-                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-muted-foreground text-[12px]">Total commitment</span>
+                    {currentPlanUpgradeDiff && (
+                      <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                        Fresh 12-month schedule
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-right">
+                    <span className="text-primary text-[28px] leading-none font-bold tracking-tight">
+                      ${summaryTotal}
+                    </span>
+                    {currentPlanUpgradeDiff && (
+                      <div className="text-muted-foreground mt-0.5 text-[11px]">
+                        (${planDisplayPrice(currentPlanData)}/mo × 12 mos)
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <p className="text-muted-foreground bg-muted/40 border-border mt-3 mb-4 rounded-[12px] border border-dashed p-3 text-[11px] leading-relaxed">
                   {currentPlanUpgradeDiff ? (
                     <>
-                      Upgrade difference of ${currentPlanUpgradeDiff.diffAnnual} (billed at $
-                      {planDisplayPrice(currentPlanData)}/mo). Replaces your current{" "}
+                      Starting today, your plan resets to a fresh 12-month schedule at{" "}
+                      <strong className="text-foreground">
+                        ${planDisplayPrice(currentPlanData)}/mo
+                      </strong>
+                      . Total commitment is{" "}
+                      <strong className="text-foreground">
+                        ${currentPlanUpgradeDiff.totalNewCommitment}
+                      </strong>{" "}
+                      (${currentPlanUpgradeDiff.targetPlanAnnual} new plan yearly − $
+                      {currentPlanUpgradeDiff.paidSoFarAmount} paid till now). Replaces your current{" "}
                       <strong className="capitalize">{selectedJourneyTier}</strong> plan.
                     </>
                   ) : (
                     <>
                       Billed monthly at $
                       {currentPlanData.id !== "free" ? planDisplayPrice(currentPlanData) : 0}
-                      /mo. Add-ons are one-time. Government fees excluded.
+                      /mo. Government fees excluded.
                     </>
                   )}
                 </p>
@@ -3037,7 +3081,7 @@ function PricingContent() {
       {/* ═══════════════════════════════════════════════════════════════════════
           INDIVIDUAL RESOURCES MODE — Tools / Services / Guides tabs
           ═══════════════════════════════════════════════════════════════════════ */}
-      {mode !== "plans" && (
+      {SHOW_INDIVIDUAL_RESOURCE_TABS && mode !== "plans" && (
         <div className="animate-in fade-in duration-300">
           <section className={`${W} pt-7 pb-5`}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -3058,13 +3102,7 @@ function PricingContent() {
               <div>
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                   {resourcesForMode.map((addon) => (
-                    <ResourceToolCard
-                      key={addon.id}
-                      addon={addon}
-                      isAdded={isAddonSelected(addon.id)}
-                      disabled={isAnyCheckoutLoading}
-                      onToggle={toggleAddon}
-                    />
+                    <ResourceToolCard key={addon.id} addon={addon} />
                   ))}
                 </div>
 
@@ -3079,64 +3117,42 @@ function PricingContent() {
                 </div>
               </div>
 
-              {/* Order summary sidebar */}
+              {/* How standalone resources are paid */}
               <aside className="bg-card border-border rounded-[22px] border p-5 shadow-md lg:sticky lg:top-[88px]">
-                {summaryHeader(activeAddons.length)}
-
-                {activeAddons.length === 0 ? (
-                  <div className="text-muted-foreground py-5 text-center text-[13px]">
-                    No items selected yet.
-                  </div>
+                <div className="border-border mb-3 flex items-center gap-2.5 border-b pb-3">
+                  <Coins className="text-primary h-[18px] w-[18px]" strokeWidth={2} />
+                  <span className="text-muted-foreground text-[11px] font-bold tracking-widest uppercase">
+                    Paid with credits
+                  </span>
+                </div>
+                <p className="text-muted-foreground mb-4 text-[12.5px] leading-relaxed">
+                  {mode === "services"
+                    ? "Each service request is paid from your Rahvana wallet when you book it."
+                    : "Open any item to preview it, then unlock it once from your Rahvana wallet. It stays unlocked for your account."}{" "}
+                  $1 buys 1 credit, and credits never expire.
+                </p>
+                {userId ? (
+                  <button
+                    type="button"
+                    onClick={() => openTopup({ returnUrl: `/pricing?mode=${mode}` })}
+                    className="bg-primary hover:bg-primary/90 w-full cursor-pointer rounded-full px-5 py-[11px] text-center text-[14px] font-semibold text-white"
+                  >
+                    Top up credits
+                  </button>
                 ) : (
-                  activeAddons.map((a) => (
-                    <div
-                      key={a.id}
-                      className="border-border flex justify-between gap-3 border-b border-dashed py-2 text-[13px]"
-                    >
-                      <span className="truncate pr-2 text-[12.5px]">{a.title}</span>
-                      <div className="shrink-0 text-right">
-                        <strong>${a.price}</strong>
-                        <button
-                          type="button"
-                          disabled={isAnyCheckoutLoading}
-                          aria-label={`Remove ${a.title}`}
-                          title={`Remove ${a.title}`}
-                          className={`ml-2 inline-flex items-center justify-center rounded-md p-1 transition-colors ${
-                            isAnyCheckoutLoading
-                              ? "cursor-not-allowed opacity-30"
-                              : "text-muted-foreground cursor-pointer hover:bg-red-50 hover:text-red-500"
-                          }`}
-                          onClick={() => toggleAddon(a.id)}
-                        >
-                          <X className="h-3.5 w-3.5" strokeWidth={2} />
-                        </button>
-                      </div>
-                    </div>
-                  ))
+                  <Link
+                    href={`/login?redirect=${encodeURIComponent(`/pricing?mode=${mode}`)}`}
+                    className="bg-primary hover:bg-primary/90 block w-full rounded-full px-5 py-[11px] text-center text-[14px] font-semibold text-white"
+                  >
+                    Sign in to top up
+                  </Link>
                 )}
-
-                {activeAddons.length > 0 && (
-                  <>
-                    <div className="border-border mt-4 flex items-end justify-between border-t pt-4">
-                      <span className="text-muted-foreground text-[12px]">Total</span>
-                      <span className="text-primary text-[28px] leading-none font-bold tracking-tight">
-                        ${summaryAddonsTotal}
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground bg-muted/40 border-border mt-3 mb-4 rounded-[12px] border border-dashed p-3 text-[11px] leading-relaxed">
-                      Add-ons are one-time charges. Government fees are not included.
-                    </p>
-                    {checkoutBtn}
-                  </>
-                )}
+                <p className="text-muted-foreground mt-3 text-center text-[11px]">
+                  Journey plans include these inside your journey.
+                </p>
               </aside>
             </div>
-
-            {/* Spacer so the last content clears the mobile sticky bar */}
-            {activeAddons.length > 0 && <div className="h-24 lg:hidden" aria-hidden="true" />}
           </div>
-
-          {activeAddons.length > 0 && mobileSummaryBar(activeAddons.length, summaryAddonsTotal)}
         </div>
       )}
 
@@ -3152,7 +3168,6 @@ function PricingContent() {
           setPurchaseStep("browse");
         }}
       />
-
     </div>
   );
 }

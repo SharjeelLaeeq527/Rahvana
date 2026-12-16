@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Calendar,
-  Clock,
   User,
   Mail,
   Phone,
@@ -16,15 +15,24 @@ import {
   ChevronLeft,
   X as CloseIcon,
   Crown,
-  CreditCard,
   ShoppingBag,
   Sparkles,
-  ChevronDown,
   Lock,
-  MessageCircle,
+  Coins,
 } from "lucide-react";
+import { useWallet } from "@/app/context/WalletContext";
+import { serviceBookingErrorMessage } from "@/lib/wallet/client";
 import type { ToolModeProps } from "@/types/tool-mode";
 import { useResolveToolMode } from "@/lib/hooks/useResolveToolMode";
+import ServiceSkinShell from "@/components/tools/service-skin/ServiceSkinShell";
+import ServiceRequestList, {
+  ServiceRequestEmpty,
+  type RequestTone,
+} from "@/components/tools/service-skin/ServiceRequestList";
+import {
+  SERVICE_SKIN_FAQ,
+  SERVICE_SKIN_TAGLINE,
+} from "@/components/tools/service-skin/serviceSkinCopy";
 import { usePlan, normalizePlanTier } from "@/app/context/PlanContext";
 import type { PlanTier } from "@/lib/entitlements/config";
 import type { JourneyServiceRecord } from "@/lib/journey/toolModeGuards";
@@ -41,12 +49,11 @@ import { useAuth } from "@/app/context/AuthContext";
 import { PageGate } from "@/app/components/entitlements/PageGate";
 import { UpgradeModal } from "@/app/components/entitlements/UpgradeModal";
 import { useToast } from "@/app/components/shared/ToastProvider";
-import { QuickAccessButton } from "@/app/components/shared/QuickAccessButton";
 import { PhoneInput } from "@/components/ui/phone-input";
 import type { Value as E164Number } from "react-phone-number-input";
 import { validatePhoneNumber, formatPhoneNumber } from "@/lib/validation/phone";
 import Input from "../ui/input";
-
+import FieldLabel from "@/app/components/shared/FieldLabel";
 export interface BookConsultationToolProps extends ToolModeProps {
   isOpen?: boolean; // journey overlay control; standalone renders inline (default true)
   onClose?: () => void;
@@ -110,6 +117,13 @@ interface FormData {
   alternate_slots: Date[];
   consent: boolean;
 }
+
+const CONSULT_STATUS_TONE: Partial<Record<Booking["status"], RequestTone>> = {
+  pending_approval: "waiting",
+  alternatives_proposed: "attention",
+  confirmed: "done",
+  completed: "done",
+};
 
 export default function BookConsultationTool({
   isOpen = true,
@@ -254,6 +268,14 @@ export default function BookConsultationTool({
   const { checkAccess, consumeAccess } = useFeatureAccess();
   const { showToast } = useToast();
   const [useCreditIfAvailable, setUseCreditIfAvailable] = useState<boolean>(true);
+
+  const wallet = useWallet();
+  // Standalone draft whose payment failed: a retry pays for this same booking
+  // (never a second one). Cleared once paid or when the form changes.
+  const pendingDraftRef = useRef<{ id: string; referenceId: string } | null>(null);
+  const costCredits = 99;
+  const hasWalletCredits = wallet.balance !== null && wallet.balance >= costCredits;
+  const deficit = Math.max(costCredits, costCredits - (wallet.balance ?? 0));
 
   // Mock data for dropdowns
   const issueCategories = [
@@ -568,8 +590,13 @@ export default function BookConsultationTool({
       const response = await fetch(url);
       if (response.ok) {
         const data = await response.json();
-        // Filter by current logged-in user's email so they only see their own requests
-        const myBookings = data.filter((booking: any) => booking.email === user?.email);
+        // Filter by current logged-in user's email so they only see their own confirmed requests
+        const myBookings = data.filter(
+          (booking: any) =>
+            booking.email === user?.email &&
+            booking.payment_status !== "pending" &&
+            booking.payment_status !== "failed"
+        );
         setUserBookings(myBookings);
       }
     } catch (error) {
@@ -649,6 +676,8 @@ export default function BookConsultationTool({
     field: keyof FormData,
     value: string | boolean | Date | Date[] | null
   ) => {
+    // Changed details after a failed payment: book a fresh request with them.
+    pendingDraftRef.current = null;
     setFormData((prev) => ({
       ...prev,
       [field]: value,
@@ -673,6 +702,7 @@ export default function BookConsultationTool({
   };
 
   const handleSlotSelect = (slot: TimeSlot) => {
+    pendingDraftRef.current = null;
     setFormData((prev) => ({
       ...prev,
       selected_slot: slot.date,
@@ -757,21 +787,14 @@ export default function BookConsultationTool({
       return;
     }
 
-    // Credits come from the pool (Executive's 2 included + any $99 add-on purchases on any tier)
-    const hasCredit = remainingConsultations !== null && remainingConsultations > 0;
-
-    // Journey mode bypasses credits/Stripe entirely — access was already tier-gated by stepEntitlement.guard() / LockedToolGate before the overlay opened.
-    const shouldConsumeCredit = !isJourney && hasCredit && useCreditIfAvailable;
-
     setLoading(true);
 
-    if (shouldConsumeCredit) {
-      // Check first if they have credits before uploading files and calling endpoint
-      const check = await checkAccess("expert_consultation");
-      const remaining = check.data?.data?.usage?.remaining;
-      if (!check.allowed || (remaining !== undefined && remaining <= 0)) {
+    // Standalone check: pre-flight check on wallet credits
+    if (!isJourney) {
+      if (wallet.balance === null || wallet.balance < costCredits) {
+        wallet.openTopup({ amount: deficit });
         showToast(
-          "You have run out of consultation credits. Please select card payment or upgrade your plan.",
+          `You need 99 credits for an expert consultation (Balance: ${wallet.balance ?? 0} credits). Please top up to proceed.`,
           "error"
         );
         setLoading(false);
@@ -806,29 +829,20 @@ export default function BookConsultationTool({
       // Phone number is already in E.164 format from PhoneInput
       const finalPhoneStr = formData.whatsapp_phone;
 
-      // Journey mode creates the booking through the same direct POST path as a free
-      // (credit-covered) booking — access was already tier-gated before the overlay
-      // opened, so we never hit Stripe here. Standalone credit bookings share this
-      // branch; standalone paid bookings fall through to the Stripe `else` below.
-      if (isJourney || shouldConsumeCredit) {
+      if (isJourney) {
+        // Journey mode: 0 credits, paid immediately, tagged with journey scope
         const payload = {
           ...formData,
           whatsapp_phone: finalPhoneStr,
           attachments: uploadedPaths,
           selected_slot: formData.selected_slot?.toISOString(),
           alternate_slots: formData.alternate_slots?.map((slot) => slot.toISOString()),
-          payment_status: "paid",
-          // Journey-scope tagging
-          ...(isJourney
-            ? {
-                source: "journey",
-                journey_slug: journeyContext?.journeySlug || null,
-                candidate_id: journeyContext?.candidateId || null,
-              }
-            : { source: "standalone" }),
+          source: "journey",
+          journey_slug: journeyContext?.journeySlug || null,
+          journey_id: journeyContext?.backendId || null,
+          journey_category: journeyContext?.journeyCategory || null,
+          candidate_id: journeyContext?.candidateId || null,
         };
-
-        console.log("Final Free Payload:", payload);
 
         const response = await fetch("/api/consultation", {
           method: "POST",
@@ -838,96 +852,92 @@ export default function BookConsultationTool({
 
         if (response.ok) {
           const result = await response.json();
-
-          // Journey mode: emit onSave and skip consumeAccess / fetchTimeSlots.
-          // selected_slot is a full ISO datetime — see 7.6 for why this matters.
-          if (isJourney) {
-            onSave?.({
-              referenceId: String(result.reference_id ?? result.id),
-              referenceDate: formData.selected_slot
-                ? new Date(formData.selected_slot).toISOString()
-                : new Date().toISOString(),
-              location: "Remote (video call)",
-              status: "pending_approval",
-            });
-            setReferenceId(result.reference_id);
-            setShowConfirmation(true);
-            return; // skip the standalone credit-consumption path below
-          }
-
-          // Consume credit ONLY after successful booking creation!
-          try {
-            const reservation = await consumeAccess("expert_consultation");
-            if (reservation.allowed && reservation.data?.remaining !== undefined) {
-              setRemainingConsultations(reservation.data.remaining);
-            }
-          } catch (consumeErr) {
-            console.error("Failed to consume credit after booking:", consumeErr);
-          }
-
-          // Free booking -> show confirmation directly!
+          onSave?.({
+            referenceId: String(result.reference_id ?? result.id),
+            referenceDate: formData.selected_slot
+              ? new Date(formData.selected_slot).toISOString()
+              : new Date().toISOString(),
+            location: "Remote (video call)",
+            status: "pending_approval",
+          });
           setReferenceId(result.reference_id);
           setShowConfirmation(true);
-          fetchTimeSlots();
+          return;
         } else {
           const errorData = await response.json().catch(() => ({}));
-          console.error("Submission failed:", errorData);
-          showToast(`Failed to submit: ${errorData.error || "Check console for details"}`, "error");
+          throw new Error(errorData.error || "Failed to submit consultation");
         }
       } else {
-        // Direct checkout for paid bookings (decoupling reservation from API hit before checkout)
-        if (!user?.id) {
-          showToast("User session not found. Please log in again.", "error");
-          return;
-        }
+        // Standalone mode: create an unpaid draft (the server marks it pending), then
+        // pay for it. A retry after a failed payment reuses the same draft.
+        let draft = pendingDraftRef.current;
+        if (!draft) {
+          const payload = {
+            ...formData,
+            whatsapp_phone: finalPhoneStr,
+            attachments: uploadedPaths,
+            selected_slot: formData.selected_slot?.toISOString(),
+            alternate_slots: formData.alternate_slots?.map((slot) => slot.toISOString()),
+            source: "standalone",
+          };
 
-        const consultationDetails = {
-          issue_category: formData.issue_category,
-          visa_category: formData.visa_category,
-          case_stage: formData.case_stage,
-          urgency: formData.urgency || "normal",
-          preferred_language: formData.preferred_language || "English",
-          full_name: formData.full_name,
-          email: formData.email,
-          whatsapp_phone: finalPhoneStr,
-          embassy_consulate: formData.embassy_consulate || "",
-          case_summary: formData.case_summary,
-          attachments: uploadedPaths,
-          selected_slot: formData.selected_slot?.toISOString(),
-          alternate_slots: formData.alternate_slots?.map((slot) => slot.toISOString()) || [],
-        };
-
-        try {
-          const stripeRes = await fetch("/api/stripe/checkout", {
+          const response = await fetch("/api/consultation", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              consultationDetails,
-            }),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
           });
 
-          const stripeData = await stripeRes.json();
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || "Failed to create consultation request");
+          }
+          draft = { id: result.id as string, referenceId: result.reference_id as string };
+          pendingDraftRef.current = draft;
+        }
 
-          if (!stripeRes.ok) {
-            throw new Error(stripeData.error || "Failed to create checkout session");
+        const bookingId = draft.id;
+        const result = { reference_id: draft.referenceId };
+
+        // Deduct 99 credits atomically
+        try {
+          const deductResult = await wallet.deductServiceBooking("book-a-consultation", bookingId);
+
+          if (deductResult.body.success) {
+            pendingDraftRef.current = null;
+            setReferenceId(result.reference_id);
+            setShowConfirmation(true);
+            fetchTimeSlots();
+            return;
           }
 
-          if (stripeData.url) {
-            window.location.href = stripeData.url;
-            return; // Redirecting to Stripe
-          } else {
-            throw new Error("No checkout URL returned");
+          if (deductResult.status === 402) {
+            const deficitAmount = deductResult.body.deficit ?? costCredits;
+            wallet.openTopup({ amount: deductResult.body.topupAmount ?? deficitAmount });
+            showToast(
+              `Insufficient credits. Please top up ${deficitAmount} credits to complete your booking.`,
+              "error"
+            );
+            setLoading(false);
+            return;
           }
-        } catch (stripeErr: any) {
-          console.error("Checkout redirection failed:", stripeErr);
-          showToast(`Redirection failed: ${stripeErr.message || stripeErr}`, "error");
+
+          console.error("Credit deduction failed:", deductResult.body.error);
+          showToast(serviceBookingErrorMessage(deductResult.body.error), "error");
+          setLoading(false);
+          return;
+        } catch (deductErr: unknown) {
+          console.error("Credit deduction failed:", deductErr);
+          showToast(serviceBookingErrorMessage("NETWORK_ERROR"), "error");
+          setLoading(false);
+          return;
         }
       }
     } catch (error) {
       console.error("Submission error:", error);
-      showToast("An error occurred during submission.", "error");
+      showToast(
+        error instanceof Error ? error.message : "An error occurred during submission.",
+        "error"
+      );
     } finally {
       setLoading(false);
     }
@@ -1160,9 +1170,7 @@ export default function BookConsultationTool({
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Issue Category *
-                </label>
+                <FieldLabel title="Issue Category" />
                 <CustomDropdown
                   value={formData.issue_category}
                   onChange={(value) => {
@@ -1186,7 +1194,7 @@ export default function BookConsultationTool({
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">Case Stage *</label>
+                <FieldLabel title="Case Stage" />
                 <CustomDropdown
                   value={formData.case_stage}
                   onChange={(value) => {
@@ -1222,7 +1230,7 @@ export default function BookConsultationTool({
                 />
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">Urgency *</label>
+                <FieldLabel title="Urgency" />
                 <CustomDropdown
                   value={formData.urgency}
                   onChange={(value) => {
@@ -1249,7 +1257,7 @@ export default function BookConsultationTool({
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">Full Name *</label>
+                <FieldLabel title="Full Name" />
                 <div className="relative">
                   <User className="absolute top-3.5 left-3 h-5 w-5 text-gray-400" />
                   <input
@@ -1284,9 +1292,7 @@ export default function BookConsultationTool({
                 )}
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Email Address *
-                </label>
+                <FieldLabel title="Email Address" />
                 <div className="relative">
                   <Mail className="absolute top-3.5 left-3 h-5 w-5 text-gray-400" />
                   <input
@@ -1321,9 +1327,7 @@ export default function BookConsultationTool({
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  WhatsApp Phone *
-                </label>
+                <FieldLabel title="WhatsApp Phone" />
                 <PhoneInput
                   value={formData.whatsapp_phone || ""}
                   onChange={(value) => {
@@ -1346,7 +1350,7 @@ export default function BookConsultationTool({
                 )}
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">Language *</label>
+                <FieldLabel title="Preferred Language" />
                 <CustomDropdown
                   value={formData.preferred_language}
                   onChange={(value) => {
@@ -1420,9 +1424,7 @@ export default function BookConsultationTool({
               )}
             </div>
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
-                Detailed Case Summary *
-              </label>
+              <FieldLabel title="Detailed Case Summary" />
               <textarea
                 value={formData.case_summary}
                 onChange={(e) => {
@@ -1453,35 +1455,37 @@ export default function BookConsultationTool({
                 <p className="mt-1 text-sm text-red-600">{errors.case_summary}</p>
               )}
             </div>
-            <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5">
-              <label className="group flex cursor-pointer items-start gap-3">
-                <div className="relative mt-0.5 flex h-5 items-center">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={formData.consent}
-                    onChange={(e) => {
-                      handleInputChange("consent", e.target.checked);
-                      // Clear error when user checks the box
-                      if (errors.consent && e.target.checked) {
-                        setErrors((prev) => {
-                          const newErrors = { ...prev };
-                          delete newErrors.consent;
-                          return newErrors;
-                        });
-                      }
-                    }}
-                    className={`h-4 w-4 cursor-pointer rounded text-teal-600 focus:ring-teal-500 ${
-                      errors.consent ? "border-red-500" : "border-gray-300"
-                    }`}
-                  />
-                </div>
-                <span className="text-xs leading-relaxed font-medium text-gray-600 transition-colors group-hover:text-teal-900">
+            <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5 sm:p-6">
+              <label className="group flex cursor-pointer items-start gap-3.5">
+                <input
+                  type="checkbox"
+                  required
+                  checked={formData.consent}
+                  onChange={(e) => {
+                    handleInputChange("consent", e.target.checked);
+
+                    if (errors.consent && e.target.checked) {
+                      setErrors((prev) => {
+                        const newErrors = { ...prev };
+                        delete newErrors.consent;
+                        return newErrors;
+                      });
+                    }
+                  }}
+                  className={`mt-0.5 h-3 w-3 shrink-0 cursor-pointer rounded border ${
+                    errors.consent ? "border-red-500" : "border-gray-300"
+                  } text-teal-600 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2`}
+                />
+
+                <span className="min-w-0 flex-1 pl-2 text-[14px] leading-6 font-medium text-gray-600 transition-colors group-hover:text-teal-900">
                   I consent to being contacted via email and WhatsApp. I understand this
                   consultation provides general guidance and does not constitute legal advice.
                 </span>
               </label>
-              {errors.consent && <p className="mt-1 text-sm text-red-600">{errors.consent}</p>}
+
+              {errors.consent && (
+                <p className="mt-2.5 pl-[30px] text-sm text-red-600">{errors.consent}</p>
+              )}
             </div>
           </div>
         );
@@ -2316,14 +2320,10 @@ export default function BookConsultationTool({
                 </p>
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-md">
-                {tier !== "free" ? (
-                  <span
-                    aria-hidden="true"
-                    className={`plan-icon plan-icon--${tier}`}
-                    style={{ width: 28, height: 28, flexShrink: 0 }}
-                  />
-                ) : null}
-                <span className="text-sm font-semibold capitalize">{tier} Plan</span>
+                <Coins className="h-4 w-4 text-amber-300" />
+                <span className="text-sm font-semibold">
+                  {wallet.isLoading ? "..." : `${wallet.balance ?? 0} Credits Available`}
+                </span>
               </div>
             </div>
 
@@ -2411,7 +2411,7 @@ export default function BookConsultationTool({
                 </div> */}
               </div>
 
-              {/* Shopping Cart Summary & Payment Choice */}
+              {/* Price Breakdown & Wallet Credits */}
               <div className="space-y-6 md:col-span-2">
                 <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/60 bg-slate-50/55 p-6 shadow-sm">
                   <div>
@@ -2424,157 +2424,31 @@ export default function BookConsultationTool({
                     <div className="space-y-4">
                       <div className="flex items-center justify-between text-sm">
                         <span className="font-medium text-slate-600">1x Expert Consultation</span>
-                        <span className="font-bold text-slate-800">$99.00</span>
+                        <span className="font-bold text-slate-800">99 Credits ($99.00)</span>
                       </div>
 
-                      {/* Plan Discounts / Benefits */}
-                      {hasCredit && useCreditIfAvailable ? (
-                        <div className="flex items-center justify-between text-sm text-green-600">
-                          <span className="flex items-center gap-1 font-semibold">
-                            <Sparkles className="h-3.5 w-3.5 animate-pulse" />
-                            Consultation Credit Applied
-                          </span>
-                          <span className="font-bold">-$99.00</span>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="font-medium text-slate-600">Wallet Balance</span>
+                        <span className="font-bold text-slate-800">
+                          {wallet.isLoading ? "..." : `${wallet.balance ?? 0} Credits`}
+                        </span>
+                      </div>
+
+                      {hasWalletCredits && (
+                        <div className="flex items-center justify-between text-sm text-[#0d7377]">
+                          <span className="font-medium">Balance After Booking</span>
+                          <span className="font-bold">{(wallet.balance ?? 99) - 99} Credits</span>
                         </div>
-                      ) : null}
+                      )}
 
                       <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-4">
                         <span className="text-base font-bold text-slate-900">Total Due</span>
                         <span className="text-xl font-black text-slate-900">
-                          {hasCredit && useCreditIfAvailable ? "$0.00" : "$99.00"}
+                          99 Credits ($99.00)
                         </span>
                       </div>
                     </div>
-
-                    {/* Show available credits message */}
-                    {remainingConsultations !== null && (
-                      <div className="mt-5 flex items-center gap-2 rounded-xl border border-amber-100 bg-amber-50 p-3">
-                        <Crown className="h-4 w-4 flex-shrink-0 text-amber-500" />
-                        <span className="text-[11px] font-bold text-amber-800">
-                          {remainingConsultations === 0
-                            ? "No consultation credits left — pay $99 for this booking or buy an add-on."
-                            : useCreditIfAvailable
-                              ? `${Math.max(remainingConsultations - 1, 0)} consultation credits left after this booking`
-                              : `${remainingConsultations} consultation credits left`}
-                        </span>
-                      </div>
-                    )}
                   </div>
-
-                  {/* Credit Choice Selection if credits are available */}
-                  {hasCredit && (
-                    <div className="mt-6 border-t border-slate-200 pt-5">
-                      <p className="mb-3 text-xs font-bold tracking-wide text-slate-900 uppercase">
-                        Redemption Method
-                      </p>
-
-                      <div className="space-y-3">
-                        <div
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setUseCreditIfAvailable(true);
-                          }}
-                          className={cn(
-                            "flex cursor-pointer items-center justify-between rounded-xl border-2 p-3.5 transition-all duration-200",
-                            useCreditIfAvailable
-                              ? "border-teal-600 bg-teal-50/50 shadow-xs"
-                              : "border-slate-200 hover:border-slate-300"
-                          )}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={cn(
-                                "flex h-4 w-4 items-center justify-center rounded-full border",
-                                useCreditIfAvailable
-                                  ? "border-teal-600 bg-teal-600"
-                                  : "border-slate-300"
-                              )}
-                            >
-                              {useCreditIfAvailable && (
-                                <div className="h-1.5 w-1.5 rounded-full bg-white" />
-                              )}
-                            </div>
-                            <div>
-                              <p className="text-xs font-bold text-slate-900">
-                                Use Plan Credit (Free)
-                              </p>
-                              <p className="mt-0.5 text-[10px] font-medium text-teal-700">
-                                Consume 1 credit (
-                                {useCreditIfAvailable
-                                  ? `${remainingConsultations - 1} left after booking`
-                                  : `${remainingConsultations} available`}
-                                )
-                              </p>
-                            </div>
-                          </div>
-                          <Crown
-                            className={cn(
-                              "h-5 w-5",
-                              useCreditIfAvailable ? "text-amber-500" : "text-slate-400"
-                            )}
-                          />
-                        </div>
-
-                        <div
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setUseCreditIfAvailable(false);
-                          }}
-                          className={cn(
-                            "flex cursor-pointer items-center justify-between rounded-xl border-2 p-3.5 transition-all duration-200",
-                            !useCreditIfAvailable
-                              ? "border-teal-600 bg-teal-50/50 shadow-xs"
-                              : "border-slate-200 hover:border-slate-300"
-                          )}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={cn(
-                                "flex h-4 w-4 items-center justify-center rounded-full border",
-                                !useCreditIfAvailable
-                                  ? "border-teal-600 bg-teal-600"
-                                  : "border-slate-300"
-                              )}
-                            >
-                              {!useCreditIfAvailable && (
-                                <div className="h-1.5 w-1.5 rounded-full bg-white" />
-                              )}
-                            </div>
-                            <div>
-                              <p className="text-xs font-bold text-slate-900">
-                                Pay with Card ($99)
-                              </p>
-                              <p className="mt-0.5 text-[10px] text-slate-500">
-                                Save your credits for future use
-                              </p>
-                            </div>
-                          </div>
-                          <CreditCard
-                            className={cn(
-                              "h-5 w-5",
-                              !useCreditIfAvailable ? "text-teal-600" : "text-slate-400"
-                            )}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Show Checkout badge if paying */}
-                  {(!hasCredit || !useCreditIfAvailable) && (
-                    <div className="mt-5 flex items-start gap-3 rounded-xl border border-teal-100 bg-teal-50 p-4">
-                      <CreditCard className="mt-0.5 h-5 w-5 flex-shrink-0 text-teal-600" />
-                      <div>
-                        <p className="text-xs font-bold text-teal-800">Secure Card Checkout</p>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-teal-700/80">
-                          Payment is processed securely via Stripe. All major credit and debit cards
-                          accepted.
-                        </p>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
@@ -2588,165 +2462,132 @@ export default function BookConsultationTool({
 
   if (activeView === ("requests" as "booking" | "requests")) {
     return (
-      <div className="bg-gray-50 pt-[55px] pb-12">
-        <div className="relative mb-10 overflow-hidden bg-linear-to-r from-teal-800 to-teal-600 py-12 text-white shadow-lg">
-          <div className="relative z-10 w-full px-4">
-            <div className="mb-4 flex items-center justify-between">
-              <h1 className="text-3xl font-black tracking-tight">
-                My <span className="text-teal-200">Requests</span>
-              </h1>
-              <Button
-                onClick={() => setActiveView("booking")}
-                variant="outline"
-                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
-              >
-                New Request
-              </Button>
-            </div>
-            <p className="font-light text-teal-50">
-              Track and manage your existing consultation requests.
-            </p>
-          </div>
-          <Globe className="absolute -top-20 -right-20 h-64 w-64 -rotate-12 transform text-white/5" />
-        </div>
-
-        <div className="mx-auto w-full px-4">
-          <div className="min-h-100 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
-            <div className="flex flex-col items-center justify-between gap-4 border-b bg-gray-50 p-6 sm:flex-row">
-              <div className="relative w-full sm:max-w-md">
+      <div className="bg-white pt-[55px]">
+        <ServiceSkinShell
+          service="consult"
+          title="Expert consultation"
+          tagline="Track and manage your consultation requests"
+          steps={[]}
+          current={-1}
+          kicker={null}
+          heading="My requests"
+          subheading="Every consultation you have booked, with its status and any times the expert has suggested."
+          faq={SERVICE_SKIN_FAQ.consult}
+          hideSwitcher
+          layout="page"
+          topOffset={60}
+          viewportOffset={60}
+          paneFooter={
+            <button type="button" className="svk-link" onClick={() => setActiveView("booking")}>
+              Book a new consultation
+            </button>
+          }
+        >
+          <div>
+            <div className="mb-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <div className="relative w-full">
                 <input
                   type="text"
                   placeholder="Search by name, email or Reference ID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && fetchUserBookings(searchQuery)}
-                  className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm transition focus:ring-2 focus:ring-teal-500"
+                  className="w-full pr-4 pl-10"
                 />
-                <Globe className="absolute top-2.5 left-3 h-4 w-4 text-gray-400" />
+                <Globe className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400" />
               </div>
-              <Button
+              <button
+                type="button"
                 onClick={() => fetchUserBookings(searchQuery)}
-                className="bg-teal-600 py-2 text-sm"
+                className="svk-btn svk-btn-pri sm:flex-none"
               >
                 Search
-              </Button>
+              </button>
             </div>
 
-            <div className="p-6">
+            <div>
               {loading ? (
                 <div className="flex justify-center py-20">
                   <Loader size="md" />
                 </div>
               ) : userBookings.length === 0 ? (
-                <div className="py-20 text-center">
-                  <Calendar className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                  <h3 className="text-lg font-medium text-gray-900">No requests found</h3>
-                  <p className="mt-1 text-gray-500">
-                    We couldn&#39;t find any requests matching your criteria.
-                  </p>
-                </div>
+                <ServiceRequestEmpty
+                  title="No requests found"
+                  body="We could not find any requests matching your search."
+                />
               ) : (
-                <div className="space-y-4">
-                  {userBookings.map((booking: Booking) => (
-                    <div
-                      key={booking.id}
-                      className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-5 transition hover:border-teal-200 hover:shadow-md"
-                    >
-                      {/* Top Header Row */}
-                      <div className="flex flex-col items-start justify-between gap-2 border-b border-gray-100 pb-3 sm:flex-row sm:items-center">
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-md bg-teal-50 px-2.5 py-1 font-mono text-xs font-bold text-teal-700">
-                            {booking.reference_id}
-                          </span>
-                          <span
-                            className={cn(
-                              "flex items-center gap-1 rounded-md px-2.5 py-1 text-[10px] font-black uppercase",
-                              booking.status === "confirmed"
-                                ? "bg-green-100 text-green-700"
-                                : booking.status === "pending_approval"
-                                  ? "bg-yellow-100 text-yellow-700"
-                                  : booking.status === "alternatives_proposed"
-                                    ? "bg-purple-100 text-purple-700"
-                                    : "bg-gray-100 text-gray-700"
+                <ServiceRequestList
+                  items={userBookings.map((booking: Booking) => {
+                    const issueLabel =
+                      issueCategories.find((c) => c.value === booking.issue_category)?.label ||
+                      booking.issue_category;
+                    const hasAlternatives =
+                      booking.status === "alternatives_proposed" &&
+                      !!booking.alternate_slots &&
+                      booking.alternate_slots.length > 0;
+                    return {
+                      id: booking.id,
+                      title: new Date(booking.selected_slot).toLocaleString(undefined, {
+                        weekday: "short",
+                        month: "short",
+                        day: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                      }),
+                      subtitle: [booking.full_name, booking.visa_category, issueLabel]
+                        .filter(Boolean)
+                        .join(" - "),
+                      meta: `Ref ${booking.reference_id}`,
+                      status: {
+                        label: (booking.status || "").replace(/_/g, " "),
+                        tone: CONSULT_STATUS_TONE[booking.status] ?? "neutral",
+                      },
+                      children:
+                        booking.admin_notes || hasAlternatives ? (
+                          <>
+                            {hasAlternatives && (
+                              <div>
+                                <p className="mb-2">
+                                  The expert suggested these times. Pick one to confirm it.
+                                </p>
+                                <div className="svk-alt-times">
+                                  {booking.alternate_slots!.map((slot: string, idx: number) => (
+                                    <button
+                                      key={idx}
+                                      type="button"
+                                      onClick={() =>
+                                        handleAcceptAlternative(booking.id, new Date(slot))
+                                      }
+                                    >
+                                      {new Date(slot).toLocaleDateString(undefined, {
+                                        month: "short",
+                                        day: "numeric",
+                                      })}{" "}
+                                      at{" "}
+                                      {new Date(slot).toLocaleTimeString([], {
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                      })}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
                             )}
-                          >
-                            {booking.status?.replace("_", " ")}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                          <span className="font-medium text-gray-400">Requested Date:</span>
-                          <span className="text-gray-750 rounded bg-gray-50 px-2 py-0.5 font-semibold">
-                            {new Date(booking.selected_slot).toLocaleString(undefined, {
-                              month: "short",
-                              day: "numeric",
-                              hour: "numeric",
-                              minute: "2-digit",
-                            })}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Content Row */}
-                      <div className="space-y-3">
-                        <div className="space-y-1">
-                          <p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">
-                            Applicant
-                          </p>
-                          <h4 className="text-base leading-tight font-extrabold text-gray-900">
-                            {booking.full_name}
-                          </h4>
-                          <p className="mt-1 text-xs text-gray-500">
-                            Case Stage:{" "}
-                            <span className="font-semibold text-gray-700">
-                              {booking.visa_category} • {booking.issue_category}
-                            </span>
-                          </p>
-                        </div>
-
-                        {booking.admin_notes && (
-                          <CollapsibleAdminNotes notes={booking.admin_notes} />
-                        )}
-                      </div>
-
-                      {/* Alternatives Row */}
-                      {booking.status === "alternatives_proposed" &&
-                        booking.alternate_slots &&
-                        booking.alternate_slots.length > 0 && (
-                          <div className="mt-1 rounded-xl border border-purple-100 bg-purple-50 p-4">
-                            <p className="text-purple-750 mb-2 text-[10px] font-black uppercase">
-                              Alternative Slots Proposed by Admin:
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                              {booking.alternate_slots.map((slot: string, idx: number) => (
-                                <Button
-                                  key={idx}
-                                  onClick={() =>
-                                    handleAcceptAlternative(booking.id, new Date(slot))
-                                  }
-                                  variant="outline"
-                                  className="hover:bg-purple-650 hover:border-purple-650 text-purple-755 h-auto border-purple-200 bg-white px-3 py-1.5 text-[10px] font-semibold transition-colors hover:text-white"
-                                >
-                                  {new Date(slot).toLocaleDateString(undefined, {
-                                    month: "short",
-                                    day: "numeric",
-                                  })}{" "}
-                                  @{" "}
-                                  {new Date(slot).toLocaleTimeString([], {
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })}
-                                </Button>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                    </div>
-                  ))}
-                </div>
+                            {booking.admin_notes && (
+                              <details>
+                                <summary>Note from our team</summary>
+                                <p>{booking.admin_notes}</p>
+                              </details>
+                            )}
+                          </>
+                        ) : undefined,
+                    };
+                  })}
+                />
               )}
             </div>
           </div>
-        </div>
+        </ServiceSkinShell>
       </div>
     );
   }
@@ -2806,39 +2647,31 @@ export default function BookConsultationTool({
   if (!isOpen) return null;
 
   const consultTotalSteps = isJourney ? 3 : 4;
-  // Metro-line stations. In journey mode the Checkout station is dropped (payment is
-  // handled by the plan/tier gate, not in-wizard Stripe), so the wizard finalizes from
-  // Select Time — mirroring how MedicalAppointmentTool removes its checkout step in
-  // journey (`medTotalSteps = isJourney ? 7 : 8`).
-  const consultMetroSteps = [
-    { step: 1, label: "Case Details", icon: FileText },
-    { step: 2, label: "Contact Info", icon: User },
-    { step: 3, label: "Select Time", icon: Clock },
-    ...(isJourney ? [] : [{ step: 4, label: "Checkout", icon: CreditCard }]),
-  ];
+  // Journey mode has no checkout step: the plan covers payment, so the wizard
+  // finalizes from "Pick a time" (same as Medical / PCC).
   const consultCurrentStep = Math.min(currentStep, consultTotalSteps);
-  const consultProgressPct = Math.min(
-    100,
-    Math.round(((consultCurrentStep - 1) / (consultTotalSteps - 1)) * 100)
-  );
+
+  const consultHeads: Array<[string, string]> = [
+    ["What do you need help with?", "Pick the closest topic. An expert reads it before your call."],
+    ["How can we reach you?", "We send your booking details here."],
+    ["When suits you?", "Pick a day, then a time that works for you."],
+    ["Check and confirm", "Make sure everything looks right before you book."],
+  ];
+  const consultShowIntro = isJourney && !started;
+  const consultHead = consultHeads[consultCurrentStep - 1] ?? consultHeads[0];
 
   return (
     <div
       className={
         isJourney
           ? embedded
-            ? started
-              ? "w-full bg-white font-sans"
-              : "w-full font-sans"
+            ? "w-full font-sans"
             : "animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[150] flex flex-col overflow-hidden bg-white font-sans duration-[0.28s] ease-in-out"
-          : "bg-gray-50 pt-[55px] pb-12"
+          : "bg-white pt-[55px]"
       }
     >
-      {/* Journey topbar — mirrors Medical/PCC exactly (Close button + progress bar + step counter).
-          Uses `shrink-0` (not `sticky`) because the outer wrapper is a flex column with
-          `overflow-hidden`; the scrollable region lives one level deeper. In `embedded`
-          mode this topbar is dropped entirely and the RoadmapLayoutEngine breadcrumb
-          (Dashboard › Expert Consultation › ✕) provides close/back instead. */}
+      {/* Journey overlay topbar: Close only. Progress lives in the service pane. In
+          `embedded` mode the RoadmapLayoutEngine breadcrumb provides close/back instead. */}
       {isJourney && !embedded && (
         <div className="z-10 flex h-[64px] shrink-0 items-center gap-3 border-b border-[#d0e4f7] bg-white px-4 sm:gap-4 sm:px-6">
           <button
@@ -2848,323 +2681,154 @@ export default function BookConsultationTool({
           >
             <CloseIcon size={16} strokeWidth={2} />
           </button>
-          <div className="h-[5px] min-w-4 flex-1 overflow-hidden rounded-[10px] bg-[#d0e4f7]">
-            <div
-              className="h-full transition-all duration-500"
-              style={{ width: `${consultProgressPct}%`, backgroundColor: "#0f766e" }}
-            />
-          </div>
+          <div className="flex-1" />
           <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#6b8097]">
-            Step {consultCurrentStep} of {consultTotalSteps}
+            {consultShowIntro
+              ? "Expert consultation"
+              : `Step ${consultCurrentStep} of ${consultTotalSteps}`}
           </div>
         </div>
       )}
 
-      {/* Standalone-only hero: gradient banner, credits pill, Book New / My Requests tabs.
-          Journey mode replaces all of that with the topbar above, and the wizard's own
-          intro screen already explains what the service does. */}
-      {!isJourney && (
-        <div className="relative mb-10 overflow-hidden bg-linear-to-r from-teal-800 to-teal-600 py-16 text-white">
-          <div className="relative z-10 w-full px-4">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      {/* Single scroll region in journey overlay mode (outer is fixed + overflow-hidden). */}
+      <div className={cn(isJourney && !embedded && "min-h-0 flex-1 overflow-y-auto")}>
+        {activeView === "booking" && (
+          <ServiceSkinShell
+            service="consult"
+            title="Expert consultation"
+            tagline={SERVICE_SKIN_TAGLINE.consult}
+            steps={["Your case", "Contact", "Pick a time", ...(isJourney ? [] : ["Review & pay"])]}
+            current={consultShowIntro ? -1 : consultCurrentStep - 1}
+            onStepSelect={consultShowIntro ? undefined : (j) => setCurrentStep(j + 1)}
+            heading={
+              consultShowIntro ? "Book your expert consultation through Rahvana" : consultHead[0]
+            }
+            subheading={
+              consultShowIntro
+                ? "Rahvana connects you one-on-one with a U.S. immigration expert who will review your case, answer your questions, and help you plan the next step."
+                : consultHead[1]
+            }
+            kicker={consultShowIntro ? "Rahvana consultation service" : undefined}
+            timeEstimate="3 min"
+            faq={SERVICE_SKIN_FAQ.consult}
+            layout={isJourney ? (embedded ? "embedded" : "overlay") : "page"}
+            topOffset={isJourney ? 0 : 60}
+            viewportOffset={isJourney ? (embedded ? 0 : 64) : 60}
+            onRequests={!isJourney ? () => setActiveView("requests") : undefined}
+          >
+            {consultShowIntro ? (
               <div>
-                <h1 className="mb-4 text-4xl font-black md:text-5xl">
-                  Book <span className="text-teal-200">Expert Consultation</span>
-                </h1>
-                <p className="max-w-2xl text-xl font-light text-teal-50">
-                  Personalized guidance for your U.S. immigration journey.
-                </p>
-                {remainingConsultations !== null && (
-                  <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm">
-                    <Crown className="h-4 w-4 text-amber-200" />
-                    {consultationCreditsLoading ? (
-                      <span>Loading consultation credits...</span>
-                    ) : (
-                      <span>
-                        Remaining consultation credits:{" "}
-                        {currentStep === 4 &&
-                        useCreditIfAvailable &&
-                        remainingConsultations !== null &&
-                        remainingConsultations > 0
-                          ? remainingConsultations - 1
-                          : remainingConsultations}
-                        /{consultationCreditLimit}
-                      </span>
-                    )}
+                {existingRequests && existingRequests.length > 0 && (
+                  <div className="mb-6">
+                    <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
+                      Your Consultations
+                    </div>
+                    <div className="space-y-4">
+                      {existingRequests.map((req) => (
+                        <ConsultationRequestCard key={req.id} req={req} />
+                      ))}
+                    </div>
                   </div>
                 )}
-              </div>
-              <div className="flex shrink-0 flex-col items-start gap-4 md:items-end">
-                <QuickAccessButton
-                  item={{
-                    id: "book-a-consultation",
-                    title: "Book Consultation",
-                    href: "/book-consultation",
-                    icon_name: "Briefcase",
-                  }}
-                  className="!border-white/25 !text-white hover:!bg-white/20 focus-visible:ring-white/50"
-                />
-                <div className="flex gap-3">
-                  <Button
-                    onClick={() => setActiveView("booking")}
-                    className={cn(
-                      "flex items-center gap-2 rounded-full px-6 py-2 text-sm font-bold",
-                      "transition-colors duration-200",
-                      "focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
-                      activeView === "booking"
-                        ? "!bg-white !text-teal-800 shadow-lg hover:!bg-white hover:!text-teal-800"
-                        : "!border !border-white/25 !bg-white/10 !text-white hover:!border-white/40 hover:!bg-white/20 hover:!text-white active:!bg-white/25"
-                    )}
-                  >
-                    Book New
-                  </Button>
 
-                  <Button
-                    onClick={() => setActiveView("requests")}
-                    className={cn(
-                      "rounded-full px-6 py-2 text-sm font-bold",
-                      "transition-colors duration-200",
-                      "focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
-                      activeView === "requests"
-                        ? "!bg-white !text-teal-800 shadow-lg hover:!bg-white hover:!text-teal-800"
-                        : "!border !border-white/25 !bg-white/10 !text-white hover:!border-white/40 hover:!bg-white/20 hover:!text-white active:!bg-white/25"
-                    )}
-                  >
-                    My Requests
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <Globe className="absolute -right-20 -bottom-20 h-80 w-80 text-white/5" />
-        </div>
-      )}
-
-      {/* Scrollable content region — in journey mode this is the single scroll bar
-          (fixed inset-0 flex-col + overflow-hidden outer means the outer doesn't
-          scroll, so no double scroll with the wizard's internal calendar). In
-          standalone mode this wrapper is a passthrough with no styling. */}
-      <div className={cn(isJourney && !embedded && "min-h-0 flex-1 overflow-y-auto")}>
-        <div className={cn("relative z-20 mx-auto max-w-7xl px-4", isJourney && "py-6 sm:py-8")}>
-          {/* Journey mode: intro header shown once the wizard has started. Placed inside the
-              scrollable region so it scrolls away with the content (not pinned). */}
-          {isJourney && started && (
-            <div className="mb-5 px-1 text-center">
-              <h1 className="flex items-center justify-center gap-2.5 text-xl font-bold text-gray-900">
-                <div className="bg-primary/10 shrink-0 rounded-xl p-2">
-                  <MessageCircle className="text-primary" size={22} />
-                </div>
-                Book Expert Consultation
-              </h1>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Get targeted 30-minute guidance from a specialist for your specific case.
-              </p>
-            </div>
-          )}
-
-          {activeView === "booking" && (
-            <div
-              className={cn(
-                "slide-up overflow-hidden rounded-3xl",
-                // Journey intro step: transparent so the page shows through (matches
-                // Medical/PCC). Once the wizard starts (and in standalone) keep the
-                // framed white card.
-                isJourney && !started
-                  ? "bg-transparent"
-                  : "border border-teal-100 bg-white shadow-2xl"
-              )}
-            >
-              {/* Improved Progress Tracker — metro-line stepper.
-                Journey mode: hidden on the intro screen (before `started`), shown once the
-                wizard is running so the metro line matches step 1..4 progress.
-                Standalone mode: always shown below the hero. */}
-              {(!isJourney || started) && (
-                <div className="border-b border-gray-100 bg-gray-50/50 px-3 py-6 sm:p-8">
-                  <div className="relative mx-auto flex max-w-2xl items-start justify-between">
-                    {/* Connecting rail — inset so it runs exactly dot-to-dot
-                    (first/last station centers sit at 12.5% / 87.5% of the row) */}
-                    <div
-                      className="absolute top-4 -z-10 h-0.5 bg-gray-200 sm:top-5"
-                      style={{
-                        left: `${50 / consultMetroSteps.length}%`,
-                        right: `${50 / consultMetroSteps.length}%`,
-                      }}
+                {statusLoading ? (
+                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+                    <svg
+                      className="h-4 w-4 animate-spin text-teal-600"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
                     >
-                      <div
-                        className="h-full bg-teal-600 transition-all duration-500"
-                        style={{ width: `${((currentStep - 1) / (consultTotalSteps - 1)) * 100}%` }}
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
                       />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
+                      />
+                    </svg>
+                    <span className="text-sm text-slate-600">
+                      Checking your existing consultations...
+                    </span>
+                  </div>
+                ) : locked ? (
+                  <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <div className="text-sm leading-relaxed text-amber-900">
+                      {lockHint ??
+                        "You already have an active consultation. You can book another once its session takes place."}
                     </div>
-
-                    {consultMetroSteps.map((item) => (
-                      <div
-                        key={item.step}
-                        className="flex flex-1 flex-col items-center gap-1.5 px-0.5 sm:gap-2"
-                      >
-                        <div
-                          className={cn(
-                            "flex h-8 w-8 items-center justify-center rounded-full border-2 transition-all duration-300 sm:h-10 sm:w-10",
-                            currentStep >= item.step
-                              ? "border-teal-600 bg-teal-600 text-white shadow-lg shadow-teal-200"
-                              : "border-gray-200 bg-white text-gray-400"
-                          )}
-                        >
-                          {currentStep > item.step ? (
-                            <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-                          ) : (
-                            <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                          )}
-                        </div>
-                        <span
-                          className={cn(
-                            "text-center text-[10px] leading-tight font-bold tracking-tight uppercase sm:text-xs",
-                            currentStep >= item.step ? "text-teal-900" : "text-gray-400"
-                          )}
-                        >
-                          {item.label}
-                        </span>
-                      </div>
-                    ))}
                   </div>
-                </div>
-              )}
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setStarted(true)}
+                    className="svk-btn svk-btn-pri w-full"
+                  >
+                    Start Consultation Service
+                  </button>
+                )}
 
-              {/* Journey mode: three-state intro mirrors Medical/PCC exactly —
-                eyebrow + heading + description + framed card containing service blurb,
-                existing-request cards (if any), and one of:
-                  statusLoading → slate/teal "Checking…" row.
-                  locked        → amber Lock banner with full-sentence lockHint.
-                  else          → teal "Start Consultation Service" CTA that flips `started`.
-                Standalone mode skips this whole block (the wizard is revealed immediately). */}
-              {isJourney && !started && (
-                <div className="mx-auto w-full max-w-2xl px-5 py-8">
-                  <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
-                    Rahvana Consultation Service
-                  </div>
-                  <h2 className="mb-2 text-2xl font-bold text-slate-900">
-                    Book your expert consultation through Rahvana
-                  </h2>
-                  <p className="mb-8 text-sm leading-relaxed text-slate-600">
-                    Rahvana connects you one-on-one with a U.S. immigration expert who will review
-                    your case, answer your questions, and help you plan the next step. Start the
-                    booking service below to describe your case and pick a slot.
-                  </p>
-
-                  <div className="rounded-2xl bg-slate-50 p-6">
-                    {existingRequests && existingRequests.length > 0 && (
-                      <div className="mb-6">
-                        <div className="mb-2 text-[11px] font-bold tracking-widest text-teal-700 uppercase">
-                          Your Consultations
-                        </div>
-                        <div className="space-y-4">
-                          {existingRequests.map((req) => (
-                            <ConsultationRequestCard key={req.id} req={req} />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {statusLoading ? (
-                      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
-                        <svg
-                          className="h-4 w-4 animate-spin text-[#0d7377]"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          />
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"
-                          />
-                        </svg>
-                        <span className="text-sm text-slate-600">
-                          Checking your existing consultations…
-                        </span>
-                      </div>
-                    ) : locked ? (
-                      <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5">
-                        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                        <div className="text-sm leading-relaxed text-amber-900">
-                          {lockHint ??
-                            "You already have an active consultation. You can book another once its session takes place."}
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setStarted(true)}
-                        className="w-full cursor-pointer rounded-xl bg-teal-700 py-3.5 font-bold text-white transition-colors hover:bg-teal-800"
-                      >
-                        Start Consultation Service
-                      </button>
-                    )}
-                  </div>
-
-                  <p className="mt-6 text-center text-[11.5px] leading-[1.65] text-[#6b8097]">
-                    Consultation slots are subject to expert availability. Rahvana provides
-                    scheduling and guidance only; final immigration decisions rest with USCIS and
-                    your consulate.
-                  </p>
-                </div>
-              )}
-
-              {(!isJourney || started) && (
-                <form onSubmit={handleSubmit} className="p-4 sm:p-8 md:p-12">
-                  <div>{renderStepContent()}</div>
-                  <div className="mt-4 flex items-center justify-between gap-4 border-t bg-gray-50 px-4 py-3 sm:px-8 sm:py-5">
-                    <Button
+                <p className="mt-6 text-[12px] leading-[1.65] text-[#66787a]">
+                  Consultation slots are subject to expert availability. Rahvana provides scheduling
+                  and guidance only; final immigration decisions rest with USCIS and your consulate.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <div>{renderStepContent()}</div>
+                <div className="svk-actions">
+                  {currentStep > 1 && (
+                    <button
                       key="prev-btn"
                       type="button"
-                      variant="ghost"
                       onClick={prevStep}
-                      disabled={currentStep === 1}
-                      className="gap-1 bg-teal-600 px-2 text-xs text-white hover:bg-teal-700 sm:gap-2 sm:px-4 sm:text-sm"
+                      className="svk-btn svk-btn-gho"
                     >
-                      <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" /> Previous
-                    </Button>
-                    {currentStep < consultTotalSteps ? (
-                      <Button
-                        key="next-btn"
-                        type="button"
-                        onClick={handleNext}
-                        className="gap-1 bg-teal-600 px-4 text-xs hover:bg-teal-700 sm:gap-2 sm:px-8 sm:text-sm"
-                      >
-                        Next <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
-                      </Button>
-                    ) : (
-                      <Button
-                        key="submit-btn"
-                        type="submit"
-                        disabled={!formData.selected_slot || loading}
-                        className="gap-1 bg-teal-600 px-2 text-xs hover:bg-teal-700 sm:gap-2 sm:px-8 sm:text-sm"
-                      >
-                        {loading
-                          ? "Processing..."
-                          : isJourney
-                            ? "Confirm & Book"
-                            : tier === "executive" &&
-                                remainingConsultations !== null &&
-                                remainingConsultations > 0 &&
-                                useCreditIfAvailable
-                              ? "Confirm & Book (Free)"
-                              : "Proceed to Payment ($99)"}
-                      </Button>
-                    )}
-                  </div>
-                </form>
-              )}
-            </div>
-          )}
-        </div>
+                      <ChevronLeft className="h-4 w-4" /> Back
+                    </button>
+                  )}
+                  {currentStep < consultTotalSteps ? (
+                    <button
+                      key="next-btn"
+                      type="button"
+                      onClick={handleNext}
+                      className="svk-btn svk-btn-pri"
+                    >
+                      Continue <ChevronRight className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <button
+                      key="submit-btn"
+                      type={isJourney || hasWalletCredits ? "submit" : "button"}
+                      onClick={
+                        !isJourney && !hasWalletCredits
+                          ? () => wallet.openTopup({ amount: deficit })
+                          : undefined
+                      }
+                      disabled={!formData.selected_slot || loading}
+                      className="svk-btn svk-btn-pri"
+                    >
+                      {loading
+                        ? "Processing..."
+                        : isJourney
+                          ? "Confirm & Book"
+                          : hasWalletCredits
+                            ? "Pay 99 Credits & Book"
+                            : `Top up ${deficit} Credits to Book`}
+                    </button>
+                  )}
+                </div>
+              </form>
+            )}
+          </ServiceSkinShell>
+        )}
       </div>
 
       {/* UpgradeModal for expert_consultation */}
@@ -3172,7 +2836,7 @@ export default function BookConsultationTool({
         <UpgradeModal
           feature={"expert_consultation"}
           onClose={() => setShowConsultationUpgradeModal(false)}
-          onConfirm={(action: "upgrade" | "addon", target?: string) => {
+          onConfirm={(_action, target?: string) => {
             // Redirect to pricing page with the selected plan pre-selected
             const plan = typeof target === "string" ? target : "executive";
             window.location.href = `/pricing?plan=${plan}`;
@@ -3225,28 +2889,5 @@ const Button: React.FC<ButtonProps> = ({
 };
 
 // --- Collapsible Admin Notes component ---
-function CollapsibleAdminNotes({ notes }: { notes: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="mt-2 overflow-hidden rounded-lg border border-teal-100">
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between bg-teal-50/70 px-3 py-2 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none"
-      >
-        <span>Admin Note</span>
-        <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-        />
-      </button>
-      {isOpen && (
-        <div className="border-t border-teal-50 bg-white px-3 py-2.5 text-xs leading-relaxed text-slate-700">
-          {notes}
-        </div>
-      )}
-    </div>
-  );
-}
-
 // Backward-compatible named alias — safe to drop once all call sites use the default export.
 export { BookConsultationTool as ConsultationBookingPage };

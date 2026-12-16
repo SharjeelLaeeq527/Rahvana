@@ -7,7 +7,7 @@ import { triggerTranslationNotification } from "@/lib/notifications";
 import { buildAddonPurchaseUpdate } from "@/lib/payments/addon-purchase-ledger";
 import { cancelSupersededSubscriptions } from "@/lib/stripe/subscriptionCleanup";
 import { provisionCandidateJourneysAndVaults } from "@/lib/candidate/candidateProvisioningService";
-import { getAuthenticatedUser } from "@/lib/api/authGuards";
+import { requireActiveSessionForRequest } from "@/lib/security/session-guard";
 import {
   WALLET_TOPUP_PRODUCT_TYPE,
   WALLET_DEFAULT_RETURN_PATH,
@@ -45,6 +45,9 @@ const TIER_RANK: Record<string, number> = { free: 0, basic: 1, premium: 2, execu
  */
 
 export async function GET(request: NextRequest) {
+  const sessionGuard = await requireActiveSessionForRequest(request);
+  if (!sessionGuard.ok) return sessionGuard.response;
+
   const sessionId = request.nextUrl.searchParams.get("session_id");
 
   if (!sessionId) {
@@ -67,6 +70,9 @@ export async function GET(request: NextRequest) {
         { activated: false, error: "Invalid session metadata" },
         { status: 400 }
       );
+    }
+    if (userId !== sessionGuard.context.user.id) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     // Confirm payment is complete
@@ -121,7 +127,7 @@ export async function GET(request: NextRequest) {
         session.metadata?.target_candidate_id || session.metadata?.candidate_id || undefined;
 
       // ── 1. Provision Candidates, Journeys, and Document Vaults ─────────────
-      // Automatically creates candidate profiles, seeds multi-candidate journeys
+      // Automatically creates candidate profiles, credits multi-candidate journeys
       // (candidate-1, candidate-2, etc.), and initializes isolated document vaults.
       await provisionCandidateJourneysAndVaults({
         supabase,
@@ -132,6 +138,7 @@ export async function GET(request: NextRequest) {
         stripeSubscriptionId: (session.subscription as string) || undefined,
         isAddCandidate: isAddCandidateMeta,
         targetCandidateId: targetCandidateIdMeta,
+        isUpgrade,
       });
 
       // ── 2. Compute highest active tier across all user journeys ─────────────
@@ -342,13 +349,15 @@ export async function GET(request: NextRequest) {
         .from("translation_documents")
         .select("id")
         .eq("id", productId)
+        .eq("user_id", userId)
         .maybeSingle();
 
       if (existingDoc) {
         await supabase
           .from("translation_documents")
           .update({ payment_status: "paid", payment_id: paymentId || undefined })
-          .eq("id", productId);
+          .eq("id", productId)
+          .eq("user_id", userId);
       } else {
         // Reconstruct user_notes from split metadata fields.
         let userNotes = "";
@@ -480,10 +489,6 @@ export async function GET(request: NextRequest) {
     // owner-only) credit, but only the signed-in owner sees the amount, balance and
     // tier. Other purchase types keep their existing response.
     if (walletTopup) {
-      const viewer = await getAuthenticatedUser().catch(() => null);
-      if (viewer?.id !== userId) {
-        return NextResponse.json({ activated, productType });
-      }
       return NextResponse.json({ activated, tier: appliedTier, productType, ...walletTopup });
     }
 
@@ -492,8 +497,10 @@ export async function GET(request: NextRequest) {
       tier: appliedTier,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Unknown error";
-    console.error("[verify-session] Error:", msg);
-    return NextResponse.json({ activated: false, error: msg }, { status: 500 });
+    console.error("[verify-session] Error:", err);
+    return NextResponse.json(
+      { activated: false, error: "VERIFY_SESSION_FAILED" },
+      { status: 500 }
+    );
   }
 }

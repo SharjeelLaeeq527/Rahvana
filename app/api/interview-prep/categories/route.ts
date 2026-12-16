@@ -11,6 +11,7 @@ import {
   countIncompleteToolSessions,
   countToolSessions,
   getAddonIdForCategory,
+  hasInterviewPrepWalletUnlock,
 } from '@/lib/interview-prep/purchase-validation';
 import { categoryLoader } from '@/lib/interview-prep/category-loader';
 

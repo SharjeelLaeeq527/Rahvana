@@ -1,7 +1,9 @@
+import { isSomeoneElseRow } from "@/lib/services/serviceSubject";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { E, msg } from "@/lib/errors";
+import { requireActiveSession } from "@/lib/security/session-guard";
 
 export async function GET(req: NextRequest) {
   try {
@@ -14,16 +16,9 @@ export async function GET(req: NextRequest) {
 
     // 1. Authenticate user session
     const authClient = await createClient();
-
-    const {
-      data: { user },
-      error: userError,
-    } = await authClient.auth.getUser();
-
-    if (userError || !user) {
-      console.error("[services-status] Unauthorized:", userError);
-      return NextResponse.json({ error: msg(E.AUTH_UNAUTHORIZED) }, { status: 401 });
-    }
+    const sessionGuard = await requireActiveSession(authClient, req);
+    if (!sessionGuard.ok) return sessionGuard.response;
+    const { user } = sessionGuard.context;
 
     const userId = user.id;
 
@@ -85,16 +80,25 @@ export async function GET(req: NextRequest) {
     let sindhPccRequests = (pccData || []).filter(
       (item: any) =>
         item.awaiting_payment !== true &&
+        item.payment_status !== "pending" &&
+        item.payment_status !== "failed" &&
         (!item.province ||
           item.province.toLowerCase() === "sindh" ||
           item.province.toLowerCase() === "unknown")
     );
 
     let medicalAppointments = (appointmentsData || []).filter(
-      (item: any) => item.awaiting_payment !== true
+      (item: any) =>
+        item.awaiting_payment !== true &&
+        item.payment_status !== "pending" &&
+        item.payment_status !== "failed"
     );
-    let translationDocuments = translationsData || [];
-    let consultationBookings = consultationData || [];
+    let translationDocuments = (translationsData || []).filter(
+      (item: any) => item.payment_status !== "pending" && item.payment_status !== "failed"
+    );
+    let consultationBookings = (consultationData || []).filter(
+      (item: any) => item.payment_status !== "pending" && item.payment_status !== "failed"
+    );
 
     // scope=all -> every request on the account, unfiltered by origin or candidate. Backs the
     // cross-journey "My Requests (all journeys)" directory, which labels each row with the
@@ -147,6 +151,8 @@ export async function GET(req: NextRequest) {
     // Filter by candidateId if provided
     if (candidateId) {
       sindhPccRequests = sindhPccRequests.filter((item: any) => {
+        // Booked for "Someone else": belongs to the account, shown for every beneficiary.
+        if (isSomeoneElseRow(item)) return true;
         const directId = item.candidate_id;
         const metaId = item.metadata?.candidate_id;
         const notesTag =
@@ -168,6 +174,8 @@ export async function GET(req: NextRequest) {
       });
 
       medicalAppointments = medicalAppointments.filter((item: any) => {
+        // Booked for "Someone else": belongs to the account, shown for every beneficiary.
+        if (isSomeoneElseRow(item)) return true;
         const directId = item.candidate_id;
         const metaId = item.metadata?.candidate_id;
         const notesTag =
@@ -188,6 +196,8 @@ export async function GET(req: NextRequest) {
       });
 
       consultationBookings = consultationBookings.filter((item: any) => {
+        // Booked for "Someone else": belongs to the account, shown for every beneficiary.
+        if (isSomeoneElseRow(item)) return true;
         const directId = item.candidate_id;
         const metaId = item.metadata?.candidate_id;
         const notesTag =
@@ -208,6 +218,8 @@ export async function GET(req: NextRequest) {
       });
 
       translationDocuments = translationDocuments.filter((item: any) => {
+        // Booked for "Someone else": belongs to the account, shown for every beneficiary.
+        if (isSomeoneElseRow(item)) return true;
         const directId = item.candidate_id;
         const metaId = item.metadata?.candidate_id;
 

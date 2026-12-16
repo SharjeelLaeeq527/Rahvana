@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { X } from "lucide-react";
 import { Loader } from "@/components/ui/spinner";
+import { ToolSurfaceProvider } from "@/components/tools/layout";
 
 import {
   usePlan,
@@ -64,7 +65,7 @@ function safeDynamic(
         }
         throw error;
       }),
-    { loading: loadingComponent }
+    { loading: () => React.createElement(loadingComponent) }
   );
 }
 
@@ -319,7 +320,9 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
   useEffect(() => {
     if (!overlayTitle || !showJourneyHeader) return;
     window.dispatchEvent(new CustomEvent("journey-overlay-name", { detail: overlayTitle }));
-    return () => window.dispatchEvent(new CustomEvent("journey-overlay-name", { detail: null }));
+    return () => {
+      window.dispatchEvent(new CustomEvent("journey-overlay-name", { detail: null }));
+    };
   }, [overlayTitle, showJourneyHeader]);
 
   if (!toolHref) return null;
@@ -352,6 +355,15 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
                 formCode={detectedFormCode}
                 onClose={onClose}
                 isEmbedded={true}
+                mode="journey"
+                journeyTier={(extraProps?.journeyTier as string) || effectivePlan.tier}
+                journeyContext={{
+                  journeySlug: (extraProps?.journeyContext as any)?.journeySlug || "journey",
+                  journeyCategory: (extraProps?.journeyContext as any)?.journeyCategory || "IR-5",
+                  candidateId: (extraProps?.journeyContext as any)?.candidateId || "candidate-1",
+                  subscriptionTier: (extraProps?.journeyTier as string) || effectivePlan.tier,
+                  ...((extraProps?.journeyContext as any) || {}),
+                }}
                 {...(extraProps || {})}
               />
             </main>
@@ -387,7 +399,10 @@ export const ToolPageOverlay: React.FC<ToolPageOverlayProps> = ({
       <div className="min-h-full w-full">
         {ToolComponent ? (
           <PlanContext.Provider value={effectivePlan}>
-            <ToolComponent {...resolvedProps} />
+            {/* Same tool UI as its standalone page; the layout adapts to sitting in a journey. */}
+            <ToolSurfaceProvider placement="journey">
+              <ToolComponent {...resolvedProps} />
+            </ToolSurfaceProvider>
           </PlanContext.Provider>
         ) : (
           <div className="min-h-full flex flex-col items-center justify-center p-6 text-center">

@@ -3,23 +3,94 @@
 import React, { useState } from "react";
 import { MessageSquare, ExternalLink } from "lucide-react";
 import { ToolPageOverlay } from "@/app/components/shared/ToolPageOverlay";
+import { useCandidate } from "@/app/context/CandidateContext";
+import { resolveCategorySlug } from "@/lib/interview-prep/journey-category-map";
+
+export const DEFAULT_PREP_TOOL_DATA = {
+  type: "interview_prep",
+  launch_module: {
+    title: "Rahvana Interview Prep Tool",
+    heading: "Practice questions, review facts, build confidence",
+    icon: "message",
+    cues: [
+      "Review likely interview questions and ideal answers",
+      "Review your DS-260 responses for consistency",
+      "Strengthen recall of your relationship timeline",
+      "Practice concise, truthful, confident answers",
+    ],
+  },
+  readiness_grid: [
+    {
+      title: "Review before your interview",
+      items: [
+        "DS-260 answers, know every section you completed",
+        "Relationship timeline, dates, meetings, visits",
+        "Sponsor income and financial details",
+        "Civil document details, names, dates, record history",
+        "Travel history and prior U.S. visa history if any",
+      ],
+    },
+    {
+      title: "Mindset and approach",
+      items: [
+        "Answer only what is asked, do not volunteer extra information",
+        "Answer truthfully and consistently with your filed documents",
+        "Stay calm, the officer is doing their job, not targeting you",
+        "If unsure, say so calmly, do not guess",
+        "Practice out loud, not just in your head",
+      ],
+    },
+  ],
+};
 
 interface InterviewPrepToolProps {
-  tool: any;
-  isPrepLaunched: boolean;
-  setIsPrepLaunched: (launched: boolean) => void;
+  tool?: any;
+  isPrepLaunched?: boolean;
+  setIsPrepLaunched?: (launched: boolean) => void;
   guard?: () => boolean;
   journeyId?: string;
+  journeyTier?: string;
+  plan?: any;
+  candidateId?: string;
 }
 
 export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
   tool,
-  isPrepLaunched,
-  setIsPrepLaunched,
+  isPrepLaunched: propIsPrepLaunched,
+  setIsPrepLaunched: propSetIsPrepLaunched,
   guard,
   journeyId,
+  journeyTier,
+  plan,
+  candidateId: propCandidateId,
 }) => {
+  const [internalPrepLaunched, setInternalPrepLaunched] = useState(false);
+  const isPrepLaunched = propIsPrepLaunched !== undefined ? propIsPrepLaunched : internalPrepLaunched;
+  const setIsPrepLaunched = propSetIsPrepLaunched || setInternalPrepLaunched;
+
   const [toolHref, setToolHref] = useState<string | null>(null);
+
+  let candidateCtx;
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    candidateCtx = useCandidate();
+  } catch {
+    candidateCtx = undefined;
+  }
+
+  const activeCandidate = candidateCtx?.activeCandidate;
+  const activeCandidateId =
+    propCandidateId ||
+    candidateCtx?.activeCandidateId ||
+    "candidate-1";
+  const isMultiCandidate = candidateCtx?.isMultiCandidate || false;
+
+  const categorySlug = resolveCategorySlug(activeCandidate?.visaCategory) || "ir-1-spouse";
+
+  const safeTool = tool || DEFAULT_PREP_TOOL_DATA;
+  const launchModule = safeTool.launch_module || DEFAULT_PREP_TOOL_DATA.launch_module;
+  const readinessGrid = safeTool.readiness_grid || DEFAULT_PREP_TOOL_DATA.readiness_grid;
+  const effectiveTier = journeyTier ?? plan?.tier ?? "basic";
 
   return (
     <div className="flex flex-col mt-4">
@@ -29,23 +100,32 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
 
         <div className="p-7 sm:p-8">
           <div className="flex flex-col gap-2 mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-[44px] h-[44px] rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                <MessageSquare className="text-white/75" size={21} strokeWidth={1.6} />
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-3">
+                <div className="w-[44px] h-[44px] rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <MessageSquare className="text-white/75" size={21} strokeWidth={1.6} />
+                </div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/35">
+                  {launchModule.title}
+                </div>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/35">
-                {tool.launch_module.title}
-              </div>
+              {isMultiCandidate && activeCandidate && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#6aa8f0]/15 text-[#93c5fd] border border-[#6aa8f0]/30 shadow-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6aa8f0]" />
+                  Preparing for: {activeCandidate.fullName || activeCandidate.label}
+                  {activeCandidate.relation ? ` (${activeCandidate.relation})` : ""}
+                </span>
+              )}
             </div>
             <h3 className="w-full text-[20px] sm:text-[22px] text-white/95 leading-tight">
-              {tool.launch_module.heading}
+              {launchModule.heading}
             </h3>
           </div>
 
           <div className="h-px bg-white/10 mb-[18px]" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
-            {tool.launch_module?.cues?.map((cue: string, i: number) => (
+            {launchModule?.cues?.map((cue: string, i: number) => (
               <div
                 key={i}
                 className="bg-white/5 border border-white/10 rounded-[10px] p-2.5 flex items-start gap-2"
@@ -63,7 +143,8 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
               const baseUrl = "/interview-prep";
               const queryParams = new URLSearchParams();
               if (journeyId) queryParams.set("journey_id", journeyId);
-              queryParams.set("category_slug", "ir-1-spouse");
+              queryParams.set("category_slug", categorySlug);
+              if (activeCandidateId) queryParams.set("candidate_id", activeCandidateId);
               const qs = queryParams.toString();
               const url = `${baseUrl}?${qs}`;
               setToolHref(url);
@@ -86,9 +167,9 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
       )}
 
       {/* Readiness Grid */}
-      {tool.readiness_grid && (
+      {readinessGrid && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-[22px]">
-          {tool.readiness_grid.map((card: any, idx: number) => (
+          {readinessGrid.map((card: any, idx: number) => (
             <div
               key={idx}
               className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-4.5"
@@ -113,7 +194,15 @@ export const InterviewPrepTool: React.FC<InterviewPrepToolProps> = ({
       <ToolPageOverlay
         toolHref={toolHref}
         onClose={() => setToolHref(null)}
-        toolProps={{ journeyId, categorySlug: "ir-1-spouse", journeyCategory: "IR-1" }}
+        tier={effectiveTier}
+        plan={plan}
+        toolProps={{
+          journeyId,
+          categorySlug,
+          journeyCategory: "IR-1",
+          journeyTier: effectiveTier,
+          candidateId: activeCandidateId,
+        }}
       />
     </div>
   );

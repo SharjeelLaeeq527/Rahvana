@@ -128,9 +128,9 @@ export const ADDON: Record<string, AddonInfo> = {
   },
   photo: {
     id: "photo",
-    name: "Photo Booth Credits",
+    name: "Photo Booth",
     price: 15,
-    unit: "for 2 credits",
+    unit: "for 2 photos",
   },
   sponsor: {
     id: "sponsor",
@@ -161,7 +161,7 @@ export const ADDON: Record<string, AddonInfo> = {
     id: "consultation",
     name: "Expert Consultation",
     price: 99,
-    unit: "for 1 credit",
+    unit: "per booking",
   },
   medical: {
     id: "medical",
