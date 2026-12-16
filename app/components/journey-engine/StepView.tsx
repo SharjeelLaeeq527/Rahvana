@@ -1608,16 +1608,14 @@ export const StepView: React.FC<StepViewProps> = ({
               every other per-person step marks them done here. Joining later is set only
               in Family Members, never per step. */}
           {isPerApplicant && !(sId === "step_2_3" && tool?.launch_module) && (
-            <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-border bg-card p-4">
-              <p className="text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
-                {t("journeyApplicants.whoThisStepIsFor")}
-              </p>
+            <div className="mx-auto mb-4 w-full max-w-[680px] rounded-2xl border border-border bg-muted/40 p-4 shadow-xs dark:bg-muted/25">
               <ApplicantSubtaskList
                 step={currentStep}
                 applicants={activeApplicants}
                 progress={state.applicantProgressByStep[sId]}
                 selectedApplicantId={selectedApplicant?.id ?? null}
                 onSelectApplicant={(id) => onSelectApplicant?.(id)}
+                headerLabel={t("journeyApplicants.whoThisStepIsFor")}
                 variant="circles"
               />
               {selectedApplicant &&

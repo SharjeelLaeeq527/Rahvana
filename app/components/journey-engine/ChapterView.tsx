@@ -470,7 +470,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                           />
                         </button>
                         {isSubtasksExpanded && (
-                          <div className="mt-2 rounded-xl border border-border bg-card p-2">
+                          <div className="mt-2 rounded-xl border border-border/80 bg-muted/40 p-2.5 dark:bg-muted/25">
                             <ApplicantSubtaskList
                               step={step}
                               applicants={activeApplicants}
@@ -673,10 +673,10 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                 {/* Collapsible F-4 per-applicant sub-tasks */}
                 {isSubtasksExpanded && (
                   <div
-                    className={`mt-3 border-t pt-2.5 pl-12 ${
+                    className={`mt-3 rounded-xl border p-3 ${
                       isCompleted
-                        ? "rounded-xl border-white/20 bg-card p-3 text-foreground"
-                        : "border-border"
+                        ? "border-white/20 bg-white/10 text-white backdrop-blur-xs"
+                        : "border-border/80 bg-muted/40 pl-12 dark:bg-muted/25"
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -684,6 +684,7 @@ export function ChapterView({ data, chapterIdx, state, onBack, onSelectStep }: C
                       step={step}
                       applicants={activeApplicants}
                       progress={state.applicantProgressByStep[sId]}
+                      surface={isCompleted ? "onDark" : "default"}
                       compact
                       onSelectApplicant={(applicantId) =>
                         onSelectStep(chapterIdx, fullStepIdx, applicantId)
