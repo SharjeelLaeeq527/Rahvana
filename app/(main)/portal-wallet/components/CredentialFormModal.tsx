@@ -415,7 +415,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                             label: question,
                           }))}
                           placeholder="Select a security question"
-                          className="w-full [&_button]:h-9 [&_button]:w-full [&_button]:min-w-0 [&_button]:bg-white [&_button]:text-[12px]"
+                          className="w-full [&_button]:h-9 [&_button]:w-full [&_button]:min-w-0 [&_button]:text-[12px]"
                         />
 
                         <input

@@ -58,10 +58,10 @@ export function Chapter1HealthPanel({
 
   return (
     <FloatingSidePanel>
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-2xl border border-slate-200 dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden">
         <button
           onClick={() => setOpen((v) => !v)}
-          className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50/60 transition-colors"
+          className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50/60 dark:hover:bg-muted/50 transition-colors"
         >
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
@@ -70,21 +70,21 @@ export function Chapter1HealthPanel({
             <ListChecks size={16} color={headerColor} />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400">
+            <div className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400 dark:text-muted-foreground">
               This Step
             </div>
-            <div className="text-[13px] font-extrabold text-slate-900 mt-0.5">
+            <div className="text-[13px] font-extrabold text-slate-900 dark:text-foreground mt-0.5">
               {checks.length} thing{checks.length === 1 ? "" : "s"} to check
             </div>
           </div>
           <ChevronDown
             size={14}
-            className="text-slate-400 shrink-0 transition-transform"
+            className="text-slate-400 dark:text-muted-foreground shrink-0 transition-transform"
             style={{ transform: open ? "rotate(180deg)" : "rotate(0)" }}
           />
         </button>
         {open && (
-          <div className="border-t border-slate-100 p-3 bg-[#fafbfc]">
+          <div className="border-t border-slate-100 dark:border-border p-3 bg-[#fafbfc] dark:bg-muted/20">
             <StepHealthInline
               stepKey={sId}
               state={state}

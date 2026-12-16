@@ -69,28 +69,28 @@ export const SponsorshipModule: React.FC<SponsorshipModuleProps> = ({
 
       {/* Results Section */}
       <div className="mb-[28px] w-full">
-        <div className="text-[12px] font-semibold tracking-wide uppercase text-[#6b8097] mb-[12px]">
+        <div className="text-[12px] font-semibold tracking-wide uppercase text-[#6b8097] dark:text-muted-foreground mb-[12px]">
           Your Affidavit of Support Plan
         </div>
         {!sponsorshipResult || Object.keys(sponsorshipResult).length === 0 ? (
-          <div className="bg-[#fafcff] border-[1.5px] border-dashed border-[#d0e4f7] rounded-[10px] p-[24px] text-center">
-            <div className="text-[14px] text-[#6b8097] leading-[1.6]">
+          <div className="bg-[#fafcff] dark:bg-card border-[1.5px] border-dashed border-[#d0e4f7] dark:border-border rounded-[10px] p-[24px] text-center">
+            <div className="text-[14px] text-[#6b8097] dark:text-muted-foreground leading-[1.6]">
               Complete the sponsorship calculator to generate the correct affidavit forms for your
               case.
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-[28px]">
-            <div className="bg-[#fafcff] border-[1.5px] border-[#d0e4f7] rounded-[10px] p-[20px] animate-in fade-in duration-300">
+            <div className="bg-[#fafcff] dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[10px] p-[20px] animate-in fade-in duration-300">
               <div className="flex items-center justify-between mb-[14px]">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-[#3b7dd8]">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#3b7dd8] dark:text-blue-400">
                   Sponsorship Plan Summary
                 </div>
                 <div
                   className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                     sponsorshipResult.isEligible
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-rose-100 text-rose-700"
+                      ? "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
+                      : "bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300"
                   }`}
                 >
                   {sponsorshipResult.isEligible ? "Met" : "Shortfall"}
@@ -118,17 +118,17 @@ export const SponsorshipModule: React.FC<SponsorshipModuleProps> = ({
                 ].map(([k, v], i) => (
                   <div
                     key={i}
-                    className="flex justify-between items-start py-[6px] border-b border-[#d0e4f7]/50 last:border-b-0 text-[13px]"
+                    className="flex justify-between items-start py-[6px] border-b border-[#d0e4f7]/50 dark:border-border last:border-b-0 text-[13px]"
                   >
-                    <span className="text-[#6b8097]">{k}</span>
-                    <span className="text-[#0c1b33] font-semibold text-right max-w-[60%]">{v}</span>
+                    <span className="text-[#6b8097] dark:text-muted-foreground">{k}</span>
+                    <span className="text-[#0c1b33] dark:text-foreground font-semibold text-right max-w-[60%]">{v}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="flex flex-col gap-[10px]">
-              <div className="text-[11px] font-bold text-[#6b8097] uppercase tracking-wider px-1">
+              <div className="text-[11px] font-bold text-[#6b8097] dark:text-muted-foreground uppercase tracking-wider px-1">
                 Required Forms
               </div>
               {sponsorshipResult?.forms?.map((f: any, i: number) => {
@@ -146,15 +146,15 @@ export const SponsorshipModule: React.FC<SponsorshipModuleProps> = ({
                       if (guard && !guard()) return;
                       if (f.url) openFormHref(f.url);
                     }}
-                    className="group flex items-center justify-between p-4 bg-white border border-[#d0e4f7] rounded-xl hover:border-[#3b7dd8] transition-all cursor-pointer shadow-sm"
+                    className="group flex items-center justify-between p-4 bg-white dark:bg-card border border-[#d0e4f7] dark:border-border rounded-xl hover:border-[#3b7dd8] dark:hover:border-blue-500 transition-all cursor-pointer shadow-sm"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#e8f1fb] text-[#3b7dd8] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-lg bg-[#e8f1fb] dark:bg-blue-950/40 text-[#3b7dd8] dark:text-blue-400 flex items-center justify-center">
                         <Scale size={20} />
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-[#0c1b33]">{f.name}</div>
-                        <div className="text-xs text-[#6b8097]">{f.description || f.sub}</div>
+                        <div className="text-sm font-bold text-[#0c1b33] dark:text-foreground">{f.name}</div>
+                        <div className="text-xs text-[#6b8097] dark:text-muted-foreground">{f.description || f.sub}</div>
                       </div>
                     </div>
 
@@ -174,9 +174,9 @@ export const SponsorshipModule: React.FC<SponsorshipModuleProps> = ({
                 );
               })}
             </div>
-            <p className="mt-5 text-[11.5px] text-[#6b8097] leading-[1.65] text-center pt-[8px]">
+            <p className="mt-5 text-[11.5px] text-[#6b8097] dark:text-muted-foreground leading-[1.65] text-center pt-[8px]">
               Form actions are based on your calculator result.
-              <strong className="text-[#3b7dd8] cursor-pointer" onClick={onOpenCalc}>
+              <strong className="text-[#3b7dd8] dark:text-blue-400 cursor-pointer" onClick={onOpenCalc}>
                 {" "}
                 Rerun calculator{" "}
               </strong>

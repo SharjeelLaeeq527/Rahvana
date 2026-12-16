@@ -97,30 +97,29 @@ export function FileQualityPreCheck({ uploadedDocuments }: FileQualityPreCheckPr
   return (
     <div className="mt-[12px]" role="region" aria-label="USCIS portal upload pre-check">
       <div
-        className="rounded-[12px] border-[1.5px] p-4 sm:p-5"
-        style={{ background: "#fafaf9", borderColor: "#e7e5e4" }}
+        className="rounded-[12px] border-[1.5px] p-4 sm:p-5 bg-[#fafaf9] dark:bg-card border-[#e7e5e4] dark:border-border"
       >
         {/* Header */}
         <div className="flex flex-col gap-2 mb-3">
           <div className="flex items-center gap-3">
             <div
-              className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
-              style={{
-                background: allPass ? "#ecfdf5" : "#fef2f2",
-                border: `1px solid ${allPass ? "#a7f3d0" : "#fecaca"}`,
-              }}
+              className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 border ${
+                allPass
+                  ? "bg-[#ecfdf5] dark:bg-emerald-950/40 border-[#a7f3d0] dark:border-emerald-800/50"
+                  : "bg-[#fef2f2] dark:bg-rose-950/40 border-[#fecaca] dark:border-rose-900/50"
+              }`}
             >
               {allPass ? (
-                <FileCheck size={18} color="#065f46" />
+                <FileCheck size={18} className="text-[#065f46] dark:text-emerald-400" />
               ) : (
-                <FileWarning size={18} color="#991b1b" />
+                <FileWarning size={18} className="text-[#991b1b] dark:text-rose-400" />
               )}
             </div>
-            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] leading-snug truncate">
+            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] dark:text-foreground leading-snug truncate">
               USCIS portal upload pre-check
             </h3>
           </div>
-          <p className="text-[12px] text-[#57534e] leading-relaxed w-full">
+          <p className="text-[12px] text-[#57534e] dark:text-muted-foreground leading-relaxed w-full">
             We checked the {total} document{total === 1 ? "" : "s"} in your vault against the
             USCIS online portal limits ({MAX_SIZE_MB} MB max, formats:{" "}
             {ACCEPTED_EXTENSIONS.map((e) => "." + e).join(", ")}).
@@ -130,37 +129,34 @@ export function FileQualityPreCheck({ uploadedDocuments }: FileQualityPreCheckPr
         {/* Result */}
         {allPass ? (
           <div
-            className="rounded-[10px] border p-3 flex flex-col gap-1.5"
-            style={{ background: "#ecfdf5", borderColor: "#a7f3d0" }}
+            className="rounded-[10px] border p-3 flex flex-col gap-1.5 bg-[#ecfdf5] dark:bg-emerald-950/35 border-[#a7f3d0] dark:border-emerald-800/50"
           >
             <div className="flex items-center gap-2">
-              <FileCheck size={16} color="#065f46" className="shrink-0" />
-              <h5 className="text-[12.5px] font-semibold leading-snug" style={{ color: "#065f46" }}>
+              <FileCheck size={16} className="shrink-0 text-[#065f46] dark:text-emerald-400" />
+              <h5 className="text-[12.5px] font-semibold leading-snug text-[#065f46] dark:text-emerald-200">
                 All {total} document{total === 1 ? "" : "s"} pass the USCIS portal pre-check
               </h5>
             </div>
-            <p className="text-[12px] leading-relaxed w-full" style={{ color: "#065f46" }}>
+            <p className="text-[12px] leading-relaxed w-full text-[#065f46] dark:text-emerald-300">
               Your vault documents are within the USCIS portal size and format limits. You can
               proceed to upload them through the USCIS online portal.
             </p>
           </div>
         ) : (
           <div
-            className="rounded-[10px] border p-3"
-            style={{ background: "#fef2f2", borderColor: "#fecaca" }}
+            className="rounded-[10px] border p-3 bg-[#fef2f2] dark:bg-rose-950/35 border-[#fecaca] dark:border-rose-900/50"
           >
             <div className="flex flex-col gap-1.5 mb-3">
               <div className="flex items-center gap-2">
-                <AlertCircle size={16} color="#991b1b" className="shrink-0" />
+                <AlertCircle size={16} className="shrink-0 text-[#991b1b] dark:text-rose-400" />
                 <h5
-                  className="text-[12.5px] font-semibold leading-snug"
-                  style={{ color: "#991b1b" }}
+                  className="text-[12.5px] font-semibold leading-snug text-[#991b1b] dark:text-rose-200"
                 >
                   {issues.length} document{issues.length === 1 ? "" : "s"} need attention before
                   USCIS upload
                 </h5>
               </div>
-              <p className="text-[12px] leading-relaxed w-full" style={{ color: "#7f1d1d" }}>
+              <p className="text-[12px] leading-relaxed w-full text-[#7f1d1d] dark:text-rose-300">
                 Fix each item below before attempting to upload to USCIS, the portal will reject
                 these.
               </p>
@@ -169,26 +165,24 @@ export function FileQualityPreCheck({ uploadedDocuments }: FileQualityPreCheckPr
               {issues.map((iss) => (
                 <li
                   key={iss.docId}
-                  className="rounded-[8px] border p-2.5"
-                  style={{ background: "white", borderColor: "#fecaca" }}
+                  className="rounded-[8px] border p-2.5 bg-white dark:bg-card border-[#fecaca] dark:border-rose-900/50"
                 >
                   <div className="flex items-center justify-between gap-3 mb-1">
-                    <span className="text-[12.5px] font-semibold text-[#7f1d1d] truncate">
+                    <span className="text-[12.5px] font-semibold text-[#7f1d1d] dark:text-rose-200 truncate">
                       {iss.docName}
                     </span>
-                    <span className="text-[11px] text-[#991b1b] whitespace-nowrap">
+                    <span className="text-[11px] text-[#991b1b] dark:text-rose-300 whitespace-nowrap">
                       {iss.sizeMb.toFixed(1)} MB · .{iss.extension || "?"}
                     </span>
                   </div>
                   <p
                     title={iss.savedFilename}
-                    className="text-[11px] text-[#78716c] mb-1.5 italic line-clamp-2 break-all cursor-help"
+                    className="text-[11px] text-[#78716c] dark:text-muted-foreground mb-1.5 italic line-clamp-2 break-all cursor-help"
                   >
                     {iss.savedFilename}
                   </p>
                   <ul
-                    className="text-[11.5px] leading-relaxed list-disc pl-5"
-                    style={{ color: "#7f1d1d" }}
+                    className="text-[11.5px] leading-relaxed list-disc pl-5 text-[#7f1d1d] dark:text-rose-300"
                   >
                     {iss.reasons.map((r, i) => (
                       <li key={i}>{r}</li>
@@ -200,7 +194,7 @@ export function FileQualityPreCheck({ uploadedDocuments }: FileQualityPreCheckPr
           </div>
         )}
 
-        <p className="text-[10.5px] text-[#78716c] mt-3 leading-relaxed italic">
+        <p className="text-[10.5px] text-[#78716c] dark:text-muted-foreground mt-3 leading-relaxed italic">
           Source: USCIS online filing portal, file requirements published at myaccount.uscis.gov.
           Pre-check only, final acceptance is determined by USCIS at upload time.
         </p>

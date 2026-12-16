@@ -20,14 +20,14 @@ export const TrackVisaIssuanceTool: React.FC<TrackVisaIssuanceToolProps> = ({
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-300 w-full">
       {tool.congratulations && (
-        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] rounded-[16px] p-[24px] shadow-[0_4px_24px_rgba(21,116,79,0.08)] mb-4">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-[#15744f] mb-2">
+        <div className="bg-[#e8f5ef] dark:bg-emerald-950/35 border-[1.5px] border-[#a8d9be] dark:border-emerald-800/50 rounded-[16px] p-[24px] shadow-[0_4px_24px_rgba(21,116,79,0.08)] dark:shadow-none mb-4">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-[#15744f] dark:text-emerald-400 mb-2">
             {tool.congratulations.eyebrow}
           </div>
-          <h2 className="text-[20px] sm:text-[24px] font-bold text-[#0c1b33] leading-tight mb-3">
+          <h2 className="text-[20px] sm:text-[24px] font-bold text-[#0c1b33] dark:text-foreground leading-tight mb-3">
             {tool.congratulations.title}
           </h2>
-          <p className="text-[14px] text-[#15744f]/90 leading-relaxed">
+          <p className="text-[14px] text-[#15744f]/90 dark:text-emerald-300 leading-relaxed">
             {tool.congratulations.body}
           </p>
         </div>
@@ -55,15 +55,15 @@ export const TrackVisaIssuanceTool: React.FC<TrackVisaIssuanceToolProps> = ({
       )}
 
       {tool.checklist && (
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] mb-4">
-          <div className="text-[13px] font-bold uppercase tracking-wider text-[#6b8097] mb-4">
+        <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] dark:shadow-none mb-4">
+          <div className="text-[13px] font-bold uppercase tracking-wider text-[#6b8097] dark:text-muted-foreground mb-4">
             Next steps checklist
           </div>
           <div className="flex flex-col gap-3">
             {tool.checklist.map((item: string, i: number) => (
               <div key={i} className="flex items-start gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#3b7dd8] mt-[7px] shrink-0" />
-                <span className="text-[13.5px] text-[#3a4f63] leading-relaxed">{item}</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[#3b7dd8] dark:bg-blue-400 mt-[7px] shrink-0" />
+                <span className="text-[13.5px] text-[#3a4f63] dark:text-muted-foreground leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
@@ -75,29 +75,29 @@ export const TrackVisaIssuanceTool: React.FC<TrackVisaIssuanceToolProps> = ({
           {tool.info_sections.map((section: any, idx: number) => (
             <div
               key={idx}
-              className="bg-[#fafcff] border-[1.5px] border-[#d0e4f7] rounded-[16px] p-5 shadow-[0_4px_20px_rgba(12,27,51,0.06)]"
+              className="bg-[#fafcff] dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-5 shadow-[0_4px_20px_rgba(12,27,51,0.06)] dark:shadow-none"
             >
               <div className="flex items-center gap-2.5 mb-4">
                 <div
                   className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
                     section.type === "sky"
-                      ? "bg-[#e8f1fb] border-[#d0e4f7]"
-                      : "bg-[#e8f6f6] border-[#9fd6d6]"
+                      ? "bg-[#e8f1fb] dark:bg-blue-950/40 border-[#d0e4f7] dark:border-blue-800/50"
+                      : "bg-[#e8f6f6] dark:bg-teal-950/40 border-[#9fd6d6] dark:border-teal-800/50"
                   }`}
                 >
                   {section.icon === "info" ? (
-                    <Info size={16} className="text-[#2f6fd4]" strokeWidth={2} />
+                    <Info size={16} className="text-[#2f6fd4] dark:text-blue-400" strokeWidth={2} />
                   ) : (
-                    <Check size={16} className="text-[#0d6b6b]" strokeWidth={2.5} />
+                    <Check size={16} className="text-[#0d6b6b] dark:text-teal-400" strokeWidth={2.5} />
                   )}
                 </div>
-                <div className="text-[14px] font-bold text-[#0c1b33]">{section.title}</div>
+                <div className="text-[14px] font-bold text-[#0c1b33] dark:text-foreground">{section.title}</div>
               </div>
               <div className="flex flex-col gap-2.5">
                 {section.items.map((item: string, i: number) => (
                   <div key={i} className="flex items-start gap-3">
-                    <div className="w-1 h-1 rounded-full bg-[#d0e4f7] mt-[7.5px] shrink-0" />
-                    <span className="text-[13px] text-[#3a4f63] leading-relaxed">{item}</span>
+                    <div className="w-1 h-1 rounded-full bg-[#d0e4f7] dark:bg-slate-600 mt-[7.5px] shrink-0" />
+                    <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-relaxed">{item}</span>
                   </div>
                 ))}
               </div>

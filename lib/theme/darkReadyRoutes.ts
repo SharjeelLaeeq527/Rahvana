@@ -45,6 +45,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/visa-category/cr-2",
   "/visa-category/f-4",
   "/about",
+  "/blog",
   // Legal pages (Phase 7: terms-related pages)
   "/privacy-policy",
   "/terms",
@@ -66,6 +67,10 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/",
   // Phase 4: journey dashboard (journey-ui)
   "/visa-category/ir1-journey",
+  "/visa-category/ir5-journey",
+  "/visa-category/ir2-journey",
+  "/visa-category/cr2-journey",
+  "/visa-category/f4-journey",
   // Phase 4: document vault (+ its guide page)
   "/document-vault",
   "/portal-wallet",

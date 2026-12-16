@@ -126,23 +126,21 @@ export function ConsistencyBaselineCapture({
   return (
     <div className="mt-[12px] mb-6" role="region" aria-label="Capture key dates">
       <div
-        className="rounded-[12px] border-[1.5px] p-4 sm:p-5"
-        style={{ background: "#fafaf9", borderColor: "#e7e5e4" }}
+        className="rounded-[12px] border-[1.5px] p-4 sm:p-5 bg-[#fafaf9] dark:bg-card border-[#e7e5e4] dark:border-border"
       >
         {/* Header */}
         <div className="mb-4">
           <div className="mb-2 flex items-center gap-3">
             <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
-              style={{ background: "#eff6ff", border: "1px solid #bfdbfe" }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#eff6ff] dark:bg-blue-950/40 border border-[#bfdbfe] dark:border-blue-800/50"
             >
-              <CalendarDays size={18} color="#1e40af" />
+              <CalendarDays size={18} className="text-[#1e40af] dark:text-blue-400" />
             </div>
-            <h3 className="text-[14px] leading-snug font-bold text-[#1c1917] sm:text-[15px]">
+            <h3 className="text-[14px] leading-snug font-bold text-[#1c1917] dark:text-foreground sm:text-[15px]">
               Save key dates for consistency checking
             </h3>
           </div>
-          <p className="text-[12px] leading-relaxed text-[#57534e]">
+          <p className="text-[12px] leading-relaxed text-[#57534e] dark:text-muted-foreground">
             {hasMarriageField
               ? "Saving these here lets Rahvana detect date-driven risk patterns (e.g., short marriage duration) and cross-check the same values against DS-260 and I-864 later. Independent of the I-130 form data."
               : "Saving these here lets Rahvana cross-check the dates of birth against civil documents and Form DS-260 later. Independent of the I-130 form data."}
@@ -153,7 +151,7 @@ export function ConsistencyBaselineCapture({
         <div className={`mb-3 grid grid-cols-1 gap-3 ${hasMarriageField ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
           {hasMarriageField && (
             <div className="flex flex-col gap-1">
-              <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] uppercase">
+              <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] dark:text-muted-foreground uppercase">
                 Marriage date
               </label>
               <input
@@ -161,13 +159,12 @@ export function ConsistencyBaselineCapture({
                 max={TODAY}
                 value={marriageDate}
                 onChange={(e) => setMarriageDate(e.target.value)}
-                className="w-full rounded-md border bg-white px-3 py-2 text-[13px] outline-none"
-                style={{ borderColor: "#d6d3d1" }}
+                className="w-full rounded-md border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground px-3 py-2 text-[13px] outline-none"
               />
             </div>
           )}
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] uppercase">
+            <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] dark:text-muted-foreground uppercase">
               Petitioner DOB
             </label>
             <input
@@ -175,12 +172,11 @@ export function ConsistencyBaselineCapture({
               max={TODAY}
               value={petitionerDob}
               onChange={(e) => setPetitionerDob(e.target.value)}
-              className="w-full rounded-md border bg-white px-3 py-2 text-[13px] outline-none"
-              style={{ borderColor: "#d6d3d1" }}
+              className="w-full rounded-md border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground px-3 py-2 text-[13px] outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] uppercase">
+            <label className="text-[10.5px] font-semibold tracking-wider text-[#57534e] dark:text-muted-foreground uppercase">
               Beneficiary DOB
             </label>
             <input
@@ -188,8 +184,7 @@ export function ConsistencyBaselineCapture({
               max={TODAY}
               value={beneficiaryDob}
               onChange={(e) => setBeneficiaryDob(e.target.value)}
-              className="w-full rounded-md border bg-white px-3 py-2 text-[13px] outline-none"
-              style={{ borderColor: "#d6d3d1" }}
+              className="w-full rounded-md border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground px-3 py-2 text-[13px] outline-none"
             />
           </div>
         </div>
@@ -207,7 +202,7 @@ export function ConsistencyBaselineCapture({
             {justSaved ? "Saved" : "Save baseline"}
           </button>
           {baseline?.capturedAt && (
-            <span className="text-[11px] text-[#78716c]">
+            <span className="text-[11px] text-[#78716c] dark:text-muted-foreground">
               Last saved: {new Date(baseline.capturedAt).toLocaleDateString()}
             </span>
           )}
@@ -217,40 +212,41 @@ export function ConsistencyBaselineCapture({
         {allFlagsCount > 0 && (
           <div className="mt-4 flex flex-col gap-2">
             <div className="flex items-center gap-2">
-              <ShieldAlert size={14} color="#991b1b" />
-              <span className="text-[11.5px] font-semibold tracking-wider text-[#991b1b] uppercase">
+              <ShieldAlert size={14} className="text-[#991b1b] dark:text-rose-400" />
+              <span className="text-[11.5px] font-semibold tracking-wider text-[#991b1b] dark:text-rose-300 uppercase">
                 {allFlagsCount} date-driven advisor{allFlagsCount === 1 ? "y" : "ies"}
               </span>
             </div>
 
             {flags.map((flag) => {
               const isCritical = flag.severity === "critical";
-              const bg = isCritical ? "#fef2f2" : "#fffbeb";
-              const border = isCritical ? "#fecaca" : "#fde68a";
-              const fg = isCritical ? "#7f1d1d" : "#78350f";
-              const titleColor = isCritical ? "#991b1b" : "#92400e";
+              const boxCls = isCritical
+                ? "bg-[#fef2f2] dark:bg-rose-950/35 border-[#fecaca] dark:border-rose-900/50"
+                : "bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50";
+              const fgCls = isCritical
+                ? "text-[#7f1d1d] dark:text-rose-300"
+                : "text-[#78350f] dark:text-amber-300";
+              const titleCls = isCritical
+                ? "text-[#991b1b] dark:text-rose-200"
+                : "text-[#92400e] dark:text-amber-200";
+              const iconCls = isCritical
+                ? "text-[#991b1b] dark:text-rose-400"
+                : "text-[#92400e] dark:text-amber-400";
               const Icon = isCritical ? ShieldAlert : AlertTriangle;
               return (
                 <div
                   key={flag.id}
-                  className="flex items-start gap-3 rounded-[10px] border p-3"
-                  style={{ background: bg, borderColor: border }}
+                  className={`flex items-start gap-3 rounded-[10px] border p-3 ${boxCls}`}
                 >
-                  <Icon size={16} className="mt-0.5 shrink-0" />
+                  <Icon size={16} className={`mt-0.5 shrink-0 ${iconCls}`} />
                   <div className="min-w-0">
-                    <h5
-                      className="text-[12.5px] leading-snug font-semibold"
-                      style={{ color: titleColor }}
-                    >
+                    <h5 className={`text-[12.5px] leading-snug font-semibold ${titleCls}`}>
                       {flag.title}
                     </h5>
-                    <p className="mt-1 text-[12px] leading-relaxed" style={{ color: fg }}>
+                    <p className={`mt-1 text-[12px] leading-relaxed ${fgCls}`}>
                       {flag.advisory}
                     </p>
-                    <p
-                      className="mt-1.5 text-[10.5px] leading-relaxed italic opacity-80"
-                      style={{ color: fg }}
-                    >
+                    <p className={`mt-1.5 text-[10.5px] leading-relaxed italic opacity-80 ${fgCls}`}>
                       Source: {flag.source_basis}
                     </p>
                   </div>
@@ -260,24 +256,17 @@ export function ConsistencyBaselineCapture({
 
             {gapAdvisory && (
               <div
-                className="flex items-start gap-3 rounded-[10px] border p-3"
-                style={{ background: "#fffbeb", borderColor: "#fde68a" }}
+                className="flex items-start gap-3 rounded-[10px] border p-3 bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50"
               >
-                <AlertTriangle size={16} className="mt-0.5 shrink-0" color="#92400e" />
+                <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#92400e] dark:text-amber-400" />
                 <div className="min-w-0">
-                  <h5
-                    className="text-[12.5px] leading-snug font-semibold"
-                    style={{ color: "#92400e" }}
-                  >
+                  <h5 className="text-[12.5px] leading-snug font-semibold text-[#92400e] dark:text-amber-200">
                     {gapAdvisory.title}
                   </h5>
-                  <p className="mt-1 text-[12px] leading-relaxed" style={{ color: "#78350f" }}>
+                  <p className="mt-1 text-[12px] leading-relaxed text-[#78350f] dark:text-amber-300">
                     {gapAdvisory.advisory}
                   </p>
-                  <p
-                    className="mt-1.5 text-[10.5px] leading-relaxed italic opacity-80"
-                    style={{ color: "#78350f" }}
-                  >
+                  <p className="mt-1.5 text-[10.5px] leading-relaxed italic opacity-80 text-[#78350f] dark:text-amber-300">
                     Source: {gapAdvisory.source_basis}
                   </p>
                 </div>
@@ -286,7 +275,7 @@ export function ConsistencyBaselineCapture({
           </div>
         )}
 
-        <p className="mt-3 text-[10.5px] leading-relaxed text-[#78716c] italic">
+        <p className="mt-3 text-[10.5px] leading-relaxed text-[#78716c] dark:text-muted-foreground italic">
           Advisory only, not legal advice. Rahvana stores these values separately from the I-130
           form data.
         </p>

@@ -54,22 +54,44 @@ interface DocListSectionProps {
 const TAG_MAP: Record<string, { label: string; cls: string }> = {
   bene: {
     label: "Beneficiary",
-    cls: "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]",
+    cls: "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50",
   },
   pet: {
     label: "Petitioner",
-    cls: "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]",
+    cls: "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50",
   },
-  both: { label: "Both", cls: "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]" },
+  both: {
+    label: "Both",
+    cls: "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800/50",
+  },
   govt: {
     label: "Govt Record",
-    cls: "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]",
+    cls: "bg-[#fff7ed] text-[#b45309] border-[#fed7aa] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50",
   },
   "3p": {
     label: "Third Party",
-    cls: "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7]",
+    cls: "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7] dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-700",
   },
 };
+
+function getObjectTagCls(t: any): string {
+  if (t.cls === "tag-pet" || t.cls === "pet") {
+    return "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50";
+  }
+  if (t.cls === "tag-js" || t.cls === "js") {
+    return "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800/50";
+  }
+  if (t.cls === "tag-hm" || t.cls === "hm" || t.cls === "bene" || t.cls === "tag-res") {
+    return "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50";
+  }
+  if (t.cls === "tag-tax" || t.cls === "tax" || t.cls === "tag-gov") {
+    return "bg-[#fff7ed] text-[#b45309] border-[#fed7aa] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50";
+  }
+  if (t.cls === "tag-cur" || t.cls === "cur" || t.cls === "tag-id") {
+    return "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7] dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-700";
+  }
+  return t.cls || "bg-muted text-muted-foreground border-border";
+}
 
 function findRelatedDocs(
   item: DocItem,
@@ -148,7 +170,7 @@ export function DocListSection({
     <div className="flex flex-col">
       {/* Progress bar */}
       <div className="flex items-center gap-[10px] sm:gap-[12px] mb-[20px] sm:mb-[24px]">
-        <div className="flex-1 h-[5px] bg-[#d0e4f7] rounded-[10px] overflow-hidden">
+        <div className="flex-1 h-[5px] bg-border rounded-[10px] overflow-hidden">
           <div
             className="h-full bg-linear-to-r from-primary to-primary/70 rounded-[10px] transition-all duration-500"
             style={{
@@ -156,7 +178,7 @@ export function DocListSection({
             }}
           />
         </div>
-        <div className="text-[11px] sm:text-[12px] font-medium text-[#6b8097] whitespace-nowrap shrink-0">
+        <div className="text-[11px] sm:text-[12px] font-medium text-muted-foreground whitespace-nowrap shrink-0">
           {reviewedCount} of {totalItems} {progressLabel}
         </div>
       </div>
@@ -167,18 +189,18 @@ export function DocListSection({
           <div key={group.id} className="flex flex-col">
             {/* Group header */}
             <div className="flex items-center gap-[6px] sm:gap-[10px] mb-[12px] sm:mb-[14px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#6b8097]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-muted-foreground">
                 {group.label}
               </span>
               <span
                 className={`text-[9px] sm:text-[10px] font-semibold px-[7px] sm:px-[9px] py-[2px] sm:py-[3px] rounded-full uppercase tracking-[0.06em] border whitespace-nowrap shrink-0 ${
                   group.badge === "req" || group.badge === "Required"
-                    ? "bg-[#ffeaea] text-[#a01c1c] border-[#f5bebe]"
+                    ? "bg-[#ffeaea] text-[#a01c1c] border-[#f5bebe] dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/50"
                     : group.badge === "cond" ||
                         group.badge === "Required if applicable" ||
                         group.badge === "Required if Applicable"
-                      ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                      : "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]"
+                      ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"
+                      : "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50"
                 }`}
               >
                 {group.badge === "req"
@@ -189,7 +211,7 @@ export function DocListSection({
                     ? "If Applicable"
                     : group.badge}
               </span>
-              <div className="flex-1 h-px bg-[#d0e4f7] min-w-[12px]" />
+              <div className="flex-1 h-px bg-border min-w-[12px]" />
             </div>
 
             {/* Items */}
@@ -214,22 +236,14 @@ export function DocListSection({
                         : "Open guide";
 
                 const statusClasses = isUploadedInVault
-                  ? "bg-[#eaf7f2] text-[#1a7a5e] border-[#b5e0d0] font-bold shadow-sm"
+                  ? "bg-[#eaf7f2] text-[#1a7a5e] border-[#b5e0d0] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50 font-bold shadow-sm"
                   : isReloadingDocs
                     ? "bg-muted/30 text-muted-foreground border-muted-foreground/20 animate-pulse"
                     : st === "reviewed"
-                      ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                      ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50"
                       : st === "in-progress"
-                        ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                        : "bg-white text-[#6b8097] border-[#d0e4f7] hover:border-primary hover:text-primary";
-
-                const rowClasses = `bg-white border-[1.5px] rounded-[14px] sm:rounded-[16px] p-[14px] sm:p-[18px_20px] flex flex-col sm:flex-row items-start sm:items-center gap-[12px] sm:gap-[16px] cursor-pointer transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px active:translate-y-0 text-left w-full ${
-                  st === "reviewed"
-                    ? "border-[#a8d9be] bg-[#e8f5ef]"
-                    : st === "in-progress"
-                      ? "border-[#f0d98a] bg-[#fef8e8]"
-                      : "border-[#d0e4f7]"
-                }`;
+                        ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"
+                        : "bg-card text-muted-foreground border-border hover:border-primary hover:text-primary";
 
                 return (
                   <div
@@ -237,12 +251,12 @@ export function DocListSection({
                     role="button"
                     tabIndex={0}
                     onClick={() => onItemClick(item)}
-                    className={`bg-white border-[1.5px] rounded-[14px] sm:rounded-[16px] p-[14px] sm:p-[18px_20px] flex flex-col sm:flex-row items-stretch sm:items-center gap-[10px] sm:gap-[16px] cursor-pointer transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px active:translate-y-0 text-left w-full ${
+                    className={`border-[1.5px] rounded-[14px] sm:rounded-[16px] p-[14px] sm:p-[18px_20px] flex flex-col sm:flex-row items-stretch sm:items-center gap-[10px] sm:gap-[16px] cursor-pointer transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px active:translate-y-0 text-left w-full ${
                       st === "reviewed"
-                        ? "border-[#a8d9be] bg-[#e8f5ef]"
+                        ? "border-[#a8d9be] bg-[#e8f5ef] dark:border-emerald-800/50 dark:bg-emerald-950/35"
                         : st === "in-progress"
-                          ? "border-[#f0d98a] bg-[#fef8e8]"
-                          : "border-[#d0e4f7]"
+                          ? "border-[#f0d98a] bg-[#fef8e8] dark:border-amber-800/50 dark:bg-amber-950/35"
+                          : "border-border bg-card"
                     }`}
                   >
                     {/* MOBILE ONLY (< sm): Header Row with Icon + Title + Dropdown */}
@@ -252,8 +266,8 @@ export function DocListSection({
                         <div
                           className={`w-[36px] h-[36px] rounded-[10px] border flex items-center justify-center shrink-0 text-[16px] transition-colors ${
                             st === "reviewed"
-                              ? "bg-[#e8f5ef] border-[#a8d9be]"
-                              : "bg-[#e8f1fb] border-[#d0e4f7]"
+                              ? "bg-[#e8f5ef] border-[#a8d9be] dark:bg-emerald-950/50 dark:border-emerald-700/50"
+                              : "bg-[#e8f1fb] border-[#d0e4f7] dark:bg-blue-950/40 dark:border-blue-800/50"
                           }`}
                         >
                           <div className="text-primary/70">
@@ -262,7 +276,7 @@ export function DocListSection({
                         </div>
 
                         {/* Title */}
-                        <div className="text-[14px] font-semibold text-[#0c1b33] leading-[1.3] break-words pt-1">
+                        <div className="text-[14px] font-semibold text-foreground leading-[1.3] break-words pt-1">
                           {item.title}
                         </div>
                       </div>
@@ -327,8 +341,8 @@ export function DocListSection({
                     <div
                       className={`hidden sm:flex w-[40px] h-[40px] rounded-[10px] border items-center justify-center shrink-0 text-[17px] transition-colors ${
                         st === "reviewed"
-                          ? "bg-[#e8f5ef] border-[#a8d9be]"
-                          : "bg-[#e8f1fb] border-[#d0e4f7]"
+                          ? "bg-[#e8f5ef] border-[#a8d9be] dark:bg-emerald-950/50 dark:border-emerald-700/50"
+                          : "bg-[#e8f1fb] border-[#d0e4f7] dark:bg-blue-950/40 dark:border-blue-800/50"
                       }`}
                     >
                       <div className="text-primary/70">{getStepIcon(item.icon || "") || getStepIcon("file-text")}</div>
@@ -337,19 +351,19 @@ export function DocListSection({
                     {/* Content (Middle on Desktop, Subtitle + Footer on Mobile) */}
                     <div className="flex-1 min-w-0 w-full flex flex-col">
                       {/* Title (Desktop only) */}
-                      <div className="hidden sm:block text-[15px] font-semibold text-[#0c1b33] mb-[4px] leading-[1.3] break-words">
+                      <div className="hidden sm:block text-[15px] font-semibold text-foreground mb-[4px] leading-[1.3] break-words">
                         {item.title}
                       </div>
 
                       {/* Subtitle (Mobile & Desktop) */}
                       {item.sub && (
-                        <div className="text-[12px] sm:text-[13px] text-[#6b8097] leading-[1.4] break-words">
+                        <div className="text-[12px] sm:text-[13px] text-muted-foreground leading-[1.4] break-words">
                           {item.sub}
                         </div>
                       )}
 
                       {/* Footer Row on Mobile: Tags on left + Status Badge on right */}
-                      <div className="flex sm:hidden items-center justify-between gap-2 mt-2 pt-1 border-t border-[#d0e4f7]/40 w-full">
+                      <div className="flex sm:hidden items-center justify-between gap-2 mt-2 pt-1 border-t border-border/50 w-full">
                         {/* Tags */}
                         <div className="flex gap-[6px] flex-wrap flex-1 min-w-0">
                           {showTags &&
@@ -357,27 +371,12 @@ export function DocListSection({
                             item.tags.length > 0 &&
                             item.tags.map((t: any, tagIdx: number) => {
                               if (typeof t === "object" && t !== null) {
-                                const label = t.label;
-                                let cls = "bg-[#f4f7fb] text-[#6b8097] border-[#d0e4f7]";
-                                if (t.cls === "tag-pet" || t.cls === "pet") {
-                                  cls = "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]";
-                                } else if (t.cls === "tag-js" || t.cls === "js") {
-                                  cls = "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]";
-                                } else if (t.cls === "tag-hm" || t.cls === "hm" || t.cls === "bene" || t.cls === "tag-res") {
-                                  cls = "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]";
-                                } else if (t.cls === "tag-tax" || t.cls === "tax" || t.cls === "tag-gov") {
-                                  cls = "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]";
-                                } else if (t.cls === "tag-cur" || t.cls === "cur" || t.cls === "tag-id") {
-                                  cls = "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7]";
-                                } else if (t.cls) {
-                                  cls = t.cls;
-                                }
                                 return (
                                   <span
-                                    key={typeof t === "string" ? t : (t.label || "") + "-" + tagIdx}
-                                    className={`text-[10px] font-semibold px-[8px] py-[2px] rounded-full border tracking-[0.04em] ${cls}`}
+                                    key={(t.label || "") + "-" + tagIdx}
+                                    className={`text-[10px] font-semibold px-[8px] py-[2px] rounded-full border tracking-[0.04em] ${getObjectTagCls(t)}`}
                                   >
-                                    {label}
+                                    {t.label}
                                   </span>
                                 );
                               }
@@ -421,27 +420,12 @@ export function DocListSection({
                         <div className="hidden sm:flex gap-[6px] mt-[7px] flex-wrap">
                           {item.tags.map((t: any, tagIdx: number) => {
                             if (typeof t === "object" && t !== null) {
-                              const label = t.label;
-                              let cls = "bg-[#f4f7fb] text-[#6b8097] border-[#d0e4f7]";
-                              if (t.cls === "tag-pet" || t.cls === "pet") {
-                                cls = "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]";
-                              } else if (t.cls === "tag-js" || t.cls === "js") {
-                                cls = "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]";
-                              } else if (t.cls === "tag-hm" || t.cls === "hm" || t.cls === "bene" || t.cls === "tag-res") {
-                                cls = "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]";
-                              } else if (t.cls === "tag-tax" || t.cls === "tax" || t.cls === "tag-gov") {
-                                cls = "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]";
-                              } else if (t.cls === "tag-cur" || t.cls === "cur" || t.cls === "tag-id") {
-                                cls = "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7]";
-                              } else if (t.cls) {
-                                cls = t.cls;
-                              }
                               return (
                                 <span
-                                  key={typeof t === "string" ? t : (t.label || "") + "-" + tagIdx}
-                                  className={`text-[11px] font-semibold px-[9px] py-[3px] rounded-full border tracking-[0.04em] ${cls}`}
+                                  key={(t.label || "") + "-" + tagIdx}
+                                  className={`text-[11px] font-semibold px-[9px] py-[3px] rounded-full border tracking-[0.04em] ${getObjectTagCls(t)}`}
                                 >
-                                  {label}
+                                  {t.label}
                                 </span>
                               );
                             }

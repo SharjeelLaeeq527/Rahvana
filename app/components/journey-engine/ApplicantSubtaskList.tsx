@@ -20,15 +20,19 @@ interface ApplicantSubtaskListProps {
   progress: Record<string, ApplicantStepState> | undefined;
   selectedApplicantId?: string | null;
   onSelectApplicant?: (applicantId: string) => void;
+  /** Optional left-side heading aligned opposite the progress summary pill. */
+  headerLabel?: string;
+  /** "onDark" adapts text/pills for completed colored step cards. */
+  surface?: "default" | "onDark";
   /** Chapter list: compact summary rows. Step view: full rows. */
   compact?: boolean;
-  /** "list" (default) renders full rows; "circles" renders compact profile avatars. */
+  /** "circles" (default) renders profile avatars; "list" renders full rows. */
   variant?: "list" | "circles";
 }
 
 /**
- * F-4 per-applicant sub-tasks of one parent step: "done of counted" plus one row
- * (or circular profile avatar) per matching person.
+ * F-4 per-applicant sub-tasks of one parent step: "done of counted" plus one
+ * circular profile avatar (default) or row per matching person.
  */
 export function ApplicantSubtaskList({
   step,
@@ -36,9 +40,12 @@ export function ApplicantSubtaskList({
   progress,
   selectedApplicantId,
   onSelectApplicant,
+  headerLabel,
+  surface = "default",
   compact = false,
-  variant = "list",
+  variant = "circles",
 }: ApplicantSubtaskListProps) {
+  const isOnDark = surface === "onDark";
   const { t } = useLanguage();
   const people = getApplicantsForStep(step, applicants);
   const missingDob = getApplicantsMissingDobForStep(step, applicants);
@@ -49,15 +56,34 @@ export function ApplicantSubtaskList({
   const nameOf = (id?: string) => applicants.find((a) => a.id === id)?.fullName || "";
 
   return (
-    <div className="mt-2 w-full" onClick={(e) => e.stopPropagation()}>
-      <div className="mb-2 text-[11px] font-bold text-slate-500">
-        {summary.joiningLater > 0
-          ? t("journeyApplicants.progressWithLater", {
-              done: summary.done,
-              counted: summary.counted,
-              later: summary.joiningLater,
-            })
-          : t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
+    <div className="w-full" onClick={(e) => e.stopPropagation()}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        {headerLabel ? (
+          <p
+            className={`text-[11px] font-bold tracking-wide uppercase ${
+              isOnDark ? "text-white/80" : "text-muted-foreground"
+            }`}
+          >
+            {headerLabel}
+          </p>
+        ) : (
+          <span />
+        )}
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+            isOnDark
+              ? "bg-white/15 text-white/90"
+              : "bg-background/80 text-muted-foreground border border-border/60 dark:bg-muted/60"
+          }`}
+        >
+          {summary.joiningLater > 0
+            ? t("journeyApplicants.progressWithLater", {
+                done: summary.done,
+                counted: summary.counted,
+                later: summary.joiningLater,
+              })
+            : t("journeyApplicants.progress", { done: summary.done, counted: summary.counted })}
+        </span>
       </div>
 
       {variant === "circles" ? (
@@ -85,9 +111,9 @@ export function ApplicantSubtaskList({
                   <div
                     className={`flex h-11 w-11 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-all ${
                         isSelected
-                        ? `scale-105 border-white shadow-[0_0_0_2.5px_#0A4F49] ${palette.solid}`
+                        ? `scale-105 border-background ring-2 ring-primary ${palette.solid}`
                         : joiningLater
-                          ? "border-dashed border-amber-300 bg-amber-50 text-amber-800 opacity-80 group-hover:opacity-100"
+                          ? "border-dashed border-amber-300 bg-amber-50 text-amber-800 opacity-80 group-hover:opacity-100 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
                           : `${palette.light} opacity-90 group-hover:opacity-100`
                     }`}
                   >
@@ -95,7 +121,7 @@ export function ApplicantSubtaskList({
                   </div>
                   {(isDone || joiningLater) && (
                     <span
-                      className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-white text-white ${
+                      className={`absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-background text-white ${
                         isDone ? "bg-emerald-600" : "bg-amber-500"
                       }`}
                     >
@@ -105,21 +131,37 @@ export function ApplicantSubtaskList({
                 </div>
                 <span
                   className={`max-w-[76px] truncate text-[11px] leading-tight font-semibold ${
-                    isSelected ? "font-bold text-slate-900" : "text-slate-700"
+                    isOnDark
+                      ? isSelected
+                        ? "font-bold text-white"
+                        : "text-white/95"
+                      : isSelected
+                        ? "font-bold text-foreground"
+                        : "text-foreground/80"
                   }`}
                 >
                   {person.fullName || relationLabel}
                 </span>
-                <span className="max-w-[76px] truncate text-[9.5px] leading-none text-slate-500">
+                <span
+                  className={`max-w-[76px] truncate text-[9.5px] leading-none ${
+                    isOnDark ? "text-white/70" : "text-muted-foreground"
+                  }`}
+                >
                   {relationLabel}
                 </span>
                 <span
                   className={`mt-0.5 rounded-full px-1.5 py-px text-[9.5px] leading-tight font-bold ${
                     isDone
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? isOnDark
+                        ? "bg-emerald-500/25 text-emerald-100"
+                        : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
                       : joiningLater
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-slate-100 text-slate-600"
+                        ? isOnDark
+                          ? "bg-amber-500/25 text-amber-100"
+                          : "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
+                        : isOnDark
+                          ? "bg-white/15 text-white/85"
+                          : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {isDone
@@ -152,7 +194,7 @@ export function ApplicantSubtaskList({
                 className={`flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors ${
                   isSelected
                     ? "border-primary bg-primary/5"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
+                    : "border-border bg-card hover:bg-muted/50"
                 }`}
                 aria-pressed={isSelected}
               >
@@ -164,7 +206,7 @@ export function ApplicantSubtaskList({
                   </span>
                   {(isDone || joiningLater) && (
                     <span
-                      className={`absolute -right-0.5 -bottom-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white text-white ${
+                      className={`absolute -right-0.5 -bottom-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-background text-white ${
                         isDone ? "bg-emerald-600" : "bg-amber-500"
                       }`}
                     >
@@ -173,10 +215,10 @@ export function ApplicantSubtaskList({
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-bold text-slate-800">
+                  <span className="block truncate text-[13px] font-bold text-foreground">
                     {person.fullName || relationLabel}
                   </span>
-                  <span className="block text-[11px] font-semibold text-slate-500">
+                  <span className="block text-[11px] font-semibold text-muted-foreground">
                     {relationLabel}
                     {!compact && person.formsFilledBy && person.formsFilledBy !== person.id && (
                       <>
@@ -193,10 +235,10 @@ export function ApplicantSubtaskList({
                 <span
                   className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${
                     isDone
-                      ? "bg-emerald-50 text-emerald-700"
+                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
                       : joiningLater
-                        ? "bg-amber-50 text-amber-700"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                        : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {isDone

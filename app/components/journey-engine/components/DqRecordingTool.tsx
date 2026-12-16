@@ -101,15 +101,15 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ tool, dqState,
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 flex flex-col duration-380">
       <div className="mb-[32px] flex flex-wrap gap-[7px]">
-        <span className="rounded-full border border-[#e8d47a] bg-[#fffbec] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#b38600] uppercase">
+        <span className="rounded-full border border-[#e8d47a] dark:border-amber-800/50 bg-[#fffbec] dark:bg-amber-950/40 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#b38600] dark:text-amber-300 uppercase">
           Major Milestone
         </span>
 
-        <span className="rounded-full border border-[#d0e4f7] bg-[#e8f1fb] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#2d4a6e] uppercase">
+        <span className="rounded-full border border-[#d0e4f7] dark:border-blue-800/50 bg-[#e8f1fb] dark:bg-blue-950/40 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#2d4a6e] dark:text-blue-300 uppercase">
           Tracking Active
         </span>
 
-        <span className="rounded-full border border-[#c9bef2] bg-[#f3f0fb] px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#4a2d8a] uppercase">
+        <span className="rounded-full border border-[#c9bef2] dark:border-purple-800/50 bg-[#f3f0fb] dark:bg-purple-950/40 px-[12px] py-[3px] text-[11px] font-semibold tracking-wider text-[#4a2d8a] dark:text-purple-300 uppercase">
           Dashboard Update
         </span>
       </div>
@@ -132,27 +132,27 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ tool, dqState,
       </div>
 
       {(tool?.note || effectiveCategory === "F-4") && (
-        <div className="mb-[14px] rounded-[12px] border border-[#f0d98a] bg-[#fef8e8] p-3.5 text-[12.5px] leading-[1.55] text-[#8a6200]">
+        <div className="mb-[14px] rounded-[12px] border border-[#f0d98a] dark:border-amber-800/50 bg-[#fef8e8] dark:bg-amber-950/35 p-3.5 text-[12.5px] leading-[1.55] text-[#8a6200] dark:text-amber-200">
           {tool?.note ||
             "For F-4 cases, verify that every active accompanying applicant shows Accepted/DQ status in CEAC. Interview scheduling still requires your F-4 Final Action Date (Chart A) to be current."}
         </div>
       )}
 
       {!dqSaved ? (
-        <div className="mb-[14px] rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-[22px_24px]">
+        <div className="mb-[14px] rounded-[16px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-card p-[22px_24px]">
           <div className="mb-[16px] grid grid-cols-1 gap-[12px] sm:grid-cols-2">
             <input
               type="date"
               value={dqDate}
               max={new Date().toISOString().split("T")[0]}
               onChange={(event) => setDqDate(event.target.value)}
-              className="min-h-[42px] w-full rounded-lg border-[1.5px] border-[#4A7772] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#2E5450] transition-colors outline-none hover:border-[#3C6561] focus:ring-2 focus:ring-[#4A7772]/20"
+              className="min-h-[42px] w-full rounded-lg border-[1.5px] border-[#4A7772] dark:border-teal-700 bg-white dark:bg-background px-3 py-2 text-[13.5px] font-semibold text-[#2E5450] dark:text-foreground transition-colors outline-none hover:border-[#3C6561] focus:ring-2 focus:ring-[#4A7772]/20"
             />
 
             {journeyCategory ? (
-              <div className="flex min-h-[42px] items-center justify-start rounded-lg border-[1.5px] border-[#d0e4f7] bg-[#f8fbff] px-3.5 py-2">
-                <span className="text-[12px] font-medium text-slate-500">Category: </span>
-                <span className="text-[13.5px] font-bold text-[#2d4a6e]"> {effectiveCategory}</span>
+              <div className="flex min-h-[42px] items-center justify-start rounded-lg border-[1.5px] border-[#d0e4f7] dark:border-border bg-[#f8fbff] dark:bg-muted/40 px-3.5 py-2">
+                <span className="text-[12px] font-medium text-slate-500 dark:text-muted-foreground">Category: </span>
+                <span className="text-[13.5px] font-bold text-[#2d4a6e] dark:text-blue-300"> {effectiveCategory}</span>
               </div>
             ) : (
               <CustomDropdown
@@ -176,11 +176,11 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ tool, dqState,
           </button>
         </div>
       ) : (
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-200 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/35 p-4">
           <div>
-            <div className="text-xs font-bold text-emerald-800">✓ DQ Recorded ({dqDate})</div>
+            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200">✓ DQ Recorded ({dqDate})</div>
 
-            <div className="mt-1 text-[11px] font-medium text-emerald-700">
+            <div className="mt-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
               Category: {effectiveCategory}
             </div>
           </div>

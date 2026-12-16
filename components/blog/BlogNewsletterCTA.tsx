@@ -98,7 +98,14 @@ export default function BlogNewsletterCTA() {
             alt="Never miss an update"
             width={280}
             height={180}
-            className="h-28 w-auto object-contain mix-blend-multiply sm:h-36 dark:mix-blend-normal"
+            className="h-28 w-auto object-contain mix-blend-multiply sm:h-36 dark:hidden"
+          />
+          <Image
+            src="/assets/images/blog/subscribe-image-dark.jpg"
+            alt="Never miss an update"
+            width={280}
+            height={180}
+            className="hidden h-28 w-auto rounded-xl object-contain sm:h-36 dark:block"
           />
         </div>
       </div>

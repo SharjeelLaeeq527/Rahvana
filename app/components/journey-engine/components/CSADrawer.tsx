@@ -63,10 +63,22 @@ const TABS: { id: CSATab; label: string; icon: React.ElementType }[] = [
 // ─── Health badge style ──────────────────────────────────────────────────────────
 
 const HEALTH_STYLES = {
-  excellent: { bg: "#e6f5f5", border: "#afdbdb", text: "#063e40" },
-  good: { bg: "#e6f5f5", border: "#a8d4d5", text: "#095c5f" },
-  "needs-attention": { bg: "#f5eef5", border: "#cdadcc", text: "#6b4566" },
-  critical: { bg: "#fbe8ec", border: "#db8090", text: "#7a3a4a" },
+  excellent: {
+    cls: "bg-[#e6f5f5] border-[#afdbdb] text-[#063e40] dark:bg-teal-950/40 dark:border-teal-800/50 dark:text-teal-200",
+    labelCls: "text-[#063e40]/70 dark:text-teal-300/70",
+  },
+  good: {
+    cls: "bg-[#e6f5f5] border-[#a8d4d5] text-[#095c5f] dark:bg-teal-950/40 dark:border-teal-800/50 dark:text-teal-300",
+    labelCls: "text-[#095c5f]/70 dark:text-teal-300/70",
+  },
+  "needs-attention": {
+    cls: "bg-[#f5eef5] border-[#cdadcc] text-[#6b4566] dark:bg-purple-950/40 dark:border-purple-800/50 dark:text-purple-200",
+    labelCls: "text-[#6b4566]/70 dark:text-purple-300/70",
+  },
+  critical: {
+    cls: "bg-[#fbe8ec] border-[#db8090] text-[#7a3a4a] dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-200",
+    labelCls: "text-[#7a3a4a]/70 dark:text-rose-300/70",
+  },
 };
 
 // ─── Narrative Bullet Item ───────────────────────────────────────────────────────
@@ -74,18 +86,18 @@ const HEALTH_STYLES = {
 function BulletItem({
   item,
   color,
-  bgColor,
+  bgClass,
   icon,
 }: {
   item: NarrativeBullet;
   color: string;
-  bgColor: string;
+  bgClass: string;
   icon: React.ReactNode;
 }) {
   return (
     <div
-      className="rounded-xl border px-3.5 py-3 flex gap-3"
-      style={{ background: bgColor, borderColor: `${color}30` }}
+      className={`rounded-xl border px-3.5 py-3 flex gap-3 ${bgClass}`}
+      style={{ borderColor: `${color}30` }}
     >
       <div
         className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
@@ -94,12 +106,12 @@ function BulletItem({
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[12px] font-semibold text-slate-800">{item.text}</p>
+        <p className="text-[12px] font-semibold text-foreground">{item.text}</p>
         {item.detail && (
-          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{item.detail}</p>
+          <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">{item.detail}</p>
         )}
         {item.source === "consistency" && (
-          <span className="inline-block mt-1.5 text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-400">
+          <span className="inline-block mt-1.5 text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
             CI Finding
           </span>
         )}
@@ -110,11 +122,11 @@ function BulletItem({
 
 // ─── Category Level Badge ─────────────────────────────────────────────────────────
 
-const LEVEL_COLORS: Record<string, { bg: string; text: string; label: string }> = {
-  STRONG: { bg: "#e6f5f5", text: "#063e40", label: "Strong" },
-  MODERATE: { bg: "#e6f5f5", text: "#095c5f", label: "Moderate" },
-  WEAK: { bg: "#f5eef5", text: "#6b4566", label: "Weak" },
-  MISSING: { bg: "#fbe8ec", text: "#7a3a4a", label: "Missing" },
+const LEVEL_COLORS: Record<string, { cls: string; label: string }> = {
+  STRONG: { cls: "bg-[#e6f5f5] text-[#063e40] dark:bg-teal-950/50 dark:text-teal-200", label: "Strong" },
+  MODERATE: { cls: "bg-[#e6f5f5] text-[#095c5f] dark:bg-teal-950/40 dark:text-teal-300", label: "Moderate" },
+  WEAK: { cls: "bg-[#f5eef5] text-[#6b4566] dark:bg-purple-950/40 dark:text-purple-200", label: "Weak" },
+  MISSING: { cls: "bg-[#fbe8ec] text-[#7a3a4a] dark:bg-rose-950/40 dark:text-rose-200", label: "Missing" },
 };
 
 // ─── Main Component ──────────────────────────────────────────────────────────────
@@ -236,32 +248,32 @@ export function CSADrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 300 }}
-            className="fixed right-0 top-[80px] bottom-0 z-50 w-[calc(100%-2rem)] sm:w-full max-w-[520px] bg-white shadow-2xl flex flex-col rounded-tl-2xl"
+            className="fixed right-0 top-[80px] bottom-0 z-50 w-[calc(100%-2rem)] sm:w-full max-w-[520px] bg-card border-l border-border shadow-2xl flex flex-col rounded-tl-2xl"
           >
             {/* Header */}
-            <div className="shrink-0 px-5 sm:px-6 pt-6 pb-4 border-b border-slate-100 bg-slate-50/80">
+            <div className="shrink-0 px-5 sm:px-6 pt-6 pb-4 border-b border-border bg-muted/50">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
                     <FileText className="w-4 h-4 text-primary" />
                   </div>
                   <div>
-                    <h2 className="text-[16px] font-black text-slate-900">Case Analysis</h2>
-                    <p className="text-[10px] text-slate-500 font-medium">
+                    <h2 className="text-[16px] font-black text-foreground">Case Analysis</h2>
+                    <p className="text-[10px] text-muted-foreground font-medium">
                       Overview · Evidence Gap · Consistency Intelligence
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={onClose}
-                  className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-xl bg-muted hover:bg-muted/80 flex items-center justify-center transition-colors"
                 >
-                  <X size={16} className="text-slate-500" />
+                  <X size={16} className="text-muted-foreground" />
                 </button>
               </div>
 
               {/* Tab Navigation */}
-              <div className="flex gap-1 bg-slate-100 rounded-xl p-1">
+              <div className="flex gap-1 bg-muted rounded-xl p-1">
                 {TABS.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -271,8 +283,8 @@ export function CSADrawer({
                       onClick={() => setActiveTab(tab.id)}
                       className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all ${
                         isActive
-                          ? "bg-white text-primary shadow-sm"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-card text-primary shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <Icon size={11} />
@@ -291,16 +303,14 @@ export function CSADrawer({
                   {/* Health snapshot */}
                   {healthStatus && (
                     <div
-                      className="rounded-xl border p-4"
-                      style={{ background: healthStyle.bg, borderColor: healthStyle.border }}
+                      className={`rounded-xl border p-4 ${healthStyle.cls}`}
                     >
                       <div
-                        className="text-[9px] font-bold uppercase tracking-widest mb-2"
-                        style={{ color: `${healthStyle.text}80` }}
+                        className={`text-[9px] font-bold uppercase tracking-widest mb-2 ${healthStyle.labelCls}`}
                       >
                         Overall Health
                       </div>
-                      <div className="text-lg font-black" style={{ color: healthStyle.text }}>
+                      <div className="text-lg font-black">
                         {healthStatus.label}
                       </div>
                     </div>
@@ -308,14 +318,14 @@ export function CSADrawer({
 
                   {/* Executive Summary */}
                   {narrative && (
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                      <div className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                    <div className="rounded-xl border border-border bg-muted/50 p-4">
+                      <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mb-2">
                         Executive Summary
                       </div>
-                      <p className="text-[12.5px] text-slate-700 leading-relaxed">
+                      <p className="text-[12.5px] text-foreground leading-relaxed">
                         {narrative.executiveSummary}
                       </p>
-                      <div className="mt-3 text-[9px] text-slate-400">
+                      <div className="mt-3 text-[9px] text-muted-foreground">
                         Generated {new Date(narrative.generatedAt).toLocaleDateString()}
                       </div>
                     </div>
@@ -325,8 +335,8 @@ export function CSADrawer({
                   {narrative && narrative.strengths.length > 0 && (
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <TrendingUp size={13} className="text-[#0d7377]" />
-                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                        <TrendingUp size={13} className="text-[#0d7377] dark:text-teal-400" />
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                           Strengths ({narrative.strengths.length})
                         </h3>
                       </div>
@@ -336,8 +346,8 @@ export function CSADrawer({
                             key={i}
                             item={item}
                             color="#0d7377"
-                            bgColor="#e6f5f5"
-                            icon={<CheckCircle2 size={12} className="text-[#0d7377]" />}
+                            bgClass="bg-[#e6f5f5] dark:bg-teal-950/35"
+                            icon={<CheckCircle2 size={12} className="text-[#0d7377] dark:text-teal-400" />}
                           />
                         ))}
                       </div>
@@ -348,8 +358,8 @@ export function CSADrawer({
                   {narrative && narrative.recommendedNextSteps.length > 0 && (
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <ArrowRight size={13} className="text-[#0d7377]" />
-                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                        <ArrowRight size={13} className="text-[#0d7377] dark:text-teal-400" />
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                           Next Steps ({narrative.recommendedNextSteps.length})
                         </h3>
                       </div>
@@ -359,8 +369,8 @@ export function CSADrawer({
                             key={i}
                             item={item}
                             color="#0d7377"
-                            bgColor="#e6f5f5"
-                            icon={<ArrowRight size={12} className="text-[#0d7377]" />}
+                            bgClass="bg-[#e6f5f5] dark:bg-teal-950/35"
+                            icon={<ArrowRight size={12} className="text-[#0d7377] dark:text-teal-400" />}
                           />
                         ))}
                       </div>
@@ -375,22 +385,22 @@ export function CSADrawer({
                   {evidenceLoading ? (
                     <div className="text-center py-12">
                       <div className="w-10 h-10 rounded-full border-2 border-primary/20 border-t-primary animate-spin mx-auto mb-3" />
-                      <p className="text-sm text-slate-400">Running analysis...</p>
+                      <p className="text-sm text-muted-foreground">Running analysis...</p>
                     </div>
                   ) : evidenceAnalysis ? (
                     <>
                       {/* Score */}
-                      <div className="rounded-xl border border-[#a8d4d5] bg-[#e6f5f5] p-4 flex items-center gap-4">
-                        <div className="text-4xl font-black text-[#0d7377]">
+                      <div className="rounded-xl border border-[#a8d4d5] bg-[#e6f5f5] dark:border-teal-800/50 dark:bg-teal-950/40 p-4 flex items-center gap-4">
+                        <div className="text-4xl font-black text-[#0d7377] dark:text-teal-300">
                           {evidenceAnalysis.overallScore}
                         </div>
                         <div>
-                          <div className="text-[9px] font-bold uppercase tracking-widest text-[#89a4a0] mb-1">
+                          <div className="text-[9px] font-bold uppercase tracking-widest text-[#89a4a0] dark:text-teal-300/70 mb-1">
                             Overall Evidence Score
                           </div>
                           <div className="w-32 h-2 bg-[#afdbdb]/30 rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-[#0d7377] rounded-full transition-all duration-700"
+                              className="h-full bg-[#0d7377] dark:bg-teal-400 rounded-full transition-all duration-700"
                               style={{ width: `${evidenceAnalysis.overallScore}%` }}
                             />
                           </div>
@@ -399,7 +409,7 @@ export function CSADrawer({
 
                       {/* Category Breakdown */}
                       <div className="space-y-2">
-                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                           Category Breakdown
                         </h3>
                         {Object.entries(evidenceAnalysis.categories).map(([cat, assessment]) => {
@@ -408,20 +418,19 @@ export function CSADrawer({
                           return (
                             <div
                               key={cat}
-                              className="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-white"
+                              className="flex items-center justify-between p-3 rounded-xl border border-border bg-card"
                             >
                               <div>
-                                <div className="text-[12px] font-semibold text-slate-800 capitalize">
+                                <div className="text-[12px] font-semibold text-foreground capitalize">
                                   {cat.replace(/_/g, " ")}
                                 </div>
-                                <div className="text-[10px] text-slate-400 mt-0.5">
+                                <div className="text-[10px] text-muted-foreground mt-0.5">
                                   {assessment.items.length} item
                                   {assessment.items.length !== 1 ? "s" : ""} found
                                 </div>
                               </div>
                               <span
-                                className="text-[9px] font-bold uppercase px-2 py-1 rounded-full"
-                                style={{ background: style.bg, color: style.text }}
+                                className={`text-[9px] font-bold uppercase px-2 py-1 rounded-full ${style.cls}`}
                               >
                                 {style.label}
                               </span>
@@ -431,20 +440,20 @@ export function CSADrawer({
                       </div>
 
                       {/* Required Documents */}
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                      <div className="rounded-xl border border-border bg-muted/50 p-4">
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
                           Completeness · Required Documents
                         </h3>
                         <div className="flex items-center gap-3 mb-2">
-                          <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-[#0d7377] rounded-full"
+                              className="h-full bg-[#0d7377] dark:bg-teal-400 rounded-full"
                               style={{
                                 width: `${evidenceAnalysis.requiredDocuments.completionPercentage}%`,
                               }}
                             />
                           </div>
-                          <span className="text-xs font-bold text-slate-600">
+                          <span className="text-xs font-bold text-foreground">
                             {evidenceAnalysis.requiredDocuments.found}/
                             {evidenceAnalysis.requiredDocuments.total}
                           </span>
@@ -469,14 +478,14 @@ export function CSADrawer({
 
                       {/* Improve Evidence Analysis CTA — opens evidence questionnaire */}
                       {onOpenEvidenceQuestionnaire && (
-                        <div className="rounded-xl border-2 border-dashed border-[#a8d4d5]/50 p-4 bg-[#e6f5f5]/50">
+                        <div className="rounded-xl border-2 border-dashed border-[#a8d4d5]/50 dark:border-teal-700/50 p-4 bg-[#e6f5f5]/50 dark:bg-teal-950/30">
                           <div className="flex items-center gap-3 mb-2">
-                            <ClipboardList size={16} className="text-[#0d7377]" />
+                            <ClipboardList size={16} className="text-[#0d7377] dark:text-teal-400" />
                             <div>
-                              <div className="text-[12px] font-bold text-slate-800">
+                              <div className="text-[12px] font-bold text-foreground">
                                 Improve Evidence Analysis
                               </div>
-                              <div className="text-[10px] text-slate-500">
+                              <div className="text-[10px] text-muted-foreground">
                                 {evidenceAnswered > 0
                                   ? `${evidenceAnswered} questions answered, update for deeper insights`
                                   : "Answer questions across categories for deeper evidence analysis"}
@@ -495,9 +504,9 @@ export function CSADrawer({
                     </>
                   ) : (
                     <div className="text-center py-12">
-                      <BarChart3 size={32} className="text-slate-200 mx-auto mb-3" />
-                      <p className="text-sm text-slate-400">No evidence analysis available yet</p>
-                      <p className="text-xs text-slate-300 mt-1">
+                      <BarChart3 size={32} className="text-muted-foreground/30 mx-auto mb-3" />
+                      <p className="text-sm text-muted-foreground">No evidence analysis available yet</p>
+                      <p className="text-xs text-muted-foreground/70 mt-1">
                         Upload documents to trigger analysis
                       </p>
                     </div>
@@ -508,11 +517,11 @@ export function CSADrawer({
               {/* ─── Consistency Analysis Tab ─── */}
               {activeTab === "consistency" && (
                 <>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <h3 className="text-[13px] font-bold text-slate-800 mb-2">
+                  <div className="rounded-xl border border-border bg-muted/50 p-4">
+                    <h3 className="text-[13px] font-bold text-foreground mb-2">
                       Consistency Intelligence
                     </h3>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">
                       Cross-references your journey data, uploaded documents, and questionnaire
                       responses to detect inconsistencies, gaps, and risks.
                     </p>
@@ -534,7 +543,7 @@ export function CSADrawer({
                                 key={i}
                                 item={item}
                                 color="#cdadcc"
-                                bgColor="#f5eef5"
+                                bgClass="bg-[#f5eef5] dark:bg-purple-950/35"
                                 icon={<AlertCircle size={12} className="text-[#cdadcc]" />}
                               />
                             ))}
@@ -543,7 +552,7 @@ export function CSADrawer({
 
                       {narrative.strengths.filter((b) => b.source === "consistency").length > 0 && (
                         <div className="space-y-2">
-                          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#0d7377]">
+                          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#0d7377] dark:text-teal-400">
                             Resolved / Clear
                           </h3>
                           {narrative.strengths
@@ -553,8 +562,8 @@ export function CSADrawer({
                                 key={i}
                                 item={item}
                                 color="#0d7377"
-                                bgColor="#e6f5f5"
-                                icon={<CheckCircle2 size={12} className="text-[#0d7377]" />}
+                                bgClass="bg-[#e6f5f5] dark:bg-teal-950/35"
+                                icon={<CheckCircle2 size={12} className="text-[#0d7377] dark:text-teal-400" />}
                               />
                             ))}
                         </div>
@@ -568,10 +577,10 @@ export function CSADrawer({
                       <div className="flex items-center gap-3 mb-2">
                         <ClipboardList size={16} className="text-primary" />
                         <div>
-                          <div className="text-[12px] font-bold text-slate-800">
+                          <div className="text-[12px] font-bold text-foreground">
                             Phase 2 Questionnaire
                           </div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[10px] text-muted-foreground">
                             {phase2Answered > 0
                               ? `${phase2Answered} questions answered, update for deeper analysis`
                               : "Answer optional questions for deeper consistency analysis"}
@@ -594,8 +603,8 @@ export function CSADrawer({
             </div>
 
             {/* Footer */}
-            <div className="shrink-0 px-6 py-3 border-t border-slate-100 bg-slate-50/50 text-center">
-              <p className="text-[12px] text-slate-400">
+            <div className="shrink-0 px-6 py-3 border-t border-border bg-muted/40 text-center">
+              <p className="text-[12px] text-muted-foreground">
                 Analysis is based on uploaded documents and journey data · Not legal advice
               </p>
             </div>

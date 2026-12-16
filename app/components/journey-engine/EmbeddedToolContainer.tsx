@@ -106,12 +106,12 @@ interface EmbeddedToolContainerProps {
 
 function ToolSkeleton() {
   return (
-    <div className={`flex w-full animate-pulse flex-col gap-6 ${JOURNEY_CARD_PAD}`}>
-      <div className="h-8 w-64 rounded-lg bg-slate-200" />
-      <div className="h-4 w-96 rounded bg-slate-100" />
+    <div className={`flex w-full animate-pulse flex-col gap-6 p-8 ${JOURNEY_CARD_PAD}`}>
+      <div className="h-8 w-64 rounded-lg bg-muted" />
+      <div className="h-4 w-96 rounded bg-muted/60" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="h-64 rounded-2xl bg-slate-100" />
-        <div className="h-64 rounded-2xl bg-slate-100" />
+        <div className="h-64 rounded-2xl bg-muted/60" />
+        <div className="h-64 rounded-2xl bg-muted/60" />
       </div>
     </div>
   );
@@ -204,10 +204,10 @@ function Journey221gEmbeddedTool({
       {isEditing || !hasSavedSelections ? (
         <div>
           <div className="mb-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            <h3 className="text-lg font-bold text-foreground">
               221(g) Refusal Worksheet
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted-foreground">
               Select the refusal reasons marked on your 221(g) slip to generate your custom action
               plan and document checklist.
             </p>
@@ -377,7 +377,7 @@ function LockedToolGate({
   return (
     <>
       {showUpgrade && <UpgradeModal feature={featureKey} onClose={() => setShowUpgrade(false)} />}
-      <div className="flex w-full flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xs sm:p-12 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex w-full flex-col items-center justify-center rounded-3xl border border-border bg-card p-8 text-center shadow-xs sm:p-12">
         <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
           <Lock className="h-8 w-8" />
         </div>
@@ -389,11 +389,11 @@ function LockedToolGate({
           </div>
         )}
 
-        <h3 className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-slate-100">
+        <h3 className="text-xl font-bold text-foreground sm:text-2xl">
           {toolTitle || "Tool"} is locked on your current plan
         </h3>
 
-        <p className="mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">
           {lockHint ||
             "Upgrade your journey plan to unlock full access to this tool, official guides, and verified candidate auto-saving."}
         </p>
@@ -401,7 +401,7 @@ function LockedToolGate({
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => setShowUpgrade(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0d7377] px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-[#095457] hover:shadow-lg active:scale-98"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg active:scale-98"
           >
             <span>{ctaText || "Upgrade Plan"}</span>
             <ArrowRight className="h-4 w-4" />
@@ -897,10 +897,10 @@ export function EmbeddedToolContainer({
 
       default:
         return (
-          <div className={`rounded-2xl border border-teal-500/20 bg-teal-50/50 ${JOURNEY_CARD_PAD} text-center`}>
-            <Wrench className="mx-auto mb-3 h-10 w-10 text-[#0d7377]" />
-            <h3 className="text-lg font-bold text-slate-900">Journey Tool</h3>
-            <p className="mt-1 text-sm text-slate-600">
+          <div className="rounded-2xl border border-teal-500/20 bg-teal-50/50 p-8 text-center dark:bg-teal-950/20">
+            <Wrench className="mx-auto mb-3 h-10 w-10 text-primary" />
+            <h3 className="text-lg font-bold text-foreground">Journey Tool</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
               This tool is active in your journey environment and saves progress automatically.
             </p>
           </div>

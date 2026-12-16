@@ -77,25 +77,25 @@ export const CivilDocsApplicantTracker: React.FC<CivilDocsApplicantTrackerProps>
   };
 
   return (
-    <div className="mb-4 rounded-[14px] border border-[#d0e4f7] bg-white p-4 shadow-xs">
+    <div className="mb-4 rounded-[14px] border border-[#d0e4f7] dark:border-border bg-white dark:bg-card p-4 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#1c2b3a]">
-              <FileCheck2 className="h-4 w-4 text-[#520a50]" />
+            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#1c2b3a] dark:text-foreground">
+              <FileCheck2 className="h-4 w-4 text-[#520a50] dark:text-purple-400" />
               Civil Documents for {applicantName}
             </span>
-            <span className="rounded-full border border-[#d0e4f7] bg-[#f8fbff] px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e]">
+            <span className="rounded-full border border-[#d0e4f7] dark:border-blue-800/50 bg-[#f8fbff] dark:bg-blue-950/40 px-2 py-0.5 text-[11px] font-semibold text-[#2d4a6e] dark:text-blue-300">
               {applicant.relation === "Principal" ? "Sibling" : applicant.relation}
               {ageYears !== null ? `, Age ${ageYears}` : ""}
             </span>
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                 currentSubStatus === "done"
-                  ? "bg-[#e8f5ef] text-[#15744f]"
+                  ? "bg-[#e8f5ef] dark:bg-emerald-950/40 text-[#15744f] dark:text-emerald-300"
                   : currentSubStatus === "joining_later"
-                    ? "bg-[#fff7ed] text-[#b45309]"
-                    : "bg-[#f3f0fb] text-[#520a50]"
+                    ? "bg-[#fff7ed] dark:bg-amber-950/40 text-[#b45309] dark:text-amber-300"
+                    : "bg-[#f3f0fb] dark:bg-purple-950/40 text-[#520a50] dark:text-purple-300"
               }`}
             >
               {currentSubStatus === "done"
@@ -105,12 +105,12 @@ export const CivilDocsApplicantTracker: React.FC<CivilDocsApplicantTrackerProps>
                   : "To do"}
             </span>
           </div>
-          <p className="mt-1 text-[12px] text-[#55697e]">{roleHint}</p>
+          <p className="mt-1 text-[12px] text-[#55697e] dark:text-muted-foreground">{roleHint}</p>
         </div>
 
-        <div className="rounded-lg border border-[#e3edf7] bg-[#f8fbff] px-3 py-1.5 text-right">
-          <div className="text-[11px] font-semibold text-[#6b8097] uppercase">Required Ready</div>
-          <div className="text-[13px] font-bold text-[#1c2b3a]">
+        <div className="rounded-lg border border-[#e3edf7] dark:border-border bg-[#f8fbff] dark:bg-muted/40 px-3 py-1.5 text-right">
+          <div className="text-[11px] font-semibold text-[#6b8097] dark:text-muted-foreground uppercase">Required Ready</div>
+          <div className="text-[13px] font-bold text-[#1c2b3a] dark:text-foreground">
             {preparedRequiredCount} / {requiredCount}
           </div>
         </div>

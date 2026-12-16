@@ -119,23 +119,21 @@ export function BeneficiaryResidenceCapture({
   return (
     <div className="mt-[12px] mb-6 " role="region" aria-label="Beneficiary residence history">
       <div
-        className="rounded-[12px] border-[1.5px] p-4 sm:p-5"
-        style={{ background: "#fafaf9", borderColor: "#e7e5e4" }}
+        className="rounded-[12px] border-[1.5px] p-4 sm:p-5 bg-[#fafaf9] dark:bg-card border-[#e7e5e4] dark:border-border"
       >
         {/* Header */}
         <div className="mb-4">
           <div className="flex items-center gap-3 mb-2">
             <div
-              className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
-              style={{ background: "#ecfeff", border: "1px solid #a5f3fc" }}
+              className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 bg-[#ecfeff] dark:bg-cyan-950/40 border border-[#a5f3fc] dark:border-cyan-800/50"
             >
-              <Globe size={18} color="#155e75" />
+              <Globe size={18} className="text-[#155e75] dark:text-cyan-400" />
             </div>
-            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] leading-snug">
+            <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1c1917] dark:text-foreground leading-snug">
               {config?.title ?? "Beneficiary residence history"}
             </h3>
           </div>
-          <p className="text-[12px] text-[#57534e] leading-relaxed">
+          <p className="text-[12px] text-[#57534e] dark:text-muted-foreground leading-relaxed">
             {config?.subtitle ??
               "Save the beneficiary's residence countries here so Rahvana can pre-prepare police certificate requirements."}
           </p>
@@ -143,8 +141,7 @@ export function BeneficiaryResidenceCapture({
 
         {/* Rule summary */}
         <div
-          className="rounded-[8px] border p-3 mb-4 text-[11.5px] leading-relaxed"
-          style={{ background: "#fef9c3", borderColor: "#fde68a", color: "#713f12" }}
+          className="rounded-[8px] border p-3 mb-4 text-[11.5px] leading-relaxed bg-[#fef9c3] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50 text-[#713f12] dark:text-amber-200"
         >
           <strong>Rule:</strong> {ruleSummary} <em className="opacity-80">Source: {sourceBasis}</em>
         </div>
@@ -152,7 +149,7 @@ export function BeneficiaryResidenceCapture({
         {/* Current country/city */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
               Current country
             </label>
             <input
@@ -160,12 +157,11 @@ export function BeneficiaryResidenceCapture({
               value={currentCountry}
               onChange={(e) => setCurrentCountry(e.target.value)}
               placeholder="e.g., Pakistan"
-              className="rounded-md px-3 py-2 text-[13px] outline-none border bg-white"
-              style={{ borderColor: "#d6d3d1" }}
+              className="rounded-md px-3 py-2 text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+            <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
               Current city <span className="normal-case opacity-70">(optional)</span>
             </label>
             <input
@@ -173,15 +169,14 @@ export function BeneficiaryResidenceCapture({
               value={currentCity}
               onChange={(e) => setCurrentCity(e.target.value)}
               placeholder="e.g., Lahore"
-              className="rounded-md px-3 py-2 text-[13px] outline-none border bg-white"
-              style={{ borderColor: "#d6d3d1" }}
+              className="rounded-md px-3 py-2 text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
             />
           </div>
         </div>
 
         {/* Additional countries */}
         <div className="flex flex-col gap-1 mb-3">
-          <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e]">
+          <label className="text-[10.5px] font-semibold uppercase tracking-wider text-[#57534e] dark:text-muted-foreground">
             Other countries lived in for 6+ months in last 5 years
           </label>
           <div className="flex gap-2">
@@ -196,15 +191,13 @@ export function BeneficiaryResidenceCapture({
                 }
               }}
               placeholder="Add a country and press Enter"
-              className="flex-1 min-w-0 rounded-md px-3 py-2 text-[12.5px] sm:text-[13px] outline-none border bg-white"
-              style={{ borderColor: "#d6d3d1" }}
+              className="flex-1 min-w-0 rounded-md px-3 py-2 text-[12.5px] sm:text-[13px] outline-none border bg-white dark:bg-background border-[#d6d3d1] dark:border-border text-foreground"
             />
             <button
               type="button"
               onClick={addCountry}
               disabled={!newCountry.trim()}
-              className="inline-flex shrink-0 items-center justify-center gap-1 px-3 py-2 rounded-md text-[12px] font-semibold border disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ borderColor: "#d6d3d1", color: "#1c1917", background: "white" }}
+              className="inline-flex shrink-0 items-center justify-center gap-1 px-3 py-2 rounded-md text-[12px] font-semibold border border-[#d6d3d1] dark:border-border text-[#1c1917] dark:text-foreground bg-white dark:bg-muted hover:bg-muted/80 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus size={14} /> Add
             </button>
@@ -214,12 +207,7 @@ export function BeneficiaryResidenceCapture({
               {additional.map((c, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] border"
-                  style={{
-                    background: "#ecfeff",
-                    borderColor: "#a5f3fc",
-                    color: "#155e75",
-                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] border bg-[#ecfeff] dark:bg-cyan-950/40 border-[#a5f3fc] dark:border-cyan-800/50 text-[#155e75] dark:text-cyan-300"
                 >
                   <MapPin size={11} />
                   {c}
@@ -250,7 +238,7 @@ export function BeneficiaryResidenceCapture({
             {justSaved ? "Saved" : "Save residence history"}
           </button>
           {baseline?.capturedAt && (
-            <span className="text-[11px] text-[#78716c]">
+            <span className="text-[11px] text-[#78716c] dark:text-muted-foreground">
               Last saved: {new Date(baseline.capturedAt).toLocaleDateString()}
             </span>
           )}
@@ -259,25 +247,23 @@ export function BeneficiaryResidenceCapture({
         {/* Police certificate advisory */}
         {policeCertCountries.length > 0 && (
           <div
-            className="mt-4 rounded-[10px] border p-3"
-            style={{ background: "#ecfeff", borderColor: "#a5f3fc" }}
+            className="mt-4 rounded-[10px] border p-3 bg-[#ecfeff] dark:bg-cyan-950/35 border-[#a5f3fc] dark:border-cyan-800/50"
           >
             <div className="flex items-center gap-2 mb-1.5">
-              <FileCheck size={18} color="#155e75" className="shrink-0" />
-              <h5 className="text-[12.5px] font-semibold leading-snug" style={{ color: "#155e75" }}>
+              <FileCheck size={18} className="shrink-0 text-[#155e75] dark:text-cyan-400" />
+              <h5 className="text-[12.5px] font-semibold leading-snug text-[#155e75] dark:text-cyan-200">
                 Police certificates likely required from {policeCertCountries.length}{" "}
                 {policeCertCountries.length === 1 ? "country" : "countries"}
               </h5>
             </div>
             <ul
-              className="text-[12px] mt-1 leading-relaxed list-disc pl-5"
-              style={{ color: "#0e7490" }}
+              className="text-[12px] mt-1 leading-relaxed list-disc pl-5 text-[#0e7490] dark:text-cyan-300"
             >
               {policeCertCountries.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
-            <p className="text-[11px] mt-2 leading-relaxed italic" style={{ color: "#0e7490" }}>
+            <p className="text-[11px] mt-2 leading-relaxed italic text-[#0e7490] dark:text-cyan-300">
               Refer to the <strong>travel.state.gov Reciprocity Schedule</strong> for each
               country&apos;s police certificate process and any exemptions.
               {config?.exempt_country_note ? ` ${config.exempt_country_note}` : ""}
@@ -288,29 +274,28 @@ export function BeneficiaryResidenceCapture({
         {/* Long-distance marriage indicator */}
         {longDistance && (
           <div
-            className="mt-3 rounded-[10px] border p-3 flex items-start gap-3"
-            style={{ background: "#fffbeb", borderColor: "#fde68a" }}
+            className="mt-3 rounded-[10px] border p-3 flex items-start gap-3 bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50"
           >
-            <AlertTriangle size={16} color="#92400e" className="shrink-0 mt-0.5" />
+            <AlertTriangle size={16} className="shrink-0 mt-0.5 text-[#92400e] dark:text-amber-400" />
             <div className="min-w-0">
-              <h5 className="text-[12.5px] font-semibold leading-snug" style={{ color: "#92400e" }}>
+              <h5 className="text-[12.5px] font-semibold leading-snug text-[#92400e] dark:text-amber-200">
                 Long-distance marriage indicator
               </h5>
-              <p className="text-[12px] mt-1 leading-relaxed" style={{ color: "#78350f" }}>
+              <p className="text-[12px] mt-1 leading-relaxed text-[#78350f] dark:text-amber-300">
                 Petitioner and beneficiary appear to live in different countries (
                 {petitionerCountry} vs. {baseline?.currentCountry}). USCIS may expect richer
                 communication-history evidence and a relationship timeline. Strengthen the petition
                 with call logs, video-call records, joint travel records, and any in-person visit
                 documentation.
               </p>
-              <p className="text-[11px] mt-1.5 leading-relaxed italic" style={{ color: "#78350f" }}>
+              <p className="text-[11px] mt-1.5 leading-relaxed italic text-[#78350f] dark:text-amber-300">
                 Source: Practitioner-reported adjudication pattern for consular-process IR-1 cases.
               </p>
             </div>
           </div>
         )}
 
-        <p className="text-[10.5px] text-[#78716c] mt-3 leading-relaxed italic">
+        <p className="text-[10.5px] text-[#78716c] dark:text-muted-foreground mt-3 leading-relaxed italic">
           Advisory only, not legal advice. Rahvana stores these values separately from the I-130A
           form data.
         </p>
