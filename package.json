@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "ui-library": "node scripts/build-ui-library.mjs",
-    "predev": "npm run ui-library",
-    "prebuild": "npm run ui-library",
     "dev": "next dev",
     "build": "next build --turbopack",
     "start": "next start",
