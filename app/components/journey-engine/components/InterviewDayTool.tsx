@@ -77,13 +77,13 @@ export const InterviewDayTool: React.FC<InterviewDayToolProps> = ({
         {tool.checklists?.map((list: any, idx: number) => (
           <div
             key={idx}
-            className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)]"
+            className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] dark:shadow-none"
           >
             <div className="flex items-center gap-2 mb-3">
               <div
-                className={`w-2 h-2 rounded-full shrink-0 ${list.type === "bring" ? "bg-primary" : "bg-red-600"}`}
+                className={`w-2 h-2 rounded-full shrink-0 ${list.type === "bring" ? "bg-primary" : "bg-red-600 dark:bg-rose-400"}`}
               />
-              <div className="text-[12px] font-bold uppercase tracking-wider text-[#6b8097]">
+              <div className="text-[12px] font-bold uppercase tracking-wider text-[#6b8097] dark:text-muted-foreground">
                 {list.title}
               </div>
             </div>
@@ -92,12 +92,12 @@ export const InterviewDayTool: React.FC<InterviewDayToolProps> = ({
                 list.type === "bring" ? (
                   <div key={i} className="flex items-start gap-2">
                     <div className="w-1 h-1 rounded-full bg-primary mt-[6px] shrink-0" />
-                    <span className="text-[13px] text-[#3a4f63] leading-tight">{item}</span>
+                    <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-tight">{item}</span>
                   </div>
                 ) : (
                   <div
                     key={i}
-                    className="flex items-start gap-2 p-2 bg-red-50 rounded-lg text-red-700 text-[13px] leading-tight"
+                    className="flex items-start gap-2 p-2 bg-red-50 dark:bg-rose-950/35 rounded-lg text-red-700 dark:text-rose-200 text-[13px] leading-tight"
                   >
                     <AlertTriangle size={14} className="mt-0.5 shrink-0" />
                     <span>{item}</span>
@@ -110,26 +110,26 @@ export const InterviewDayTool: React.FC<InterviewDayToolProps> = ({
       </div>
 
       {/* Helpful Tips Card */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] mb-4">
+      <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] dark:shadow-none mb-4">
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-2 h-2 rounded-full bg-[#15744f] shrink-0" />
-          <div className="text-[12px] font-bold uppercase tracking-wider text-[#6b8097]">
+          <div className="w-2 h-2 rounded-full bg-[#15744f] dark:bg-emerald-400 shrink-0" />
+          <div className="text-[12px] font-bold uppercase tracking-wider text-[#6b8097] dark:text-muted-foreground">
             Helpful tips
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
           {tool.tips?.map((tip: string, i: number) => (
             <div key={i} className="flex items-start gap-2">
-              <div className="w-1 h-1 rounded-full bg-[#15744f] mt-[6px] shrink-0" />
-              <span className="text-[13px] text-[#3a4f63] leading-tight">{tip}</span>
+              <div className="w-1 h-1 rounded-full bg-[#15744f] dark:bg-emerald-400 mt-[6px] shrink-0" />
+              <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-tight">{tip}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Outcomes Card */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] mb-4">
-        <div className="text-[13px] font-bold uppercase tracking-wider text-[#6b8097] mb-3">
+      <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] shadow-[0_4px_24px_rgba(12,27,51,0.08)] dark:shadow-none mb-4">
+        <div className="text-[13px] font-bold uppercase tracking-wider text-[#6b8097] dark:text-muted-foreground mb-3">
           Possible outcomes after the interview
         </div>
         <div className="flex flex-col gap-2">
@@ -138,22 +138,22 @@ export const InterviewDayTool: React.FC<InterviewDayToolProps> = ({
               key={i}
               className={`flex items-start gap-2.5 p-2.5 rounded-lg border ${
                 outcome.type === "approved"
-                  ? "bg-[#e8f5ef] border-[#a8d9be]"
+                  ? "bg-[#e8f5ef] dark:bg-emerald-950/35 border-[#a8d9be] dark:border-emerald-800/50"
                   : outcome.type === "ap"
-                    ? "bg-[#fef8e8] border-[#f0d98a]"
-                    : "bg-red-50 border-red-200"
+                    ? "bg-[#fef8e8] dark:bg-amber-950/35 border-[#f0d98a] dark:border-amber-800/50"
+                    : "bg-red-50 dark:bg-rose-950/35 border-red-200 dark:border-rose-900/50"
               }`}
             >
               <div className="shrink-0 mt-1">
                 {outcome.icon === "check-circle" && (
-                  <CheckCircle2 size={18} className="text-[#15744f]" />
+                  <CheckCircle2 size={18} className="text-[#15744f] dark:text-emerald-400" />
                 )}
-                {outcome.icon === "clipboard" && <Clipboard size={18} className="text-[#8a6200]" />}
-                {outcome.icon === "x-circle" && <XCircle size={18} className="text-red-600" />}
+                {outcome.icon === "clipboard" && <Clipboard size={18} className="text-[#8a6200] dark:text-amber-400" />}
+                {outcome.icon === "x-circle" && <XCircle size={18} className="text-red-600 dark:text-rose-400" />}
               </div>
               <div>
-                <div className="text-[13px] font-bold text-[#0c1b33]">{outcome.label}</div>
-                <div className="text-[12px] text-[#6b8097] leading-relaxed">{outcome.sub}</div>
+                <div className="text-[13px] font-bold text-[#0c1b33] dark:text-foreground">{outcome.label}</div>
+                <div className="text-[12px] text-[#6b8097] dark:text-muted-foreground leading-relaxed">{outcome.sub}</div>
               </div>
             </div>
           ))}

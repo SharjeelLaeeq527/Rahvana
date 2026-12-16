@@ -25,10 +25,10 @@ export const MedicalExamGuideTool: React.FC<MedicalExamGuideToolProps> = ({
             key={i}
             className={`text-[11px] font-semibold tracking-[0.06em] uppercase px-3 py-1.5 rounded-full border ${
               i === 0
-                ? "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]"
+                ? "bg-[#e8f1fb] dark:bg-blue-950/40 text-[#2d4a6e] dark:text-blue-300 border-[#d0e4f7] dark:border-blue-800/50"
                 : i === 1
-                  ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]"
-                  : "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                  ? "bg-[#f3f0fb] dark:bg-purple-950/40 text-[#4a2d8a] dark:text-purple-300 border-[#c9bef2] dark:border-purple-800/50"
+                  : "bg-[#e8f5ef] dark:bg-emerald-950/40 text-[#15744f] dark:text-emerald-300 border-[#a8d9be] dark:border-emerald-800/50"
             }`}
           >
             {label}
@@ -87,28 +87,28 @@ export const MedicalExamGuideTool: React.FC<MedicalExamGuideToolProps> = ({
       {/* Two-col lists */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px] mb-[16px]">
         {/* What to bring */}
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] shadow-sm">
+        <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 rounded-full bg-[#2f6fd4]" />
-            <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097]">
+            <div className="w-2 h-2 rounded-full bg-[#2f6fd4] dark:bg-blue-400" />
+            <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097] dark:text-muted-foreground">
               What to bring
             </span>
           </div>
           <div className="flex flex-col gap-[7px]">
             {tool.bring?.map((it: string, i: number) => (
               <div key={i} className="flex items-start gap-2">
-                <div className="w-1 h-1 rounded-full bg-[#2f6fd4] shrink-0 mt-[7px]" />
-                <span className="text-[13px] text-[#3a4f63] leading-[1.45]">{it}</span>
+                <div className="w-1 h-1 rounded-full bg-[#2f6fd4] dark:bg-blue-400 shrink-0 mt-[7px]" />
+                <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-[1.45]">{it}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Common pitfalls */}
-        <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] shadow-sm">
+        <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 rounded-full bg-[#b91c1c]" />
-            <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097]">
+            <div className="w-2 h-2 rounded-full bg-[#b91c1c] dark:bg-rose-400" />
+            <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097] dark:text-muted-foreground">
               Common pitfalls
             </span>
           </div>
@@ -116,10 +116,10 @@ export const MedicalExamGuideTool: React.FC<MedicalExamGuideToolProps> = ({
             {tool.pitfalls?.map((it: string, i: number) => (
               <div
                 key={i}
-                className="flex items-start gap-2 p-[7px_10px] bg-[#fef2f2] rounded-[10px] border border-[#fecaca]/30"
+                className="flex items-start gap-2 p-[7px_10px] bg-[#fef2f2] dark:bg-rose-950/35 rounded-[10px] border border-[#fecaca]/30 dark:border-rose-900/40"
               >
-                <AlertTriangle size={13} className="text-[#b91c1c] shrink-0 mt-[1.5px]" />
-                <span className="text-[13px] text-[#b91c1c] leading-[1.45]">{it}</span>
+                <AlertTriangle size={13} className="text-[#b91c1c] dark:text-rose-400 shrink-0 mt-[1.5px]" />
+                <span className="text-[13px] text-[#b91c1c] dark:text-rose-200 leading-[1.45]">{it}</span>
               </div>
             ))}
           </div>
@@ -127,25 +127,25 @@ export const MedicalExamGuideTool: React.FC<MedicalExamGuideToolProps> = ({
       </div>
 
       {/* Helpful tips card */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[18px_20px] mb-[16px] shadow-sm">
+      <div className="bg-white dark:bg-card border-[1.5px] border-[#d0e4f7] dark:border-border rounded-[16px] p-[18px_20px] mb-[16px] shadow-sm">
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-2 h-2 rounded-full bg-[#15744f]" />
-          <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097]">
+          <div className="w-2 h-2 rounded-full bg-[#15744f] dark:bg-emerald-400" />
+          <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-[#6b8097] dark:text-muted-foreground">
             Helpful tips
           </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-[7px]">
           {tool.tips?.map((it: string, i: number) => (
             <div key={i} className="flex items-start gap-2">
-              <div className="w-1 h-1 rounded-full bg-[#15744f] shrink-0 mt-[7px]" />
-              <span className="text-[13px] text-[#3a4f63] leading-[1.45]">{it}</span>
+              <div className="w-1 h-1 rounded-full bg-[#15744f] dark:bg-emerald-400 shrink-0 mt-[7px]" />
+              <span className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-[1.45]">{it}</span>
             </div>
           ))}
         </div>
       </div>
 
       {tool.disclaimer && (
-        <p className="text-[11.5px] text-[#6b8097] leading-[1.65] text-center pt-[4px] mt-1">
+        <p className="text-[11.5px] text-[#6b8097] dark:text-muted-foreground leading-[1.65] text-center pt-[4px] mt-1">
           {tool.disclaimer}
         </p>
       )}

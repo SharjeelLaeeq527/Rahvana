@@ -49,31 +49,31 @@ interface CspaWatchToolProps {
 const STATUS_BADGE: Record<F4CspaStatus, { label: string; cls: string }> = {
   protected: {
     label: "CSPA Protected",
-    cls: "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]",
+    cls: "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f] dark:border-emerald-800/50 dark:bg-emerald-950/40 dark:text-emerald-300",
   },
   pending_dates: {
     label: "Monitoring While Waiting",
-    cls: "border-[#d0e4f7] bg-[#e8f1fb] text-[#2d4a6e]",
+    cls: "border-[#d0e4f7] bg-[#e8f1fb] text-[#2d4a6e] dark:border-blue-800/50 dark:bg-blue-950/40 dark:text-blue-200",
   },
   at_risk: {
     label: "Action / Watch Needed",
-    cls: "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200]",
+    cls: "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200] dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-300",
   },
   aged_out: {
     label: "Aged Out (21+)",
-    cls: "border-red-200 bg-red-50 text-red-700",
+    cls: "border-red-200 bg-red-50 text-red-700 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-300",
   },
   not_a_child: {
     label: "Ineligible (Married)",
-    cls: "border-red-200 bg-red-50 text-red-700",
+    cls: "border-red-200 bg-red-50 text-red-700 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-300",
   },
   needs_review: {
     label: "Legal Review Recommended",
-    cls: "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200]",
+    cls: "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200] dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-300",
   },
   invalid: {
     label: "Check Dates",
-    cls: "border-slate-200 bg-slate-100 text-slate-600",
+    cls: "border-border bg-muted text-muted-foreground",
   },
 };
 
@@ -309,13 +309,13 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       </div>
 
       {/* Inputs Card */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
+      <div className="rounded-[16px] border-[1.5px] border-border bg-card p-5 shadow-[0_4px_24px_rgba(12,27,51,0.06)] sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <FieldLabel
               htmlFor="f4-cspa-dob"
               title="Child Date of Birth"
-              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-muted-foreground uppercase"
             />
             <input
               id="f4-cspa-dob"
@@ -325,14 +325,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 isDirtyRef.current = true;
                 setDob(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground outline-none focus:border-[#3b7dd8]"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="f4-cspa-marital-status"
-              className="text-[11px] leading-4 font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] leading-4 font-bold tracking-wider text-muted-foreground uppercase"
             >
               Child Marital Status
             </label>
@@ -345,12 +345,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
               }}
               options={MARITAL_STATUS_OPTIONS}
               maxLabelWidth="max-w-full"
-              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-medium text-foreground shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
             />
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
               I-130 Priority / Filing Date
             </span>
             <input
@@ -360,12 +360,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 isDirtyRef.current = true;
                 setPriorityDate(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground outline-none focus:border-[#3b7dd8]"
             />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
               I-130 Approval Date
             </span>
             <input
@@ -375,14 +375,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 isDirtyRef.current = true;
                 setI130ApprovalDate(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground outline-none focus:border-[#3b7dd8]"
             />
           </label>
 
           <label className="flex min-w-0 flex-col gap-1.5">
             <span
               title="Visa Availability Date (Optional) (Chart A Current)"
-              className="truncate text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
             >
               Visa Availability Date (Optional) (Chart A Current)
             </span>
@@ -393,12 +393,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 isDirtyRef.current = true;
                 setVisaAvailableDate(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground outline-none focus:border-[#3b7dd8]"
             />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
               Date DS-260 / IV Fee Sought (Optional)
             </span>
             <input
@@ -408,7 +408,7 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 isDirtyRef.current = true;
                 setSoughtToAcquireDate(e.target.value);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-border bg-background px-3 py-2 text-[13.5px] font-semibold text-foreground outline-none focus:border-[#3b7dd8]"
             />
           </label>
         </div>
@@ -421,12 +421,12 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
                 key={c.id}
                 className={`flex items-start gap-2 rounded-[10px] border p-3 text-[12.5px] ${
                   c.state === "problem"
-                    ? "border-red-200 bg-red-50 text-red-700"
+                    ? "border-red-200 bg-red-50 text-red-700 dark:border-red-800/50 dark:bg-red-950/35 dark:text-red-300"
                     : c.state === "review"
-                      ? "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200]"
+                      ? "border-[#f0d98a] bg-[#fef8e8] text-[#8a6200] dark:border-amber-800/50 dark:bg-amber-950/35 dark:text-amber-300"
                       : c.state === "ok"
-                        ? "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f]"
-                        : "border-[#d0e4f7] bg-[#f8fbff] text-[#3a4f63]"
+                        ? "border-[#a8d9be] bg-[#e8f5ef] text-[#15744f] dark:border-emerald-800/50 dark:bg-emerald-950/35 dark:text-emerald-300"
+                        : "border-border bg-muted/40 text-muted-foreground"
                 }`}
               >
                 {c.state === "ok" ? (
@@ -445,7 +445,7 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
             type="button"
             onClick={() => handleSave(false)}
             disabled={pendingAction !== null}
-            className="rounded-[10px] border border-[#d0e4f7] bg-white px-4 py-2 text-[13px] font-semibold text-[#0c1b33] hover:bg-[#f4f7fb] disabled:opacity-50"
+            className="rounded-[10px] border border-border bg-card px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-muted disabled:opacity-50"
           >
             {pendingAction === "save" ? "Saving..." : "Save check"}
           </button>
@@ -466,14 +466,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
         />
 
         {errorMsg && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 dark:border-red-800/50 dark:bg-red-950/35 px-3.5 py-2.5 text-[13px] font-medium text-red-700 dark:text-red-300">
             <AlertTriangle size={16} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {savedMsg && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] dark:border-emerald-800/50 dark:bg-emerald-950/35 px-3.5 py-2.5 text-[13px] font-medium text-[#15744f] dark:text-emerald-300">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>{savedMsg}</span>
           </div>
@@ -481,14 +481,14 @@ export const CspaWatchTool: React.FC<CspaWatchToolProps> = ({
       </div>
 
       {tool?.rules_list && tool.rules_list.length > 0 && (
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-5">
-          <div className="mb-2 text-[12px] font-bold tracking-wider text-[#6b8097] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-border bg-card p-5">
+          <div className="mb-2 text-[12px] font-bold tracking-wider text-muted-foreground uppercase">
             Key F-4 CSPA Rules
           </div>
           <ul className="flex flex-col gap-1.5">
             {tool.rules_list.map((rule, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-[13px] text-[#3a4f63]">
-                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b8d4f0]" />
+              <li key={idx} className="flex items-start gap-2 text-[13px] text-muted-foreground">
+                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-border" />
                 <span>{rule}</span>
               </li>
             ))}

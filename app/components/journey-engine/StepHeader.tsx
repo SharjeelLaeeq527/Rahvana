@@ -37,13 +37,13 @@ export const StepHeader: React.FC<StepHeaderProps> = ({
       </div> */}
 
       {/* Main Title */}
-      <h1 className="text-[clamp(28px,4vw,36px)] font-bold text-[#0c1b33] leading-[1.15] tracking-tight mb-2">
+      <h1 className="text-[clamp(28px,4vw,36px)] font-bold text-foreground leading-[1.15] tracking-tight mb-2">
         {stepName}
       </h1>
 
       {/* Description */}
       {stepDescription && (
-        <p className="text-[#3a4f63] text-[15px] leading-relaxed max-w-[540px]">
+        <p className="text-muted-foreground text-[15px] leading-relaxed max-w-[540px]">
           {stepDescription}
         </p>
       )}

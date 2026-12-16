@@ -32,14 +32,9 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
     return (
       <div
         className={
-          "mt-1 inline-flex items-start gap-2 rounded-md px-2.5 py-1.5 text-[12px] leading-snug " +
+          "mt-1 inline-flex items-start gap-2 rounded-md border px-2.5 py-1.5 text-[12px] leading-snug bg-[#f8fafc] dark:bg-muted/40 border-[#e2e8f0] dark:border-border text-[#475569] dark:text-muted-foreground " +
           (className ?? "")
         }
-        style={{
-          background: "#f8fafc",
-          border: "1px solid #e2e8f0",
-          color: "#475569",
-        }}
         role="status"
         aria-live="polite"
       >
@@ -54,22 +49,16 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
   // Full-length input — validate
   const result = validateReceiptNumber(trimmed);
 
-  let bg = "#fef2f2";
-  let border = "#fecaca";
-  let fg = "#991b1b";
+  let toneCls = "bg-[#fef2f2] dark:bg-rose-950/35 border-[#fecaca] dark:border-rose-900/50 text-[#991b1b] dark:text-rose-200";
   let Icon = AlertCircle;
   let text = result.message ?? "Invalid format";
 
   if (result.valid && result.service_center) {
-    bg = "#ecfdf5";
-    border = "#a7f3d0";
-    fg = "#065f46";
+    toneCls = "bg-[#ecfdf5] dark:bg-emerald-950/35 border-[#a7f3d0] dark:border-emerald-800/50 text-[#065f46] dark:text-emerald-200";
     Icon = CheckCircle2;
     text = `Format OK · ${result.service_center}`;
   } else if (result.valid && !result.service_center) {
-    bg = "#fffbeb";
-    border = "#fde68a";
-    fg = "#92400e";
+    toneCls = "bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50 text-[#92400e] dark:text-amber-200";
     Icon = AlertTriangle;
     text = result.message ?? "Format OK, but service center prefix is unrecognized.";
   }
@@ -77,10 +66,9 @@ export function ReceiptFormatChip({ value, className }: ReceiptFormatChipProps) 
   return (
     <div
       className={
-        "mt-1 inline-flex items-start gap-2 rounded-md px-2.5 py-1.5 text-[12px] leading-snug " +
+        `mt-1 inline-flex items-start gap-2 rounded-md border px-2.5 py-1.5 text-[12px] leading-snug ${toneCls} ` +
         (className ?? "")
       }
-      style={{ background: bg, border: `1px solid ${border}`, color: fg }}
       role="status"
       aria-live="polite"
     >

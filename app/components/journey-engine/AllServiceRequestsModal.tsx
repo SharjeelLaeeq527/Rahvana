@@ -69,7 +69,7 @@ const TONE_CLASSES: Record<StatusTone, string> = {
   info: "bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
   warning: "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
   danger: "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300",
-  neutral: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+  neutral: "bg-muted text-muted-foreground",
 };
 
 const FILTERS: Array<{ id: ServiceKind | "all"; label: string }> = [
@@ -191,15 +191,15 @@ export function AllServiceRequestsModal({
   const renderList = () => {
     if (loading) {
       return (
-        <div className="flex flex-col items-center justify-center gap-3 py-16 text-sm text-slate-500">
-          <Loader2 className="h-6 w-6 animate-spin text-[#0d7377]" />
+        <div className="flex flex-col items-center justify-center gap-3 py-16 text-sm text-muted-foreground">
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
           {currentJourneyOnly ? "Looking up this journey's requests" : "Looking up your requests across all journeys"}
         </div>
       );
     }
     if (error) {
       return (
-        <div className="py-16 text-center text-sm text-slate-500">
+        <div className="py-16 text-center text-sm text-muted-foreground">
           We could not load your requests right now. Please try again in a moment.
         </div>
       );
@@ -207,8 +207,8 @@ export function AllServiceRequestsModal({
     if (filtered.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
-          <Inbox className="h-8 w-8 text-slate-300" />
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <Inbox className="h-8 w-8 text-muted-foreground/40" />
+          <p className="text-sm font-semibold text-foreground">
             {currentJourneyOnly
               ? filter === "all"
                 ? "No service requests for this journey yet"
@@ -217,7 +217,7 @@ export function AllServiceRequestsModal({
                 ? "No service requests on your account yet"
                 : `No ${SERVICE_LABELS[filter]} requests on your account`}
           </p>
-          <p className="max-w-sm text-xs text-slate-500">
+          <p className="max-w-sm text-xs text-muted-foreground">
             {currentJourneyOnly
               ? "Consultations, medical bookings, police certificates and translations you request for this journey will show up here."
               : "Requests you submit from any journey or from the standalone service pages will show up here."}
@@ -231,12 +231,12 @@ export function AllServiceRequestsModal({
         {groups.map((group) => (
           <section key={group.key}>
             <div className="mb-2 flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-slate-400" />
-              <h3 className="text-xs font-bold tracking-wide text-slate-600 uppercase dark:text-slate-300">
+              <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+              <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
                 {group.label}
               </h3>
               {group.isCurrent && (
-                <span className="rounded-full bg-[#0d7377]/10 px-2 py-0.5 text-[10px] font-bold text-[#0d7377] dark:text-teal-300">
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                   You are here
                 </span>
               )}
@@ -249,26 +249,26 @@ export function AllServiceRequestsModal({
                     key={`${item.service}:${item.id}`}
                     type="button"
                     onClick={() => setSelected(item)}
-                    className="group flex w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-3 text-left transition-all hover:border-[#0d7377]/40 hover:bg-white hover:shadow-sm dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-slate-800"
+                    className="group flex w-full items-center gap-3 rounded-2xl border border-border bg-muted/40 p-3 text-left transition-all hover:border-primary/40 hover:bg-card hover:shadow-sm"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600 shadow-xs dark:bg-slate-700">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-amber-600 shadow-xs dark:text-amber-400">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] font-semibold text-muted-foreground">
                         {item.serviceLabel}
                       </p>
-                      <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
+                      <p className="truncate text-sm font-bold text-foreground">
                         {item.title}
                       </p>
                       {item.subtitle && (
-                        <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                        <p className="truncate text-xs text-muted-foreground">
                           {item.subtitle}
                         </p>
                       )}
                     </div>
                     <StatusBadge item={item} />
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                   </button>
                 );
               })}
@@ -304,45 +304,45 @@ export function AllServiceRequestsModal({
             <Icon className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-muted-foreground">
               {item.serviceLabel}
             </p>
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{item.title}</h3>
+            <h3 className="text-base font-bold text-foreground">{item.title}</h3>
           </div>
           <StatusBadge item={item} />
         </div>
 
         {/* Where this request lives - the whole point of this modal */}
-        <div className="rounded-2xl border border-[#0d7377]/20 bg-[#0d7377]/5 p-4">
-          <p className="text-[11px] font-bold tracking-wide text-[#0d7377] uppercase dark:text-teal-300">
+        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+          <p className="text-[11px] font-bold tracking-wide text-primary uppercase">
             Filed under
           </p>
-          <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100">{label}</p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{whereNote}</p>
+          <p className="mt-0.5 text-sm font-bold text-foreground">{label}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{whereNote}</p>
         </div>
 
         {item.details.length > 0 && (
-          <dl className="grid grid-cols-1 gap-x-4 gap-y-3 rounded-2xl border border-slate-200 p-4 sm:grid-cols-2 dark:border-slate-800">
+          <dl className="grid grid-cols-1 gap-x-4 gap-y-3 rounded-2xl border border-border p-4 sm:grid-cols-2">
             {item.details.map((d) => (
               <div key={d.label} className="min-w-0">
-                <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <dt className="text-[11px] font-semibold text-muted-foreground">
                   {d.label}
                 </dt>
-                <dd className="text-sm break-words text-slate-900 dark:text-slate-100">{d.value}</dd>
+                <dd className="text-sm break-words text-foreground">{d.value}</dd>
               </div>
             ))}
           </dl>
         )}
 
         {item.userNotes && (
-          <div className="rounded-2xl bg-slate-50 p-4 text-xs text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+          <div className="rounded-2xl bg-muted/50 p-4 text-xs text-foreground/80">
             <p className="mb-1 font-bold">Your notes</p>
             <p className="whitespace-pre-line">{item.userNotes}</p>
           </div>
         )}
 
         {item.adminNotes && (
-          <div className="rounded-2xl border border-teal-100 bg-teal-50/60 p-4 text-xs text-slate-700 dark:border-teal-900 dark:bg-teal-950/30 dark:text-slate-300">
+          <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-4 text-xs text-foreground/80 dark:border-teal-800/50 dark:bg-teal-950/30">
             <p className="mb-1 font-bold text-teal-800 dark:text-teal-300">Message from our team</p>
             <p className="whitespace-pre-line">{item.adminNotes}</p>
           </div>
@@ -353,7 +353,7 @@ export function AllServiceRequestsModal({
             <button
               type="button"
               onClick={() => openHere(item)}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0d7377] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#095457]"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               Open in this journey
               <ArrowRight className="h-4 w-4" />
@@ -363,7 +363,7 @@ export function AllServiceRequestsModal({
               <button
                 type="button"
                 onClick={() => goToJourney(item)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0d7377] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#095457]"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               >
                 Go to {item.context.category} journey
                 <ArrowRight className="h-4 w-4" />
@@ -375,7 +375,7 @@ export function AllServiceRequestsModal({
               href={item.manageHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
             >
               Manage request
               <ExternalLink className="h-3.5 w-3.5" />
@@ -389,7 +389,7 @@ export function AllServiceRequestsModal({
   const content = (
     <div className="fixed inset-0 z-[100001] overflow-y-auto overscroll-contain">
       <div
-        className="animate-in fade-in fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+        className="animate-in fade-in fixed inset-0 bg-black/50 backdrop-blur-xs"
         onClick={onClose}
       />
       {/* Padding + card max-h must total <= 100dvh, otherwise the overlay itself scrolls a little */}
@@ -398,26 +398,26 @@ export function AllServiceRequestsModal({
           role="dialog"
           aria-modal="true"
           aria-label="My Requests"
-          className="animate-in zoom-in-95 relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl duration-200 dark:border-slate-800 dark:bg-slate-900"
+          className="animate-in zoom-in-95 relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl duration-200"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 p-5 sm:p-6 dark:border-slate-800">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border p-5 sm:p-6">
             <div className="flex min-w-0 items-center gap-3">
               {selected && (
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
                   aria-label="Back to all requests"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
               )}
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-slate-100">
+                <h2 className="text-lg font-bold text-foreground sm:text-xl">
                   {selected ? "Request details" : "My Requests"}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-muted-foreground">
                   {selected
                     ? "See exactly where this request was filed."
                     : currentJourneyOnly
@@ -429,7 +429,7 @@ export function AllServiceRequestsModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
               aria-label="Close"
             >
               <X className="h-5 w-5" />
@@ -438,7 +438,7 @@ export function AllServiceRequestsModal({
 
           {/* Service filter */}
           {!selected && (
-            <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-slate-100 bg-slate-50/50 px-6 py-3 dark:border-slate-800 dark:bg-slate-900/50">
+            <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-border bg-muted/40 px-6 py-3">
               {FILTERS.map((f) => (
                 <button
                   key={f.id}
@@ -446,8 +446,8 @@ export function AllServiceRequestsModal({
                   onClick={() => setFilter(f.id)}
                   className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                     filter === f.id
-                      ? "bg-[#0d7377] text-white"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-[#0d7377]/40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
                   }`}
                 >
                   {f.label}

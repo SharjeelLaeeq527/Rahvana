@@ -295,41 +295,43 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
           setActiveHhDoc(item);
           setIsHhDocGuideOpen(true);
         }}
-        className={`w-full group bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[17px_20px] flex items-center gap-[15px] text-left transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px active:translate-y-0 cursor-pointer ${
+        className={`w-full group border-[1.5px] rounded-[16px] p-[17px_20px] flex items-center gap-[15px] text-left transition-all hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px active:translate-y-0 cursor-pointer ${
           st === "reviewed"
-            ? "bg-[#e8f5ef] border-[#a8d9be]"
+            ? "bg-[#e8f5ef] border-[#a8d9be] dark:bg-emerald-950/35 dark:border-emerald-800/50"
             : st === "in-progress"
-              ? "bg-[#fef8e8] border-[#f0d98a]"
-              : ""
+              ? "bg-[#fef8e8] border-[#f0d98a] dark:bg-amber-950/35 dark:border-amber-800/50"
+              : "bg-card border-border"
         }`}
       >
         <div
-          className={`w-[38px] h-[38px] rounded-[9px] bg-[#e8f1fb] border border-[#d0e4f7] flex items-center justify-center shrink-0 text-[16px] transition-all group-hover:bg-primary/10 group-hover:border-primary/30 ${
-            st === "reviewed" ? "bg-[#e8f5ef] border-[#a8d9be]" : ""
+          className={`w-[38px] h-[38px] rounded-[9px] border flex items-center justify-center shrink-0 text-[16px] transition-all group-hover:bg-primary/10 group-hover:border-primary/30 ${
+            st === "reviewed"
+              ? "bg-[#e8f5ef] border-[#a8d9be] dark:bg-emerald-950/50 dark:border-emerald-700/50"
+              : "bg-[#e8f1fb] border-[#d0e4f7] dark:bg-blue-950/40 dark:border-blue-800/50"
           }`}
         >
           {getStepIcon(item.icon)}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold text-[#0c1b33] mb-0.5 leading-tight">
+          <div className="text-[14px] font-semibold text-foreground mb-0.5 leading-tight">
             {item.title}
           </div>
-          <div className="text-[12px] text-[#6b8097] leading-tight">{item.sub}</div>
+          <div className="text-[12px] text-muted-foreground leading-tight">{item.sub}</div>
           <div className="flex gap-[5px] mt-[6px] flex-wrap">
             {item.tags.map((tag: any, idx: number) => {
               const tagMap: Record<string, string> = {
-                "tag-hh": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]",
-                "tag-js": "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]",
-                "tag-rel": "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]",
-                "tag-res": "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]",
-                "tag-id": "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7]",
-                "tag-gov": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa]",
+                "tag-hh": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50",
+                "tag-js": "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800/50",
+                "tag-rel": "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50",
+                "tag-res": "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50",
+                "tag-id": "bg-[#eef3fa] text-[#3a4f63] border-[#d0e4f7] dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-700",
+                "tag-gov": "bg-[#fff7ed] text-[#b45309] border-[#fed7aa] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50",
               };
               return (
                 <span
                   key={idx}
                   className={`text-[10px] font-semibold px-2 py-[2px] rounded-full tracking-wider border ${
-                    tagMap[tag.cls] || "bg-[#f4f7fb] text-[#6b8097]"
+                    tagMap[tag.cls] || "bg-muted text-muted-foreground border-border"
                   }`}
                 >
                   {tag.label}
@@ -347,7 +349,7 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
               setActiveUploadType("hh");
               openUploadModal(defId);
             }}
-            className="rounded-full bg-white px-[11px] py-[5px] border border-[#d0e4f7] text-[12px] font-medium flex items-center justify-center gap-1 text-[#6b8097] hover:border-primary hover:text-primary transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
+            className="rounded-full bg-card px-[11px] py-[5px] border border-border text-[12px] font-medium flex items-center justify-center gap-1 text-muted-foreground hover:border-primary hover:text-primary transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
           >
             <Upload size={14} strokeWidth={2.5} />
             <span>Vault</span>
@@ -355,10 +357,10 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
           <div
             className={`text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 transition-all border ${
               st === "reviewed"
-                ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50"
                 : st === "in-progress"
-                  ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                  : "bg-[#f4f7fb] text-[#6b8097] border-[#d0e4f7]"
+                  ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"
+                  : "bg-muted text-muted-foreground border-border"
             }`}
           >
             {stLabel}
@@ -374,38 +376,38 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
   return (
     <div className="flex flex-col mt-4">
       <div className="flex gap-[7px] flex-wrap mb-7">
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#f3f0fb] text-[#4a2d8a] border border-[#c9bef2]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#f3f0fb] text-[#4a2d8a] border border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800/50">
           CEAC Portal
         </span>
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#fff7ed] text-[#b45309] border border-[#fed7aa]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#fff7ed] text-[#b45309] border border-[#fed7aa] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50">
           Financial Sponsorship
         </span>
-        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#e8f5ef] text-[#15744f] border border-[#a8d9be]">
+        <span className="text-[11px] font-semibold tracking-wider uppercase px-3 py-[2px] rounded-full bg-[#e8f5ef] text-[#15744f] border border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50">
           Interactive Checklist
         </span>
       </div>
 
       {/* DISTINCTION CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-7">
-        <div className="bg-[#e8f1fb] border-[1.5px] border-[#d0e4f7] rounded-[16px] p-4.5">
-          <div className="text-[10px] font-bold tracking-widest uppercase text-[#2d4a6e] mb-1.5">
+        <div className="bg-[#e8f1fb] border-[1.5px] border-[#d0e4f7] dark:bg-blue-950/35 dark:border-blue-800/50 rounded-[16px] p-4.5">
+          <div className="text-[10px] font-bold tracking-widest uppercase text-[#2d4a6e] dark:text-blue-300 mb-1.5">
             Joint Sponsor
           </div>
-          <div className="text-[15px] font-semibold text-[#0c1b33] mb-1.5 leading-tight">
+          <div className="text-[15px] font-semibold text-[#0c1b33] dark:text-foreground mb-1.5 leading-tight">
             A separate sponsor who meets the income requirement on their own.
           </div>
-          <div className="text-[13px] text-[#3a4f63] leading-relaxed">
+          <div className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-relaxed">
             A joint sponsor is a U.S. citizen or green card holder who meets the full income requirement independently. They file their own separate sponsorship form and do not need to live with you or be related to you.
           </div>
         </div>
-        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] rounded-[16px] p-4.5">
-          <div className="text-[10px] font-bold tracking-widest uppercase text-[#15744f] mb-1.5">
+        <div className="bg-[#e8f5ef] border-[1.5px] border-[#a8d9be] dark:bg-emerald-950/35 dark:border-emerald-800/50 rounded-[16px] p-4.5">
+          <div className="text-[10px] font-bold tracking-widest uppercase text-[#15744f] dark:text-emerald-300 mb-1.5">
             Household Member
           </div>
-          <div className="text-[15px] font-semibold text-[#0e5c3c] mb-1.5 leading-tight">
+          <div className="text-[15px] font-semibold text-[#0e5c3c] dark:text-emerald-200 mb-1.5 leading-tight">
             A relative in your home who combines income with yours.
           </div>
-          <div className="text-[13px] text-[#3a4f63] leading-relaxed">
+          <div className="text-[13px] text-[#3a4f63] dark:text-muted-foreground leading-relaxed">
             A household member is a relative related to you by birth, marriage, or adoption who lives at your same address or is claimed as a dependent on your tax return. When combining their income with yours, you must provide proof of your relationship and proof of your shared address.
           </div>
         </div>
@@ -482,15 +484,15 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
                     setTutorialIdx(0);
                     setIsTutorialOpen(true);
                   }}
-                  className="bg-[#fafcff] border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[20px] text-left group hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px transition-all cursor-pointer select-none flex flex-col"
+                  className="bg-card border-[1.5px] border-border rounded-[16px] p-[20px] text-left group hover:border-primary hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)] hover:-translate-y-px transition-all cursor-pointer select-none flex flex-col"
                 >
                   <div className="flex items-center gap-[10px] mb-[12px]">
-                    <div className="w-[36px] h-[36px] rounded-[9px] bg-[#f3f0fb] border border-[#c9bef2] flex items-center justify-center shrink-0">
-                      <Book size={18} className="text-[#4a2d8a]" strokeWidth={1.7} />
+                    <div className="w-[36px] h-[36px] rounded-[9px] bg-[#f3f0fb] border border-[#c9bef2] dark:bg-purple-950/40 dark:border-purple-800/50 flex items-center justify-center shrink-0">
+                      <Book size={18} className="text-[#4a2d8a] dark:text-purple-300" strokeWidth={1.7} />
                     </div>
                   </div>
-                  <h3 className="text-[14px] font-semibold text-[#0c1b33] mb-1">{card.title}</h3>
-                  <p className="text-[12px] text-[#6b8097] leading-normal mb-3">{card.subtitle}</p>
+                  <h3 className="text-[14px] font-semibold text-foreground mb-1">{card.title}</h3>
+                  <p className="text-[12px] text-muted-foreground leading-normal mb-3">{card.subtitle}</p>
                   <div className="flex items-center gap-1 mt-auto text-[12px] font-semibold text-primary">
                     <span>View guide</span>
                     <ArrowRight size={11} strokeWidth={2} />
@@ -504,13 +506,13 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
       })()}
 
       {/* SCENARIO BUILDER */}
-      <div className="bg-white border-[1.5px] border-[#d0e4f7] rounded-[16px] p-[22px] mb-[18px]">
-        <div className="text-[14px] font-semibold text-[#0c1b33] mb-4">
-          Define your scenario \u2014 who is involved in the sponsorship?
+      <div className="bg-card border-[1.5px] border-border rounded-[16px] p-[22px] mb-[18px]">
+        <div className="text-[14px] font-semibold text-foreground mb-4">
+          Define your scenario — who is involved in the sponsorship?
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold text-[#6b8097] uppercase tracking-wider mb-1.5 ml-0.5">
+            <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 ml-0.5">
               Number of joint sponsors
             </label>
             <CustomDropdown
@@ -525,7 +527,7 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
             />
           </div>
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold text-[#6b8097] uppercase tracking-wider mb-1.5 ml-0.5">
+            <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 ml-0.5">
               Number of household members
             </label>
             <CustomDropdown
@@ -543,8 +545,8 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
         </div>
 
         {hhCount > 0 && (
-          <div className="mt-4 pt-4 border-t border-[#d0e4f7]">
-            <div className="text-[11px] font-bold text-[#6b8097] uppercase tracking-widest mb-3 ml-0.5">
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-3 ml-0.5">
               Household member relationship to the petitioner
             </div>
             <div className="flex flex-col gap-2">
@@ -552,7 +554,7 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
                 const num = idx + 1;
                 return (
                   <div key={num} className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <span className="text-[13px] font-medium text-[#3a4f63] min-w-[140px]">
+                    <span className="text-[13px] font-medium text-foreground min-w-[140px]">
                       Household Member {num}
                     </span>
                     <CustomDropdown
@@ -617,13 +619,13 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
       {hhCount > 0 ? (
         <div className="flex flex-col">
           <div className="flex items-center gap-3 mb-7">
-            <div className="flex-1 h-[5px] bg-[#d0e4f7] rounded-[10px] overflow-hidden">
+            <div className="flex-1 h-[5px] bg-border rounded-[10px] overflow-hidden">
               <div
                 className="h-full bg-linear-to-r from-primary to-[#6aa8f0] transition-all duration-500 rounded-[10px]"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <div className="text-[12px] font-medium text-[#6b8097] whitespace-nowrap">
+            <div className="text-[12px] font-medium text-muted-foreground whitespace-nowrap">
               {reviewed} of {total} reviewed
             </div>
           </div>
@@ -632,13 +634,13 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
             {req.length > 0 && (
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-[10px]">
-                  <span className="text-[11px] font-semibold tracking-widest uppercase text-[#6b8097]">
+                  <span className="text-[11px] font-semibold tracking-widest uppercase text-muted-foreground">
                     Required
                   </span>
-                  <span className="text-[10px] font-semibold tracking-widest uppercase px-[9px] py-[3px] rounded-full bg-[#ffeaea] text-[#a01c1c] border border-[#f5bebe]">
+                  <span className="text-[10px] font-semibold tracking-widest uppercase px-[9px] py-[3px] rounded-full bg-[#ffeaea] text-[#a01c1c] border border-[#f5bebe] dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/50">
                     Required
                   </span>
-                  <div className="flex-1 h-px bg-[#d0e4f7]" />
+                  <div className="flex-1 h-px bg-border" />
                 </div>
                 {req.map((item: any) => renderHhDocCard(item))}
               </div>
@@ -646,13 +648,13 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
             {cond.length > 0 && (
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-[10px]">
-                  <span className="text-[11px] font-semibold tracking-widest uppercase text-[#6b8097]">
+                  <span className="text-[11px] font-semibold tracking-widest uppercase text-muted-foreground">
                     Required if Applicable
                   </span>
-                  <span className="text-[10px] font-semibold tracking-widest uppercase px-[9px] py-[3px] rounded-full bg-[#fef8e8] text-[#8a6200] border border-[#f0d98a]">
+                  <span className="text-[10px] font-semibold tracking-widest uppercase px-[9px] py-[3px] rounded-full bg-[#fef8e8] text-[#8a6200] border border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50">
                     Required if Applicable
                   </span>
-                  <div className="flex-1 h-px bg-[#d0e4f7]" />
+                  <div className="flex-1 h-px bg-border" />
                 </div>
                 {cond.map((item: any) => renderHhDocCard(item))}
               </div>
@@ -660,21 +662,21 @@ export const HouseholdBuilder: React.FC<HouseholdBuilderProps> = ({
           </div>
         </div>
       ) : jsCount > 0 ? (
-        <div className="bg-white border-[1.5px] border-dashed border-[#d0e4f7] rounded-[16px] p-[32px_24px] text-center mb-5">
-          <div className="text-[14px] font-semibold text-[#6b8097] mb-1.5">
+        <div className="bg-card border-[1.5px] border-dashed border-border rounded-[16px] p-[32px_24px] text-center mb-5">
+          <div className="text-[14px] font-semibold text-foreground mb-1.5">
             No relationship-proof checklist needed
           </div>
-          <div className="text-[13px] text-[#6b8097]">
+          <div className="text-[13px] text-muted-foreground">
             Joint sponsors do not require relationship documentation. Your I-864 forms are the
-            primary requirement \u2014 see Step 5 for those.
+            primary requirement — see Step 5 for those.
           </div>
         </div>
       ) : (
-        <div className="bg-white border-[1.5px] border-dashed border-[#d0e4f7] rounded-[16px] p-[32px_24px] text-center mb-5">
-          <div className="text-[14px] font-semibold text-[#6b8097] mb-1.5">
+        <div className="bg-card border-[1.5px] border-dashed border-border rounded-[16px] p-[32px_24px] text-center mb-5">
+          <div className="text-[14px] font-semibold text-foreground mb-1.5">
             Set your scenario above
           </div>
-          <div className="text-[13px] text-[#6b8097]">
+          <div className="text-[13px] text-muted-foreground">
             Select the number of joint sponsors and household members to see the relevant checklist.
           </div>
         </div>

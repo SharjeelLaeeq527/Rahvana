@@ -177,10 +177,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
             <div className="launch-inner p-5 md:p-8 lg:p-[32px_34px_28px]">
               {/* CHANGE 3: flex-wrap added so badge wraps on small screens */}
               <div className="launch-top mb-4 flex flex-wrap items-start gap-4 sm:mb-6">
-                <div className="launch-header flex flex-col items-start gap-2">
-                  {/* Icon + eyebrow side by side */}
-                  <div className="flex items-center justify-between gap-4">
-                    <>
+                <div className="launch-header flex w-full flex-col items-start gap-2">
+                  {/* Icon + eyebrow side by side, badge aligned to the right */}
+                  <div className="flex w-full items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
                       <div
                         className="launch-icon flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[12px]"
                         style={{
@@ -203,7 +203,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                         <br />
                         Active Monitoring
                       </div>
-                    </>
+                    </div>
                     {/* CHANGE 4: self-start shrink-0 prevents badge from stretching/squishing */}
                     <span className="status-badge ml-auto shrink-0 self-start text-[var(--rv-ch2-accent)]">
                       {tool.launch_module.status?.badge}

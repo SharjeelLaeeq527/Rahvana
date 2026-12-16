@@ -105,7 +105,7 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
         onOpenChange={(open) => setDocActionModal({ ...docActionModal, isOpen: open })}
       >
         <DialogContent className="max-w-xl w-[92vw] sm:w-[95vw] p-0 overflow-hidden border-none rounded-[20px] sm:rounded-[28px] shadow-2xl">
-          <div className="relative overflow-hidden bg-white">
+          <div className="relative overflow-hidden bg-white dark:bg-card">
             {/* Background Decorations */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl" />
@@ -141,10 +141,10 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                   })()}
                 </div>
                 <div>
-                  <DialogTitle className="text-base sm:text-xl font-bold text-[#0f1f38] leading-tight sm:leading-normal">
+                  <DialogTitle className="text-base sm:text-xl font-bold text-[#0f1f38] dark:text-foreground leading-tight sm:leading-normal">
                     {title || doc.name || doc.title}
                   </DialogTitle>
-                  <p className="text-xs sm:text-sm text-[#6b8097] mt-0.5 leading-snug sm:leading-normal">
+                  <p className="text-xs sm:text-sm text-[#6b8097] dark:text-muted-foreground mt-0.5 leading-snug sm:leading-normal">
                     {subtitle ||
                       doc.subtitle ||
                       doc.sub ||
@@ -170,20 +170,20 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                       setDocActionModal({ ...docActionModal, isOpen: false });
                       onReadGuide();
                     }}
-                    className={`group relative text-left p-4 sm:p-6 rounded-xl sm:rounded-2xl border-[1.5px] bg-white transition-all
+                    className={`group relative text-left p-4 sm:p-6 rounded-xl sm:rounded-2xl border-[1.5px] bg-white dark:bg-card transition-all
                   ${
                     canReadGuide
-                      ? "border-[#d0e4f7] hover:border-primary hover:shadow-[0_12px_24px_rgba(15,31,56,0.08)] hover:-translate-y-1"
-                      : "border-[#e8d47a] hover:border-[#c49a0a] hover:shadow-[0_12px_24px_rgba(196,154,10,0.10)] hover:-translate-y-1"
+                      ? "border-[#d0e4f7] dark:border-border hover:border-primary hover:shadow-[0_12px_24px_rgba(15,31,56,0.08)] hover:-translate-y-1"
+                      : "border-[#e8d47a] dark:border-amber-700/60 hover:border-[#c49a0a] dark:hover:border-amber-500 hover:shadow-[0_12px_24px_rgba(196,154,10,0.10)] hover:-translate-y-1"
                   }`}
                   >
                     {!canReadGuide && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#fffbec] border border-[#e8d47a] rounded-full px-2 py-0.5">
+                      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#fffbec] dark:bg-amber-950/50 border border-[#e8d47a] dark:border-amber-700/60 rounded-full px-2 py-0.5">
                         <span
                           className={`plan-icon ${guideTierIconClass} scale-110`}
                           aria-hidden="true"
                         />
-                        <span className="text-[9px] font-bold text-[#c49a0a] uppercase tracking-wider">
+                        <span className="text-[9px] font-bold text-[#c49a0a] dark:text-amber-300 uppercase tracking-wider">
                           Upgrade
                         </span>
                       </div>
@@ -193,8 +193,8 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                       className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center mb-2.5 sm:mb-4 transition-colors
                     ${
                       canReadGuide
-                        ? "bg-[#e8f1fb] text-primary group-hover:bg-primary group-hover:text-white"
-                        : "bg-[#fffbec] text-[#c49a0a] group-hover:bg-[#c49a0a] group-hover:text-white"
+                        ? "bg-[#e8f1fb] dark:bg-blue-950/40 text-primary group-hover:bg-primary group-hover:text-white"
+                        : "bg-[#fffbec] dark:bg-amber-950/40 text-[#c49a0a] dark:text-amber-400 group-hover:bg-[#c49a0a] group-hover:text-white"
                     }`}
                     >
                       {isTranslation ? (
@@ -206,10 +206,10 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                       )}
                     </div>
 
-                    <h4 className="font-bold text-sm sm:text-base text-[#0f1f38] mb-0.5 sm:mb-1">
+                    <h4 className="font-bold text-sm sm:text-base text-[#0f1f38] dark:text-foreground mb-0.5 sm:mb-1">
                       {isTranslation || isPassportPhoto ? "Launch the Tool" : "Read the Guide"}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-[#6b8097] leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[#6b8097] dark:text-muted-foreground leading-relaxed">
                       {isTranslation
                         ? "Use our automated tool to prepare certified translations for your documents."
                         : isPassportPhoto
@@ -223,9 +223,9 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                         const ent = plan.entitlement("photo_booth");
                         if (ent.state === "limited") {
                           return (
-                            <div className="mt-2.5 sm:mt-3 flex items-center gap-1.5 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1">
+                            <div className="mt-2.5 sm:mt-3 flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/50 rounded-lg px-2 py-1">
                               <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                              <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">
+                              <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
                                 {ent.limit} Credits Included
                               </span>
                             </div>
@@ -235,7 +235,7 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                       })()}
 
                     {!canReadGuide && (
-                      <p className="mt-2 text-[10px] font-semibold text-[#c49a0a] flex items-center gap-1">
+                      <p className="mt-2 text-[10px] font-semibold text-[#c49a0a] dark:text-amber-400 flex items-center gap-1">
                         <Lock size={9} strokeWidth={2.5} />
                         Not included in your current plan
                       </p>
@@ -267,20 +267,20 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                     setDocActionModal({ ...docActionModal, isOpen: false });
                     if (onUpload) onUpload();
                   }}
-                  className={`group relative text-left p-4 sm:p-6 rounded-xl sm:rounded-2xl border-[1.5px] bg-white transition-all
+                  className={`group relative text-left p-4 sm:p-6 rounded-xl sm:rounded-2xl border-[1.5px] bg-white dark:bg-card transition-all
                   ${
                     canUpload
-                      ? "border-[#d0e4f7] hover:border-primary hover:shadow-[0_12px_24px_rgba(15,31,56,0.08)] hover:-translate-y-1"
-                      : "border-[#e8d47a] hover:border-[#c49a0a] hover:shadow-[0_12px_24px_rgba(196,154,10,0.10)] hover:-translate-y-1"
+                      ? "border-[#d0e4f7] dark:border-border hover:border-primary hover:shadow-[0_12px_24px_rgba(15,31,56,0.08)] hover:-translate-y-1"
+                      : "border-[#e8d47a] dark:border-amber-700/60 hover:border-[#c49a0a] dark:hover:border-amber-500 hover:shadow-[0_12px_24px_rgba(196,154,10,0.10)] hover:-translate-y-1"
                   }`}
                 >
                   {!canUpload && (
-                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#fffbec] border border-[#e8d47a] rounded-full px-2 py-0.5">
+                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#fffbec] dark:bg-amber-950/50 border border-[#e8d47a] dark:border-amber-700/60 rounded-full px-2 py-0.5">
                       <span
                         className={`plan-icon ${uploadTierIconClass} scale-110`}
                         aria-hidden="true"
                       />
-                      <span className="text-[9px] font-bold text-[#c49a0a] uppercase tracking-wider">
+                      <span className="text-[9px] font-bold text-[#c49a0a] dark:text-amber-300 uppercase tracking-wider">
                         Upgrade
                       </span>
                     </div>
@@ -290,20 +290,20 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center mb-2.5 sm:mb-4 transition-colors
                     ${
                       canUpload
-                        ? "bg-[#eaf7f2] text-[#1a7a5e] group-hover:bg-[#1a7a5e] group-hover:text-white"
-                        : "bg-[#fffbec] text-[#c49a0a] group-hover:bg-[#c49a0a] group-hover:text-white"
+                        ? "bg-[#eaf7f2] dark:bg-emerald-950/40 text-[#1a7a5e] dark:text-emerald-400 group-hover:bg-[#1a7a5e] group-hover:text-white"
+                        : "bg-[#fffbec] dark:bg-amber-950/40 text-[#c49a0a] dark:text-amber-400 group-hover:bg-[#c49a0a] group-hover:text-white"
                     }`}
                   >
                     <Upload size={18} />
                   </div>
 
-                  <h4 className="font-bold text-sm sm:text-base text-[#0f1f38] mb-0.5 sm:mb-1">Upload Document</h4>
-                  <p className="text-[11px] sm:text-xs text-[#6b8097] leading-relaxed">
+                  <h4 className="font-bold text-sm sm:text-base text-[#0f1f38] dark:text-foreground mb-0.5 sm:mb-1">Upload Document</h4>
+                  <p className="text-[11px] sm:text-xs text-[#6b8097] dark:text-muted-foreground leading-relaxed">
                     Attach and submit your document for processing.
                   </p>
 
                   {!canUpload && (
-                    <p className="mt-2 text-[10px] font-semibold text-[#c49a0a] flex items-center gap-1">
+                    <p className="mt-2 text-[10px] font-semibold text-[#c49a0a] dark:text-amber-400 flex items-center gap-1">
                       <Lock size={9} strokeWidth={2.5} />
                       Not included in your current plan
                     </p>
@@ -311,10 +311,10 @@ export const DocActionModal: React.FC<DocActionModalProps> = ({
                 </button>
               </div>
 
-              <div className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-[#d0e4f7]/50 flex justify-end">
+              <div className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-[#d0e4f7]/50 dark:border-border flex justify-end">
                 <button
                   onClick={() => setDocActionModal({ ...docActionModal, isOpen: false })}
-                  className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-[#6b8097] hover:bg-slate-100 transition-colors"
+                  className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-[#6b8097] dark:text-muted-foreground hover:bg-slate-100 dark:hover:bg-muted transition-colors"
                 >
                   Close
                 </button>

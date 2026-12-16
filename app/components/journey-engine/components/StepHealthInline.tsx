@@ -26,28 +26,25 @@ interface StepHealthInlineProps extends StepCheckContext {
 
 const LEVEL_STYLE = {
   critical: {
-    bg: "#fef2f2",
-    border: "#fecaca",
-    title: "#991b1b",
-    hint: "#7f1d1d",
+    boxCls: "bg-[#fef2f2] dark:bg-rose-950/35 border-[#fecaca] dark:border-rose-900/50",
+    titleCls: "text-[#991b1b] dark:text-rose-200",
+    hintCls: "text-[#7f1d1d] dark:text-rose-300",
     Icon: CircleAlert,
-    iconColor: "#dc2626",
+    iconCls: "text-[#dc2626] dark:text-rose-400",
   },
   warning: {
-    bg: "#fffbeb",
-    border: "#fde68a",
-    title: "#92400e",
-    hint: "#78350f",
+    boxCls: "bg-[#fffbeb] dark:bg-amber-950/35 border-[#fde68a] dark:border-amber-800/50",
+    titleCls: "text-[#92400e] dark:text-amber-200",
+    hintCls: "text-[#78350f] dark:text-amber-300",
     Icon: AlertTriangle,
-    iconColor: "#d97706",
+    iconCls: "text-[#d97706] dark:text-amber-400",
   },
   info: {
-    bg: "#eff6ff",
-    border: "#bfdbfe",
-    title: "#1e40af",
-    hint: "#1e3a8a",
+    boxCls: "bg-[#eff6ff] dark:bg-blue-950/35 border-[#bfdbfe] dark:border-blue-800/50",
+    titleCls: "text-[#1e40af] dark:text-blue-200",
+    hintCls: "text-[#1e3a8a] dark:text-blue-300",
     Icon: Info,
-    iconColor: "#3b82f6",
+    iconCls: "text-[#3b82f6] dark:text-blue-400",
   },
 } as const;
 
@@ -69,21 +66,18 @@ export function StepHealthInline({
         return (
           <div
             key={i}
-            className={`rounded-xl border flex items-start gap-2.5 ${compact ? "px-3 py-2.5" : "px-3.5 py-3"}`}
-            style={{ background: s.bg, borderColor: s.border }}
+            className={`rounded-xl border flex items-start gap-2.5 ${s.boxCls} ${compact ? "px-3 py-2.5" : "px-3.5 py-3"}`}
           >
-            <s.Icon size={compact ? 13 : 15} color={s.iconColor} className="shrink-0 mt-0.5" />
+            <s.Icon size={compact ? 13 : 15} className={`shrink-0 mt-0.5 ${s.iconCls}`} />
             <div className="flex-1 min-w-0">
               <div
-                className={`font-semibold leading-snug ${compact ? "text-[11.5px]" : "text-[12.5px]"}`}
-                style={{ color: s.title }}
+                className={`font-semibold leading-snug ${s.titleCls} ${compact ? "text-[11.5px]" : "text-[12.5px]"}`}
               >
                 {r.title}
               </div>
               {r.hint && (
                 <div
-                  className={`leading-relaxed mt-0.5 ${compact ? "text-[10.5px]" : "text-[11.5px]"}`}
-                  style={{ color: s.hint, opacity: 0.9 }}
+                  className={`leading-relaxed mt-0.5 opacity-90 ${s.hintCls} ${compact ? "text-[10.5px]" : "text-[11.5px]"}`}
                 >
                   {r.hint}
                 </div>

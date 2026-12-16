@@ -3,16 +3,22 @@
  * Used to fade out fixed side panels so they don't overlap the footer.
  *
  * Configurable via `bufferPx` — extra space above the footer to start hiding.
+ * Set `enabled` to false when another boundary controls panel visibility.
  */
 
 "use client";
 
 import { useEffect, useState } from "react";
 
-export function useHideOnFooter(bufferPx: number = 80): boolean {
+export function useHideOnFooter(bufferPx: number = 80, enabled: boolean = true): boolean {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    if (!enabled) {
+      setHidden(false);
+      return;
+    }
+
     const onScroll = () => {
       const footer = document.querySelector("footer");
       if (!footer) {
@@ -29,7 +35,7 @@ export function useHideOnFooter(bufferPx: number = 80): boolean {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [bufferPx]);
+  }, [bufferPx, enabled]);
 
   return hidden;
 }

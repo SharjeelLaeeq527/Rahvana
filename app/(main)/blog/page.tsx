@@ -29,16 +29,15 @@ export default function BlogIndexPage() {
         <BlogSearchSection articles={ARTICLES} />
 
         {/* ── Tools CTA Banner ── */}
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 mt-12">
+        <div className="mx-auto mt-12 max-w-6xl px-5 sm:px-8 lg:px-10">
           <BlogToolsCTA />
         </div>
 
         {/* ── Newsletter Subscription Banner ── */}
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 mt-8">
+        <div className="mx-auto mt-8 max-w-6xl px-5 sm:px-8 lg:px-10">
           <BlogNewsletterCTA />
         </div>
       </div>
     </div>
   );
 }
-

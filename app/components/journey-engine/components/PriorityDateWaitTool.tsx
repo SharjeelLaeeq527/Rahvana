@@ -186,16 +186,16 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
       </div>
 
       {/* Priority Date Input & Status Card */}
-      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)]">
+      <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-card p-5 sm:p-6 shadow-[0_4px_24px_rgba(12,27,51,0.06)] dark:shadow-none">
         <div className="mb-4 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] bg-[#e8f1fb]">
-            <Calendar size={17} className="text-[#2f6fd4]" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#d0e4f7] dark:border-blue-800/50 bg-[#e8f1fb] dark:bg-blue-950/50">
+            <Calendar size={17} className="text-[#2f6fd4] dark:text-blue-400" />
           </div>
           <div>
-            <h3 className="text-[14px] font-bold text-[#0c1b33]">
+            <h3 className="text-[14px] font-bold text-[#0c1b33] dark:text-foreground">
               Your I-130 Priority Date &amp; Case Status
             </h3>
-            <p className="text-[12px] text-[#6b8097]">
+            <p className="text-[12px] text-[#6b8097] dark:text-muted-foreground">
               Find the Priority Date on your Form I-797C Receipt Notice or I-797 Approval Notice.
             </p>
           </div>
@@ -203,7 +203,7 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase">
               I-130 Priority Date *
             </span>
             <input
@@ -214,12 +214,12 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
                 setPriorityDate(e.target.value);
                 setSavedBanner(false);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] dark:text-foreground outline-none focus:border-[#3b7dd8] dark:focus:border-blue-500"
             />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase">
               I-130 Approval Date (Optional, for CSPA)
             </span>
             <input
@@ -230,7 +230,7 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
                 setApprovalDate(e.target.value);
                 setSavedBanner(false);
               }}
-              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] outline-none focus:border-[#3b7dd8]"
+              className="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-semibold text-[#0c1b33] dark:text-foreground outline-none focus:border-[#3b7dd8] dark:focus:border-blue-500"
             />
           </label>
         </div>
@@ -239,7 +239,7 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="f4-pd-chargeability"
-              className="text-[11px] font-bold tracking-wider text-[#6b8097] uppercase"
+              className="text-[11px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase"
             >
               Country of Birth (Chargeability Area)
             </label>
@@ -252,12 +252,12 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
               }}
               options={CHARGEABILITY_OPTIONS}
               maxLabelWidth="max-w-full"
-              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] bg-white px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
+              triggerClassName="min-h-[42px] rounded-[10px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-white dark:bg-background px-3 py-2 text-[13.5px] font-medium text-[#0c1b33] dark:text-foreground shadow-none hover:border-[#3b7dd8] focus:border-[#3b7dd8] focus:ring-0"
             />
           </div>
         </div>
 
-        <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#d0e4f7] bg-[#f8fbff] p-3">
+        <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#d0e4f7] dark:border-border bg-[#f8fbff] dark:bg-muted/50 p-3">
           <input
             type="checkbox"
             checked={isDateCurrent}
@@ -267,15 +267,15 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
             }}
             className="mt-0.5 h-4 w-4 accent-[#520a50]"
           />
-          <span className="text-[13px] leading-[1.45] text-[#1c2b3a]">
+          <span className="text-[13px] leading-[1.45] text-[#1c2b3a] dark:text-foreground">
             NVC has notified me that my priority date is within the filing window (or I received my NVC Welcome Letter).
           </span>
         </label>
 
         {isDateCurrent && (
-          <div className="mt-3 flex items-start gap-2.5 rounded-[10px] border border-[#f0d98a] bg-[#fef8e8] p-3">
-            <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#b45309]" />
-            <p className="text-[12.5px] leading-[1.45] text-[#8a6200]">
+          <div className="mt-3 flex items-start gap-2.5 rounded-[10px] border border-[#f0d98a] dark:border-amber-800/50 bg-[#fef8e8] dark:bg-amber-950/35 p-3">
+            <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#b45309] dark:text-amber-400" />
+            <p className="text-[12.5px] leading-[1.45] text-[#8a6200] dark:text-amber-200">
               Once NVC notifies you that a visa is available, INA 203(g) requires you to take action
               (pay fees, submit DS-260, or contact NVC) at least once within 1 year to prevent case termination.
             </p>
@@ -287,7 +287,7 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
             href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2f6fd4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2f6fd4] dark:text-blue-400 hover:underline"
           >
             <span>Open Official U.S. Visa Bulletin</span>
             <ExternalLink size={13} />
@@ -304,7 +304,7 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
         </div>
 
         {savedBanner && (
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] bg-[#e8f5ef] px-3.5 py-2.5 text-[13px] font-medium text-[#15744f]">
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#a8d9be] dark:border-emerald-800/50 bg-[#e8f5ef] dark:bg-emerald-950/35 px-3.5 py-2.5 text-[13px] font-medium text-[#15744f] dark:text-emerald-300">
             <CheckCircle2 size={16} className="shrink-0" />
             <span>Priority date details saved to your journey.</span>
           </div>
@@ -313,15 +313,15 @@ export const PriorityDateWaitTool: React.FC<PriorityDateWaitToolProps> = ({
 
       {/* Educational Notes */}
       {tool?.notes_list && Array.isArray(tool.notes_list) && tool.notes_list.length > 0 && (
-        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] bg-[#fafcff] p-5">
-          <div className="mb-2.5 flex items-center gap-2 text-[12px] font-bold tracking-wider text-[#6b8097] uppercase">
+        <div className="rounded-[16px] border-[1.5px] border-[#d0e4f7] dark:border-border bg-[#fafcff] dark:bg-card p-5">
+          <div className="mb-2.5 flex items-center gap-2 text-[12px] font-bold tracking-wider text-[#6b8097] dark:text-muted-foreground uppercase">
             <Info size={14} />
             <span>How F-4 Priority Date Waiting Works</span>
           </div>
           <ul className="flex flex-col gap-2">
             {tool.notes_list.map((note: string, idx: number) => (
-              <li key={idx} className="flex items-start gap-2 text-[13px] leading-[1.5] text-[#3a4f63]">
-                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b8d4f0]" />
+              <li key={idx} className="flex items-start gap-2 text-[13px] leading-[1.5] text-[#3a4f63] dark:text-muted-foreground">
+                <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b8d4f0] dark:bg-slate-600" />
                 <span>{note}</span>
               </li>
             ))}
