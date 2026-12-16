@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "ui-library": "node scripts/build-ui-library.mjs",
+    "predev": "npm run ui-library",
+    "prebuild": "npm run ui-library",
     "dev": "next dev",
     "build": "next build --turbopack",
     "start": "next start",
@@ -118,6 +121,7 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@babel/parser": "^8.1.3",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/cheerio": "^0.22.35",
@@ -134,12 +138,14 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-storybook": "^10.6.7",
     "jest": "^30.2.0",
     "jest-environment-jsdom": "^30.4.1",
     "jsdom": "^30.0.1",
     "postcss": "^8.5.6",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "storybook": "^10.6.7",
     "tailwindcss": "^4.1.14",
     "ts-jest": "^29.4.5",
     "ts-node": "^10.9.2",

@@ -213,3 +213,8 @@ nul
 /Agents.md
 
 .agents
+
+*storybook.log
+storybook-static
+
+lib/ui-library/generated/
