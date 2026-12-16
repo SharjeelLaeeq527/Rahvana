@@ -409,7 +409,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                 </Button> */}
                 <Button
                   variant="outline"
-                  className={`flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition hover:bg-white`}
+                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition hover:bg-white/15"
                   onClick={() => setShowStatusGuide(true)}
                 >
                   <svg
@@ -443,7 +443,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         {/* Useful Right Now Panel */}
         {tool.useful_now && (
           <div
-            className="mb-8 rounded-[22px] bg-white/80 p-4 shadow-[0_8px_24px_rgba(12,27,51,0.07)] md:mb-6 md:p-8"
+            className="mb-8 rounded-[22px] bg-card/85 p-4 shadow-[0_8px_24px_rgba(12,27,51,0.07)] md:mb-6 md:p-8"
             style={{
               borderWidth: "1px",
               borderColor: launchAccentColor,
@@ -451,10 +451,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
           >
             <div className="mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="mb-1 text-[28px] leading-tight text-[#0c1b33] md:text-[32px]">
+                <h2 className="mb-1 text-[28px] leading-tight text-foreground md:text-[32px]">
                   Useful Right Now
                 </h2>
-                <div className="max-w-[560px] text-[15px] leading-[1.7] text-[#3a4f63]">
+                <div className="max-w-[560px] text-[15px] leading-[1.7] text-muted-foreground">
                   These are focused, case-relevant resources you can use while USCIS is still
                   processing your petition.
                 </div>
@@ -464,12 +464,12 @@ const TrackCaseStatusStep: React.FC<any> = ({
               {tool.useful_now.map((u: any, i: number) => {
                 const iconColor =
                   u.icon === "green"
-                    ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be]"
+                    ? "bg-[#e8f5ef] text-[#15744f] border-[#a8d9be] dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50"
                     : u.icon === "purple"
-                      ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2]"
+                      ? "bg-[#f3f0fb] text-[#4a2d8a] border-[#c9bef2] dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800/50"
                       : u.icon === "amber"
-                        ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a]"
-                        : "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7]";
+                        ? "bg-[#fef8e8] text-[#8a6200] border-[#f0d98a] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"
+                        : "bg-[#e8f1fb] text-[#2d4a6e] border-[#d0e4f7] dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800/50";
                 const Icon =
                   u.icon === "green"
                     ? CheckCircle
@@ -481,7 +481,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
                 return (
                   <div
                     key={i}
-                    className="flex h-full flex-col rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_rgba(12,27,51,0.07)] transition hover:shadow-md sm:p-4"
+                    className="flex h-full flex-col rounded-2xl bg-card p-3.5 shadow-[0_8px_24px_rgba(12,27,51,0.07)] transition hover:shadow-md sm:p-4"
                     style={{
                       borderWidth: "1px",
                       borderColor: launchAccentColor,
@@ -492,10 +492,10 @@ const TrackCaseStatusStep: React.FC<any> = ({
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </div>
-                    <div className="mb-1 text-[15px] leading-tight font-semibold text-[#0c1b33]">
+                    <div className="mb-1 text-[15px] leading-tight font-semibold text-foreground">
                       {u.title}
                     </div>
-                    <div className="mb-4 flex-1 text-[13px] leading-[1.55] text-[#3a4f63]">
+                    <div className="mb-4 flex-1 text-[13px] leading-[1.55] text-muted-foreground">
                       {u.copy}
                     </div>
                     <Button
@@ -547,37 +547,36 @@ const TrackCaseStatusStep: React.FC<any> = ({
           const alreadyReported = state?.metadata?.uscisNoticeReceived === true;
           return (
             <div
-              className="mb-6 overflow-hidden rounded-2xl"
-              style={{
-                border: alreadyReported ? "1.5px solid #a8d9be" : "1.5px solid #e8a87c",
-                background: alreadyReported ? "#f0faf4" : "#fff8f3",
-              }}
+              className={`mb-6 overflow-hidden rounded-2xl border-[1.5px] ${
+                alreadyReported
+                  ? "border-[#a8d9be] bg-[#f0faf4] dark:border-emerald-800/50 dark:bg-emerald-950/35"
+                  : "border-[#e8a87c] bg-[#fff8f3] dark:border-orange-800/50 dark:bg-orange-950/35"
+              }`}
             >
               <div className="flex items-start gap-4 p-5 md:p-6">
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                  style={{
-                    background: alreadyReported ? "#d1f5e2" : "#fde8d4",
-                    border: alreadyReported ? "1px solid #a8d9be" : "1px solid #e8a87c",
-                  }}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                    alreadyReported
+                      ? "bg-[#d1f5e2] border-[#a8d9be] text-[#15744f] dark:bg-emerald-900/40 dark:border-emerald-700/50 dark:text-emerald-300"
+                      : "bg-[#fde8d4] border-[#e8a87c] text-[#b85c00] dark:bg-orange-900/40 dark:border-orange-700/50 dark:text-orange-300"
+                  }`}
                 >
-                  <Bell
-                    className="h-5 w-5"
-                    style={{ color: alreadyReported ? "#15744f" : "#b85c00" }}
-                  />
+                  <Bell className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div
-                    className="mb-0.5 text-[15px] font-semibold"
-                    style={{ color: alreadyReported ? "#15744f" : "#7a3c00" }}
+                    className={`mb-0.5 text-[15px] font-semibold ${
+                      alreadyReported ? "text-[#15744f] dark:text-emerald-300" : "text-[#7a3c00] dark:text-orange-200"
+                    }`}
                   >
                     {alreadyReported
                       ? "USCIS notice reported — guidance is ready"
                       : "Did you receive a notice from USCIS?"}
                   </div>
                   <div
-                    className="text-[13px] leading-[1.65]"
-                    style={{ color: alreadyReported ? "#2a6644" : "#8a4a00" }}
+                    className={`text-[13px] leading-[1.65] ${
+                      alreadyReported ? "text-[#2a6644] dark:text-emerald-200" : "text-[#8a4a00] dark:text-orange-300"
+                    }`}
                   >
                     {alreadyReported
                       ? "You reported receiving a USCIS notice. Open the next step in your journey to identify the notice type and get specific response guidance."
@@ -620,7 +619,7 @@ const TrackCaseStatusStep: React.FC<any> = ({
         })()}
         {/* Footer Note */}
         {tool.footer_note && (
-          <p className="footer-note pt-4 text-center text-[11.5px] text-[#6b8097]">
+          <p className="footer-note pt-4 text-center text-[11.5px] text-muted-foreground">
             {tool.footer_note}
           </p>
         )}
