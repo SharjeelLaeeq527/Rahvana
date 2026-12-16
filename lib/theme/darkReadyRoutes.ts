@@ -36,6 +36,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/guides/step-parent-guide",
   "/guides/adoptive-parent-guide",
   "/guides/child-citizenship-guide",
+  "/guides/f4-sibling-relationship-guide",
   // Phase 6: journey detail (marketing) pages. Listed per slug because
   // /visa-category/<x> also serves the real journey dashboards (ir1-journey, ...).
   "/visa-category/ir-1",

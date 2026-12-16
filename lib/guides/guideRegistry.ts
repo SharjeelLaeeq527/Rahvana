@@ -206,6 +206,21 @@ export const GUIDE_REGISTRY: GuideMetadata[] = [
     visaCategories: ["IR-2", "CR-2"],
     creditPayable: false,
   },
+  {
+    id: "f4-sibling-relationship",
+    resourceId: "guide-f4-sibling-relationship",
+    slug: "f4-sibling-relationship-guide",
+    title: "F-4 Sibling Relationship",
+    subtitle: "",
+    description:
+      "Understand USCIS sibling relationship requirements and organize the birth, marriage, adoption, and supporting evidence for an F-4 sibling petition.",
+    category: "Relationship & Eligibility",
+    href: "/guides/f4-sibling-relationship-guide",
+    iconName: "Users",
+    minJourneyTier: "free",
+    visaCategories: ["F-4"],
+    creditPayable: false,
+  },
 ];
 
 /** Lookup map by id */
