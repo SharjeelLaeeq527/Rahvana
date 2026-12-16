@@ -1312,6 +1312,7 @@ const scenesStepParent: Scene[] = [
         </div>
       </div>
     ),
+    illustration: "preparation",
   },
 ];
 
