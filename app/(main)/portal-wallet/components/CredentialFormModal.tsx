@@ -262,9 +262,9 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
               <X size={16} />
             </button>
 
-            <div className="border-b border-line bg-surface-raised px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
+            <div className="border-line bg-surface-raised border-b px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
               <div className="flex items-center gap-3 pr-10">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-[var(--hcf-0d7377)]">
+                <div className="border-brand/20 bg-brand-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[var(--hcf-0d7377)]">
                   {icon}
                 </div>
                 <div className="min-w-0">
@@ -276,7 +276,8 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                       <span
                         className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
                         style={{
-                          background: "linear-gradient(135deg, var(--hcb-f0faf9), var(--hcb-e6f7f4))",
+                          background:
+                            "linear-gradient(135deg, var(--hcb-f0faf9), var(--hcb-e6f7f4))",
                           color: "var(--hcf-0d7377)",
                           border: "1px solid var(--hcl-b8dfe0)",
                         }}
@@ -288,7 +289,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-[12px] text-subtle">
+                  <p className="text-subtle mt-1 text-[12px]">
                     Encrypted and stored securely in your portal vault.
                   </p>
                 </div>
@@ -387,8 +388,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                 {/* Divider */}
                 {portalType !== "NVC" && (
                   <div className="flex items-center gap-2.5">
-                    <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
-                    <span className="text-[10px] font-semibold tracking-wider text-[var(--text-faint)] uppercase">
+                    <span className="shrink-0 text-[10px] font-semibold tracking-wider text-[var(--text-faint)] uppercase">
                       Security Questions
                     </span>
                     <div className="h-px flex-1 bg-[var(--hcb-e0f0f0)]" />
@@ -423,7 +423,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                           value={sq.answer}
                           onChange={(e) => handleAnswerChange(index, e.target.value)}
                           placeholder="Your answer"
-                          className="h-9 w-full rounded-lg border border-[var(--hcl-e0f0f0)] bg-surface-raised px-3 text-[12px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                          className="bg-surface-raised h-9 w-full rounded-lg border border-[var(--hcl-e0f0f0)] px-3 text-[12px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                         />
                       </div>
                     ))}
