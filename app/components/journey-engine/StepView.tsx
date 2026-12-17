@@ -5108,7 +5108,7 @@ export const StepView: React.FC<StepViewProps> = ({
 
       {isCitationsModalOpen && (
         <div className="animate-in fade-in fixed inset-0 z-300 flex items-center justify-center bg-black/50 p-5 backdrop-blur-xs duration-200">
-          <div className="animate-in slide-in-from-bottom-4 w-full max-w-[500px] rounded-[16px] border border-border bg-card shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
+          <div className="animate-in slide-in-from-bottom-4 w-full max-w-[500px] overflow-hidden rounded-[16px] border border-border bg-card shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
             <div className="mb-2 flex items-center justify-between gap-3 p-4 pb-0 sm:mb-2 sm:p-5 sm:pb-0">
               <div className="flex items-center gap-2.5">
                 <Book className="text-primary h-5 w-5 shrink-0" strokeWidth={2.5} />
@@ -5124,9 +5124,11 @@ export const StepView: React.FC<StepViewProps> = ({
               </button>
             </div>
 
-            <div className="p-4 pt-0 sm:p-5">
-              <div className="mb-3 h-px bg-border sm:mb-3" />
-              <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
+            <div className="pt-0 pb-4 sm:pb-5">
+              <div className="px-4 sm:px-5">
+                <div className="mb-3 h-px bg-border sm:mb-3" />
+              </div>
+              <div className="custom-scrollbar flex max-h-[60vh] flex-col gap-3 overflow-y-auto px-4 sm:px-5">
                 {(getCitations() || []).map((cite: any, index: number) => (
                   <a
                     key={index}

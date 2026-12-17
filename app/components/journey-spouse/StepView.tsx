@@ -1360,19 +1360,19 @@ export const StepView: React.FC<StepViewProps> = ({
       <div className="animate-in fade-in mx-auto mt-2.5 mb-2.5 w-full max-w-[660px] px-4 duration-500 sm:mt-4 sm:mb-7 sm:px-6 md:px-8">
         <button
           onClick={() => setIsCitationsModalOpen(true)}
-          className="hover:border-primary group flex w-full cursor-pointer items-center justify-between rounded-[20px] border border-border bg-card/80 p-5 text-left shadow-xs backdrop-blur-xs transition-all hover:bg-card sm:p-6"
+          className="hover:border-primary group border-border bg-card/80 hover:bg-card flex w-full cursor-pointer items-center justify-between rounded-[20px] border p-5 text-left shadow-xs backdrop-blur-xs transition-all sm:p-6"
         >
           <div className="flex items-center gap-2">
             <Book
               className="text-primary h-[16px] w-[16px] shrink-0 transition-transform group-hover:scale-110"
               strokeWidth={2.5}
             />
-            <span className="group-hover:text-primary text-[12px] font-bold tracking-wider text-foreground/80 uppercase transition-colors">
+            <span className="group-hover:text-primary text-foreground/80 text-[12px] font-bold tracking-wider uppercase transition-colors">
               Official References & Citations
             </span>
           </div>
           <ExternalLink
-            className="group-hover:text-primary ml-3 h-4 w-4 shrink-0 text-muted-foreground transition-colors"
+            className="group-hover:text-primary text-muted-foreground ml-3 h-4 w-4 shrink-0 transition-colors"
             strokeWidth={2}
           />
         </button>
@@ -1409,7 +1409,8 @@ export const StepView: React.FC<StepViewProps> = ({
     const accentColor = "rgb(47, 111, 212)";
     // Background colour: explicit bg_color wins, then beneficiary/default theme
     const launchBg =
-      tool.launch_module?.bg_color ?? (isBeneficiaryTheme ? "rgb(18, 25, 46)" : "var(--rv-launch-navy)");
+      tool.launch_module?.bg_color ??
+      (isBeneficiaryTheme ? "rgb(18, 25, 46)" : "var(--rv-launch-navy)");
 
     // Accent stripe: data-driven via stripe_variant
     const stripeGradient =
@@ -1483,14 +1484,14 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* Companion Context Badge (Step 5 Specific) */}
           {(sId === "step_1_5" || sId === "step_1_2_b") && (
             <div className="mb-6 flex items-center gap-[9px]">
-              <div className="h-px flex-1 bg-linear-to-r from-border to-transparent" />
+              <div className="from-border h-px flex-1 bg-linear-to-r to-transparent" />
               <div className="inline-flex items-center gap-[6px] rounded-full border border-teal-500/30 bg-teal-500/10 px-[13px] py-[5px]">
                 <span className="h-[5px] w-[5px] rounded-full bg-teal-600 dark:bg-teal-400" />
                 <span className="text-[11px] font-semibold tracking-[0.04em] text-teal-600 dark:text-teal-400">
                   Companion form to I-130 · Beneficiary spouse focus
                 </span>
               </div>
-              <div className="h-px flex-1 bg-linear-to-l from-border to-transparent" />
+              <div className="from-border h-px flex-1 bg-linear-to-l to-transparent" />
             </div>
           )}
 
@@ -1534,19 +1535,23 @@ export const StepView: React.FC<StepViewProps> = ({
           {tool.alert_note && (
             <div className="padding-12 mb-[28px] flex items-center gap-[10px] rounded-[10px] border border-amber-500/30 bg-amber-500/10 px-[16px] py-[12px]">
               {/* <Zap className="h-4 w-4 text-amber-500" /> */}
-              <div className="text-[13px] leading-normal text-amber-700 dark:text-amber-400">{tool.alert_note}</div>
+              <div className="text-[13px] leading-normal text-amber-700 dark:text-amber-400">
+                {tool.alert_note}
+              </div>
             </div>
           )}
 
           {/* Return Note (Success Banner) */}
           {isLaunched && (
             <div className="animate-in slide-in-from-top-2 mb-[20px] flex items-start gap-[12px] rounded-[10px] border border-emerald-500/30 bg-emerald-500/10 p-[14px_18px] duration-300">
-              <div className="mt-[1px] shrink-0 text-[15px] text-emerald-600 dark:text-emerald-400">✓</div>
+              <div className="mt-[1px] shrink-0 text-[15px] text-emerald-600 dark:text-emerald-400">
+                ✓
+              </div>
               <div className="flex-1">
                 <div className="mb-[2px] text-[13px] font-semibold text-emerald-700 dark:text-emerald-400">
                   {tool.launch_module?.return_note?.title}
                 </div>
-                <div className="text-[12px] leading-normal text-foreground/80">
+                <div className="text-foreground/80 text-[12px] leading-normal">
                   {tool.launch_module?.return_note?.body || "Complete the process and return here."}
                 </div>
               </div>
@@ -2451,16 +2456,16 @@ export const StepView: React.FC<StepViewProps> = ({
               {tool.support_cards.map((card: any, i: number) => (
                 <div
                   key={i}
-                  className="rounded-[10px] border-[1.5px] border-border bg-card p-[16px_18px]"
+                  className="border-border bg-card rounded-[10px] border-[1.5px] p-[16px_18px]"
                 >
-                  <div className="mb-[10px] text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+                  <div className="text-muted-foreground mb-[10px] text-[10px] font-bold tracking-widest uppercase">
                     {card.label}
                   </div>
                   <div className="flex flex-col gap-[7px]">
                     {card.items?.map((item: string, j: number) => (
                       <div key={j} className="flex items-start gap-[8px]">
-                        <div className="mt-[5px] h-[4px] w-[4px] shrink-0 rounded-full bg-primary/40" />
-                        <span className="text-[13px] leading-[1.4] text-foreground/80">{item}</span>
+                        <div className="bg-primary/40 mt-[5px] h-[4px] w-[4px] shrink-0 rounded-full" />
+                        <span className="text-foreground/80 text-[13px] leading-[1.4]">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -2603,19 +2608,23 @@ export const StepView: React.FC<StepViewProps> = ({
                     setTutorialIdx(0);
                     setIsTutorialOpen(true);
                   }}
-                  className="group hover:border-primary flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-border bg-card p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
+                  className="group hover:border-primary border-border bg-card flex cursor-pointer flex-col rounded-[16px] border-[1.5px] p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
                 >
                   <div className="mb-[12px] flex items-center gap-[10px]">
                     <div className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] border border-purple-500/30 bg-purple-500/10">
-                      <Book size={18} className="text-purple-600 dark:text-purple-400" strokeWidth={1.7} />
+                      <Book
+                        size={18}
+                        className="text-purple-600 dark:text-purple-400"
+                        strokeWidth={1.7}
+                      />
                     </div>
                   </div>
-                  <h3 className="mb-1 text-[14px] font-semibold text-foreground">
+                  <h3 className="text-foreground mb-1 text-[14px] font-semibold">
                     {sId === "step_1_6"
                       ? "Step-by-Step Account Setup Guide"
                       : "Step-by-Step CEAC Access Guide"}
                   </h3>
-                  <p className="text-[12px] leading-normal text-muted-foreground">
+                  <p className="text-muted-foreground text-[12px] leading-normal">
                     {sId === "step_1_6"
                       ? "Walk through the USCIS account creation process screen by screen."
                       : "Show where to find your case number and invoice ID, and how first-time CEAC login works."}
@@ -2644,13 +2653,17 @@ export const StepView: React.FC<StepViewProps> = ({
                   >
                     <div className="mb-[12px] flex items-center gap-[10px]">
                       <div className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] border border-emerald-500/30 bg-emerald-500/15">
-                        <Lock size={18} className="text-emerald-600 dark:text-emerald-400" strokeWidth={1.7} />
+                        <Lock
+                          size={18}
+                          className="text-emerald-600 dark:text-emerald-400"
+                          strokeWidth={1.7}
+                        />
                       </div>
                     </div>
-                    <h3 className="mb-1 text-[14px] font-semibold text-foreground">
+                    <h3 className="text-foreground mb-1 text-[14px] font-semibold">
                       ✓ Credentials Saved
                     </h3>
-                    <p className="text-[12px] leading-normal text-muted-foreground">
+                    <p className="text-muted-foreground text-[12px] leading-normal">
                       {sId === "step_1_6" ? "USCIS" : "CEAC"} credentials are stored in your Portal
                       Wallet.
                     </p>
@@ -2672,17 +2685,21 @@ export const StepView: React.FC<StepViewProps> = ({
                         setIsCeacModalOpen(true);
                       }
                     }}
-                    className="group hover:border-primary flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-border bg-card p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
+                    className="group hover:border-primary border-border bg-card flex cursor-pointer flex-col rounded-[16px] border-[1.5px] p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
                   >
                     <div className="mb-[12px] flex items-center gap-[10px]">
                       <div className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] border border-emerald-500/30 bg-emerald-500/10">
-                        <Wallet size={18} className="text-emerald-600 dark:text-emerald-400" strokeWidth={1.7} />
+                        <Wallet
+                          size={18}
+                          className="text-emerald-600 dark:text-emerald-400"
+                          strokeWidth={1.7}
+                        />
                       </div>
                     </div>
-                    <h3 className="mb-1 text-[14px] font-semibold text-foreground">
+                    <h3 className="text-foreground mb-1 text-[14px] font-semibold">
                       Save {sId === "step_1_6" ? "USCIS" : "CEAC"} Credentials
                     </h3>
-                    <p className="text-[12px] leading-normal text-muted-foreground">
+                    <p className="text-muted-foreground text-[12px] leading-normal">
                       Securely store your {sId === "step_1_6" ? "USCIS" : "CEAC"} login details in
                       Rahvana&apos;s Portal Wallet.
                     </p>
@@ -2698,7 +2715,7 @@ export const StepView: React.FC<StepViewProps> = ({
                           e.stopPropagation();
                           setIsImportUscisModalOpen(true);
                         }}
-                        className="mt-3.5 flex items-center justify-between border-t border-border pt-3 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300"
+                        className="border-border mt-3.5 flex items-center justify-between border-t pt-3 text-[11px] font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
                       >
                         <span className="flex items-center gap-1.5 truncate">
                           <span className="truncate">
@@ -2715,31 +2732,33 @@ export const StepView: React.FC<StepViewProps> = ({
               {/* Detailed View (Below Row, Only when saved) */}
               {(sId === "step_1_6" ? uscisCredentials : ceacCredentials) && (
                 <div className="animate-in fade-in slide-in-from-top-2 flex flex-col rounded-[16px] border-[1.5px] border-emerald-500/30 bg-emerald-500/10 p-5 duration-300">
-                  <div className="mb-[10px] text-[10px] font-bold tracking-widest text-emerald-700 dark:text-emerald-400 uppercase">
+                  <div className="mb-[10px] text-[10px] font-bold tracking-widest text-emerald-700 uppercase dark:text-emerald-400">
                     {sId === "step_1_6" ? "USCIS" : "CEAC"} Credentials, Saved
                   </div>
                   <div className="flex flex-1 flex-col">
                     {sId === "step_1_6" ? (
                       <>
                         <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
-                          <span className="text-[12px] font-medium text-foreground/80">
+                          <span className="text-foreground/80 text-[12px] font-medium">
                             Username / Email
                           </span>
-                          <span className="font-mono text-[12px] font-semibold text-foreground">
+                          <span className="text-foreground font-mono text-[12px] font-semibold">
                             {uscisCredentials?.username}
                           </span>
                         </div>
                         <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
-                          <span className="text-[12px] font-medium text-foreground/80">Password</span>
-                          <span className="font-mono text-[12px] font-semibold tracking-widest text-foreground">
+                          <span className="text-foreground/80 text-[12px] font-medium">
+                            Password
+                          </span>
+                          <span className="text-foreground font-mono text-[12px] font-semibold tracking-widest">
                             ••••••••
                           </span>
                         </div>
                         <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
-                          <span className="text-[12px] font-medium text-foreground/80">
+                          <span className="text-foreground/80 text-[12px] font-medium">
                             Security Questions
                           </span>
-                          <span className="text-[12px] font-semibold text-foreground">
+                          <span className="text-foreground text-[12px] font-semibold">
                             {uscisCredentials?.security_questions.length} saved
                           </span>
                         </div>
@@ -2747,18 +2766,18 @@ export const StepView: React.FC<StepViewProps> = ({
                     ) : (
                       <>
                         <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
-                          <span className="text-[12px] font-medium text-foreground/80">
+                          <span className="text-foreground/80 text-[12px] font-medium">
                             NVC Case Number
                           </span>
-                          <span className="font-mono text-[12px] font-semibold text-foreground">
+                          <span className="text-foreground font-mono text-[12px] font-semibold">
                             {ceacCredentials?.nvc_case_number ? "••••••••" : ""}
                           </span>
                         </div>
                         <div className="flex items-center justify-between border-b border-emerald-500/20 py-1.5">
-                          <span className="text-[12px] font-medium text-foreground/80">
+                          <span className="text-foreground/80 text-[12px] font-medium">
                             Invoice ID Number
                           </span>
-                          <span className="font-mono text-[12px] font-semibold text-foreground">
+                          <span className="text-foreground font-mono text-[12px] font-semibold">
                             {ceacCredentials?.nvc_invoice_id ? "••••••••" : ""}
                           </span>
                         </div>
@@ -2769,7 +2788,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     href="/portal-wallet"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-[12px] inline-flex w-fit cursor-pointer items-center gap-[5px] text-[12px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                    className="mt-[12px] inline-flex w-fit cursor-pointer items-center gap-[5px] text-[12px] font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
                   >
                     <span>Go to Portal Wallet</span>
                     <ExternalLink size={11} strokeWidth={2} />
@@ -2840,7 +2859,7 @@ export const StepView: React.FC<StepViewProps> = ({
                               setIsTutorialOpen(true);
                             }
                           }}
-                          className={`group relative flex w-full cursor-pointer flex-col rounded-[16px] border-[1.5px] bg-card p-[20px] text-left transition-all select-none hover:-translate-y-px ${
+                          className={`group bg-card relative flex w-full cursor-pointer flex-col rounded-[16px] border-[1.5px] p-[20px] text-left transition-all select-none hover:-translate-y-px ${
                             isGuideLocked
                               ? "border-border hover:border-amber-500/60 hover:shadow-[0_8px_30px_rgba(160,96,0,0.06)]"
                               : "hover:border-primary border-border hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
@@ -2852,7 +2871,11 @@ export const StepView: React.FC<StepViewProps> = ({
                                 isGuideLocked ? "opacity-50" : ""
                               }`}
                             >
-                              <Monitor size={18} className="text-purple-600 dark:text-purple-400" strokeWidth={1.7} />
+                              <Monitor
+                                size={18}
+                                className="text-purple-600 dark:text-purple-400"
+                                strokeWidth={1.7}
+                              />
                             </div>
                           </div>
                           <div className="min-w-0 flex-1">
@@ -2908,7 +2931,7 @@ export const StepView: React.FC<StepViewProps> = ({
                             setIsTutorialOpen(true);
                           }
                         }}
-                        className={`group relative mt-[12px] mb-[20px] flex w-full cursor-pointer flex-col gap-[14px] rounded-[16px] border-[1.5px] border-border bg-card p-[16px_18px] text-left transition-all select-none sm:mt-[16px] sm:mb-[28px] sm:flex-row sm:items-center sm:gap-[16px] sm:p-[20px_24px] ${
+                        className={`group border-border bg-card relative mt-[12px] mb-[20px] flex w-full cursor-pointer flex-col gap-[14px] rounded-[16px] border-[1.5px] p-[16px_18px] text-left transition-all select-none sm:mt-[16px] sm:mb-[28px] sm:flex-row sm:items-center sm:gap-[16px] sm:p-[20px_24px] ${
                           isGuideLocked
                             ? "hover:border-amber-500/60 hover:shadow-[0_8px_30px_rgba(160,96,0,0.06)]"
                             : "hover:border-primary/40 hover:shadow-[0_8px_30px_rgba(12,27,51,0.06)]"
@@ -2919,7 +2942,11 @@ export const StepView: React.FC<StepViewProps> = ({
                             isGuideLocked ? "opacity-50" : ""
                           }`}
                         >
-                          <Monitor size={20} className="text-purple-600 dark:text-purple-400" strokeWidth={1.7} />
+                          <Monitor
+                            size={20}
+                            className="text-purple-600 dark:text-purple-400"
+                            strokeWidth={1.7}
+                          />
                         </div>
                         <div className="min-w-0 flex-1">
                           <h3
@@ -2977,7 +3004,7 @@ export const StepView: React.FC<StepViewProps> = ({
                           setIsCeacModalOpen(true);
                         }
                       }}
-                      className={`group relative flex cursor-pointer flex-col rounded-[16px] border-[1.5px] bg-card p-[20px] text-left transition-all select-none hover:-translate-y-px ${
+                      className={`group bg-card relative flex cursor-pointer flex-col rounded-[16px] border-[1.5px] p-[20px] text-left transition-all select-none hover:-translate-y-px ${
                         isWalletLocked
                           ? "border-border hover:border-amber-500/60 hover:shadow-[0_4px_20px_rgba(160,96,0,0.08)]"
                           : (tool.wallet_card?.type === "ceac_creds" && ceacCredentials) ||
@@ -3001,7 +3028,11 @@ export const StepView: React.FC<StepViewProps> = ({
                           }`}
                         >
                           {tool.wallet_card?.type === "ceac_creds" ? (
-                            <Lock size={18} className="text-emerald-600 dark:text-emerald-400" strokeWidth={1.7} />
+                            <Lock
+                              size={18}
+                              className="text-emerald-600 dark:text-emerald-400"
+                              strokeWidth={1.7}
+                            />
                           ) : (
                             <CreditCard
                               size={18}
@@ -3086,21 +3117,31 @@ export const StepView: React.FC<StepViewProps> = ({
                       openToolHref(card.href);
                     }
                   }}
-                  className="group hover:border-primary flex cursor-pointer flex-col rounded-[16px] border-[1.5px] border-border bg-card p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
+                  className="group hover:border-primary border-border bg-card flex cursor-pointer flex-col rounded-[16px] border-[1.5px] p-[20px] text-left transition-all select-none hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(47,111,212,0.1)]"
                 >
                   <div className="mb-[12px] flex items-center gap-[10px]">
                     <div
                       className={`flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[9px] border ${card.id === "tutorial" ? "border-purple-500/30 bg-purple-500/10" : "border-teal-500/30 bg-teal-500/10"} `}
                     >
                       {card.icon === "tutorial" ? (
-                        <Monitor size={18} className="text-purple-600 dark:text-purple-400" strokeWidth={1.7} />
+                        <Monitor
+                          size={18}
+                          className="text-purple-600 dark:text-purple-400"
+                          strokeWidth={1.7}
+                        />
                       ) : (
-                        <Globe size={18} className="text-teal-600 dark:text-teal-400" strokeWidth={1.7} />
+                        <Globe
+                          size={18}
+                          className="text-teal-600 dark:text-teal-400"
+                          strokeWidth={1.7}
+                        />
                       )}
                     </div>
                   </div>
-                  <h3 className="mb-1 text-[14px] font-semibold text-foreground">{card.title}</h3>
-                  <p className="text-[12px] leading-normal text-muted-foreground">{card.subtitle}</p>
+                  <h3 className="text-foreground mb-1 text-[14px] font-semibold">{card.title}</h3>
+                  <p className="text-muted-foreground text-[12px] leading-normal">
+                    {card.subtitle}
+                  </p>
                   <div className="text-primary mt-3 flex items-center gap-1 text-[12px] font-semibold">
                     <span>{card.cta_label}</span>
                     <ArrowRight size={11} strokeWidth={2} />
@@ -3110,7 +3151,7 @@ export const StepView: React.FC<StepViewProps> = ({
             </div>
           )}
           {/* Disclaimer */}
-          <p className="mt-2.5 pt-1 text-center text-[11.5px] leading-[1.65] text-muted-foreground sm:mt-5">
+          <p className="text-muted-foreground mt-2.5 pt-1 text-center text-[11.5px] leading-[1.65] sm:mt-5">
             {tool.disclaimer ||
               "Rahvana provides structured guidance only. This is not legal advice, always verify with official sources."}
           </p>
@@ -3149,11 +3190,11 @@ export const StepView: React.FC<StepViewProps> = ({
         >
           {/* Quiz Overlay Refinement - Now absolute below headers */}
           {showQuiz && (
-            <div className="animate-in slide-in-from-bottom-[20px] fade-in fixed inset-0 z-[110] flex flex-col bg-background font-sans duration-[0.28s] ease-[cubic-bezier(0.4,0,0.2,1)]">
-              <header className="flex h-[64px] shrink-0 items-center gap-[32px] border-b border-border bg-card px-[24px]">
+            <div className="animate-in slide-in-from-bottom-[20px] fade-in bg-background fixed inset-0 z-[110] flex flex-col font-sans duration-[0.28s] ease-[cubic-bezier(0.4,0,0.2,1)]">
+              <header className="border-border bg-card flex h-[64px] shrink-0 items-center gap-[32px] border-b px-[24px]">
                 <button
                   onClick={() => setShowQuiz(false)}
-                  className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full transition-colors"
                 >
                   <X size={20} strokeWidth={2.5} />
                 </button>
@@ -3171,14 +3212,14 @@ export const StepView: React.FC<StepViewProps> = ({
                   </div>
                 </div>
 
-                <div className="shrink-0 text-[12px] font-bold whitespace-nowrap text-muted-foreground">
+                <div className="text-muted-foreground shrink-0 text-[12px] font-bold whitespace-nowrap">
                   {quizResult
                     ? "Done"
                     : `${quizScreenIdx + 1} / ${currentStep.filing_data?.quiz?.screens.length}`}
                 </div>
               </header>
 
-              <div className="flex flex-1 flex-col items-center overflow-y-auto bg-background p-[48px_24px_32px]">
+              <div className="bg-background flex flex-1 flex-col items-center overflow-y-auto p-[48px_24px_32px]">
                 <div className="flex w-full max-w-[560px] flex-col items-center">
                   {!quizResult ? (
                     (() => {
@@ -3190,10 +3231,10 @@ export const StepView: React.FC<StepViewProps> = ({
                           <div className="text-primary mb-[14px] text-[10px] font-black tracking-widest uppercase">
                             Step 3 · Decide Filing Method
                           </div>
-                          <h2 className="mb-[10px] text-[clamp(20px,3.5vw,26px)] leading-[1.35] text-foreground">
+                          <h2 className="text-foreground mb-[10px] text-[clamp(20px,3.5vw,26px)] leading-[1.35]">
                             {screen.question}
                           </h2>
-                          <p className="mb-[28px] text-[14px] leading-[1.6] text-foreground/80">
+                          <p className="text-foreground/80 mb-[28px] text-[14px] leading-[1.6]">
                             {screen.helper}
                           </p>
 
@@ -3216,10 +3257,10 @@ export const StepView: React.FC<StepViewProps> = ({
                                   className={`mt-px flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-[0.22s] ${selVal === opt.value ? "border-primary bg-primary" : "border-border"}`}
                                 >
                                   {selVal === opt.value && (
-                                    <div className="animate-in zoom-in h-[8px] w-[8px] rounded-full bg-primary-foreground duration-150" />
+                                    <div className="animate-in zoom-in bg-primary-foreground h-[8px] w-[8px] rounded-full duration-150" />
                                   )}
                                 </div>
-                                <span className="text-[15px] leading-[1.4] font-medium text-foreground">
+                                <span className="text-foreground text-[15px] leading-[1.4] font-medium">
                                   {opt.label}
                                 </span>
                               </button>
@@ -3231,7 +3272,7 @@ export const StepView: React.FC<StepViewProps> = ({
                             className={`w-full rounded-[14px] p-[16px] text-[15px] font-semibold transition-all duration-[0.2s] ${
                               selVal
                                 ? "bg-primary hover:bg-primary/80 text-white hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(59,125,216,0.28)]"
-                                : "bg-primary/30 cursor-not-allowed text-muted-foreground opacity-50"
+                                : "bg-primary/30 text-muted-foreground cursor-not-allowed opacity-50"
                             }`}
                           >
                             Continue
@@ -3281,7 +3322,7 @@ export const StepView: React.FC<StepViewProps> = ({
                         </div>
                       </div>
 
-                      <h2 className="mb-[10px] w-full text-center text-[clamp(22px,3.5vw,28px)] leading-[1.3] text-foreground">
+                      <h2 className="text-foreground mb-[10px] w-full text-center text-[clamp(22px,3.5vw,28px)] leading-[1.3]">
                         {quizResult.headline === "Check with your representative"
                           ? "Verify with your Attorney"
                           : quizResult.type === "online"
@@ -3289,12 +3330,12 @@ export const StepView: React.FC<StepViewProps> = ({
                             : "Paper filing looks like the better fit"}
                       </h2>
 
-                      <p className="mx-auto mt-2 mb-[28px] max-w-[460px] text-center text-[14px] leading-[1.7] text-foreground/80">
+                      <p className="text-foreground/80 mx-auto mt-2 mb-[28px] max-w-[460px] text-center text-[14px] leading-[1.7]">
                         {quizResult.body}
                       </p>
 
-                      <div className="mb-[28px] rounded-[14px] border border-border bg-muted/40 p-[18px_20px]">
-                        <div className="mb-[12px] text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+                      <div className="border-border bg-muted/40 mb-[28px] rounded-[14px] border p-[18px_20px]">
+                        <div className="text-muted-foreground mb-[12px] text-[11px] font-semibold tracking-[0.08em] uppercase">
                           Factors considered
                         </div>
                         <div className="flex flex-col">
@@ -3302,10 +3343,10 @@ export const StepView: React.FC<StepViewProps> = ({
                             return (
                               <div
                                 key={i}
-                                className={`flex items-start gap-[10px] py-[8px] ${i !== quizResult.factors.length - 1 ? "border-b border-border" : ""}`}
+                                className={`flex items-start gap-[10px] py-[8px] ${i !== quizResult.factors.length - 1 ? "border-border border-b" : ""}`}
                               >
-                                <div className="mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full bg-foreground/60" />
-                                <span className="text-[14px] leading-normal text-foreground/80">
+                                <div className="bg-foreground/60 mt-[6px] h-[5px] w-[5px] shrink-0 rounded-full" />
+                                <span className="text-foreground/80 text-[14px] leading-normal">
                                   {f.text}
                                 </span>
                               </div>
@@ -3315,7 +3356,7 @@ export const StepView: React.FC<StepViewProps> = ({
                       </div>
 
                       <div className="mb-[32px] flex w-full flex-col gap-[12px]">
-                        <div className="mb-1 text-center text-[12px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+                        <div className="text-muted-foreground mb-1 text-center text-[12px] font-semibold tracking-[0.06em] uppercase">
                           Select your filing method
                         </div>
 
@@ -3328,7 +3369,7 @@ export const StepView: React.FC<StepViewProps> = ({
                             className={`group relative flex w-full flex-col rounded-[14px] border-[2px] p-[18px_20px] text-left transition-all duration-[0.2s] select-none hover:-translate-y-px ${quizResult.emphasize === "online" || quizResult.type === "lean-online" ? "border-emerald-500/40 bg-emerald-500/10 hover:border-emerald-700 hover:bg-emerald-700" : "hover:border-primary border-border bg-card"}`}
                           >
                             <div
-                              className={`mb-[6px] text-[10px] font-bold tracking-[0.09em] uppercase transition-colors ${quizResult.emphasize === "online" || quizResult.type === "lean-online" ? "text-emerald-700 dark:text-emerald-400 group-hover:text-white/85" : "text-primary"}`}
+                              className={`mb-[6px] text-[10px] font-bold tracking-[0.09em] uppercase transition-colors ${quizResult.emphasize === "online" || quizResult.type === "lean-online" ? "text-emerald-700 group-hover:text-white/85 dark:text-emerald-400" : "text-primary"}`}
                             >
                               Online
                             </div>
@@ -3358,7 +3399,7 @@ export const StepView: React.FC<StepViewProps> = ({
                             className={`group relative flex w-full flex-col rounded-[14px] border-[2px] p-[18px_20px] text-left transition-all duration-[0.2s] select-none hover:-translate-y-px ${quizResult.emphasize === "paper" ? "border-purple-500/40 bg-purple-500/10 hover:border-purple-700 hover:bg-purple-700" : "hover:border-primary border-border bg-card"}`}
                           >
                             <div
-                              className={`mb-[6px] text-[10px] font-bold tracking-[0.09em] uppercase transition-colors ${quizResult.emphasize === "paper" ? "text-purple-700 dark:text-purple-400 group-hover:text-white/85" : "text-purple-700 dark:text-purple-400"}`}
+                              className={`mb-[6px] text-[10px] font-bold tracking-[0.09em] uppercase transition-colors ${quizResult.emphasize === "paper" ? "text-purple-700 group-hover:text-white/85 dark:text-purple-400" : "text-purple-700 dark:text-purple-400"}`}
                             >
                               Paper
                             </div>
@@ -3386,7 +3427,7 @@ export const StepView: React.FC<StepViewProps> = ({
                           setQuizResult(null);
                           setQuizScreenIdx(0);
                         }}
-                        className="w-full rounded-[14px] border-[1.5px] border-border bg-transparent py-[14px] text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground hover:text-foreground"
+                        className="border-border text-foreground/80 hover:border-foreground hover:text-foreground w-full rounded-[14px] border-[1.5px] bg-transparent py-[14px] text-[14px] font-medium transition-all"
                       >
                         ← Review my answers
                       </button>
@@ -3620,7 +3661,7 @@ export const StepView: React.FC<StepViewProps> = ({
                                   >
                                     {/* Group Header */}
                                     <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:gap-3">
-                                      <span className="shrink-0 text-[10px] font-semibold tracking-[0.09em] whitespace-nowrap text-muted-foreground uppercase sm:text-[11px]">
+                                      <span className="text-muted-foreground shrink-0 text-[10px] font-semibold tracking-[0.09em] whitespace-nowrap uppercase sm:text-[11px]">
                                         {groupName}
                                       </span>
                                       <div className="bg-primary/30 h-px min-w-0 flex-1" />
@@ -3767,7 +3808,7 @@ export const StepView: React.FC<StepViewProps> = ({
                                                 isReviewed
                                                   ? "border-emerald-600 bg-emerald-600 text-white"
                                                   : isInProgress
-                                                    ? "border-amber-500/30 bg-card text-amber-600 dark:text-amber-400"
+                                                    ? "bg-card border-amber-500/30 text-amber-600 dark:text-amber-400"
                                                     : "text-primary border-primary/30 bg-primary/10"
                                               }`}
                                             >
@@ -3810,10 +3851,10 @@ export const StepView: React.FC<StepViewProps> = ({
 
                                             {/* Content */}
                                             <div className="min-w-0 flex-1">
-                                              <h3 className="mb-0.5 truncate text-[13px] leading-snug font-semibold text-foreground sm:text-[15px]">
+                                              <h3 className="text-foreground mb-0.5 truncate text-[13px] leading-snug font-semibold sm:text-[15px]">
                                                 {doc.name}
                                               </h3>
-                                              <p className="mb-1.5 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground sm:mb-2 sm:truncate sm:text-[13px]">
+                                              <p className="text-muted-foreground mb-1.5 line-clamp-2 text-[11px] leading-relaxed sm:mb-2 sm:truncate sm:text-[13px]">
                                                 {doc.subtitle}
                                               </p>
                                               <div className="flex flex-wrap gap-1 sm:gap-1.5">
@@ -3832,7 +3873,7 @@ export const StepView: React.FC<StepViewProps> = ({
                                                   </span>
                                                 )}
                                                 {isBeneficiary && (
-                                                  <span className="rounded-full bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-purple-700 dark:text-purple-400 sm:px-2 sm:text-[11px]">
+                                                  <span className="rounded-full bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-purple-700 sm:px-2 sm:text-[11px] dark:text-purple-400">
                                                     Rahvana Guide
                                                   </span>
                                                 )}
@@ -3990,7 +4031,7 @@ export const StepView: React.FC<StepViewProps> = ({
                           </div>
 
                           {/* Footer Disclaimer */}
-                          <div className="mx-3 mt-10 mb-5 w-full max-w-[740px] rounded-xl bg-muted/50 px-4 py-3.5 text-center leading-relaxed text-muted-foreground sm:mx-0 sm:mt-12 sm:mb-6 sm:px-5 sm:py-4">
+                          <div className="bg-muted/50 text-muted-foreground mx-3 mt-10 mb-5 w-full max-w-[740px] rounded-xl px-4 py-3.5 text-center leading-relaxed sm:mx-0 sm:mt-12 sm:mb-6 sm:px-5 sm:py-4">
                             <span className="block text-[10px] leading-relaxed sm:text-[12px]">
                               Rahvana provides structured guidance only. This is not legal advice.{" "}
                               {/* <br className="hidden sm:block" /> */}
@@ -4079,10 +4120,10 @@ export const StepView: React.FC<StepViewProps> = ({
 
                     return (
                       <div className="mb-10 w-full max-w-[740px] px-0">
-                        <h1 className="mb-2 text-[clamp(28px,4vw,36px)] font-bold text-foreground">
+                        <h1 className="text-foreground mb-2 text-[clamp(28px,4vw,36px)] font-bold">
                           Gather Required Documents
                         </h1>
-                        <p className="mb-4 text-[14px] leading-relaxed text-indigo-600 dark:text-indigo-400 sm:text-[16px]">
+                        <p className="mb-4 text-[14px] leading-relaxed text-indigo-600 sm:text-[16px] dark:text-indigo-400">
                           Prepare the documents needed for your petition. Open each item to see
                           exactly what is needed, where to get it, and what to watch out for.
                         </p>
@@ -4190,7 +4231,7 @@ export const StepView: React.FC<StepViewProps> = ({
                           onDelete={(id, name) => setDocumentToDelete({ id, name })}
                           progressLabel="reviewed"
                         />
-                        <div className="mt-10 rounded-xl bg-muted/50 px-4 py-3.5 text-center leading-relaxed text-muted-foreground sm:px-5 sm:py-4">
+                        <div className="bg-muted/50 text-muted-foreground mt-10 rounded-xl px-4 py-3.5 text-center leading-relaxed sm:px-5 sm:py-4">
                           <span className="block text-[10px] leading-relaxed sm:text-[12px]">
                             Rahvana provides structured guidance only. This is not legal advice.{" "}
                             {/* <br className="hidden sm:block" /> */}
@@ -4205,18 +4246,18 @@ export const StepView: React.FC<StepViewProps> = ({
             ) : currentStep.step_type === "filing" ? (
               <div className="animate-in fade-in slide-in-from-bottom-6 flex w-full flex-col items-center duration-1000">
                 <div className={JOURNEY_STEP_SHELL}>
-                  <h1 className="mt-0 mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight text-foreground">
+                  <h1 className="text-foreground mt-0 mb-1 text-[clamp(28px,4vw,36px)] leading-[1.15] font-bold tracking-tight">
                     {currentStep.step_name}
                   </h1>
-                  <p className="mb-3.5 max-w-[500px] text-[15px] leading-[1.65] text-foreground/80 sm:mb-[28px]">
+                  <p className="text-foreground/80 mb-3.5 max-w-[500px] text-[15px] leading-[1.65] sm:mb-[28px]">
                     {currentStep.filing_data?.subtitle || currentStep.step_description}
                   </p>
 
                   <div className="mb-3.5 flex flex-wrap gap-[8px] sm:mb-8">
-                    <span className="text-primary rounded-full border border-primary/30 bg-primary/10 px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] uppercase">
+                    <span className="text-primary border-primary/30 bg-primary/10 rounded-full border px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] uppercase">
                       Petitioner
                     </span>
-                    <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-purple-700 dark:text-purple-400 uppercase">
+                    <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-[12px] py-[5px] text-[11px] font-semibold tracking-[0.06em] text-purple-700 uppercase dark:text-purple-400">
                       Decision · Form I-130
                     </span>
                   </div>
@@ -4265,7 +4306,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   ) : (
                     <div className="w-full">
-                      <div className="mb-[14px] text-[12px] font-semibold tracking-[0.07em] text-muted-foreground uppercase">
+                      <div className="text-muted-foreground mb-[14px] text-[12px] font-semibold tracking-[0.07em] uppercase">
                         Select your filing method
                       </div>
                       <div className="mb-[16px] grid grid-cols-1 gap-[12px] md:grid-cols-2">
@@ -4274,10 +4315,18 @@ export const StepView: React.FC<StepViewProps> = ({
                           const isOnline = method.id === "online";
 
                           const pIdleBg = isOnline ? "bg-emerald-500/10" : "bg-indigo-500/10";
-                          const pIdleBorder = isOnline ? "border-emerald-500/30" : "border-indigo-500/30";
-                          const pIdleText = isOnline ? "text-emerald-700 dark:text-emerald-400" : "text-indigo-700 dark:text-indigo-400";
-                          const pIdleSub = isOnline ? "text-emerald-700/75 dark:text-emerald-400/75" : "text-indigo-700/75 dark:text-indigo-400/75";
-                          const pIdleBull = isOnline ? "text-emerald-700/85 dark:text-emerald-400/85" : "text-indigo-700/85 dark:text-indigo-400/85";
+                          const pIdleBorder = isOnline
+                            ? "border-emerald-500/30"
+                            : "border-indigo-500/30";
+                          const pIdleText = isOnline
+                            ? "text-emerald-700 dark:text-emerald-400"
+                            : "text-indigo-700 dark:text-indigo-400";
+                          const pIdleSub = isOnline
+                            ? "text-emerald-700/75 dark:text-emerald-400/75"
+                            : "text-indigo-700/75 dark:text-indigo-400/75";
+                          const pIdleBull = isOnline
+                            ? "text-emerald-700/85 dark:text-emerald-400/85"
+                            : "text-indigo-700/85 dark:text-indigo-400/85";
 
                           const pSelBg = isOnline ? "bg-emerald-800" : "bg-indigo-900";
                           const pSelFee = isOnline
@@ -4369,7 +4418,7 @@ export const StepView: React.FC<StepViewProps> = ({
                             setQuizAnswers({});
                             setQuizResult(null);
                           }}
-                          className="hover:border-primary hover:text-primary hover:bg-primary/[0.08] group flex max-w-full items-center justify-center gap-2 self-center rounded-[12px] border-[1.5px] border-border bg-card px-4 py-2.5 text-[12.5px] font-medium text-foreground/80 transition-all active:scale-[0.99] sm:gap-[9px] sm:rounded-[14px] sm:bg-transparent sm:px-6 sm:py-3 sm:text-[14px]"
+                          className="hover:border-primary hover:text-primary hover:bg-primary/[0.08] group border-border bg-card text-foreground/80 flex max-w-full items-center justify-center gap-2 self-center rounded-[12px] border-[1.5px] px-4 py-2.5 text-[12.5px] font-medium transition-all active:scale-[0.99] sm:gap-[9px] sm:rounded-[14px] sm:bg-transparent sm:px-6 sm:py-3 sm:text-[14px]"
                         >
                           <div className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-current text-[10px] font-bold sm:h-[20px] sm:w-[20px] sm:text-[11px]">
                             ?
@@ -4380,7 +4429,7 @@ export const StepView: React.FC<StepViewProps> = ({
                         </button>
                       </div>
 
-                      <p className="m-0 mt-2.5 rounded-[9px] bg-muted/50 p-[12px_16px] text-[12px] leading-[1.6] text-muted-foreground sm:mt-4">
+                      <p className="bg-muted/50 text-muted-foreground m-0 mt-2.5 rounded-[9px] p-[12px_16px] text-[12px] leading-[1.6] sm:mt-4">
                         {currentStep.filing_data?.footerNote ||
                           "Fees as of March 2026 per the USCIS G-1055 fee schedule. Processing time is the same for both methods. Always verify at uscis.gov before filing."}
                       </p>
@@ -4388,7 +4437,7 @@ export const StepView: React.FC<StepViewProps> = ({
                   )}
 
                   {currentStep.tool_data?.disclaimer && (
-                    <div className="m-0 mt-2.5 rounded-[9px] bg-muted/50 p-[12px_16px] text-[12px] leading-[1.6] text-muted-foreground sm:mt-4">
+                    <div className="bg-muted/50 text-muted-foreground m-0 mt-2.5 rounded-[9px] p-[12px_16px] text-[12px] leading-[1.6] sm:mt-4">
                       <span>{currentStep.tool_data.disclaimer}</span>
                     </div>
                   )}
@@ -4396,7 +4445,7 @@ export const StepView: React.FC<StepViewProps> = ({
               </div>
             ) : (
               <div
-                className={`animate-in fade-in zoom-in-95 mx-auto w-full max-w-[680px] rounded-[20px] border border-border bg-card p-4 shadow-xl duration-700 sm:rounded-[28px] sm:p-8 md:rounded-[32px] md:p-12 lg:p-20 ${isChapter1 ? "step-modal-spacing" : ""}`}
+                className={`animate-in fade-in zoom-in-95 border-border bg-card mx-auto w-full max-w-[680px] rounded-[20px] border p-4 shadow-xl duration-700 sm:rounded-[28px] sm:p-8 md:rounded-[32px] md:p-12 lg:p-20 ${isChapter1 ? "step-modal-spacing" : ""}`}
               >
                 <div
                   className={`mb-4 text-[11px] font-bold tracking-[0.2em] uppercase opacity-70 ${isChapter1 ? "accent-rose" : "text-primary"}`}
@@ -4417,7 +4466,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 {currentStep.actions && currentStep.actions.length > 0 && (
                   <div className="mb-12 space-y-3">
                     <div className="mb-6 flex items-center gap-4">
-                      <span className="text-[12px] font-bold tracking-widest text-muted-foreground uppercase">
+                      <span className="text-muted-foreground text-[12px] font-bold tracking-widest uppercase">
                         Key Tasks
                       </span>
                       <div className="bg-primary/30 h-px flex-1" />
@@ -4425,12 +4474,12 @@ export const StepView: React.FC<StepViewProps> = ({
                     {currentStep.actions.map((act: string, i: number) => (
                       <div
                         key={i}
-                        className="group hover:border-primary flex gap-4 rounded-[20px] border border-border bg-muted/30 p-5 transition-all"
+                        className="group hover:border-primary border-border bg-muted/30 flex gap-4 rounded-[20px] border p-5 transition-all"
                       >
-                        <div className="group-hover:border-primary mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-border bg-card transition-colors">
+                        <div className="group-hover:border-primary border-border bg-card mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors">
                           <div className="bg-primary/30 group-hover:bg-primary h-1.5 w-1.5 rounded-full" />
                         </div>
-                        <span className="text-[16px] font-bold tracking-tight text-foreground">
+                        <span className="text-foreground text-[16px] font-bold tracking-tight">
                           {act}
                         </span>
                       </div>
@@ -4445,7 +4494,7 @@ export const StepView: React.FC<StepViewProps> = ({
       )}
 
       {/* Redesigned Bottom Navigation Footer */}
-      <footer className="absolute right-0 bottom-0 left-0 z-40 flex h-[58px] shrink-0 items-center gap-3 border-t border-border bg-card/90 backdrop-blur-sm px-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+      <footer className="border-border bg-card/90 absolute right-0 bottom-0 left-0 z-40 flex h-[58px] shrink-0 items-center gap-3 border-t px-4 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] backdrop-blur-sm">
         {/* Prev */}
         <button
           onClick={() => {
@@ -4460,7 +4509,7 @@ export const StepView: React.FC<StepViewProps> = ({
             }
             prevStep && handleNavigate((prevStep as any).step_key || (prevStep as any).id);
           }}
-          className={`flex shrink-0 items-center gap-1.5 rounded-[10px] border-[1.5px] border-border px-4 py-2 text-[13px] font-medium text-muted-foreground transition-all hover:border-foreground hover:text-foreground ${!prevStep ? "pointer-events-none invisible" : ""} ${prevStepLock.isLocked ? "opacity-90 saturate-[0.8]" : ""}`}
+          className={`border-border text-muted-foreground hover:border-foreground hover:text-foreground flex shrink-0 items-center gap-1.5 rounded-[10px] border-[1.5px] px-4 py-2 text-[13px] font-medium transition-all ${!prevStep ? "pointer-events-none invisible" : ""} ${prevStepLock.isLocked ? "opacity-90 saturate-[0.8]" : ""}`}
         >
           {prevStepLock.isLocked && <Lock size={12} className="mr-1" />}
           <ArrowLeft size={13} strokeWidth={2.5} />
@@ -4469,13 +4518,13 @@ export const StepView: React.FC<StepViewProps> = ({
 
         {/* Progress */}
         <div className="flex flex-1 items-center gap-2 transition-all duration-300">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
             <div
               className="from-primary to-primary/70 h-full rounded-full bg-gradient-to-r transition-all duration-500 ease-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <span className="text-[11px] font-semibold whitespace-nowrap text-muted-foreground">
+          <span className="text-muted-foreground text-[11px] font-semibold whitespace-nowrap">
             {localIdx + 1} / {activeStepsInChapter.length}
           </span>
         </div>
@@ -4668,40 +4717,42 @@ export const StepView: React.FC<StepViewProps> = ({
 
       {isCitationsModalOpen && (
         <div className="animate-in fade-in fixed inset-0 z-300 flex items-center justify-center bg-black/40 p-5 backdrop-blur-xs duration-200">
-          <div className="animate-in slide-in-from-bottom-4 w-full max-w-[500px] rounded-[16px] bg-card border border-border shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
+          <div className="animate-in slide-in-from-bottom-4 bg-card border-border w-full max-w-[500px] overflow-hidden rounded-[16px] border shadow-[0_24px_80px_rgba(12,27,51,0.32),0_4px_20px_rgba(12,27,51,0.16)] duration-300">
             <div className="mb-2 flex items-center justify-between gap-3 p-4 pb-0 sm:mb-0 sm:p-5 sm:pb-0">
               <div className="flex items-center gap-2.5">
                 <Book className="text-primary h-5 w-5 shrink-0" strokeWidth={2.5} />
-                <h2 className="text-[17px] leading-snug font-bold text-foreground sm:text-[20px]">
+                <h2 className="text-foreground text-[17px] leading-snug font-bold sm:text-[20px]">
                   Official References &amp; Citations
                 </h2>
               </div>
               <button
                 onClick={() => setIsCitationsModalOpen(false)}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-foreground/80 transition-all outline-none hover:bg-muted/80 hover:text-foreground active:scale-95"
+                className="bg-muted text-foreground/80 hover:bg-muted/80 hover:text-foreground flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-none transition-all outline-none active:scale-95"
               >
                 <X size={14} />
               </button>
             </div>
 
-            <div className="p-4 pt-0 sm:p-5">
-              <div className="mb-3 h-px bg-border sm:mb-3" />
-              <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
+            <div className="pt-0 pb-4 sm:pb-5">
+              <div className="px-4 sm:px-5">
+                <div className="bg-border mb-3 h-px sm:mb-3" />
+              </div>
+              <div className="custom-scrollbar flex max-h-[60vh] flex-col gap-3 overflow-y-auto px-4 sm:px-5">
                 {(getCitations() || []).map((cite: any, index: number) => (
                   <a
                     key={index}
                     href={cite.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:border-primary group flex items-center justify-between rounded-[14px] border border-border bg-muted/40 p-3.5 transition-all hover:bg-card hover:shadow-xs sm:p-4"
+                    className="hover:border-primary group border-border bg-muted/40 hover:bg-card flex items-center justify-between rounded-[14px] border p-3.5 transition-all hover:shadow-xs sm:p-4"
                   >
                     <div className="flex flex-col gap-0.5">
-                      <span className="group-hover:text-primary text-[13.5px] font-bold text-foreground transition-colors sm:text-[14px]">
+                      <span className="group-hover:text-primary text-foreground text-[13.5px] font-bold transition-colors sm:text-[14px]">
                         {cite.text}
                       </span>
                     </div>
                     <ExternalLink
-                      className="group-hover:text-primary ml-3 h-4 w-4 shrink-0 text-muted-foreground transition-colors"
+                      className="group-hover:text-primary text-muted-foreground ml-3 h-4 w-4 shrink-0 transition-colors"
                       strokeWidth={2}
                     />
                   </a>
@@ -4744,7 +4795,7 @@ export const StepView: React.FC<StepViewProps> = ({
 
       {selectedGuideId && InlineGuideData[selectedGuideId] && (
         <div
-          className="animate-in slide-in-from-bottom-4 fixed inset-x-0 bottom-0 z-[30] flex flex-col bg-background duration-300 ease-out"
+          className="animate-in slide-in-from-bottom-4 bg-background fixed inset-x-0 bottom-0 z-[30] flex flex-col duration-300 ease-out"
           style={{ top: journeyHeaderBottom }}
         >
           {/* Guide Body */}
@@ -4753,20 +4804,20 @@ export const StepView: React.FC<StepViewProps> = ({
               <div className="text-primary mb-4 text-[11px] font-semibold tracking-widest uppercase">
                 Step 2 · Gather Required Documents
               </div>
-              <div className="mb-6 inline-flex w-fit items-center gap-[5px] rounded-full border border-primary/30 bg-primary/10 px-[12px] py-[4px]">
+              <div className="border-primary/30 bg-primary/10 mb-6 inline-flex w-fit items-center gap-[5px] rounded-full border px-[12px] py-[4px]">
                 <div
                   className={`h-[6px] w-[6px] shrink-0 rounded-full ${InlineGuideData[selectedGuideId].sourceType === "internal" ? "bg-foreground/70" : "bg-primary"}`}
                 />
-                <span className="text-[11px] font-medium text-foreground/80">
+                <span className="text-foreground/80 text-[11px] font-medium">
                   {InlineGuideData[selectedGuideId].sourceType === "internal"
                     ? "Roadmap Module"
                     : `Rahvana Guide, ${InlineGuideData[selectedGuideId].title}`}
                 </span>
               </div>
-              <h2 className="mb-[6px] text-[clamp(22px,3.5vw,28px)] leading-[1.25] font-black text-foreground">
+              <h2 className="text-foreground mb-[6px] text-[clamp(22px,3.5vw,28px)] leading-[1.25] font-black">
                 {InlineGuideData[selectedGuideId].title}
               </h2>
-              <p className="mb-[28px] text-[14px] leading-[1.6] text-foreground/80">
+              <p className="text-foreground/80 mb-[28px] text-[14px] leading-[1.6]">
                 {InlineGuideData[selectedGuideId].sub}
               </p>
 
@@ -4775,9 +4826,9 @@ export const StepView: React.FC<StepViewProps> = ({
                 {InlineGuideData[selectedGuideId].sections.map((section, idx) => (
                   <div
                     key={idx}
-                    className="mb-[14px] rounded-[16px] border border-border bg-card p-[20px_22px]"
+                    className="border-border bg-card mb-[14px] rounded-[16px] border p-[20px_22px]"
                   >
-                    <div className="mb-[10px] text-[13px] font-semibold tracking-[0.05em] text-muted-foreground uppercase">
+                    <div className="text-muted-foreground mb-[10px] text-[13px] font-semibold tracking-[0.05em] uppercase">
                       {section.title}
                     </div>
                     <SafeHtml className="guide-content" html={section.htmlContent} />
@@ -4813,7 +4864,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 </button>
                 <button
                   onClick={() => setSelectedGuideId(null)}
-                  className="w-full rounded-[16px] border-[1.5px] border-border bg-transparent p-[14px_24px] text-center text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground hover:text-foreground"
+                  className="border-border text-foreground/80 hover:border-foreground hover:text-foreground w-full rounded-[16px] border-[1.5px] bg-transparent p-[14px_24px] text-center text-[14px] font-medium transition-all"
                 >
                   ← Back to document list
                 </button>
@@ -4934,15 +4985,15 @@ export const StepView: React.FC<StepViewProps> = ({
             const hideBrowserFrame = Boolean(dynamicTutStep.choiceOptions && !dynamicTutStep.media);
 
             return (
-              <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[120] flex flex-col bg-background duration-[0.28s] ease-in-out">
+              <div className="animate-in slide-in-from-bottom-[18px] bg-background fixed inset-0 z-[120] flex flex-col duration-[0.28s] ease-in-out">
                 {/* Tutorial Topbar */}
-                <div className="flex h-[54px] shrink-0 items-center gap-3 border-b border-border bg-card px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
+                <div className="border-border bg-card flex h-[54px] shrink-0 items-center gap-3 border-b px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
                   <button
                     onClick={() => {
                       setIsTutorialOpen(false);
                       setUseCeacGuideData(false);
                     }}
-                    className="hover:bg-primary/30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-foreground/80 transition-all sm:h-9 sm:w-9"
+                    className="hover:bg-primary/30 bg-muted text-foreground/80 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none transition-all sm:h-9 sm:w-9"
                   >
                     <X size={16} strokeWidth={2} />
                   </button>
@@ -4956,13 +5007,13 @@ export const StepView: React.FC<StepViewProps> = ({
                     />
                   </div>
 
-                  <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-muted-foreground">
+                  <div className="text-muted-foreground shrink-0 text-[12px] font-medium whitespace-nowrap">
                     {safeTutorialIdx + 1} / {steps.length}
                   </div>
                 </div>
 
                 {/* Tutorial Body */}
-                <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto bg-background p-4 pt-5 sm:p-[48px_24px_40px]">
+                <div className="bg-background flex min-h-0 flex-1 flex-col items-center overflow-y-auto p-4 pt-5 sm:p-[48px_24px_40px]">
                   <div className="flex w-full max-w-[580px] flex-col">
                     <div
                       className={`mb-4 text-[11px] font-semibold tracking-widest uppercase ${isChapter1 ? "accent-rose" : "text-primary"}`}
@@ -4975,13 +5026,13 @@ export const StepView: React.FC<StepViewProps> = ({
                       {currentTutStep.heading}
                     </h2>
                     <SafeHtml
-                      className="mb-5 text-[14px] leading-[1.7] text-foreground/80"
+                      className="text-foreground/80 mb-5 text-[14px] leading-[1.7]"
                       html={currentTutStep.instruction}
                     />
 
                     {branchChoiceActive && (currentTutStep as any).choiceOptions && (
                       <div className="mb-5">
-                        <div className="mb-2 text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                        <div className="text-muted-foreground mb-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
                           {(currentTutStep as any).vlabel ||
                             (currentTutStep as any).ss_label ||
                             (currentTutStep as any).screenTitle ||
@@ -5021,13 +5072,13 @@ export const StepView: React.FC<StepViewProps> = ({
 
                     {/* Screenshot Block — Media or Fallback UI with Browser Chrome */}
                     {!hideBrowserFrame && (
-                      <div className="mb-5 w-full overflow-hidden rounded-[10px] border-[1.5px] border-border shadow-sm">
-                        <div className="flex h-[34px] items-center gap-[7px] border-b border-border bg-muted px-[14px]">
+                      <div className="border-border mb-5 w-full overflow-hidden rounded-[10px] border-[1.5px] shadow-sm">
+                        <div className="border-border bg-muted flex h-[34px] items-center gap-[7px] border-b px-[14px]">
                           <div className="h-[10px] w-[10px] rounded-full bg-red-400" />
                           <div className="h-[10px] w-[10px] rounded-full bg-amber-400" />
                           <div className="h-[10px] w-[10px] rounded-full bg-emerald-400" />
-                          <div className="ml-[10px] flex h-[20px] flex-1 items-center rounded-[5px] border border-border bg-background px-[10px]">
-                            <span className="font-mono text-[10px] text-muted-foreground">
+                          <div className="border-border bg-background ml-[10px] flex h-[20px] flex-1 items-center rounded-[5px] border px-[10px]">
+                            <span className="text-muted-foreground font-mono text-[10px]">
                               {currentTutStep.vlabel ||
                                 (currentTutStep as any).ss_label ||
                                 currentTutStep.heading}
@@ -5036,10 +5087,7 @@ export const StepView: React.FC<StepViewProps> = ({
                         </div>
 
                         {/* Content Area — Image or Mock UI */}
-                        <div
-                          className="relative w-full bg-muted/40"
-                          style={{ aspectRatio: "4/3" }}
-                        >
+                        <div className="bg-muted/40 relative w-full" style={{ aspectRatio: "4/3" }}>
                           {currentTutStep.media && currentTutStep.media.type === "img" ? (
                             <ZoomableGuideImage
                               src={currentTutStep.media.src}
@@ -5048,12 +5096,12 @@ export const StepView: React.FC<StepViewProps> = ({
                             />
                           ) : (
                             <div className="absolute inset-0 flex w-full flex-col items-center justify-center gap-[16px] overflow-hidden px-[24px] py-[28px]">
-                              <span className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-[12px] py-[4px] text-[11px] font-semibold tracking-[0.07em] text-muted-foreground uppercase">
+                              <span className="border-primary/30 bg-primary/10 text-muted-foreground shrink-0 rounded-full border px-[12px] py-[4px] text-[11px] font-semibold tracking-[0.07em] uppercase">
                                 {currentTutStep.vlabel ||
                                   (currentTutStep as any).ss_label ||
                                   currentTutStep.heading}
                               </span>
-                              <div className="text-center text-[18px] leading-snug font-semibold text-foreground">
+                              <div className="text-foreground text-center text-[18px] leading-snug font-semibold">
                                 {currentTutStep.heading}
                               </div>
                             </div>
@@ -5065,7 +5113,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     {/* Note Block */}
                     {currentTutStep.note && (
                       <div className="mb-5 rounded-[4px] border-l-4 border-emerald-600 bg-emerald-500/10 p-[12px_14px]">
-                        <div className="text-[12px] leading-[1.6] text-foreground/80">
+                        <div className="text-foreground/80 text-[12px] leading-[1.6]">
                           {currentTutStep.note}
                         </div>
                       </div>
@@ -5077,7 +5125,7 @@ export const StepView: React.FC<StepViewProps> = ({
                         {safeTutorialIdx > 0 && (
                           <button
                             onClick={() => setTutorialIdx(safeTutorialIdx - 1)}
-                            className="cursor-pointer rounded-[10px] border-[1.5px] border-border bg-transparent p-[13px_22px] font-sans text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground hover:text-foreground"
+                            className="border-border text-foreground/80 hover:border-foreground hover:text-foreground cursor-pointer rounded-[10px] border-[1.5px] bg-transparent p-[13px_22px] font-sans text-[14px] font-medium transition-all"
                           >
                             ← Back
                           </button>
@@ -5146,16 +5194,16 @@ export const StepView: React.FC<StepViewProps> = ({
           if (!currentTutStep) return null;
 
           return (
-            <div className="animate-in slide-in-from-bottom-[18px] fixed inset-0 z-[120] flex flex-col bg-background duration-[0.28s] ease-in-out">
+            <div className="animate-in slide-in-from-bottom-[18px] bg-background fixed inset-0 z-[120] flex flex-col duration-[0.28s] ease-in-out">
               {/* Tutorial Topbar */}
-              <div className="flex h-[54px] shrink-0 items-center gap-3 border-b border-border bg-card px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
+              <div className="border-border bg-card flex h-[54px] shrink-0 items-center gap-3 border-b px-3.5 sm:h-[72px] sm:gap-4 sm:px-6">
                 <button
                   onClick={() => {
                     setIsTutorialOpen(false);
                     setTutorialPath(null);
                     setUseCeacGuideData(false);
                   }}
-                  className="hover:bg-primary/30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-muted text-foreground/80 transition-all sm:h-9 sm:w-9"
+                  className="hover:bg-primary/30 bg-muted text-foreground/80 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none transition-all sm:h-9 sm:w-9"
                 >
                   <X size={16} strokeWidth={2} />
                 </button>
@@ -5169,45 +5217,45 @@ export const StepView: React.FC<StepViewProps> = ({
                   />
                 </div>
 
-                <div className="shrink-0 text-[12px] font-medium whitespace-nowrap text-muted-foreground">
+                <div className="text-muted-foreground shrink-0 text-[12px] font-medium whitespace-nowrap">
                   {safeTutorialIdx + 1} / {steps.length}
                 </div>
               </div>
 
               {/* Tutorial Body */}
-              <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto bg-background p-4 pt-5 sm:p-[48px_24px_40px]">
+              <div className="bg-background flex min-h-0 flex-1 flex-col items-center overflow-y-auto p-4 pt-5 sm:p-[48px_24px_40px]">
                 <div className="flex w-full max-w-[580px] flex-col">
                   <div className="text-primary mb-4 text-[11px] font-semibold tracking-widest uppercase">
                     {isDynamic
                       ? currentTutStep.label
                       : (currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).label}
                   </div>
-                  <h2 className="mb-2 text-[clamp(20px,3.2vw,26px)] leading-[1.3] font-black text-foreground">
+                  <h2 className="text-foreground mb-2 text-[clamp(20px,3.2vw,26px)] leading-[1.3] font-black">
                     {currentTutStep.heading}
                   </h2>
                   <SafeHtml
-                    className="mb-5 text-[14px] leading-[1.7] text-foreground/80"
+                    className="text-foreground/80 mb-5 text-[14px] leading-[1.7]"
                     html={currentTutStep.instruction}
                   />
 
                   {/* Screenshot Block */}
                   {isDynamic ? (
                     /* Dynamic steps: browser chrome + structured visual */
-                    <div className="mb-5 w-full overflow-hidden rounded-[10px] border-[1.5px] border-border shadow-sm">
+                    <div className="border-border mb-5 w-full overflow-hidden rounded-[10px] border-[1.5px] shadow-sm">
                       {/* Browser Chrome Bar */}
-                      <div className="flex h-[34px] items-center gap-[7px] border-b border-border bg-muted px-[14px]">
+                      <div className="border-border bg-muted flex h-[34px] items-center gap-[7px] border-b px-[14px]">
                         <div className="h-[10px] w-[10px] rounded-full bg-red-400" />
                         <div className="h-[10px] w-[10px] rounded-full bg-amber-400" />
                         <div className="h-[10px] w-[10px] rounded-full bg-emerald-400" />
-                        <div className="ml-[10px] flex h-[20px] flex-1 items-center rounded-[5px] border border-border bg-background px-[10px]">
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                        <div className="border-border bg-background ml-[10px] flex h-[20px] flex-1 items-center rounded-[5px] border px-[10px]">
+                          <span className="text-muted-foreground font-mono text-[10px]">
                             {(currentTutStep as TutorialStepData).url}
                           </span>
                         </div>
                       </div>
 
                       {/* Content Area — aspectRatio only, no minHeight */}
-                      <div className="relative w-full bg-muted/40" style={{ aspectRatio: "4/3" }}>
+                      <div className="bg-muted/40 relative w-full" style={{ aspectRatio: "4/3" }}>
                         {(currentTutStep as TutorialStepData).media?.src ? (
                           (currentTutStep as TutorialStepData).media?.type === "video" ? (
                             <TutorialVideo
@@ -5245,21 +5293,21 @@ export const StepView: React.FC<StepViewProps> = ({
                         ) : (
                           /* Fallback placeholder — absolute to fill ratio box */
                           <div className="absolute inset-0 flex flex-col items-center justify-center gap-[16px] overflow-hidden px-[24px] py-[28px]">
-                            <span className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-[12px] py-[4px] text-[11px] font-semibold tracking-[0.07em] text-muted-foreground uppercase">
+                            <span className="border-primary/30 bg-primary/10 text-muted-foreground shrink-0 rounded-full border px-[12px] py-[4px] text-[11px] font-semibold tracking-[0.07em] uppercase">
                               {(currentTutStep as TutorialStepData).ss_label ||
                                 (currentTutStep as TutorialStepData).screenTitle ||
                                 (currentTutStep as TutorialStepData).ss_headline ||
                                 currentTutStep.heading}
                             </span>
 
-                            <div className="text-center text-[18px] leading-snug font-semibold text-foreground">
+                            <div className="text-foreground text-center text-[18px] leading-snug font-semibold">
                               {(currentTutStep as TutorialStepData).ss_headline ||
                                 (currentTutStep as TutorialStepData).screenTitle}
                             </div>
 
                             {((currentTutStep as TutorialStepData).ss_desc ||
                               (currentTutStep as TutorialStepData).screenDesc) && (
-                              <div className="border-l-[3px] border-border bg-muted/50 py-[8px] pl-[12px] text-center text-[13px] leading-[1.55] text-muted-foreground">
+                              <div className="border-border bg-muted/50 text-muted-foreground border-l-[3px] py-[8px] pl-[12px] text-center text-[13px] leading-[1.55]">
                                 {(currentTutStep as TutorialStepData).ss_desc ||
                                   (currentTutStep as TutorialStepData).screenDesc}
                               </div>
@@ -5278,14 +5326,14 @@ export const StepView: React.FC<StepViewProps> = ({
                                     field.type === "btn" ? (
                                       <div
                                         key={idx}
-                                        className="w-full cursor-default rounded-[8px] border-none bg-primary px-[16px] py-[10px] text-center text-[13px] font-semibold text-primary-foreground opacity-90"
+                                        className="bg-primary text-primary-foreground w-full cursor-default rounded-[8px] border-none px-[16px] py-[10px] text-center text-[13px] font-semibold opacity-90"
                                       >
                                         {field.label}
                                       </div>
                                     ) : (
                                       <div key={idx} className="flex flex-col gap-[4px]">
                                         {field.label && (
-                                          <label className="text-[12px] font-medium text-foreground/80">
+                                          <label className="text-foreground/80 text-[12px] font-medium">
                                             {field.label}
                                           </label>
                                         )}
@@ -5293,7 +5341,7 @@ export const StepView: React.FC<StepViewProps> = ({
                                           type={field.isPassword ? "password" : "text"}
                                           placeholder={field.placeholder}
                                           disabled
-                                          className="w-full rounded-[6px] border border-border bg-muted/40 px-[12px] py-[8px] text-[13px] text-muted-foreground"
+                                          className="border-border bg-muted/40 text-muted-foreground w-full rounded-[6px] border px-[12px] py-[8px] text-[13px]"
                                         />
                                       </div>
                                     )
@@ -5317,21 +5365,21 @@ export const StepView: React.FC<StepViewProps> = ({
                     </div>
                   ) : (
                     /* Static USCIS steps */
-                    <div className="mb-5 flex w-full flex-col overflow-hidden rounded-[10px] border-[1.5px] border-border bg-muted/40">
+                    <div className="border-border bg-muted/40 mb-5 flex w-full flex-col overflow-hidden rounded-[10px] border-[1.5px]">
                       {/* Browser Chrome Bar */}
-                      <div className="flex h-[32px] items-center gap-[7px] border-b border-border bg-muted px-[14px]">
+                      <div className="border-border bg-muted flex h-[32px] items-center gap-[7px] border-b px-[14px]">
                         <div className="h-[10px] w-[10px] rounded-full bg-red-400" />
                         <div className="h-[10px] w-[10px] rounded-full bg-amber-400" />
                         <div className="h-[10px] w-[10px] rounded-full bg-emerald-400" />
-                        <div className="ml-[8px] flex h-[18px] flex-1 items-center rounded-[4px] border border-border bg-background px-[10px]">
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                        <div className="border-border bg-background ml-[8px] flex h-[18px] flex-1 items-center rounded-[4px] border px-[10px]">
+                          <span className="text-muted-foreground font-mono text-[10px]">
                             {(currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).url}
                           </span>
                         </div>
                       </div>
 
                       {/* Content Area — aspectRatio only, no minHeight */}
-                      <div className="relative w-full bg-muted/40" style={{ aspectRatio: "4/3" }}>
+                      <div className="bg-muted/40 relative w-full" style={{ aspectRatio: "4/3" }}>
                         {(currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).media?.src ? (
                           (currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).media.type ===
                           "img" ? (
@@ -5358,14 +5406,14 @@ export const StepView: React.FC<StepViewProps> = ({
                         ) : (
                           /* Fallback placeholder — absolute to fill ratio box */
                           <div className="absolute inset-0 flex flex-col items-center justify-center gap-[16px] overflow-hidden px-[24px] py-[12px]">
-                            <div className="text-center text-[18px] leading-snug font-semibold text-foreground">
+                            <div className="text-foreground text-center text-[18px] leading-snug font-semibold">
                               {(currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).ss_headline ||
                                 (currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).screenTitle}
                             </div>
 
                             {((currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).ss_desc ||
                               (currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).screenDesc) && (
-                              <div className="border-l-[3px] border-border bg-muted/50 py-[8px] pl-[12px] text-center text-[13px] leading-[1.55] text-muted-foreground">
+                              <div className="border-border bg-muted/50 text-muted-foreground border-l-[3px] py-[8px] pl-[12px] text-center text-[13px] leading-[1.55]">
                                 {(currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).ss_desc ||
                                   (currentTutStep as (typeof USCIS_TUTORIAL_STEPS)[0]).screenDesc}
                               </div>
@@ -5384,14 +5432,14 @@ export const StepView: React.FC<StepViewProps> = ({
                                     field?.type === "btn" ? (
                                       <div
                                         key={idx}
-                                        className="w-full cursor-default rounded-[8px] border-none bg-primary px-[22px] py-[10px] text-center text-[13px] font-semibold text-primary-foreground opacity-90"
+                                        className="bg-primary text-primary-foreground w-full cursor-default rounded-[8px] border-none px-[22px] py-[10px] text-center text-[13px] font-semibold opacity-90"
                                       >
                                         {field.label}
                                       </div>
                                     ) : (
                                       <div key={idx} className="flex flex-col gap-[4px]">
                                         {field.label && (
-                                          <label className="text-[12px] font-medium text-foreground/80">
+                                          <label className="text-foreground/80 text-[12px] font-medium">
                                             {field.label}
                                           </label>
                                         )}
@@ -5399,7 +5447,7 @@ export const StepView: React.FC<StepViewProps> = ({
                                           type={field.isPassword ? "password" : "text"}
                                           placeholder={field.placeholder}
                                           disabled
-                                          className="w-full rounded-[6px] border border-border bg-muted/40 px-[12px] py-[8px] text-[13px] text-muted-foreground"
+                                          className="border-border bg-muted/40 text-muted-foreground w-full rounded-[6px] border px-[12px] py-[8px] text-[13px]"
                                         />
                                       </div>
                                     )
@@ -5433,7 +5481,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     {safeTutorialIdx > 0 && (
                       <button
                         onClick={() => setTutorialIdx(safeTutorialIdx - 1)}
-                        className="cursor-pointer rounded-[10px] border-[1.5px] border-border bg-transparent p-[13px_22px] font-sans text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground hover:text-foreground"
+                        className="border-border text-foreground/80 hover:border-foreground hover:text-foreground cursor-pointer rounded-[10px] border-[1.5px] bg-transparent p-[13px_22px] font-sans text-[14px] font-medium transition-all"
                       >
                         ← Back
                       </button>
@@ -5471,16 +5519,20 @@ export const StepView: React.FC<StepViewProps> = ({
 
       {/* Gathering Guide Overlay (Step 3.4) */}
       {isGatheringGuideOpen && selectedGatheringItem && (
-        <div className="animate-in slide-in-from-bottom fixed inset-0 z-100 flex flex-col bg-background font-sans duration-260 ease-[cubic-bezier(0.4,0,0.2,1)]">
+        <div className="animate-in slide-in-from-bottom bg-background fixed inset-0 z-100 flex flex-col font-sans duration-260 ease-[cubic-bezier(0.4,0,0.2,1)]">
           {/* Guide Topbar */}
-          <div className="flex shrink-0 items-center gap-[16px] border-b border-border bg-card px-2 py-[18px] sm:px-4 md:px-8">
+          <div className="border-border bg-card flex shrink-0 items-center gap-[16px] border-b px-2 py-[18px] sm:px-4 md:px-8">
             <button
               onClick={() => setIsGatheringGuideOpen(false)}
-              className="group flex h-[36px] w-[36px] items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted/80"
+              className="group bg-muted hover:bg-muted/80 flex h-[36px] w-[36px] items-center justify-center rounded-full transition-colors"
             >
-              <X size={16} strokeWidth={2} className="text-foreground/80 group-hover:text-foreground" />
+              <X
+                size={16}
+                strokeWidth={2}
+                className="text-foreground/80 group-hover:text-foreground"
+              />
             </button>
-            <div className="h-1.25 flex-1 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted h-1.25 flex-1 overflow-hidden rounded-full">
               <div
                 className="from-primary to-primary/70 h-full rounded-full bg-linear-to-r"
                 style={{ width: "100%" }}
@@ -5491,13 +5543,13 @@ export const StepView: React.FC<StepViewProps> = ({
           {/* Guide Body */}
           <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-2 py-8 sm:px-4 sm:py-12 md:px-8">
             <div className="w-full max-w-[600px]">
-              <div className="mb-[16px] text-[10px] font-semibold tracking-widest text-primary uppercase sm:text-[11px]">
+              <div className="text-primary mb-[16px] text-[10px] font-semibold tracking-widest uppercase sm:text-[11px]">
                 Step 4 · Original Documents Checklist
               </div>
-              <h2 className="mb-[8px] text-[clamp(18px,4vw,26px)] leading-[1.25] break-words text-foreground sm:text-[clamp(20px,3vw,26px)]">
+              <h2 className="text-foreground mb-[8px] text-[clamp(18px,4vw,26px)] leading-[1.25] break-words sm:text-[clamp(20px,3vw,26px)]">
                 {selectedGatheringItem.title}
               </h2>
-              <p className="mb-[22px] text-[13px] leading-[1.6] break-words text-foreground/80 sm:text-[14px]">
+              <p className="text-foreground/80 mb-[22px] text-[13px] leading-[1.6] break-words sm:text-[14px]">
                 {selectedGatheringItem.sub}
               </p>
 
@@ -5506,13 +5558,13 @@ export const StepView: React.FC<StepViewProps> = ({
                 {selectedGatheringItem.sections.map((sec, i) => (
                   <div
                     key={i}
-                    className="rounded-[16px] border border-border bg-card p-4 sm:p-[18px_20px]"
+                    className="border-border bg-card rounded-[16px] border p-4 sm:p-[18px_20px]"
                   >
-                    <div className="mb-[8px] text-[11px] font-[700] tracking-[0.06em] text-muted-foreground uppercase sm:text-[12px]">
+                    <div className="text-muted-foreground mb-[8px] text-[11px] font-[700] tracking-[0.06em] uppercase sm:text-[12px]">
                       {sec.t}
                     </div>
                     <SafeHtml
-                      className="prose-sm text-[13px] leading-[1.7] break-words text-foreground/80 sm:text-[14px]"
+                      className="prose-sm text-foreground/80 text-[13px] leading-[1.7] break-words sm:text-[14px]"
                       html={sec.c}
                     />
                   </div>
@@ -5537,7 +5589,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     showToast("Document marked as packed!", "success");
                   }}
                   disabled={gatheringStatus[selectedGatheringItem.id] === "reviewed"}
-                  className="flex items-center justify-center gap-2 rounded-[16px] border-none bg-emerald-700 p-[14px_24px] text-[14px] font-semibold text-white transition-all hover:-translate-y-[1px] hover:bg-emerald-800 active:translate-y-0 disabled:transform-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:text-[15px]"
+                  className="disabled:bg-muted disabled:text-muted-foreground flex items-center justify-center gap-2 rounded-[16px] border-none bg-emerald-700 p-[14px_24px] text-[14px] font-semibold text-white transition-all hover:-translate-y-[1px] hover:bg-emerald-800 active:translate-y-0 disabled:transform-none disabled:cursor-not-allowed sm:text-[15px]"
                 >
                   {gatheringStatus[selectedGatheringItem.id] === "reviewed" ? (
                     <>
@@ -5549,7 +5601,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 </button>
                 <button
                   onClick={() => setIsGatheringGuideOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-border bg-transparent p-[13px_24px] text-[13px] font-[500] text-foreground/80 transition-all hover:border-foreground hover:text-foreground sm:text-[14px]"
+                  className="border-border text-foreground/80 hover:border-foreground hover:text-foreground flex items-center justify-center gap-2 rounded-[16px] border-[1.5px] bg-transparent p-[13px_24px] text-[13px] font-[500] transition-all sm:text-[14px]"
                 >
                   <ChevronLeft size={16} /> Back to checklist
                 </button>
@@ -5561,16 +5613,20 @@ export const StepView: React.FC<StepViewProps> = ({
 
       {/* Medical Exam Guide Overlay (Step 3.5) */}
       {isMedicalGuideOpen && currentStep?.tool_data?.type === "medical_exam_guide" && (
-        <div className="animate-in slide-in-from-bottom fixed inset-0 z-200 flex flex-col bg-background font-sans duration-280">
+        <div className="animate-in slide-in-from-bottom bg-background fixed inset-0 z-200 flex flex-col font-sans duration-280">
           {/* Topbar */}
-          <div className="flex shrink-0 items-center gap-[16px] border-b border-border bg-card p-[18px_24px]">
+          <div className="border-border bg-card flex shrink-0 items-center gap-[16px] border-b p-[18px_24px]">
             <button
               onClick={() => setIsMedicalGuideOpen(false)}
-              className="group flex h-[36px] w-[36px] items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted/80"
+              className="group bg-muted hover:bg-muted/80 flex h-[36px] w-[36px] items-center justify-center rounded-full transition-colors"
             >
-              <X size={16} strokeWidth={2} className="text-foreground/80 group-hover:text-foreground" />
+              <X
+                size={16}
+                strokeWidth={2}
+                className="text-foreground/80 group-hover:text-foreground"
+              />
             </button>
-            <div className="h-1.25 flex-1 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted h-1.25 flex-1 overflow-hidden rounded-full">
               <div
                 className="from-primary to-primary/70 h-full bg-linear-to-r transition-all duration-400"
                 style={{
@@ -5578,7 +5634,7 @@ export const StepView: React.FC<StepViewProps> = ({
                 }}
               />
             </div>
-            <div className="shrink-0 text-[12px] font-medium text-muted-foreground">
+            <div className="text-muted-foreground shrink-0 text-[12px] font-medium">
               {medicalGuideIdx + 1} / {(currentStep.tool_data as any).tutorial.length}
             </div>
           </div>
@@ -5595,19 +5651,19 @@ export const StepView: React.FC<StepViewProps> = ({
                   <div className="text-primary mb-[14px] text-[11px] font-bold tracking-widest uppercase">
                     Medical Exam Guide · {s.label}
                   </div>
-                  <h2 className="mb-[8px] text-[clamp(20px,3.2vw,26px)] leading-[1.3] text-foreground">
+                  <h2 className="text-foreground mb-[8px] text-[clamp(20px,3.2vw,26px)] leading-[1.3]">
                     {s.heading}
                   </h2>
-                  <p className="mb-[22px] text-[14px] leading-[1.7] text-foreground/80">
+                  <p className="text-foreground/80 mb-[22px] text-[14px] leading-[1.7]">
                     {s.instruction}
                   </p>
 
-                  <div className="mb-[18px] w-full overflow-hidden rounded-xl border-[1.5px] border-border bg-card shadow-sm">
-                    <div className="flex items-center gap-[6px] border-b border-border bg-muted p-[10px_14px]">
+                  <div className="border-border bg-card mb-[18px] w-full overflow-hidden rounded-xl border-[1.5px] shadow-sm">
+                    <div className="border-border bg-muted flex items-center gap-[6px] border-b p-[10px_14px]">
                       <div className="h-[9px] w-[9px] rounded-full bg-red-400" />
                       <div className="h-[9px] w-[9px] rounded-full bg-amber-400" />
                       <div className="h-[9px] w-[9px] rounded-full bg-emerald-400" />
-                      <div className="ml-auto text-[10px] font-bold tracking-[0.07em] text-muted-foreground uppercase">
+                      <div className="text-muted-foreground ml-auto text-[10px] font-bold tracking-[0.07em] uppercase">
                         {s.vlabel}
                       </div>
                     </div>
@@ -5616,8 +5672,13 @@ export const StepView: React.FC<StepViewProps> = ({
 
                   {s.note && (
                     <div className="mb-[18px] flex gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-[11px_14px]">
-                      <Info size={16} className="mt-[2px] shrink-0 text-amber-700 dark:text-amber-400" />
-                      <span className="text-[13px] leading-[1.55] text-amber-700 dark:text-amber-400">{s.note}</span>
+                      <Info
+                        size={16}
+                        className="mt-[2px] shrink-0 text-amber-700 dark:text-amber-400"
+                      />
+                      <span className="text-[13px] leading-[1.55] text-amber-700 dark:text-amber-400">
+                        {s.note}
+                      </span>
                     </div>
                   )}
 
@@ -5625,7 +5686,7 @@ export const StepView: React.FC<StepViewProps> = ({
                     {!isFirst && (
                       <button
                         onClick={() => setMedicalGuideIdx(medicalGuideIdx - 1)}
-                        className="flex items-center gap-2 rounded-lg border-[1.5px] border-border bg-card p-[12px_20px] text-[14px] font-medium text-foreground/80 transition-all hover:border-foreground"
+                        className="border-border bg-card text-foreground/80 hover:border-foreground flex items-center gap-2 rounded-lg border-[1.5px] p-[12px_20px] text-[14px] font-medium transition-all"
                       >
                         <ChevronLeft size={16} /> Back
                       </button>

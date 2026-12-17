@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { X, Info, RefreshCw, Upload, Lock, Eye, File } from "lucide-react";
+import { X, Info, RefreshCw, Upload, Lock, Eye } from "lucide-react";
 import { useDocumentVaultStore } from "@/lib/document-vault/store";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -650,7 +650,7 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
             {data.prepCards.tag}
           </div>
         </div>
-        <p className="mb-[16px] max-w-[560px] text-[13px] leading-[1.68] text-muted-foreground sm:text-[14px]">
+        <p className="mb-4 max-w-140 text-[13px] leading-[1.68] text-muted-foreground sm:text-[14px]">
           {data.prepCards.copy}
         </p>
 
@@ -716,7 +716,18 @@ export const ApprovalNoticeTool: React.FC<ApprovalNoticeToolProps> = ({
                     <path d="M3 7l9 6 9-6" />
                   </svg>
                 )}
-                {card.icon === "mail" && <File size={18} className="stroke-linecap-round stroke-linejoin-round h-[18px] w-[18px] fill-none stroke-current stroke-[1.8px]"/>}
+                {card.icon === "file" && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="stroke-linecap-round stroke-linejoin-round h-[18px] w-[18px] fill-none stroke-current stroke-[1.8px]"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                  </svg>
+                )}
               </div>
               <div className="mb-[6px] text-[15px] font-bold text-foreground">{card.title}</div>
               <div className="text-[13px] leading-[1.6] text-muted-foreground">{card.copy}</div>

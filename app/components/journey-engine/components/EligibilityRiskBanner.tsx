@@ -73,40 +73,38 @@ function FlagRow({ flag, defaultOpen }: { flag: RiskFlag; defaultOpen: boolean }
     >
       {/* Header row — always visible */}
       <button
-        className="w-full flex items-center gap-3 px-3.5 py-3 text-left"
+        type="button"
+        className="w-full px-3.5 py-3 text-left"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Icon size={15} className={`shrink-0 ${s.iconCls}`} />
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Icon size={14} className={`shrink-0 ${s.iconCls}`} />
+            <span
+              className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide uppercase shrink-0 ${s.chipCls}`}
+            >
+              {s.label}
+            </span>
+          </div>
+          <ChevronDown
+            size={14}
+            className={`shrink-0 transition-transform duration-200 ${s.iconCls}`}
+            style={{
+              transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
+        </div>
 
-        <span
-          className={`flex-1 text-[13px] font-semibold leading-snug ${s.titleCls}`}
-        >
+        <div className={`text-[13px] font-semibold leading-snug ${s.titleCls}`}>
           {flag.title}
-        </span>
-
-        <span
-          className={`text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 ${s.chipCls}`}
-        >
-          {s.label}
-        </span>
-
-        <ChevronDown
-          size={14}
-          className={`shrink-0 transition-transform duration-200 ${s.iconCls}`}
-          style={{
-            transform: open ? "rotate(180deg)" : "rotate(0deg)",
-          }}
-        />
+        </div>
       </button>
 
       {/* Expanded detail — simple advisory only, source hidden */}
       {open && (
-        <div className="px-3.5 pb-2.5 pt-0.5 border-t" style={{ borderColor: s.rowBorder }}>
-          <p
-            className="text-[11.5px] leading-relaxed"
-            style={{ color: s.titleColor, opacity: 0.85 }}
-          >
+        <div className="border-t border-current/15 px-3.5 pt-2 pb-2.5">
+          <p className={`text-[11.5px] leading-relaxed opacity-90 ${s.titleCls}`}>
             {flag.advisory}
           </p>
         </div>

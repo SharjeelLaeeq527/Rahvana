@@ -888,7 +888,7 @@ export function DocumentChecklistTool({ journeyId, journeyType }: DocumentCheckl
               }}
               className="border-border bg-card flex max-h-[calc(100vh-24px)] w-full max-w-[1180px] flex-col overflow-hidden rounded-[15px] border shadow-[0_24px_80px_rgba(17,34,52,0.24)] sm:max-h-[calc(100vh-48px)]"
             >
-              <header className="border-border shrink-0 border-b px-4 py-4 sm:px-7 sm:py-5">
+              <header className="border-border shrink-0 border-b px-4 pt-4 pb-2.5 sm:px-7 sm:pt-5 sm:pb-3">
                 <div className="flex items-start gap-3">
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] ${
