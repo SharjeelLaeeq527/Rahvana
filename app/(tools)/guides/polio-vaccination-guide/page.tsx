@@ -372,15 +372,6 @@ const PolioVaccinationGuide = () => {
           />
 
           <main className="relative flex min-w-0 flex-col items-center justify-center p-4 sm:p-8 xl:items-start xl:justify-start xl:overflow-y-auto">
-            <div
-              className="pointer-events-none fixed inset-0 z-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
-
             <div className="flex min-h-137.5 w-full flex-col items-center justify-center xl:min-h-137.5 xl:items-start">
               <div className="relative z-10 w-full max-w-full md:max-w-3xl">
                 <div className="min-h-100 rounded-2xl border border-line bg-surface-raised p-4 shadow-sm sm:p-8">
