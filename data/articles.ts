@@ -1291,10 +1291,24 @@ export const ARTICLES: Article[] = [
           "Look at the Form I-797 Notice of Action issued for the Form I-130 petition filed by your U.S. citizen sibling. The priority date is generally shown on that notice.",
       },
     ],
+    cta: {
+      headline: "Want to Stay Updated on Your F-4 Visa Priority Date?",
+      description:
+        "Understand Visa Bulletin movements, monitor your priority date, and stay informed about important changes that may affect your F-4 visa journey with Rahvana.",
+      buttonText: "Explore Visa Bulletin Monitor →",
+      buttonHref: "/iv-tool",
+      badge: "F-4 Visa Bulletin Tracking",
+    },
+    sidebarCta: {
+      title: "Need Help Understanding Your F-4 Case?",
+      description:
+        "Get personalized guidance to better understand your petition, priority date, and next steps in the family immigration process.",
+      buttonText: "Book Consultation →",
+      buttonHref: "/book-consultation",
+    },
     showSocialShare: true,
     showTableOfContents: true,
     showFaqs: true,
-    sidebarCta: null,
   },
 ];
 
