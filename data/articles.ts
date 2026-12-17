@@ -48,6 +48,13 @@ export interface ArticleTOCItem {
   title?: string;
 }
 
+export interface ArticleVisaBulletinComparison {
+  bulletinMonth: string;
+  chargeability: string;
+  finalActionDate: string;
+  datesForFilingDate: string;
+}
+
 export interface ArticleSection {
   id?: string;
   h2?: string;
@@ -60,6 +67,7 @@ export interface ArticleSection {
   image?: ArticleImage;
   imageType?: "full" | "sided";
   cta?: ArticleCTA;
+  visaBulletinComparison?: ArticleVisaBulletinComparison;
 }
 
 export interface Article {
