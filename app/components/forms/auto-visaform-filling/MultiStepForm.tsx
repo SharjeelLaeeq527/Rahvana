@@ -39,6 +39,7 @@ import { smartFormResourceId } from "@/lib/wallet/catalog";
 import { useFreePreview } from "./useFreePreview";
 import { MobileBottomSheet } from "@/app/components/shared/table/MobileBottomSheet";
 import { applyPrefillToEmptyFields } from "@/lib/forms/i130JourneyPrefill";
+import { validateFieldValue } from "@/lib/forms/fieldValidation";
 import { useResolveToolMode } from "@/lib/hooks/useResolveToolMode";
 import type { ToolMode, JourneyToolContext, ToolModeProps } from "@/types/tool-mode";
 
@@ -307,6 +308,8 @@ export function MultiStepForm({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isSessionValid, setIsSessionValid] = useState(true);
   const [isNavigating, setIsNavigating] = useState(false);
+  // Set when Next is blocked by a format error, so the card shows every error.
+  const [showFieldErrors, setShowFieldErrors] = useState(false);
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [draftStatus, setDraftStatus] = useState<"draft" | "completed">("draft");
   const [inheritedInfo, setInheritedInfo] = useState<{
@@ -1262,6 +1265,25 @@ export function MultiStepForm({
         (subQ) => !subQ.condition || subQ.condition(formData)
       );
 
+      // Block Next while a field on this card has a format error (exact digit
+      // counts, phone, passport, dates), and move the cursor to the first one.
+      const onCard = [
+        ...(currentField.type !== "hidden" ? [currentField] : []),
+        ...applicableSubQuestions.slice(0, currentSubCount + 1),
+      ];
+      const invalid = onCard.find((f) => validateFieldValue(f, formData[f.key]));
+      if (invalid) {
+        setShowFieldErrors(true);
+        showToast("Please fix the highlighted answer before continuing.", "error");
+        requestAnimationFrame(() => {
+          const el = document.getElementById(`field-${invalid.key}`);
+          el?.scrollIntoView({ behavior: "smooth", block: "center" });
+          (el as HTMLInputElement | null)?.focus();
+        });
+        return;
+      }
+      setShowFieldErrors(false);
+
       // Handle sub-questions (including conditional ones)
       if (
         applicableSubQuestions.length > 0 &&
@@ -1354,6 +1376,7 @@ export function MultiStepForm({
 
   const handlePrevious = () => {
     setNavigationDirection("prev");
+    setShowFieldErrors(false);
     const currentField = visibleFields[currentQuestionIndex];
     if (currentField) {
       const minSubCount = currentField.type === "hidden" ? 0 : -1;
@@ -2336,6 +2359,7 @@ export function MultiStepForm({
                           allVisibleFields={visibleFields}
                           formData={formData}
                           onInputChange={handleChange}
+                          showErrors={showFieldErrors}
                           currentQuestionIndex={currentQuestionIndex}
                           navigationDirection={navigationDirection}
                           progressiveSubQuestionIndices={progressiveSubQuestionIndices}

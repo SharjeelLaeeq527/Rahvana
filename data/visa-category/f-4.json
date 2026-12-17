@@ -4677,7 +4677,7 @@
               }
             ],
             "guidelines": [
-              "Passport validity rules for immigrant visas are set by each U.S. embassy, so check the U.S. Embassy Islamabad instructions. To be safe, plan for every passport to be valid at least 6 months beyond your expected travel date.",
+              "Under 22 CFR 42.64(b), a passport must be valid for at least 60 days beyond the immigrant visa's validity, and an immigrant visa is usually valid for up to 6 months. Many U.S. embassies ask for 6 months beyond your planned entry date, so to be safe keep every passport valid at least 6 months beyond your expected travel date. Follow the U.S. Embassy Islamabad instructions.",
               "Check that given names, surnames, parents' names, and dates of birth match across passports, CNICs, B-Forms (CRC), and birth certificates.",
               "Wait until NVC opens your case to request Pakistan Police Character Certificates, and wait for your Interview Letter before booking a Panel Physician medical exam."
             ],
@@ -4746,7 +4746,7 @@
             "rules_list": [
               "F-4 CSPA Age = (Child's biological age when visa becomes available under Chart A) minus (I-130 pending time between Filing/Priority Date and Approval Date).",
               "Visa availability date for consular processing is the later of the first day of the Visa Bulletin month in which Final Action Date becomes current or the I-130 Approval Date.",
-              "The child must be unmarried when the visa is issued and when they are admitted to the U.S.; a married child cannot immigrate as a derivative. A child whose marriage legally ended counts as unmarried again, but should get legal advice.",
+              "The child must be unmarried when the visa is issued and when they are admitted to the U.S.; a married child cannot immigrate as a derivative. A divorce before the visa becomes available can restore child status if the child's CSPA age is under 21; a divorce after that generally does not. Get legal advice.",
               "Once a visa becomes available, the child must seek to acquire LPR status within 1 year (for example, submit the child's own DS-260 Part I or pay the child's own IV fee) or CSPA protection is lost. The principal sibling's DS-260 does not count for the child. If the date retrogresses before the year ends, a new 1-year period starts when it becomes current again."
             ],
             "disclaimer": "Rahvana calculates F-4 CSPA projections from the dates you enter for educational guidance only. Complex age-out, retrogression, or prior-marriage questions should be reviewed by a qualified U.S. immigration attorney."
@@ -5033,7 +5033,7 @@
                 "label": "Step 5 of 6, Submit payment",
                 "heading": "Submit payment using a U.S. bank account",
                 "screenTitle": "Submit payment using a U.S. bank account",
-                "instruction": "CEAC payments must be made in U.S. dollars using a checking or savings account held at a U.S. bank. Enter the required routing and account numbers and complete the payment process. The AOS and IV fees must be paid in separate transactions. After submitting payment, allow up to 10 calendar days for NVC to process it. You can print or email the payment receipt from CEAC. If the payment remains pending after 10 calendar days, send the receipt to NVC through the Public Inquiry Form.",
+                "instruction": "CEAC payments must be made in U.S. dollars using a checking or savings account held at a U.S. bank. Enter the required routing and account numbers and complete the payment process. The AOS and IV fees must be paid in separate transactions. After submitting payment, allow up to 10 calendar days for NVC to process it. You can print or email the payment receipt from CEAC. If the payment remains pending after 10 calendar days, send the Pay.gov receipt to NVC through the Public Inquiry Form.",
                 "url": "ceac.state.gov",
                 "ss_label": "Payment",
                 "ss_headline": "Confirm and Pay",
@@ -5343,7 +5343,7 @@
                       "id": "passport",
                       "icon": "passport",
                       "title": "Beneficiary Passport Biographic Page",
-                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (check the embassy validity rule; 6+ months recommended)",
+                      "sub": "Valid passport page showing photo, full name, date of birth, and expiration date (at least 60 days beyond visa validity; 6+ months recommended)",
                       "tags": ["bene", "govt"],
                       "external_href": "/guides/passport-guide",
                       "status": "not-started",
@@ -5356,7 +5356,7 @@
                         },
                         {
                           "t": "Validity",
-                          "c": "<p>Each immigrating family member needs an unexpired passport. The minimum validity is set by the U.S. Embassy Islamabad instructions; to be safe, keep at least 6 months of validity beyond your expected U.S. entry at the time of the interview and visa issuance.</p>"
+                          "c": "<p>Each immigrating family member needs an unexpired passport. The legal minimum is 60 days beyond the visa's validity (22 CFR 42.64(b)), and an immigrant visa is usually valid for up to 6 months. To be safe, keep at least 6 months of validity beyond your expected U.S. entry, and follow the U.S. Embassy Islamabad instructions.</p>"
                         },
                         {
                           "t": "Consistency",
@@ -6275,7 +6275,7 @@
                     "sections": [
                       {
                         "title": "USCIS Form Integrity",
-                        "body": "Download the latest version of Form I-864 directly from the USCIS website. Fill out all pages, leave no blank fields (use 'N/A' or 'None' where appropriate), and ensure it is signed. NVC will reject the form if pages are missing, the signature is photocopied/digital instead of wet-ink/original (if required by current post rules), or if the form edition is outdated."
+                        "body": "Download the latest version of Form I-864 directly from the USCIS website. Fill out all pages, leave no blank fields (use 'N/A' or 'None' where appropriate), and ensure it is signed. NVC will reject the form if pages are missing, the signature is missing or typed, or the form edition is outdated. A scan or photocopy of the sponsor's handwritten signature is accepted. Use the edition currently listed on the USCIS Form I-864 page."
                       },
                       {
                         "title": "Household size and Income",
@@ -6341,11 +6341,11 @@
                     "sections": [
                       {
                         "title": "Accepted Citizenship Evidence",
-                        "body": "Provide a clear color scan of one of the following: <ul><li>A current, unexpired U.S. passport biographic page.</li><li>U.S. birth certificate showing birth in the United States.</li><li>Certificate of Naturalization (Form N-550 or N-570).</li><li>Certificate of Citizenship (Form N-560 or N-561).</li></ul>"
+                        "body": "Provide a clear color scan of one of the following: <ul><li>A current, unexpired U.S. passport biographic page.</li><li>U.S. birth certificate showing birth in the United States.</li><li>Certificate of Naturalization (Form N-550 or N-570).</li><li>Certificate of Citizenship (Form N-560 or N-561).</li><li>Consular Report of Birth Abroad (Form FS-240).</li></ul>"
                       },
                       {
                         "title": "Joint Sponsor (LPR Status)",
-                        "body": "If the joint sponsor is a Lawful Permanent Resident (LPR), they must provide a clear color scan of both sides of their Permanent Resident Card (Green Card, Form I-551). The card must be unexpired."
+                        "body": "If the joint sponsor is a Lawful Permanent Resident (LPR), they must provide a clear color scan of both sides of their Permanent Resident Card (Green Card, Form I-551). If the card has expired, also include any USCIS notice (Form I-797) that extends it."
                       }
                     ]
                   }
@@ -6576,7 +6576,7 @@
                     "sections": [
                       {
                         "title": "Form I-864A Contract",
-                        "body": "Form I-864A is a legally binding contract between the sponsor and the household member. The household member agrees to be jointly and severally liable for the financial support of the sponsored sibling and accompanying family members. Ensure all pages are submitted and signed in ink."
+                        "body": "Form I-864A is a legally binding contract between the sponsor and the household member. The household member agrees to be jointly and severally liable for the financial support of the sponsored sibling and accompanying family members. Ensure all pages are submitted and signed by hand (a scan of the handwritten signature is fine)."
                       }
                     ]
                   }
@@ -7220,7 +7220,7 @@
               "Monitor the monthly Visa Bulletin for F4 Final Action Dates (Chart A) and check registered email for the Interview Letter",
               "Monitor passport expiry dates for the principal sibling and all applicants intending to immigrate. Renew passports in time for the interview and travel; Islamabad requires passports to be valid for at least six months beyond the intended U.S. entry date.",
               "Review CSPA eligibility separately for each derivative child approaching age 21. Confirm the child's CSPA age and whether that child completed a qualifying sought-to-acquire action within the applicable one-year period after visa availability.",
-              "Keep all civil originals organized. Police certificates are valid for 2 years: get a new one for anyone whose certificate has expired or will expire before the interview, or who has turned 16 since the case was documentarily complete, and bring the originals to the interview (do not send them to NVC). Wait for the Interview Letter before booking medical exams.",
+              "Keep all civil originals organized. Police certificates are valid for 2 years (unless issued by a country of previous residence you have not returned to since): get a new one for anyone whose certificate has expired or will expire before the interview, or who has turned 16 since the case was documentarily complete, and bring the originals to the interview (do not send them to NVC). Wait for the Interview Letter before booking medical exams.",
               "Check CEAC periodically to confirm no family member's status or contact information changed"
             ],
             "milestones": [

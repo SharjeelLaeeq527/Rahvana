@@ -10,6 +10,7 @@ import { CustomDropdown, type DropdownOption } from "@/app/components/shared/Cus
 import { US_STATES } from "@/lib/formConfig/constants";
 import { UrduKeyboard } from "@/app/components/shared/UrduKeyboard";
 import { isFieldCritical, getFieldCandidateScope } from "@/lib/formConfig/candidateScope";
+import { getFieldRule, sanitizeFieldInput, validateFieldValue } from "@/lib/forms/fieldValidation";
 
 /* ==================== Input Components ==================== */
 
@@ -214,6 +215,8 @@ interface FormStepProps {
   formCode?: string;
   activeCandidate?: any;
   journeyCategory?: string | null;
+  /** Show every format error on this card, not only on fields the user has left (set when Next is blocked). */
+  showErrors?: boolean;
 }
 
 export function FormStep({
@@ -227,8 +230,10 @@ export function FormStep({
   formCode = "i130",
   activeCandidate,
   journeyCategory,
+  showErrors = false,
 }: FormStepProps) {
   const [isClient, setIsClient] = useState(false);
+  const [touched, setTouched] = useState<Set<string>>(() => new Set());
   const [activeKeyboardField, setActiveKeyboardField] = useState<string | null>(null);
 
   useEffect(() => {
@@ -423,38 +428,81 @@ export function FormStep({
     );
   };
 
+  // Format errors (exact digit counts, phone, passport, dates). Shown once the user
+  // leaves the field, or on the whole card when Next was blocked.
+  const fieldError = (field: FormField) =>
+    showErrors || touched.has(field.key) ? validateFieldValue(field, formData[field.key]) : null;
+  const markTouched = (key: string) =>
+    setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
+  const renderError = (field: FormField, error: string | null) =>
+    error ? (
+      <p
+        id={`${field.key}-error`}
+        role="alert"
+        className="mt-2 flex items-start gap-1.5 text-sm text-danger"
+      >
+        <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+        <span>{error}</span>
+      </p>
+    ) : null;
+
   const renderInput = (field: FormField) => {
     const inputTheme = "teal";
 
     if (field.type === "date") {
+      const error = fieldError(field);
       return (
-        <DateInput
-          name={field.key}
-          value={formData[field.key] ?? ""}
-          onChange={onInputChange}
-          placeholder={field.placeholder}
-          theme={inputTheme}
-        />
+        <div>
+          <DateInput
+            id={`field-${field.key}`}
+            name={field.key}
+            value={formData[field.key] ?? ""}
+            onChange={onInputChange}
+            onBlur={() => markTouched(field.key)}
+            placeholder={field.placeholder}
+            theme={inputTheme}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${field.key}-error` : undefined}
+            className={error ? "!border-danger" : undefined}
+          />
+          {renderError(field, error)}
+        </div>
       );
     }
     if (field.type === "text") {
+      const rule = getFieldRule(field);
+      const error = fieldError(field);
       return (
-        <SafeInput
-          type="text"
-          name={field.key}
-          value={formData[field.key] ?? ""}
-          onChange={onInputChange}
-          onFocus={() => {
-            if (field.keyboardType === "urdu") {
-              setActiveKeyboardField(field.key);
-            }
-          }}
-          placeholder={field.placeholder}
-          maxLength={field.maxLength}
-          inputMode={field.inputMode}
-          dir={field.keyboardType === "urdu" ? "rtl" : "ltr"}
-          theme={inputTheme}
-        />
+        <div>
+          <SafeInput
+            id={`field-${field.key}`}
+            type="text"
+            name={field.key}
+            value={formData[field.key] ?? ""}
+            onChange={(e) => {
+              if (!rule) return onInputChange(e);
+              const value = sanitizeFieldInput(field, e.target.value);
+              onInputChange({
+                target: { name: field.key, value, type: "text" },
+              } as React.ChangeEvent<HTMLInputElement>);
+            }}
+            onBlur={() => markTouched(field.key)}
+            onFocus={() => {
+              if (field.keyboardType === "urdu") {
+                setActiveKeyboardField(field.key);
+              }
+            }}
+            placeholder={field.placeholder}
+            maxLength={rule?.maxLength ?? field.maxLength}
+            inputMode={rule?.inputMode ?? field.inputMode}
+            dir={field.keyboardType === "urdu" ? "rtl" : "ltr"}
+            theme={inputTheme}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${field.key}-error` : undefined}
+            className={error ? "!border-danger" : undefined}
+          />
+          {renderError(field, error)}
+        </div>
       );
     }
     if (field.type === "radio") {
