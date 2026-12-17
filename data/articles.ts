@@ -384,7 +384,7 @@ export const ARTICLES: Article[] = [
       "US Embassy Islamabad parent visa",
       "IR-5 civil documents checklist",
     ],
-    heroImage: "/assets/images/ir5-image.png",
+    heroImage: "/assets/images/blog/ir5/IR5-01-Hero-The-shadow-remembers.png",
     heroImageAlt: "IR-5 Visa Guide: How to Bring Your Parents to the United States",
     tableOfContents: [
       { id: "intro-overview", title: "1. Introduction & Overview" },
@@ -411,6 +411,12 @@ export const ARTICLES: Article[] = [
       {
         id: "what-is-ir5-visa",
         h2: "What Is the IR-5 Visa?",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-02-What-is-the-IR-5-Shoes-by-the-door.png",
+          alt: "Illustration of shoes placed neatly by a front door representing parents arriving home on an IR-5 immigrant visa",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "The IR-5 visa is an immediate relative immigrant visa for the parent of a U.S. citizen who is at least 21 years old.",
           "Unlike temporary visitor visas, the IR-5 is intended for parents who want to immigrate to the United States permanently. Once admitted to the United States with the immigrant visa, the parent generally becomes a lawful permanent resident.",
@@ -421,6 +427,12 @@ export const ARTICLES: Article[] = [
       {
         id: "who-qualifies",
         h2: "Who Qualifies for an IR-5 Visa?",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-03-Who-qualifies-Height-marks.png",
+          alt: "Illustration of height marks on a doorframe symbolizing a U.S. citizen child reaching age 21 to sponsor a parent for an IR-5 visa",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "The first step is determining whether the U.S. citizen and parent meet the eligibility requirements.",
         ],
@@ -439,6 +451,11 @@ export const ARTICLES: Article[] = [
       {
         id: "step-by-step-process",
         h2: "Step-by-Step: How the IR-5 Visa Process Works",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-04-Step-by-step-Dupatta-road.png",
+          alt: "Illustration of a winding road styled like a flowing dupatta representing the step-by-step IR-5 parent visa journey",
+          // caption: "",
+        },
         paragraphs: [
           "The process generally moves through several stages, beginning with U.S. Citizenship and Immigration Services (USCIS) and continuing through the National Visa Center (NVC) and the appropriate U.S. embassy or consulate.",
         ],
@@ -527,6 +544,12 @@ export const ARTICLES: Article[] = [
       {
         id: "step-6-civil-documents",
         h3: "Step 6: Collect the required civil documents",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-05-Step-6-documents-Biscuit-tin.png",
+          alt: "Illustration of a keepsake biscuit tin holding family civil documents needed for the IR-5 visa application",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "The parent must gather the civil documents required for their case and country of processing. The exact checklist can vary according to the applicant's history and the instructions of the responsible embassy or consulate.",
           "Documents may include:",
@@ -581,6 +604,12 @@ export const ARTICLES: Article[] = [
       {
         id: "timeline",
         h2: "How Long Does the IR-5 Visa Process Take?",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-06-How-long-it-takes-Pickle-jar.png",
+          alt: "Illustration of a traditional pickle jar symbolizing patience through the IR-5 visa processing timeline",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "There is no single timeline that applies to every IR-5 case.",
           "The total process can depend on:",
@@ -601,6 +630,12 @@ export const ARTICLES: Article[] = [
       {
         id: "common-mistakes",
         h2: "Common Mistakes to Avoid",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-07-Common-mistakes-One-button-off.png",
+          alt: "Illustration of a shirt with one misaligned button symbolizing how small overlooked mistakes can delay an IR-5 visa case",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "Even when the family relationship is straightforward, missing details can create avoidable delays.",
         ],
@@ -616,6 +651,11 @@ export const ARTICLES: Article[] = [
       {
         id: "next-steps",
         h2: "Make the Immigration Process Easier to Navigate",
+        image: {
+          url: "/assets/images/blog/ir5/IR5-09-Making-it-easier-One-table-two-homes.png",
+          alt: "Illustration of one dining table bridging two homes representing families reuniting across borders through the IR-5 visa process",
+          // caption: "",
+        },
         paragraphs: [
           "Bringing a parent to the United States can involve months of paperwork, coordination, and waiting. For families managing the process across countries, keeping documents organized and understanding what comes next can make the experience less overwhelming.",
           "Rahvana is building tools to help families navigate complex immigration processes with clearer guidance and more organized preparation. If you are preparing for a family-based immigration journey, explore [Rahvana](https://www.rahvana.com/) to learn more about the platform and its resources.",
@@ -713,7 +753,7 @@ export const ARTICLES: Article[] = [
       "how long does 221g take Pakistan",
       "spouse visa 221g next steps",
     ],
-    heroImage: "/assets/images/blog/blog-hero-image.png",
+    heroImage: "/assets/images/blog/221g/221g-01-Hero-Torn-in-two.png",
     heroImageAlt: "221(g) Visa Refusal: What It Means for Your IR-1 or CR-1 Spouse Visa",
     tableOfContents: [
       { id: "intro-overview", title: "1. Understanding 221(g) Refusals" },
@@ -743,6 +783,12 @@ export const ARTICLES: Article[] = [
       {
         id: "what-is-221g",
         h2: "What Is a 221(g) Visa Refusal?",
+        image: {
+          url: "/assets/images/blog/221g/221g-02-What-is-a-221g-Door-held-ajar.png",
+          alt: "Illustration of a door held ajar symbolizing that a 221(g) refusal leaves the visa application open for further review",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "Section 221(g) of the Immigration and Nationality Act allows a consular officer to refuse a visa application when the officer does not yet have all the information needed to determine whether the applicant qualifies.",
           "According to the U.S. Department of State, this can happen for two principal reasons:",
@@ -770,6 +816,12 @@ export const ARTICLES: Article[] = [
       {
         id: "why-refusals-happen",
         h2: "Why Do IR-1 and CR-1 Applicants Receive 221(g) Refusals?",
+        image: {
+          url: "/assets/images/blog/221g/221g-03-Why-applicants-receive-it-Quilt-missing-patch.png",
+          alt: "Illustration of a quilt with one missing patch representing missing documents or information behind a 221(g) refusal",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "IR-1 and CR-1 visas allow eligible spouses of U.S. citizens to immigrate to the United States. Although the two categories differ in their treatment of conditional permanent residence, both involve establishing eligibility for an immigrant visa.",
           "A 221(g) refusal can arise at the interview stage for several reasons.",
@@ -810,6 +862,11 @@ export const ARTICLES: Article[] = [
       {
         id: "what-to-do",
         h2: "What Should You Do After Receiving a 221(g) Refusal?",
+        image: {
+          url: "/assets/images/blog/221g/221g-04-What-to-do-Notice-and-checklist.png",
+          alt: "Illustration of a 221(g) refusal notice alongside a checklist outlining the next steps to take",
+          // caption: "",
+        },
         paragraphs: [
           "The most useful first step is to understand exactly what the consular officer has asked you to do.",
           "Rather than relying on another applicant's experience or trying to predict the outcome, work through your own instructions carefully.",
@@ -862,6 +919,11 @@ export const ARTICLES: Article[] = [
       {
         id: "administrative-timeline",
         h2: "How Long Does 221(g) Administrative Processing Take?",
+        image: {
+          url: "/assets/images/blog/221g/221g-05-How-long-it-takes-Six-moons.png",
+          alt: "Illustration of six moons representing the waiting period of up to 180 days or more for 221(g) administrative processing",
+          // caption: "",
+        },
         paragraphs: [
           "For many couples, the waiting period is the hardest part.",
           "Unfortunately, there is no universal timeline for resolving a 221(g) refusal. The time required depends on the circumstances of the application and the review involved.",
@@ -875,6 +937,12 @@ export const ARTICLES: Article[] = [
       {
         id: "common-misconceptions",
         h2: "Common Misconceptions About 221(g) Refusals",
+        image: {
+          url: "/assets/images/blog/221g/221g-06-Misconceptions-Two-paper-boats.png",
+          alt: "Illustration of two separate paper boats symbolizing that every 221(g) visa case follows its own individual path",
+          // caption: "",
+          imageType: "sided",
+        },
         bulletList: [
           "“My visa says refused, so my application is over.” \nNot necessarily. A refusal under Section 221(g) may be followed by further review and reconsideration. The final outcome depends on whether you establish eligibility.",
           "“Administrative processing always takes a few weeks.” \nThere is no guaranteed processing period. Other applicants' experiences are not reliable predictions of your timeline.",
@@ -886,6 +954,12 @@ export const ARTICLES: Article[] = [
       {
         id: "next-steps",
         h2: "Making an Unfamiliar Process Easier to Navigate",
+        image: {
+          url: "/assets/images/blog/221g/221g-08-Making-it-easier-Paper-path.png",
+          alt: "Illustration of a folded paper path representing clear, organized guidance for navigating a 221(g) refusal",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "When a visa application is refused under Section 221(g), it can be difficult to know which information to trust or what to do first. Government instructions, document requirements, online discussions, and other applicants' experiences can be scattered across different sources.",
           "The goal is not to predict every possible outcome. It is to understand your instructions, keep your documents organized, and identify the next step that applies to your circumstances.",
@@ -952,7 +1026,6 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
-
 
 export function getArticleBySlug(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
