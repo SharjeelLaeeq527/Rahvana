@@ -1627,10 +1627,9 @@ export const StepView: React.FC<StepViewProps> = ({
                   applicants={activeApplicants}
                   progress={state.applicantProgressByStep[sId]}
                   onSelectApplicant={(id) => onSelectApplicant?.(id)}
-                  onMarkDone={async () => {
-                    if (!stepEntitlement.guard()) return false;
-                    return !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "done"));
-                  }}
+                  onMarkDone={async () =>
+                    !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "done"))
+                  }
                   onReopen={async () =>
                     !!(await actions.setApplicantStepStatus!(sId, selectedApplicant.id, "todo"))
                   }
