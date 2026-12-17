@@ -444,7 +444,9 @@ const explainer =
                   {entry.ceac && ` · CEAC: ${entry.ceac}`}
                 </div>
                 <div className="text-[13px] text-foreground leading-relaxed">
-                  {entry.note || "Status checked, no change noted."}
+                  {entry.note || (
+                    <span className="italic text-muted-foreground">No additional notes added.</span>
+                  )}
                 </div>
               </div>
             ))
