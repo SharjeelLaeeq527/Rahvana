@@ -916,15 +916,6 @@ const ChildCitizenshipGuidePage = () => {
         />
 
         <main className="relative flex min-w-0 flex-col items-center justify-center p-4 sm:p-6 xl:items-start xl:justify-start xl:overflow-y-auto">
-          <div
-            className="pointer-events-none fixed inset-0 z-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(var(--guide-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--guide-grid-color) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
-
           <div className="relative z-10 flex min-h-[500px] w-full flex-col items-center justify-start xl:items-start">
             <div className="w-full max-w-full md:max-w-3xl">
               <div className="flex min-h-[420px] flex-col justify-between rounded-3xl border border-line bg-surface-raised p-6 shadow-sm sm:p-10">
