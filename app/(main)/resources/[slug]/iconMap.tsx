@@ -119,32 +119,138 @@ export function getIcon(name?: string): LucideIcon {
   return (name && ICONS[name]) || Sparkles;
 }
 
-// Per-slug accent + soft tint, reused across hero, cards and gallery fallback.
+/**
+ * Creates a theme-aware soft tint from the resource's accent colour.
+ *
+ * The accent remains consistent across light and dark modes.
+ * The tint mixes the accent with the active theme's raised surface,
+ * preventing light pastel backgrounds from appearing too bright in dark mode.
+ */
+function getThemeTint(accent: string): string {
+  return `color-mix(in srgb, var(--surface-raised) 92%, ${accent})`;
+}
+
+// Per-slug accent + theme-aware soft tint, reused across hero, cards and gallery fallback.
 export const SLUG_THEME: Record<string, { accent: string; tint: string; icon: string }> = {
-  "case-strength": { accent: "#5C3DAA", tint: "#F3EFFE", icon: "Brain" },
-  "221g": { accent: "#5C3DAA", tint: "#F3EFFE", icon: "LifeBuoy" },
-  "interview-prep": { accent: "#1A5FA3", tint: "#EAF1FB", icon: "MessageSquare" },
-  photo: { accent: "#903030", tint: "#FEF0F0", icon: "Camera" },
-  smart: { accent: "#0E7490", tint: "#E0F2FE", icon: "Wand2" },
-  sponsor: { accent: "#3A6E4A", tint: "#EEF6F0", icon: "Calculator" },
-  pdf: { accent: "#9B2C4A", tint: "#FCE9EF", icon: "Combine" },
-  snap: { accent: "#0E7490", tint: "#E0F2FE", icon: "PenLine" },
-  "doc-review": { accent: "#9B6220", tint: "#FBF2E3", icon: "FileSearch" },
-  consultation: { accent: "#1A5FA3", tint: "#EAF1FB", icon: "Users" },
-  translate: { accent: "#9B6220", tint: "#FBF2E3", icon: "FileUp" },
-  medical: { accent: "#903030", tint: "#FEF0F0", icon: "Stethoscope" },
-  pcc: { accent: "#3A6E4A", tint: "#EEF6F0", icon: "ShieldCheck" },
-  "civil-guid": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "Globe" },
-  "case-manager": { accent: "#1A5FA3", tint: "#EAF1FB", icon: "UserCheck" },
+  "case-strength": {
+    accent: "#5C3DAA",
+    tint: getThemeTint("#5C3DAA"),
+    icon: "Brain",
+  },
+  "221g": {
+    accent: "#5C3DAA",
+    tint: getThemeTint("#5C3DAA"),
+    icon: "LifeBuoy",
+  },
+  "interview-prep": {
+    accent: "#1A5FA3",
+    tint: getThemeTint("#1A5FA3"),
+    icon: "MessageSquare",
+  },
+  photo: {
+    accent: "#903030",
+    tint: getThemeTint("#903030"),
+    icon: "Camera",
+  },
+  smart: {
+    accent: "#0E7490",
+    tint: getThemeTint("#0E7490"),
+    icon: "Wand2",
+  },
+  sponsor: {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "Calculator",
+  },
+  pdf: {
+    accent: "#9B2C4A",
+    tint: getThemeTint("#9B2C4A"),
+    icon: "Combine",
+  },
+  snap: {
+    accent: "#0E7490",
+    tint: getThemeTint("#0E7490"),
+    icon: "PenLine",
+  },
+  "doc-review": {
+    accent: "#9B6220",
+    tint: getThemeTint("#9B6220"),
+    icon: "FileSearch",
+  },
+  consultation: {
+    accent: "#1A5FA3",
+    tint: getThemeTint("#1A5FA3"),
+    icon: "Users",
+  },
+  translate: {
+    accent: "#9B6220",
+    tint: getThemeTint("#9B6220"),
+    icon: "FileUp",
+  },
+  medical: {
+    accent: "#903030",
+    tint: getThemeTint("#903030"),
+    icon: "Stethoscope",
+  },
+  pcc: {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "ShieldCheck",
+  },
+  "civil-guid": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "Globe",
+  },
+  "case-manager": {
+    accent: "#1A5FA3",
+    tint: getThemeTint("#1A5FA3"),
+    icon: "UserCheck",
+  },
+
   // Individual document guides (buyable à la carte on the pricing Guides tab).
-  "guide-passport": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "Globe" },
-  "guide-police": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "ShieldCheck" },
-  "guide-cnic": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "FileText" },
-  "guide-birth-cert": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "FileText" },
-  "guide-frc": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "FileBadge" },
-  "guide-nikah-nama": { accent: "#3A6E4A", tint: "#EEF6F0", icon: "ScrollText" },
+  "guide-passport": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "Globe",
+  },
+  "guide-police": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "ShieldCheck",
+  },
+  "guide-cnic": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "FileText",
+  },
+  "guide-birth-cert": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "FileText",
+  },
+  "guide-frc": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "FileBadge",
+  },
+  "guide-nikah-nama": {
+    accent: "#3A6E4A",
+    tint: getThemeTint("#3A6E4A"),
+    icon: "ScrollText",
+  },
 };
 
 export function getSlugTheme(slug: string) {
-  return SLUG_THEME[slug] || { accent: "#0d7a5c", tint: "#EEF6F0", icon: "Sparkles" };
+  const theme = SLUG_THEME[slug];
+
+  if (theme) return theme;
+
+  const accent = "#0d7a5c";
+
+  return {
+    accent,
+    tint: getThemeTint(accent),
+    icon: "Sparkles",
+  };
 }
