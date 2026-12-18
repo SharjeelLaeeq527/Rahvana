@@ -1375,13 +1375,18 @@ export const StepView: React.FC<StepViewProps> = ({
     isCitationsModalOpen,
   ]);
 
-  const handleSaveNvcFee = (newData: any) => {
-    actions.updateMetadata({ nvcFeeStatus: newData });
-    setIsNvcFeeModalOpen(false);
-    showToast("Payment status saved to your Portal Wallet!", "success");
-    // Auto-complete step if both are paid
-    if (newData.aos === "Paid" && newData.iv === "Paid") {
-      if (!isCompleted) handleToggleComplete();
+  const handleSaveNvcFee = async (newData: any) => {
+    try {
+      await actions.updateMetadata({ nvcFeeStatus: newData });
+      setIsNvcFeeModalOpen(false);
+      showToast("Payment status saved to your Portal Wallet!", "success");
+      // Auto-complete step if both are paid
+      if (newData.aos === "Paid" && newData.iv === "Paid") {
+        if (!isCompleted) handleToggleComplete();
+      }
+    } catch (err) {
+      console.error("[StepView] Failed to save NVC fee status:", err);
+      showToast("Could not save payment status. Please try again.", "error");
     }
   };
 
