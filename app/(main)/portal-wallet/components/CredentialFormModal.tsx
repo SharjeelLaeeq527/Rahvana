@@ -311,7 +311,7 @@ const CredentialFormModal: React.FC<CredentialFormModalProps> = ({
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="Enter your portal username or email"
-                        className="h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] bg-[var(--hcb-f8fafa)] px-3.5 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
+                        className="bg-muted/20 h-10 w-full rounded-xl border border-[var(--hcl-e0f0f0)] px-3.5 text-[13px] text-[var(--hcf-0a1128)] transition-all placeholder:text-[#c0c7ce] focus:border-[#0d7377] focus:ring-2 focus:ring-[#0d7377]/10 focus:outline-none"
                       />
                     </div>
 
