@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DashboardKeyDate } from "@/lib/journey/dashboard/types";
 import {
   EVENT_NOTE_MAX,
@@ -74,17 +74,57 @@ export function CalendarCard({
 
   const listRef = useRef<HTMLDivElement>(null);
   const todayRowRef = useRef<HTMLDivElement>(null);
+  const scrollReturnTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const getTodayScrollTop = useCallback(() => {
+    const listEl = listRef.current;
+    const todayEl = todayRowRef.current;
+    if (!listEl || !todayEl) return 0;
+    return Math.max(0, todayEl.offsetTop - listEl.offsetTop);
+  }, []);
+
+  const scrollToToday = useCallback(
+    (smooth = false) => {
+      const listEl = listRef.current;
+      if (!listEl) return;
+      listEl.scrollTo({ top: getTodayScrollTop(), behavior: smooth ? "smooth" : "auto" });
+    },
+    [getTodayScrollTop]
+  );
 
   useEffect(() => {
+    if (face !== "b") {
+      if (scrollReturnTimerRef.current) {
+        clearTimeout(scrollReturnTimerRef.current);
+        scrollReturnTimerRef.current = null;
+      }
+      return;
+    }
+    const raf = requestAnimationFrame(() => scrollToToday(false));
+    return () => {
+      cancelAnimationFrame(raf);
+      if (scrollReturnTimerRef.current) {
+        clearTimeout(scrollReturnTimerRef.current);
+        scrollReturnTimerRef.current = null;
+      }
+    };
+  }, [face, sortedKeyDates.length, scrollToToday]);
+
+  const handleListScroll = useCallback(() => {
     if (face !== "b") return;
-    const raf = requestAnimationFrame(() => {
-      const listEl = listRef.current;
-      const todayEl = todayRowRef.current;
-      if (!listEl || !todayEl) return;
-      listEl.scrollTop = Math.max(0, todayEl.offsetTop - listEl.offsetTop);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [face, sortedKeyDates.length]);
+    if (scrollReturnTimerRef.current) {
+      clearTimeout(scrollReturnTimerRef.current);
+      scrollReturnTimerRef.current = null;
+    }
+    const listEl = listRef.current;
+    if (!listEl) return;
+    // Only schedule return-to-today when user scrolled away from Today
+    if (Math.abs(listEl.scrollTop - getTodayScrollTop()) <= 2) return;
+    scrollReturnTimerRef.current = setTimeout(() => {
+      scrollToToday(true);
+      scrollReturnTimerRef.current = null;
+    }, 15_000);
+  }, [face, getTodayScrollTop, scrollToToday]);
 
   return (
     <section className={`card cl${face === "b" ? " b" : ""}${adding !== null ? " ae-on" : ""}`} id="cl">
@@ -185,7 +225,7 @@ export function CalendarCard({
               <Icon n="cal" size={14} />
             </button>
           </div>
-          <div className="kl" ref={listRef}>
+          <div className="kl" ref={listRef} onScroll={handleListScroll}>
             {sortedKeyDates
               .flatMap((e, i, arr) => {
                 const row = (
