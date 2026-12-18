@@ -64,9 +64,27 @@ export function CalendarCard({
   }, [y, m, offset, count, rows]);
 
   const t0 = startOfDay(today);
-  const upcoming = keyDates.filter((k) => k.date >= t0);
-  const past = keyDates.filter((k) => k.date < t0).reverse();
+  const sortedKeyDates = useMemo(
+    () => [...keyDates].sort((a, b) => a.date.getTime() - b.date.getTime()),
+    [keyDates]
+  );
+  const upcoming = sortedKeyDates.filter((k) => k.date >= t0);
+  const past = sortedKeyDates.filter((k) => k.date < t0).reverse();
   const strip = [...upcoming, ...past].slice(0, 3);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const todayRowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (face !== "b") return;
+    const raf = requestAnimationFrame(() => {
+      const listEl = listRef.current;
+      const todayEl = todayRowRef.current;
+      if (!listEl || !todayEl) return;
+      listEl.scrollTop = Math.max(0, todayEl.offsetTop - listEl.offsetTop);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [face, sortedKeyDates.length]);
 
   return (
     <section className={`card cl${face === "b" ? " b" : ""}${adding !== null ? " ae-on" : ""}`} id="cl">
@@ -167,9 +185,8 @@ export function CalendarCard({
               <Icon n="cal" size={14} />
             </button>
           </div>
-          <div className="kl">
-            {[...keyDates]
-              .reverse()
+          <div className="kl" ref={listRef}>
+            {sortedKeyDates
               .flatMap((e, i, arr) => {
                 const row = (
                   <div
@@ -216,11 +233,17 @@ export function CalendarCard({
                     )}
                   </div>
                 );
-                // Insert the "Today" row between future and past dates.
-                const isFirstPast = e.date < t0 && (i === 0 || arr[i - 1].date >= t0);
-                return isFirstPast ? [<TodayRow key="today" today={today} />, row] : [row];
+                // Ascending order: past dates above Today, today/future dates below Today.
+                const isFirstNonPast = e.date >= t0 && (i === 0 || arr[i - 1].date < t0);
+                return isFirstNonPast
+                  ? [<TodayRow key="today" today={today} rowRef={todayRowRef} />, row]
+                  : [row];
               })
-              .concat(keyDates.every((k) => k.date >= t0) ? [<TodayRow key="today" today={today} />] : [])}
+              .concat(
+                sortedKeyDates.every((k) => k.date < t0)
+                  ? [<TodayRow key="today" today={today} rowRef={todayRowRef} />]
+                  : []
+              )}
           </div>
         </div>
       </div>
@@ -241,9 +264,15 @@ export function CalendarCard({
   );
 }
 
-function TodayRow({ today }: { today: Date }) {
+function TodayRow({
+  today,
+  rowRef,
+}: {
+  today: Date;
+  rowRef?: React.RefObject<HTMLDivElement | null>;
+}) {
   return (
-    <div className="kr on">
+    <div className="kr on" ref={rowRef}>
       <div className="dp">
         <i>{MONTHS_SHORT[today.getMonth()].toUpperCase()}</i>
         <b>{today.getDate()}</b>
