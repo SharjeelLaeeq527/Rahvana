@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { ShieldCheck, X, User } from "lucide-react";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -245,38 +245,67 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   const [selectedApplicantId, setSelectedApplicantId] = useState<string>(
     effectiveApplicants[0]?.id || "principal"
   );
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (isOpen) {
-      const normalizeFee = (v: unknown) =>
-        v === "Not Started" ? "Not paid" : v === "Pending" ? "In process" : String(v || "");
-      const rawIvByApplicant =
-        data?.ivByApplicant && typeof data.ivByApplicant === "object"
-          ? (data.ivByApplicant as Record<string, string>)
-          : {};
-      const normalizedIvByApplicant: Record<string, string> = {};
-      for (const [k, v] of Object.entries(rawIvByApplicant)) {
-        normalizedIvByApplicant[k] = normalizeFee(v);
-      }
-      setLocalData({
-        ...data,
-        aos: normalizeFee(data?.aos),
-        iv: normalizeFee(data?.iv),
-        ivByApplicant: normalizedIvByApplicant,
-      });
-      if (effectiveApplicants.length > 0) {
-        setSelectedApplicantId(effectiveApplicants[0].id);
-      }
+    const justOpened = isOpen && !wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+    if (!justOpened) return;
+
+    const normalizeFee = (v: unknown) =>
+      v === "Not Started" ? "Not paid" : v === "Pending" ? "In process" : String(v || "");
+    const rawIvByApplicant =
+      data?.ivByApplicant && typeof data.ivByApplicant === "object"
+        ? (data.ivByApplicant as Record<string, string>)
+        : {};
+    const normalizedIvByApplicant: Record<string, string> = {};
+    for (const [k, v] of Object.entries(rawIvByApplicant)) {
+      normalizedIvByApplicant[k] = normalizeFee(v);
+    }
+    const rawDateByApplicant =
+      data?.dateByApplicant && typeof data.dateByApplicant === "object"
+        ? (data.dateByApplicant as Record<string, string>)
+        : {};
+    const rawNoteByApplicant =
+      data?.noteByApplicant && typeof data.noteByApplicant === "object"
+        ? (data.noteByApplicant as Record<string, string>)
+        : {};
+    setLocalData({
+      ...data,
+      aos: normalizeFee(data?.aos),
+      iv: normalizeFee(data?.iv),
+      ivByApplicant: normalizedIvByApplicant,
+      dateByApplicant: { ...rawDateByApplicant },
+      noteByApplicant: { ...rawNoteByApplicant },
+    });
+    if (effectiveApplicants.length > 0) {
+      setSelectedApplicantId(effectiveApplicants[0].id);
     }
   }, [isOpen, data, effectiveApplicants]);
 
   if (!isOpen) return null;
 
   const currentApplicant = effectiveApplicants.find((a) => a.id === selectedApplicantId);
-  const currentApplicantIv =
-    effectiveApplicants.length > 1 && currentApplicant
-      ? localData?.ivByApplicant?.[currentApplicant.id] ?? localData.iv ?? ""
-      : localData.iv || "";
+  const isMultiApplicant = effectiveApplicants.length > 1 && Boolean(currentApplicant);
+  const hasPerApplicantEntries =
+    Object.keys(localData?.ivByApplicant || {}).length > 0 ||
+    Object.keys(localData?.dateByApplicant || {}).length > 0 ||
+    Object.keys(localData?.noteByApplicant || {}).length > 0;
+
+  const currentApplicantIv = isMultiApplicant && currentApplicant
+    ? localData?.ivByApplicant?.[currentApplicant.id] ??
+      (currentApplicant.isPrincipal && !hasPerApplicantEntries ? localData.iv || "" : "")
+    : localData.iv || "";
+
+  const currentApplicantDate = isMultiApplicant && currentApplicant
+    ? localData?.dateByApplicant?.[currentApplicant.id] ??
+      (currentApplicant.isPrincipal && !hasPerApplicantEntries ? localData.date || "" : "")
+    : localData.date || "";
+
+  const currentApplicantNote = isMultiApplicant && currentApplicant
+    ? localData?.noteByApplicant?.[currentApplicant.id] ??
+      (currentApplicant.isPrincipal && !hasPerApplicantEntries ? localData.note || "" : "")
+    : localData.note || "";
 
   return (
     <div className="fixed inset-0 z-300 flex items-center justify-center p-5">
@@ -401,8 +430,22 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                 </label>
                 <input
                   type="date"
-                  value={localData.date || ""}
-                  onChange={(e) => setLocalData({ ...localData, date: e.target.value })}
+                  value={currentApplicantDate}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (isMultiApplicant && currentApplicant) {
+                      setLocalData({
+                        ...localData,
+                        dateByApplicant: {
+                          ...(localData.dateByApplicant || {}),
+                          [currentApplicant.id]: value,
+                        },
+                        ...(currentApplicant.isPrincipal ? { date: value } : {}),
+                      });
+                    } else {
+                      setLocalData({ ...localData, date: value });
+                    }
+                  }}
                   max={new Date().toISOString().split("T")[0]}
                   className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_14px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 />
@@ -415,8 +458,22 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
                 <input
                   type="text"
                   placeholder="e.g. Paid via credit card"
-                  value={localData.note}
-                  onChange={(e) => setLocalData({ ...localData, note: e.target.value })}
+                  value={currentApplicantNote}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (isMultiApplicant && currentApplicant) {
+                      setLocalData({
+                        ...localData,
+                        noteByApplicant: {
+                          ...(localData.noteByApplicant || {}),
+                          [currentApplicant.id]: value,
+                        },
+                        ...(currentApplicant.isPrincipal ? { note: value } : {}),
+                      });
+                    } else {
+                      setLocalData({ ...localData, note: value });
+                    }
+                  }}
                   className="rounded-[10px] border-[1.5px] border-border bg-background p-[11px_14px] text-[14px] text-foreground transition-all outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 />
               </div>

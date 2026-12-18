@@ -36,7 +36,7 @@ export const SUBMISSION_TUTORIAL_STEPS: SubmissionStep[] = [
     label: "Step 3 of 8",
     heading: "Check each file against the correct document type",
     instruction:
-      'Verify that each uploaded file is assigned to the matching document type/category. A Nikah Nama filed under "Police Certificate" will cause a checklist error at NVC.',
+      'Verify that each uploaded file is assigned to the matching document type/category. Like a Nikah Nama filed under "Police Certificate" will cause a checklist error at NVC.',
     vlabel: "Document Type Check",
     visual:
       '<div class="mock-card"><div class="mock-title">Document Type Verification</div><div class="mock-row flex justify-between items-center py-2 border-b border-border text-[13px] text-foreground/80">Marriage Certificate → Nikah Nama <span class="mock-badge-green px-2.5 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 rounded-full text-[11px] font-bold uppercase tracking-wider">Match</span></div><div class="mock-row flex justify-between items-center py-2 border-b border-border text-[13px] text-foreground/80">Police Certificate → PCC <span class="mock-badge-green px-2.5 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 rounded-full text-[11px] font-bold uppercase tracking-wider">Match</span></div><div class="mt-2 text-[13px] font-semibold text-primary p-3 bg-primary/10 border border-primary/20 rounded-lg">Each slot must match its content exactly</div></div>',

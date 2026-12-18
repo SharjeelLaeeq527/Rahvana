@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DashboardKeyDate } from "@/lib/journey/dashboard/types";
 import {
   EVENT_NOTE_MAX,
@@ -64,9 +64,67 @@ export function CalendarCard({
   }, [y, m, offset, count, rows]);
 
   const t0 = startOfDay(today);
-  const upcoming = keyDates.filter((k) => k.date >= t0);
-  const past = keyDates.filter((k) => k.date < t0).reverse();
+  const sortedKeyDates = useMemo(
+    () => [...keyDates].sort((a, b) => a.date.getTime() - b.date.getTime()),
+    [keyDates]
+  );
+  const upcoming = sortedKeyDates.filter((k) => k.date >= t0);
+  const past = sortedKeyDates.filter((k) => k.date < t0).reverse();
   const strip = [...upcoming, ...past].slice(0, 3);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const todayRowRef = useRef<HTMLDivElement>(null);
+  const scrollReturnTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const getTodayScrollTop = useCallback(() => {
+    const listEl = listRef.current;
+    const todayEl = todayRowRef.current;
+    if (!listEl || !todayEl) return 0;
+    return Math.max(0, todayEl.offsetTop - listEl.offsetTop);
+  }, []);
+
+  const scrollToToday = useCallback(
+    (smooth = false) => {
+      const listEl = listRef.current;
+      if (!listEl) return;
+      listEl.scrollTo({ top: getTodayScrollTop(), behavior: smooth ? "smooth" : "auto" });
+    },
+    [getTodayScrollTop]
+  );
+
+  useEffect(() => {
+    if (face !== "b") {
+      if (scrollReturnTimerRef.current) {
+        clearTimeout(scrollReturnTimerRef.current);
+        scrollReturnTimerRef.current = null;
+      }
+      return;
+    }
+    const raf = requestAnimationFrame(() => scrollToToday(false));
+    return () => {
+      cancelAnimationFrame(raf);
+      if (scrollReturnTimerRef.current) {
+        clearTimeout(scrollReturnTimerRef.current);
+        scrollReturnTimerRef.current = null;
+      }
+    };
+  }, [face, sortedKeyDates.length, scrollToToday]);
+
+  const handleListScroll = useCallback(() => {
+    if (face !== "b") return;
+    if (scrollReturnTimerRef.current) {
+      clearTimeout(scrollReturnTimerRef.current);
+      scrollReturnTimerRef.current = null;
+    }
+    const listEl = listRef.current;
+    if (!listEl) return;
+    // Only schedule return-to-today when user scrolled away from Today
+    if (Math.abs(listEl.scrollTop - getTodayScrollTop()) <= 2) return;
+    scrollReturnTimerRef.current = setTimeout(() => {
+      scrollToToday(true);
+      scrollReturnTimerRef.current = null;
+    }, 15_000);
+  }, [face, getTodayScrollTop, scrollToToday]);
 
   return (
     <section className={`card cl${face === "b" ? " b" : ""}${adding !== null ? " ae-on" : ""}`} id="cl">
@@ -167,9 +225,8 @@ export function CalendarCard({
               <Icon n="cal" size={14} />
             </button>
           </div>
-          <div className="kl">
-            {[...keyDates]
-              .reverse()
+          <div className="kl" ref={listRef} onScroll={handleListScroll}>
+            {sortedKeyDates
               .flatMap((e, i, arr) => {
                 const row = (
                   <div
@@ -216,11 +273,17 @@ export function CalendarCard({
                     )}
                   </div>
                 );
-                // Insert the "Today" row between future and past dates.
-                const isFirstPast = e.date < t0 && (i === 0 || arr[i - 1].date >= t0);
-                return isFirstPast ? [<TodayRow key="today" today={today} />, row] : [row];
+                // Ascending order: past dates above Today, today/future dates below Today.
+                const isFirstNonPast = e.date >= t0 && (i === 0 || arr[i - 1].date < t0);
+                return isFirstNonPast
+                  ? [<TodayRow key="today" today={today} rowRef={todayRowRef} />, row]
+                  : [row];
               })
-              .concat(keyDates.every((k) => k.date >= t0) ? [<TodayRow key="today" today={today} />] : [])}
+              .concat(
+                sortedKeyDates.every((k) => k.date < t0)
+                  ? [<TodayRow key="today" today={today} rowRef={todayRowRef} />]
+                  : []
+              )}
           </div>
         </div>
       </div>
@@ -241,9 +304,15 @@ export function CalendarCard({
   );
 }
 
-function TodayRow({ today }: { today: Date }) {
+function TodayRow({
+  today,
+  rowRef,
+}: {
+  today: Date;
+  rowRef?: React.RefObject<HTMLDivElement | null>;
+}) {
   return (
-    <div className="kr on">
+    <div className="kr on" ref={rowRef}>
       <div className="dp">
         <i>{MONTHS_SHORT[today.getMonth()].toUpperCase()}</i>
         <b>{today.getDate()}</b>

@@ -6002,7 +6002,7 @@
                 "label": "Step 1 of 8, Confirm Affidavit of Support fee",
                 "heading": "Confirm the AOS fee is Paid",
                 "screenTitle": "Confirm the AOS fee is Paid",
-                "instruction": "The $120 Affidavit of Support fee is paid in step 2.2. In CEAC, confirm it shows Paid before you upload financial documents. If it is not paid yet, go back to step 2.2 first.",
+                "instruction": "The $120 Affidavit of Support fee is paid in chapter 2 step 6. In CEAC, confirm it shows Paid before you upload financial documents. If it is not paid yet, go back to chapter 2 step 6 first.",
                 "url": "ceac.state.gov",
                 "ss_label": "Fee Payment",
                 "ss_headline": "Affidavit of Support Fee",
@@ -9785,7 +9785,7 @@
     {
       "label": "Step 3 of 8",
       "heading": "Check each file against the correct document type",
-      "instruction": "Verify that each uploaded file is assigned to the matching document type/category. A Nikah Nama filed under \"Police Certificate\" will cause a checklist error at NVC.",
+      "instruction": "Verify that each uploaded file is assigned to the matching document type/category. Like a Nikah Nama filed under \"Police Certificate\" will cause a checklist error at NVC.",
       "vlabel": "Document Type Check",
       "visual": "<div class=\"mock-card\"><div class=\"mock-title\">Document Type Verification</div><div class=\"mock-row flex justify-between items-center py-2 border-b border-[#d0e4f7] text-[13px] text-[#3a4f63]\">Marriage Certificate → Nikah Nama <span class=\"mock-badge-green px-2.5 py-1 bg-[#e8f5ef] text-[#15744f] border border-[#a8d9be] rounded-full text-[11px] font-bold uppercase tracking-wider\">Match</span></div><div class=\"mock-row flex justify-between items-center py-2 border-b border-[#d0e4f7] text-[13px] text-[#3a4f63]\">Police Certificate → PCC <span class=\"mock-badge-green px-2.5 py-1 bg-[#e8f5ef] text-[#15744f] border border-[#a8d9be] rounded-full text-[11px] font-bold uppercase tracking-wider\">Match</span></div><div class=\"mt-2 text-[13px] font-semibold text-primary p-3 bg-[#e8f1fb]/50 border border-[#d0e4f7] rounded-lg\">Each slot must match its content exactly</div></div>",
       "note": null
