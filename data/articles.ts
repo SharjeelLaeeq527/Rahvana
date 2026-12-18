@@ -1384,6 +1384,497 @@ export const ARTICLES: Article[] = [
     showTableOfContents: true,
     showFaqs: true,
   },
+  {
+    id: "art-005",
+    slug: "maintaining-f4-petition-during-long-wait",
+    title: "Maintaining Your F-4 Petition During the Long Wait",
+    bluf: "An F-4 sibling visa petition can remain in the waiting process for many years. During this time, petitioners and beneficiaries should keep their records safe, maintain accurate contact information, monitor National Visa Center communications, and pay attention to changes in family circumstances. Understanding the rules for NVC case activity, derivative children, and the Child Status Protection Act (CSPA) can help families avoid preventable complications.",
+    description:
+      "Learn how to maintain your F-4 sibling visa petition during the long wait. Understand USCIS and NVC address updates, case activity requirements, CSPA age protection, derivative family members, and what to do if the petitioner passes away.",
+    category: "NVC & Documents",
+    author: {
+      name: "Rahvana Legal Research & Consular Strategy Team",
+      title: "Senior U.S. Consular Immigration Strategists",
+    },
+    publishedAt: "2026-12-18",
+    updatedAt: "2026-12-18",
+    readTime: "10 min read",
+    keywords: [
+      "maintain F4 visa petition",
+      "F4 sibling visa long wait",
+      "F4 visa petition status",
+      "F4 visa Pakistan",
+      "NVC one year contact requirement",
+      "F4 visa CSPA age calculation",
+      "F4 derivative beneficiaries",
+      "USCIS change of address I-130",
+      "NVC case maintenance",
+      "petitioner dies after I-130 approval",
+      "F4 visa waiting period",
+    ],
+    heroImage: "/assets/images/blog/blog5-image4.png",
+    heroImageAlt:
+      "F-4 sibling visa petition records and important case information being maintained during the long immigration waiting period",
+    tableOfContents: [
+      {
+        id: "why-maintenance-matters",
+        title: "1. Why Maintaining Your F-4 Petition Matters",
+      },
+      {
+        id: "keep-records-organized",
+        title: "2. Keep Your Petition Records Safe and Organized",
+      },
+      {
+        id: "update-contact-information",
+        title: "3. Keep Your Contact Information Updated",
+      },
+      {
+        id: "nvc-responsibilities",
+        title: "4. Understand Your Responsibilities Once Your Case Reaches NVC",
+      },
+      {
+        id: "children-approaching-21",
+        title: "5. Pay Attention to Children Approaching Age 21",
+      },
+      {
+        id: "family-circumstances",
+        title: "6. Report Important Changes in Your Family Circumstances",
+      },
+      {
+        id: "petitioner-death",
+        title: "7. What Happens If the Petitioner Passes Away?",
+      },
+      {
+        id: "maintenance-checklist",
+        title: "8. A Practical F-4 Petition Maintenance Checklist",
+      },
+    ],
+    sections: [
+      {
+        id: "why-maintenance-matters",
+        h2: "Why Maintaining Your F-4 Petition Matters",
+        paragraphs: [
+          "The F-4 sibling visa category is subject to annual numerical limits, and the number of people waiting for visas can exceed the available supply. As a result, an approved Form I-130 petition may remain in the waiting process for an extended period before an immigrant visa becomes available.",
+          "During this time, applicants generally do not need to submit documents continuously or contact immigration authorities every month. However, important information can change while a petition is waiting. Keeping your case information accurate and responding to official notices when required can help prevent avoidable complications.",
+          "For example, the petitioner or beneficiary may move, email addresses may change, or a child included as a potential derivative applicant may approach age 21. NVC may also send instructions or request action when the case reaches the next stage.",
+          "The goal is not to take unnecessary action throughout the waiting period. It is to stay organized, understand which authority is handling your case, and know when a change requires an update.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog5-image.png",
+          alt: "An organized F-4 immigration petition file representing a family keeping track of its case during a long waiting period",
+          caption:
+            "A long waiting period does not remove the importance of keeping your petition information and records organized.",
+        },
+        imageType: "full",
+        callout: {
+          type: "info",
+          title: "Waiting does not mean constant paperwork",
+          text: "You generally do not need to submit recurring documents simply because your F-4 priority date is still waiting. Focus on keeping your information current and following official instructions when action is required.",
+        },
+      },
+      {
+        id: "keep-records-organized",
+        h2: "Keep Your Petition Records Safe and Organized",
+        paragraphs: [
+          "One of the simplest ways to maintain an F-4 petition is to keep a complete record of the original filing and all important correspondence. These documents help you verify your case information and respond accurately when USCIS or the National Visa Center requests something.",
+          "The petitioner and principal beneficiary should keep accessible copies of the important documents associated with the petition. Store them securely and make sure digital copies are readable and backed up.",
+        ],
+        bulletList: [
+          "**Form I-130 receipt notice (Form I-797):** Keep the notice showing that USCIS received the petition and the priority date.",
+          "**Form I-130 approval notice:** Save the approval notice once USCIS approves the petition.",
+          "**Petition and relationship records:** Keep copies of the forms and supporting evidence submitted with the original petition.",
+          "**USCIS correspondence:** Retain any Requests for Evidence (RFEs), responses, and other official notices.",
+          "**NVC Welcome Letter:** Once NVC creates the immigrant visa case, keep the letter containing the case number and invoice ID.",
+          "**NVC messages and submissions:** Save important correspondence and copies of documents submitted during NVC processing.",
+        ],
+      },
+      {
+        paragraphs: [
+          "It is also useful to maintain a simple record of the petitioner's and beneficiary's current contact details, the priority date, and the latest known case stage.",
+          "Your priority date is particularly important because it establishes your place in the family-sponsored visa queue. Keep the original USCIS notice showing that date and use it when checking the Visa Bulletin.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog5-image1.png",
+          alt: "USCIS receipt and approval notices, an NVC Welcome Letter, and organized immigration case records",
+          caption:
+            "Keep important USCIS and NVC notices together so you can quickly find your petition information when needed.",
+        },
+        imageType: "sided",
+        callout: {
+          type: "tip",
+          title: "Keep digital backups",
+          text: "Store readable digital copies of important notices and correspondence in a secure location. Avoid relying on a single email account, device, or physical document.",
+        },
+      },
+      {
+        id: "update-contact-information",
+        h2: "Keep Your Contact Information Updated",
+        paragraphs: [
+          "A change of address, email address, or phone number can become a problem if official notices continue going to outdated contact details. The correct update process depends on whether USCIS is still handling the petition or the case has moved to the National Visa Center.",
+          "The petitioner and beneficiary should understand which organization currently has their case and follow the corresponding instructions. Updating information with one agency does not necessarily update every record associated with the petition.",
+        ],
+      },
+      {
+        h3: "If your petition is still with USCIS",
+        paragraphs: [
+          "If the U.S. citizen petitioner moves, they should follow USCIS instructions for reporting a change of address. USCIS generally requires people who are subject to its address-reporting rules to report a move within 10 days.",
+          "If the beneficiary moves, the petitioner should contact the USCIS Contact Center or the office handling the case, as directed by USCIS. The beneficiary's address should not simply be assumed to update automatically because it appears on another form.",
+          "If USCIS has already approved the petition and forwarded it to the Department of State for consular processing, the petitioner should also follow the National Visa Center's contact instructions where applicable.",
+        ],
+      },
+      {
+        h3: "If your case has reached the National Visa Center",
+        paragraphs: [
+          "Once NVC has created the immigrant visa case, make sure the email addresses associated with the case remain accessible and accurate.",
+          "NVC posts case updates and requests in the Consular Electronic Application Center (CEAC). When a new message is posted, NVC sends an email alert to the addresses listed on the case. Applicants should still sign in to CEAC and read the actual message rather than relying only on the email notification.",
+          "You can update email addresses through the Email Addresses section of your CEAC account. For changes to mailing addresses or phone numbers associated with the case, follow NVC's instructions and use its Public Inquiry Form.",
+        ],
+        bulletList: [
+          "Keep the petitioner's current email address accessible.",
+          "Make sure the principal applicant can access the email address associated with the case.",
+          "Update email addresses through CEAC when the case is at NVC.",
+          "Use the appropriate USCIS or NVC process for address and phone number changes.",
+          "Make sure important case messages are not being sent to an email account that is no longer monitored.",
+        ],
+        callout: {
+          type: "warning",
+          title: "Do not rely on one address update",
+          text: "USCIS and NVC have separate case-handling systems. Follow the instructions of the agency currently handling your petition or immigrant visa case, and check whether another agency also needs to be notified.",
+        },
+      },
+      {
+        id: "nvc-responsibilities",
+        h2: "Understand Your Responsibilities Once Your Case Reaches NVC",
+        paragraphs: [
+          "After USCIS approves an I-130 petition and forwards it for consular processing, the National Visa Center creates an immigrant visa case. NVC then sends a Welcome Letter containing the case number and invoice ID, which are used to access the Consular Electronic Application Center (CEAC).",
+          "Keep the Welcome Letter safe and make sure the petitioner and principal beneficiary know how to access the case. CEAC is where applicants can review case information, read NVC messages, and complete the required processing steps when instructed.",
+        ],
+      },
+      {
+        h3: "Monitor your CEAC account and official messages",
+        paragraphs: [
+          "NVC posts messages in CEAC when there is an update to the case or additional information is required. These messages may contain instructions about fees, visa applications, supporting documents, or other case-specific actions.",
+          "Check the Messages section of your CEAC account and read each notice carefully. If NVC requests additional information or documents, follow the instructions and deadlines stated in the message.",
+          "If you have a question that is not answered by the official FAQs, use the NVC Public Inquiry Form. Before submitting an inquiry, review NVC's published processing timeframes and avoid sending repeated inquiries about the same issue.",
+        ],
+      },
+      {
+        h3: "Understand the NVC one-year contact guidance",
+        paragraphs: [
+          "The Department of State provides guidance for keeping an NVC immigrant visa case active. If a case is being processed at NVC and more than one year passes without contact, submitted fees, forms, and documents may expire, and the case may enter the pre-termination process.",
+          "NVC explains that applicants can maintain contact through appropriate case activity in CEAC, such as accessing the case or submitting required fees or documents. It also states that applicants do not need to contact NVC to keep a case active if they have received notification that their case is documentarily complete.",
+          "This guidance applies to cases that have reached NVC processing. It does not mean that every F-4 applicant must contact NVC every year while the petition is still waiting for visa availability and has not reached the relevant NVC processing stage.",
+        ],
+        callout: {
+          type: "warning",
+          title: "Do not ignore a notice that your visa is available",
+          text: "The one-year contact guidance for an NVC case is separate from the statutory requirement under INA section 203(g). After notice of visa availability, failure to apply for an immigrant visa within the required one-year period can put the petition at risk of termination. The Department of State explains that reinstatement may be possible in certain circumstances if the applicant establishes, within two years of the notice, that the failure to apply was for reasons beyond their control.",
+        },
+        table: {
+          headers: ["Situation", "What you should understand"],
+          rows: [
+            [
+              "Priority date is still waiting and the case has not reached NVC processing",
+              "Keep your petition records and contact information current. Do not send unnecessary annual inquiries.",
+            ],
+            [
+              "NVC has created the case and processing is underway",
+              "Monitor CEAC, read messages, and follow NVC's case-activity guidance.",
+            ],
+            [
+              "NVC has confirmed documentary completion",
+              "NVC says you do not need to contact it simply to keep the case active while it remains documentarily complete.",
+            ],
+            [
+              "You receive notice that a visa is available",
+              "Read the notice and take the required action within the applicable period. Do not ignore it.",
+            ],
+          ],
+        },
+      },
+      {
+        callout: {
+          type: "info",
+          title: "Follow the instructions for your actual case stage",
+          text: "NVC processing requirements are not identical for every case. Use your official notices, CEAC messages, and NVC instructions rather than relying on general advice or another applicant's timeline.",
+        },
+      },
+      {
+        id: "children-approaching-21",
+        h2: "Pay Attention to Children Approaching Age 21",
+        paragraphs: [
+          "For many F-4 families, one of the most important issues during the waiting period is the age of a child who may qualify as a derivative applicant.",
+          "The principal beneficiary's spouse and qualifying unmarried children under 21 may be eligible to immigrate as derivative family members. However, a child who turns 21 during the immigration process may face an age-out issue.",
+          "The Child Status Protection Act (CSPA) may protect certain children from aging out, but protection is not automatic. Eligibility depends on the applicable age calculation, the child's marital status, and the requirement to seek to acquire lawful permanent resident status within the required period.",
+        ],
+      },
+      {
+        h3: "How the CSPA age calculation works",
+        paragraphs: [
+          "For family-preference cases, including F-4, the general CSPA formula is:",
+          "The petition-pending period generally means the time between the date USCIS properly received the petition and the date it approved the petition.",
+          "For family-preference cases, the date a visa becomes available for the CSPA calculation is generally the later of the petition approval date or the first day of the month when the priority date is current under the Final Action Dates chart for the relevant category and chargeability area.",
+          "A child must also remain unmarried and satisfy the applicable one-year sought-to-acquire requirement. Certain extraordinary circumstances may affect how that requirement is applied, but applicants should not assume an exception will be granted.",
+        ],
+        callout: {
+          type: "info",
+          title: "General CSPA age formula",
+          text: "Age when a visa becomes available − Time the petition was pending with USCIS = CSPA age",
+        },
+        cta: {
+          headline: "Want to Evaluate Your Child's CSPA Age?",
+          description:
+            "Rahvana's CSPA Calculator helps you estimate your child's age under the Child Status Protection Act using relevant petition and visa availability dates. Understand the calculation and explore whether your child may qualify for age protection.",
+          buttonText: "Use CSPA Calculator →",
+          buttonHref: "/cspa-age-checker",
+          badge: "CSPA Age Calculator",
+        },
+      },
+      {
+        h3: "What families should do",
+        image: {
+          url: "/assets/images/blog/blog5-image2.png",
+          alt: "A child's age timeline showing petition filing, USCIS approval, visa availability, and the CSPA age calculation",
+          caption:
+            "CSPA may protect certain derivative children from aging out, but the calculation and other eligibility requirements must be assessed individually.",
+        },
+        imageType: "full",
+        bulletList: [
+          "Keep the child's exact date of birth available.",
+          "Retain the I-130 receipt notice and approval notice, including their dates.",
+          "Monitor the F-4 Final Action Dates chart and the relevant chargeability column.",
+          "Do not assume that filing the I-130 before a child's 21st birthday automatically protects the child.",
+          "Seek an individual CSPA assessment when the child is approaching 21 or a visa appears to become available.",
+          "Pay close attention to the applicable one-year sought-to-acquire requirement when visa availability occurs.",
+        ],
+        callout: {
+          type: "warning",
+          title: "Do not wait until the child's 21st birthday",
+          text: "CSPA eligibility depends on specific dates and requirements. If a derivative child is approaching 21, review the case early and seek qualified immigration guidance rather than relying on assumptions.",
+        },
+      },
+      {
+        id: "family-circumstances",
+        h2: "Report Important Changes in Your Family Circumstances",
+        paragraphs: [
+          "Family circumstances can change considerably during a long F-4 waiting period. Marriage, the birth of a child, and changes involving derivative applicants can affect the information associated with the case.",
+          "Keep records of important family changes and follow USCIS, NVC, or consular instructions for reporting them. Do not assume that a family member is automatically added to an immigrant visa case simply because they may qualify as a derivative.",
+        ],
+      },
+      {
+        h3: "Marriage of the principal beneficiary",
+        paragraphs: [
+          "The F-4 category allows a U.S. citizen to petition for a brother or sister, and the principal beneficiary may have a qualifying spouse and unmarried children under 21 who can apply as derivatives.",
+          "The principal beneficiary's marriage does not, by itself, change the underlying F-4 sibling relationship. However, the spouse's information and eligibility must be addressed through the appropriate case process.",
+          "If the principal beneficiary marries while the petition is waiting, keep the marriage certificate and follow the relevant instructions when updating USCIS or NVC. Do not wait until the interview to disclose a significant family change.",
+        ],
+      },
+      {
+        h3: "Birth of a child",
+        paragraphs: [
+          "If the principal beneficiary has a child during the waiting period, keep the child's birth certificate and other relevant records.",
+          "A qualifying child may be eligible to apply as a derivative family member. Once the case reaches NVC, CEAC provides a process for adding eligible derivative applicants. The applicant must still complete the required application, fee, and document steps.",
+          "If the case has already been scheduled for an interview, follow the instructions of the U.S. Embassy or Consulate handling the case rather than assuming the change can still be made through NVC.",
+        ],
+      },
+      {
+        h3: "Changes involving derivative children",
+        paragraphs: [
+          "A derivative child generally must remain unmarried and meet the applicable age requirements, including any CSPA protection that may apply.",
+          "Marriage can affect a child's eligibility even when the child may otherwise qualify for CSPA protection. If a derivative child's circumstances change, obtain guidance before assuming they can remain on the case.",
+        ],
+        callout: {
+          type: "tip",
+          title: "Keep family records current",
+          text: "Maintain copies of relevant birth and marriage certificates and follow official instructions when adding or updating derivative applicants. Accurate family information helps avoid confusion during later processing.",
+        },
+      },
+      {
+        id: "petitioner-death",
+        h2: "What Happens If the Petitioner Passes Away?",
+        paragraphs: [
+          "The death of the U.S. citizen petitioner can have serious consequences for an F-4 petition. The available options depend on whether USCIS approved the I-130 before the petitioner's death and whether the beneficiary meets the requirements for a possible form of relief.",
+          "Families should not assume that an F-4 petition automatically continues unchanged after the petitioner passes away. The petition's status and the beneficiary's circumstances need to be reviewed.",
+        ],
+      },
+      {
+        h3: "If USCIS approved the petition before the petitioner's death",
+        paragraphs: [
+          "The principal beneficiary of an approved Form I-130 may be able to request humanitarian reinstatement after the petitioner's death.",
+          "Humanitarian reinstatement is discretionary. USCIS considers the circumstances and supporting evidence before deciding whether reinstatement is appropriate. Approval is not guaranteed.",
+          "There is no separate form or filing fee to request humanitarian reinstatement. USCIS instructs the beneficiary to submit a written request with supporting evidence to the office that originally approved the petition.",
+          "If Form I-864, Affidavit of Support, is required, the beneficiary generally needs a qualifying substitute sponsor. The substitute sponsor must meet the applicable immigration status, age, and qualifying relationship requirements.",
+        ],
+        bulletList: [
+          "The beneficiary's name and the deceased petitioner's name.",
+          "The I-130 receipt number and a copy of the approval notice.",
+          "The petitioner's death certificate, with a certified translation if required.",
+          "A Form I-864 from a qualifying substitute sponsor, if required.",
+          "Supporting evidence explaining why humanitarian reinstatement should be granted.",
+        ],
+      },
+      {
+        h3: "If the petitioner dies while the I-130 is still pending",
+        paragraphs: [
+          "USCIS states that humanitarian reinstatement is not available when the petitioner dies before the I-130 is approved.",
+          "A separate provision, INA section 204(l), may provide relief in certain circumstances. Among its requirements, the beneficiary generally must have been residing in the United States when the qualifying relative died and must continue residing in the United States when USCIS makes its decision.",
+          "This means that INA section 204(l) should not be presented as an automatic solution for an F-4 beneficiary living outside the United States. The beneficiary's residence, petition status, and other eligibility requirements matter.",
+        ],
+        callout: {
+          type: "warning",
+          title: "Seek legal guidance promptly",
+          text: "Humanitarian reinstatement and INA section 204(l) have different eligibility requirements. If the petitioner passes away, consult an experienced U.S. immigration attorney to assess the petition and any available options.",
+        },
+      },
+      {
+        id: "maintenance-checklist",
+        h2: "A Practical F-4 Petition Maintenance Checklist",
+        paragraphs: [
+          "You do not need to take constant action during the entire F-4 waiting period. However, a simple review routine can help you keep important records organized and respond when official action is required.",
+          "Use this checklist to review the information associated with your petition. Some items apply only after USCIS has approved the petition and NVC has created the immigrant visa case.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog5-image3.png",
+          alt: "An F-4 petition maintenance checklist covering immigration records, contact details, family changes, and official case notices",
+          caption:
+            "A simple review of your petition records, contact information, family circumstances, and official notices can help you stay prepared during the waiting period.",
+        },
+        imageType: "full",
+      },
+      {
+        h3: "Keep these records safe",
+        bulletList: [
+          "I-130 receipt notice and priority date.",
+          "I-130 approval notice, once issued.",
+          "Copies of important USCIS correspondence.",
+          "NVC Welcome Letter and case information, once received.",
+          "Copies of important NVC messages and submitted documents.",
+        ],
+      },
+      {
+        h3: "Review your contact information",
+        bulletList: [
+          "Keep the petitioner's address current with USCIS when required.",
+          "Follow the appropriate process when the beneficiary's address changes.",
+          "Keep the email addresses associated with the NVC case accessible.",
+          "Check CEAC messages once NVC has created your case.",
+        ],
+      },
+      {
+        h3: "Monitor family circumstances",
+        bulletList: [
+          "Keep track of children approaching age 21.",
+          "Review potential CSPA eligibility using the actual petition and visa availability dates.",
+          "Keep records of births, marriages, and other relevant family changes.",
+          "Follow official instructions when adding or updating derivative applicants.",
+        ],
+      },
+      {
+        h3: "Respond to official notices",
+        bulletList: [
+          "Read USCIS and NVC notices carefully.",
+          "Respond to requests within the deadlines stated in official notices.",
+          "Follow NVC's case-activity guidance when processing has begun.",
+          "Take action promptly when notified that a visa is available.",
+        ],
+        callout: {
+          type: "info",
+          title: "Make a simple monthly review",
+          text: "You can review your records, contact information, and the latest Visa Bulletin periodically without sending unnecessary inquiries to USCIS or NVC. Take action when an official notice or a change in your circumstances requires it.",
+        },
+      },
+      {
+        id: "final-thoughts",
+        h2: "Final Thoughts",
+        paragraphs: [
+          "A long F-4 waiting period does not mean that you need to submit paperwork every month or repeatedly contact immigration authorities. It does mean that you should remain organized, keep your contact information accurate, monitor your case when it reaches NVC, and pay attention to family changes that could affect eligibility.",
+          "The most important step is to respond to official notices and follow the instructions that apply to your specific case. Keeping your records and family information current can help you avoid preventable complications when your F-4 petition moves forward.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need to contact USCIS every year while my F-4 petition is waiting?",
+        answer:
+          "Generally, no. You do not need to contact USCIS every year simply because your F-4 priority date is waiting. Keep your records and contact information current, monitor official notices, and follow the instructions of the agency handling your case.",
+      },
+      {
+        question: "Do I need to contact NVC every year to keep my F-4 case active?",
+        answer:
+          "NVC provides one-year case-activity guidance for immigrant visa cases that have reached its processing stage. If more than one year passes without contact, submitted fees, forms, and documents may expire and the case may enter pre-termination. NVC says applicants do not need to contact it simply to keep a case active after receiving notification that the case is documentarily complete. Follow the guidance that applies to your case status.",
+      },
+      {
+        question: "What happens if I do not respond to NVC after my F-4 visa becomes available?",
+        answer:
+          "INA section 203(g) provides for termination of an immigrant visa registration when an applicant fails to apply for an immigrant visa within one year after notice of visa availability. The Department of State explains that reinstatement may be possible if the applicant establishes within two years of the notice that the failure to apply was for reasons beyond their control. Do not ignore a notice that your visa is available.",
+      },
+      {
+        question: "How do I update my address while my F-4 petition is pending?",
+        answer:
+          "The correct process depends on whether your petition is still with USCIS or has reached NVC. A petitioner should follow USCIS address-change instructions. If the beneficiary moves, USCIS directs petitioners to contact the USCIS Contact Center or the office handling the case. Once the case is at NVC, use the appropriate NVC contact process for address and phone number changes.",
+      },
+      {
+        question: "How can I update my email address with NVC?",
+        answer:
+          "If your case is available in CEAC, use the Email Addresses section on the case summary page to add, change, or remove email addresses associated with the applicant, petitioner, or third-party agent. Keep these addresses accessible because NVC sends email alerts when it posts new case messages.",
+      },
+      {
+        question: "Can a child age out while an F-4 petition is waiting?",
+        answer:
+          "Yes. A derivative child may turn 21 during the F-4 waiting period. The Child Status Protection Act may protect certain children, but eligibility depends on the CSPA age calculation, the child's unmarried status, and the applicable one-year sought-to-acquire requirement. Protection is not automatic.",
+      },
+      {
+        question:
+          "Does filing an I-130 before my child turns 21 automatically protect them under CSPA?",
+        answer:
+          "No. Filing the petition before the child's 21st birthday does not automatically guarantee CSPA protection. The calculation generally subtracts the time the petition was pending with USCIS from the child's age when a visa becomes available. The child must also meet the other applicable requirements.",
+      },
+      {
+        question: "Can I add a child born during the F-4 waiting period to my case?",
+        answer:
+          "A child who qualifies as a derivative applicant may be added through the appropriate process. When the case is at NVC, CEAC provides an option to add eligible derivative family members. The child will need the required visa application, fees, and supporting civil documents. If the case has already been scheduled for an interview, follow the instructions of the U.S. Embassy or Consulate.",
+      },
+      {
+        question: "Does the principal F-4 beneficiary's marriage cancel the petition?",
+        answer:
+          "The principal beneficiary's marriage does not, by itself, change the underlying F-4 sibling relationship. However, the spouse may qualify as a derivative applicant, and the family should follow the appropriate USCIS or NVC process to update the case information and complete any required steps.",
+      },
+      {
+        question: "What happens if the U.S. citizen petitioner dies after the I-130 is approved?",
+        answer:
+          "The principal beneficiary may be able to request humanitarian reinstatement. This is a discretionary decision made by USCIS and is not guaranteed. If an Affidavit of Support is required, a qualifying substitute sponsor may be needed. The beneficiary should review the circumstances with an experienced immigration attorney.",
+      },
+      {
+        question:
+          "Can an F-4 petition continue if the petitioner dies before USCIS approves the I-130?",
+        answer:
+          "Humanitarian reinstatement is not available when the petitioner dies before the I-130 is approved. INA section 204(l) may provide relief in certain circumstances, but it has separate requirements, including U.S. residence requirements. It is not an automatic option for beneficiaries living abroad.",
+      },
+      {
+        question: "Should I submit new documents to USCIS while my F-4 priority date is waiting?",
+        answer:
+          "Do not submit unsolicited documents simply because the priority date is waiting. Follow USCIS or NVC instructions if you receive a request or if a relevant change in your case requires an update. Keep important documents organized so they are available when needed.",
+      },
+    ],
+    cta: {
+      headline: "Want to Stay Organized Throughout Your F-4 Visa Journey?",
+      description:
+        "Keep track of important documents, understand your next steps, and manage your family immigration journey with Rahvana's guided tools.",
+      buttonText: "Explore F4 Journey →",
+      buttonHref: "/visa-category/f4-journey",
+      badge: "F-4 Journey Support",
+    },
+    sidebarCta: {
+      title: "Have Questions About Your F-4 Petition?",
+      description:
+        "Get personalized guidance on petition updates, family changes, and important steps during the waiting period.",
+      buttonText: "Book Consultation →",
+      buttonHref: "/book-consultation",
+    },
+    showSocialShare: true,
+    showTableOfContents: true,
+    showFaqs: true,
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
