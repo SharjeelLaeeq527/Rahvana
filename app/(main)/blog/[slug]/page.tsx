@@ -12,6 +12,7 @@ import ArticleSocialShare from "@/components/blog/ArticleSocialShare";
 import StickyShareSidebar from "@/components/blog/StickyShareSidebar";
 import MobileDraggableShare from "@/components/blog/MobileDraggableShare";
 import BlogCommentsSection from "@/components/blog/comments/BlogCommentsSection";
+import VisaBulletinComparison from "@/components/blog/VisaBulletinComparison";
 import { cn } from "@/lib/utils";
 import {
   Clock,
@@ -51,7 +52,7 @@ function renderFormattedContent(text: string): React.ReactNode {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary font-medium underline underline-offset-4 hover:opacity-80 transition-opacity"
+            className="text-primary font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
           >
             {label}
           </a>
@@ -59,7 +60,7 @@ function renderFormattedContent(text: string): React.ReactNode {
           <Link
             key={`link-${match.index}`}
             href={url}
-            className="text-primary font-medium underline underline-offset-4 hover:opacity-80 transition-opacity"
+            className="text-primary font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
           >
             {label}
           </Link>
@@ -361,7 +362,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                       {isSided ? (
                         <div className="flow-root space-y-4">
                           {/* Floated Sided Image on the Right */}
-                          <figure className="my-2 space-y-2 lg:float-right lg:ml-8 lg:mb-4 lg:w-[42%] lg:max-w-[520px]">
+                          <figure className="my-2 space-y-2 lg:float-right lg:mb-4 lg:ml-8 lg:w-[42%] lg:max-w-[520px]">
                             <div className="border-border/70 bg-card/30 overflow-hidden rounded-2xl border shadow-sm">
                               <Image
                                 src={section.image!.url}
@@ -423,6 +424,10 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                               </p>
                             ))}
                         </>
+                      )}
+
+                      {section.visaBulletinComparison && (
+                        <VisaBulletinComparison {...section.visaBulletinComparison} />
                       )}
 
                       {/* Optional Comparison Table */}
@@ -541,7 +546,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                             )}
                           </div>
                           {section.callout.text && (
-                            <p className="text-xs leading-relaxed text-slate-200 sm:text-sm whitespace-pre-line">
+                            <p className="text-xs leading-relaxed whitespace-pre-line text-slate-200 sm:text-sm">
                               {renderFormattedContent(section.callout.text)}
                             </p>
                           )}
@@ -659,7 +664,6 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </article>
-      
     </>
   );
 }

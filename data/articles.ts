@@ -48,6 +48,13 @@ export interface ArticleTOCItem {
   title?: string;
 }
 
+export interface ArticleVisaBulletinComparison {
+  bulletinMonth: string;
+  chargeability: string;
+  finalActionDate: string;
+  datesForFilingDate: string;
+}
+
 export interface ArticleSection {
   id?: string;
   h2?: string;
@@ -60,6 +67,7 @@ export interface ArticleSection {
   image?: ArticleImage;
   imageType?: "full" | "sided";
   cta?: ArticleCTA;
+  visaBulletinComparison?: ArticleVisaBulletinComparison;
 }
 
 export interface Article {
@@ -1024,6 +1032,357 @@ export const ARTICLES: Article[] = [
       "ir1-vs-cr1-visa-difference-pakistan",
       "ir5-visa-guide-bring-parents-to-united-states",
     ],
+  },
+  {
+    id: "art-004",
+    slug: "f4-visa-priority-date-visa-bulletin",
+    title: "F-4 Visa Priority Date and Visa Bulletin: How to Understand Your Place in the Queue",
+    bluf: "Your F-4 priority date is generally the date USCIS properly received your U.S. citizen sibling's Form I-130 petition. It establishes your place in the family-sponsored visa queue. The Department of State publishes a Visa Bulletin each month with two important dates: Final Action Dates, which indicate when a visa number may be available for final action, and Dates for Filing, which can indicate when the National Visa Center may invite eligible applicants to submit documents. These dates are not interview predictions, and becoming current does not by itself guarantee an interview or visa approval.",
+    description:
+      "Understand the F-4 sibling visa priority date, how to read the U.S. Visa Bulletin, the difference between Final Action Dates and Dates for Filing, and what happens when your priority date becomes current. Includes a Pakistan-focused example.",
+    category: "NVC & Documents",
+    author: {
+      name: "Rahvana Legal Research & Consular Strategy Team",
+      title: "Senior U.S. Consular Immigration Strategists",
+    },
+    publishedAt: "2026-12-17",
+    updatedAt: "2026-12-17",
+    readTime: "8 min read",
+    keywords: [
+      "F4 visa priority date",
+      "F4 visa bulletin",
+      "F4 sibling visa Pakistan",
+      "F4 visa waiting list",
+      "Final Action Dates F4",
+      "Dates for Filing F4",
+      "how to check F4 priority date",
+      "Pakistan F4 visa category",
+      "NVC F4 visa process",
+      "US sibling visa priority date",
+    ],
+    heroImage: "/assets/images/blog/blog4-image.png",
+    heroImageAlt:
+      "Guide to understanding the F-4 sibling visa priority date and U.S. Visa Bulletin",
+    tableOfContents: [
+      { id: "f4-category", title: "1. What Is the F-4 Visa Category?" },
+      { id: "priority-date", title: "2. What Is a Priority Date?" },
+      { id: "visa-bulletin", title: "3. What Is the Visa Bulletin?" },
+      {
+        id: "two-important-dates",
+        title: "4. Final Action Dates vs. Dates for Filing",
+      },
+      {
+        id: "check-priority-date",
+        title: "5. How to Check Your F-4 Priority Date",
+      },
+      {
+        id: "visa-bulletin-movement",
+        title: "6. Why Visa Bulletin Dates Move",
+      },
+      {
+        id: "when-current",
+        title: "7. What Happens When Your Priority Date Becomes Current?",
+      },
+      {
+        id: "common-mistakes",
+        title: "8. Common Mistakes F-4 Applicants Should Avoid",
+      },
+    ],
+    sections: [
+      {
+        id: "f4-category",
+        h2: "What Is the F-4 Visa Category?",
+        paragraphs: [
+          "The F-4 visa is the **Fourth Family Preference** category in the U.S. family-based immigration system. It allows a U.S. citizen who is at least 21 years old to petition for a brother or sister to immigrate to the United States as a lawful permanent resident.",
+          "Unlike immediate-relative categories, F-4 visas are subject to annual numerical limits. The law provides 65,000 visas for the fourth preference category, plus any numbers not required by the first three family-sponsored preference categories. Because demand can exceed the number of visas available, applicants are placed in a queue and must wait for a visa number to become available.",
+          "An approved Form I-130 establishes that USCIS has approved the qualifying sibling relationship for the petition. However, approval does not mean an immigrant visa is immediately available. That is why the priority date and Visa Bulletin matter throughout the F-4 process.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog4-image.png",
+          alt: "Overview of the F-4 sibling visa process, representing a U.S. citizen's petition for a brother or sister and the family immigration journey.",
+          caption:
+            "The F-4 visa allows eligible U.S. citizens to petition for their brothers and sisters, subject to annual visa limits and availability.",
+        },
+        imageType: "full",
+        callout: {
+          type: "info",
+          title: "Keep these two milestones separate",
+          text: "I-130 approval confirms the petition has been approved. Visa availability is a separate step controlled by the numerical limits and the applicant's priority date. A petition can be approved while the applicant is still waiting for a visa number.",
+        },
+      },
+      {
+        id: "priority-date",
+        h2: "What Is a Priority Date?",
+        paragraphs: [
+          "Your **priority date** is the date used to establish your place in the family-sponsored visa queue. For a standard F-4 petition filed with USCIS, it is generally the date USCIS properly receives the Form I-130, Petition for Alien Relative.",
+          "Think of it as your place marker in the queue. It does not tell you the exact month or year you will receive an interview. Instead, it gives you a date to compare against the relevant cutoff date published in the Visa Bulletin.",
+          "For example, if USCIS properly received your sibling's I-130 petition on **15 October 2012**, that date would generally be your priority date. You would compare 15 October 2012 with the F-4 dates in the Visa Bulletin to understand whether your case has reached the relevant stage of visa availability.",
+          "In the usual F-4 process, no. Approval of the I-130 does not normally create a new priority date. The original priority date remains the date used to determine the petition's place in the preference-category queue.",
+          "You can usually find the priority date on the Form I-797 Notice of Action issued for the petition. Keep this notice in your records and check that the date is recorded correctly.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog4-image1.png",
+          alt: "Timeline showing I-130 filing, priority date, petition approval, and later visa availability",
+          caption:
+            "The priority date is generally established when the properly filed family petition is received by USCIS. Petition approval and visa availability are separate milestones.",
+        },
+        imageType: "sided",
+        h3: "Does the priority date change after I-130 approval?",
+        callout: {
+          type: "tip",
+          title: "Keep your I-797 notice safe",
+          text: "Save a copy of the I-130 receipt or approval notice. It contains important case information, including the priority date you will need when checking the Visa Bulletin.",
+        },
+      },
+      {
+        id: "visa-bulletin",
+        h2: "What Is the U.S. Visa Bulletin?",
+        paragraphs: [
+          "The **Visa Bulletin** is a monthly publication from the U.S. Department of State. It shows when immigrant visa numbers are available for preference categories that are subject to annual limits, including F-4.",
+          "The bulletin organizes applicants by preference category and chargeability area. To check an F-4 case, you need to find the F-4 row and then use the column that applies to the applicant's country of chargeability.",
+          "For most applicants born in Pakistan, the relevant column is **All Chargeability Areas Except Those Listed**, because Pakistan is not shown as a separate country column in the family-sponsored charts. Visa chargeability is generally based on the applicant's place of birth, not simply their current residence or citizenship. Certain exceptions, including cross-chargeability in qualifying family situations, may apply.",
+          "The Visa Bulletin contains two separate family-sponsored charts: **Final Action Dates** and **Dates for Filing**. They are both important, but they do not mean the same thing.",
+        ],
+        table: {
+          headers: ["What to find", "Where to look"],
+          rows: [
+            ["Preference category", "Family-sponsored → F-4"],
+            [
+              "Chargeability",
+              "Usually All Chargeability Areas Except Those Listed for a Pakistan-born applicant",
+            ],
+            [
+              "Final Action Date",
+              "The chart used to assess whether a visa number may be available for final action",
+            ],
+            [
+              "Date for Filing",
+              "The chart used to assess when NVC document submission may begin after its notification",
+            ],
+          ],
+        },
+        callout: {
+          type: "warning",
+          title: "Do not use your current country of residence automatically",
+          text: "Living in Pakistan does not, by itself, determine your chargeability. The general rule is based on place of birth. If you were born in another country, or your family may qualify for cross-chargeability, check which column applies to your case.",
+        },
+      },
+      {
+        id: "two-important-dates",
+        h2: "Final Action Dates vs. Dates for Filing",
+        h3: "A practical example using the December 2026 bulletin",
+        paragraphs: [
+          "This is one of the most important distinctions in the Visa Bulletin. Both charts show cutoff dates, but each serves a different purpose.",
+
+          "**Final Action Dates — visa number availability:** This chart is used to determine when an immigrant visa number may be authorized for final action. For an oversubscribed category such as F-4, your priority date must be earlier than the listed cutoff date. Other case requirements and processing steps still apply.",
+
+          "**Dates for Filing — NVC document submission:** This chart can allow eligible consular applicants to begin the National Visa Center document-submission stage earlier. Applicants must wait for NVC's notification and follow its instructions. Reaching this date does not mean a visa number is available for final action.",
+
+          "The December 2026 Visa Bulletin listed the F-4 Final Action Date for All Chargeability Areas Except Those Listed as **22 October 2012**. The F-4 Date for Filing in the same chargeability column was **1 November 2012**.",
+
+          "Imagine an applicant whose priority date is **25 October 2012**. It is earlier than 1 November 2012, so the applicant falls before the Date for Filing cutoff in this example. However, it is not earlier than 22 October 2012, so the applicant does not fall before the Final Action Date cutoff.",
+
+          "This illustrates why an applicant may be able to move forward with NVC document submission while still waiting for a visa number to become available for final action. The applicant should still wait for NVC's instructions and follow the case-specific process.",
+
+          "For applicants applying for adjustment of status from inside the United States, USCIS announces which chart may be used for filing Form I-485 in a particular month. That is a separate filing rule. Most applicants completing the F-4 process through a U.S. embassy or consulate should follow the consular-processing instructions relevant to their case.",
+        ],
+        visaBulletinComparison: {
+          bulletinMonth: "December 2026",
+          chargeability: "All Chargeability Areas Except Those Listed",
+          finalActionDate: "22 Oct 2012",
+          datesForFilingDate: "01 Nov 2012",
+        },
+        table: {
+          headers: [
+            "Example priority date",
+            "Before 1 Nov 2012?",
+            "Before 22 Oct 2012?",
+            "What the comparison shows",
+          ],
+          rows: [
+            ["15 Oct 2012", "Yes", "Yes", "Before both cutoff dates"],
+            ["25 Oct 2012", "Yes", "No", "Before Dates for Filing, but not Final Action Date"],
+            ["1 Nov 2012", "No", "No", "Not earlier than either cutoff date"],
+          ],
+        },
+        callout: {
+          type: "info",
+          title: "Remember: earlier than means strictly earlier",
+          text: "If the cutoff date is 22 October 2012, a priority date of 21 October 2012 is earlier. A priority date of 22 October 2012 is not earlier. The same comparison rule applies to the Dates for Filing chart.",
+        },
+      },
+      {
+        id: "check-priority-date",
+        h2: "How to Check Your F-4 Priority Date",
+        paragraphs: [
+          "You do not need to estimate your priority date or calculate it from the petition approval date. Use the date recorded on your official USCIS notice, then compare it with the correct F-4 row and chargeability column in the Visa Bulletin.",
+        ],
+        numberedList: [
+          "Find your Form I-797 Notice of Action for the Form I-130 petition.",
+          "Locate the priority date printed on the notice and write it down in a clear date format.",
+          "Open the Department of State's Visa Bulletin for the month you want to check.",
+          "Go to the Family-Sponsored Preferences section and locate the F-4 row.",
+          "Identify the correct chargeability column. For most applicants born in Pakistan, this is All Chargeability Areas Except Those Listed.",
+          "Compare your priority date separately with the Final Action Date and the Date for Filing. Do not treat the two charts as interchangeable.",
+          "If your priority date is earlier than the relevant Date for Filing, wait for NVC's notification and instructions before submitting documents. If it is earlier than the Final Action Date, check your NVC case status and any remaining processing steps.",
+        ],
+        callout: {
+          type: "tip",
+          title: "Check the bulletin every month",
+          text: "Use the latest published bulletin rather than relying on a screenshot, an old social media post, or a date someone shared in a group. Always confirm the month and the F-4 chargeability column.",
+        },
+      },
+      {
+        id: "visa-bulletin-movement",
+        h2: "Why Do Visa Bulletin Dates Move?",
+        paragraphs: [
+          "Visa Bulletin cutoff dates are not fixed. The Department of State adjusts them based on visa demand, the number of immigrant visa numbers available, and the annual limits that apply to each category and country.",
+          "As a result, the F-4 cutoff date can move forward, remain unchanged, move backward, or become unavailable. Understanding these movements helps applicants avoid assuming that progress will happen at a steady pace.",
+          "**Retrogression** happens when a cutoff date moves backward instead of forward. For example, a cutoff date that was previously 1 November 2012 might later move back to 1 September 2012.",
+          "If that happens, an applicant whose priority date was earlier than the previous cutoff may no longer be earlier than the new cutoff. This can affect the timing of final visa action and, depending on the case stage, interview scheduling.",
+          "The Department of State may also make a category unavailable if the applicable annual or category limit is reached. These changes are one reason the Visa Bulletin should be checked regularly rather than treated as a fixed schedule.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog4-image3.png",
+          alt: "Comparison showing Visa Bulletin cutoff dates advancing, remaining unchanged, or moving backward.",
+          caption:
+            "Visa Bulletin cutoff dates can advance, stay the same, or retrogress depending on visa demand and availability.",
+        },
+        imageType: "sided",
+        table: {
+          headers: ["Movement", "What it means"],
+          rows: [
+            [
+              "Forward movement",
+              "The cutoff date advances to a later date, allowing more priority dates to fall before it.",
+            ],
+            ["No movement", "The cutoff date remains the same as in the previous bulletin."],
+            [
+              "Retrogression",
+              "The cutoff date moves backward, so some priority dates that previously fell before it may no longer do so.",
+            ],
+            [
+              "Unavailable (U)",
+              "No visa numbers are authorized for that category during the period shown.",
+            ],
+          ],
+        },
+        h3: "What is retrogression?",
+        callout: {
+          type: "warning",
+          title: "A cutoff date moving forward is not a guaranteed trend",
+          text: "A category can advance for several months and later slow down or retrogress. Past movement should not be treated as a reliable prediction of future movement or an individual interview date.",
+        },
+      },
+      {
+        id: "when-current",
+        h2: "What Happens When Your Priority Date Becomes Current?",
+        paragraphs: [
+          "Applicants often use the phrase **priority date is current** to mean that their priority date falls before the applicable cutoff date, or that the chart shows the category as current. The exact meaning depends on which Visa Bulletin chart is being discussed.",
+          "For an F-4 applicant processing through a U.S. embassy or consulate, reaching the Dates for Filing cutoff may allow the NVC document-submission stage to begin after NVC sends its notification and instructions. Reaching the Final Action Date means a visa number may be available for final action, but other case requirements still apply.",
+          "For that reason, being documentarily qualified does not by itself guarantee an immediate interview. Scheduling depends on visa availability and the appointment capacity and procedures of the consular post handling the case.",
+        ],
+        image: {
+          url: "/assets/images/blog/blog4-image2.png",
+          alt: "Visual showing the key stages of the F-4 petition journey, from petition filing through visa processing and final decision.",
+          caption:
+            "The F-4 process involves several distinct stages, and reaching visa availability does not automatically mean the visa is approved.",
+        },
+        imageType: "full",
+        numberedList: [
+          "The priority date reaches the applicable Dates for Filing cutoff, and NVC sends the applicant a notification with instructions when the case is eligible for document submission.",
+          "The applicant follows NVC instructions, pays the applicable fees, and submits the required forms and supporting documents.",
+          "NVC reviews the submitted information. When the required documentation is accepted, the case may become documentarily qualified (DQ).",
+          "The case waits for visa availability under the Final Action Dates chart and for interview scheduling by the relevant embassy or consulate.",
+          "When an interview is scheduled, the applicant follows the post's instructions for the medical examination, required documents, and interview.",
+          "The consular officer makes a decision after reviewing the case. Additional processing or documents may be required, and visa issuance is not guaranteed.",
+        ],
+        callout: {
+          type: "info",
+          title: "Current does not mean interview scheduled",
+          text: "Visa availability, NVC document review, documentary qualification, embassy interview capacity, and the outcome of the interview are distinct parts of the process. Reaching a cutoff date does not automatically complete these steps.",
+        },
+      },
+      {
+        id: "common-mistakes",
+        h2: "Common Mistakes F-4 Applicants Should Avoid",
+        bulletList: [
+          "**Confusing I-130 approval with visa availability.** An approved petition does not mean a visa number is immediately available.",
+          "**Checking only one chart.** Final Action Dates and Dates for Filing serve different purposes. Check the chart that applies to the stage of your case.",
+          "**Using the wrong chargeability column.** Chargeability is generally based on place of birth, not simply current residence or citizenship.",
+          "**Assuming a cutoff date includes the same date.** Your priority date must be earlier than the listed cutoff date; matching the cutoff date is not enough.",
+          "**Treating the Visa Bulletin as an interview calendar.** It does not provide an individual interview date or guarantee when an embassy will schedule a case.",
+          "**Relying on old dates or informal estimates.** Use the latest official bulletin and avoid treating past movement as a personal waiting-time prediction.",
+          "**Ignoring NVC messages.** When NVC sends case-specific instructions or requests, read them carefully and follow the steps and deadlines stated in the notice.",
+        ],
+        callout: {
+          type: "tip",
+          title: "A simple monthly habit",
+          text: "Keep your I-797 notice, priority date, NVC case information, and latest Visa Bulletin check together. Reviewing them monthly makes it easier to understand where your case stands without relying on guesses.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: "Does my F-4 priority date change after I-130 approval?",
+        answer:
+          "Generally, no. For a properly filed family-sponsored I-130 petition, the priority date is generally the date USCIS received the petition. Approval does not normally reset that date. Check the Form I-797 notice issued for the petition.",
+      },
+      {
+        question: "Does the Visa Bulletin update every month?",
+        answer:
+          "Yes. The U.S. Department of State publishes the Visa Bulletin monthly. The cutoff dates can move forward, remain unchanged, move backward through retrogression, or become unavailable. Always check the latest published month.",
+      },
+      {
+        question: "Can my F-4 priority date move backward?",
+        answer:
+          "Your original priority date generally remains the same, but the Visa Bulletin cutoff date can move backward. This is called retrogression. If the cutoff moves behind your priority date, your case may no longer be eligible for final action under that month's bulletin.",
+      },
+      {
+        question: "Does becoming current mean my F-4 visa is approved?",
+        answer:
+          "No. Becoming current means your priority date falls before the relevant cutoff date, or the category is listed as current. Visa availability is only one part of the process. NVC processing, interview scheduling, eligibility review, and the consular decision still matter.",
+      },
+      {
+        question: "Does the F-4 Visa Bulletin depend on my citizenship or country of residence?",
+        answer:
+          "Chargeability is generally based on the applicant's country of birth, not simply citizenship or current residence. Certain exceptions, including cross-chargeability through a qualifying spouse or parent, may apply. If your place of birth is not Pakistan, do not automatically use the All Chargeability Areas column without checking the applicable rules.",
+      },
+      {
+        question: "Can I predict my F-4 interview date from the Visa Bulletin?",
+        answer:
+          "No. The Visa Bulletin shows visa-number cutoff dates, not individual interview appointments. Interview scheduling also depends on visa availability, NVC case processing, documentary qualification, and the consular post's appointment capacity.",
+      },
+      {
+        question:
+          "What is the difference between being current under Dates for Filing and Final Action Dates?",
+        answer:
+          "Being before the Dates for Filing cutoff may allow an eligible consular applicant to begin submitting documents to NVC after receiving its instructions. Being before the Final Action Date means a visa number may be available for final action. The two dates serve different purposes.",
+      },
+      {
+        question: "Where can I find my F-4 priority date?",
+        answer:
+          "Look at the Form I-797 Notice of Action issued for the Form I-130 petition filed by your U.S. citizen sibling. The priority date is generally shown on that notice.",
+      },
+    ],
+    cta: {
+      headline: "Want to Stay Updated on Your F-4 Visa Priority Date?",
+      description:
+        "Understand Visa Bulletin movements, monitor your priority date, and stay informed about important changes that may affect your F-4 visa journey with Rahvana.",
+      buttonText: "Explore Visa Bulletin Monitor →",
+      buttonHref: "/iv-tool",
+      badge: "F-4 Visa Bulletin Tracking",
+    },
+    sidebarCta: {
+      title: "Need Help Understanding Your F-4 Case?",
+      description:
+        "Get personalized guidance to better understand your petition, priority date, and next steps in the family immigration process.",
+      buttonText: "Book Consultation →",
+      buttonHref: "/book-consultation",
+    },
+    showSocialShare: true,
+    showTableOfContents: true,
+    showFaqs: true,
   },
 ];
 
