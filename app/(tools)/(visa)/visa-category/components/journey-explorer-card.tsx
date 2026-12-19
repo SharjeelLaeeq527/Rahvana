@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Hourglass, CheckCircle2, Radio } from "lucide-react";
 import type { ExplorerJourneyCard as ExplorerJourneyCardType } from "../data/journeys";
 import { getJourneyHrefByType } from "@/lib/constants/routes";
+import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
 
 export function ExplorerJourneyCard({
   card,
@@ -26,6 +28,7 @@ export function ExplorerJourneyCard({
   className?: string;
 }) {
   const isLive = card.status === "Live" && card.href;
+  const [showAccessModal, setShowAccessModal] = useState(false);
 
   if (card.code === "K-1") {
     return <ComingSoonJourneyCard />;
@@ -113,15 +116,16 @@ export function ExplorerJourneyCard({
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            {/* Start Journey — Explore page only */}
+            {/* Open Journey — Explore page only */}
             {showStartJourney && (
-              <Link
-              href={getJourneyHrefByType(card.code) || "/visa-category/ir1-journey"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
+              <button
+                type="button"
+                onClick={() => setShowAccessModal(true)}
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
               >
-                Start Journey
+                Open Journey
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </button>
             )}
 
             {/* See Journey Plans */}
@@ -146,6 +150,16 @@ export function ExplorerJourneyCard({
           </button>
         )}
       </div>
+
+      {showStartJourney && (
+        <JourneyAccessModal
+          open={showAccessModal}
+          onOpenChange={setShowAccessModal}
+          journeyTitle={`${card.title} (${card.code})`}
+          viewJourneyHref={getJourneyHrefByType(card.code) || "/visa-category/ir1-journey"}
+          plansHref={`/pricing?visa=${encodeURIComponent(card.code)}`}
+        />
+      )}
     </motion.article>
   );
 }
