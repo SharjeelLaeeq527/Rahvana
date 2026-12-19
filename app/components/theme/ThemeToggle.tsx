@@ -31,12 +31,14 @@ export function ThemeToggle({ className }: { className?: string }) {
   const current = mounted ? theme : undefined;
 
   return (
-    <div className={cn("px-5 py-2.5", className)}>
-      <div className="text-subtle mb-2 text-xs font-semibold tracking-wide uppercase">Theme</div>
+    <div className={cn("px-5 py-3", className)}>
+      <div className="text-subtle mb-2 flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase">
+        <span>Appearance</span>
+      </div>
       <div
         role="radiogroup"
         aria-label="Theme"
-        className="border-line bg-surface-sunken grid grid-cols-3 gap-1 rounded-lg border p-1"
+        className="border-line bg-surface-sunken grid grid-cols-3 gap-1 rounded-xl border p-1"
       >
         {OPTIONS.map(({ value, label, Icon }) => {
           const selected = current === value;
@@ -48,10 +50,10 @@ export function ThemeToggle({ className }: { className?: string }) {
               aria-checked={selected}
               onClick={() => setTheme(value)}
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
+                "flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-150",
                 selected
-                  ? "bg-surface-raised text-strong shadow-sm"
-                  : "text-subtle hover:text-strong",
+                  ? "bg-surface-raised text-primary font-semibold shadow-sm ring-1 ring-primary/20"
+                  : "text-subtle hover:text-strong hover:bg-surface-raised/50",
               )}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -61,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         })}
       </div>
       {mounted && forcedLight && theme !== "light" && (
-        <p className="text-subtle mt-2 text-xs">This page is light only for now.</p>
+        <p className="text-subtle mt-2 text-[11px]">This page is light only for now.</p>
       )}
     </div>
   );

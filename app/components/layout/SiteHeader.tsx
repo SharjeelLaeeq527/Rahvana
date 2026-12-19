@@ -55,6 +55,7 @@ import { useAuth, UserProfile } from "@/app/context/AuthContext";
 import { NAV_DATA } from "./navigationData";
 import { ConfirmationModal } from "../shared/ConfirmationModal";
 import { ThemeToggle } from "../theme/ThemeToggle";
+import { HeaderThemeToggle } from "../theme/HeaderThemeToggle";
 import { requestNavigation } from "@/lib/guides/navigationGuardStore";
 import { ir1journeyHref, ir5journeyHref } from "@/lib/constants/routes";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -1843,16 +1844,19 @@ export function SiteHeader({
               </div>
             </div>
           ) : (
-            <HydrationSafeButton
-              onClick={() => onToggleAuth?.()}
-              className={`rounded-lg px-6 py-2 font-semibold shadow-md transition-all ${
-                isHomeHeroState
-                  ? "bg-white/50 text-[#6d9a9b] hover:bg-white/65"
-                  : "bg-primary hover:bg-primary/90 text-white"
-              }`}
-            >
-              LOGIN
-            </HydrationSafeButton>
+            <div className="flex items-center gap-2.5">
+              <HeaderThemeToggle />
+              <HydrationSafeButton
+                onClick={() => onToggleAuth?.()}
+                className={`rounded-lg px-6 py-2 font-semibold shadow-md transition-all ${
+                  isHomeHeroState
+                    ? "bg-white/50 text-[#6d9a9b] hover:bg-white/65"
+                    : "bg-primary hover:bg-primary/90 text-white"
+                }`}
+              >
+                LOGIN
+              </HydrationSafeButton>
+            </div>
           )}
         </div>
       </div>
