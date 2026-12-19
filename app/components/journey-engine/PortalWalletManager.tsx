@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { ShieldCheck, X, User } from "lucide-react";
+import { Loader } from "@/components/ui/spinner";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
 import { useCandidate } from "@/app/context/CandidateContext";
 
@@ -201,7 +202,7 @@ interface NvcFeeModalProps {
   isOpen: boolean;
   onClose: () => void;
   data: any;
-  onSave: (newData: any) => void;
+  onSave: (newData: any) => void | Promise<void>;
   applicants?: SubprofileApplicant[];
 }
 
@@ -242,6 +243,7 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
   }, [applicants, candidateCtx?.activeCandidate]);
 
   const [localData, setLocalData] = useState(data);
+  const [isSaving, setIsSaving] = useState(false);
   const [selectedApplicantId, setSelectedApplicantId] = useState<string>(
     effectiveApplicants[0]?.id || "principal"
   );
@@ -251,6 +253,7 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
     const justOpened = isOpen && !wasOpenRef.current;
     wasOpenRef.current = isOpen;
     if (!justOpened) return;
+    setIsSaving(false);
 
     const normalizeFee = (v: unknown) =>
       v === "Not Started" ? "Not paid" : v === "Pending" ? "In process" : String(v || "");
@@ -306,6 +309,16 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
     ? localData?.noteByApplicant?.[currentApplicant.id] ??
       (currentApplicant.isPrincipal && !hasPerApplicantEntries ? localData.note || "" : "")
     : localData.note || "";
+
+  const handleSaveClick = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    try {
+      await onSave(localData);
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-300 flex items-center justify-center p-5">
@@ -480,10 +493,22 @@ export const NvcFeeModal: React.FC<NvcFeeModalProps> = ({
             </div>
 
             <button
-              onClick={() => onSave(localData)}
-              className="mt-6 w-full rounded-[10px] bg-teal-600 p-[14px_24px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-px hover:bg-teal-700 active:translate-y-0"
+              type="button"
+              disabled={isSaving}
+              onClick={handleSaveClick}
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-[10px] bg-teal-600 p-[14px_24px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(47,111,212,0.35)] transition-all hover:-translate-y-px hover:bg-teal-700 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:translate-y-0"
             >
-              Save Payment Status
+              {isSaving ? (
+                <>
+                  <Loader
+                    size="sm"
+                    className="[&_div>div]:border-white/30 [&_div>div]:border-t-white [&_div>div]:border-b-white"
+                  />
+                  <span>Saving...</span>
+                </>
+              ) : (
+                "Save Payment Status"
+              )}
             </button>
           </div>
         </div>

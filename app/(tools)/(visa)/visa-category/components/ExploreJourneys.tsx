@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { roadmapData } from "@/data/roadmap";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
+import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
 
 // Mock Data
 type Journey = {
@@ -1136,6 +1137,7 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedProcess, setSelectedProcess] = useState("Consular");
   const [highlightedJourney, setHighlightedJourney] = useState<string | null>(null);
+  const [showAccessModal, setShowAccessModal] = useState(false);
   const [selectedJourneys, setSelectedJourneys] = useState<string[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isMatcherOpen, setIsMatcherOpen] = useState(false);
@@ -1790,21 +1792,12 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
                 <div className="p-6 border-t border-slate-100 flex items-center gap-3 bg-slate-50/50">
                   {highlightedJourney &&
                   ["ir1", "ir5", "f1", "germany-student"].includes(highlightedJourney) ? (
-                    <Link
-                      href={`/visa-category/${
-                        highlightedJourney === "ir1"
-                          ? "ir1-journey"
-                          : highlightedJourney === "ir5"
-                            ? "ir5-journey"
-                            : highlightedJourney === "f1"
-                              ? "f-1"
-                              : highlightedJourney
-                      }`}
+                    <Button
+                      onClick={() => setShowAccessModal(true)}
+                      className="bg-teal-700 hover:bg-teal-800 text-white shadow-sm shadow-teal-900/10 transition-all active:scale-95"
                     >
-                      <Button className="bg-teal-700 hover:bg-teal-800 text-white shadow-sm shadow-teal-900/10 transition-all active:scale-95">
-                        Start Journey
-                      </Button>
-                    </Link>
+                      Open Journey
+                    </Button>
                   ) : (
                     <Button
                       disabled
@@ -1827,6 +1820,30 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
                     <Plus className="w-4 h-4 mr-1.5" /> Compare
                   </Button>
                 </div>
+
+                {highlightedJourney && (
+                  <JourneyAccessModal
+                    open={showAccessModal}
+                    onOpenChange={setShowAccessModal}
+                    journeyTitle={JOURNEYS.find((j) => j.id === highlightedJourney)?.title}
+                    viewJourneyHref={`/visa-category/${
+                      highlightedJourney === "ir1"
+                        ? "ir1-journey"
+                        : highlightedJourney === "ir5"
+                          ? "ir5-journey"
+                          : highlightedJourney === "f1"
+                            ? "f-1"
+                            : highlightedJourney
+                    }`}
+                    plansHref={
+                      highlightedJourney === "ir1"
+                        ? "/pricing?visa=IR-1%20%2F%20CR-1"
+                        : highlightedJourney === "ir5"
+                          ? "/pricing?visa=IR-5"
+                          : "/pricing"
+                    }
+                  />
+                )}
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-6 md:p-8 text-center text-slate-400 h-full">

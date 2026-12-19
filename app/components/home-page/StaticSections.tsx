@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { FileText, Layout, Users, IdCard, Plane, ArrowRight, Loader2 } from "lucide-react";
+import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
 
 export function HomeSection({
   onNavigate,
@@ -8,6 +11,8 @@ export function HomeSection({
   onNavigate: (section: string) => void;
   isSignedIn: boolean;
 }) {
+  const [showJourneyModal, setShowJourneyModal] = useState(false);
+
   return (
     <section id="home" className="block">
       <div className="w-full px-6 py-8 md:py-12">
@@ -80,11 +85,18 @@ export function HomeSection({
             </p>
             <button
               className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
-              onClick={() => onNavigate("ir1-journey")}
+              onClick={() => setShowJourneyModal(true)}
               suppressHydrationWarning
             >
-              Start Journey →
+              Open Journey →
             </button>
+            <JourneyAccessModal
+              open={showJourneyModal}
+              onOpenChange={setShowJourneyModal}
+              journeyTitle="IR-1/CR-1 Spouse Visa"
+              onViewJourney={() => onNavigate("ir1-journey")}
+              plansHref="/pricing?visa=IR-1%20%2F%20CR-1"
+            />
           </div>
           <div className="relative rounded-xl border border-line bg-surface-raised p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">

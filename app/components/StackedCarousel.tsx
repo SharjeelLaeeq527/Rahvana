@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import HydrationSafeButton from "./HydrationSafeButton";
 import { useLanguage } from "../context/LanguageContext";
+import { JourneyAccessModal } from "./shared/JourneyAccessModal";
 
 interface Journey {
   category: string;
@@ -23,6 +24,7 @@ interface StackedCarouselProps {
 
 export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarouselProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedJourney, setSelectedJourney] = useState<Journey | null>(null);
   const { t } = useLanguage();
 
   const handleNext = () => {
@@ -167,7 +169,7 @@ export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarousel
                     onClick={(e) => {
                       e.stopPropagation();
                       if (journey.live) {
-                        onNavigate("ir1-journey");
+                        setSelectedJourney(journey);
                       } else {
                         onNotify();
                       }
@@ -179,7 +181,7 @@ export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarousel
                     }`}
                   >
                     {journey.live
-                      ? t("homePage.carousel.startJourney") || "Start Journey"
+                      ? t("homePage.carousel.openJourney") || "Open Journey"
                       : t("homePage.carousel.getEarlyAccess") || "Get Early Access"}
                   </HydrationSafeButton>
                 </div>
@@ -188,6 +190,15 @@ export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarousel
           })}
         </>
       </div>
+      <JourneyAccessModal
+        open={Boolean(selectedJourney)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedJourney(null);
+        }}
+        journeyTitle={selectedJourney?.title}
+        onViewJourney={() => onNavigate("ir1-journey")}
+        plansHref="/pricing?visa=IR-1%20%2F%20CR-1"
+      />
     </div>
   );
 };
