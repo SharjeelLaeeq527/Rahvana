@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PolicyData } from "@/lib/policy-data";
 import { SquareArrowOutUpRight, Info } from "lucide-react";
 import { ExpandableTooltip } from "@/app/components/shared/ExpandableTooltip";
+import TableOfContents from "@/app/components/shared/TableOfContents";
 
 interface PolicyPageProps {
   policy: PolicyData;
@@ -109,25 +110,13 @@ export default function PolicyPage({ policy }: PolicyPageProps) {
         <div className="rahvana-policy-layout">
           <aside className="rahvana-policy-sidebar">
             <div className="rahvana-policy-sidebar-inner custom-scrollbar">
-              <h2>Contents</h2>
-
-              <nav aria-label="Policy sections">
-                {policy.sections.map((section) => (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => scrollTo(section.id)}
-                    className={
-                      activeSection === section.id
-                        ? "rahvana-policy-contents-link is-active"
-                        : "rahvana-policy-contents-link"
-                    }
-                    aria-current={activeSection === section.id ? "location" : undefined}
-                  >
-                    {section.title}
-                  </button>
-                ))}
-              </nav>
+              <TableOfContents
+                items={policy.sections.map((section) => ({
+                  id: section.id,
+                  title: section.title,
+                }))}
+                title="Contents"
+              />
             </div>
           </aside>
 
