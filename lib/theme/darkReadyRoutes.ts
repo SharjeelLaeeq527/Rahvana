@@ -62,6 +62,7 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/book-appointment",
   "/police-verification",
   "/document-translation",
+  "/resources",
   // Marketing (Phase 7): pricing and the home page ("/" = home only)
   "/pricing",
   "/",
@@ -85,12 +86,11 @@ export const DARK_READY_PREFIXES: readonly string[] = [
 /**
  * Routes that are dark-ready as an exact path only, not the routes under them.
  * Used where the index page is converted but its children are not: the journey
- * explorer (children = journey dashboards), My Resources and the standalone
- * /tools, /guides, /services catalogs (children = tools, guides, resource pages).
+ * explorer (children = journey dashboards) and the standalone /tools, /guides,
+ * /services catalogs (children = tools and guides).
  */
 export const DARK_READY_EXACT: readonly string[] = [
   "/visa-category",
-  "/resources",
   "/tools",
   "/guides",
   "/services",

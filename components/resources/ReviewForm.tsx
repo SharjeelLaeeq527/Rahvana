@@ -5,8 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/app/context/AuthContext";
 
-const GOLD = "#d99a00";
-
 /**
  * "Write a review" island for /resources/[slug]. Lets a signed-in user submit
  * (or edit) their review for the tool. Reviews are moderated, so on success we
@@ -40,8 +38,8 @@ export default function ReviewForm({
     return (
       <Link
         href={`/login?redirect=${encodeURIComponent(pathname)}`}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-full border px-5 py-2.5 text-[13.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5"
-        style={{ borderColor: accent, color: accent }}
+        className="text-brand-text mt-6 inline-flex w-full items-center justify-center rounded-full border px-5 py-2.5 text-[13.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5"
+        style={{ borderColor: accent }}
       >
         Sign in to write a review
       </Link>
@@ -52,7 +50,10 @@ export default function ReviewForm({
     return (
       <div
         className="mt-6 rounded-2xl border p-4 text-[13px] leading-relaxed"
-        style={{ borderColor: `${accent}40`, backgroundColor: tint }}
+        style={{
+          borderColor: `color-mix(in srgb, ${accent} 25%, transparent)`,
+          backgroundColor: tint,
+        }}
       >
         <p className="text-foreground/90">
           Thanks, your review was submitted and is <strong>pending approval</strong>. It&apos;ll
@@ -129,7 +130,7 @@ export default function ReviewForm({
               onMouseEnter={() => setHover(n)}
               onMouseLeave={() => setHover(0)}
               className="text-[26px] leading-none transition-transform hover:scale-110"
-              style={{ color: active ? GOLD : "#d6d6d6" }}
+              style={{ color: active ? "var(--warning)" : "var(--line-strong)" }}
             >
               ★
             </button>
@@ -152,7 +153,7 @@ export default function ReviewForm({
       />
       <div className="mt-1 text-right text-[11px] text-muted-foreground">{body.length}/2000</div>
 
-      {error && <p className="mt-2 text-[12.5px] font-medium text-red-600">{error}</p>}
+      {error && <p className="text-danger mt-2 text-[12.5px] font-medium">{error}</p>}
 
       <input
         type="text"
