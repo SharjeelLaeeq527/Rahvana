@@ -2,6 +2,13 @@
 "use client";
 
 import { JOURNEY_STEP_SHELL } from "@/app/components/journey-engine/viewSpacing";
+import {
+  countDraftItems,
+  DraftFactsNotice,
+  FactCards,
+  LocationCards,
+  OfficialReferences,
+} from "@/app/components/journey-engine/components/GuideFactBlocks";
 import React, { useState } from "react";
 import {
   AlertTriangle,
@@ -504,8 +511,13 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
           </div>
         )}
 
+        {countDraftItems(guideData) > 0 && (
+          <DraftFactsNotice count={countDraftItems(guideData)} />
+        )}
         {guideData.alert && <AlertBanner alert={guideData.alert} />}
         {guideData.warning_banner && <WarningBanner text={guideData.warning_banner.text} />}
+        {guideData.fact_cards && <FactCards facts={guideData.fact_cards} />}
+        {guideData.location_cards && <LocationCards locations={guideData.location_cards} />}
         {guideData.noid_vs_rfe && <NoidVsRfe data={guideData.noid_vs_rfe} />}
         {guideData.common_rfe_reasons && (
           <EvidenceCategories data={guideData.common_rfe_reasons} />
@@ -513,6 +525,9 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
         {guideData.denial_options && <DenialOptions data={guideData.denial_options} />}
         {guideData.guide_steps && guideData.guide_steps.length > 0 && (
           <GuideSteps steps={guideData.guide_steps} />
+        )}
+        {guideData.official_references && (
+          <OfficialReferences references={guideData.official_references} />
         )}
         {guideData.after_submission && <OutcomesPanel data={guideData.after_submission} />}
         {guideData.after_noid_response && <OutcomesPanel data={guideData.after_noid_response} />}

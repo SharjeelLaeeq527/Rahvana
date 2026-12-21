@@ -30,7 +30,9 @@ export function getBaseVisaCategory(journeyTypeOrVisa?: string | null): VisaCate
   // "f4", "f-4", "F4" and the "f4-journey" slug (the generic fallback below would turn the
   // slug into "F4-JOURNEY").
   if (normalized.startsWith("f4")) return "F-4";
-  if (normalized === "f1") return "F-1 Student Visa";
+  // "F-1 Student Visa" is the VisaCategory value itself (candidate.visaCategory), so it must map
+  // to itself; without this it fell through to the generic branch and became "F-1 STUDENT VISA".
+  if (normalized === "f1" || normalized === "f1studentvisa") return "F-1 Student Visa";
 
   if (/^[a-zA-Z]+[0-9]+$/.test(cleaned)) {
     const formatted = cleaned.replace(/^([a-zA-Z]+)([0-9]+)$/, "$1-$2").toUpperCase();

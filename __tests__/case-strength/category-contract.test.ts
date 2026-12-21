@@ -28,7 +28,11 @@ const DIR = path.join(process.cwd(), "data", "visa-category");
  * Chapters-schema journeys that knowingly run on GENERIC_PROFILE for now.
  * Remove an entry when its `categories/<slug>.ts` is registered.
  */
-const AWAITING_PROFILE: Record<string, string> = {};
+const AWAITING_PROFILE: Record<string, string> = {
+  // F-1 has only Chapter 3 in the chapters schema so far (Chapters 1 and 2 are in progress).
+  // Its case-strength profile waits until all three chapters exist.
+  "f-1.json": "F-1 profile waits for Chapters 1 and 2",
+};
 
 interface JourneyJson {
   journey_type?: string;

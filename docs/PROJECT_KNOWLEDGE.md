@@ -199,8 +199,11 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
 - Any JSON with a `chapters[]` array (IR-5 today, future categories) ->
   **`RoadmapLayoutEngine`** (`app/components/journey-engine/`) — the generic
   chapters-schema renderer (internally "V3"; still types data as `RoadmapDataV3`).
-- Old `stages`-schema journeys (student visas f-1, germany, ...) -> inline **legacy
-  `Wizard`** fallback in the same page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`).
+- Old `stages`-schema journeys (germany, ...) -> inline **legacy `Wizard`** fallback in the same
+  page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`). F-1 moved to the chapters schema in
+  Dec 2026 (Chapter 3 only so far; Chapters 1 and 2 are in progress, legacy stages content is in
+  git history at commit `5b2014a7`). F-1 step keys are `step_3_f1_*`; the SEVIS 365-day window
+  helper is `lib/journey/f1/sevisFeeWindow.ts`.
 - IR-5 is production-gated by `IR5_ENABLED` (`lib/feature-flags.ts`); on prod, `ir-5`
   redirects to `ir1-journey`. F-4 is gated the same way by `F4_ENABLED`
   (`NEXT_PUBLIC_ENABLE_F4`); with the flag off `getJourneyHrefByType` returns `""` for F-4.
