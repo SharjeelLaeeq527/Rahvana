@@ -18,6 +18,7 @@ import { AllServiceRequestsModal } from "@/app/components/journey-engine/AllServ
 import { useQuickAccess } from "@/app/context/QuickAccessContext";
 import { useCandidate } from "@/app/context/CandidateContext";
 import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
+import { useJourneyPlan, type JourneyPlanState } from "@/app/context/useJourneyPlan";
 import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 import type { DashboardPersonal } from "./useDashboardPersonal";
 import { DesktopDashboard } from "./desktop/DesktopDashboard";
@@ -72,6 +73,9 @@ export interface DashboardSkinProps {
   personal: DashboardPersonal;
   actions: DashboardActions;
   nav: DashboardNav;
+  /** First-time free-tier guide pointing at Chapter 1. */
+  showChapterGuide?: boolean;
+  onDismissChapterGuide?: () => void;
 }
 
 export interface JourneyDashboardProps extends Omit<DashboardSkinProps, "nav"> {
@@ -105,6 +109,44 @@ export function JourneyDashboard({ state, onLaunchTool, renderApTracker, ...prop
 
   const { activeCandidateId, activeCandidate } = useCandidate();
   const { journeyCategory, candidateId: envCandidateId } = useJourneyEnvironment();
+  const journeyPlan = useJourneyPlan(state as JourneyPlanState);
+  const isFreeTier = journeyPlan.tier === "free";
+  const guideStorageKey = `rahvana_free_chapter_guide_seen_${props.journeyId || "default"}`;
+  const [chapterGuideDismissed, setChapterGuideDismissed] = useState(true);
+
+  useEffect(() => {
+    if (!isFreeTier) {
+      setChapterGuideDismissed(true);
+      return;
+    }
+    try {
+      setChapterGuideDismissed(window.localStorage.getItem(guideStorageKey) === "1");
+    } catch {
+      setChapterGuideDismissed(false);
+    }
+  }, [isFreeTier, guideStorageKey]);
+
+  const dismissChapterGuide = () => {
+    setChapterGuideDismissed(true);
+    try {
+      window.localStorage.setItem(guideStorageKey, "1");
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const showChapterGuide = isFreeTier && !chapterGuideDismissed && props.chapters.length > 0;
+  const wrappedActions: DashboardActions = {
+    ...props.actions,
+    onContinue: () => {
+      if (showChapterGuide) dismissChapterGuide();
+      props.actions.onContinue();
+    },
+    onOpenChapter: (chapterIndex: number) => {
+      if (chapterIndex === 0 && showChapterGuide) dismissChapterGuide();
+      props.actions.onOpenChapter(chapterIndex);
+    },
+  };
   const launch = (key: string) => onLaunchTool?.(key);
 
   // Portal wallet keys IR-1 (one spouse) as "ir1"; every other category by candidate id.
@@ -137,9 +179,21 @@ export function JourneyDashboard({ state, onLaunchTool, renderApTracker, ...prop
   return (
     <>
       {isDesktop === null ? null : isDesktop ? (
-        <DesktopDashboard {...props} nav={nav} />
+        <DesktopDashboard
+          {...props}
+          actions={wrappedActions}
+          nav={nav}
+          showChapterGuide={showChapterGuide}
+          onDismissChapterGuide={dismissChapterGuide}
+        />
       ) : (
-        <MobileDashboard {...props} nav={nav} />
+        <MobileDashboard
+          {...props}
+          actions={wrappedActions}
+          nav={nav}
+          showChapterGuide={showChapterGuide}
+          onDismissChapterGuide={dismissChapterGuide}
+        />
       )}
 
       <AppGroupModal

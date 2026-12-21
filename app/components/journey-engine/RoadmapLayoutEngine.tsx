@@ -23,6 +23,8 @@ import {
 } from "@/lib/journey/applicantHelpers";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { useActiveApplicantsSafe } from "./useApplicantScopedWizard";
+import { useJourneyPlan } from "@/app/context/useJourneyPlan";
+import { FreeTierPlansModal } from "./FreeTierPlansModal";
 import type { ApplicantStepStatus } from "@/types/applicant";
 
 /** Lazy-load StepView — only fetched when user navigates to a step */
@@ -122,6 +124,24 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
 
   const { showToast } = useToast();
   const { user } = useAuth();
+  const journeyPlan = useJourneyPlan(state);
+  const isFreeTier = journeyPlan.tier === "free";
+  const [showFreeTierPlansModal, setShowFreeTierPlansModal] = useState(false);
+
+  // For free-tier users, show a decision-helping plans modal every ~75s (1-1.5 min).
+  useEffect(() => {
+    if (!isFreeTier) {
+      setShowFreeTierPlansModal(false);
+      return;
+    }
+    if (showFreeTierPlansModal) return;
+
+    const timer = window.setTimeout(() => {
+      setShowFreeTierPlansModal(true);
+    }, 75_000);
+
+    return () => window.clearTimeout(timer);
+  }, [isFreeTier, showFreeTierPlansModal]);
 
   const isDevelopment = process.env.NEXT_PUBLIC_ENVIRONMENT === "development";
 
@@ -553,6 +573,14 @@ export default function RoadmapLayoutEngine({ data, state, actions }: RoadmapLay
           </>
         )}
       </main>
+
+      {isFreeTier && (
+        <FreeTierPlansModal
+          open={showFreeTierPlansModal}
+          onOpenChange={setShowFreeTierPlansModal}
+          journeyName={data.journey_name}
+        />
+      )}
 
       {/* ── Scoped styles ── */}
       <style jsx>{`
