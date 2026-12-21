@@ -420,6 +420,9 @@ export class ConfigLoader {
       "CR-2": "CR-2",
       F4: "F-4",
       "F-4": "F-4",
+      F1: "F-1 Student Visa",
+      "F-1": "F-1 Student Visa",
+      "F-1 Student Visa": "F-1 Student Visa",
     };
 
     return mapping[journeyType] || journeyType;
