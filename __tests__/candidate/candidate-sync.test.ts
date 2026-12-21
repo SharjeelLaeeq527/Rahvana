@@ -11,6 +11,7 @@ import {
   getVisaCategoryForRelation,
   SHARED_PETITIONER_FIELDS,
   CANDIDATE_SPECIFIC_FIELDS,
+  isMultiCandidateCategory,
 } from "@/lib/candidate/candidateSyncService";
 import {
   getFriendlyJourneyName,
@@ -33,6 +34,10 @@ describe("Multi-Candidate Profile Management & Sync Engine", () => {
 
     it("maps children to IR-2", () => {
       expect(getVisaCategoryForRelation("Child")).toBe("IR-2");
+    });
+
+    it("maps the student principal to the F-1 category", () => {
+      expect(getVisaCategoryForRelation("Student")).toBe("F-1 Student Visa");
     });
   });
 
@@ -75,6 +80,23 @@ describe("Multi-Candidate Profile Management & Sync Engine", () => {
       const candidates = getDefaultCandidatesForVisa("IR-1", "executive", false);
       expect(candidates).toHaveLength(1);
       expect(candidates[0].relation).toBe("Spouse");
+    });
+
+    it("generates exactly one Student candidate for F-1 without enabling multi-candidate support", () => {
+      const candidates = getDefaultCandidatesForVisa("F-1 Student Visa", "premium", true);
+      expect(candidates).toHaveLength(1);
+      expect(candidates[0]).toMatchObject({
+        id: "candidate-1",
+        relation: "Student",
+        visaCategory: "F-1 Student Visa",
+        tier: "premium",
+        isPrimary: true,
+      });
+      expect(isMultiCandidateCategory("F-1 Student Visa")).toBe(false);
+    });
+
+    it("uses the stable F1 journey key for the student candidate", () => {
+      expect(getCandidateJourneyKey("F-1 Student Visa", "candidate-1")).toBe("f1");
     });
   });
 
