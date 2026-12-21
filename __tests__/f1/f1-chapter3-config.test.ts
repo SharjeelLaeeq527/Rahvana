@@ -80,7 +80,7 @@ describe("F-1 journey schema", () => {
 
   it("uses F-1 specific step keys so IR-1/IR-5/F-4 hardcoded keys never attach to it", () => {
     for (const s of steps) {
-      expect(s.step_key).toMatch(/^step_3_f1_[a-z_]+$/);
+      expect(s.step_key).toMatch(/^step_3_f1_[a-z0-9_]+$/);
     }
   });
 

@@ -86,6 +86,9 @@
                 "text": "Save a PDF and print a copy of the confirmation. You need it at the interview and when you check your application status."
               }
             ],
+            "sevis_fee_window": {
+              "metadata_key": "sevisFeePaidOn"
+            },
             "disclaimer": "Rahvana provides structured guidance only. Follow the current instructions of the U.S. Mission Pakistan and the official appointment system. This is not legal advice.",
             "fact_cards": [
               {
@@ -507,6 +510,9 @@
                 "text": "If you are given a 221(g) notice or a refusal letter, keep it safe. You will need it for the next steps."
               }
             ],
+            "sevis_fee_window": {
+              "metadata_key": "sevisFeePaidOn"
+            },
             "disclaimer": "Rahvana provides structured guidance only. Follow the instructions of the U.S. Mission Pakistan on the day. This is not legal advice.",
             "fact_cards": [
               {
@@ -645,16 +651,231 @@
               {
                 "id": "refused",
                 "label": "Refused (INA 214(b))",
-                "description": "The officer was not satisfied that you intend to return to Pakistan after your studies (INA 214(b)). This is the most common reason for an F-1 refusal. You may reapply with new evidence of your home ties and your return plan. Confirm with your DSO before you reapply. For the same program within 12 months, the SEVIS fee is generally not paid again.",
+                "description": "The officer was not satisfied that you intend to return to Pakistan after your studies (INA 214(b)). This is the most common reason for an F-1 refusal. You may reapply with new evidence of your home ties and your return plan. Confirm with your DSO before you reapply. Whether the SEVIS fee must be paid again for a new application is not yet confirmed. Ask your DSO.",
                 "icon": "x-circle"
               }
             ],
+            "followup_221g": {
+              "title": "What best describes your 221(g) situation?",
+              "subtitle": "Your answer shows which next steps apply to your case.",
+              "options": [
+                {
+                  "id": "docs_requested",
+                  "label": "I was asked to submit documents or information",
+                  "sub": "The officer gave you a 221(g) notice that lists documents or information to send"
+                },
+                {
+                  "id": "further_review",
+                  "label": "My case was placed in further review",
+                  "sub": "No specific documents were listed, and the case needs more time"
+                },
+                {
+                  "id": "both",
+                  "label": "Both: documents requested and further review",
+                  "sub": "Documents were listed and the case also needs further review"
+                },
+                {
+                  "id": "not_sure_subtype",
+                  "label": "I am not sure",
+                  "sub": "Show the general next steps for a 221(g) case"
+                }
+              ]
+            },
             "disclaimer": "Rahvana provides structured guidance only. Your written notice or refusal letter is the official record. This is not legal advice."
           }
         },
         {
-          "step_key": "step_3_f1_passport_return",
+          "step_key": "step_3_f1_221g_docs",
           "step_number": 6,
+          "step_name": "221(g): Send the Documents Requested",
+          "step_short_description": "Follow the list in your notice",
+          "step_description": "Your 221(g) notice lists what the Embassy needs. Send exactly what it asks for, by the method it gives, and keep proof.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_outcome"
+          ],
+          "visible_when": {
+            "interviewOutcome": "221g",
+            "outcome221gSubtype": [
+              "docs_requested",
+              "both"
+            ]
+          },
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 6,
+          "actions": [
+            "Read the notice and list each item requested",
+            "Gather the items, using originals where the notice asks for them",
+            "Submit by the method the notice or the official Mission website gives",
+            "Keep copies and proof of everything you send"
+          ],
+          "guide_data": {
+            "title": "221(g): Send the Documents Requested",
+            "subtitle": "This guide does not replace your notice. Follow the notice and the official Mission instructions.",
+            "chips": [
+              {
+                "label": "221(g)",
+                "type": "amber"
+              },
+              {
+                "label": "Documents",
+                "type": "purple"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Read the notice first",
+              "body": "Your written 221(g) notice is the official record. It lists what to send and how."
+            },
+            "fact_cards": [
+              {
+                "id": "submission-method",
+                "label": "How to send the documents",
+                "value": "As the notice says",
+                "note": "The submission method is not confirmed in this guide. Use the method printed on your notice or on the official Mission website.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              },
+              {
+                "id": "processing-time",
+                "label": "How long it takes",
+                "value": "Varies, no fixed date",
+                "note": "No processing time is promised here. Check the status and your notice for updates.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              }
+            ],
+            "guide_steps": [
+              {
+                "title": "Read the notice",
+                "text": "Check exactly which documents or information are requested, and any deadline or method printed on it."
+              },
+              {
+                "title": "Gather the items",
+                "text": "Collect each item on the list. Send originals only where the notice asks for them, and keep copies."
+              },
+              {
+                "title": "Submit as instructed",
+                "text": "Use the method the notice or the official Mission website gives. Do not send documents to an address you cannot confirm."
+              },
+              {
+                "title": "Keep proof",
+                "text": "Keep a copy of everything you send and any receipt or confirmation."
+              },
+              {
+                "title": "Check your status",
+                "text": "Check your case status through the official channels. Timelines vary, so plan around the start date on your I-20."
+              }
+            ],
+            "official_references": [
+              {
+                "label": "U.S. Mission Pakistan, visa information",
+                "url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Your 221(g) notice and the official Mission instructions are the authority. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_221g_review",
+          "step_number": 7,
+          "step_name": "221(g): Your Case Is in Further Review",
+          "step_short_description": "Stay reachable and talk to your DSO",
+          "step_description": "Further review has no published end date. Keep your contact details current and plan around your I-20 start date.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_outcome"
+          ],
+          "visible_when": {
+            "interviewOutcome": "221g",
+            "outcome221gSubtype": [
+              "further_review",
+              "both",
+              "not_sure_subtype"
+            ]
+          },
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 7,
+          "actions": [
+            "Keep your 221(g) notice safe",
+            "Check your email, including spam, for messages from the Embassy",
+            "Keep your contact details correct",
+            "Talk to your DSO before you change any travel or start-date plans"
+          ],
+          "guide_data": {
+            "title": "221(g): Your Case Is in Further Review",
+            "subtitle": "Further review can take time. Stay reachable and keep your plans flexible.",
+            "chips": [
+              {
+                "label": "221(g)",
+                "type": "amber"
+              },
+              {
+                "label": "Further review",
+                "type": "sky"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "No published end date",
+              "body": "Further review has no fixed timeline. Be cautious of anyone who promises a faster result."
+            },
+            "fact_cards": [
+              {
+                "id": "review-timeline",
+                "label": "How long review takes",
+                "value": "No fixed date",
+                "note": "The Embassy does not publish a fixed end date for further review. Plan around your I-20 start date.",
+                "status": "draft",
+                "source_url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "source_label": "travel.state.gov, student visa",
+                "last_verified_at": null
+              }
+            ],
+            "guide_steps": [
+              {
+                "title": "Keep your notice",
+                "text": "Keep your 221(g) notice with your travel documents."
+              },
+              {
+                "title": "Watch your email",
+                "text": "Check your email, including your spam folder, for messages about your case."
+              },
+              {
+                "title": "Keep contact details correct",
+                "text": "Make sure your email and phone number are correct, and tell the Embassy if they change."
+              },
+              {
+                "title": "Talk to your DSO",
+                "text": "Your DSO can confirm your SEVIS record and help you plan the start date."
+              }
+            ],
+            "official_references": [
+              {
+                "label": "Student visa (travel.state.gov)",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Follow the instructions of the U.S. Mission Pakistan. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_passport_return",
+          "step_number": 8,
           "step_name": "Get Your Passport Back",
           "step_short_description": "Track the return and check your visa",
           "step_description": "After approval the Embassy keeps your passport to print the visa. Track its return, then check the visa before you travel.",
@@ -667,7 +888,7 @@
           "visible_when": {},
           "estimated_duration_days": 14,
           "is_required": true,
-          "display_order": 6,
+          "display_order": 8,
           "actions": [
             "Track the return with the tracking number or pick-up option you registered",
             "Check your name, visa class F-1 and validity dates on the visa",
@@ -754,7 +975,7 @@
         },
         {
           "step_key": "step_3_f1_polio",
-          "step_number": 7,
+          "step_number": 9,
           "step_name": "Polio Vaccination for Departure",
           "step_short_description": "Pakistan's outbound polio requirement",
           "step_description": "Pakistan requires proof of polio vaccination from travellers leaving the country. This is a Pakistan departure requirement. It is not a U.S. F-1 visa requirement.",
@@ -767,7 +988,7 @@
           "visible_when": {},
           "estimated_duration_days": 1,
           "is_required": true,
-          "display_order": 7,
+          "display_order": 9,
           "actions": [
             "Get vaccinated between four weeks and 12 months before you travel",
             "Get the digital certificate from NADRA NIMS or the Pak Vaccination Pass app",
@@ -822,7 +1043,7 @@
         },
         {
           "step_key": "step_3_f1_flight_prep",
-          "step_number": 8,
+          "step_number": 10,
           "step_name": "Prepare for Your Flight",
           "step_short_description": "Documents to carry and things to arrange before you fly",
           "step_description": "Pack your documents in your hand luggage, arrange the items your school requires and check the entry window for your I-20.",
@@ -835,7 +1056,7 @@
           "visible_when": {},
           "estimated_duration_days": 7,
           "is_required": true,
-          "display_order": 8,
+          "display_order": 10,
           "actions": [
             "Pack your passport with the F-1 visa and your original I-20 in hand luggage",
             "Arrange your school immunization form and health insurance enrollment",

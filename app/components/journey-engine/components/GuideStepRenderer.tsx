@@ -8,6 +8,7 @@ import {
   FactCards,
   LocationCards,
   OfficialReferences,
+  SevisFeeWindowNotice,
 } from "@/app/components/journey-engine/components/GuideFactBlocks";
 import React, { useState } from "react";
 import {
@@ -482,8 +483,10 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
   guideData,
   stepName,
   stepDescription,
+  state,
 }) => {
   if (!guideData) return null;
+  const sevisKey: string | undefined = guideData.sevis_fee_window?.metadata_key;
   const chips: any[] = guideData.chips ?? [];
 
   return (
@@ -511,6 +514,7 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
           </div>
         )}
 
+        {sevisKey && <SevisFeeWindowNotice paidOn={state?.metadata?.[sevisKey]} />}
         {countDraftItems(guideData) > 0 && (
           <DraftFactsNotice count={countDraftItems(guideData)} />
         )}

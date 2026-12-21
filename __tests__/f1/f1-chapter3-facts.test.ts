@@ -38,7 +38,13 @@ describe("F-1 Chapter 3 verification metadata", () => {
   it("has fact, location and reference items on the booking, interview day and passport steps", () => {
     const withFacts = new Set(allFacts.map((f) => f.step));
     expect(withFacts).toEqual(
-      new Set(["step_3_f1_booking", "step_3_f1_interview_day", "step_3_f1_passport_return"])
+      new Set([
+        "step_3_f1_booking",
+        "step_3_f1_interview_day",
+        "step_3_f1_221g_docs",
+        "step_3_f1_221g_review",
+        "step_3_f1_passport_return",
+      ])
     );
   });
 

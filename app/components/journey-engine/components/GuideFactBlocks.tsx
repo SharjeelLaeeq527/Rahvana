@@ -3,6 +3,7 @@
 
 import React from "react";
 import { ExternalLink } from "lucide-react";
+import { sevisFeeWindow, F1_SEVIS_FEE_WARN_DAYS } from "@/lib/journey/f1/sevisFeeWindow";
 
 /**
  * Reusable guide blocks for facts that come from official sources.
@@ -209,4 +210,37 @@ export function countDraftItems(guideData: any): number {
     ...(guideData.official_references ?? []),
   ];
   return facts.filter((f) => f.status === "draft").length;
+}
+
+/**
+ * SEVIS fee window warning. Shown only when the applicant has recorded a SEVIS fee payment
+ * date (`paidOn`, YYYY-MM-DD). Nothing is shown while no date is recorded.
+ * The 365-day window comes from the F-1 implementation plan and is not yet verified, so the
+ * notice says so.
+ */
+export function SevisFeeWindowNotice({ paidOn, today }: { paidOn: unknown; today?: Date }) {
+  if (typeof paidOn !== "string" || !paidOn) return null;
+  const win = sevisFeeWindow(paidOn, today ?? new Date());
+  if (win.status === "not_paid" || win.daysLeft === null) return null;
+
+  const tone =
+    win.status === "expired"
+      ? "border-danger bg-danger-soft text-danger"
+      : win.status === "expiring"
+        ? "border-warning bg-warning-soft text-warning"
+        : "border-line bg-surface text-default";
+  const message =
+    win.status === "expired"
+      ? `Your SEVIS fee window ended on ${win.expiresOn}. Talk to your DSO before you book or travel.`
+      : win.status === "expiring"
+        ? `Your SEVIS fee window ends on ${win.expiresOn}, in ${win.daysLeft} days. Book and attend your interview before then.`
+        : `Your SEVIS fee window ends on ${win.expiresOn}.`;
+
+  return (
+    <div role="status" className={`mb-4 rounded-xl border p-3 text-[12.5px] leading-[1.6] ${tone}`}>
+      <strong className="font-semibold">SEVIS fee window.</strong> {message} The 365-day window is
+      from the F-1 plan and is not yet verified against the official rule. Warning starts{" "}
+      {F1_SEVIS_FEE_WARN_DAYS} days before expiry.
+    </div>
+  );
 }
