@@ -1916,7 +1916,7 @@ export function MultiStepForm({
         {sections.map((section, idx) => {
           const stepNum = idx + 1;
           const label = section.title.replace(/^\d+\.\s*/, "");
-          const isActive = currentStep === stepNum;
+          const isActive = view === "form" && currentStep === stepNum;
 
           const stats = sectionStats[idx] || {
             visibleSectionFields: [],
@@ -2074,10 +2074,63 @@ export function MultiStepForm({
             </motion.div>
           );
         })}
+
+        <div className="mt-2 border-t pt-2" style={{ borderColor: "var(--rahvana-primary-pale)" }}>
+          <motion.div
+            whileHover={{ x: isSidebarCollapsed ? 0 : 2 }}
+            className="group relative w-full cursor-pointer rounded-xl text-left transition-colors"
+            style={{
+              backgroundColor:
+                view === "review" && !isSidebarCollapsed
+                  ? "var(--rahvana-primary-pale)"
+                  : "transparent",
+              boxShadow:
+                view === "review" && !isSidebarCollapsed
+                  ? "inset 0 0 0 1px rgba(13, 115, 119, 0.1)"
+                  : "inset 0 0 0 1px transparent",
+            }}
+            onClick={() => {
+              setView("review");
+              onPick?.();
+            }}
+          >
+            <div className="flex items-center gap-3 px-3 py-2.5">
+              <div
+                className="flex shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-all"
+                style={{
+                  width: 32,
+                  height: 32,
+                  background:
+                    view === "review"
+                      ? "var(--rahvana-primary)"
+                      : "var(--rahvana-primary-pale)",
+                  color: view === "review" ? "#ffffff" : "var(--brand-text)",
+                }}
+              >
+                <FileText className="h-4 w-4" />
+              </div>
+              {showLabels && (
+                <div className="min-w-0 flex-1">
+                  <p
+                    className="truncate text-sm font-semibold"
+                    style={{
+                      color:
+                        view === "review" ? "var(--brand-text)" : "var(--text-strong)",
+                    }}
+                  >
+                    Review &amp; Submit
+                  </p>
+                  <p className="text-xs text-subtle">Check answers &amp; download</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </div>
       </div>
     ),
     [
       sections,
+      view,
       currentStep,
       isSidebarCollapsed,
       expandedSections,
