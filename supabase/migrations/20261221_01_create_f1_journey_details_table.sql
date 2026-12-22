@@ -56,7 +56,10 @@ CREATE POLICY f1_details_select_own ON public.f1_journey_details
     SELECT 1 FROM public.journeys j
     WHERE j.id = f1_journey_details.journey_id
       AND j.user_id = auth.uid()
-      AND regexp_replace(lower(j.journey_type), '[^a-z0-9]', '', 'g') LIKE 'f1%'
+      AND regexp_replace(
+  lower(split_part(split_part(j.journey_type, '_', 1), ':', 1)),
+  '[^a-z0-9]', '', 'g'
+) IN ('f1', 'f1studentvisa', 'f1student', 'f1journey')
   ));
 
 DROP POLICY IF EXISTS f1_details_insert_own ON public.f1_journey_details;
@@ -66,7 +69,10 @@ CREATE POLICY f1_details_insert_own ON public.f1_journey_details
     SELECT 1 FROM public.journeys j
     WHERE j.id = f1_journey_details.journey_id
       AND j.user_id = auth.uid()
-      AND regexp_replace(lower(j.journey_type), '[^a-z0-9]', '', 'g') LIKE 'f1%'
+      AND regexp_replace(
+  lower(split_part(split_part(j.journey_type, '_', 1), ':', 1)),
+  '[^a-z0-9]', '', 'g'
+) IN ('f1', 'f1studentvisa', 'f1student', 'f1journey')
   ));
 
 DROP POLICY IF EXISTS f1_details_update_own ON public.f1_journey_details;
@@ -76,13 +82,19 @@ CREATE POLICY f1_details_update_own ON public.f1_journey_details
     SELECT 1 FROM public.journeys j
     WHERE j.id = f1_journey_details.journey_id
       AND j.user_id = auth.uid()
-      AND regexp_replace(lower(j.journey_type), '[^a-z0-9]', '', 'g') LIKE 'f1%'
+      AND regexp_replace(
+  lower(split_part(split_part(j.journey_type, '_', 1), ':', 1)),
+  '[^a-z0-9]', '', 'g'
+) IN ('f1', 'f1studentvisa', 'f1student', 'f1journey')
   ))
   WITH CHECK (EXISTS (
     SELECT 1 FROM public.journeys j
     WHERE j.id = f1_journey_details.journey_id
       AND j.user_id = auth.uid()
-      AND regexp_replace(lower(j.journey_type), '[^a-z0-9]', '', 'g') LIKE 'f1%'
+      AND regexp_replace(
+  lower(split_part(split_part(j.journey_type, '_', 1), ':', 1)),
+  '[^a-z0-9]', '', 'g'
+) IN ('f1', 'f1studentvisa', 'f1student', 'f1journey')
   ));
 
 DROP POLICY IF EXISTS f1_details_delete_own ON public.f1_journey_details;
@@ -92,7 +104,10 @@ CREATE POLICY f1_details_delete_own ON public.f1_journey_details
     SELECT 1 FROM public.journeys j
     WHERE j.id = f1_journey_details.journey_id
       AND j.user_id = auth.uid()
-      AND regexp_replace(lower(j.journey_type), '[^a-z0-9]', '', 'g') LIKE 'f1%'
+      AND regexp_replace(
+  lower(split_part(split_part(j.journey_type, '_', 1), ':', 1)),
+  '[^a-z0-9]', '', 'g'
+) IN ('f1', 'f1studentvisa', 'f1student', 'f1journey')
   ));
 
 GRANT SELECT, INSERT, UPDATE, DELETE
