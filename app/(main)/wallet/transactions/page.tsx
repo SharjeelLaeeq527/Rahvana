@@ -450,12 +450,12 @@ export default function WalletTransactionsPage() {
           {/* Overview Grid */}
           <section className="grid gap-5 lg:grid-cols-12">
             {/* Balance Card */}
-            <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[#0f8f80]/30 bg-gradient-to-br from-[var(--hcb-e8f6f3)] to-[var(--hcb-d8efea)] p-6 text-[var(--hcf-0a1128)] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/50 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)] sm:p-7 lg:col-span-5">
-              <div className="pointer-events-none absolute -right-6 -bottom-6 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(15,143,128,0.14),transparent_70%)]" />
+            <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[#0f8f80]/30 bg-[#e8f6f3] p-6 text-[#0a1128] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f8f80]/50 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)] dark:border-line dark:bg-surface-raised dark:text-strong dark:shadow-sm dark:hover:border-[#0f8f80]/25 dark:hover:shadow-md sm:p-7 lg:col-span-5">
+              <div className="pointer-events-none absolute -right-6 -bottom-6 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(15,143,128,0.14),transparent_70%)] dark:hidden" />
 
               <div className="relative z-10">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-[13.5px] font-bold tracking-wide text-[var(--hcf-0a4f49)]">
+                  <span className="flex items-center gap-1.5 text-[13.5px] font-bold tracking-wide text-[#0a4f49] dark:text-primary">
                     Available Credits
                     <span title="Your available wallet balance">
                       <HelpCircle size={14} className="opacity-80" />
@@ -464,11 +464,11 @@ export default function WalletTransactionsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2">
-                  <span className="font-serif text-[38px] leading-none font-bold tracking-tight text-[var(--hcf-0a4f49)] sm:text-[46px]">
+                  <span className="font-serif text-[38px] leading-none font-bold tracking-tight text-[#0a4f49] dark:text-strong sm:text-[46px]">
                     {balance !== null ? formatCredits(balance) : walletLoading ? "…" : "0"}
                   </span>
 
-                  <span className="rounded-md bg-[#0a4f49]/10 px-2 py-1 text-[11px] font-bold tracking-wider text-[var(--hcf-0a4f49)] uppercase">
+                  <span className="rounded-md bg-[#0a4f49]/10 px-2 py-1 text-[11px] font-bold tracking-wider text-[#0a4f49] uppercase dark:bg-primary/10 dark:text-primary">
                     Credits
                   </span>
 
@@ -478,11 +478,11 @@ export default function WalletTransactionsPage() {
                 </div>
               </div>
 
-              <div className="relative z-10 mt-6 flex items-center border-t border-[#0a4f49]/15 pt-5">
+              <div className="relative z-10 mt-6 flex items-center border-t border-[#0a4f49]/15 pt-5 dark:border-line">
                 <button
                   type="button"
                   onClick={() => openTopup({ returnUrl: "/wallet/transactions" })}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0a4f49] px-5 py-3 text-[13.5px] font-bold text-white shadow-md shadow-[#0a4f49]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#073b37] hover:shadow-lg active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0a4f49] px-5 py-3 text-[13.5px] font-bold text-white shadow-md shadow-[#0a4f49]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#073b37] hover:shadow-lg active:scale-[0.98] dark:bg-primary dark:text-primary-foreground dark:shadow-primary/20 dark:hover:bg-primary/90"
                 >
                   <Plus size={16} strokeWidth={2.5} />
                   Top Up Credits
