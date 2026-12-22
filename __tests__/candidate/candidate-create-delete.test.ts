@@ -20,6 +20,12 @@ jest.mock("@/lib/supabase/server", () => ({
 jest.mock("@/lib/supabase/admin", () => ({
   supabaseAdmin: new Proxy({}, { get: (_t, p) => (adminClient as any)[p] }),
 }));
+jest.mock("@/lib/security/session-guard", () => ({
+  requireActiveSession: async () => ({
+    ok: true,
+    context: { user: { id: "user-1" } },
+  }),
+}));
 const mockSeed = jest.fn();
 jest.mock("@/lib/journey/service", () => ({
   journeyService: { createJourneyFromConfig: (...a: any[]) => mockSeed(...a) },
@@ -142,6 +148,39 @@ describe("candidate/create assigns identity on the server", () => {
     setup([{ id: "candidate-1", relation: "Spouse", visaCategory: "IR-1", tier: "free" }]);
     const res = await createPOST(req({ candidate: { relation: "Spouse" } }));
     expect(res.status).toBe(409);
+  });
+
+  it("creates one F-1 Student profile and refuses a second one", async () => {
+    setup([]);
+    const first = await createPOST(req({ candidate: { relation: "Student" } }));
+    expect(first.status).toBe(200);
+    expect(profile().candidates).toHaveLength(1);
+    expect(profile().candidates[0]).toMatchObject({
+      relation: "Student",
+      visaCategory: "F-1 Student Visa",
+      categorySlot: 1,
+    });
+
+    const second = await createPOST(req({ candidate: { relation: "Student" } }));
+    expect(second.status).toBe(409);
+    expect(profile().candidates).toHaveLength(1);
+  });
+
+  it("refuses changing another candidate into a second F-1 Student profile", async () => {
+    setup([
+      { id: "candidate-1", relation: "Student", visaCategory: "F-1 Student Visa" },
+      { id: "candidate-2", relation: "Other", visaCategory: "F-1 Student Visa" },
+    ]);
+
+    const response = await createPOST(
+      req({
+        action: "update",
+        candidateId: "candidate-2",
+        updates: { relation: "Student" },
+      })
+    );
+
+    expect(response.status).toBe(409);
   });
 
   it("refuses a category that does not match the relation", async () => {
