@@ -14,7 +14,7 @@ type Item = { id: string; title: string };
 type Group = { items: Item[] };
 type StepLike = { step_key: string; tool_data?: { doc_gathering?: { groups: Group[] } } };
 
-const steps = (f1 as unknown as { chapters: Array<{ steps: StepLike[] }> }).chapters[0].steps;
+const steps = (f1 as unknown as { chapters: Array<{ chapter_key: string; steps: StepLike[] }> }).chapters.find((c) => c.chapter_key === "chapter_3")!.steps;
 const checklistItems = steps.flatMap((s) =>
   (s.tool_data?.doc_gathering?.groups ?? []).flatMap((g) => g.items)
 );

@@ -33,16 +33,17 @@ import BackButton from "@/components/pricing/BackButton";
 // A small, deliberate accent set drawn from the site's brand tokens. Each section
 // owns one accent so the eye can tell elements apart at a glance — never one flat
 // colour, never a random rainbow. Gold is reserved for ratings only.
-const TEAL = "#0d7377";
-const TEAL_DARK = "#0a5a5d";
-const TEAL_PALE = "#e8f6f6";
-const PURPLE = "#4a2d8a";
-const PURPLE_TINT = "#f3f0fb";
-const BLUE = "#2f6fd4";
-const GREEN = "#15744f";
-const GREEN_TINT = "#e8f5ef";
-const AMBER = "#8a6200";
-const GOLD = "#d99a00";
+const TEAL = "var(--brand-text)";
+const TEAL_BUTTON = "var(--rahvana-primary)";
+const TEAL_DARK = "var(--brand-text)";
+const TEAL_PALE = "var(--brand-soft)";
+const PURPLE = "var(--resource-purple)";
+const PURPLE_TINT = "var(--resource-purple-soft)";
+const BLUE = "var(--resource-blue)";
+const GREEN = "var(--success)";
+const GREEN_TINT = "var(--success-soft)";
+const AMBER = "var(--warning)";
+const GOLD = "var(--warning)";
 const SERIF = '"DM Serif Display", Georgia, serif';
 
 type AddonMeta = {
@@ -155,7 +156,7 @@ export default async function ResourceDetailPage({
   //   addon.kind === "services" ? "Services" : addon.kind === "guides" ? "Guides" : "Tools";
 
   return (
-    <div className="bg-background text-foreground min-h-screen">
+    <div className="resource-detail min-h-screen bg-surface text-strong">
       <div className="mx-auto max-w-[1100px] px-5 pt-[88px] pb-28 sm:px-8 lg:px-10">
         {/* Back navigation & Breadcrumb — back now returns to the previous page */}
 
@@ -238,12 +239,17 @@ export default async function ResourceDetailPage({
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {/* ORIGINAL add-to-cart / checkout CTAs (commented out, code kept):
                   {serviceFlowHref ? (
-                    <Link href={serviceFlowHref} className="..." style={{ backgroundColor: TEAL }}>
+                    <Link href={serviceFlowHref} className="..." style={{ backgroundColor: TEAL_BUTTON }}>
                       Add {addon.title} info to checkout
                       <span className="ml-2 font-normal text-white/80">→</span>
                     </Link>
                   ) : (
-                    <AddToOrderButton slug={slug} price={addon.price} unit={addon.unit} accent={TEAL} />
+                    <AddToOrderButton
+                      slug={slug}
+                      price={addon.price}
+                      unit={addon.unit}
+                      accent={TEAL_BUTTON}
+                    />
                   )}
               */}
               <ResourceLaunchButton href={launchHref} kind={addon.kind} label={`Explore ${noun}`} />
@@ -413,7 +419,7 @@ export default async function ResourceDetailPage({
                 </p>
               )}
 
-              <ReviewForm slug={slug} accent={TEAL} tint={TEAL_PALE} />
+              <ReviewForm slug={slug} accent={TEAL_BUTTON} tint={TEAL_PALE} />
             </div>
 
             {/* Feed */}
@@ -541,7 +547,11 @@ function Stars({ value, size = 15 }: { value: number; size?: number }) {
         <span
           key={i}
           aria-hidden
-          style={{ fontSize: size, lineHeight: 1, color: i < rounded ? GOLD : "#d6d6d6" }}
+          style={{
+            fontSize: size,
+            lineHeight: 1,
+            color: i < rounded ? GOLD : "var(--line-strong)",
+          }}
         >
           ★
         </span>

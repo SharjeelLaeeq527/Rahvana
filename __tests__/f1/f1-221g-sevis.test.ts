@@ -12,10 +12,10 @@ import { SevisFeeWindowNotice } from "@/app/components/journey-engine/components
 import { GuideStepRenderer } from "@/app/components/journey-engine/components/GuideStepRenderer";
 
 type Step = { step_key: string; step_name: string; step_description: string; guide_data?: unknown; dependencies?: string[] };
-const chapter = (f1 as unknown as { chapters: Array<Record<string, unknown>> }).chapters[0];
+const chapter = (f1 as unknown as { chapters: Array<Record<string, unknown>> }).chapters.find((c) => c.chapter_key === "chapter_3")!;
 const allSteps = (chapter as unknown as { steps: Step[] }).steps;
 const keysFor = (metadata: Record<string, unknown>) =>
-  getActiveStepsForStage(f1 as never, 0, metadata).map((s: { step_key: string }) => s.step_key);
+  getActiveStepsForStage(f1 as never, (f1 as unknown as { chapters: Array<{ chapter_key: string }> }).chapters.findIndex((c) => c.chapter_key === "chapter_3"), metadata).map((s: { step_key: string }) => s.step_key);
 
 const CORE = ["step_3_f1_booking", "step_3_f1_documents", "step_3_f1_interview_prep", "step_3_f1_interview_day", "step_3_f1_outcome"];
 const TAIL = ["step_3_f1_passport_return", "step_3_f1_polio", "step_3_f1_flight_prep"];

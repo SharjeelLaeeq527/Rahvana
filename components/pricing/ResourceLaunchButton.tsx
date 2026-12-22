@@ -36,7 +36,7 @@ export default function ResourceLaunchButton({
         e.stopPropagation();
         router.push(href);
       }}
-      className={`inline-flex items-center justify-center rounded-full border border-[#0d7377] bg-white font-semibold text-[#0d7377] transition-all duration-200 hover:bg-[#0d7377] hover:text-white hover:shadow-lg hover:shadow-[#0d7377]/20 focus:ring-2 focus:ring-[#0d7377]/20 focus:outline-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses} ${className}`}
+      className={`text-brand-text border-rahvana-primary bg-surface-raised inline-flex items-center justify-center rounded-full border font-semibold transition-all duration-200 hover:bg-rahvana-primary hover:text-white hover:shadow-lg hover:shadow-rahvana-primary/20 focus:ring-rahvana-primary/20 focus:ring-2 focus:outline-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${sizeClasses} ${className}`}
     >
       {label}
       <ArrowRight className={`${size === "card" ? "ml-1.5 h-3.5 w-3.5" : "ml-2 h-4 w-4"}`} />

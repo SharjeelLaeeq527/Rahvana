@@ -85,6 +85,9 @@ export interface Article {
   author?: ArticleAuthor;
   publishedAt?: string;
   updatedAt?: string;
+  lastReviewedAt?: string;
+  reviewLabel?: string;
+  disclaimer?: string;
   readTime?: string;
   keywords?: string[];
   heroImage?: string;
@@ -111,11 +114,14 @@ export const ARTICLES: Article[] = [
       "Complete 2026 guide comparing IR-1 vs CR-1 spouse visas for Pakistani applicants. Learn processing timelines at US Embassy Islamabad, mandatory NADRA & Civil documents, I-864 sponsor income rules, and interview questions.",
     category: "Spouse Visa (IR-1/CR-1)",
     author: {
-      name: "Rahvana Legal Research & Consular Strategy Team",
-      title: "Senior U.S. Consular Immigration Strategists",
+      name: "Rahvana Research Team",
     },
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
+    lastReviewedAt: "2026-08-24",
+    reviewLabel: "Last reviewed 24 August 2026",
+    disclaimer:
+      "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules and government policies can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
     readTime: "12 min read",
     keywords: [
       "IR1 vs CR1 visa Pakistan",
@@ -311,6 +317,24 @@ export const ARTICLES: Article[] = [
           text: "Receiving a 221(g) refusal slip in Islamabad can delay visa issuance by 3 to 12 months. The most frequent triggers are missing original NADRA documents, incomplete joint sponsor tax returns, or insufficient physical relationship evidence. Carry organized physical binder folders to your interview!",
         },
       },
+      {
+        id: "final-thoughts",
+        h2: "Final Thoughts",
+        paragraphs: [
+          "The F-4 wait is long, but most of what protects your case is simple: keep good records, keep your contact details current, stay in lawful status, and act quickly when NVC or the embassy contacts you. Families with children near 21, a petitioner in poor health, or any past immigration problem should get individual advice early, while there's still time to plan.",
+        ],
+        h3: "Official sources",
+        bulletList: [
+          "[USCIS: How to change your address](https://www.uscis.gov/addresschange)",
+          "[USCIS Policy Manual, Vol. 7, Part A, Ch. 7: Child Status Protection Act](https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-7)",
+          "[USCIS: Humanitarian reinstatement](https://www.uscis.gov/green-card/green-card-processes-and-procedures/humanitarian-reinstatement)",
+          "[State Department: Visa Bulletin](https://travel.state.gov/content/travel/en/legal/visa-bulletin.html)",
+          "[State Department: NVC immigrant visa processing help](https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition.html)",
+          "[State Department: CEAC FAQs](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+          "[State Department: Reciprocity and Civil Documents by Country](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html)",
+          "[NVC Public Inquiry Form](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+        ],
+      },
     ],
     faqs: [
       {
@@ -374,11 +398,14 @@ export const ARTICLES: Article[] = [
       "Comprehensive guide to the IR-5 parent immigrant visa. Learn eligibility requirements, Form I-130 petitioning, NVC document processing, I-864 financial sponsorship, civil documents, and embassy interview preparation.",
     category: "Parent Visa (IR-5)",
     author: {
-      name: "Rahvana Legal Research & Consular Strategy Team",
-      title: "Senior U.S. Consular Immigration Strategists",
+      name: "Rahvana Research Team",
     },
     publishedAt: "2026-09-15",
     updatedAt: "2026-10-18",
+    lastReviewedAt: "2026-10-18",
+    reviewLabel: "Last reviewed 18 October 2026",
+    disclaimer:
+      "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules and government policies can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
     readTime: "10 min read",
     keywords: [
       "IR-5 visa guide",
@@ -674,6 +701,24 @@ export const ARTICLES: Article[] = [
           text: "This article is for general informational purposes only and is not legal advice. Immigration requirements, government fees, processing procedures, and embassy instructions can change. Always confirm current requirements through USCIS, the U.S. Department of State, and the relevant U.S. embassy or consulate. Consider consulting a qualified immigration attorney about complex or case-specific issues.",
         },
       },
+      {
+        id: "final-thoughts",
+        h2: "Final Thoughts",
+        paragraphs: [
+          "The F-4 wait is long, but most of what protects your case is simple: keep good records, keep your contact details current, stay in lawful status, and act quickly when NVC or the embassy contacts you. Families with children near 21, a petitioner in poor health, or any past immigration problem should get individual advice early, while there's still time to plan.",
+        ],
+        h3: "Official sources",
+        bulletList: [
+          "[USCIS: How to change your address](https://www.uscis.gov/addresschange)",
+          "[USCIS Policy Manual, Vol. 7, Part A, Ch. 7: Child Status Protection Act](https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-7)",
+          "[USCIS: Humanitarian reinstatement](https://www.uscis.gov/green-card/green-card-processes-and-procedures/humanitarian-reinstatement)",
+          "[State Department: Visa Bulletin](https://travel.state.gov/content/travel/en/legal/visa-bulletin.html)",
+          "[State Department: NVC immigrant visa processing help](https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition.html)",
+          "[State Department: CEAC FAQs](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+          "[State Department: Reciprocity and Civil Documents by Country](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html)",
+          "[NVC Public Inquiry Form](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+        ],
+      },
     ],
     faqs: [
       {
@@ -743,11 +788,14 @@ export const ARTICLES: Article[] = [
       "Received a 221(g) refusal after your U.S. visa interview? Learn what it means, why it happens, and how to understand your next steps—especially if you're applying for a spousal visa from Pakistan.",
     category: "Consular Interview & 221(g)",
     author: {
-      name: "Rahvana Legal Research & Consular Strategy Team",
-      title: "Senior U.S. Consular Immigration Strategists",
+      name: "Rahvana Research Team",
     },
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-30",
+    lastReviewedAt: "2026-10-30",
+    reviewLabel: "Last reviewed 30 October 2026",
+    disclaimer:
+      "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules and government policies can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
     readTime: "9 min read",
     keywords: [
       "221g visa refusal",
@@ -983,6 +1031,24 @@ export const ARTICLES: Article[] = [
           text: "This article is for general educational purposes only and is not legal advice. Immigration requirements and procedures may change. Always consult current official government instructions for your individual case. Rahvana is not a law firm and cannot guarantee visa approval or processing times.",
         },
       },
+      {
+        id: "final-thoughts",
+        h2: "Final Thoughts",
+        paragraphs: [
+          "The F-4 wait is long, but most of what protects your case is simple: keep good records, keep your contact details current, stay in lawful status, and act quickly when NVC or the embassy contacts you. Families with children near 21, a petitioner in poor health, or any past immigration problem should get individual advice early, while there's still time to plan.",
+        ],
+        h3: "Official sources",
+        bulletList: [
+          "[USCIS: How to change your address](https://www.uscis.gov/addresschange)",
+          "[USCIS Policy Manual, Vol. 7, Part A, Ch. 7: Child Status Protection Act](https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-7)",
+          "[USCIS: Humanitarian reinstatement](https://www.uscis.gov/green-card/green-card-processes-and-procedures/humanitarian-reinstatement)",
+          "[State Department: Visa Bulletin](https://travel.state.gov/content/travel/en/legal/visa-bulletin.html)",
+          "[State Department: NVC immigrant visa processing help](https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition.html)",
+          "[State Department: CEAC FAQs](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+          "[State Department: Reciprocity and Civil Documents by Country](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html)",
+          "[NVC Public Inquiry Form](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+        ],
+      },
     ],
     faqs: [
       {
@@ -1033,21 +1099,33 @@ export const ARTICLES: Article[] = [
       "ir5-visa-guide-bring-parents-to-united-states",
     ],
   },
+
   {
     id: "art-004",
     slug: "f4-visa-priority-date-visa-bulletin",
     title: "F-4 Visa Priority Date and Visa Bulletin: How to Understand Your Place in the Queue",
-    bluf: "Your F-4 priority date is generally the date USCIS properly received your U.S. citizen sibling's Form I-130 petition. It establishes your place in the family-sponsored visa queue. The Department of State publishes a Visa Bulletin each month with two important dates: Final Action Dates, which indicate when a visa number may be available for final action, and Dates for Filing, which can indicate when the National Visa Center may invite eligible applicants to submit documents. These dates are not interview predictions, and becoming current does not by itself guarantee an interview or visa approval.",
+
+    bluf: "Your F-4 priority date is generally the date USCIS properly received your U.S. citizen sibling's Form I-130 petition. It establishes your place in the family-sponsored visa queue. Your spouse and qualifying unmarried children may generally immigrate as derivative beneficiaries and share the priority date. Each month, the U.S. Department of State publishes a Visa Bulletin with two important charts: Final Action Dates, which indicate when a visa number may be available for final action, and Dates for Filing, which can indicate when the National Visa Center (NVC) may invite eligible applicants to submit documents. These dates are not interview predictions, and becoming current does not by itself guarantee an interview or visa approval.",
+
     description:
-      "Understand the F-4 sibling visa priority date, how to read the U.S. Visa Bulletin, the difference between Final Action Dates and Dates for Filing, and what happens when your priority date becomes current. Includes a Pakistan-focused example.",
+      "Understand the F-4 sibling visa priority date, how to read the U.S. Visa Bulletin, the difference between Final Action Dates and Dates for Filing, how derivative family members and CSPA may be affected, and what happens when your priority date becomes current. Includes a Pakistan-focused December 2026 example.",
+
     category: "NVC & Documents",
+
     author: {
-      name: "Rahvana Legal Research & Consular Strategy Team",
-      title: "Senior U.S. Consular Immigration Strategists",
+      name: "Rahvana Research Team",
     },
+
     publishedAt: "2026-12-17",
-    updatedAt: "2026-12-17",
-    readTime: "8 min read",
+    updatedAt: "2026-12-19",
+    lastReviewedAt: "2026-12-19",
+    reviewLabel: "Last reviewed 19 December 2026 · Reflects the December 2026 Visa Bulletin",
+
+    disclaimer:
+      "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules, government policies, and Visa Bulletin dates can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
+
+    readTime: "11 min read",
+
     keywords: [
       "F4 visa priority date",
       "F4 visa bulletin",
@@ -1059,14 +1137,28 @@ export const ARTICLES: Article[] = [
       "Pakistan F4 visa category",
       "NVC F4 visa process",
       "US sibling visa priority date",
+      "F4 visa CSPA",
+      "F4 derivative beneficiaries",
+      "F4 visa age out",
     ],
+
     heroImage: "/assets/images/blog/blog4-image.png",
     heroImageAlt:
       "Guide to understanding the F-4 sibling visa priority date and U.S. Visa Bulletin",
+
     tableOfContents: [
-      { id: "f4-category", title: "1. What Is the F-4 Visa Category?" },
-      { id: "priority-date", title: "2. What Is a Priority Date?" },
-      { id: "visa-bulletin", title: "3. What Is the Visa Bulletin?" },
+      {
+        id: "f4-category",
+        title: "1. What Is the F-4 Visa Category?",
+      },
+      {
+        id: "priority-date",
+        title: "2. What Is a Priority Date?",
+      },
+      {
+        id: "visa-bulletin",
+        title: "3. What Is the Visa Bulletin?",
+      },
       {
         id: "two-important-dates",
         title: "4. Final Action Dates vs. Dates for Filing",
@@ -1084,65 +1176,128 @@ export const ARTICLES: Article[] = [
         title: "7. What Happens When Your Priority Date Becomes Current?",
       },
       {
+        id: "policy-changes",
+        title: "8. Policy Changes Outside the Visa Bulletin",
+      },
+      {
         id: "common-mistakes",
-        title: "8. Common Mistakes F-4 Applicants Should Avoid",
+        title: "9. Common Mistakes F-4 Applicants Should Avoid",
       },
     ],
+
     sections: [
       {
         id: "f4-category",
         h2: "What Is the F-4 Visa Category?",
+
         paragraphs: [
           "The F-4 visa is the **Fourth Family Preference** category in the U.S. family-based immigration system. It allows a U.S. citizen who is at least 21 years old to petition for a brother or sister to immigrate to the United States as a lawful permanent resident.",
-          "Unlike immediate-relative categories, F-4 visas are subject to annual numerical limits. The law provides 65,000 visas for the fourth preference category, plus any numbers not required by the first three family-sponsored preference categories. Because demand can exceed the number of visas available, applicants are placed in a queue and must wait for a visa number to become available.",
+
+          "Half-siblings and step-siblings may qualify in certain circumstances, but additional relationship requirements apply. The qualifying family relationship must meet the applicable immigration rules.",
+
+          "Unlike immediate-relative categories, F-4 visas are subject to annual numerical limits. The law provides 65,000 visas for the fourth preference category, plus any numbers not required by the first three family-sponsored preference categories. Because demand can exceed the number of visas available, applicants are placed in a queue and may wait many years for a visa number.",
+
           "An approved Form I-130 establishes that USCIS has approved the qualifying sibling relationship for the petition. However, approval does not mean an immigrant visa is immediately available. That is why the priority date and Visa Bulletin matter throughout the F-4 process.",
         ],
+
         image: {
           url: "/assets/images/blog/blog4-image.png",
           alt: "Overview of the F-4 sibling visa process, representing a U.S. citizen's petition for a brother or sister and the family immigration journey.",
           caption:
             "The F-4 visa allows eligible U.S. citizens to petition for their brothers and sisters, subject to annual visa limits and availability.",
         },
+
         imageType: "full",
+
         callout: {
           type: "info",
           title: "Keep these two milestones separate",
-          text: "I-130 approval confirms the petition has been approved. Visa availability is a separate step controlled by the numerical limits and the applicant's priority date. A petition can be approved while the applicant is still waiting for a visa number.",
+          text: "I-130 approval confirms that USCIS has approved the petition. Visa availability is a separate step controlled by numerical limits and the applicant's priority date. A petition can be approved while the applicant is still waiting for a visa number.",
         },
       },
+
+      {
+        id: "derivative-beneficiaries",
+        h2: "Can Your Spouse and Children Come With You?",
+
+        paragraphs: [
+          "In an F-4 case, your spouse and qualifying unmarried children may generally immigrate with you as derivative beneficiaries. They do not normally need separate Form I-130 petitions from your U.S. citizen sibling, and they generally share the principal beneficiary's priority date.",
+
+          "A child must meet the applicable age and marital-status requirements to qualify as a derivative beneficiary. Because F-4 waiting periods can be lengthy, a child who qualifies when the petition is filed may reach age 21 before a visa becomes available.",
+
+          "The Child Status Protection Act (CSPA) may protect some children from aging out by providing a specific age calculation. However, it does not automatically protect every child who was under 21 when the I-130 was filed. The calculation depends on when a visa becomes available and how long the petition was pending with USCIS.",
+
+          "A child who may be approaching age 21 should have the case reviewed early. The relevant dates, continued unmarried status, and the requirement to seek to acquire permanent residence within the applicable period can affect eligibility.",
+        ],
+
+        h3: "How the CSPA age calculation works",
+
+        paragraphs: [
+          "For many family-preference cases, the general CSPA calculation is:",
+          "**CSPA age = Age when a visa becomes available − Time the I-130 petition was pending with USCIS.**",
+
+          "The petition's pending time is generally measured from the date USCIS received the properly filed I-130 until the date USCIS approved it. The visa-availability date is generally determined using the later of the petition approval date or the first day of the month when the priority date becomes current under the applicable Final Action Dates chart.",
+
+          "The child must generally remain unmarried and satisfy the CSPA requirement to seek to acquire lawful permanent residence within one year after a visa becomes available. The exact rules and any applicable exceptions should be reviewed against the child's individual case history.",
+        ],
+
+        callout: {
+          type: "warning",
+          title: "Being under 21 when the petition was filed is not enough by itself",
+          text: "CSPA eligibility is not determined simply by checking the child's age on the I-130 filing date. The petition's approval timeline, visa-availability date, marital status, and the one-year sought-to-acquire requirement can all matter.",
+        },
+      },
+
       {
         id: "priority-date",
         h2: "What Is a Priority Date?",
+
         paragraphs: [
           "Your **priority date** is the date used to establish your place in the family-sponsored visa queue. For a standard F-4 petition filed with USCIS, it is generally the date USCIS properly receives the Form I-130, Petition for Alien Relative.",
+
           "Think of it as your place marker in the queue. It does not tell you the exact month or year you will receive an interview. Instead, it gives you a date to compare against the relevant cutoff date published in the Visa Bulletin.",
+
           "For example, if USCIS properly received your sibling's I-130 petition on **15 October 2012**, that date would generally be your priority date. You would compare 15 October 2012 with the F-4 dates in the Visa Bulletin to understand whether your case has reached the relevant stage of visa availability.",
-          "In the usual F-4 process, no. Approval of the I-130 does not normally create a new priority date. The original priority date remains the date used to determine the petition's place in the preference-category queue.",
-          "You can usually find the priority date on the Form I-797 Notice of Action issued for the petition. Keep this notice in your records and check that the date is recorded correctly.",
+
+          "In a normal F-4 case, approval of the I-130 does not create a new priority date. The original priority date generally remains the date used to determine the petition's place in the preference-category queue.",
+
+          "You can usually find the priority date on the Form I-797 Notice of Action issued for the petition. Keep this notice in your records and check that the date is recorded correctly. Once your case reaches NVC, the priority date may also appear in your NVC case information.",
         ],
+
         image: {
           url: "/assets/images/blog/blog4-image1.png",
           alt: "Timeline showing I-130 filing, priority date, petition approval, and later visa availability",
           caption:
             "The priority date is generally established when the properly filed family petition is received by USCIS. Petition approval and visa availability are separate milestones.",
         },
+
         imageType: "sided",
+
         h3: "Does the priority date change after I-130 approval?",
+
         callout: {
           type: "tip",
           title: "Keep your I-797 notice safe",
           text: "Save a copy of the I-130 receipt or approval notice. It contains important case information, including the priority date you will need when checking the Visa Bulletin.",
         },
       },
+
       {
         id: "visa-bulletin",
         h2: "What Is the U.S. Visa Bulletin?",
+
         paragraphs: [
           "The **Visa Bulletin** is a monthly publication from the U.S. Department of State. It shows when immigrant visa numbers are available for preference categories that are subject to annual limits, including F-4.",
+
           "The bulletin organizes applicants by preference category and chargeability area. To check an F-4 case, you need to find the F-4 row and then use the column that applies to the applicant's country of chargeability.",
+
           "For most applicants born in Pakistan, the relevant column is **All Chargeability Areas Except Those Listed**, because Pakistan is not shown as a separate country column in the family-sponsored charts. Visa chargeability is generally based on the applicant's place of birth, not simply their current residence or citizenship. Certain exceptions, including cross-chargeability in qualifying family situations, may apply.",
+
+          "Applicants born in countries with separate columns, such as China (mainland), India, Mexico, or the Philippines, will generally use the applicable country column. However, qualifying cross-chargeability rules may allow a different country of chargeability in certain family circumstances.",
+
           "The Visa Bulletin contains two separate family-sponsored charts: **Final Action Dates** and **Dates for Filing**. They are both important, but they do not mean the same thing.",
         ],
+
         table: {
           headers: ["What to find", "Where to look"],
           rows: [
@@ -1161,37 +1316,43 @@ export const ARTICLES: Article[] = [
             ],
           ],
         },
+
         callout: {
           type: "warning",
           title: "Do not use your current country of residence automatically",
           text: "Living in Pakistan does not, by itself, determine your chargeability. The general rule is based on place of birth. If you were born in another country, or your family may qualify for cross-chargeability, check which column applies to your case.",
         },
       },
+
       {
         id: "two-important-dates",
         h2: "Final Action Dates vs. Dates for Filing",
+
         h3: "A practical example using the December 2026 bulletin",
+
         paragraphs: [
           "This is one of the most important distinctions in the Visa Bulletin. Both charts show cutoff dates, but each serves a different purpose.",
 
           "**Final Action Dates — visa number availability:** This chart is used to determine when an immigrant visa number may be authorized for final action. For an oversubscribed category such as F-4, your priority date must be earlier than the listed cutoff date. Other case requirements and processing steps still apply.",
 
-          "**Dates for Filing — NVC document submission:** This chart can allow eligible consular applicants to begin the National Visa Center document-submission stage earlier. Applicants must wait for NVC's notification and follow its instructions. Reaching this date does not mean a visa number is available for final action.",
+          "**Dates for Filing — NVC document submission:** For applicants processing through a U.S. embassy or consulate, this chart can indicate when eligible applicants may be invited to begin the National Visa Center document-submission stage. Applicants must wait for NVC's notification and follow its instructions. Reaching this date does not mean a visa number is available for final action.",
 
           "The December 2026 Visa Bulletin listed the F-4 Final Action Date for All Chargeability Areas Except Those Listed as **22 October 2012**. The F-4 Date for Filing in the same chargeability column was **1 November 2012**.",
 
           "Imagine an applicant whose priority date is **25 October 2012**. It is earlier than 1 November 2012, so the applicant falls before the Date for Filing cutoff in this example. However, it is not earlier than 22 October 2012, so the applicant does not fall before the Final Action Date cutoff.",
 
-          "This illustrates why an applicant may be able to move forward with NVC document submission while still waiting for a visa number to become available for final action. The applicant should still wait for NVC's instructions and follow the case-specific process.",
+          "This illustrates why an applicant may become eligible for NVC document submission while still waiting for a visa number to become available for final action. The applicant should wait for NVC's invitation and follow the case-specific instructions before submitting documents.",
 
           "For applicants applying for adjustment of status from inside the United States, USCIS announces which chart may be used for filing Form I-485 in a particular month. That is a separate filing rule. Most applicants completing the F-4 process through a U.S. embassy or consulate should follow the consular-processing instructions relevant to their case.",
         ],
+
         visaBulletinComparison: {
           bulletinMonth: "December 2026",
           chargeability: "All Chargeability Areas Except Those Listed",
           finalActionDate: "22 Oct 2012",
           datesForFilingDate: "01 Nov 2012",
         },
+
         table: {
           headers: [
             "Example priority date",
@@ -1205,18 +1366,22 @@ export const ARTICLES: Article[] = [
             ["1 Nov 2012", "No", "No", "Not earlier than either cutoff date"],
           ],
         },
+
         callout: {
           type: "info",
           title: "Remember: earlier than means strictly earlier",
           text: "If the cutoff date is 22 October 2012, a priority date of 21 October 2012 is earlier. A priority date of 22 October 2012 is not earlier. The same comparison rule applies to the Dates for Filing chart.",
         },
       },
+
       {
         id: "check-priority-date",
         h2: "How to Check Your F-4 Priority Date",
+
         paragraphs: [
           "You do not need to estimate your priority date or calculate it from the petition approval date. Use the date recorded on your official USCIS notice, then compare it with the correct F-4 row and chargeability column in the Visa Bulletin.",
         ],
+
         numberedList: [
           "Find your Form I-797 Notice of Action for the Form I-130 petition.",
           "Locate the priority date printed on the notice and write it down in a clear date format.",
@@ -1226,29 +1391,39 @@ export const ARTICLES: Article[] = [
           "Compare your priority date separately with the Final Action Date and the Date for Filing. Do not treat the two charts as interchangeable.",
           "If your priority date is earlier than the relevant Date for Filing, wait for NVC's notification and instructions before submitting documents. If it is earlier than the Final Action Date, check your NVC case status and any remaining processing steps.",
         ],
+
         callout: {
           type: "tip",
           title: "Check the bulletin every month",
           text: "Use the latest published bulletin rather than relying on a screenshot, an old social media post, or a date someone shared in a group. Always confirm the month and the F-4 chargeability column.",
         },
       },
+
       {
         id: "visa-bulletin-movement",
         h2: "Why Do Visa Bulletin Dates Move?",
+
         paragraphs: [
           "Visa Bulletin cutoff dates are not fixed. The Department of State adjusts them based on visa demand, the number of immigrant visa numbers available, and the annual limits that apply to each category and country.",
+
           "As a result, the F-4 cutoff date can move forward, remain unchanged, move backward, or become unavailable. Understanding these movements helps applicants avoid assuming that progress will happen at a steady pace.",
+
           "**Retrogression** happens when a cutoff date moves backward instead of forward. For example, a cutoff date that was previously 1 November 2012 might later move back to 1 September 2012.",
+
           "If that happens, an applicant whose priority date was earlier than the previous cutoff may no longer be earlier than the new cutoff. This can affect the timing of final visa action and, depending on the case stage, interview scheduling.",
+
           "The Department of State may also make a category unavailable if the applicable annual or category limit is reached. These changes are one reason the Visa Bulletin should be checked regularly rather than treated as a fixed schedule.",
         ],
+
         image: {
           url: "/assets/images/blog/blog4-image3.png",
           alt: "Comparison showing Visa Bulletin cutoff dates advancing, remaining unchanged, or moving backward.",
           caption:
             "Visa Bulletin cutoff dates can advance, stay the same, or retrogress depending on visa demand and availability.",
         },
+
         imageType: "sided",
+
         table: {
           headers: ["Movement", "What it means"],
           rows: [
@@ -1267,61 +1442,111 @@ export const ARTICLES: Article[] = [
             ],
           ],
         },
+
         h3: "What is retrogression?",
+
         callout: {
           type: "warning",
           title: "A cutoff date moving forward is not a guaranteed trend",
           text: "A category can advance for several months and later slow down or retrogress. Past movement should not be treated as a reliable prediction of future movement or an individual interview date.",
         },
       },
+
       {
         id: "when-current",
         h2: "What Happens When Your Priority Date Becomes Current?",
+
         paragraphs: [
           "Applicants often use the phrase **priority date is current** to mean that their priority date falls before the applicable cutoff date, or that the chart shows the category as current. The exact meaning depends on which Visa Bulletin chart is being discussed.",
-          "For an F-4 applicant processing through a U.S. embassy or consulate, reaching the Dates for Filing cutoff may allow the NVC document-submission stage to begin after NVC sends its notification and instructions. Reaching the Final Action Date means a visa number may be available for final action, but other case requirements still apply.",
-          "For that reason, being documentarily qualified does not by itself guarantee an immediate interview. Scheduling depends on visa availability and the appointment capacity and procedures of the consular post handling the case.",
+
+          "For an F-4 applicant processing through a U.S. embassy or consulate, reaching the Dates for Filing cutoff may make the case eligible for NVC document processing once NVC sends its notification and instructions. Reaching the Final Action Date means a visa number may be available for final action, but other case requirements still apply.",
+
+          "Being documentarily qualified does not by itself guarantee an immediate interview. Scheduling depends on visa availability and the appointment capacity and procedures of the consular post handling the case.",
         ],
+
         image: {
           url: "/assets/images/blog/blog4-image2.png",
           alt: "Visual showing the key stages of the F-4 petition journey, from petition filing through visa processing and final decision.",
           caption:
             "The F-4 process involves several distinct stages, and reaching visa availability does not automatically mean the visa is approved.",
         },
+
         imageType: "full",
+
         numberedList: [
-          "The priority date reaches the applicable Dates for Filing cutoff, and NVC sends the applicant a notification with instructions when the case is eligible for document submission.",
-          "The applicant follows NVC instructions, pays the applicable fees, and submits the required forms and supporting documents.",
-          "NVC reviews the submitted information. When the required documentation is accepted, the case may become documentarily qualified (DQ).",
-          "The case waits for visa availability under the Final Action Dates chart and for interview scheduling by the relevant embassy or consulate.",
-          "When an interview is scheduled, the applicant follows the post's instructions for the medical examination, required documents, and interview.",
-          "The consular officer makes a decision after reviewing the case. Additional processing or documents may be required, and visa issuance is not guaranteed.",
+          "NVC invitation. When your case is eligible for document submission, NVC may send a notification with instructions. Wait for that notice rather than assuming that the cutoff date alone authorizes submission.",
+          "Fees and forms. Follow NVC's instructions to pay the applicable fees and submit the online immigrant visa application (Form DS-260) for yourself and each eligible derivative family member.",
+          "Financial and civil documents. Your U.S. citizen sibling generally submits the Affidavit of Support (Form I-864), with a joint sponsor if needed. You submit the required civil documents, which may include birth, marriage, and police certificates.",
+          "Documentarily qualified. NVC reviews the submitted information. When the required documentation is accepted, the case may become documentarily qualified (DQ).",
+          "Waiting for a visa number and an appointment. The case waits until the priority date is eligible under the Final Action Dates chart and the embassy has interview capacity. For applicants processing in Pakistan, immigrant visa interviews are generally handled by the U.S. Embassy in Islamabad.",
+          "Medical exam and interview. When an interview is scheduled, follow the post's instructions for the medical examination with an approved panel physician, required documents, and the interview.",
+          "Decision. The consular officer decides the case after reviewing the application and supporting information. Additional documents or administrative processing may be required, and visa issuance is not guaranteed.",
         ],
+
         callout: {
           type: "info",
           title: "Current does not mean interview scheduled",
           text: "Visa availability, NVC document review, documentary qualification, embassy interview capacity, and the outcome of the interview are distinct parts of the process. Reaching a cutoff date does not automatically complete these steps.",
         },
       },
+
+      {
+        id: "policy-changes",
+        h2: "Policy Changes Outside the Visa Bulletin",
+
+        paragraphs: [
+          "The Visa Bulletin is not the only factor that can affect immigrant visa processing. Presidential proclamations, country-specific restrictions, court orders, and changes in State Department procedures may affect visa issuance even when an applicant's priority date is current.",
+
+          "For example, on **21 January 2026**, the Department of State paused immigrant visa issuance for nationals of 75 countries, including Pakistan. However, the Department states that this pause has **not been in effect since 21 August 2026**, following a federal court order in CLINIC et al. v. Rubio.",
+
+          "Related litigation and proceedings concerning implementation of that ruling continued afterward. Applicants should not assume that the former pause remains in effect, but they should also not assume that every case previously affected by the policy has automatically been resolved.",
+
+          "Policy developments can change how a case is processed independently of the Visa Bulletin. Applicants should check the latest Department of State announcements and U.S. Embassy Islamabad instructions for updates that may affect their individual cases.",
+        ],
+
+        callout: {
+          type: "warning",
+          title: "A current priority date does not override every policy restriction",
+          text: "The Visa Bulletin addresses immigrant visa number availability. Other government policies or case-specific requirements may still affect processing or issuance. Check official updates rather than relying on old announcements or informal reports.",
+        },
+      },
+
       {
         id: "common-mistakes",
         h2: "Common Mistakes F-4 Applicants Should Avoid",
+
         bulletList: [
           "**Confusing I-130 approval with visa availability.** An approved petition does not mean a visa number is immediately available.",
+
           "**Checking only one chart.** Final Action Dates and Dates for Filing serve different purposes. Check the chart that applies to the stage of your case.",
-          "**Using the wrong chargeability column.** Chargeability is generally based on place of birth, not simply current residence or citizenship.",
+
+          "**Using the wrong chargeability column.** Chargeability is generally based on place of birth, not simply current residence or citizenship. Qualifying cross-chargeability exceptions may apply.",
+
           "**Assuming a cutoff date includes the same date.** Your priority date must be earlier than the listed cutoff date; matching the cutoff date is not enough.",
+
           "**Treating the Visa Bulletin as an interview calendar.** It does not provide an individual interview date or guarantee when an embassy will schedule a case.",
+
           "**Relying on old dates or informal estimates.** Use the latest official bulletin and avoid treating past movement as a personal waiting-time prediction.",
-          "**Ignoring NVC messages.** When NVC sends case-specific instructions or requests, read them carefully and follow the steps and deadlines stated in the notice.",
+
+          "**Ignoring an NVC notice about visa availability.** Under INA 203(g), an immigrant visa registration may be terminated if an applicant fails to apply for an immigrant visa within one year after receiving notice that a visa is available. Reinstatement may be possible in certain circumstances if the applicant establishes, within two years of the notice, that the failure to apply was due to reasons beyond their control. This is not a general requirement to contact NVC every year throughout the entire F-4 waiting period. Read and respond to NVC notices carefully.",
+
+          "**Forgetting about children who may turn 21.** CSPA calculations and the one-year sought-to-acquire requirement need early, careful review. Being under 21 when the I-130 was filed does not automatically establish CSPA protection.",
+
+          "**Assuming an aged-out child automatically moves to another preference category.** Under the Supreme Court's decision in Scialabba v. Cuellar de Osorio, an F-4 derivative child who ages out generally cannot rely on automatic conversion to a new family-preference category while retaining the original F-4 priority date. A U.S. permanent resident parent may be able to file a separate petition for an eligible unmarried adult child, but that is a different petition and generally has its own priority date.",
+
+          "**Not planning for the petitioner's death.** If your U.S. citizen sibling dies, an approved Form I-130 is generally automatically revoked under the applicable regulations. Humanitarian reinstatement may be available in certain cases when the petition was approved before the petitioner's death. INA 204(l) may provide a separate form of relief in qualifying cases, but specific U.S. residence requirements apply. Neither option is automatic, so seek qualified immigration advice promptly.",
+
+          "**Not updating relevant case information.** Report changes such as marriages, births, divorces, addresses, or email details to the appropriate agency or NVC when required. These changes can affect derivative eligibility, case processing, and whether you receive important notices.",
         ],
+
         callout: {
           type: "tip",
           title: "A simple monthly habit",
-          text: "Keep your I-797 notice, priority date, NVC case information, and latest Visa Bulletin check together. Reviewing them monthly makes it easier to understand where your case stands without relying on guesses.",
+          text: "Keep your I-797 notice, priority date, NVC case information, and latest Visa Bulletin check together. Review the latest official bulletin and any case-specific notices each month so you can understand where your case stands without relying on guesswork.",
         },
       },
     ],
+
     faqs: [
       {
         question: "Does my F-4 priority date change after I-130 approval?",
@@ -1364,7 +1589,28 @@ export const ARTICLES: Article[] = [
         answer:
           "Look at the Form I-797 Notice of Action issued for the Form I-130 petition filed by your U.S. citizen sibling. The priority date is generally shown on that notice.",
       },
+      {
+        question: "Can my spouse and children immigrate with me under an F-4 petition?",
+        answer:
+          "Your spouse and qualifying unmarried children may generally immigrate as derivative beneficiaries. They do not normally need separate I-130 petitions and generally share the principal beneficiary's priority date. Each derivative must still meet the applicable eligibility requirements.",
+      },
+      {
+        question: "Can CSPA protect my child from aging out in an F-4 case?",
+        answer:
+          "Possibly. CSPA may allow a child's age to be calculated by subtracting the time the I-130 petition was pending with USCIS from the child's age when a visa becomes available. The child must generally remain unmarried and satisfy the one-year sought-to-acquire requirement. The result depends on the specific dates and circumstances of the case.",
+      },
+      {
+        question: "What happens if my U.S. citizen sibling dies before I immigrate?",
+        answer:
+          "An approved I-130 petition is generally automatically revoked when the petitioner dies. Humanitarian reinstatement may be available in certain cases if the petition was approved before the petitioner's death. INA 204(l) may provide separate relief in qualifying circumstances, but it has specific U.S. residence requirements. These options are not automatic.",
+      },
+      {
+        question: "Do I have to contact NVC every year while waiting for my F-4 priority date?",
+        answer:
+          "The one-year rule under INA 203(g) applies after an applicant receives notice that an immigrant visa is available. Failure to apply within one year of that notice may lead to termination of the registration. It is not a general requirement to contact NVC every year throughout the entire F-4 waiting period.",
+      },
     ],
+
     cta: {
       headline: "Want to Stay Updated on Your F-4 Visa Priority Date?",
       description:
@@ -1373,6 +1619,7 @@ export const ARTICLES: Article[] = [
       buttonHref: "/iv-tool",
       badge: "F-4 Visa Bulletin Tracking",
     },
+
     sidebarCta: {
       title: "Need Help Understanding Your F-4 Case?",
       description:
@@ -1380,6 +1627,7 @@ export const ARTICLES: Article[] = [
       buttonText: "Book Consultation →",
       buttonHref: "/book-consultation",
     },
+
     showSocialShare: true,
     showTableOfContents: true,
     showFaqs: true,
@@ -1388,17 +1636,20 @@ export const ARTICLES: Article[] = [
     id: "art-005",
     slug: "maintaining-f4-petition-during-long-wait",
     title: "Maintaining Your F-4 Petition During the Long Wait",
-    bluf: "An F-4 sibling visa petition can remain in the waiting process for many years. During this time, petitioners and beneficiaries should keep their records safe, maintain accurate contact information, monitor National Visa Center communications, and pay attention to changes in family circumstances. Understanding the rules for NVC case activity, derivative children, and the Child Status Protection Act (CSPA) can help families avoid preventable complications.",
+    bluf: "An F-4 sibling petition can wait many years for a visa. During that time, the key tasks are: keep your records safe and your contact details current, watch for messages from the National Visa Center (NVC), avoid any immigration violation that could make you ineligible, and keep track of family changes—especially children nearing age 21. Two facts surprise many families: first, a child who ages out of an F-4 case gets no automatic backup category; second, the petitioner's death automatically revokes an approved petition unless USCIS grants relief.",
     description:
-      "Learn how to maintain your F-4 sibling visa petition during the long wait. Understand USCIS and NVC address updates, case activity requirements, CSPA age protection, derivative family members, and what to do if the petitioner passes away.",
+      "Learn how to maintain your F-4 sibling visa petition during the long wait. Understand USCIS and NVC address updates, case activity requirements, CSPA age protection, staying in lawful status, preparing the financial sponsor, and what to do if the petitioner passes away.",
     category: "NVC & Documents",
     author: {
-      name: "Rahvana Legal Research & Consular Strategy Team",
-      title: "Senior U.S. Consular Immigration Strategists",
+      name: "Rahvana Research Team",
     },
     publishedAt: "2026-12-18",
-    updatedAt: "2026-12-18",
-    readTime: "10 min read",
+    updatedAt: "2026-12-19",
+    lastReviewedAt: "2026-12-19",
+    reviewLabel: "Last updated 19 December 2026",
+    disclaimer:
+      "This article is general information, not legal advice. Immigration rules change, and every case is different. For advice on your situation, consult a licensed U.S. immigration attorney.",
+    readTime: "12 min read",
     keywords: [
       "maintain F4 visa petition",
       "F4 sibling visa long wait",
@@ -1438,15 +1689,31 @@ export const ARTICLES: Article[] = [
       },
       {
         id: "family-circumstances",
-        title: "6. Report Important Changes in Your Family Circumstances",
+        title: "6. Report Important Changes in Your Family",
+      },
+      {
+        id: "protect-eligibility",
+        title: "7. Protect the Beneficiary's Eligibility During the Wait",
+      },
+      {
+        id: "prepare-financial-sponsor",
+        title: "8. Prepare the Financial Sponsor Early",
       },
       {
         id: "petitioner-death",
-        title: "7. What Happens If the Petitioner Passes Away?",
+        title: "9. What Happens If the Petitioner Passes Away?",
+      },
+      {
+        id: "civil-documents-early",
+        title: "10. Get Your Civil Documents Ready Early",
       },
       {
         id: "maintenance-checklist",
-        title: "8. A Practical F-4 Petition Maintenance Checklist",
+        title: "11. A Practical F-4 Maintenance Checklist",
+      },
+      {
+        id: "final-thoughts",
+        title: "12. Final Thoughts & Official Sources",
       },
     ],
     sections: [
@@ -1517,9 +1784,10 @@ export const ARTICLES: Article[] = [
       {
         h3: "If your petition is still with USCIS",
         paragraphs: [
-          "If the U.S. citizen petitioner moves, they should follow USCIS instructions for reporting a change of address. USCIS generally requires people who are subject to its address-reporting rules to report a move within 10 days.",
-          "If the beneficiary moves, the petitioner should contact the USCIS Contact Center or the office handling the case, as directed by USCIS. The beneficiary's address should not simply be assumed to update automatically because it appears on another form.",
-          "If USCIS has already approved the petition and forwarded it to the Department of State for consular processing, the petitioner should also follow the National Visa Center's contact instructions where applicable.",
+          "The U.S. citizen petitioner moves: U.S. citizens are not required to file Form AR-11, the 10-day change-of-address form for non-citizens. They should still update the address on a pending petition through the [USCIS online change of address page](https://www.uscis.gov/addresschange) or by calling the USCIS Contact Center at 1-800-375-5283.",
+          "The beneficiary moves: The beneficiary usually lives abroad and has no USCIS account for this petition. The petitioner can ask the USCIS Contact Center to update the beneficiary's address. Don't assume it updates automatically.",
+          "Non-citizens living in the U.S.: If a beneficiary or derivative lives in the U.S. in a lawful status, U.S. law generally requires them to report any move to USCIS within 10 days.",
+          "Once the petitioner has signed an affidavit of support: A U.S. citizen who has signed Form I-864, Affidavit of Support, for the beneficiary must report each move to USCIS on Form I-865 within 30 days. This rule applies to the petitioner and to any joint sponsor.",
         ],
       },
       {
@@ -1611,24 +1879,33 @@ export const ARTICLES: Article[] = [
       {
         h3: "How the CSPA age calculation works",
         paragraphs: [
-          "For family-preference cases, including F-4, the general CSPA formula is:",
-          "The petition-pending period generally means the time between the date USCIS properly received the petition and the date it approved the petition.",
-          "For family-preference cases, the date a visa becomes available for the CSPA calculation is generally the later of the petition approval date or the first day of the month when the priority date is current under the Final Action Dates chart for the relevant category and chargeability area.",
-          "A child must also remain unmarried and satisfy the applicable one-year sought-to-acquire requirement. Certain extraordinary circumstances may affect how that requirement is applied, but applicants should not assume an exception will be granted.",
+          "For family-preference cases, including F-4, the formula is: **CSPA age = age on the date a visa becomes available − time the I-130 was pending**.",
+          "Time the I-130 was pending is the time between the date USCIS received the petition and the date USCIS approved it.",
+          "The date a visa becomes available is the later of two dates: the I-130 approval date, or the first day of the month in which the priority date becomes current in the Visa Bulletin's Final Action Dates chart for F-4 and your country.",
+          "Example: A child is 22 years and 3 months old when a visa becomes available. The I-130 was pending for 1 year and 6 months. The child's CSPA age is 20 years and 9 months. Because that's under 21, the child can still qualify, as long as the other requirements below are met.",
+          "The child must stay unmarried (marriage ends derivative eligibility in the F-4 category, and CSPA does not change that) and must 'seek to acquire' permanent residence within one year of the date a visa becomes available—usually by submitting the DS-260 immigrant visa application.",
+          "Policy note (August 2025): For a short period, USCIS used the Dates for Filing chart for this calculation in some adjustment of status cases. Since August 15, 2025, USCIS and the State Department both use the Final Action Dates chart. Older articles that mention the Dates for Filing chart may no longer be accurate.",
         ],
         callout: {
           type: "info",
           title: "General CSPA age formula",
-          text: "Age when a visa becomes available − Time the petition was pending with USCIS = CSPA age",
+          text: "CSPA age = Age on the date a visa becomes available − Time the I-130 was pending",
         },
         cta: {
           headline: "Want to Evaluate Your Child's CSPA Age?",
           description:
-            "Rahvana's CSPA Calculator helps you estimate your child's age under the Child Status Protection Act using relevant petition and visa availability dates. Understand the calculation and explore whether your child may qualify for age protection.",
+            "Rahvana's CSPA Calculator helps you estimate your child's age under the Child Status Protection Act using relevant petition and visa availability dates. Treat the result as an estimate—a qualified professional should confirm it.",
           buttonText: "Use CSPA Calculator →",
           buttonHref: "/cspa-age-checker",
           badge: "CSPA Age Calculator",
         },
+      },
+      {
+        h3: "If the child ages out anyway",
+        paragraphs: [
+          "In Scialabba v. Cuellar de Osorio (2014), the U.S. Supreme Court held that aged-out derivatives in the F-4 category do not get automatic conversion to another category or keep the family's original priority date. A child who ages out is dropped from the case.",
+          "After the principal beneficiary becomes a permanent resident, they can file a new F2B petition for their unmarried adult son or daughter. That petition gets a new priority date and a new wait.",
+        ],
       },
       {
         h3: "What families should do",
@@ -1690,41 +1967,101 @@ export const ARTICLES: Article[] = [
         },
       },
       {
-        id: "petitioner-death",
-        h2: "What Happens If the Petitioner Passes Away?",
+        id: "protect-eligibility",
+        h2: "Protect the Beneficiary's Eligibility During the Wait",
         paragraphs: [
-          "The death of the U.S. citizen petitioner can have serious consequences for an F-4 petition. The available options depend on whether USCIS approved the I-130 before the petitioner's death and whether the beneficiary meets the requirements for a possible form of relief.",
-          "Families should not assume that an F-4 petition automatically continues unchanged after the petitioner passes away. The petition's status and the beneficiary's circumstances need to be reviewed.",
+          "After years of waiting, the worst outcome is a beneficiary who becomes ineligible just as the visa arrives. Most of these problems come from what happens during the wait, not from the paperwork.",
+          "If any family member has a past overstay, removal order, visa refusal, or criminal record, have an immigration attorney review it early in the wait. Some problems can be fixed with a waiver, but waivers take time.",
+        ],
+        bulletList: [
+          "Never overstay a U.S. visa or work without authorization. Staying in the U.S. unlawfully for more than 180 days and then leaving can bar a person from returning for 3 years. More than one year triggers a 10-year bar. Either bar can block the immigrant visa when it finally becomes available.",
+          "Expect visitor visas to be harder to get. A consular officer presumes every visitor visa applicant intends to immigrate unless they show strong ties abroad. A pending F-4 petition doesn't automatically disqualify anyone, but it can make an officer doubt that the visit is temporary. Always answer truthfully about the petition.",
+          "Be truthful in every application. Misrepresenting a material fact to any U.S. official can lead to a permanent bar.",
+          "Get advice about any arrest or criminal charge. Some offenses can make a person ineligible for an immigrant visa. A lawyer can assess the record before the interview.",
+          "Keep passports valid for the principal beneficiary and every derivative. If anyone legally changes their name, keep the documents that show it.",
         ],
       },
       {
-        h3: "If USCIS approved the petition before the petitioner's death",
+        id: "prepare-financial-sponsor",
+        h2: "Prepare the Financial Sponsor Early",
         paragraphs: [
-          "The principal beneficiary of an approved Form I-130 may be able to request humanitarian reinstatement after the petitioner's death.",
-          "Humanitarian reinstatement is discretionary. USCIS considers the circumstances and supporting evidence before deciding whether reinstatement is appropriate. Approval is not guaranteed.",
-          "There is no separate form or filing fee to request humanitarian reinstatement. USCIS instructs the beneficiary to submit a written request with supporting evidence to the office that originally approved the petition.",
-          "If Form I-864, Affidavit of Support, is required, the beneficiary generally needs a qualifying substitute sponsor. The substitute sponsor must meet the applicable immigration status, age, and qualifying relationship requirements.",
+          "The U.S. citizen petitioner must sign Form I-864, Affidavit of Support, before the visa can be issued, even if someone else also sponsors. Consular officers look closely at whether an applicant is likely to need public assistance, so a well-documented sponsorship matters. Plan for it years before the priority date becomes current.",
+        ],
+        bulletList: [
+          "Domicile in the United States: The sponsor must be domiciled in the U.S. (generally, living there as their main home). A petitioner who has moved abroad may need to show they plan to return to the U.S. and live there, or rely on a joint sponsor who meets the requirement.",
+          "Income: The sponsor's household income must generally be at least 125% of the federal poverty guidelines for the household size, counting the immigrants being sponsored. Assets can make up a shortfall.",
+          "A joint sponsor: If the petitioner's income isn't enough, a joint sponsor who is a U.S. citizen or permanent resident, 18 or older, and domiciled in the U.S. can sign a separate I-864. The petitioner must still sign their own.",
+          "Tax records: Keep U.S. federal tax returns or IRS transcripts, W-2s, and pay stubs organized. NVC usually asks for the most recent tax year.",
+          "Address changes: Once the I-864 is signed, every move must be reported on Form I-865 within 30 days.",
+        ],
+      },
+      {
+        id: "petitioner-death",
+        h2: "What Happens If the Petitioner Passes Away?",
+        paragraphs: [
+          "Under federal regulations (8 CFR 205.1), an approved I-130 is automatically revoked when the petitioner dies. The case does not continue on its own. Whether relief is possible depends on two things: whether USCIS had approved the petition before the death, and where the beneficiary was living.",
+        ],
+        table: {
+          headers: ["Situation", "Possible relief"],
+          rows: [
+            [
+              "Petition approved before the death, beneficiary living abroad (the most common F-4 situation)",
+              "Humanitarian reinstatement is usually the only option.",
+            ],
+            [
+              "Petition still pending at the death, beneficiary living abroad",
+              "Generally no relief. Humanitarian reinstatement requires an approved petition, and 204(l) requires U.S. residence.",
+            ],
+            [
+              "Beneficiary living in the U.S. at the death and still living there (petition pending or approved)",
+              "INA section 204(l) may allow the case to continue. If the petition was approved, request 204(l) and humanitarian reinstatement in the same written request.",
+            ],
+          ],
+        },
+      },
+      {
+        h3: "Humanitarian reinstatement",
+        paragraphs: [
+          "Only the principal beneficiary can request humanitarian reinstatement. If it's granted, the derivatives can continue with the principal.",
+          "It's discretionary. USCIS weighs factors such as hardship to the family, the beneficiary's age and health, ties to the U.S., and how long the family has waited. Approval is not guaranteed.",
+          "There is no form and no filing fee. Send a written request with supporting evidence to the USCIS office that approved the petition.",
+          "A qualifying substitute sponsor must sign Form I-864. The substitute sponsor must be a U.S. citizen, U.S. national, or permanent resident, at least 18 years old, and a close relative of the beneficiary, such as a sibling, spouse, parent, adult child, in-law, grandparent, grandchild, or legal guardian.",
         ],
         bulletList: [
           "The beneficiary's name and the deceased petitioner's name.",
           "The I-130 receipt number and a copy of the approval notice.",
-          "The petitioner's death certificate, with a certified translation if required.",
-          "A Form I-864 from a qualifying substitute sponsor, if required.",
-          "Supporting evidence explaining why humanitarian reinstatement should be granted.",
+          "The petitioner's death certificate, with a certified English translation if needed.",
+          "The substitute sponsor's Form I-864 and supporting financial documents.",
+          "Evidence of the humanitarian factors, such as family ties in the U.S. and hardship.",
         ],
       },
       {
-        h3: "If the petitioner dies while the I-130 is still pending",
+        h3: "INA section 204(l)",
         paragraphs: [
-          "USCIS states that humanitarian reinstatement is not available when the petitioner dies before the I-130 is approved.",
-          "A separate provision, INA section 204(l), may provide relief in certain circumstances. Among its requirements, the beneficiary generally must have been residing in the United States when the qualifying relative died and must continue residing in the United States when USCIS makes its decision.",
-          "This means that INA section 204(l) should not be presented as an automatic solution for an F-4 beneficiary living outside the United States. The beneficiary's residence, petition status, and other eligibility requirements matter.",
+          "Section 204(l) can apply to pending or approved petitions. It generally requires that the beneficiary (or at least one derivative) lived in the U.S. when the petitioner died and still lives there when USCIS decides. For most F-4 beneficiaries living abroad, it won't apply.",
         ],
         callout: {
           type: "warning",
-          title: "Seek legal guidance promptly",
-          text: "Humanitarian reinstatement and INA section 204(l) have different eligibility requirements. If the petitioner passes away, consult an experienced U.S. immigration attorney to assess the petition and any available options.",
+          title: "Get legal advice promptly",
+          text: "These options have different requirements, and preparing a strong request takes time. If the petitioner dies, consult an experienced U.S. immigration attorney as soon as possible.",
         },
+      },
+      {
+        id: "civil-documents-early",
+        h2: "Get Your Civil Documents Ready Early",
+        paragraphs: [
+          "The long wait is a good time to get your civil records in order. Document problems are among the most common causes of delays at the visa interview.",
+          "If the documents can't establish the sibling relationship, the embassy may suggest DNA testing through an accredited lab. This is voluntary, but declining it can delay the case.",
+          "Policies can change during a long wait. In 2026, for example, the State Department paused immigrant visa issuance for nationals of 75 countries for several months, until a court order ended the pause in August 2026. Check [travel.state.gov](https://travel.state.gov) and your CEAC messages for the rules that apply now.",
+        ],
+        bulletList: [
+          "Know the requirements: Check your country's page on the State Department's [Reciprocity and Civil Documents by Country](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html) list. Also read the immigrant visa instructions for the U.S. embassy that will interview you.",
+          "Birth certificates: Make sure every birth is properly registered with the civil authorities. Records registered many years after the event may get extra scrutiny, so keep supporting evidence such as school records.",
+          "Proof of the sibling relationship: Keep documents showing that the petitioner and the beneficiary share at least one parent. An official family registration record listing parents and siblings can help.",
+          "Marriage and divorce: Keep registered certificates for every marriage, and the final divorce record for any earlier marriage.",
+          "Police certificates: Applicants 16 and older usually need them. Get them close to the interview, because they need to be recent.",
+          "Consistent names and dates: Check that names, spellings, and dates of birth match across national ID cards, passports, civil records, and the original I-130. Correct any mismatch with the issuing authority well before the interview.",
+        ],
       },
       {
         id: "maintenance-checklist",
@@ -1787,8 +2124,18 @@ export const ARTICLES: Article[] = [
         id: "final-thoughts",
         h2: "Final Thoughts",
         paragraphs: [
-          "A long F-4 waiting period does not mean that you need to submit paperwork every month or repeatedly contact immigration authorities. It does mean that you should remain organized, keep your contact information accurate, monitor your case when it reaches NVC, and pay attention to family changes that could affect eligibility.",
-          "The most important step is to respond to official notices and follow the instructions that apply to your specific case. Keeping your records and family information current can help you avoid preventable complications when your F-4 petition moves forward.",
+          "The F-4 wait is long, but most of what protects your case is simple: keep good records, keep your contact details current, stay in lawful status, and act quickly when NVC or the embassy contacts you. Families with children near 21, a petitioner in poor health, or any past immigration problem should get individual advice early, while there's still time to plan.",
+        ],
+        h3: "Official sources",
+        bulletList: [
+          "[USCIS: How to change your address](https://www.uscis.gov/addresschange)",
+          "[USCIS Policy Manual, Vol. 7, Part A, Ch. 7: Child Status Protection Act](https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-7)",
+          "[USCIS: Humanitarian reinstatement](https://www.uscis.gov/green-card/green-card-processes-and-procedures/humanitarian-reinstatement)",
+          "[State Department: Visa Bulletin](https://travel.state.gov/content/travel/en/legal/visa-bulletin.html)",
+          "[State Department: NVC immigrant visa processing help](https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition.html)",
+          "[State Department: CEAC FAQs](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
+          "[State Department: Reciprocity and Civil Documents by Country](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html)",
+          "[NVC Public Inquiry Form](https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html)",
         ],
       },
     ],

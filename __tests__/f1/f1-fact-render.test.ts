@@ -9,7 +9,7 @@ import { GuideStepRenderer } from "@/app/components/journey-engine/components/Gu
 import { countDraftItems } from "@/app/components/journey-engine/components/GuideFactBlocks";
 
 type GuideStep = { step_key: string; step_name: string; step_description: string; guide_data?: unknown };
-const steps = (f1 as unknown as { chapters: Array<{ steps: GuideStep[] }> }).chapters[0].steps;
+const steps = (f1 as unknown as { chapters: Array<{ chapter_key: string; steps: GuideStep[] }> }).chapters.find((c) => c.chapter_key === "chapter_3")!.steps;
 const guideStep = (key: string) => steps.find((s) => s.step_key === key)!;
 
 function render(key: string) {

@@ -61,12 +61,14 @@ describe("isDarkReadyRoute", () => {
       "/guides/step-parent-guide",
       "/guides/adoptive-parent-guide",
       "/guides/child-citizenship-guide",
+      "/guides/f4-sibling-relationship-guide",
       "/visa-category/ir-1",
       "/visa-category/ir-5",
       "/visa-category/ir-2",
       "/visa-category/cr-2",
       "/visa-category/f-4",
       "/about",
+      "/blog",
       "/privacy-policy",
       "/terms",
       "/cookie-policy",
@@ -80,9 +82,14 @@ describe("isDarkReadyRoute", () => {
       "/book-appointment",
       "/police-verification",
       "/document-translation",
+      "/resources",
       "/pricing",
       "/",
       "/visa-category/ir1-journey",
+      "/visa-category/ir5-journey",
+      "/visa-category/ir2-journey",
+      "/visa-category/cr2-journey",
+      "/visa-category/f4-journey",
       "/document-vault",
       "/portal-wallet",
       "/my-journeys",
@@ -92,7 +99,7 @@ describe("isDarkReadyRoute", () => {
       "/user-dashboard",
       "/guides/my-guides",
     ]);
-    expect(DARK_READY_EXACT).toEqual(["/visa-category", "/resources", "/tools", "/guides", "/services"]);
+    expect(DARK_READY_EXACT).toEqual(["/visa-category", "/tools", "/guides", "/services"]);
     expect(isDarkReadyRoute("/login")).toBe(true);
     expect(isDarkReadyRoute("/signup")).toBe(true);
     expect(isDarkReadyRoute("/settings")).toBe(true);
@@ -116,9 +123,10 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/guides/my-guides")).toBe(true);
   });
 
-  it("matches exact-only routes without the routes under them", () => {
+  it("matches exact-only routes and converted route prefixes", () => {
     expect(isDarkReadyRoute("/visa-category")).toBe(true);
     expect(isDarkReadyRoute("/resources")).toBe(true);
+    expect(isDarkReadyRoute("/resources/pcc-sindh")).toBe(true);
     expect(isDarkReadyRoute("/tools")).toBe(true);
     expect(isDarkReadyRoute("/guides")).toBe(true);
     expect(isDarkReadyRoute("/services")).toBe(true);
@@ -126,7 +134,7 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/visa-category/ir-1")).toBe(true);
     expect(isDarkReadyRoute("/visa-category/f-4")).toBe(true);
     expect(isDarkReadyRoute("/visa-category/ir1-journey")).toBe(true);
-    expect(isDarkReadyRoute("/visa-category/ir5-journey")).toBe(false);
+    expect(isDarkReadyRoute("/visa-category/ir5-journey")).toBe(true);
     expect(isDarkReadyRoute("/document-vault/guide")).toBe(true);
     expect(isDarkReadyRoute("/portal-wallet")).toBe(true);
     expect(isDarkReadyRoute("/wallet/transactions")).toBe(true);
@@ -134,8 +142,7 @@ describe("isDarkReadyRoute", () => {
     expect(isDarkReadyRoute("/user-dashboard")).toBe(true);
     expect(isDarkReadyRoute("/guides/my-guides")).toBe(true);
     expect(isDarkReadyRoute("/user-dashboard-x")).toBe(false);
-    expect(isDarkReadyRoute("/visa-category/f4-journey")).toBe(false);
-    expect(isDarkReadyRoute("/resources/pcc-sindh")).toBe(false);
+    expect(isDarkReadyRoute("/visa-category/f4-journey")).toBe(true);
     expect(isDarkReadyRoute("/about")).toBe(true);
     expect(isDarkReadyRoute("/terms")).toBe(true);
   });

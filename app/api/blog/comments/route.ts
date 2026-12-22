@@ -14,24 +14,28 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   try {
     const slug = new URL(request.url).searchParams.get("slug");
-    if (!slug || typeof slug !== "string" || !slug.trim()) {
-      return NextResponse.json({ error: "Missing article slug" }, { status: 400 });
-    }
 
-    const supabase = sessionGuard.context.supabase;
-    const user = sessionGuard.context.user;
+    if (!slug || !slug.trim()) {
+      return NextResponse.json(
+        { error: "Missing article slug" },
+        { status: 400 }
+      );
+    }
 
     let activeUserId: string | null = null;
-    if (user) {
-      const sessionGuard = await requireActiveSessionForRequest(request);
-      if (!sessionGuard.ok) {
-        if (sessionGuard.response.status === 503) return sessionGuard.response;
-      } else {
-        activeUserId = sessionGuard.context.user.id;
-      }
+
+    const sessionGuard = await requireActiveSessionForRequest(request);
+
+    if (sessionGuard.ok) {
+      activeUserId = sessionGuard.context.user.id;
+    } else if (sessionGuard.response.status === 503) {
+      return sessionGuard.response;
     }
 
-    const { threads, totalCount } = await getApprovedComments(slug.trim(), activeUserId);
+    const { threads, totalCount } = await getApprovedComments(
+      slug.trim(),
+      activeUserId
+    );
 
     return NextResponse.json({
       comments: threads,
@@ -41,7 +45,11 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error("[api/blog/comments] GET error:", error);
-    return NextResponse.json({ error: "Failed to load comments" }, { status: 500 });
+
+    return NextResponse.json(
+      { error: "Failed to load comments" },
+      { status: 500 }
+    );
   }
 }
 
@@ -90,15 +98,15 @@ export async function POST(request: NextRequest) {
 
     const authorName =
       (profile?.full_name as string | undefined)?.trim() ||
-      (user.user_metadata?.full_name as string | undefined)?.trim() ||
-      (user.user_metadata?.name as string | undefined)?.trim() ||
-      (user.email ? user.email.split("@")[0] : "Community Member");
+      (user?.user_metadata?.full_name as string | undefined)?.trim() ||
+      (user?.user_metadata?.name as string | undefined)?.trim() ||
+      (user?.email ? user?.email.split("@")[0] : "Community Member");
 
     // author_avatar_url is optional
     const authorAvatarUrl =
       (profile?.avatar_url as string | undefined)?.trim() ||
-      (user.user_metadata?.avatar_url as string | undefined)?.trim() ||
-      (user.user_metadata?.picture as string | undefined)?.trim() ||
+      (user?.user_metadata?.avatar_url as string | undefined)?.trim() ||
+      (user?.user_metadata?.picture as string | undefined)?.trim() ||
       null;
 
     const newComment = await submitComment(sessionGuard.context.user.id, authorName, authorAvatarUrl, {

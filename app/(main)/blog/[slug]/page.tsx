@@ -13,6 +13,8 @@ import StickyShareSidebar from "@/components/blog/StickyShareSidebar";
 import MobileDraggableShare from "@/components/blog/MobileDraggableShare";
 import BlogCommentsSection from "@/components/blog/comments/BlogCommentsSection";
 import VisaBulletinComparison from "@/components/blog/VisaBulletinComparison";
+import { ExpandableTooltip } from "@/app/components/shared/ExpandableTooltip";
+import TableOfContents from "@/app/components/shared/TableOfContents";
 import { cn } from "@/lib/utils";
 import {
   Clock,
@@ -256,6 +258,11 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                   {article.author.title && (
                     <p className="text-muted-foreground text-xs">{article.author.title}</p>
                   )}
+                  {article.reviewLabel && (
+                    <p className="text-muted-foreground mt-0.5 text-xs font-medium">
+                      {article.reviewLabel}
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -270,23 +277,12 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
               <aside className="z-20 mb-10 w-full shrink-0 self-stretch lg:mb-0 lg:w-60 xl:w-68 2xl:w-72">
                 <div className="border-border/70 bg-card/40 sticky top-28 rounded-2xl border p-4 shadow-sm backdrop-blur-md sm:p-5">
                   {hasToc && article.tableOfContents && (
-                    <>
-                      <div className="text-muted-foreground mb-3 flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-                        <List className="text-primary h-3.5 w-3.5" />
-                        <span>Table of Content</span>
-                      </div>
-                      <nav className="border-border/60 space-y-1.5 border-l pl-2.5 text-[12px] leading-snug">
-                        {article.tableOfContents.map((toc, tIdx) => (
-                          <a
-                            key={toc.id || `toc-${tIdx}`}
-                            href={toc.id ? `#${toc.id}` : "#"}
-                            className="text-muted-foreground hover:text-primary block py-1 transition-colors hover:font-medium"
-                          >
-                            {toc.title}
-                          </a>
-                        ))}
-                      </nav>
-                    </>
+                    <TableOfContents
+                      items={article.tableOfContents
+                        .filter((toc): toc is { id: string; title: string } => Boolean(toc.id && toc.title))
+                        .map((toc) => ({ id: toc.id, title: toc.title }))}
+                      title="Table of Contents"
+                    />
                   )}
 
                   {sidebarCtaConfig && (
@@ -322,7 +318,17 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
             {/* Main Article Content */}
             <main className="w-full min-w-0 flex-1 space-y-10">
-              {/* ⚡ BLUF (Bottom Line Up Front) Answer Box */}
+              {/* Legal Disclaimer Box */}
+              {article.disclaimer && article.disclaimer.trim() && (
+                <ExpandableTooltip
+                  icon={<Info className="h-5 w-5" />}
+                  title="Important Disclaimer"
+                  message={article.disclaimer}
+                  defaultOpen={true}
+                />
+              )}
+
+              {/* BLUF (Bottom Line Up Front) Answer Box */}
               {article.bluf && article.bluf.trim() && (
                 <section className="border-primary/30 rounded-3xl border bg-slate-900/95 p-6 text-slate-100 shadow-lg sm:p-8">
                   <div className="text-primary mb-2 flex items-center gap-2 text-xs font-bold tracking-wider uppercase">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-const TEAL_DARK = "#0a5a5d";
 const SERIF = '"DM Serif Display", Georgia, serif';
 
 /**
@@ -18,22 +17,20 @@ export default function BottomCta({
   isService: boolean;
 }) {
   return (
-    <section
-      className="mt-24 flex flex-col items-start justify-between gap-6 rounded-[22px] p-9 sm:flex-row sm:items-center"
-      style={{ backgroundColor: TEAL_DARK }}
-    >
+    <section className="bg-rahvana-primary mt-24 flex flex-col items-start justify-between gap-6 rounded-[22px] p-9 sm:flex-row sm:items-center">
       <div>
         <h2 className="text-[24px] leading-tight text-white" style={{ fontFamily: SERIF }}>
           {isService ? `Ready to start ${title}?` : `Ready to use ${title}?`}
         </h2>
+
         <p className="mt-1.5 text-[14px] text-white/70">
           Paid with Rahvana credits ($1 = 1 credit). No full journey plan required.
         </p>
       </div>
+
       <Link
         href={href}
-        className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5"
-        style={{ color: TEAL_DARK }}
+        className="text-brand-text bg-surface-raised inline-flex shrink-0 items-center justify-center rounded-full px-7 py-3.5 text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5"
       >
         {isService ? `Book ${title} →` : `Open ${title} →`}
       </Link>

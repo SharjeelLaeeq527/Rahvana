@@ -710,6 +710,18 @@ html {
   --cat-accent-tint: color-mix(in srgb, var(--cat-accent) 18%, var(--surface-raised)) !important;
 }
 
+/* Resource detail page accents retain their palette while adapting for dark surfaces. */
+.resource-detail {
+  --resource-purple: #4a2d8a;
+  --resource-purple-soft: color-mix(in srgb, var(--surface-raised) 92%, var(--resource-purple));
+  --resource-blue: #2f6fd4;
+}
+
+.dark .resource-detail {
+  --resource-purple: #b9a6ff;
+  --resource-blue: #60a5fa;
+}
+
 /* About page palette (app/(main)/about/page.tsx), scoped to .about-page. Light values are the
    page's original design; dark maps them onto the global surface / text tokens.
    --about-teal stays teal in dark (button / band background with white text);
@@ -968,6 +980,9 @@ html {
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-contrast: var(--brand-contrast);
+  --color-resource-purple: var(--resource-purple);
+  --color-resource-purple-soft: var(--resource-purple-soft);
+  --color-resource-blue: var(--resource-blue);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);

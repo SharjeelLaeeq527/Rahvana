@@ -24,7 +24,7 @@ interface StepLike {
   };
 }
 
-const steps = (f1 as unknown as { chapters: Array<{ steps: StepLike[] }> }).chapters[0].steps;
+const steps = (f1 as unknown as { chapters: Array<{ chapter_key: string; steps: StepLike[] }> }).chapters.find((c) => c.chapter_key === "chapter_3")!.steps;
 const allFacts = steps.flatMap((s) => {
   const g = s.guide_data ?? {};
   return [
@@ -99,8 +99,8 @@ describe("F-1 Chapter 3 verification metadata", () => {
     expect(JSON.stringify(islamabad)).not.toMatch(/Karachi/);
   });
 
-  it("keeps the whole file plain ASCII", () => {
-    const text = JSON.stringify(f1);
+  it("keeps Chapter 3 plain ASCII (Chapter 2 has intentional Urdu text)", () => {
+    const text = JSON.stringify((f1 as unknown as { chapters: Array<{ chapter_key: string }> }).chapters.filter((c) => c.chapter_key === "chapter_3"));
     expect(/[^\x00-\x7F]/.test(text)).toBe(false);
   });
 });

@@ -56,8 +56,11 @@ const DQ_CATEGORY_OPTIONS = [
 
 function normalizeCategory(category?: string | null): string {
   if (!category) return "";
-  const compact = category.trim().toUpperCase().replace(/\s+/g, "");
-  if (compact === "F4" || compact === "F-4") return "F-4";
+  const compact = category.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (compact === "F4") return "F-4";
+  if (compact === "IR1" || compact === "CR1") return "IR-1";
+  if (compact === "IR2" || compact === "CR2") return "IR-2";
+  if (compact === "IR5") return "IR-5";
   return category.trim();
 }
 
@@ -67,12 +70,12 @@ export const DqRecordingTool: React.FC<DqRecordingToolProps> = ({ tool, dqState,
 
   const [isSaving, setIsSaving] = React.useState(false);
 
-  // Automatically default to the current journey's visa category (e.g. "F-4", "IR-2", "IR-5", "IR-1")
+  // Inside a specific journey (e.g. F-4, IR-2, IR-5, IR-1), the journey's own category is authoritative.
   const normalizedJourneyCategory = normalizeCategory(journeyCategory);
-  const effectiveCategory = normalizeCategory(dqCategory) || normalizedJourneyCategory || "IR-1";
+  const effectiveCategory = normalizedJourneyCategory || normalizeCategory(dqCategory) || "IR-1";
 
   React.useEffect(() => {
-    if (!dqCategory && normalizedJourneyCategory) {
+    if (normalizedJourneyCategory && normalizeCategory(dqCategory) !== normalizedJourneyCategory) {
       setDqCategory(normalizedJourneyCategory);
     }
   }, [dqCategory, normalizedJourneyCategory, setDqCategory]);

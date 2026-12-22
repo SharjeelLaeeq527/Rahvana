@@ -55,6 +55,7 @@ import { useAuth, UserProfile } from "@/app/context/AuthContext";
 import { NAV_DATA } from "./navigationData";
 import { ConfirmationModal } from "../shared/ConfirmationModal";
 import { ThemeToggle } from "../theme/ThemeToggle";
+import { HeaderThemeToggle } from "../theme/HeaderThemeToggle";
 import { requestNavigation } from "@/lib/guides/navigationGuardStore";
 import { ir1journeyHref, ir5journeyHref } from "@/lib/constants/routes";
 import { useCandidate } from "@/app/context/CandidateContext";
@@ -294,6 +295,14 @@ function getJourneyDisplayTitle(
     identifier.includes("cr1")
   )
     return "IR-1 / CR-1 Spouse Visa Roadmap";
+  if (
+    identifier.includes("ir-2") ||
+    identifier.includes("ir2") ||
+    identifier.includes("cr-2") ||
+    identifier.includes("cr2")
+  )
+    return "IR-2 / CR-2 Child Visa Roadmap";
+  if (identifier.includes("f-4") || identifier.includes("f4")) return "F-4 Sibling Visa Roadmap";
   if (identifier.includes("f-1") || identifier.includes("f1")) return "F-1 Student Visa Roadmap";
   if (identifier.includes("germany")) return "Germany Student Visa Roadmap";
   if (category) return `${category} Visa Roadmap`;
@@ -361,7 +370,9 @@ export function SiteHeader({
   const pathname = usePathname();
   const { isInsideJourney, journeyCategory, journeySlug } = useJourneyEnvironment();
   const isJourneyPath = pathname
-    ? /^\/visa-category\/(?:ir1-journey|ir5-journey)/.test(pathname)
+    ? /^\/visa-category\/(?:ir1-journey|ir5-journey|ir2-journey|f4-journey|f1|germany-student)(?:\/|$)/.test(
+        pathname
+      )
     : false;
 
   const isJourneyEnvironment = isInsideJourney || isJourneyPath;
@@ -1833,16 +1844,19 @@ export function SiteHeader({
               </div>
             </div>
           ) : (
-            <HydrationSafeButton
-              onClick={() => onToggleAuth?.()}
-              className={`rounded-lg px-6 py-2 font-semibold shadow-md transition-all ${
-                isHomeHeroState
-                  ? "bg-white/50 text-[#6d9a9b] hover:bg-white/65"
-                  : "bg-primary hover:bg-primary/90 text-white"
-              }`}
-            >
-              LOGIN
-            </HydrationSafeButton>
+            <div className="flex items-center gap-2.5">
+              <HeaderThemeToggle />
+              <HydrationSafeButton
+                onClick={() => onToggleAuth?.()}
+                className={`rounded-lg px-6 py-2 font-semibold shadow-md transition-all ${
+                  isHomeHeroState
+                    ? "bg-white/50 text-[#6d9a9b] hover:bg-white/65"
+                    : "bg-primary hover:bg-primary/90 text-white"
+                }`}
+              >
+                LOGIN
+              </HydrationSafeButton>
+            </div>
           )}
         </div>
       </div>

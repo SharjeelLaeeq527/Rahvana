@@ -15,44 +15,40 @@ const SEV: Record<
   RiskFlag["severity"],
   {
     dot: string;
-    rowClass: string;
-    borderClass: string;
-    titleClass: string;
-    chipClass: string;
+    rowCls: string;
+    titleCls: string;
+    chipCls: string;
     label: string;
     Icon: React.ComponentType<{ size?: number; className?: string }>;
-    iconClass: string;
+    iconCls: string;
   }
 > = {
   critical: {
     dot: "bg-red-500",
-    rowClass: "border-destructive/30 bg-destructive/5 dark:bg-destructive/10",
-    borderClass: "border-destructive/20",
-    titleClass: "text-destructive",
-    chipClass: "bg-destructive/15 text-destructive",
+    rowCls: "bg-[#fff8f8] dark:bg-rose-950/30 border-[#fecaca] dark:border-rose-900/50",
+    titleCls: "text-[#991b1b] dark:text-rose-200",
+    chipCls: "bg-[#fee2e2] dark:bg-rose-950/50 text-[#7f1d1d] dark:text-rose-200",
     label: "Important",
     Icon: ShieldAlert,
-    iconClass: "text-destructive",
+    iconCls: "text-[#dc2626] dark:text-rose-400",
   },
   warning: {
     dot: "bg-amber-400",
-    rowClass: "border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10",
-    borderClass: "border-amber-500/20",
-    titleClass: "text-amber-800 dark:text-amber-300",
-    chipClass: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+    rowCls: "bg-[#fffdf5] dark:bg-amber-950/30 border-[#fde68a] dark:border-amber-900/50",
+    titleCls: "text-[#92400e] dark:text-amber-200",
+    chipCls: "bg-[#fef3c7] dark:bg-amber-950/50 text-[#78350f] dark:text-amber-200",
     label: "Be careful",
     Icon: AlertTriangle,
-    iconClass: "text-amber-600 dark:text-amber-400",
+    iconCls: "text-[#d97706] dark:text-amber-400",
   },
   advisory: {
     dot: "bg-blue-400",
-    rowClass: "border-primary/30 bg-primary/5 dark:bg-primary/10",
-    borderClass: "border-primary/20",
-    titleClass: "text-primary",
-    chipClass: "bg-primary/15 text-primary",
+    rowCls: "bg-[#f8fbff] dark:bg-blue-950/30 border-[#bfdbfe] dark:border-blue-900/50",
+    titleCls: "text-[#1e40af] dark:text-blue-200",
+    chipCls: "bg-[#dbeafe] dark:bg-blue-950/50 text-[#1e3a8a] dark:text-blue-200",
     label: "FYI",
     Icon: Info,
-    iconClass: "text-primary",
+    iconCls: "text-[#3b82f6] dark:text-blue-400",
   },
 };
 
@@ -62,38 +58,41 @@ function FlagRow({ flag, defaultOpen }: { flag: RiskFlag; defaultOpen: boolean }
   const Icon = s.Icon;
 
   return (
-    <div className={`rounded-[10px] border overflow-hidden ${s.rowClass}`}>
+    <div className={`rounded-[10px] border overflow-hidden ${s.rowCls}`}>
       {/* Header row — always visible */}
       <button
-        className="w-full flex items-center gap-3 px-3.5 py-3 text-left"
+        type="button"
+        className="w-full px-3.5 py-3 text-left"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Icon size={15} className={`shrink-0 ${s.iconClass}`} />
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Icon size={14} className={`shrink-0 ${s.iconCls}`} />
+            <span
+              className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide uppercase shrink-0 ${s.chipCls}`}
+            >
+              {s.label}
+            </span>
+          </div>
+          <ChevronDown
+            size={14}
+            className={`shrink-0 transition-transform duration-200 ${s.iconCls}`}
+            style={{
+              transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
+        </div>
 
-        <span className={`flex-1 text-[13px] font-semibold leading-snug ${s.titleClass}`}>
+        <div className={`text-[13px] font-semibold leading-snug ${s.titleCls}`}>
           {flag.title}
-        </span>
-
-        <span
-          className={`text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 ${s.chipClass}`}
-        >
-          {s.label}
-        </span>
-
-        <ChevronDown
-          size={14}
-          className={`shrink-0 transition-transform duration-200 ${s.iconClass}`}
-          style={{
-            transform: open ? "rotate(180deg)" : "rotate(0deg)",
-          }}
-        />
+        </div>
       </button>
 
       {/* Expanded detail — simple advisory only, source hidden */}
       {open && (
-        <div className={`px-3.5 pb-2.5 pt-0.5 border-t ${s.borderClass}`}>
-          <p className={`text-[11.5px] leading-relaxed opacity-85 ${s.titleClass}`}>
+        <div className="border-t border-current/15 px-3.5 pt-2 pb-2.5">
+          <p className={`text-[11.5px] leading-relaxed opacity-90 ${s.titleCls}`}>
             {flag.advisory}
           </p>
         </div>
@@ -117,40 +116,43 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
     <div
       className={
         compact
-          ? "rounded-2xl border border-border bg-card shadow-sm overflow-hidden"
-          : "mt-6 rounded-[14px] border-[1.5px] border-border bg-card overflow-hidden"
+          ? "rounded-2xl border border-slate-200 dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden"
+          : "mt-6 rounded-[14px] border-[1.5px] border-[#e7e5e4] dark:border-border overflow-hidden"
       }
       role="region"
       aria-label="Eligibility risk advisories"
     >
       {/* Header strip */}
       <div
-        className={`flex items-center gap-2 border-b border-border bg-muted/40 ${compact ? "px-3 py-2.5" : "px-4 py-3 gap-3"}`}
+        className={`flex items-center gap-2 bg-[#fafaf9] dark:bg-muted/30 border-b border-[#f0ece8] dark:border-border ${compact ? "px-3 py-2.5" : "px-4 py-3 gap-3"}`}
       >
-        <ShieldAlert size={compact ? 13 : 15} className="shrink-0 text-destructive" />
+        <ShieldAlert
+          size={compact ? 13 : 15}
+          className="shrink-0 text-[#991b1b] dark:text-rose-400"
+        />
         <span
-          className={`font-semibold text-foreground flex-1 ${compact ? "text-[11.5px]" : "text-[13px]"}`}
+          className={`font-semibold text-[#1c1917] dark:text-foreground flex-1 ${compact ? "text-[11.5px]" : "text-[13px]"}`}
         >
           {flags.length} thing{flags.length === 1 ? "" : "s"} to check
         </span>
         <div className="flex items-center gap-1">
           {criticalCount > 0 && (
             <span
-              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.critical.chipClass}`}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.critical.chipCls}`}
             >
               {criticalCount}c
             </span>
           )}
           {warningCount > 0 && (
             <span
-              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.warning.chipClass}`}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.warning.chipCls}`}
             >
               {warningCount}w
             </span>
           )}
           {advisoryCount > 0 && (
             <span
-              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.advisory.chipClass}`}
+              className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${SEV.advisory.chipCls}`}
             >
               {advisoryCount}n
             </span>
@@ -160,7 +162,7 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
 
       {/* Flag rows — collapsed by default */}
       <div
-        className={`flex flex-col bg-card ${compact ? "gap-1.5 p-2" : "gap-2 p-3"}`}
+        className={`flex flex-col bg-[#fefefe] dark:bg-card ${compact ? "gap-1.5 p-2" : "gap-2 p-3"}`}
       >
         {sorted.map((flag) => (
           <FlagRow key={flag.id} flag={flag} defaultOpen={false} />
@@ -169,8 +171,8 @@ export function EligibilityRiskBanner({ answers, compact = false }: EligibilityR
 
       {/* Footer disclaimer — full banner only */}
       {!compact && (
-        <div className="px-4 py-2.5 border-t border-border bg-muted/40">
-          <p className="text-[10.5px] text-muted-foreground leading-snug">
+        <div className="px-4 py-2.5 border-t border-[#f0ece8] dark:border-border bg-[#fafaf9] dark:bg-muted/30">
+          <p className="text-[10.5px] text-[#a8a29e] dark:text-muted-foreground leading-snug">
             Follow the steps shown above to fix these. Rahvana will guide you through each one.
           </p>
         </div>

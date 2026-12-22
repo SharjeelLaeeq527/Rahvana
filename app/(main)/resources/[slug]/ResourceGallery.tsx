@@ -69,7 +69,9 @@ export default function ResourceGallery({
   const Placeholder = (
     <div
       className="flex h-full w-full flex-col items-center justify-center gap-2"
-      style={{ background: `linear-gradient(160deg, ${tint} 0%, #ffffff 70%)` }}
+      style={{
+        background: `linear-gradient(160deg, ${tint} 0%, color-mix(in srgb, var(--surface-raised) 80%, transparent) 70%)`,
+      }}
     >
       <span style={{ fontFamily: SERIF, color: accent }} className="text-[64px] leading-none">
         {monogram}
@@ -82,8 +84,8 @@ export default function ResourceGallery({
 
   return (
     <div className="w-full">
-      <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-[#f5f7fb] shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
-        <div className="flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-sm">
+      <div className="overflow-hidden rounded-[28px] border border-line bg-surface-sunken shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+        <div className="flex items-center gap-3 border-b border-line bg-surface-raised/90 px-4 py-3 backdrop-blur-sm">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
             <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -95,7 +97,7 @@ export default function ResourceGallery({
         <div
           className="relative aspect-[16/10] w-full overflow-hidden"
           style={{
-            background: `linear-gradient(160deg, ${tint} 0%, #ffffff 70%)`,
+            background: `linear-gradient(160deg, ${tint} 0%, color-mix(in srgb, var(--surface-raised) 80%, transparent) 70%)`,
           }}
         >
           {showFallback ? (
