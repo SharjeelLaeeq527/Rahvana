@@ -80,6 +80,9 @@ class CategoryLoaderService {
       // IR-2 is hidden on production (see lib/feature-flags) until it launches.
       ...(IR2_ENABLED ? ["ir-2-child"] : []),
       "f4-sibling",
+      // F-1 student visa (United States). Its config is isActive and it is listed here so the
+      // picker shows it; without this slug the category never loads.
+      "f1-student",
     ];
 
     const results = await Promise.allSettled(slugs.map((slug) => this.loadCategory(slug)));
