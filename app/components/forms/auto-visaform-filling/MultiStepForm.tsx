@@ -1482,7 +1482,9 @@ export function MultiStepForm({
 
       if (isFreePreview && isTargetEmpty && (hasReachedLimit || pastAnchor(targetField?.key))) {
         showToast(
-          "Demo limit reached. Upgrade to Premium or Executive to answer more questions.",
+          isJourney
+            ? "Demo limit reached. Upgrade to Premium or Executive to answer more questions."
+            : "Demo limit reached. Unlock this form with credits to answer more questions.",
           "info",
           { duration: 5000 }
         );
@@ -1499,7 +1501,7 @@ export function MultiStepForm({
       setView("form");
       setIsDrawerOpen(false);
     },
-    [isFreePreview, hasReachedLimit, pastAnchor, limit, sections, formData, currentStep, showToast]
+    [isJourney, isFreePreview, hasReachedLimit, pastAnchor, limit, sections, formData, currentStep, showToast]
   );
 
   const handleGoToStep = useCallback(
@@ -1511,7 +1513,9 @@ export function MultiStepForm({
 
       if (isFreePreview && !hasAnyAnswered && (hasReachedLimit || stepPastAnchor(step - 1))) {
         showToast(
-          "Demo limit reached. Upgrade to Premium or Executive to access new sections.",
+          isJourney
+            ? "Demo limit reached. Upgrade to Premium or Executive to access new sections."
+            : "Demo limit reached. Unlock this form with credits to access new sections.",
           "info",
           { duration: 5000 }
         );
@@ -1521,7 +1525,7 @@ export function MultiStepForm({
       setCurrentStep(step);
       setView("form");
     },
-    [isFreePreview, hasReachedLimit, stepPastAnchor, limit, sections, formData, showToast]
+    [isJourney, isFreePreview, hasReachedLimit, stepPastAnchor, limit, sections, formData, showToast]
   );
 
   const handleEditStep = useCallback((step: number) => {
