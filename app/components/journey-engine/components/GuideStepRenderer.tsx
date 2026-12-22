@@ -153,6 +153,17 @@ const GuideSteps: React.FC<{ steps: any[] }> = ({ steps }) => {
                       {step.note}
                     </div>
                   )}
+                  {step.url && (
+                    <a
+                      href={step.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {step.link_label || "Open official source"}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
               )}
             </div>
@@ -513,6 +524,17 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
         {guideData.denial_options && <DenialOptions data={guideData.denial_options} />}
         {guideData.guide_steps && guideData.guide_steps.length > 0 && (
           <GuideSteps steps={guideData.guide_steps} />
+        )}
+        {guideData.cta?.href && (
+          <a
+            href={guideData.cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            {guideData.cta.label || "Open official source"}
+            <ExternalLink className="h-4 w-4" />
+          </a>
         )}
         {guideData.after_submission && <OutcomesPanel data={guideData.after_submission} />}
         {guideData.after_noid_response && <OutcomesPanel data={guideData.after_noid_response} />}
