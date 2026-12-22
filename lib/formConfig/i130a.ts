@@ -33,6 +33,7 @@ export const formFields: Field[] = [
         label:
           "Please provide your attorney's USCIS Online Account Number. This is a unique 12-digit number they use for online filings.",
         type: "text",
+        maxLength: 12,
         tooltip:
           "This is the number created when your attorney makes an account at my.uscis.gov to file or track cases online. It is not the same as an A-Number. Leave blank if they have no online account.",
         condition: (d) => d.has_attorney_uscis_account === "Yes",
