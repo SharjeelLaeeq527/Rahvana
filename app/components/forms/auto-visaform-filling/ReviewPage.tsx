@@ -811,7 +811,7 @@ export function ReviewPage({
                       return (
                         <div
                           key={`${row.key}-${ri}`}
-                          className="bg-surface-raised pr-4"
+                          className="group bg-surface-raised pr-4 transition-colors hover:bg-surface-sunken/50"
                           style={{ paddingLeft: 16 + (nested ? row.depth * 20 : 0) }}
                         >
                           <div
@@ -829,20 +829,40 @@ export function ReviewPage({
                               )}
                               {f.label}
                             </dt>
-                            <dd className="shrink-0 text-[15px] break-words sm:max-w-[38%] sm:text-right">
+                            <dd className="flex shrink-0 items-center justify-end gap-2 text-[15px] break-words sm:max-w-[38%] sm:text-right">
                               {has ? (
                                 <>
                                   {edited && (
-                                    <span className="mr-2 inline-block rounded-full bg-rahvana-primary-pale px-2 py-0.5 align-middle text-[11px] font-semibold text-brand-text">
+                                    <span className="inline-block rounded-full bg-rahvana-primary-pale px-2 py-0.5 align-middle text-[11px] font-semibold text-brand-text">
                                       Edited
                                     </span>
                                   )}
                                   <span className="font-bold text-strong">
                                     {getDisplayValue(f, formData)}
                                   </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => onEditStep(idx + 1, f.key)}
+                                    aria-label={`Edit ${f.label}`}
+                                    className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md border border-line bg-surface-raised px-2 text-[11.5px] font-semibold text-subtle hover:border-rahvana-primary/40 hover:text-brand-text sm:hidden sm:group-hover:inline-flex sm:group-focus-within:inline-flex"
+                                  >
+                                    <Pencil className="h-3 w-3" />
+                                    Edit
+                                  </button>
                                 </>
                               ) : optional ? (
-                                <span className="text-faint">—</span>
+                                <>
+                                  <span className="text-faint">—</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => onEditStep(idx + 1, f.key)}
+                                    aria-label={`Edit ${f.label}`}
+                                    className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md border border-line bg-surface-raised px-2 text-[11.5px] font-semibold text-subtle hover:border-rahvana-primary/40 hover:text-brand-text sm:hidden sm:group-hover:inline-flex sm:group-focus-within:inline-flex"
+                                  >
+                                    <Pencil className="h-3 w-3" />
+                                    Edit
+                                  </button>
+                                </>
                               ) : (
                                 <button
                                   type="button"
