@@ -674,11 +674,8 @@ export function ReviewPage({
 
           return (
             <div key={`sec-${idx}`} id={`review-sec-${idx}`} className="scroll-mt-4">
-              <button
-                type="button"
-                onClick={() => toggleOpen(idx)}
-                aria-expanded={open}
-                className={`flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left transition-colors ${
+              <div
+                className={`flex w-full items-center gap-2 px-4 py-3.5 transition-colors ${
                   open ? "" : "bg-surface-raised hover:bg-surface-sunken"
                 }`}
                 style={
@@ -691,53 +688,77 @@ export function ReviewPage({
                     : undefined
                 }
               >
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-shadow ${
-                    done
-                      ? "bg-rahvana-primary text-white"
-                      : open && hasPerson
-                        ? "bg-blue-500 text-white ring-4 ring-blue-500/15"
-                        : open
-                          ? "bg-rahvana-primary text-white ring-4 ring-rahvana-primary/15"
-                          : hasPerson
-                            ? "bg-info-soft text-info"
-                            : "bg-rahvana-primary-pale text-brand-text"
-                  }`}
+                <button
+                  type="button"
+                  onClick={() => toggleOpen(idx)}
+                  aria-expanded={open}
+                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
                 >
-                  {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : pos + 1}
-                </span>
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-shadow ${
+                      done
+                        ? "bg-rahvana-primary text-white"
+                        : open && hasPerson
+                          ? "bg-blue-500 text-white ring-4 ring-blue-500/15"
+                          : open
+                            ? "bg-rahvana-primary text-white ring-4 ring-rahvana-primary/15"
+                            : hasPerson
+                              ? "bg-info-soft text-info"
+                              : "bg-rahvana-primary-pale text-brand-text"
+                    }`}
+                  >
+                    {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : pos + 1}
+                  </span>
 
-                <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-                  <span className="text-[14.5px] font-semibold text-strong">{title}</span>
-                  {hasPerson && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 text-[11px] font-semibold text-info">
-                      <User className="h-3 w-3" />
-                      About {candidateName}
+                  <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                    <span className="text-[14.5px] font-semibold text-strong">{title}</span>
+                    {hasPerson && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 text-[11px] font-semibold text-info">
+                        <User className="h-3 w-3" />
+                        About {candidateName}
+                      </span>
+                    )}
+                    <span className="text-xs whitespace-nowrap text-subtle">
+                      {answered} of {total}
                     </span>
-                  )}
-                  <span className="text-xs whitespace-nowrap text-subtle">
-                    {answered} of {total}
                   </span>
-                </span>
 
-                {done ? (
-                  <span className="rounded-full bg-rahvana-primary-pale px-2.5 py-0.5 text-[11.5px] font-semibold text-brand-text">
-                    Checked
-                  </span>
-                ) : requiredBlank > 0 ? (
-                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11.5px] font-semibold text-warning">
-                    {requiredBlank} blank
-                  </span>
-                ) : null}
+                  {done ? (
+                    <span className="rounded-full bg-rahvana-primary-pale px-2.5 py-0.5 text-[11.5px] font-semibold text-brand-text">
+                      Checked
+                    </span>
+                  ) : requiredBlank > 0 ? (
+                    <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11.5px] font-semibold text-warning">
+                      {requiredBlank} blank
+                    </span>
+                  ) : null}
+                </button>
 
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 transition-transform ${
-                    open
-                      ? `rotate-180 ${hasPerson ? "text-info" : "text-brand-text"}`
-                      : "text-faint"
-                  }`}
-                />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onEditStep(idx + 1)}
+                  aria-label={`Edit ${title}`}
+                  className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface-raised px-2.5 text-xs font-semibold text-subtle transition-colors hover:border-rahvana-primary/40 hover:text-brand-text"
+                >
+                  <Pencil className="h-3 w-3" />
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => toggleOpen(idx)}
+                  aria-label={open ? `Collapse ${title}` : `Expand ${title}`}
+                  className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg"
+                >
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform ${
+                      open
+                        ? `rotate-180 ${hasPerson ? "text-info" : "text-brand-text"}`
+                        : "text-faint"
+                    }`}
+                  />
+                </button>
+              </div>
 
               {open && (
                 <div className="border-t border-line">
@@ -837,40 +858,6 @@ export function ReviewPage({
                       );
                     })}
                   </dl>
-
-                  <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-sunken/80 px-4 py-3">
-                    <button
-                      type="button"
-                      onClick={() => onEditStep(idx + 1)}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-subtle hover:text-brand-text"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                      Edit
-                    </button>
-
-                    {/* for future use 
-                    {done ? (
-                      <button
-                        type="button"
-                        onClick={() => undoConfirm(idx)}
-                        className="h-8 cursor-pointer text-[13px] font-semibold text-subtle hover:text-strong"
-                      >
-                        Undo
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => confirmSection(idx)}
-                        className="h-9 cursor-pointer rounded-xl bg-rahvana-primary px-5 text-[13px] font-semibold text-white shadow-sm shadow-rahvana-primary/25 transition-colors hover:bg-rahvana-primary-dark"
-                      >
-                        {requiredBlank > 0
-                          ? `Continue with ${requiredBlank} blank`
-                          : isLastToCheck
-                            ? "Looks right, finish"
-                            : "Looks right, next →"}
-                      </button>
-                    )} */}
-                  </div>
                 </div>
               )}
             </div>
