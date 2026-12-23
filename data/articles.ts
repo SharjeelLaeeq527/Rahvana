@@ -1117,9 +1117,9 @@ export const ARTICLES: Article[] = [
     },
 
     publishedAt: "2026-12-17",
-    updatedAt: "2026-12-19",
-    lastReviewedAt: "2026-12-19",
-    reviewLabel: "Last reviewed 19 December 2026 · Reflects the December 2026 Visa Bulletin",
+    updatedAt: "2026-12-23",
+    lastReviewedAt: "2026-12-23",
+    reviewLabel: "Last reviewed 23 December 2026 · Reflects the January 2027 Visa Bulletin",
 
     disclaimer:
       "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules, government policies, and Visa Bulletin dates can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
