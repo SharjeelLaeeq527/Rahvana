@@ -1528,10 +1528,57 @@ export function MultiStepForm({
     [isJourney, isFreePreview, hasReachedLimit, stepPastAnchor, limit, sections, formData, showToast]
   );
 
-  const handleEditStep = useCallback((step: number) => {
-    setCurrentStep(step);
-    setView("form");
-  }, []);
+  const handleEditStep = useCallback(
+    (step: number, fieldKey?: string) => {
+      if (!fieldKey) {
+        setCurrentStep(step);
+        setView("form");
+        return;
+      }
+
+      const stepIdx = step - 1;
+      const targetSection = sections[stepIdx];
+      const visibleSectionFields =
+        targetSection?.fields.filter((f) => !f.condition || f.condition(formData)) ?? [];
+
+      const containsKey = (field: ConfigField, key: string): boolean =>
+        field.key === key ||
+        (field.subQuestions ?? []).some((sub) => containsKey(sub as ConfigField, key));
+
+      const questionIdx = visibleSectionFields.findIndex((f) => containsKey(f, fieldKey));
+      if (questionIdx >= 0) {
+        const targetCard = visibleSectionFields[questionIdx];
+        if (targetCard.key !== fieldKey && targetCard.subQuestions?.length) {
+          const applicableSubs = targetCard.subQuestions.filter(
+            (subQ) => !subQ.condition || subQ.condition(formData)
+          );
+          const subIdx = applicableSubs.findIndex((subQ) =>
+            containsKey(subQ as ConfigField, fieldKey)
+          );
+          if (subIdx >= 0) {
+            setProgressiveSubQuestionIndices((prev) => ({
+              ...prev,
+              [targetCard.key]: Math.max(prev[targetCard.key] ?? 0, subIdx),
+            }));
+          }
+        }
+
+        handleJumpToQuestion(stepIdx, questionIdx);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`field-${fieldKey}`);
+            el?.scrollIntoView({ behavior: "smooth", block: "center" });
+            (el as HTMLInputElement | null)?.focus();
+          });
+        });
+        return;
+      }
+
+      setCurrentStep(step);
+      setView("form");
+    },
+    [sections, formData, handleJumpToQuestion]
+  );
 
   // Get intro message from config
   const getSectionIntroMessage = useCallback(

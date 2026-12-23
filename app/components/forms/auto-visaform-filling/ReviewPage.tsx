@@ -136,7 +136,7 @@ const getRows = (fields: Field[], formData: Record<string, string>): Row[] => {
 export interface ReviewPageProps {
   formData: Record<string, string>;
   sections: { title: string; fields: Field[] }[];
-  onEditStep: (step: number) => void;
+  onEditStep: (step: number, fieldKey?: string) => void;
   onBackToForm: () => void;
   onPreviewPDF: () => void;
   onDownloadPDF: () => void;
@@ -640,7 +640,7 @@ export function ReviewPage({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onEditStep(stepNum)}
+                    onClick={() => onEditStep(stepNum, field.key)}
                     aria-label={`Change ${field.label}`}
                     className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong bg-surface-raised text-subtle transition-colors hover:bg-surface-sunken"
                   >
@@ -825,7 +825,7 @@ export function ReviewPage({
                               ) : (
                                 <button
                                   type="button"
-                                  onClick={() => onEditStep(idx + 1)}
+                                  onClick={() => onEditStep(idx + 1, f.key)}
                                   className="cursor-pointer rounded-full border border-warning/40 bg-surface-raised px-3 py-1 text-xs font-semibold text-warning hover:bg-warning-soft"
                                 >
                                   Add answer
