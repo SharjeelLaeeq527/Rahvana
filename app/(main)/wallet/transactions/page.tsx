@@ -435,7 +435,9 @@ export default function WalletTransactionsPage() {
               <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-surface-raised px-5 py-3 shadow-xl shadow-black/10">
                 <RahvanaCoin size={36} />
                 <div>
-                  <p className="text-[13px] font-bold text-[var(--hcf-0a1128)]">Universal 1:1 Parity</p>
+                  <p className="text-[13px] font-bold text-[#0a1128] dark:text-strong">
+                    Universal 1:1 Parity
+                  </p>
                   <p className="text-[11px] text-subtle">
                     1 Credit = $1.00 USD for all services
                   </p>
