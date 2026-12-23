@@ -930,39 +930,27 @@ export function ReviewPage({
           </button>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4">
             <button
-              onClick={guarded(onPreviewPDF)}
+              onClick={onPreviewPDF}
               disabled={exportBusy}
-              // aria-disabled={!unlocked}
-              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] border border-rahvana-primary dark:border-brand bg-surface-raised px-3.5 text-[13px] font-semibold text-brand-text hover:bg-rahvana-primary-pale disabled:cursor-not-allowed disabled:opacity-40 ${
-                unlocked ? "cursor-pointer" : "cursor-pointer" //"opacity-40 cursor-not-allowed"
-              }`}
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-[9px] border border-rahvana-primary dark:border-brand bg-surface-raised px-3.5 text-[13px] font-semibold text-brand-text hover:bg-rahvana-primary-pale disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Eye className="h-4 w-4" />
               {isPreviewing ? "Previewing..." : isFreePreview && isI130 ? "Preview page 1" : "Preview"}
             </button>
 
             <button
-              onClick={guarded(onDownloadPDF)}
+              onClick={onDownloadPDF}
               disabled={exportBusy}
-              // aria-disabled={!unlocked}
-              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] bg-slate-800 px-3.5 text-[13px] font-semibold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-40 ${
-                unlocked ? "cursor-pointer" : "cursor-pointer" //"opacity-40 cursor-not-allowed"
-              }`}
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-[9px] bg-slate-800 px-3.5 text-[13px] font-semibold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Download className="h-4 w-4" />
               {isDownloading ? "Downloading..." : isFreePreview && isI130 ? "Download page 1" : "Download"}
             </button>
 
             <button
-              onClick={isFreePreview ? onUpgradeClick : guarded(onSaveToVault)}
+              onClick={isFreePreview ? onUpgradeClick : onSaveToVault}
               disabled={!isFreePreview && exportBusy}
-              aria-disabled={
-                // !unlocked &&
-                !isFreePreview
-              }
-              className={`inline-flex h-[34px] items-center gap-1.5 rounded-[9px] bg-rahvana-primary px-3.5 text-[13px] font-semibold text-white hover:bg-rahvana-primary-dark disabled:cursor-not-allowed disabled:opacity-40 ${
-                unlocked || isFreePreview ? "cursor-pointer" : "cursor-pointer" //"opacity-40 cursor-not-allowed"
-              }`}
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-[9px] bg-rahvana-primary px-3.5 text-[13px] font-semibold text-white hover:bg-rahvana-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isFreePreview ? <Lock className="h-4 w-4" /> : <Save className="h-4 w-4" />}
               {isFreePreview
