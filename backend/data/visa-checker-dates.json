@@ -1,5 +1,5 @@
 {
-  "month": "2026-12",
+  "month": "2027-01",
   "finalActionDates": {
     "family": {
       "F1": {
@@ -10,11 +10,11 @@
         "Philippines": "01NOV13"
       },
       "F2A": {
-        "All": "22NOV26",
-        "China": "22NOV26",
-        "India": "22NOV26",
-        "Mexico": "22MAY26",
-        "Philippines": "22NOV26"
+        "All": "22DEC26",
+        "China": "22DEC26",
+        "India": "22DEC26",
+        "Mexico": "22JUN26",
+        "Philippines": "22DEC26"
       },
       "F2B": {
         "All": "22AUG20",
@@ -41,29 +41,29 @@
     "employment": {
       "EB-1": {
         "All": "C",
-        "China": "01AUG23",
-        "India": "01FEB23",
+        "China": "01OCT23",
+        "India": "01JUN23",
         "Mexico": "C",
         "Philippines": "C"
       },
       "EB-2": {
-        "All": "01APR25",
-        "China": "01OCT21",
-        "India": "01NOV13",
-        "Mexico": "01APR25",
-        "Philippines": "01APR25"
+        "All": "01JAN26",
+        "China": "01APR22",
+        "India": "01MAR14",
+        "Mexico": "01JAN26",
+        "Philippines": "01JAN26"
       },
       "EB-3": {
-        "All": "15JUN24",
-        "China": "22JAN22",
-        "India": "22JAN14",
-        "Mexico": "15JUN24",
-        "Philippines": "15AUG23"
+        "All": "15AUG24",
+        "China": "22JUN23",
+        "India": "22MAY14",
+        "Mexico": "15AUG24",
+        "Philippines": "15NOV23"
       },
       "EB-3 Other Workers": {
         "All": "01JUN22",
         "China": "01OCT19",
-        "India": "22JAN14",
+        "India": "22MAY14",
         "Mexico": "01JUN22",
         "Philippines": "01JAN22"
       },
@@ -83,8 +83,8 @@
       },
       "EB-5 Unreserved": {
         "All": "C",
-        "China": "01JAN17",
-        "India": "01DEC23",
+        "China": "01JUN17",
+        "India": "01MAY24",
         "Mexico": "C",
         "Philippines": "C"
       },
@@ -117,7 +117,7 @@
         "All": "01FEB21",
         "China": "01FEB21",
         "India": "01FEB21",
-        "Mexico": "01DEC08",
+        "Mexico": "01JUN09",
         "Philippines": "22APR15"
       },
       "F2A": {
@@ -131,15 +131,15 @@
         "All": "01SEP20",
         "China": "01SEP20",
         "India": "01SEP20",
-        "Mexico": "22MAR11",
-        "Philippines": "01OCT14"
+        "Mexico": "22JUN11",
+        "Philippines": "01JAN15"
       },
       "F3": {
         "All": "01NOV15",
         "China": "01NOV15",
         "India": "01NOV15",
-        "Mexico": "01DEC02",
-        "Philippines": "22OCT06"
+        "Mexico": "15JUL03",
+        "Philippines": "01JAN07"
       },
       "F4": {
         "All": "01NOV12",
@@ -158,24 +158,24 @@
         "Philippines": "C"
       },
       "EB-2": {
-        "All": "15MAR26",
+        "All": "15AUG26",
         "China": "01JAN23",
         "India": "15JAN15",
-        "Mexico": "15MAR26",
-        "Philippines": "15MAR26"
+        "Mexico": "15AUG26",
+        "Philippines": "15AUG26"
       },
       "EB-3": {
-        "All": "01AUG24",
+        "All": "01NOV24",
         "China": "01APR24",
         "India": "15JAN15",
-        "Mexico": "01AUG24",
+        "Mexico": "01NOV24",
         "Philippines": "01JAN24"
       },
       "EB-3 Other Workers": {
-        "All": "01JUL22",
+        "All": "01SEP22",
         "China": "01OCT20",
         "India": "15JAN15",
-        "Mexico": "01JUL22",
+        "Mexico": "01SEP22",
         "Philippines": "01JUN22"
       },
       "EB-4": {
@@ -195,7 +195,7 @@
       "EB-5 Unreserved": {
         "All": "C",
         "China": "01MAR21",
-        "India": "01MAY24",
+        "India": "01MAY25",
         "Mexico": "C",
         "Philippines": "C"
       },
