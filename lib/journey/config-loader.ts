@@ -90,6 +90,8 @@ interface RawStep {
   pakistanSpecific?: string;
   secondaryActions?: Record<string, unknown>[];
   walletIntegration?: Record<string, unknown>;
+  last_verified?: string;
+  official_source_url?: string;
   relevantTools?: Array<{
     label: string;
     labelUr?: string;
@@ -210,6 +212,8 @@ export class ConfigLoader {
         possible_outcomes: step.possibleOutcomes,
         next_trigger: step.nextTrigger,
         branch: step.branch,
+        last_verified: step.last_verified,
+        official_source_url: step.official_source_url,
         // F-4 applicant scope (absent on IR-1/IR-2/IR-5 -> treated as "case")
         ...(step.applicant_scope && { applicant_scope: step.applicant_scope }),
         ...(step.applicant_visible_when && {

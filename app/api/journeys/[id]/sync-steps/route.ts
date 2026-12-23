@@ -33,6 +33,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     // Load the config JSON
     const configType = configTypeFromJourneyType(journey.journey_type);
+    const isF1Journey = configType === "f1";
     const configPath = `data/visa-category/${configType}.json`;
     const rawJSON = ConfigLoader.loadJourneyJSON(configPath);
 
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     // Get all existing steps from DB (by step_key)
     const existingSteps = await db.getStepsForJourneyDB(journeyId);
-    const existingStepKeys = new Set(existingSteps.map((s) => s.step_key));
+    const existingStepsByKey = new Map(existingSteps.map((step) => [step.step_key, step]));
     const chaptersInput = ConfigLoader.transformChaptersInput(rawJSON.chapters);
 
     let newStepsAdded = 0;
@@ -55,7 +56,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         try {
           dbChapter = await db.createChapterDB(journeyId, chaptersInput[ci]);
         } catch (chapterErr) {
-          console.error(`[sync-steps] Failed to create chapter ${rawChapter.chapter_key}:`, chapterErr);
+          console.error(
+            `[sync-steps] Failed to create chapter ${rawChapter.chapter_key}:`,
+            chapterErr
+          );
           continue;
         }
       }
@@ -63,15 +67,61 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const stepsInput = ConfigLoader.transformStepsInput(rawChapter.steps, rawChapter.chapter_key);
 
       for (const stepInput of stepsInput) {
-        if (!existingStepKeys.has(stepInput.step_key)) {
-          // Step is missing from DB — insert it
+        const existingStep = existingStepsByKey.get(stepInput.step_key);
+
+        if (!existingStep) {
+          // Step is missing from DB — insert it.
           try {
             await db.createStepDB(dbChapter.id, stepInput);
             newStepsAdded++;
             addedKeys.push(stepInput.step_key);
+
             console.log(`[sync-steps] Added missing step: ${stepInput.step_key}`);
           } catch (err) {
             console.error(`[sync-steps] Failed to add step ${stepInput.step_key}:`, err);
+          }
+
+          continue;
+        }
+
+        // Existing steps: reconcile only static F-1 metadata.
+        if (isF1Journey) {
+          const current = (existingStep.metadata ?? {}) as Record<string, unknown>;
+
+          const incoming = (stepInput.metadata ?? {}) as Record<string, unknown>;
+
+          const lastVerifiedChanged =
+            incoming.last_verified !== undefined &&
+            current.last_verified !== incoming.last_verified;
+
+          const officialSourceUrlChanged =
+            incoming.official_source_url !== undefined &&
+            current.official_source_url !== incoming.official_source_url;
+
+          // Avoid unnecessary database updates.
+          if (lastVerifiedChanged || officialSourceUrlChanged) {
+            const nextMetadata = {
+              ...current,
+              ...(incoming.last_verified !== undefined && {
+                last_verified: incoming.last_verified,
+              }),
+              ...(incoming.official_source_url !== undefined && {
+                official_source_url: incoming.official_source_url,
+              }),
+            };
+
+            try {
+              await db.updateStepDB(existingStep.id, {
+                metadata: nextMetadata,
+              });
+
+              console.log(`[sync-steps] Updated static metadata for step: ${stepInput.step_key}`);
+            } catch (err) {
+              console.error(
+                `[sync-steps] Failed to update metadata for step ${stepInput.step_key}:`,
+                err
+              );
+            }
           }
         }
       }
