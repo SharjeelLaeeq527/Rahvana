@@ -1816,10 +1816,6 @@ export function MultiStepForm({
       showToast("Please login to save to the Document Vault", "error");
       return;
     }
-    if (!vaultConfig) {
-      showToast("Document Vault is not ready. Please wait a moment.", "error");
-      return;
-    }
     const docDefId = FORM_ID_MAPPING[formCode.toLowerCase()];
     if (!docDefId) {
       showToast(`This form (${formCode}) cannot be saved to the vault automatically yet.`, "error");
@@ -1862,18 +1858,18 @@ export function MultiStepForm({
       }
 
       formDataUpload.append("role", role);
-      formDataUpload.append("caseId", vaultConfig.caseId || "CASE");
+      formDataUpload.append("caseId", vaultConfig?.caseId || "CASE");
       if (draftJourneyKey && draftJourneyKey !== "global") {
         formDataUpload.append("journeyId", draftJourneyKey);
       }
 
       let personName = "Unknown";
-      if (role === "PETITIONER" && vaultConfig.petitionerName) {
-        personName = vaultConfig.petitionerName;
+      if (role === "PETITIONER") {
+        personName = vaultConfig?.petitionerName || userProfile?.full_name || "Petitioner";
       } else if (role === "BENEFICIARY") {
-        personName = activeCandidate?.fullName || vaultConfig.beneficiaryName || "Beneficiary";
-      } else if (role === "HOUSEHOLD_MEMBER" && vaultConfig.jointSponsorName) {
-        personName = vaultConfig.jointSponsorName;
+        personName = activeCandidate?.fullName || vaultConfig?.beneficiaryName || "Beneficiary";
+      } else if (role === "HOUSEHOLD_MEMBER") {
+        personName = vaultConfig?.jointSponsorName || "Household Member";
       }
       formDataUpload.append("personName", personName);
       const isCompleted = currentStep === totalSteps;
