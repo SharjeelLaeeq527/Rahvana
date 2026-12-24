@@ -14,6 +14,7 @@ import {
   ClipboardCheck,
   FileCheck2,
   FileText,
+  GraduationCap,
   Handshake,
   IdCard,
   Landmark,
@@ -37,6 +38,7 @@ const PREPARATION_ICONS: Record<JourneyPreparationCategory["icon"], LucideIcon> 
   forms: FileText,
   interview: UserRoundCheck,
   arrival: PlaneTakeoff,
+  education: GraduationCap,
 };
 
 const smoothSpring = {

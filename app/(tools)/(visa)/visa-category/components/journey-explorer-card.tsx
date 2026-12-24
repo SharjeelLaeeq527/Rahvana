@@ -99,7 +99,7 @@ export function ExplorerJourneyCard({
                     onClick={onSelect}
                     className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--rv-line)] bg-surface-raised px-5 py-3 text-xs font-semibold text-[var(--rv-navy)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rv-sky)]"
                   >
-                    See what's included
+                    See what&apos;s included
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 )}
