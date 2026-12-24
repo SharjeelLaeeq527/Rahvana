@@ -419,7 +419,7 @@ export const ARTICLES: Article[] = [
       "US Embassy Islamabad parent visa",
       "IR-5 civil documents checklist",
     ],
-    heroImage: "/assets/images/blog/ir5/IR5-01-Hero-The-shadow-remembers.png",
+    heroImage: "/assets/images/blog/ir5/hero-image.jpeg",
     heroImageAlt: "IR-5 Visa Guide: How to Bring Your Parents to the United States",
     tableOfContents: [
       { id: "intro-overview", title: "1. Introduction & Overview" },
@@ -447,7 +447,7 @@ export const ARTICLES: Article[] = [
         id: "what-is-ir5-visa",
         h2: "What Is the IR-5 Visa?",
         image: {
-          url: "/assets/images/blog/ir5/IR5-02-What-is-the-IR-5-Shoes-by-the-door.png",
+          url: "/assets/images/blog/ir5/what-is-ir5.jpeg",
           alt: "Illustration of shoes placed neatly by a front door representing parents arriving home on an IR-5 immigrant visa",
           // caption: "",
           imageType: "sided",
@@ -463,7 +463,7 @@ export const ARTICLES: Article[] = [
         id: "who-qualifies",
         h2: "Who Qualifies for an IR-5 Visa?",
         image: {
-          url: "/assets/images/blog/ir5/IR5-03-Who-qualifies-Height-marks.png",
+          url: "/assets/images/blog/ir5/who-qualifies.jpeg",
           alt: "Illustration of height marks on a doorframe symbolizing a U.S. citizen child reaching age 21 to sponsor a parent for an IR-5 visa",
           // caption: "",
           imageType: "sided",
@@ -487,7 +487,7 @@ export const ARTICLES: Article[] = [
         id: "step-by-step-process",
         h2: "Step-by-Step: How the IR-5 Visa Process Works",
         image: {
-          url: "/assets/images/blog/ir5/IR5-04-Step-by-step-Dupatta-road.png",
+          url: "/assets/images/blog/ir5/how-the-process-works.jpeg",
           alt: "Illustration of a winding road styled like a flowing dupatta representing the step-by-step IR-5 parent visa journey",
           // caption: "",
         },
@@ -580,7 +580,7 @@ export const ARTICLES: Article[] = [
         id: "step-6-civil-documents",
         h3: "Step 6: Collect the required civil documents",
         image: {
-          url: "/assets/images/blog/ir5/IR5-05-Step-6-documents-Biscuit-tin.png",
+          url: "/assets/images/blog/ir5/IR5-05-Step-6-documents-Biscuit-tin.jpeg",
           alt: "Illustration of a keepsake biscuit tin holding family civil documents needed for the IR-5 visa application",
           // caption: "",
           imageType: "sided",
@@ -640,7 +640,7 @@ export const ARTICLES: Article[] = [
         id: "timeline",
         h2: "How Long Does the IR-5 Visa Process Take?",
         image: {
-          url: "/assets/images/blog/ir5/IR5-06-How-long-it-takes-Pickle-jar.png",
+          url: "/assets/images/blog/ir5/how-long-it-takes.jpeg",
           alt: "Illustration of a traditional pickle jar symbolizing patience through the IR-5 visa processing timeline",
           // caption: "",
           imageType: "sided",
@@ -666,7 +666,7 @@ export const ARTICLES: Article[] = [
         id: "common-mistakes",
         h2: "Common Mistakes to Avoid",
         image: {
-          url: "/assets/images/blog/ir5/IR5-07-Common-mistakes-One-button-off.png",
+          url: "/assets/images/blog/ir5/common-mistakes.jpeg",
           alt: "Illustration of a shirt with one misaligned button symbolizing how small overlooked mistakes can delay an IR-5 visa case",
           // caption: "",
           imageType: "sided",
@@ -687,7 +687,7 @@ export const ARTICLES: Article[] = [
         id: "next-steps",
         h2: "Make the Immigration Process Easier to Navigate",
         image: {
-          url: "/assets/images/blog/ir5/IR5-09-Making-it-easier-One-table-two-homes.png",
+          url: "/assets/images/blog/ir5/making-it-easier.jpeg",
           alt: "Illustration of one dining table bridging two homes representing families reuniting across borders through the IR-5 visa process",
           // caption: "",
         },
@@ -809,7 +809,7 @@ export const ARTICLES: Article[] = [
       "how long does 221g take Pakistan",
       "spouse visa 221g next steps",
     ],
-    heroImage: "/assets/images/blog/221g/221g-01-Hero-Torn-in-two.png",
+    heroImage: "/assets/images/blog/221g/221g-01-Hero-image.jpeg",
     heroImageAlt: "221(g) Visa Refusal: What It Means for Your IR-1 or CR-1 Spouse Visa",
     tableOfContents: [
       { id: "intro-overview", title: "1. Understanding 221(g) Refusals" },
@@ -826,6 +826,12 @@ export const ARTICLES: Article[] = [
       {
         id: "intro-overview",
         h2: "Understanding Your 221(g) Refusal Notice",
+        image: {
+          url: "/assets/images/blog/221g/understand-refusal.jpeg",
+          alt: "Pakistani visa applicant sitting on a sofa reading a 221(g) refusal notice while checking her phone, with a Pakistani passport and document folder on the coffee table",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "Received a 221(g) refusal after your U.S. visa interview? Learn what it means, why it happens, and how to understand your next steps—especially if you're applying for a spousal visa from Pakistan.",
           "You prepare your documents, complete your medical examination, attend your visa interview, and wait for an answer that could bring you and your spouse closer to living together. Instead, you receive a paper referencing Section 221(g) of U.S. immigration law.",
@@ -840,7 +846,7 @@ export const ARTICLES: Article[] = [
         id: "what-is-221g",
         h2: "What Is a 221(g) Visa Refusal?",
         image: {
-          url: "/assets/images/blog/221g/221g-02-What-is-a-221g-Door-held-ajar.png",
+          url: "/assets/images/blog/221g/What-is-221g.jpeg",
           alt: "Illustration of a door held ajar symbolizing that a 221(g) refusal leaves the visa application open for further review",
           // caption: "",
           imageType: "sided",
@@ -862,6 +868,12 @@ export const ARTICLES: Article[] = [
       {
         id: "permanently-denied",
         h2: "Does a 221(g) mean your visa has been permanently denied?",
+        image: {
+          url: "/assets/images/blog/221g/Does-not-mean-permanently-denied.jpeg",
+          alt: "Open folder holding a Section 221(g) notice beside a brass hourglass, a checkmark card, a Pakistani passport, and a cup of chai on a wooden desk, symbolizing that a 221(g) refusal is not a permanent denial",
+          // caption: "",
+          imageType: "sided",
+        },
         paragraphs: [
           "Not necessarily.",
           "A 221(g) refusal means that your visa has not been issued. In some cases, the officer may reconsider the application after receiving the requested information or completing administrative processing.",
@@ -873,7 +885,7 @@ export const ARTICLES: Article[] = [
         id: "why-refusals-happen",
         h2: "Why Do IR-1 and CR-1 Applicants Receive 221(g) Refusals?",
         image: {
-          url: "/assets/images/blog/221g/221g-03-Why-applicants-receive-it-Quilt-missing-patch.png",
+          url: "/assets/images/blog/221g/why-do-receive.jpeg",
           alt: "Illustration of a quilt with one missing patch representing missing documents or information behind a 221(g) refusal",
           // caption: "",
           imageType: "sided",
@@ -919,9 +931,10 @@ export const ARTICLES: Article[] = [
         id: "what-to-do",
         h2: "What Should You Do After Receiving a 221(g) Refusal?",
         image: {
-          url: "/assets/images/blog/221g/221g-04-What-to-do-Notice-and-checklist.png",
+          url: "/assets/images/blog/221g/What-to-do.jpeg",
           alt: "Illustration of a 221(g) refusal notice alongside a checklist outlining the next steps to take",
           // caption: "",
+          imageType: "sided",
         },
         paragraphs: [
           "The most useful first step is to understand exactly what the consular officer has asked you to do.",
@@ -976,7 +989,7 @@ export const ARTICLES: Article[] = [
         id: "administrative-timeline",
         h2: "How Long Does 221(g) Administrative Processing Take?",
         image: {
-          url: "/assets/images/blog/221g/221g-05-How-long-it-takes-Six-moons.png",
+          url: "/assets/images/blog/221g/How-long-it-takes.jpeg",
           alt: "Illustration of six moons representing the waiting period of up to 180 days or more for 221(g) administrative processing",
           // caption: "",
         },
@@ -994,7 +1007,7 @@ export const ARTICLES: Article[] = [
         id: "common-misconceptions",
         h2: "Common Misconceptions About 221(g) Refusals",
         image: {
-          url: "/assets/images/blog/221g/221g-06-Misconceptions-Two-paper-boats.png",
+          url: "/assets/images/blog/221g/common-misconceptions.jpeg",
           alt: "Illustration of two separate paper boats symbolizing that every 221(g) visa case follows its own individual path",
           // caption: "",
           imageType: "sided",
@@ -1011,7 +1024,7 @@ export const ARTICLES: Article[] = [
         id: "next-steps",
         h2: "Making an Unfamiliar Process Easier to Navigate",
         image: {
-          url: "/assets/images/blog/221g/221g-08-Making-it-easier-Paper-path.png",
+          url: "/assets/images/blog/221g/making-it-easier.jpeg",
           alt: "Illustration of a folded paper path representing clear, organized guidance for navigating a 221(g) refusal",
           // caption: "",
           imageType: "sided",

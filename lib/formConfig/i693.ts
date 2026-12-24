@@ -804,6 +804,7 @@ export const formFields: RichField[] = [
         find: 'Front of your green card or work permit. Look for "A-Number" or "USCIS#."',
         example: "Card says A123456789, type: 123456789",
         type: "text",
+        maxLength: 9,
         section: "Part 1: Your Information",
         placeholder: "8 or 9 digits (no letter A)",
         tooltip:
@@ -835,6 +836,7 @@ export const formFields: RichField[] = [
         label: "Your USCIS Online Account Number?",
         find: 'Log into my.uscis.gov -> click your name or profile -> look for "USCIS Online Account Number."',
         type: "text",
+        maxLength: 12,
         section: "Part 1: Your Information",
         placeholder: "8 to 12 digits",
         tooltip:
@@ -3784,6 +3786,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_1",
     label: "A-Number (page header repeat, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3812,6 +3815,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_2",
     label: "A-Number (page header repeat 3, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3840,6 +3844,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_3",
     label: "A-Number (page header repeat 4, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3868,6 +3873,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_4",
     label: "A-Number (page header repeat 5, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3896,6 +3902,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_5",
     label: "A-Number (page header repeat 6, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3924,6 +3931,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_6",
     label: "A-Number (page header repeat 7, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3952,6 +3960,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_7",
     label: "A-Number (page header repeat 8, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -3980,6 +3989,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_8",
     label: "A-Number (page header repeat 9, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -4008,6 +4018,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_9",
     label: "A-Number (page header repeat 10, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -4036,6 +4047,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_10",
     label: "A-Number (page header repeat 11, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -4064,6 +4076,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_11",
     label: "A-Number (page header repeat 12, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
   {
@@ -4092,6 +4105,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l3e_aliennumber_12",
     label: "A-Number (page header repeat 13, auto-filled)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Your Information",
   },
 

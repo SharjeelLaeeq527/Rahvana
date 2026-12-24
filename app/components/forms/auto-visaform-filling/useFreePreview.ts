@@ -189,25 +189,26 @@ export function useFreePreview({
 
   /** Current card sits at or beyond the anchor card in the flow. */
   const atOrPastAnchor = useCallback(
-    (key?: string) => anchored && key != null && (flow.orderByKey.get(key) ?? -1) >= flow.anchorIdx,
-    [anchored, flow]
+    (key?: string) =>
+      isFreePreview && anchored && key != null && (flow.orderByKey.get(key) ?? -1) >= flow.anchorIdx,
+    [isFreePreview, anchored, flow]
   );
 
   /** Jump target sits strictly beyond the anchor card (unknown targets count as past). */
   const pastAnchor = useCallback(
     (key?: string) => {
-      if (!anchored) return false;
+      if (!isFreePreview || !anchored) return false;
       if (key == null) return true;
       const idx = flow.orderByKey.get(key);
       return idx != null && idx > flow.anchorIdx;
     },
-    [anchored, flow]
+    [isFreePreview, anchored, flow]
   );
 
   /** Jump target section sits beyond the anchor's section. */
   const stepPastAnchor = useCallback(
-    (stepIdx: number) => anchored && stepIdx > flow.anchorStep,
-    [anchored, flow]
+    (stepIdx: number) => isFreePreview && anchored && stepIdx > flow.anchorStep,
+    [isFreePreview, anchored, flow]
   );
 
   return {

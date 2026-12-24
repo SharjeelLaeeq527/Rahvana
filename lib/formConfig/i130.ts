@@ -2356,7 +2356,7 @@ export const formFields: Field[] = [
         pdfKey: "Pt4Line3_SSN",
         placeholder: "XXX-XX-XXXX",
         condition: (d) => d.has_a_ssn_number === "Yes",
-        maxLength: 11,
+        maxLength: 9,
         tooltip:
           "The beneficiary's 9-digit U.S. Social Security Number, if they have ever been given one.",
       },
@@ -4803,6 +4803,7 @@ export const formFields: Field[] = [
   //   key: "additional_info_a_number",
   //   label: "A-Number (Top Right)",
   //   type: "text",
+  // maxLength: 9,
   //   section: "Part 9. Additional Information",
   //   pdfKey: "Pt2Line1_AlienNumber_Page12",
   //   placeholder: "A12345678",

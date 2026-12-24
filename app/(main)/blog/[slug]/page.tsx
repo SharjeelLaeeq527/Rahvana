@@ -347,6 +347,36 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                   const imageType = section.image?.imageType || section.imageType || "full";
                   const isSided = imageType === "sided" && !!section.image?.url;
 
+                  const bulletListEl =
+                    section.bulletList && section.bulletList.length > 0 ? (
+                      <ul className="text-muted-foreground my-4 space-y-2 text-sm leading-relaxed">
+                        {section.bulletList.map((item, bIdx) => (
+                          <li key={bIdx} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="text-primary mt-0.5 h-4 w-4 shrink-0" />
+                            <span className="flex-1 leading-relaxed whitespace-pre-line">
+                              {renderFormattedContent(item)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null;
+
+                  const numberedListEl =
+                    section.numberedList && section.numberedList.length > 0 ? (
+                      <ol className="text-muted-foreground my-4 list-none space-y-2.5 text-sm leading-relaxed">
+                        {section.numberedList.map((item, nIdx) => (
+                          <li key={nIdx} className="flex items-start gap-3">
+                            <span className="bg-primary/10 text-primary mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                              {nIdx + 1}
+                            </span>
+                            <span className="flex-1 leading-relaxed whitespace-pre-line">
+                              {renderFormattedContent(item)}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null;
+
                   return (
                     <section
                       key={section.id || `sec-${idx}`}
@@ -386,7 +416,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                             )}
                           </figure>
 
-                          {/* Paragraphs that wrap around the floated image and expand to full width underneath */}
+                          {/* Paragraphs & lists that wrap around the floated image and expand to full width underneath */}
                           {section.paragraphs &&
                             section.paragraphs.map((p, pIdx) => (
                               <p
@@ -396,6 +426,8 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                                 {renderFormattedContent(p)}
                               </p>
                             ))}
+                          {bulletListEl}
+                          {numberedListEl}
                         </div>
                       ) : (
                         <>
@@ -487,35 +519,9 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                           </div>
                         )}
 
-                      {/* Optional Bullet List */}
-                      {section.bulletList && section.bulletList.length > 0 && (
-                        <ul className="text-muted-foreground my-4 space-y-2 text-sm leading-relaxed">
-                          {section.bulletList.map((item, bIdx) => (
-                            <li key={bIdx} className="flex items-start gap-2.5">
-                              <CheckCircle2 className="text-primary mt-0.5 h-4 w-4 shrink-0" />
-                              <span className="flex-1 leading-relaxed whitespace-pre-line">
-                                {renderFormattedContent(item)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {/* Optional Numbered List */}
-                      {section.numberedList && section.numberedList.length > 0 && (
-                        <ol className="text-muted-foreground my-4 list-none space-y-2.5 text-sm leading-relaxed">
-                          {section.numberedList.map((item, nIdx) => (
-                            <li key={nIdx} className="flex items-start gap-3">
-                              <span className="bg-primary/10 text-primary mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold">
-                                {nIdx + 1}
-                              </span>
-                              <span className="flex-1 leading-relaxed whitespace-pre-line">
-                                {renderFormattedContent(item)}
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
+                      {/* Optional Bullet & Numbered Lists (placed below when image is not sided) */}
+                      {!isSided && bulletListEl}
+                      {!isSided && numberedListEl}
 
                       {/* Optional Callout Box (Placed at the end of section content) */}
                       {section.callout && (

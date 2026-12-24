@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Hourglass, CheckCircle2, Radio } from "lucide-react";
 import type { ExplorerJourneyCard as ExplorerJourneyCardType } from "../data/journeys";
 import { getJourneyHrefByType } from "@/lib/constants/routes";
-import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
+import { JourneyAccessModal, useIsJourneyPurchased } from "@/app/components/shared/JourneyAccessModal";
 
 export function ExplorerJourneyCard({
   card,
@@ -29,6 +29,8 @@ export function ExplorerJourneyCard({
 }) {
   const isLive = card.status === "Live" && card.href;
   const [showAccessModal, setShowAccessModal] = useState(false);
+  const isPurchased = useIsJourneyPurchased(card.code);
+  const directJourneyHref = getJourneyHrefByType(card.code) || "/visa-category/ir1-journey";
 
   if (card.code === "K-1") {
     return <ComingSoonJourneyCard />;
@@ -116,17 +118,26 @@ export function ExplorerJourneyCard({
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            {/* Open Journey — Explore page only */}
-            {showStartJourney && (
-              <button
-                type="button"
-                onClick={() => setShowAccessModal(true)}
-                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
-              >
-                Open Journey
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            )}
+            {/* Open Journey / Go to Journey — Explore page only */}
+            {showStartJourney &&
+              (isPurchased ? (
+                <Link
+                  href={directJourneyHref}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
+                >
+                  Go to Journey
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowAccessModal(true)}
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-surface-raised px-5 py-3 text-xs font-semibold text-brand-text transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--rahvana-primary-pale)]"
+                >
+                  Open Journey
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ))}
 
             {/* See Journey Plans */}
             {onSelect && (
@@ -151,12 +162,12 @@ export function ExplorerJourneyCard({
         )}
       </div>
 
-      {showStartJourney && (
+      {showStartJourney && !isPurchased && (
         <JourneyAccessModal
           open={showAccessModal}
           onOpenChange={setShowAccessModal}
           journeyTitle={`${card.title} (${card.code})`}
-          viewJourneyHref={getJourneyHrefByType(card.code) || "/visa-category/ir1-journey"}
+          viewJourneyHref={directJourneyHref}
           plansHref={`/pricing?visa=${encodeURIComponent(card.code)}`}
         />
       )}

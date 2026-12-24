@@ -654,6 +654,7 @@ export const formFields: RichField[] = [
         find: 'Front of your green card or work permit, labeled "A-Number" or "USCIS#."',
         example: "Card says A123456789, type: 123456789",
         type: "text",
+        maxLength: 9,
         section: "Part 1: About You",
         placeholder: "7-9 digits (no letter A)",
         tooltip:
@@ -668,6 +669,7 @@ export const formFields: RichField[] = [
     pdfKey: "pt1_l1_aliennumber_1",
     label: "A-Number (second entry, if applicable)",
     type: "text",
+    maxLength: 9,
     section: "Part 1: About You",
     placeholder: "A-Number",
     skip: "Not applicable",
@@ -694,6 +696,7 @@ export const formFields: RichField[] = [
         label: "Your USCIS Online Account Number?",
         find: 'Log into my.uscis.gov -> click your name top-right -> look for "USCIS Online Account Number."',
         type: "text",
+        maxLength: 12,
         section: "Part 1: About You",
         placeholder: "8-12 digits",
         tooltip:
@@ -723,6 +726,7 @@ export const formFields: RichField[] = [
         find: "Your Social Security card, or the top-left corner of any W-2 form.",
         example: "Card shows 123-45-6789, type: 123456789",
         type: "text",
+        maxLength: 9,
         section: "Part 1: About You",
         placeholder: "9 digits, no dashes",
         tooltip:
@@ -1990,6 +1994,7 @@ export const formFields: RichField[] = [
     label: "Previous beneficiary's A-Number (if any)?",
     help: "The A-Number of the person you previously petitioned for. Leave blank if they didn't have one.",
     type: "text",
+    maxLength: 9,
     section: "Part 1: Previous Petitions",
     placeholder: "7-9 digits",
     condition: (data) => data.pt1_l48_Checkboxes === "Yes",
@@ -2177,6 +2182,7 @@ export const formFields: RichField[] = [
         find: 'Front of a green card or work permit, labeled "A-Number" or "USCIS#."',
         example: "A123456789 -> type: 123456789",
         type: "text",
+        maxLength: 9,
         section: "Part 2: Beneficiary Name",
         placeholder: "7-9 digits (no letter A)",
         tooltip:
@@ -2203,6 +2209,7 @@ export const formFields: RichField[] = [
         pdfKey: "pt2_l3_ssn",
         label: "Their Social Security Number?",
         type: "text",
+        maxLength: 9,
         section: "Part 2: Beneficiary Name",
         placeholder: "9 digits, no dashes",
         tooltip:
