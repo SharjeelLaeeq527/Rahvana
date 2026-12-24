@@ -1,6 +1,12 @@
-import { ir1journeyHref, ir5journeyHref, ir2journeyHref, f4journeyHref } from "@/lib/constants/routes";
+import {
+  ir1journeyHref,
+  ir5journeyHref,
+  ir2journeyHref,
+  f4journeyHref,
+  f1journeyHref,
+} from "@/lib/constants/routes";
 
-export const JOURNEY_SLUGS = ["ir-1", "ir-5", "ir-2", "cr-2", "f-4"] as const;
+export const JOURNEY_SLUGS = ["ir-1", "ir-5", "ir-2", "f-4", "f-1"] as const;
 
 export type JourneySlug = (typeof JOURNEY_SLUGS)[number];
 
@@ -8,7 +14,7 @@ export function isJourneySlug(slug: string): slug is JourneySlug {
   return (JOURNEY_SLUGS as readonly string[]).includes(slug);
 }
 
-export type JourneyCategory = "Family" | "Work" | "Study" | "Investment";
+export type JourneyCategory = "Family" | "Work" | "Nonimmigrant";
 
 export interface ExplorerJourneyCard {
   slug?: JourneySlug;
@@ -51,7 +57,7 @@ export interface JourneyCallout {
 export interface JourneyPreparationCategory {
   title: string;
   description: string;
-  icon: "relationship" | "financial" | "identity" | "forms" | "interview" | "arrival";
+  icon: "relationship" | "financial" | "identity" | "forms" | "interview" | "arrival" | "education";
 }
 
 export interface JourneySupportingResource {
@@ -128,7 +134,11 @@ export const EXPLORER_CARDS: ExplorerJourneyCard[] = [
     featured: true,
     href: "/visa-category/ir-2",
     image: "/assets/images/ir2-doc-vault-image.jpg",
-    highlights: ["Unmarried child under 21", "Immediate relative", "Separate petition for each child"],
+    highlights: [
+      "Unmarried child under 21",
+      "Immediate relative",
+      "Separate petition for each child",
+    ],
   },
   {
     slug: "f-4",
@@ -145,6 +155,22 @@ export const EXPLORER_CARDS: ExplorerJourneyCard[] = [
     href: "/visa-category/f-4",
     image: "/assets/images/f4-sbilings.png",
     highlights: ["Age 21+ petitioner", "Priority date wait", "Spouse and children can join"],
+  },
+  {
+    slug: "f-1",
+    code: "F-1",
+    title: "Student Visa",
+    audience: "International students accepted by a U.S. academic institution",
+    category: "Nonimmigrant",
+    summary:
+      "Nonimmigrant visa pathway for international students pursuing full-time academic studies at an eligible U.S. school, with an approved Form I-20 and required student visa documentation.",
+    timeline: "School and visa processing based",
+    successRate: "--",
+    status: "Live",
+    featured: true,
+    href: "/visa-category/f-1",
+    image: "/assets/images/f1-student-visa.png",
+    highlights: ["U.S. school admission", "Form I-20 and SEVIS fee", "DS-160 and visa interview"],
   },
   {
     code: "K-1",
@@ -474,7 +500,10 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     heroOverlay: "linear-gradient(180deg, rgba(4, 67, 73, 0.10) 0%, rgba(4, 67, 73, 0.74) 100%)",
     quickFacts: [
       { label: "Petitioner", value: "U.S. citizen parent" },
-      { label: "Child's eligibility", value: "Unmarried and under 21; CSPA may protect age in qualifying cases" },
+      {
+        label: "Child's eligibility",
+        value: "Unmarried and under 21; CSPA may protect age in qualifying cases",
+      },
       { label: "Qualifying relationship", value: "Biological, stepchild, or adopted child" },
       { label: "Visa availability", value: "Immediate relative; no annual numerical limit" },
     ],
@@ -539,50 +568,50 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     preparationHeading: "What Families Need Along the IR-2 Child Visa Journey",
     preparationDescription:
       "IR-2 cases require proof of the petitioner's U.S. citizenship, a qualifying parent-child relationship, and the child's eligibility. Requirements vary for biological, stepchild, and adopted-child cases. Rahvana helps organize the required documents, applications, and interview preparation.",
-      preparationCategories: [
-        {
-          title: "Parent-Child Relationship Evidence",
-          description:
-            "Birth certificates and supporting records establishing the relationship, including additional evidence for biological, stepchild, or adopted-child cases.",
-          icon: "relationship",
-        },
-        {
-          title: "Adoption or Stepparent Records",
-          description:
-            "Marriage certificates or adoption decrees, along with required legal custody and joint-residence evidence where applicable.",
-          icon: "identity",
-        },
-        {
-          title: "Financial Sponsorship",
-          description:
-            "The petitioner's Form I-864, income details, and supporting financial documents, unless a specific exemption applies.",
-          icon: "financial",
-        },
-        {
-          title: "Civil & Identity Documents",
-          description:
-            "The child's valid passport, birth certificate, police certificates where required, and country-specific civil documents with translations.",
-          icon: "identity",
-        },
-        {
-          title: "Government Forms & NVC Submissions",
-          description:
-            "Accurate Form I-130 and DS-260 information, required financial forms, fee payments, and supporting documents submitted through CEAC.",
-          icon: "forms",
-        },
-        {
-          title: "Medical & Interview Preparation",
-          description:
-            "The authorized panel-physician medical examination, required vaccinations, embassy instructions, and original documents for the interview.",
-          icon: "interview",
-        },
-        {
-          title: "Age and Citizenship Review",
-          description:
-            "Review the child's age and marital status under applicable CSPA rules, and check possible automatic U.S. citizenship eligibility after entry.",
-          icon: "arrival",
-        },
-      ],
+    preparationCategories: [
+      {
+        title: "Parent-Child Relationship Evidence",
+        description:
+          "Birth certificates and supporting records establishing the relationship, including additional evidence for biological, stepchild, or adopted-child cases.",
+        icon: "relationship",
+      },
+      {
+        title: "Adoption or Stepparent Records",
+        description:
+          "Marriage certificates or adoption decrees, along with required legal custody and joint-residence evidence where applicable.",
+        icon: "identity",
+      },
+      {
+        title: "Financial Sponsorship",
+        description:
+          "The petitioner's Form I-864, income details, and supporting financial documents, unless a specific exemption applies.",
+        icon: "financial",
+      },
+      {
+        title: "Civil & Identity Documents",
+        description:
+          "The child's valid passport, birth certificate, police certificates where required, and country-specific civil documents with translations.",
+        icon: "identity",
+      },
+      {
+        title: "Government Forms & NVC Submissions",
+        description:
+          "Accurate Form I-130 and DS-260 information, required financial forms, fee payments, and supporting documents submitted through CEAC.",
+        icon: "forms",
+      },
+      {
+        title: "Medical & Interview Preparation",
+        description:
+          "The authorized panel-physician medical examination, required vaccinations, embassy instructions, and original documents for the interview.",
+        icon: "interview",
+      },
+      {
+        title: "Age and Citizenship Review",
+        description:
+          "Review the child's age and marital status under applicable CSPA rules, and check possible automatic U.S. citizenship eligibility after entry.",
+        icon: "arrival",
+      },
+    ],
     supportingResources: [
       {
         title: "Parent-Child Relationship Organizer",
@@ -617,8 +646,7 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     callout: {
       eyebrow: "Important eligibility note",
       title: "Not every parent-child relationship automatically qualifies for IR-2.",
-      body:
-        "Stepchild and adopted-child cases have additional requirements. The child must also remain unmarried, and applicable age-protection rules should be reviewed. Some children may automatically acquire U.S. citizenship after admission if they meet all Child Citizenship Act requirements.",
+      body: "Stepchild and adopted-child cases have additional requirements. The child must also remain unmarried, and applicable age-protection rules should be reviewed. Some children may automatically acquire U.S. citizenship after admission if they meet all Child Citizenship Act requirements.",
     },
     ctaPrimary: {
       label: "Start IR-2 assessment",
@@ -641,9 +669,15 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     heroOverlay: "linear-gradient(180deg, rgba(4, 67, 73, 0.10) 0%, rgba(4, 67, 73, 0.74) 100%)",
     quickFacts: [
       { label: "Petitioner", value: "U.S. citizen brother or sister, age 21 or older" },
-      { label: "Qualifying relationship", value: "At least one common parent, by birth, step-relationship or adoption" },
+      {
+        label: "Qualifying relationship",
+        value: "At least one common parent, by birth, step-relationship or adoption",
+      },
       { label: "Family members", value: "Spouse and unmarried children under 21 as derivatives" },
-      { label: "Visa availability", value: "Annual limit; wait for the priority date to become current" },
+      {
+        label: "Visa availability",
+        value: "Annual limit; wait for the priority date to become current",
+      },
     ],
     timeline: [
       {
@@ -763,8 +797,7 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     callout: {
       eyebrow: "Important eligibility note",
       title: "F-4 visas have a long wait and an annual limit.",
-      body:
-        "A visa number is available only when the priority date is current. Children who turn 21 or marry during the wait may stop qualifying as derivatives unless CSPA protects them.",
+      body: "A visa number is available only when the priority date is current. Children who turn 21 or marry during the wait may stop qualifying as derivatives unless CSPA protects them.",
     },
     ctaPrimary: {
       label: "Start F-4 assessment",
@@ -775,9 +808,178 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
       href: "/book-consultation",
     },
   },
+  "f-1": {
+    slug: "f-1",
+    code: "F-1",
+    title: "F-1 Student Visa Journey",
+    subtitle: "For international students planning to study full-time in the United States",
+    summary:
+      "A nonimmigrant visa pathway for students accepted into an eligible U.S. academic program. Navigate school admission, Form I-20, SEVIS, DS-160, the visa interview and departure.",
+    heroEyebrow: "Student visa category",
+    heroImage: "/assets/images/f1-student-visa.png",
+    heroOverlay: "linear-gradient(180deg, rgba(4, 67, 73, 0.10) 0%, rgba(4, 67, 73, 0.74) 100%)",
+    quickFacts: [
+      {
+        label: "Applicant",
+        value: "International student accepted into an eligible U.S. academic program",
+      },
+      {
+        label: "School requirement",
+        value: "Admission from an SEVP-certified school authorized to issue Form I-20",
+      },
+      {
+        label: "Student record",
+        value: "Form I-20 and SEVIS record",
+      },
+      {
+        label: "Visa type",
+        value: "Nonimmigrant visa for full-time academic study",
+      },
+    ],
+    timeline: [
+      {
+        stage: "Stage 1",
+        title: "Admissions and study",
+        summary:
+          "Explore U.S. schools and programs that match your goals. Compare admission requirements and apply to eligible institutions.",
+        detail:
+          "After acceptance, follow your school's instructions for international student documentation. The school issues Form I-20 once it has reviewed the required information and financial documentation.",
+        metric: "Focus: school selection, applications and admission",
+        duration: "Varies by school, program and admission cycle",
+        outcome: "You receive an admission offer from a school authorized to issue Form I-20.",
+        rahvanaSupport:
+          "Rahvana's planned admissions guidance will help students with school selection, applications and the transition to visa preparation.",
+      },
+      {
+        stage: "Stage 2",
+        title: "Get visa-ready",
+        summary:
+          "Confirm your eligibility, receive and review Form I-20, pay the SEVIS fee, complete Form DS-160 and pay the visa application fee.",
+        detail:
+          "Verify your name, school, SEVIS ID and program dates on Form I-20. Prepare your academic and financial information before completing DS-160, and keep your submission and payment confirmations.",
+        metric: "Focus: eligibility, I-20, SEVIS, DS-160 and visa fee",
+        duration: "Depends on school processing and applicant preparation",
+        outcome: "Your DS-160 is submitted and the applicable visa application fee is paid.",
+        rahvanaSupport:
+          "Rahvana guides students through eligibility checks, I-20 review, SEVIS preparation, DS-160 and visa fee guidance.",
+      },
+      {
+        stage: "Stage 3",
+        title: "Interview and departure",
+        summary:
+          "Book your interview, organize supporting documents and prepare to explain your academic plans and funding. Attend the interview and follow the instructions for your application decision and passport return.",
+        detail:
+          "Be ready to discuss your school, program, study plans and financial support. The consular officer may issue the visa, refuse the application under Section 221(g) for additional information or administrative processing, or refuse it under another applicable provision. If approved, follow passport return instructions and prepare for travel.",
+        metric: "Focus: appointment, documents, interview and travel",
+        duration: "Depends on appointment availability and visa processing",
+        outcome:
+          "If approved, you receive your passport and visa and can prepare for travel to the United States.",
+        rahvanaSupport:
+          "Rahvana helps students prepare interview documents and answers, understand application outcomes, manage 221(g) follow-ups and organize departure preparations.",
+      },
+    ],
+    preparationHeading: "What Students Need Along the F-1 Visa Journey",
+    preparationDescription:
+      "An F-1 application involves school admission, student documentation, academic preparation and evidence that you can support your studies. Rahvana helps organize the information and documents needed throughout the application and interview process.",
+    preparationCategories: [
+      {
+        title: "School Admission & Program Details",
+        description:
+          "Admission offer, school information, academic program details and communication from the institution.",
+        icon: "relationship",
+      },
+      {
+        title: "Form I-20 & SEVIS Record",
+        description:
+          "Form I-20 issued by the eligible school, SEVIS ID, program dates, study level and other student record details.",
+        icon: "identity",
+      },
+      {
+        title: "Academic Background",
+        description:
+          "Previous educational records, transcripts, certificates, test scores where applicable and information supporting your intended course of study.",
+        icon: "education",
+      },
+      {
+        title: "Financial Preparation",
+        description:
+          "Evidence of available funds and financial support for tuition, living expenses and other estimated study costs, consistent with your school and application circumstances.",
+        icon: "financial",
+      },
+      {
+        title: "Government Forms & Visa Application",
+        description:
+          "Accurate Form DS-160, SEVIS I-901 fee payment, visa application fee payment, appointment confirmation and supporting application records.",
+        icon: "forms",
+      },
+      {
+        title: "Interview & Travel Preparation",
+        description:
+          "Interview documents, preparation for questions about your studies and funding, passport return instructions and departure planning.",
+        icon: "interview",
+      },
+    ],
+    supportingResources: [
+      {
+        title: "F-1 School & Admission Organizer",
+        description:
+          "Keep track of school applications, admission offers, program details and important communication from your institution.",
+      },
+      {
+        title: "I-20 & DS-160 Preparation Checklist",
+        description:
+          "Review your student information, SEVIS details, Form I-20, DS-160 and required fee payments before booking your interview.",
+      },
+      {
+        title: "F-1 Interview Preparation Guide",
+        description:
+          "Organize your academic background, study plans, financial information and supporting documents before your consular interview.",
+      },
+    ],
+    evidence: [
+      "Valid passport",
+      "School admission offer and Form I-20",
+      "SEVIS ID and I-901 fee payment confirmation",
+      "DS-160 confirmation page",
+      "Visa application fee payment confirmation",
+      "Interview appointment confirmation",
+      "Academic transcripts, certificates and relevant test scores",
+      "Evidence of financial support for tuition and living expenses",
+      "Additional documents requested by the consular officer, where applicable",
+    ],
+    checklist: [
+      "Research eligible U.S. schools and academic programs",
+      "Submit applications and receive an admission offer",
+      "Obtain Form I-20 from the school",
+      "Check the information on Form I-20 for accuracy",
+      "Pay the required SEVIS I-901 fee",
+      "Complete and submit Form DS-160",
+      "Pay the applicable visa application fee",
+      "Book the visa interview appointment",
+      "Prepare academic, financial and supporting documents",
+      "Practice explaining your academic plans and reasons for studying in the United States",
+      "Attend the consular interview",
+      "Review the visa decision and follow any additional instructions",
+      "Complete passport return arrangements if the visa is issued",
+      "Prepare for departure and review the permitted entry period",
+    ],
+    callout: {
+      eyebrow: "Important student visa note",
+      title: "An admission offer does not guarantee an F-1 visa.",
+      body: "Receiving Form I-20 and paying the required fees are important parts of the application process, but the consular officer independently assesses your eligibility. You must qualify for F-1 classification and follow the instructions provided for your individual application.",
+    },
+    ctaPrimary: {
+      label: "Start F-1 assessment",
+      href: f1journeyHref,
+    },
+    ctaSecondary: {
+      label: "Talk to an expert",
+      href: "/book-consultation",
+    },
+  },
 };
 
-export const EXPLORER_FILTERS: JourneyCategory[] = ["Family", "Work", "Study", "Investment"];
+export const EXPLORER_FILTERS: JourneyCategory[] = ["Family", "Work", "Nonimmigrant"];
 
 export function getJourneyDetail(slug: JourneySlug) {
   return JOURNEY_DETAILS[slug];
