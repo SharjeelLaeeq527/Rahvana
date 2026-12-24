@@ -28,7 +28,7 @@ const PortalCard: React.FC<PortalCardProps> = ({
 }) => {
   return (
     <div
-      className={`group relative mx-auto flex w-full max-w-85 flex-col items-center rounded-2xl border border-[var(--hcl-e0f0f0)] bg-surface-raised p-6 transition-all duration-300 hover:border-[#0d7377]/30 hover:shadow-lg lg:max-w-100 ${
+      className={`group relative mx-auto flex w-full max-w-85 flex-col items-center rounded-2xl border border-line bg-surface-raised p-6 transition-all duration-300 hover:border-[#0d7377]/30 hover:shadow-lg dark:hover:border-teal-400/35 lg:max-w-100 ${
         loading ? "pointer-events-none opacity-70" : ""
       }`}
     >
@@ -40,10 +40,10 @@ const PortalCard: React.FC<PortalCardProps> = ({
       </div>
 
       {/* Title */}
-      <h3 className="mb-1.5 text-center text-[18px] font-bold text-[var(--hcf-0a1128)]">{title}</h3>
+      <h3 className="mb-1.5 text-center text-[18px] font-bold text-strong">{title}</h3>
 
       {/* Description */}
-      <p className="mb-5 min-h-10 text-center text-[13px] leading-relaxed text-[var(--hcf-67737e)]">
+      <p className="mb-5 min-h-10 text-center text-[13px] leading-relaxed text-subtle">
         {description}
       </p>
 
@@ -52,7 +52,7 @@ const PortalCard: React.FC<PortalCardProps> = ({
         href={portalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--hcf-0d7377)] transition-colors hover:text-[var(--hcf-0a5a5d)]"
+        className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary transition-colors hover:text-primary/80"
       >
         Visit Portal
         <ExternalLink size={13} />
@@ -69,7 +69,7 @@ const PortalCard: React.FC<PortalCardProps> = ({
       </div>
 
       {/* Divider */}
-      <div className="mb-5 h-px w-full bg-[var(--hcb-e0f0f0)]" />
+      <div className="mb-5 h-px w-full bg-line" />
 
       {/* Last Updated */}
       <div className="mb-4 flex h-8 items-center justify-center">

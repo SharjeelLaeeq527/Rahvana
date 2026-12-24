@@ -848,7 +848,7 @@ const PortalWallet: React.FC = () => {
           <button
             type="button"
             onClick={() => setWalletSwitcherOpen(true)}
-            className="group inline-flex w-full items-center gap-4 rounded-[20px] border border-white/85 bg-surface-raised py-3 pr-[18px] pl-[14px] text-[var(--hcf-16302c)] shadow-[0_14px_34px_-10px_rgba(7,40,36,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F8F80] hover:shadow-[0_18px_40px_-8px_rgba(7,40,36,0.38)] active:scale-[0.985] sm:w-auto"
+            className="group inline-flex w-full items-center gap-4 rounded-[20px] border border-[#0f8f80]/20 bg-surface-raised py-3 pr-[18px] pl-[14px] text-strong shadow-[0_14px_34px_-10px_rgba(7,40,36,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F8F80] hover:shadow-[0_18px_40px_-8px_rgba(7,40,36,0.38)] active:scale-[0.985] dark:border-line-strong sm:w-auto"
             aria-label="Switch candidate credentials"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-[var(--hcb-e1f2ee)] text-[var(--hcf-0a4f49)]">

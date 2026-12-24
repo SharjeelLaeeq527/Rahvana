@@ -56,6 +56,7 @@ describe("pools and journey keys", () => {
     expect(journeyKeyForSlot("CR-2", 1)).toBe("ir2");
     expect(journeyKeyForSlot("CR-2", 3)).toBe("ir2_candidate3");
     expect(journeyKeyForSlot("IR-2", 12)).toBe("ir2_candidate12");
+    expect(journeyKeyForSlot("F-1 Student Visa", 1)).toBe("f1");
   });
 
   it("parses every stored key variant to one canonical key", () => {

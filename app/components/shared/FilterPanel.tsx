@@ -93,24 +93,24 @@ export const FilterPanel = ({
   return (
     <div className="relative inline-block">
       <Button
-  ref={buttonRef}
-  onClick={() => setShowPopover(!showPopover)}
-  variant="outline"
-  className={`gap-3 !px-6 !py-5 ${
-    activeFiltersCount > 0
-      ? "border-[var(--tool-accent,var(--brand))] bg-[var(--tool-accent-tint,var(--brand-soft))]"
-      : ""
-  }`}
->
-  <Filter className="h-4 w-4" />
-  Filters
+        ref={buttonRef}
+        onClick={() => setShowPopover(!showPopover)}
+        variant="outline"
+        className={`h-auto min-h-[46px] gap-2.5 rounded-xl border px-5 py-2.5 text-sm font-semibold shadow-[0_10px_30px_-12px_rgba(22,48,44,0.12)] transition-all sm:min-h-[54px] sm:px-6 ${
+          activeFiltersCount > 0
+            ? "border-[var(--tool-accent,var(--brand))] bg-[var(--tool-accent-tint,var(--brand-soft))] text-[var(--tool-accent-ink,var(--brand-text))] hover:bg-[var(--tool-accent-tint,var(--brand-soft))] hover:text-[var(--tool-accent-ink,var(--brand-text))] dark:border-brand/50 dark:bg-brand-soft dark:text-brand-text dark:hover:bg-brand-soft"
+            : "border-line bg-card text-strong hover:border-primary/40 hover:bg-surface-raised hover:text-strong dark:border-brand/30 dark:bg-surface dark:text-strong dark:hover:border-brand/45 dark:hover:bg-surface-raised"
+        }`}
+      >
+        <Filter className="h-4 w-4 shrink-0 text-current opacity-85" />
+        <span>Filters</span>
 
-  {activeFiltersCount > 0 && (
-    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--tool-accent,var(--rahvana-primary))] px-1 text-xs font-semibold text-white">
-      {activeFiltersCount}
-    </span>
-  )}
-</Button>
+        {activeFiltersCount > 0 && (
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--tool-accent,var(--rahvana-primary))] px-1.5 text-xs font-semibold text-white dark:bg-primary dark:text-primary-foreground">
+            {activeFiltersCount}
+          </span>
+        )}
+      </Button>
 
       {showPopover && (
         <div

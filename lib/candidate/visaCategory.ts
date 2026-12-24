@@ -12,6 +12,14 @@ import type { VisaCategory } from "@/lib/document-vault/types";
  */
 export const UNKNOWN_VISA_CATEGORY = "UNKNOWN" as VisaCategory;
 
+// Aliases for the F1 Student Visa
+const F1_ALIASES = new Set([
+  "f1",
+  "f1studentvisa",
+  "f1student",
+  "f1journey",
+]);
+
 /**
  * Extracts base visa category ("IR-5", "IR-1", "IR-2", "CR-1", "F-4" etc.)
  * from any raw journey type, candidate key, or compound string.
@@ -30,7 +38,7 @@ export function getBaseVisaCategory(journeyTypeOrVisa?: string | null): VisaCate
   // "f4", "f-4", "F4" and the "f4-journey" slug (the generic fallback below would turn the
   // slug into "F4-JOURNEY").
   if (normalized.startsWith("f4")) return "F-4";
-  if (normalized === "f1") return "F-1 Student Visa";
+  if (F1_ALIASES.has(normalized)) return "F-1 Student Visa";
 
   if (/^[a-zA-Z]+[0-9]+$/.test(cleaned)) {
     const formatted = cleaned.replace(/^([a-zA-Z]+)([0-9]+)$/, "$1-$2").toUpperCase();

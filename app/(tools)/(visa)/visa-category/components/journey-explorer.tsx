@@ -6,7 +6,7 @@ import { ArrowRight, Clock3, FileCheck2, Search, ShieldCheck } from "lucide-reac
 import { ExplorerJourneyCard } from "./journey-explorer-card";
 import { ExplorerSupportSection } from "./journey-explorer-support";
 import { EXPLORER_CARDS } from "../data/journeys";
-import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
+import { IR5_ENABLED, IR2_ENABLED, F4_ENABLED, F1_ENABLED } from "@/lib/feature-flags";
 
 const HERO_BADGES = [
   {
@@ -38,7 +38,7 @@ export function JourneyExplorerPage() {
     () =>
       EXPLORER_CARDS.filter(
         (card) =>
-          (IR5_ENABLED || card.slug !== "ir-5") && (IR2_ENABLED || card.slug !== "ir-2")
+          (F4_ENABLED || card.slug !== "f-4") && (F1_ENABLED || card.slug !== "f-1") && (IR5_ENABLED || card.slug !== "ir-5") && (IR2_ENABLED || card.slug !== "ir-2")
       ),
     []
   );

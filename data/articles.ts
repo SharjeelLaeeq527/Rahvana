@@ -1130,9 +1130,9 @@ export const ARTICLES: Article[] = [
     },
 
     publishedAt: "2026-12-17",
-    updatedAt: "2026-12-19",
-    lastReviewedAt: "2026-12-19",
-    reviewLabel: "Last reviewed 19 December 2026 · Reflects the December 2026 Visa Bulletin",
+    updatedAt: "2026-12-23",
+    lastReviewedAt: "2026-12-23",
+    reviewLabel: "Last reviewed 23 December 2026 · Reflects the January 2027 Visa Bulletin",
 
     disclaimer:
       "This article provides general information about the U.S. immigration process. It is not legal advice and does not create an attorney-client relationship. Immigration rules, government policies, and Visa Bulletin dates can change. Every case is different. For advice about your circumstances, speak with a licensed U.S. immigration attorney.",
@@ -1341,7 +1341,7 @@ export const ARTICLES: Article[] = [
         id: "two-important-dates",
         h2: "Final Action Dates vs. Dates for Filing",
 
-        h3: "A practical example using the December 2026 bulletin",
+        h3: "A practical example using the January 2027 bulletin",
 
         paragraphs: [
           "This is one of the most important distinctions in the Visa Bulletin. Both charts show cutoff dates, but each serves a different purpose.",
@@ -1350,7 +1350,9 @@ export const ARTICLES: Article[] = [
 
           "**Dates for Filing — NVC document submission:** For applicants processing through a U.S. embassy or consulate, this chart can indicate when eligible applicants may be invited to begin the National Visa Center document-submission stage. Applicants must wait for NVC's notification and follow its instructions. Reaching this date does not mean a visa number is available for final action.",
 
-          "The December 2026 Visa Bulletin listed the F-4 Final Action Date for All Chargeability Areas Except Those Listed as **22 October 2012**. The F-4 Date for Filing in the same chargeability column was **1 November 2012**.",
+          "The January 2027 Visa Bulletin lists the F-4 Final Action Date for All Chargeability Areas Except Those Listed as **22 October 2012**. The F-4 Date for Filing in the same chargeability column is **1 November 2012**.",
+
+          "Compared with December 2026, neither cutoff date has moved. The Final Action Date remains at 22 October 2012, and the Date for Filing remains at 1 November 2012. This means there has been no forward movement or retrogression for F-4 applicants in this chargeability column during January.",
 
           "Imagine an applicant whose priority date is **25 October 2012**. It is earlier than 1 November 2012, so the applicant falls before the Date for Filing cutoff in this example. However, it is not earlier than 22 October 2012, so the applicant does not fall before the Final Action Date cutoff.",
 
@@ -1360,7 +1362,7 @@ export const ARTICLES: Article[] = [
         ],
 
         visaBulletinComparison: {
-          bulletinMonth: "December 2026",
+          bulletinMonth: "January 2027",
           chargeability: "All Chargeability Areas Except Those Listed",
           finalActionDate: "22 Oct 2012",
           datesForFilingDate: "01 Nov 2012",

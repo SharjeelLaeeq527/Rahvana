@@ -29,7 +29,7 @@ const JOURNEY_SLUG_TO_DATA_KEY: Record<string, string> = {
   "ir5-journey": "ir-5",
   "ir2-journey": "ir-2",
   "f4-journey": "f-4",
-  f1: "f-1",
+  "f1-journey": "f-1",
   "germany-student": "germany-student-journey",
 };
 

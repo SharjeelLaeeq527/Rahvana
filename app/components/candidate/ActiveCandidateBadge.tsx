@@ -7,7 +7,7 @@
 "use client";
 
 import React from "react";
-import { Users, Heart, Baby } from "lucide-react";
+import { Users, Heart, Baby, GraduationCap } from "lucide-react";
 import { useCandidate } from "@/app/context/CandidateContext";
 import type { CandidateRelation } from "@/types/candidate";
 
@@ -19,6 +19,7 @@ const RELATION_ICONS: Record<CandidateRelation, React.ComponentType<{ className?
   Child: Baby,
   Sibling: Users,
   Spouse: Heart,
+  Student: GraduationCap,
   Other: Users,
 };
 

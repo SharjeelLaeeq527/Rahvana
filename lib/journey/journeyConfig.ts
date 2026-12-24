@@ -18,6 +18,7 @@ const CONFIG_KEY_BY_CATEGORY: Record<string, string> = {
   "CR-2": "ir-2",
   "IR-5": "ir-5",
   "F-4": "f-4",
+  "F-1 Student Visa": "f-1",
 };
 
 /** Base category of the journey a purchase or journey_type belongs to (CR-2 -> IR-2). */
