@@ -151,10 +151,7 @@ const generateOtherPermanentResidenceFields = (startIndex: number, endIndex: num
   return fields;
 };
 
-const generateAdditionalPhoneNumbersFields = (
-  startIndex: number,
-  endIndex: number
-): Field[] => {
+const generateAdditionalPhoneNumbersFields = (startIndex: number, endIndex: number): Field[] => {
   const fields: Field[] = [];
   for (let i = startIndex; i <= endIndex; i++) {
     const phoneKey =
@@ -188,10 +185,7 @@ const generateAdditionalPhoneNumbersFields = (
   return fields;
 };
 
-const generateAdditionalEmailAddressesFields = (
-  startIndex: number,
-  endIndex: number
-): Field[] => {
+const generateAdditionalEmailAddressesFields = (startIndex: number, endIndex: number): Field[] => {
   const fields: Field[] = [];
   for (let i = startIndex; i <= endIndex; i++) {
     const emailKey =
@@ -267,7 +261,11 @@ const generateSocialMediaFields = (startIndex: number, endIndex: number): Field[
             { label: "QZONE (QQ)", value: "QZONE (QQ)", pdfKey: `${platformKey}_QZONE` },
             { label: "REDDIT", value: "REDDIT", pdfKey: `${platformKey}_REDDIT` },
             { label: "SINA WEIBO", value: "SINA WEIBO", pdfKey: `${platformKey}_SINAWEIBO` },
-            { label: "TENCENT WEIBO", value: "TENCENT WEIBO", pdfKey: `${platformKey}_TENCENTWEIBO` },
+            {
+              label: "TENCENT WEIBO",
+              value: "TENCENT WEIBO",
+              pdfKey: `${platformKey}_TENCENTWEIBO`,
+            },
             { label: "TUMBLR", value: "TUMBLR", pdfKey: `${platformKey}_TUMBLR` },
             { label: "TWITTER", value: "TWITTER", pdfKey: `${platformKey}_TWITTER` },
             { label: "TWOO", value: "TWOO", pdfKey: `${platformKey}_TWOO` },
@@ -290,6 +288,114 @@ const generateSocialMediaFields = (startIndex: number, endIndex: number): Field[
 - Do not enter your account password
 - Enter the identifier associated with the platform selected above`,
           condition: (data: Record<string, string>) => data[platformKey] !== "NONE",
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
+const generateLostPassportsFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const numKey = i === 1 ? "S04-Q012_LostPassportNumber" : `S04-Q012_LostPassportNumber_${i}`;
+    const notKnownKey =
+      i === 1
+        ? "S04-Q012_LostPassportNumber_NotKnown"
+        : `S04-Q012_LostPassportNumber_NotKnown_${i}`;
+    const authorityKey =
+      i === 1
+        ? "S04-Q013_LostPassportIssuingAuthority"
+        : `S04-Q013_LostPassportIssuingAuthority_${i}`;
+    const explainKey =
+      i === 1 ? "S04-Q014_LostPassportExplain" : `S04-Q014_LostPassportExplain_${i}`;
+
+    fields.push({
+      key: `S04-LostPassport_${i}_note`,
+      pdfKey: "",
+      label: `Lost or Stolen Passport ${i}`,
+      type: "hidden",
+      section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+      condition: (data: Record<string, string>) =>
+        data["S04-Q011_HasLostOrStolenPassport"] === "Yes" &&
+        Number(data["S04-LostPassports_count"]) >= i,
+      subQuestions: [
+        {
+          key: numKey,
+          pdfKey: numKey,
+          label: "What was the passport or travel document number of the lost or stolen passport?",
+          originalLabel: "Passport/Travel Document Number",
+          type: "text",
+          section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+          placeholder: "Enter lost passport number",
+          tooltip: `- Enter the number of the passport that was lost or stolen
+- Do not enter the number of your current passport
+- If you do not know the old passport number, select Do Not Know`,
+        },
+        {
+          key: notKnownKey,
+          pdfKey: notKnownKey,
+          label: "I do not know the passport or travel document number.",
+          originalLabel: "Do Not Know",
+          type: "checkbox",
+          section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+          tooltip: `- Select this if you cannot remember or obtain the number of the lost or stolen passport
+- Do not guess the passport number`,
+        },
+        {
+          key: authorityKey,
+          pdfKey: authorityKey,
+          label: "Which country or authority issued the lost or stolen passport?",
+          originalLabel: "Country/Authority that Issued Passport/Travel Document",
+          type: "select",
+          section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+          placeholder: "Select issuing country or authority",
+          tooltip: `- Select the country or authority that issued the lost or stolen passport
+- This may be different from the country where it was lost or stolen`,
+        },
+        {
+          key: explainKey,
+          pdfKey: explainKey,
+          label: "Please explain what happened to your lost or stolen passport.",
+          originalLabel: "Explain",
+          type: "textarea",
+          section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+          placeholder: "Explain how the passport was lost or stolen",
+          tooltip: `- Explain how the passport was lost or stolen
+- Include relevant details about the incident
+- If it was stolen, explain the circumstances of the theft
+- If it was lost, explain when and how you discovered it was missing
+- Keep your explanation factual and accurate`,
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
+const generateVisitLocationsFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const locationKey = i === 1 ? "S03-Q_VisitLocations" : `S03-Q_VisitLocations_${i}`;
+
+    fields.push({
+      key: `S03-VisitLocation_${i}_note`,
+      pdfKey: "",
+      label: `Visit Location ${i}`,
+      type: "hidden",
+      section: "SECTION 3: Address and Phone Information - Travel Plans",
+      condition: (data: Record<string, string>) =>
+        data["S03-Q_TRAVELPLANS"] === "Yes" && Number(data["S03-VisitLocations_count"]) >= i,
+      subQuestions: [
+        {
+          key: locationKey,
+          pdfKey: locationKey,
+          label: "Which place do you plan to visit in the United States?",
+          originalLabel: "Location",
+          type: "text",
+          section: "SECTION 3: Address and Phone Information - Travel Plans",
+          placeholder: "Enter city or place",
+          tooltip: `- Enter one city or place you plan to visit during your trip to the United States`,
         },
       ],
     });
@@ -344,7 +450,8 @@ export const formFields: Field[] = [
     pdfKey: "S01-Q003_NativeAlphabetName_NotApplicable",
     label: "Does your native alphabet name not apply, or is the technology unavailable?",
     originalLabel: "Does Not Apply/Technology Not Available",
-    type: "checkbox",
+    type: "hidden",
+    value: "false",
     section: "SECTION 1: Personal Information - Name and Identity",
     tooltip: `- Select this only if the native alphabet name does not apply to you or the required writing technology is unavailable
 - Do not select this if you can provide your name in your native script`,
@@ -359,7 +466,8 @@ export const formFields: Field[] = [
     pdfKey: "S01-Q004_HasOtherNames",
     label:
       "Have you ever used any other names? (For example, maiden names, religious names, professional names, or aliases.)",
-    originalLabel: "Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?",
+    originalLabel:
+      "Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?",
     type: "radio",
     section: "SECTION 1: Personal Information - Name and Identity",
     tooltip: `- Include maiden names, previous married names, religious names, professional names, and aliases
@@ -413,8 +521,7 @@ export const formFields: Field[] = [
     placeholder: "Enter surname telecode",
     tooltip: `- Enter the telecode representing your surname
 - Use the four-digit code associated with the characters in your name`,
-    condition: (data: Record<string, string>) =>
-      data["S01-Q007_HasTelecode"] === "Yes",
+    condition: (data: Record<string, string>) => data["S01-Q007_HasTelecode"] === "Yes",
   },
   {
     key: "S01-Q009_TelecodeGivenNames",
@@ -426,8 +533,7 @@ export const formFields: Field[] = [
     placeholder: "Enter given-name telecode",
     tooltip: `- Enter the telecode representing your given names
 - Use the four-digit code associated with the characters in your name`,
-    condition: (data: Record<string, string>) =>
-      data["S01-Q007_HasTelecode"] === "Yes",
+    condition: (data: Record<string, string>) => data["S01-Q007_HasTelecode"] === "Yes",
   },
 
   // ------------------------------------------------------------
@@ -469,8 +575,7 @@ export const formFields: Field[] = [
     placeholder: "Explain your marital status",
     tooltip: `- Provide an explanation when you select OTHER as your marital status
 - Keep your explanation clear and accurate`,
-    condition: (data: Record<string, string>) =>
-      data["S01-Q011_MaritalStatus"] === "OTHER",
+    condition: (data: Record<string, string>) => data["S01-Q011_MaritalStatus"] === "OTHER",
   },
 
   // ------------------------------------------------------------
@@ -500,6 +605,14 @@ export const formFields: Field[] = [
 - Use the place name currently recognized for your birthplace`,
   },
   {
+    key: "S01-Q015_StateProvinceNotApplicable",
+    pdfKey: "S01-Q015_StateProvinceNotApplicable",
+    label: "Does your state or province of birth not apply?",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 1: Personal Information - Birth Information",
+  },
+  {
     key: "S01-Q015_StateProvinceOfBirth",
     pdfKey: "S01-Q015_StateProvinceOfBirth",
     label: "In which state or province were you born?",
@@ -509,14 +622,8 @@ export const formFields: Field[] = [
     placeholder: "State or province",
     tooltip: `- Enter the state or province where you were born
 - If this information does not apply to your birthplace, select Does Not Apply`,
-  },
-  {
-    key: "S01-Q015_StateProvinceNotApplicable",
-    pdfKey: "S01-Q015_StateProvinceNotApplicable",
-    label: "Does your state or province of birth not apply?",
-    originalLabel: "Does Not Apply",
-    type: "checkbox",
-    section: "SECTION 1: Personal Information - Birth Information",
+    condition: (data: Record<string, string>) =>
+      data["S01-Q015_StateProvinceNotApplicable"] !== "Yes",
   },
   {
     key: "S01-Q016_CountryOfBirth",
@@ -585,10 +692,9 @@ export const formFields: Field[] = [
     inputMode: "numeric",
     maxLength: 2,
     placeholder: "E.g. 1, 2, 3...",
-    condition: (data: Record<string, string>) =>
-      data["S02-Q002_HasOtherNationalities"] === "Yes",
+    condition: (data: Record<string, string>) => data["S02-Q002_HasOtherNationalities"] === "Yes",
   },
-  ...generateOtherNationalitiesFields(1, 5),
+  ...generateOtherNationalitiesFields(1, 8),
 
   // ------------------------------------------------------------
   // OTHER PERMANENT RESIDENCE
@@ -597,8 +703,7 @@ export const formFields: Field[] = [
   {
     key: "S02-Q006_HasOtherPermanentResidence",
     pdfKey: "S02-Q006_HasOtherPermanentResidence",
-    label:
-      "Are you a permanent resident of any country other than your country of nationality?",
+    label: "Are you a permanent resident of any country other than your country of nationality?",
     originalLabel:
       "Are you a permanent resident of a country/region other than your country/region of origin (nationality) above?",
     type: "radio",
@@ -624,7 +729,7 @@ export const formFields: Field[] = [
     condition: (data: Record<string, string>) =>
       data["S02-Q006_HasOtherPermanentResidence"] === "Yes",
   },
-  ...generateOtherPermanentResidenceFields(1, 5),
+  ...generateOtherPermanentResidenceFields(1, 9),
 
   // ------------------------------------------------------------
   // NATIONAL IDENTIFICATION NUMBER
@@ -667,6 +772,7 @@ export const formFields: Field[] = [
     type: "text",
     section: "SECTION 2: Personal Information - Identification Numbers",
     placeholder: "XXX-XX-XXXX",
+    maxLength: 9,
     tooltip: `- Enter your U.S. Social Security Number if one has been issued to you
 - Use the number shown on your Social Security card
 - Do not enter your national identification number or ITIN here
@@ -704,7 +810,7 @@ export const formFields: Field[] = [
   {
     key: "S02-Q010_USTaxpayerIDNumber_NotApplicable",
     pdfKey: "S02-Q010_USTaxpayerIDNumber_NotApplicable",
-    label: "I have never been issued a U.S. Taxpayer Identification Number.",
+    label: "I have never been issued a U.S. Taxpayer Identification Number(Does Not Apply).",
     originalLabel: "Does Not Apply",
     type: "checkbox",
     section: "SECTION 2: Personal Information - Identification Numbers",
@@ -712,103 +818,249 @@ export const formFields: Field[] = [
 - Do not select this if you already have a U.S. TIN`,
   },
 
+
+
   // ============================================================
   // SECTION 3: ADDRESS AND PHONE INFORMATION
   // ============================================================
 
   // ------------------------------------------------------------
-  // HOME ADDRESS
+  // TRAVEL PLANS
+  // ------------------------------------------------------------
+
+  {
+    key: "S03-Q_TRAVELPLANS",
+    pdfKey: "S03-Q_TRAVELPLANS",
+    label: "Have you made specific travel plans?",
+    originalLabel: "Have you made specific travel plans?",
+    type: "radio",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "",
+    tooltip: `- If you have already booked your flight and hotel, select Yes and provide the details
+- If you are unsure about your travel dates, you can provide an estimate`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S03-Q_TRAVELPLANS_Yes" },
+      { label: "No", value: "No", pdfKey: "S03-Q_TRAVELPLANS_No" },
+    ],
+  },
+  {
+    key: "S03-Q_TravelArrivalDate",
+    pdfKey: "S03-Q_TravelArrivalDate",
+    label: "When do you plan to arrive in the United States?",
+    originalLabel: "Date of Arrival in U.S.",
+    type: "date",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: `- Enter your planned date of arrival in the United States
+- If you are unsure, provide an estimated date`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-Q_ArrivalFlight",
+    pdfKey: "S03-Q_ArrivalFlight",
+    label: "What is your arrival flight number?",
+    originalLabel: "Arrival Flight (if known)",
+    type: "text",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "Enter flight number",
+    tooltip: `- Enter your flight number if you already know it
+- This field can be left blank if your flight has not been booked`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-Q_ArrivalCity",
+    pdfKey: "S03-Q_ArrivalCity",
+    label: "Which U.S. city will you arrive in first?",
+    originalLabel: "Arrival City",
+    type: "text",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "Enter arrival city",
+    tooltip: `- Enter the first city in the United States where you plan to arrive`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-Q_DepartureDate",
+    pdfKey: "S03-Q_DepartureDate",
+    label: "When do you plan to leave the United States?",
+    originalLabel: "Date of Departure from U.S.",
+    type: "date",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: `- Enter your planned departure date from the United States
+- If you are unsure, provide an estimated date`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-Q_DepartureFlight",
+    pdfKey: "S03-Q_DepartureFlight",
+    label: "What is your departure flight number?",
+    originalLabel: "Departure Flight (if known)",
+    type: "text",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "Enter flight number",
+    tooltip: `- Enter your departure flight number if you already know it
+- This field can be left blank if your flight has not been booked`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-Q_DepartureCity",
+    pdfKey: "S03-Q_DepartureCity",
+    label: "Which U.S. city will you leave from?",
+    originalLabel: "Departure City",
+    type: "text",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "Enter departure city",
+    tooltip: `- Enter the U.S. city from which you plan to depart`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  {
+    key: "S03-VisitLocations_count",
+    pdfKey: "",
+    label: "How many places do you plan to visit in the United States?",
+    type: "text",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3...",
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "Yes",
+  },
+  ...generateVisitLocationsFields(1, 9),
+  {
+    key: "S03-Q_IntendedArrivalDate",
+    pdfKey: "S03-Q_IntendedArrivalDate",
+    label: "When do you intend to arrive in the United States?",
+    originalLabel: "Intended Date of Arrival",
+    type: "date",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: `- Select the approximate date on which you intend to arrive in the U.S.
+- If you are unsure of your travel plans, please provide an estimate`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "No",
+  },
+  {
+    key: "S03-Q_IntendedLengthOfStay",
+    pdfKey: "S03-Q_IntendedLengthOfStay",
+    label: "How long do you intend to stay in the United States?",
+    originalLabel: "Intended Length of Stay in U.S.",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "E.g. 10",
+    tooltip: `- Enter the number of days, weeks, months, or years you intend to spend in the U.S. on this trip
+- Select the time unit (Day(s), Week(s), Month(s), Year(s)) in the next question`,
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "No",
+  },
+  {
+    key: "S03-Q_IntendedLengthOfStayUnit",
+    pdfKey: "S03-Q_IntendedLengthOfStayUnit",
+    label: "What unit of time applies to your intended length of stay?",
+    originalLabel: "Intended Length of Stay in U.S. (Unit)",
+    type: "select",
+    section: "SECTION 3: Address and Phone Information - Travel Plans",
+    placeholder: "Select unit",
+    tooltip: `- Select whether the number you entered above is in Day(s), Week(s), Month(s), or Year(s)`,
+    options: [
+      { label: "DAY(S)", value: "DAY(S)", pdfKey: "S03-Q_IntendedLengthOfStayUnit_DAYS" },
+      { label: "WEEK(S)", value: "WEEK(S)", pdfKey: "S03-Q_IntendedLengthOfStayUnit_WEEKS" },
+      { label: "MONTH(S)", value: "MONTH(S)", pdfKey: "S03-Q_IntendedLengthOfStayUnit_MONTHS" },
+      { label: "YEAR(S)", value: "YEAR(S)", pdfKey: "S03-Q_IntendedLengthOfStayUnit_YEARS" },
+    ],
+    condition: (data: Record<string, string>) => data["S03-Q_TRAVELPLANS"] === "No",
+  },
+
+  // ------------------------------------------------------------
+  // ADDRESS WHERE YOU WILL STAY IN THE U.S.
   // ------------------------------------------------------------
 
   {
     key: "S03-Q001_StreetAddress1",
     pdfKey: "S03-Q001_StreetAddress1",
-    label: "What is your current home street address?",
+    label: "What is the street address where you will stay in the United States?",
     originalLabel: "Street Address (Line 1)",
     type: "text",
     section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "House number, street name",
-    tooltip: `- Enter your current residential street address
-- Include your house, apartment, building, or street number
-- Use the address where you currently live
-- Do not enter a P.O. Box as your residential address`,
+    placeholder: "Hotel, friend, or relative street address",
+    tooltip: `- Enter the street address in the United States where you plan to stay (hotel, friend, or relative)
+- Include the street number and street name
+- If staying at multiple locations, enter the primary or first address where you will stay`,
   },
   {
     key: "S03-Q002_StreetAddress2",
     pdfKey: "S03-Q002_StreetAddress2",
-    label: "Do you have any additional address details? (Apartment, suite, unit, etc.)",
+    label:
+      "Do you have any additional address details for where you will stay in the U.S.? (Apartment, suite, room, unit, etc.)",
     originalLabel: "Street Address (Line 2) *Optional",
     type: "text",
     section: "SECTION 3: Address and Phone - Home Address",
     placeholder: "Apartment, suite, unit, floor, etc.",
     tooltip: `- This field is optional
-- Enter apartment, suite, unit, floor, or other additional address details
+- Enter apartment, suite, unit, room, or other additional address details for your U.S. stay
 - Leave blank if you do not have additional address details`,
   },
   {
     key: "S03-Q003_City",
     pdfKey: "S03-Q003_City",
-    label: "In which city or town do you currently live?",
+    label: "In which U.S. city will you be staying?",
     originalLabel: "City",
     type: "text",
     section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter your city",
-    tooltip: `- Enter the city or town where you currently live
-- Use the official city name
-- Do not enter your birthplace unless it is also your current residence`,
+    placeholder: "Enter U.S. city",
+    tooltip: `- Enter the U.S. city where your hotel, friend, or relative is located`,
   },
   {
     key: "S03-Q004_StateProvince",
     pdfKey: "S03-Q004_StateProvince",
-    label: "What is your state or province of residence?",
-    originalLabel: "State/Province",
+    label: "In which U.S. state will you be staying?",
+    originalLabel: "State",
     type: "text",
     section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter state or province",
-    tooltip: `- Enter the state, province, or administrative region where you live
-- Use the official name of your region
-- If this information does not apply to your address, select Does Not Apply`,
+    placeholder: "Enter U.S. state",
+    tooltip: `- Enter the U.S. state where you plan to stay
+- If not applicable, select Does Not Apply`,
   },
   {
     key: "S03-Q004_StateProvince_NotApplicable",
     pdfKey: "S03-Q004_StateProvince_NotApplicable",
-    label: "Does your state or province of residence not apply?",
+    label: "Does a state not apply to this address?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
     section: "SECTION 3: Address and Phone - Home Address",
+    condition: (data: Record<string, string>) => !data["S03-Q004_StateProvince"]?.trim(),
   },
   {
     key: "S03-Q005_PostalCode",
     pdfKey: "S03-Q005_PostalCode",
-    label: "What is your postal code or ZIP code?",
-    originalLabel: "Postal Zone/ZIP Code",
+    label: "What is the ZIP code for the U.S. address where you will stay?",
+    originalLabel: "ZIP Code (if known)",
     type: "text",
     section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter postal or ZIP code",
-    tooltip: `- Enter the postal or ZIP code for your residential address
-- Use the code assigned to your specific area
-- If your location does not use postal codes, select Does Not Apply`,
+    placeholder: "Enter U.S. ZIP code",
+    tooltip: `- Enter the 5-digit or 9-digit U.S. ZIP code for where you will stay
+- If unknown or not applicable, select Does Not Apply`,
   },
   {
     key: "S03-Q005_PostalCode_NotApplicable",
     pdfKey: "S03-Q005_PostalCode_NotApplicable",
-    label: "Does a postal or ZIP code not apply to your home address?",
+    label: "Does a ZIP code not apply or is it unknown?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
     section: "SECTION 3: Address and Phone - Home Address",
+    condition: (data: Record<string, string>) => !data["S03-Q005_PostalCode"]?.trim(),
   },
   {
     key: "S03-Q006_Country",
     pdfKey: "S03-Q006_Country",
-    label: "In which country or region do you currently live?",
+    label: "In which country is this stay address located? (Select United States)",
     originalLabel: "Country/Region",
     type: "select",
     section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Select your country",
-    tooltip: `- Select the country where your current home address is located
-- This should match the address you entered above
-- Do not automatically select your country of nationality unless you currently live there`,
+    placeholder: "Select United States",
+    tooltip: `- Select United States for the address where you will stay during your U.S. trip`,
   },
+
+  
 
   // ------------------------------------------------------------
   // MAILING ADDRESS
@@ -839,8 +1091,7 @@ export const formFields: Field[] = [
     placeholder: "House number, street name",
     tooltip: `- Enter the street address where you receive mail
 - This should be different from your home address if you selected No above`,
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q009_MailingStreetAddress2",
@@ -850,8 +1101,7 @@ export const formFields: Field[] = [
     type: "text",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Apartment, suite, unit, floor, etc.",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q010_MailingCity",
@@ -861,8 +1111,7 @@ export const formFields: Field[] = [
     type: "text",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Enter city",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q011_MailingStateProvince",
@@ -872,8 +1121,7 @@ export const formFields: Field[] = [
     type: "text",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Enter state or province",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q011_MailingStateProvince_NotApplicable",
@@ -882,8 +1130,7 @@ export const formFields: Field[] = [
     originalLabel: "Does Not Apply",
     type: "checkbox",
     section: "SECTION 3: Address and Phone - Mailing Address",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q012_MailingPostalCode",
@@ -893,8 +1140,7 @@ export const formFields: Field[] = [
     type: "text",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Enter postal or ZIP code",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q012_MailingPostalCode_NotApplicable",
@@ -903,8 +1149,7 @@ export const formFields: Field[] = [
     originalLabel: "Does Not Apply",
     type: "checkbox",
     section: "SECTION 3: Address and Phone - Mailing Address",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
     key: "S03-Q013_MailingCountry",
@@ -914,8 +1159,7 @@ export const formFields: Field[] = [
     type: "select",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Select country",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q007_SameMailingAddress"] === "No",
+    condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
 
   // ------------------------------------------------------------
@@ -1100,10 +1344,232 @@ export const formFields: Field[] = [
     inputMode: "numeric",
     maxLength: 2,
     placeholder: "E.g. 1, 2, 3...",
-    condition: (data: Record<string, string>) =>
-      data["S03-Q022_HasSocialMediaPresence"] === "Yes",
+    condition: (data: Record<string, string>) => data["S03-Q022_HasSocialMediaPresence"] === "Yes",
   },
   ...generateSocialMediaFields(1, 9),
+
+  // ============================================================
+  // SECTION 4: PASSPORT INFORMATION
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // PASSPORT / TRAVEL DOCUMENT TYPE
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q001_PassportType",
+    pdfKey: "S04-Q001_PassportType",
+    label: "What type of passport or travel document will you use to travel to the United States?",
+    originalLabel: "Passport/Travel Document Type",
+    type: "select",
+    section: "SECTION 4: Passport Information - Passport Details",
+    placeholder: "Select passport type",
+    tooltip: `- Select the type of passport or travel document you will use for your U.S. trip
+- Select REGULAR for an ordinary personal passport
+- Select OFFICIAL or DIPLOMATIC only if your document has that status
+- Select OTHER if your travel document does not fit the listed categories`,
+    options: [
+      { label: "Regular", value: "REGULAR", pdfKey: "S04-Q001_REGULAR" },
+      { label: "Official", value: "OFFICIAL", pdfKey: "S04-Q001_OFFICIAL" },
+      { label: "Diplomatic", value: "DIPLOMATIC", pdfKey: "S04-Q001_DIPLOMATIC" },
+      { label: "Other", value: "OTHER", pdfKey: "S04-Q001_OTHER" },
+    ],
+  },
+  {
+    key: "S04-Q002_PassportTypeExplain",
+    pdfKey: "S04-Q002_PassportTypeExplain",
+    label: "Please explain what type of travel document you are using.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 4: Passport Information - Passport Details",
+    placeholder: "Explain your travel document type",
+    tooltip: `- Explain the type of passport or travel document you are using
+- Provide details that help identify the document
+- Complete this field if you selected OTHER as your document type`,
+    condition: (data: Record<string, string>) => data["S04-Q001_PassportType"] === "OTHER",
+  },
+
+  // ------------------------------------------------------------
+  // PASSPORT NUMBER
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q003_PassportNumber",
+    pdfKey: "S04-Q003_PassportNumber",
+    label: "What is your current passport or travel document number?",
+    originalLabel: "Passport/Travel Document Number",
+    type: "text",
+    section: "SECTION 4: Passport Information - Passport Details",
+    placeholder: "Enter passport number",
+    tooltip: `- Enter the number of the passport or travel document you will use to travel to the United States
+- Use your current valid passport, not a previous or expired passport
+- Enter the number exactly as printed on your document
+- Double-check letters and numbers before continuing`,
+  },
+
+  // ------------------------------------------------------------
+  // PASSPORT BOOK NUMBER
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q004_PassportBookNumber",
+    pdfKey: "S04-Q004_PassportBookNumber",
+    label: "What is your passport book number (inventory control number)?",
+    originalLabel: "Passport Book Number",
+    type: "text",
+    section: "SECTION 4: Passport Information - Passport Details",
+    placeholder: "Enter passport book number",
+    tooltip: `- Enter your passport book number if your passport contains one
+- This is also called the inventory control number
+- It is different from your regular passport number
+- Check your passport or contact your issuing authority if you are unsure whether it has a passport book number
+- If your passport does not have one, select Does Not Apply`,
+  },
+  {
+    key: "S04-Q004_PassportBookNumber_NotApplicable",
+    pdfKey: "S04-Q004_PassportBookNumber_NotApplicable",
+    label: "My passport does not have a passport book number.",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 4: Passport Information - Passport Details",
+    tooltip: `- Select this if your passport does not contain a separate passport book number
+- Do not use your regular passport number as a substitute`,
+  },
+
+  // ------------------------------------------------------------
+  // ISSUING COUNTRY / AUTHORITY
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q005_PassportIssuingAuthority",
+    pdfKey: "S04-Q005_PassportIssuingAuthority",
+    label: "Which country or authority issued your passport or travel document?",
+    originalLabel: "Country/Authority that Issued Passport/Travel Document",
+    type: "select",
+    section: "SECTION 4: Passport Information - Issuing Authority",
+    placeholder: "Select issuing country or authority",
+    tooltip: `- Select the country or authority that issued your passport
+- This is generally the country of your nationality
+- Do not select the country where you currently live simply because you applied for your passport there`,
+  },
+
+  // ------------------------------------------------------------
+  // PLACE WHERE PASSPORT WAS ISSUED
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q006_PassportIssueCity",
+    pdfKey: "S04-Q006_PassportIssueCity",
+    label: "In which city was your passport or travel document issued?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 4: Passport Information - Place of Issue",
+    placeholder: "Enter city of issue",
+    tooltip: `- Enter the city where your passport or travel document was issued
+- Use the place of issue shown on your passport, if available
+- If the passport does not clearly show the city, use the city where you applied for or received your passport`,
+  },
+  {
+    key: "S04-Q007_PassportIssueStateProvince",
+    pdfKey: "S04-Q007_PassportIssueStateProvince",
+    label: "What state or province is shown as the place of issue on your passport?",
+    originalLabel: "State/Province *If shown on passport",
+    type: "text",
+    section: "SECTION 4: Passport Information - Place of Issue",
+    placeholder: "Enter state or province",
+    tooltip: `- Enter the state or province only if it is shown on your passport
+- Leave blank if your passport does not display this information
+- Do not guess or enter a state or province that is not shown on your document`,
+  },
+  {
+    key: "S04-Q008_PassportIssueCountry",
+    pdfKey: "S04-Q008_PassportIssueCountry",
+    label: "In which country or region was your passport physically issued?",
+    originalLabel: "Country/Region",
+    type: "select",
+    section: "SECTION 4: Passport Information - Place of Issue",
+    placeholder: "Select country of issue",
+    tooltip: `- Select the country where your passport was physically issued
+- This may be different from the country that issued the passport
+- For example, a Pakistani passport issued at a Pakistani consulate in the United States would have Pakistan as the issuing authority and United States as the place-of-issue country`,
+  },
+
+  // ------------------------------------------------------------
+  // PASSPORT ISSUANCE DATE
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q009_PassportIssuanceDate",
+    pdfKey: "S04-Q009_PassportIssuanceDate",
+    label: "When was your passport or travel document issued?",
+    originalLabel: "Issuance Date",
+    type: "date",
+    section: "SECTION 4: Passport Information - Passport Validity",
+    tooltip: `- Enter the date your current passport or travel document was issued
+- Use the date printed on your passport
+- DS-160 displays the date in DD-MMM-YYYY format
+- Make sure you do not enter the expiration date by mistake`,
+  },
+
+  // ------------------------------------------------------------
+  // PASSPORT EXPIRATION DATE
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q010_PassportExpirationDate",
+    pdfKey: "S04-Q010_PassportExpirationDate",
+    label: "When does your passport or travel document expire?",
+    originalLabel: "Expiration Date",
+    type: "date",
+    section: "SECTION 4: Passport Information - Passport Validity",
+    tooltip: `- Enter the expiration date printed on your current passport
+- Use the date shown on your passport
+- DS-160 displays the date in DD-MMM-YYYY format
+- Check that your passport will remain valid for your intended travel`,
+  },
+  {
+    key: "S04-Q010_PassportNoExpiration",
+    pdfKey: "S04-Q010_PassportNoExpiration",
+    label: "Does your passport or travel document have no expiration date?",
+    originalLabel: "No Expiration",
+    type: "checkbox",
+    section: "SECTION 4: Passport Information - Passport Validity",
+    tooltip: `- Select this only if your travel document genuinely has no expiration date
+- Do not select this simply because you do not know the expiration date`,
+  },
+
+  // ------------------------------------------------------------
+  // LOST OR STOLEN PASSPORT HISTORY
+  // ------------------------------------------------------------
+
+  {
+    key: "S04-Q011_HasLostOrStolenPassport",
+    pdfKey: "S04-Q011_HasLostOrStolenPassport",
+    label: "Have you ever lost a passport or had one stolen?",
+    originalLabel: "Have you ever lost a passport or had one stolen?",
+    type: "radio",
+    section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+    tooltip: `- Select Yes if you have ever lost a passport or had one stolen
+- Include passports issued by any country
+- Select No only if you have never experienced a lost or stolen passport`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S04-Q011_Yes" },
+      { label: "No", value: "No", pdfKey: "S04-Q011_No" },
+    ],
+  },
+  {
+    key: "S04-LostPassports_count",
+    pdfKey: "",
+    label: "How many passports have you lost or had stolen?",
+    type: "text",
+    section: "SECTION 4: Passport Information - Lost or Stolen Passports",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3...",
+    condition: (data: Record<string, string>) => data["S04-Q011_HasLostOrStolenPassport"] === "Yes",
+  },
+  ...generateLostPassportsFields(1, 5),
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -1115,10 +1581,11 @@ export const pdfSectionTitles: Record<string, string> = {
   // SECTION 2
   "SECTION 2: Personal Information - Nationality and Identification":
     "SECTION 2: PERSONAL INFORMATION 2",
-  "SECTION 2: Personal Information - Identification Numbers":
-    "SECTION 2: PERSONAL INFORMATION 2",
+  "SECTION 2: Personal Information - Identification Numbers": "SECTION 2: PERSONAL INFORMATION 2",
 
   // SECTION 3
+  "SECTION 3: Address and Phone Information - Travel Plans":
+    "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Home Address": "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Mailing Address": "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Phone Numbers": "SECTION 3: ADDRESS AND PHONE INFORMATION",
@@ -1129,11 +1596,18 @@ export const pdfSectionTitles: Record<string, string> = {
     "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Social Media Information":
     "SECTION 3: ADDRESS AND PHONE INFORMATION",
+
+  // SECTION 4
+  "SECTION 4: Passport Information - Passport Details": "SECTION 4: PASSPORT INFORMATION",
+  "SECTION 4: Passport Information - Issuing Authority": "SECTION 4: PASSPORT INFORMATION",
+  "SECTION 4: Passport Information - Place of Issue": "SECTION 4: PASSPORT INFORMATION",
+  "SECTION 4: Passport Information - Passport Validity": "SECTION 4: PASSPORT INFORMATION",
+  "SECTION 4: Passport Information - Lost or Stolen Passports": "SECTION 4: PASSPORT INFORMATION",
 };
 
 export const getInitialFormData = () => {
   const data: Record<string, string> = {};
-  formFields.forEach((f) => (data[f.key] = ""));
+  formFields.forEach((f) => (data[f.key] = f.value ?? ""));
   return data;
 };
 
@@ -1163,10 +1637,15 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     message:
       "Finally for this section, please provide your national identification number and any U.S. Social Security Number or Taxpayer ID Number if applicable.",
   },
-  "SECTION 3: Address and Phone - Home Address": {
-    greeting: "Where do you currently live?",
+  "SECTION 3: Address and Phone Information - Travel Plans": {
+    greeting: "Your U.S. travel plans",
     message:
-      "Please enter your current residential street address, city, state or province, postal code, and country.",
+      "Tell us whether you have made specific travel plans, including your planned arrival and departure dates, flights, and the U.S. cities you plan to visit.",
+  },
+  "SECTION 3: Address and Phone - Home Address": {
+    greeting: "Where will you stay in the U.S.?",
+    message:
+      "Please enter the U.S. address where you plan to stay during your visit (such as a hotel, friend's home, or relative's residence).",
   },
   "SECTION 3: Address and Phone - Mailing Address": {
     greeting: "Your mailing address",
@@ -1197,6 +1676,30 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Social media history",
     message:
       "Please indicate whether you wish to provide social media platforms and usernames/handles you have used in the last five years.",
+  },
+  "SECTION 4: Passport Information - Passport Details": {
+    greeting: "Your passport or travel document",
+    message:
+      "Please provide the type, number, and book number of the passport or travel document you will use to travel to the United States.",
+  },
+  "SECTION 4: Passport Information - Issuing Authority": {
+    greeting: "Who issued your passport?",
+    message: "Select the country or authority that issued your passport or travel document.",
+  },
+  "SECTION 4: Passport Information - Place of Issue": {
+    greeting: "Where was your passport issued?",
+    message:
+      "Tell us the city, state or province (if shown), and country where your passport was physically issued.",
+  },
+  "SECTION 4: Passport Information - Passport Validity": {
+    greeting: "Passport issuance and expiration dates",
+    message:
+      "Enter the issue date and expiration date printed on your current passport or travel document.",
+  },
+  "SECTION 4: Passport Information - Lost or Stolen Passports": {
+    greeting: "Lost or stolen passport history",
+    message:
+      "Let us know if you have ever lost a passport or had one stolen, and provide details if applicable.",
   },
 };
 
