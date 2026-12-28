@@ -104,7 +104,9 @@ const service = (
 export const PHOTO_BOOTH_TOOL_ID = "photo-booth";
 export const PHOTO_BOOTH_PHOTOS_PER_PURCHASE = 2;
 
-export function isPhotoBoothItem(item: Pick<WalletCatalogItem, "resourceType" | "resourceId">): boolean {
+export function isPhotoBoothItem(
+  item: Pick<WalletCatalogItem, "resourceType" | "resourceId">
+): boolean {
   return item.resourceType === "tool" && item.resourceId === PHOTO_BOOTH_TOOL_ID;
 }
 
@@ -153,6 +155,7 @@ export const SMART_FORM_CODES: readonly string[] = [
   "i693",
   "ds260",
   "i485",
+  "ds160",
   "g1450",
   "g1650",
   "g1651",

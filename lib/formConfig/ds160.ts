@@ -75,7 +75,7 @@ const generateOtherNationalitiesFields = (startIndex: number, endIndex: number):
           pdfKey: natKey,
           label: "Which other country or region are you, or were you previously, a citizen of?",
           originalLabel: "Other Country/Region of Origin (Nationality)",
-          type: "select",
+          type: "dropdown",
           section: "SECTION 2: Personal Information - Nationality and Identification",
           placeholder: "Select other nationality",
           tooltip: `- Select each additional country or region whose nationality you currently hold or previously held
@@ -139,7 +139,7 @@ const generateOtherPermanentResidenceFields = (startIndex: number, endIndex: num
           pdfKey: countryKey,
           label: "Which other country or region are you a permanent resident of?",
           originalLabel: "Other Permanent Resident Country/Region",
-          type: "select",
+          type: "dropdown",
           section: "SECTION 2: Personal Information - Nationality and Identification",
           placeholder: "Select country of permanent residence",
           tooltip: `- Select each country where you have been legally granted permanent residence
@@ -242,7 +242,7 @@ const generateSocialMediaFields = (startIndex: number, endIndex: number): Field[
           pdfKey: platformKey,
           label: "Which social media platform or website have you used?",
           originalLabel: "Social Media Provider/Platform",
-          type: "select",
+          type: "dropdown",
           section: "SECTION 3: Address and Phone - Social Media Information",
           placeholder: "Select social media platform",
           tooltip: `- Select the social media platform or website you have used during the last five years
@@ -347,7 +347,7 @@ const generateLostPassportsFields = (startIndex: number, endIndex: number): Fiel
           pdfKey: authorityKey,
           label: "Which country or authority issued the lost or stolen passport?",
           originalLabel: "Country/Authority that Issued Passport/Travel Document",
-          type: "select",
+          type: "dropdown",
           section: "SECTION 4: Passport Information - Lost or Stolen Passports",
           placeholder: "Select issuing country or authority",
           tooltip: `- Select the country or authority that issued the lost or stolen passport
@@ -396,6 +396,107 @@ const generateVisitLocationsFields = (startIndex: number, endIndex: number): Fie
           section: "SECTION 3: Address and Phone Information - Travel Plans",
           placeholder: "Enter city or place",
           tooltip: `- Enter one city or place you plan to visit during your trip to the United States`,
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
+const purposeOfTripOptions = [
+  { label: "FOREIGN GOVERNMENT OFFICIAL (A)", value: "A" },
+  { label: "TEMP. BUSINESS PLEASURE VISITOR (B)", value: "B" },
+  { label: "ALIEN IN TRANSIT (C)", value: "C" },
+  { label: "CNMI WORKER OR INVESTOR (CW/E2C)", value: "CW/E2C" },
+  { label: "CREWMEMBER (D)", value: "D" },
+  { label: "TREATY TRADER OR INVESTOR (E)", value: "E" },
+  { label: "ACADEMIC OR LANGUAGE STUDENT (F)", value: "F" },
+  { label: "INTERNATIONAL ORGANIZATION REP./EMP. (G)", value: "G" },
+  { label: "TEMPORARY WORKER (H)", value: "H" },
+  { label: "FOREIGN MEDIA REPRESENTATIVE (I)", value: "I" },
+  { label: "EXCHANGE VISITOR (J)", value: "J" },
+  { label: "FIANCÉ(E) OR SPOUSE OF U.S. CITIZEN (K)", value: "K" },
+  { label: "INTRACOMPANY TRANSFEREE (L)", value: "L" },
+  { label: "VOCATIONAL/NON-ACADEMIC STUDENT (M)", value: "M" },
+  { label: "OTHER (N)", value: "N" },
+  { label: "NATO STAFF (NATO)", value: "NATO" },
+  { label: "ALIEN WITH EXTRAORDINARY ABILITY (O)", value: "O" },
+  { label: "INTERNATIONALLY RECOGNIZED ALIEN (P)", value: "P" },
+  { label: "CULTURAL EXCHANGE VISITOR (Q)", value: "Q" },
+  { label: "RELIGIOUS WORKER (R)", value: "R" },
+  { label: "INFORMANT OR WITNESS (S)", value: "S" },
+  { label: "VICTIM OF TRAFFICKING (T)", value: "T" },
+  { label: "NAFTA PROFESSIONAL (TD/TN)", value: "TD/TN" },
+  { label: "VICTIM OF CRIMINAL ACTIVITY (U)", value: "U" },
+  { label: "PAROLE BENEFICIARY (PARCIS)", value: "PARCIS" },
+];
+
+const specifyVisaCategoryOptions = [
+  {
+    label: "BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)",
+    value: "B1/B2",
+  },
+  {
+    label: "BUSINESS/CONFERENCE (B1)",
+    value: "B1",
+  },
+  {
+    label: "TOURISM/MEDICAL TREATMENT (B2)",
+    value: "B2",
+  },
+  {
+    label: "ACADEMIC OR LANGUAGE STUDENT (F1)",
+    value: "F1",
+  },
+  {
+    label: "VOCATIONAL/NON-ACADEMIC STUDENT (M1)",
+    value: "M1",
+  },
+  {
+    label: "EXCHANGE VISITOR (J1)",
+    value: "J1",
+  },
+];
+
+const generatePurposeOfTripFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const purposeKey = `TRAVEL_Q001_PurposeOfTrip_${i}`;
+    const specifyKey = `TRAVEL_Q001_Specify_${i}`;
+
+    fields.push({
+      key: `TRAVEL_PurposeOfTrip_${i}_note`,
+      pdfKey: "",
+      label: `Additional Purpose of Trip ${i}`,
+      type: "hidden",
+      section: "TRAVEL INFORMATION - Purpose of Trip",
+      condition: (data: Record<string, string>) =>
+        data["TRAVEL_Q001_HasAdditionalPurpose"] === "Yes" &&
+        Number(data["TRAVEL_AdditionalPurpose_count"]) >= i - 1,
+      subQuestions: [
+        {
+          key: purposeKey,
+          pdfKey: purposeKey,
+          label: "What is the additional purpose of your trip to the United States?",
+          originalLabel: "Purpose of Trip to the U.S.",
+          type: "dropdown",
+          section: "TRAVEL INFORMATION - Purpose of Trip",
+          placeholder: "Select your visa category",
+          tooltip: `- Select "TEMP. BUSINESS PLEASURE VISITOR (B)" if applying for a tourist/business visitor visa
+- If applying for a different visa, select the appropriate visa class from the options`,
+          options: purposeOfTripOptions,
+        },
+        {
+          key: specifyKey,
+          pdfKey: specifyKey,
+          label: "Specify your visa category",
+          originalLabel: "Specify",
+          type: "dropdown",
+          section: "TRAVEL INFORMATION - Purpose of Trip",
+          placeholder: "Select a specific visa category",
+          tooltip: `- Select "BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)" for a standard visitor visa
+- If you have selected a different visa class, select the appropriate option here`,
+          options: specifyVisaCategoryOptions,
         },
       ],
     });
@@ -559,7 +660,7 @@ export const formFields: Field[] = [
     pdfKey: "S01-Q011_MaritalStatus",
     label: "What is your current marital status?",
     originalLabel: "Marital Status",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 1: Personal Information - Basic Details",
     placeholder: "Select your marital status",
     tooltip: `- Select your current marital status
@@ -630,7 +731,7 @@ export const formFields: Field[] = [
     pdfKey: "S01-Q016_CountryOfBirth",
     label: "In which country or region were you born?",
     originalLabel: "Country/Region",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 1: Personal Information - Birth Information",
     placeholder: "Select country or region",
     tooltip: `- Select the country or region where you were born
@@ -652,7 +753,7 @@ export const formFields: Field[] = [
     pdfKey: "S02-Q001_Nationality",
     label: "What country are you a citizen or national of?",
     originalLabel: "Country/Region of Origin (Nationality)",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 2: Personal Information - Nationality and Identification",
     placeholder: "Select your nationality",
     tooltip: `- Select the country or region of which you are currently a national
@@ -821,6 +922,60 @@ export const formFields: Field[] = [
 
 
   // ============================================================
+  // TRAVEL INFORMATION - PURPOSE OF TRIP
+  // ============================================================
+
+  {
+    key: "TRAVEL_Q001_PurposeOfTrip",
+    pdfKey: "TRAVEL_Q001_PurposeOfTrip",
+    label: "What is the purpose of your trip to the United States?",
+    originalLabel: "Purpose of Trip to the U.S.",
+    type: "dropdown",
+    section: "TRAVEL INFORMATION - Purpose of Trip",
+    placeholder: "Select your visa category",
+    tooltip: `- Select "TEMP. BUSINESS PLEASURE VISITOR (B)" if applying for a tourist/business visitor visa
+- If applying for a different visa, select the appropriate visa class from the options`,
+    options: purposeOfTripOptions,
+  },
+  {
+    key: "TRAVEL_Q001_Specify",
+    pdfKey: "TRAVEL_Q001_Specify",
+    label: "Specify your visa category",
+    originalLabel: "Specify",
+    type: "dropdown",
+    section: "TRAVEL INFORMATION - Purpose of Trip",
+    placeholder: "Select a specific visa category",
+    tooltip: `- Select "BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)" for a standard visitor visa
+- If you have selected a different visa class, select the appropriate option here`,
+    options: specifyVisaCategoryOptions,
+  },
+  {
+    key: "TRAVEL_Q001_HasAdditionalPurpose",
+    pdfKey: "",
+    label: "Do you have another purpose of trip to the United States?",
+    type: "radio",
+    section: "TRAVEL INFORMATION - Purpose of Trip",
+    options: [
+      { label: "Yes", value: "Yes" },
+      { label: "No", value: "No" },
+    ],
+  },
+  {
+    key: "TRAVEL_AdditionalPurpose_count",
+    pdfKey: "",
+    label: "How many additional purposes of trip do you want to add?",
+    type: "text",
+    section: "TRAVEL INFORMATION - Purpose of Trip",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2...",
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q001_HasAdditionalPurpose"] === "Yes",
+  },
+  ...generatePurposeOfTripFields(2, 5),
+
+  // ============================================================
   // SECTION 3: ADDRESS AND PHONE INFORMATION
   // ============================================================
 
@@ -957,7 +1112,7 @@ export const formFields: Field[] = [
     pdfKey: "S03-Q_IntendedLengthOfStayUnit",
     label: "What unit of time applies to your intended length of stay?",
     originalLabel: "Intended Length of Stay in U.S. (Unit)",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 3: Address and Phone Information - Travel Plans",
     placeholder: "Select unit",
     tooltip: `- Select whether the number you entered above is in Day(s), Week(s), Month(s), or Year(s)`,
@@ -1054,13 +1209,128 @@ export const formFields: Field[] = [
     pdfKey: "S03-Q006_Country",
     label: "In which country is this stay address located? (Select United States)",
     originalLabel: "Country/Region",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 3: Address and Phone - Home Address",
     placeholder: "Select United States",
     tooltip: `- Select United States for the address where you will stay during your U.S. trip`,
   },
 
-  
+  // ------------------------------------------------------------
+  // TRIP PAYMENT
+  // ------------------------------------------------------------
+
+  {
+    key: "TRAVEL_Q002_Payer",
+    pdfKey: "TRAVEL_Q002_Payer",
+    label: "Who will pay for your trip to the United States?",
+    originalLabel: "Person/Entity Paying for Your Trip",
+    type: "dropdown",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Select who will pay for your trip",
+    tooltip: `- Select the person or organization responsible for paying for your trip to the United States`,
+    options: [
+      { label: "SELF", value: "SELF" },
+      { label: "OTHER PERSON", value: "OTHER PERSON" },
+      { label: "PRESENT EMPLOYER", value: "PRESENT EMPLOYER" },
+      { label: "EMPLOYER IN THE U.S.", value: "EMPLOYER IN THE U.S." },
+      { label: "OTHER COMPANY/ORGANIZATION", value: "OTHER COMPANY/ORGANIZATION" },
+    ],
+  },
+  {
+    key: "TRAVEL_Q003_PayerSurname",
+    pdfKey: "TRAVEL_Q003_PayerSurname",
+    label: "What is the last name of the person paying for your trip?",
+    originalLabel: "Surnames of Person Paying for Trip",
+    type: "text",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Enter payer's last name",
+    tooltip: `- Enter the surname or last name of the person paying for your trip`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q004_PayerGivenNames",
+    pdfKey: "TRAVEL_Q004_PayerGivenNames",
+    label: "What are the given names of the person paying for your trip?",
+    originalLabel: "Given Names of Person Paying for Trip",
+    type: "text",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Enter payer's given names",
+    tooltip: `- Enter the first and middle names, if applicable, of the person paying for your trip`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q005_PayerTelephone",
+    pdfKey: "TRAVEL_Q005_PayerTelephone",
+    label: "What is the telephone number of the person paying for your trip?",
+    originalLabel: "Telephone Number",
+    type: "text",
+    inputMode: "tel",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Enter telephone number",
+    tooltip: `- Enter the telephone number of the person paying for your trip`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q006_PayerEmail",
+    pdfKey: "TRAVEL_Q006_PayerEmail",
+    label: "What is the email address of the person paying for your trip?",
+    originalLabel: "Email Address",
+    type: "text",
+    inputMode: "email",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Enter email address",
+    tooltip: `- Enter the email address of the person paying for your trip
+- If they do not have an email address, select Does Not Apply`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q006_PayerEmailNotApplicable",
+    pdfKey: "TRAVEL_Q006_PayerEmailNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "",
+    tooltip: `- Select this option if the person paying for your trip does not have an email address`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q007_PayerRelationship",
+    pdfKey: "TRAVEL_Q007_PayerRelationship",
+    label: "What is your relationship to the person paying for your trip?",
+    originalLabel: "Relationship to You",
+    type: "dropdown",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "Select relationship",
+    tooltip: `- Select how the person paying for your trip is related to you`,
+    options: [],
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
+  {
+    key: "TRAVEL_Q008_PayerSameAddress",
+    pdfKey: "TRAVEL_Q008_PayerSameAddress",
+    label:
+      "Is the address of the person paying for your trip the same as your home or mailing address?",
+    originalLabel:
+      "Is the address of the party paying for your trip the same as your Home or Mailing Address?",
+    type: "radio",
+    section: "TRAVEL INFORMATION - Trip Payment",
+    placeholder: "",
+    tooltip: `- Select Yes if the person paying for your trip has the same address as your home or mailing address
+- Otherwise, select No`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "TRAVEL_Q008_PayerSameAddress_Yes" },
+      { label: "No", value: "No", pdfKey: "TRAVEL_Q008_PayerSameAddress_No" },
+    ],
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+  },
 
   // ------------------------------------------------------------
   // MAILING ADDRESS
@@ -1156,7 +1426,7 @@ export const formFields: Field[] = [
     pdfKey: "S03-Q013_MailingCountry",
     label: "In which country or region is your mailing address?",
     originalLabel: "Country/Region",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 3: Address and Phone - Mailing Address",
     placeholder: "Select country",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
@@ -1361,7 +1631,7 @@ export const formFields: Field[] = [
     pdfKey: "S04-Q001_PassportType",
     label: "What type of passport or travel document will you use to travel to the United States?",
     originalLabel: "Passport/Travel Document Type",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 4: Passport Information - Passport Details",
     placeholder: "Select passport type",
     tooltip: `- Select the type of passport or travel document you will use for your U.S. trip
@@ -1445,7 +1715,7 @@ export const formFields: Field[] = [
     pdfKey: "S04-Q005_PassportIssuingAuthority",
     label: "Which country or authority issued your passport or travel document?",
     originalLabel: "Country/Authority that Issued Passport/Travel Document",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 4: Passport Information - Issuing Authority",
     placeholder: "Select issuing country or authority",
     tooltip: `- Select the country or authority that issued your passport
@@ -1486,7 +1756,7 @@ export const formFields: Field[] = [
     pdfKey: "S04-Q008_PassportIssueCountry",
     label: "In which country or region was your passport physically issued?",
     originalLabel: "Country/Region",
-    type: "select",
+    type: "dropdown",
     section: "SECTION 4: Passport Information - Place of Issue",
     placeholder: "Select country of issue",
     tooltip: `- Select the country where your passport was physically issued
@@ -1583,6 +1853,10 @@ export const pdfSectionTitles: Record<string, string> = {
     "SECTION 2: PERSONAL INFORMATION 2",
   "SECTION 2: Personal Information - Identification Numbers": "SECTION 2: PERSONAL INFORMATION 2",
 
+  // TRAVEL INFORMATION
+  "TRAVEL INFORMATION - Purpose of Trip": "TRAVEL INFORMATION",
+  "TRAVEL INFORMATION - Trip Payment": "TRAVEL INFORMATION",
+
   // SECTION 3
   "SECTION 3: Address and Phone Information - Travel Plans":
     "SECTION 3: ADDRESS AND PHONE INFORMATION",
@@ -1636,6 +1910,16 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Government identification numbers",
     message:
       "Finally for this section, please provide your national identification number and any U.S. Social Security Number or Taxpayer ID Number if applicable.",
+  },
+  "TRAVEL INFORMATION - Purpose of Trip": {
+    greeting: "Purpose of your trip to the U.S.",
+    message:
+      "Please select the visa category and specific purpose that best match your planned travel to the United States.",
+  },
+  "TRAVEL INFORMATION - Trip Payment": {
+    greeting: "Who is paying for your trip?",
+    message:
+      "Tell us who is funding your trip to the United States and, if another person is paying, provide their contact details.",
   },
   "SECTION 3: Address and Phone Information - Travel Plans": {
     greeting: "Your U.S. travel plans",

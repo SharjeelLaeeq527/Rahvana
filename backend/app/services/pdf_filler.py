@@ -21,6 +21,7 @@ from app.core.form_configs import i864a_config
 from app.core.form_configs import i864ez_config
 from app.core.form_configs import i693_config
 from app.core.form_configs import i485_config
+from app.core.form_configs import ds160_config
 from app.core.form_configs import g1450_config
 from app.core.form_configs import g1650_config
 from app.core.form_configs import g1651_config
@@ -37,6 +38,7 @@ FORM_CONFIGS = {
     "i864ez": i864ez_config.FIELD_MAPPING,
     "i693": i693_config.FIELD_MAPPING,
     "i485": i485_config.FIELD_MAPPING,
+    "ds160": ds160_config.FIELD_MAPPING,
     "g1450": g1450_config.FIELD_MAPPING,
     "g1650": g1650_config.FIELD_MAPPING,
     "g1651": g1651_config.FIELD_MAPPING,
