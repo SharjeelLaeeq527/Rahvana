@@ -22,7 +22,27 @@ import { useRouter } from "next/navigation";
 import { roadmapData } from "@/data/roadmap";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { IR5_ENABLED, IR2_ENABLED } from "@/lib/feature-flags";
-import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
+import { JourneyAccessModal, useIsJourneyPurchased } from "@/app/components/shared/JourneyAccessModal";
+import { getJourneyHrefByType } from "@/lib/constants/routes";
+import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
+import { UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/candidateSyncService";
+
+const EXTRA_EXPLORE_ROUTES: Record<string, string> = {
+  "germany-student": "/visa-category/germany-student",
+};
+
+function resolveExploreJourneyHref(journeyId?: string | null): string {
+  if (!journeyId) return "";
+  return getJourneyHrefByType(journeyId) || EXTRA_EXPLORE_ROUTES[journeyId] || "";
+}
+
+function resolveExplorePlansHref(journeyId?: string | null): string {
+  if (!journeyId) return "/pricing";
+  const base = journeyBaseCategory(journeyId);
+  if (base === UNKNOWN_VISA_CATEGORY) return "/pricing";
+  const visaParam = base === "IR-1" ? "IR-1 / CR-1" : base;
+  return `/pricing?visa=${encodeURIComponent(visaParam)}`;
+}
 
 // Mock Data
 type Journey = {
@@ -1138,6 +1158,8 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
   const [selectedProcess, setSelectedProcess] = useState("Consular");
   const [highlightedJourney, setHighlightedJourney] = useState<string | null>(null);
   const [showAccessModal, setShowAccessModal] = useState(false);
+  const isHighlightedPurchased = useIsJourneyPurchased(highlightedJourney);
+  const highlightedJourneyHref = resolveExploreJourneyHref(highlightedJourney);
   const [selectedJourneys, setSelectedJourneys] = useState<string[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isMatcherOpen, setIsMatcherOpen] = useState(false);
@@ -1790,14 +1812,21 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
 
                 {/* Footer Actions */}
                 <div className="p-6 border-t border-slate-100 flex items-center gap-3 bg-slate-50/50">
-                  {highlightedJourney &&
-                  ["ir1", "ir5", "f1", "germany-student"].includes(highlightedJourney) ? (
-                    <Button
-                      onClick={() => setShowAccessModal(true)}
-                      className="bg-teal-700 hover:bg-teal-800 text-white shadow-sm shadow-teal-900/10 transition-all active:scale-95"
-                    >
-                      Open Journey
-                    </Button>
+                  {highlightedJourneyHref ? (
+                    isHighlightedPurchased ? (
+                      <Link href={highlightedJourneyHref}>
+                        <Button className="bg-teal-700 hover:bg-teal-800 text-white shadow-sm shadow-teal-900/10 transition-all active:scale-95">
+                          Go to Journey
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Button
+                        onClick={() => setShowAccessModal(true)}
+                        className="bg-teal-700 hover:bg-teal-800 text-white shadow-sm shadow-teal-900/10 transition-all active:scale-95"
+                      >
+                        Open Journey
+                      </Button>
+                    )
                   ) : (
                     <Button
                       disabled
@@ -1821,27 +1850,13 @@ export default function ExploreJourneys({ origin, destination }: ExploreJourneys
                   </Button>
                 </div>
 
-                {highlightedJourney && (
+                {highlightedJourney && highlightedJourneyHref && (
                   <JourneyAccessModal
                     open={showAccessModal}
                     onOpenChange={setShowAccessModal}
                     journeyTitle={JOURNEYS.find((j) => j.id === highlightedJourney)?.title}
-                    viewJourneyHref={`/visa-category/${
-                      highlightedJourney === "ir1"
-                        ? "ir1-journey"
-                        : highlightedJourney === "ir5"
-                          ? "ir5-journey"
-                          : highlightedJourney === "f1"
-                            ? "f-1"
-                            : highlightedJourney
-                    }`}
-                    plansHref={
-                      highlightedJourney === "ir1"
-                        ? "/pricing?visa=IR-1%20%2F%20CR-1"
-                        : highlightedJourney === "ir5"
-                          ? "/pricing?visa=IR-5"
-                          : "/pricing"
-                    }
+                    viewJourneyHref={highlightedJourneyHref}
+                    plansHref={resolveExplorePlansHref(highlightedJourney)}
                   />
                 )}
               </>

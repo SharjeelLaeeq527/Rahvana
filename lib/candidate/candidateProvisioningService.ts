@@ -50,6 +50,9 @@ function primaryCandidateDefaults(canonicalVisa: string): {
   if (canonicalVisa === "IR-2") return { relation: "Child", colorTag: "blue" };
   // Without this an F-4 purchase fell through to "Spouse".
   if (canonicalVisa === "F-4") return { relation: "Sibling", colorTag: "amber" };
+  if (canonicalVisa === "F-1 Student Visa") {
+    return { relation: "Student", colorTag: "teal" };
+  }
   return { relation: "Spouse", colorTag: "emerald" };
 }
 

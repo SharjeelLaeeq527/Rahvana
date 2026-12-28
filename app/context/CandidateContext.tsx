@@ -384,6 +384,17 @@ export function CandidateProvider({ children }: { children: React.ReactNode }) {
         throw new Error(message);
       }
 
+      const isF1Student = getBaseVisaCategory(derivedVisa) === "F-1 Student Visa";
+      const hasExistingF1Student = candidatesRef.current.some(
+        (candidate) =>
+          getBaseVisaCategory(candidate.visaCategory) === "F-1 Student Visa"
+      );
+      if (isF1Student && hasExistingF1Student) {
+        const message = "Only one F-1 student profile can be added to an account.";
+        showToast(message, "error");
+        throw new Error(message);
+      }
+
       if (!user?.id) {
         const message = "Please sign in to add a candidate.";
         showToast(message, "error");

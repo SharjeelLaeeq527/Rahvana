@@ -1,5 +1,6 @@
 "use client";
 
+import { useContext } from "react";
 import Link from "next/link";
 import { ArrowRight, CreditCard, Eye, X } from "lucide-react";
 import {
@@ -8,6 +9,39 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PlanContext } from "@/app/context/PlanContext";
+import { UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/candidateSyncService";
+import { normalizePlanTier, PlanTier } from "@/lib/entitlements/config";
+import { journeyBaseCategory } from "@/lib/journey/journeyConfig";
+
+export function isJourneyPurchased(
+  journeyTiers: Record<string, PlanTier> | undefined | null,
+  visaCode?: string | null
+): boolean {
+  if (!journeyTiers || !visaCode) return false;
+  const raw = String(visaCode).trim();
+  if (!raw) return false;
+
+  const base = journeyBaseCategory(raw);
+  const rawLower = raw.toLowerCase();
+  const clean = rawLower.replace(/[^a-z0-9]/g, "");
+
+  const candidates = [
+    base !== UNKNOWN_VISA_CATEGORY ? base : null,
+    rawLower,
+    clean,
+  ].filter((k): k is string => Boolean(k));
+
+  return candidates.some((key) => {
+    const tier = journeyTiers[key];
+    return tier != null && normalizePlanTier(tier) !== "free";
+  });
+}
+
+export function useIsJourneyPurchased(visaCode?: string | null): boolean {
+  const planCtx = useContext(PlanContext);
+  return isJourneyPurchased(planCtx?.journeyTiers, visaCode);
+}
 
 interface JourneyAccessModalProps {
   open: boolean;

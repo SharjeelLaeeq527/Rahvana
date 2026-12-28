@@ -8,16 +8,8 @@
 // ============================================================================
 
 import type { MasterProfile } from "@/types/profile";
-import type {
-  CandidateProfile,
-  CandidateRelation,
-  CandidateTier,
-} from "@/types/candidate";
-import {
-  candidateIdNumber,
-  nextCandidateId,
-  nextCategorySlot,
-} from "./candidateKeys";
+import type { CandidateProfile, CandidateRelation, CandidateTier } from "@/types/candidate";
+import { candidateIdNumber, nextCandidateId, nextCategorySlot } from "./candidateKeys";
 
 /**
  * Fields that belong to the Petitioner / U.S. Sponsor.
@@ -165,7 +157,23 @@ export function getDefaultCandidatesForVisa(
       },
     ];
   }
-  
+
+  if (getBaseVisaCategory(visaCategory) === "F-1 Student Visa") {
+    return [
+      {
+        id: "candidate-1",
+        label: "Candidate 1",
+        relation: "Student",
+        fullName: "",
+        visaCategory: "F-1 Student Visa",
+        tier: userTier,
+        isPrimary: true,
+        isPreview: false,
+        createdAt: now,
+        colorTag: "teal",
+      },
+    ];
+  }
 
   // Default for IR-1, CR-1, etc.
   return [
@@ -206,6 +214,8 @@ export function getVisaCategoryForRelation(
       return "IR-2";
     case "Sibling":
       return "F-4";
+    case "Student":
+      return "F-1 Student Visa";
     default:
       return fallbackVisa || "IR-1";
   }
@@ -300,12 +310,11 @@ export function isMultiCandidateCategory(journeyTypeOrVisa?: string | null): boo
   if (!journeyTypeOrVisa) return false;
   const base = getBaseVisaCategory(journeyTypeOrVisa);
   if (MULTI_CANDIDATE_VISA_CATEGORIES.has(base)) return true;
-  const norm = String(journeyTypeOrVisa).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const norm = String(journeyTypeOrVisa)
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
   return (
-    norm.includes("ir5") ||
-    norm.includes("ir2") ||
-    norm.includes("cr2") ||
-    norm.includes("f4")
+    norm.includes("ir5") || norm.includes("ir2") || norm.includes("cr2") || norm.includes("f4")
   );
 }
 
@@ -316,9 +325,15 @@ export function isMultiCandidateCategory(journeyTypeOrVisa?: string | null): boo
  * plus the roster must use resolveCandidateJourneyKey.
  * @deprecated use getJourneyKeyForCandidate / resolveCandidateJourneyKey
  */
-export function getCandidateJourneyKey(baseJourneyType: string, candidateId?: string | null): string {
+export function getCandidateJourneyKey(
+  baseJourneyType: string,
+  candidateId?: string | null
+): string {
   const baseVisa = getBaseVisaCategory(baseJourneyType);
-  const normalizedBase = baseVisa.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normalizedBase =
+    baseVisa === "F-1 Student Visa"
+      ? "f1"
+      : baseVisa.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!candidateId || candidateId === "candidate-1") {
     return normalizedBase;
   }

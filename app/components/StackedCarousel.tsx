@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import HydrationSafeButton from "./HydrationSafeButton";
 import { useLanguage } from "../context/LanguageContext";
-import { JourneyAccessModal } from "./shared/JourneyAccessModal";
+import { PlanContext } from "../context/PlanContext";
+import { isJourneyPurchased, JourneyAccessModal } from "./shared/JourneyAccessModal";
 
 interface Journey {
   category: string;
@@ -26,6 +27,7 @@ export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarousel
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedJourney, setSelectedJourney] = useState<Journey | null>(null);
   const { t } = useLanguage();
+  const planCtx = useContext(PlanContext);
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % items.length);
@@ -165,25 +167,37 @@ export const StackedCarousel = ({ items, onNavigate, onNotify }: StackedCarousel
                     </span>
                   )}
 
-                  <HydrationSafeButton
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (journey.live) {
-                        setSelectedJourney(journey);
-                      } else {
-                        onNotify();
-                      }
-                    }}
-                    className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm ${
-                      journey.live
-                        ? "text-white bg-linear-to-r from-rahvana-primary to-rahvana-primary-light hover:shadow-md hover:-translate-y-0.5"
-                        : "text-rahvana-primary hover:bg-rahvana-primary-pale"
-                    }`}
-                  >
-                    {journey.live
-                      ? t("homePage.carousel.openJourney") || "Open Journey"
-                      : t("homePage.carousel.getEarlyAccess") || "Get Early Access"}
-                  </HydrationSafeButton>
+                  {(() => {
+                    const isPurchased =
+                      journey.live && isJourneyPurchased(planCtx?.journeyTiers, journey.code);
+                    return (
+                      <HydrationSafeButton
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (journey.live) {
+                            if (isPurchased) {
+                              onNavigate("ir1-journey");
+                            } else {
+                              setSelectedJourney(journey);
+                            }
+                          } else {
+                            onNotify();
+                          }
+                        }}
+                        className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm ${
+                          journey.live
+                            ? "text-white bg-linear-to-r from-rahvana-primary to-rahvana-primary-light hover:shadow-md hover:-translate-y-0.5"
+                            : "text-rahvana-primary hover:bg-rahvana-primary-pale"
+                        }`}
+                      >
+                        {journey.live
+                          ? isPurchased
+                            ? t("homePage.carousel.goToJourney") || "Go to Journey"
+                            : t("homePage.carousel.openJourney") || "Open Journey"
+                          : t("homePage.carousel.getEarlyAccess") || "Get Early Access"}
+                      </HydrationSafeButton>
+                    );
+                  })()}
                 </div>
               </motion.div>
             );

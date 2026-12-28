@@ -203,7 +203,13 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
   page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`). F-1 moved to the chapters schema in
   Dec 2026 (Chapter 3 only so far; Chapters 1 and 2 are in progress, legacy stages content is in
   git history at commit `5b2014a7`). F-1 step keys are `step_3_f1_*`; the SEVIS 365-day window
-  helper is `lib/journey/f1/sevisFeeWindow.ts`.
+  helper is `lib/journey/f1/sevisFeeWindow.ts`. The F-1 start date timeline (back-planned from the I-20
+  program start: 365-day issuance window, 30-day entry window, configurable 221(g) risk buffer, "start date
+  at risk" status) is `lib/journey/f1/startDateTimeline.ts`, kept separate from the IR-1
+  `lib/ir1-engine/timelineEstimator.ts`; shared date-only parsing is `lib/journey/f1/dateOnly.ts`.
+  It is shown only on `step_3_f1_booking` (`guide_data.f1_start_date_timeline` -> `F1StartDateTimelineNotice`), reading
+  and saving `f1_journey_details.program_start_date` via `/api/journeys/[id]/f1-details`. (The IR-1 estimator itself is
+  not rendered anywhere today: its only UI, `VisaTicker`, was removed from both dashboards in Nov 2026.)
 - IR-5 is production-gated by `IR5_ENABLED` (`lib/feature-flags.ts`); on prod, `ir-5`
   redirects to `ir1-journey`. F-4 is gated the same way by `F4_ENABLED`
   (`NEXT_PUBLIC_ENABLE_F4`); with the flag off `getJourneyHrefByType` returns `""` for F-4.

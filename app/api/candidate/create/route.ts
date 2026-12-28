@@ -36,7 +36,7 @@ import {
   CANDIDATE_ID_HIGH_WATER_KEY,
   loadAllocationState,
 } from "@/lib/candidate/candidateAllocation";
-import { UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/visaCategory";
+import { getBaseVisaCategory, UNKNOWN_VISA_CATEGORY } from "@/lib/candidate/visaCategory";
 import { journeyService } from "@/lib/journey/service";
 import { hasJourneyConfig, journeyConfigPathFor } from "@/lib/journey/journeyConfig";
 import { requireActiveSession } from "@/lib/security/session-guard";
@@ -51,6 +51,7 @@ const RELATIONS: ReadonlySet<CandidateRelation> = new Set([
   "Spouse",
   // F-4 siblings only while the F-4 journey is enabled (lib/feature-flags).
   ...(F4_ENABLED ? (["Sibling"] as const) : []),
+  "Student",
   "Other",
 ]);
 
@@ -181,6 +182,19 @@ export async function POST(request: Request) {
             { status: 400 }
           );
         }
+        if (
+          updates.relation === "Student" &&
+          roster.some(
+            (candidate, candidateIndex) =>
+              candidateIndex !== index &&
+              getBaseVisaCategory(candidate.visaCategory) === "F-1 Student Visa"
+          )
+        ) {
+          return NextResponse.json(
+            { error: "Only one F-1 student profile can be added to an account." },
+            { status: 409 }
+          );
+        }
       }
 
       const updatedCandidates = [...roster];
@@ -224,6 +238,18 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json(
         { error: "Only one spouse (IR-1) can be sponsored at a time. A spouse candidate already exists." },
+        { status: 409 }
+      );
+    }
+
+    if (
+      relation === "Student" &&
+      roster.some(
+        (candidate) => getBaseVisaCategory(candidate.visaCategory) === "F-1 Student Visa"
+      )
+    ) {
+      return NextResponse.json(
+        { error: "Only one F-1 student profile can be added to an account." },
         { status: 409 }
       );
     }

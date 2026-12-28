@@ -12,6 +12,7 @@ export const ROUTES = {
   IR5_JOURNEY: "/visa-category/ir5-journey",
   IR2_JOURNEY: "/visa-category/ir2-journey",
   F4_JOURNEY: "/visa-category/f4-journey",
+  F1_JOURNEY: "/visa-category/f1-journey",
   TOOLS: "/tools",
   RESOURCES: "/resources",
 } as const;
@@ -21,6 +22,7 @@ export const ir1journeyHref = ROUTES.JOURNEY;
 export const ir5journeyHref = ROUTES.IR5_JOURNEY;
 export const ir2journeyHref = ROUTES.IR2_JOURNEY;
 export const f4journeyHref = ROUTES.F4_JOURNEY;
+export const f1journeyHref = ROUTES.F1_JOURNEY;
 export const explorejourneyHref = ROUTES.EXPLORE;
 export function getJourneyHrefByType(journeyType?: string | null): string {
   const raw = String(journeyType ?? "").trim();
@@ -39,6 +41,7 @@ export function getJourneyHrefByType(journeyType?: string | null): string {
   // A recognized-but-unrouted or genuinely UNKNOWN category (e.g. a student visa): do NOT
   // silently claim the IR-1 route (that would mislabel other categories - decision 5, explicit
   // unknown). Return "" so navigators, which guard on a falsy href, do not push a wrong route.
+  if (base === "F-1 Student Visa") return ROUTES.F1_JOURNEY;
   return "";
 }
 export const toolsHref = ROUTES.TOOLS;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IR5_ENABLED, IR2_ENABLED, F4_ENABLED } from "@/lib/feature-flags";
+import { IR5_ENABLED, IR2_ENABLED, F4_ENABLED, F1_ENABLED } from "@/lib/feature-flags";
 import { JourneyLayoutClient } from "./JourneyLayoutClient";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahvana.com";
@@ -9,7 +9,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahvana.com";
 const isGatedJourneySlug = (slug: string) =>
   (!IR5_ENABLED && (slug === "ir-5" || slug === "ir5-journey")) ||
   (!IR2_ENABLED && (slug === "ir-2" || slug === "ir2-journey")) ||
-  (!F4_ENABLED && (slug === "f-4" || slug === "f4-journey"));
+  (!F4_ENABLED && (slug === "f-4" || slug === "f4-journey")) ||
+  (!F1_ENABLED && (slug === "f-1" || slug === "f1-journey"));
 
 /**
  * Per-journey metadata for /visa-category/[visa-journey].
@@ -69,6 +70,23 @@ const JOURNEY_META: Record<string, VisaJourneyMeta> = {
       "child immigrant visa",
       "immediate relative child",
       "I-130 for child",
+    ],
+  },
+  "f-4": {
+    title: "F-4 Sibling Visa Journey",
+    description:
+      "Step-by-step guide to the F-4 U.S. sibling immigrant visa process — from filing Form I-130 and completing NVC processing to medical examinations and the consular interview. Includes guidance for eligible derivative family members.",
+    keywords: [
+      "F-4 visa",
+      "F-4 sibling visa",
+      "sibling visa USA",
+      "F-4 visa process",
+      "F-4 visa Pakistan",
+      "sibling immigrant visa",
+      "I-130 sibling petition",
+      "F-4 visa NVC processing",
+      "F-4 visa interview",
+      "derivative beneficiaries",
     ],
   },
   "f-1": {
@@ -224,6 +242,60 @@ const JOURNEY_HOWTO_SCHEMAS: Record<string, Record<string, unknown>> = {
         name: "Stage 3: Medical Examination, Biometrics & Consular Interview",
         text: "Complete the required medical examination and biometrics, attend the U.S. Embassy or Consulate interview, and receive the IR-2 immigrant visa if approved.",
         url: `${SITE_URL}/visa-category/ir-2#stage-3`,
+      },
+    ],
+  },
+  "f-4": {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to Apply for an F-4 U.S. Sibling Immigrant Visa",
+    description:
+      "Step-by-step roadmap for U.S. citizens sponsoring eligible siblings for permanent residence in the United States through the F-4 family preference category, including petition filing, NVC processing, and medical examinations and interviews for the principal applicant and eligible derivative family members.",
+    step: [
+      {
+        "@type": "HowToStep",
+        name: "Stage 1: Sibling Petition Filing with USCIS",
+        text: "Review the petitioner's eligibility and qualifying sibling relationship, gather the required relationship evidence, and file Form I-130 with USCIS.",
+        url: `${SITE_URL}/visa-category/f-4#stage-1`,
+      },
+      {
+        "@type": "HowToStep",
+        name: "Stage 2: National Visa Center (NVC) Processing",
+        text: "Follow the immigrant visa process as the priority date progresses, complete the required NVC fees and forms, and submit the applicable financial sponsorship and civil documents for the principal applicant and eligible derivatives.",
+        url: `${SITE_URL}/visa-category/f-4#stage-2`,
+      },
+      {
+        "@type": "HowToStep",
+        name: "Stage 3: Medical Examination & Consular Interview",
+        text: "Follow the interview instructions, arrange individual medical examinations for applicable family members, prepare the required documents, complete courier arrangements, and attend the immigrant visa interview. Follow any additional instructions if the case receives a 221(g) refusal.",
+        url: `${SITE_URL}/visa-category/f-4#stage-3`,
+      },
+    ],
+  },
+  "f-1": {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to Apply for an F-1 U.S. Student Visa",
+    description:
+      "Step-by-step guide for international students applying to study in the United States on an F-1 student visa, covering school admissions, Form I-20, SEVIS fee payment, DS-160 submission, visa interview preparation, and departure.",
+    step: [
+      {
+        "@type": "HowToStep",
+        name: "Chapter 1: Admissions & Study",
+        text: "Choose suitable U.S. schools, complete the admission application process, and receive an admission offer from a school authorized to issue Form I-20. This offer allows you to move forward with the student visa preparation process.",
+        url: `${SITE_URL}/visa-category/f-1#chapter-1`,
+      },
+      {
+        "@type": "HowToStep",
+        name: "Chapter 2: Get Visa-Ready",
+        text: "Check your eligibility for an F-1 student visa, receive and carefully review your Form I-20, pay the required SEVIS I-901 fee, complete and submit Form DS-160, and pay the applicable visa application fee.",
+        url: `${SITE_URL}/visa-category/f-1#chapter-2`,
+      },
+      {
+        "@type": "HowToStep",
+        name: "Chapter 3: Interview & Departure",
+        text: "Book your visa interview appointment, prepare the required documents and interview answers, attend your consular interview, review the decision, follow the passport return instructions, and prepare for travel to the United States after receiving your visa.",
+        url: `${SITE_URL}/visa-category/f-1#chapter-3`,
       },
     ],
   },

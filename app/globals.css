@@ -2294,6 +2294,8 @@ html {
 }
 .dark .guide-content [class*="border-[#f0d98a]"] {
   border-color: rgba(217, 119, 6, 0.4) !important;
+}
+
 /* Document vault colours (app/(tools)/document-vault, app/components/document-vault). Same
    generated scheme as the home block above (--hc{b|l|f}-<hex>, light = the original literal); vars
    the home block already defines are reused, these are the new ones. */
@@ -2429,5 +2431,4 @@ html {
   --hcb-f0f9fa: #1b222f;
   --hcb-fafcfb: #1c222f;
   --hcl-eef3f3: #383f4a;
-}
 }

@@ -6,6 +6,7 @@ import ir1Config from "@/data/visa-category/ir-1.json";
 import ir5Config from "@/data/visa-category/ir-5.json";
 import ir2Config from "@/data/visa-category/ir-2.json";
 import f4Config from "@/data/visa-category/f-4.json";
+import f1Config from "@/data/visa-category/f-1.json";
 import { getBaseVisaCategory } from "@/lib/candidate/candidateSyncService";
 
 type ActiveStepResolver = (data: any, metadata: any, filingMethodFallback?: string | null) => any[];
@@ -37,6 +38,7 @@ const JOURNEY_CONFIG_BY_TYPE: Record<
   ir5: { config: ir5Config, getActiveSteps: getAllActiveStepsEngine as ActiveStepResolver },
   ir2: { config: ir2Config, getActiveSteps: getAllActiveStepsEngine as ActiveStepResolver },
   f4: { config: f4Config, getActiveSteps: getAllActiveStepsEngine as ActiveStepResolver },
+  f1studentvisa: { config: f1Config, getActiveSteps: getAllActiveStepsEngine as ActiveStepResolver },
 };
 
 function normalizeJourneyType(journeyType?: string | null): string {

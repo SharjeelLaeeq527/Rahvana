@@ -29,6 +29,15 @@ describe("journeyConfigKeyFor", () => {
     expect(journeyConfigKeyFor("ir5_candidate-2")).toBe("ir-5");
   });
 
+  it.each(["F1", "F-1", "F-1 Student Visa", "f1-journey"])(
+    "%s -> f-1",
+    (input) => {
+      expect(journeyConfigKeyFor(input)).toBe("f-1");
+      expect(journeyConfigPathFor(input)).toBe("data/visa-category/f-1.json");
+      expect(hasJourneyConfig(input)).toBe(true);
+    }
+  );
+
   it("leaves categories without their own config on the old <base> naming", () => {
     // Unchanged pre-existing behavior; only IR-2 / CR-2 were added.
     expect(journeyConfigKeyFor("CR-1")).toBe("cr-1");

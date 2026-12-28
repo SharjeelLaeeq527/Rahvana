@@ -842,6 +842,7 @@ export const formFields: Field[] = [
     label:
       "What is your Alien Registration Number? (It usually starts with an 'A' followed by 8 or 9 digits)",
     type: "text",
+    maxLength: 9,
     section: "SECTION 3: Previous U.S. Travel",
     tooltip: `- A-Number is an 8-9 digit number (e.g., A012345678) - You have one if you previously applied for green card, asylum, or certain work permits - Check old immigration documents, work permits (EAD), or notices - Answer NO if you only had tourist visas`,
     condition: (data: Record<string, string>) => data["S03-has_a_number"] === "Yes",

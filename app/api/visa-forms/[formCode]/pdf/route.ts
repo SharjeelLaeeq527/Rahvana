@@ -13,8 +13,11 @@ import { canGenerateFullSmartForm } from "@/lib/forms/smartFormAccess";
  * Response header `X-Pdf-Scope` is "full" or "first-page".
  */
 
-const BACKEND_URL =
-  process.env.PYTHON_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+const BACKEND_URL = (
+  process.env.PYTHON_API_URL ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://127.0.0.1:8000/api/v1"
+).replace("://localhost:", "://127.0.0.1:");
 const FORM_CODE_RE = /^[a-z0-9_-]{1,40}$/;
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ formCode: string }> }) {

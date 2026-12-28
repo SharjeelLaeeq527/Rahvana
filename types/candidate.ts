@@ -15,6 +15,7 @@ export type CandidateRelation =
   | "Child"
   | "Spouse"
   | "Sibling" // F-4: brother or sister of the U.S. citizen petitioner
+  | "Student" // F-1: student beneficiary
   | "Other";
 
 export type CandidateTier = "free" | "basic" | "premium" | "executive";

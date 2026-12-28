@@ -180,7 +180,7 @@ function MonthCells({ y, m, today, dates, onEvent }: { y: number; m: number; tod
 
 /* ── Component ─────────────────────────────────────────────────────────── */
 export function MobileDashboard(props: DashboardSkinProps) {
-  const { hero, chapters, path, caseHealth: ch, alerts, tracking, keyDates, groups, personal, actions, nav, greetingName } = props;
+  const { hero, chapters, path, caseHealth: ch, alerts, tracking, keyDates, groups, personal, actions, nav, greetingName, showChapterGuide, onDismissChapterGuide } = props;
   const today = useMemo(() => new Date(), []);
   const [page, setPage] = useState(HOME);
   const [drag, setDrag] = useState(0);
@@ -614,27 +614,43 @@ export function MobileDashboard(props: DashboardSkinProps) {
           )}
         </div>
         <Journey total={path.length} current={curIdx >= 0 ? curIdx : hero.completedSteps} marks={marks} />
-        <div className="c3">
-          {chapters.map((c) => (
-            <button
-              key={c.index}
-              type="button"
-              className={`cp${c.status === "current" ? " cur" : ""}`}
-              disabled={c.status === "locked"}
-              onClick={() => actions.onOpenChapter(c.index)}
-              aria-label={`Open chapter ${c.number}: ${c.title}${c.status === "locked" ? " (locked)" : ""}`}
-            >
-              {c.status === "done" && <Icon n="check" />}
-              {c.status === "locked" && <Icon n="lock" />}
-              {shortWord(c.title)}
-              {c.status === "current" ? ` ${c.done} / ${c.total}` : ""}
-            </button>
-          ))}
-          {hero.next && !hero.readOnly && (
-            <button type="button" className="hgo" onClick={actions.onContinue} aria-label={hero.upgradeRequired ? "Upgrade to continue" : `Continue: ${hero.next.stepName}`}>
-              <Icon n={hero.upgradeRequired ? "lock" : "arrow"} />
-            </button>
+        <div className="c3-wrap">
+          {showChapterGuide && (
+            <div className="ch-guide-m" role="status" aria-live="polite">
+              <span className="ch-guide-m-text">Click Chapter 1 to see the journey</span>
+              <button
+                type="button"
+                className="ch-guide-m-x"
+                onClick={() => onDismissChapterGuide?.()}
+                aria-label="Dismiss guide"
+              >
+                ×
+              </button>
+              <span className="ch-guide-m-arrow" aria-hidden="true">▼</span>
+            </div>
           )}
+          <div className="c3">
+            {chapters.map((c) => (
+              <button
+                key={c.index}
+                type="button"
+                className={`cp${c.status === "current" ? " cur" : ""}${c.index === 0 && showChapterGuide ? " guided" : ""}`}
+                disabled={c.status === "locked"}
+                onClick={() => actions.onOpenChapter(c.index)}
+                aria-label={`Open chapter ${c.number}: ${c.title}${c.status === "locked" ? " (locked)" : ""}`}
+              >
+                {c.status === "done" && <Icon n="check" />}
+                {c.status === "locked" && <Icon n="lock" />}
+                {shortWord(c.title)}
+                {c.status === "current" ? ` ${c.done} / ${c.total}` : ""}
+              </button>
+            ))}
+            {hero.next && !hero.readOnly && (
+              <button type="button" className="hgo" onClick={actions.onContinue} aria-label={hero.upgradeRequired ? "Upgrade to continue" : `Continue: ${hero.next.stepName}`}>
+                <Icon n={hero.upgradeRequired ? "lock" : "arrow"} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
       <div className="r">

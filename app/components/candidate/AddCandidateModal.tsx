@@ -16,6 +16,7 @@ import {
   Users,
   Heart,
   Baby,
+  GraduationCap,
   ShieldCheck,
   CheckCircle2,
 } from "lucide-react";
@@ -40,24 +41,30 @@ export function AddCandidateModal({
   const { addCandidate, candidates } = useCandidate();
   const router = useRouter();
 
-  // A petitioner can sponsor across categories (a parent AND a spouse AND a child), so every
-  // relation is offered. The ONLY cardinality rule is USCIS's "one spouse at a time": a second
-  // Spouse can never be added, so Spouse is hidden once a spouse candidate already exists.
+  // A petitioner can sponsor across categories, so the modal offers other eligible case types.
+  // Enforce the one-spouse and one-F-1-student limits across the account roster.
   // Check both relation AND visa category to catch all IR-1 variants.
   const hasSpouse = candidates.some(
     (c) => c.relation === "Spouse" || getBaseVisaCategory(c.visaCategory) === "IR-1"
   );
   const hasMother = candidates.some((c) => c.relation === "Mother");
   const hasFather = candidates.some((c) => c.relation === "Father");
+  const hasF1Student = candidates.some(
+    (candidate) => getBaseVisaCategory(candidate.visaCategory) === "F-1 Student Visa"
+  );
 
-  // Smart default relation: a sibling when opened from an F-4 journey; otherwise fill the
-  // missing parent first, else Mother.
+  // Default to the principal applicant role when creating the first F-1 profile.
+  // F-1 dependents are not candidate profiles.
   const openedFromF4 = F4_ENABLED && getBaseVisaCategory(visaCategory) === "F-4";
-  const defaultRelation: CandidateRelation = openedFromF4
-    ? "Sibling"
-    : hasMother && !hasFather
-      ? "Father"
-      : "Mother";
+  const openedFromF1 = getBaseVisaCategory(visaCategory) === "F-1 Student Visa";
+  const defaultRelation: CandidateRelation =
+    openedFromF1 && !hasF1Student
+      ? "Student"
+      : openedFromF4
+        ? "Sibling"
+        : hasMother && !hasFather
+          ? "Father"
+          : "Mother";
 
   const [relation, setRelation] = useState<CandidateRelation>(defaultRelation);
   const [fullName, setFullName] = useState("");
@@ -134,12 +141,12 @@ export function AddCandidateModal({
     { value: "Child", label: "Child", visaBadge: "IR-2 Child", icon: Baby },
     { value: "Sibling", label: "Sibling", visaBadge: "F-4 Sibling", icon: Users },
     { value: "Spouse", label: "Spouse", visaBadge: "IR-1 Spouse", icon: Heart },
+    { value: "Student", label: "Student", visaBadge: "F-1 Student", icon: GraduationCap },
     { value: "Sibling", label: "Brother or Sister", visaBadge: "F-4 Sibling", icon: Users },
   ];
 
-  // Category-agnostic: offer every relation (the exact visa category is derived from the
-  // relation via getVisaCategoryForRelation). The only exclusion is a SECOND spouse - USCIS
-  // permits only one spouse at a time - so Spouse is dropped once one already exists.
+  // Category-agnostic: derive the visa category from the selected relation. Student is only
+  // offered from F-1 when the account does not already have its single F-1 principal profile.
   // Child (IR-2) is offered only while IR-2 is switched on (lib/feature-flags); otherwise it would
   // create a candidate whose journey route redirects away.
   // Sibling (F-4) likewise only while F-4 is switched on; the server refuses it otherwise.
@@ -147,7 +154,8 @@ export function AddCandidateModal({
     (o) =>
       !(o.value === "Spouse" && hasSpouse) &&
       !(o.value === "Child" && !IR2_ENABLED) &&
-      !(o.value === "Sibling" && !F4_ENABLED)
+      !(o.value === "Sibling" && !F4_ENABLED) &&
+      !(o.value === "Student" && (!openedFromF1 || hasF1Student))
   );
 
   const modal = (

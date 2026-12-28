@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getDevTierOverride } from "@/lib/dev/devTierOverride";
 import type { CandidateProfile } from "@/types/candidate";
 import { E, msg, normalizeError } from "@/lib/errors";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
 
 /**
  * For a per_applicant parent: { perApplicant: true, isComplete } from the server-side
@@ -260,6 +261,25 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         { status: 409 }
       );
     }
+
+    if (getBaseVisaCategory(journey.journey_type) === "F-1 Student Visa") {
+      const dependencyCheck = await stepCompletionEngine.checkDependencies(
+        stepId,
+        journey.id
+      );
+    
+      if (!dependencyCheck.all_dependencies_met) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Complete the prerequisite steps before this step.",
+            code: "DEPENDENCIES_INCOMPLETE",
+            pending_dependencies: dependencyCheck.pending_dependencies,
+          },
+          { status: 409 }
+        );
+      }
+    }    
 
     // Complete step with journey context
     const result = await stepService.completeStep(stepId, chapter.journey_id, body);

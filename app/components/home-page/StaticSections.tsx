@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { FileText, Layout, Users, IdCard, Plane, ArrowRight, Loader2 } from "lucide-react";
-import { JourneyAccessModal } from "@/app/components/shared/JourneyAccessModal";
+import { JourneyAccessModal, useIsJourneyPurchased } from "@/app/components/shared/JourneyAccessModal";
 
 export function HomeSection({
   onNavigate,
@@ -12,6 +12,7 @@ export function HomeSection({
   isSignedIn: boolean;
 }) {
   const [showJourneyModal, setShowJourneyModal] = useState(false);
+  const isIr1Purchased = useIsJourneyPurchased("IR-1");
 
   return (
     <section id="home" className="block">
@@ -83,20 +84,32 @@ export function HomeSection({
               Bring your spouse to the U.S. via consular processing. Full roadmap for Pakistani
               beneficiaries.
             </p>
-            <button
-              className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
-              onClick={() => setShowJourneyModal(true)}
-              suppressHydrationWarning
-            >
-              Open Journey →
-            </button>
-            <JourneyAccessModal
-              open={showJourneyModal}
-              onOpenChange={setShowJourneyModal}
-              journeyTitle="IR-1/CR-1 Spouse Visa"
-              onViewJourney={() => onNavigate("ir1-journey")}
-              plansHref="/pricing?visa=IR-1%20%2F%20CR-1"
-            />
+            {isIr1Purchased ? (
+              <button
+                className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
+                onClick={() => onNavigate("ir1-journey")}
+                suppressHydrationWarning
+              >
+                Go to Journey →
+              </button>
+            ) : (
+              <>
+                <button
+                  className="cursor-pointer rounded-lg bg-[var(--hcb-0d9488)] px-6 py-3 text-[15px] font-semibold text-white no-underline transition-all hover:-translate-y-px hover:bg-[var(--hcb-0f766e)] hover:shadow-md"
+                  onClick={() => setShowJourneyModal(true)}
+                  suppressHydrationWarning
+                >
+                  Open Journey →
+                </button>
+                <JourneyAccessModal
+                  open={showJourneyModal}
+                  onOpenChange={setShowJourneyModal}
+                  journeyTitle="IR-1/CR-1 Spouse Visa"
+                  onViewJourney={() => onNavigate("ir1-journey")}
+                  plansHref="/pricing?visa=IR-1%20%2F%20CR-1"
+                />
+              </>
+            )}
           </div>
           <div className="relative rounded-xl border border-line bg-surface-raised p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
             <div className="absolute top-4 right-4 rounded-full bg-slate-400 px-3 py-1 text-xs font-semibold text-white">

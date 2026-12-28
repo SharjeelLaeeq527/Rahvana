@@ -148,6 +148,31 @@ describe("provisioning regression: IR-1 and IR-5 unchanged", () => {
     });
   });
 
+  describe("F-1 provisioning uses one Student candidate and the F-1 journey", () => {
+    it("seeds F-1 config and does not create multiple candidates", async () => {
+      const { supabase, tables } = setup();
+      const result = await provisionCandidateJourneysAndVaults({
+        supabase,
+        userId: USER,
+        visaCategory: "F-1 Student Visa",
+        candidateCount: 3,
+        tier: "premium",
+        isAddCandidate: true,
+      });
+
+      expect(result.success).toBe(true);
+      expect(seeded()).toEqual([{ path: "data/visa-category/f-1.json", journeyType: "f1" }]);
+      expect(savedRoster(tables)).toHaveLength(1);
+      expect(savedRoster(tables)[0]).toMatchObject({
+        id: "candidate-1",
+        relation: "Student",
+        visaCategory: "F-1 Student Visa",
+        categorySlot: 1,
+        tier: "premium",
+      });
+    });
+  });
+
   it("IR-5 seeds from ir-5.json with an Other candidate-1", async () => {
     const { supabase, tables } = setup();
     await provisionCandidateJourneysAndVaults({

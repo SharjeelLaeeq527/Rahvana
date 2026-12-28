@@ -18,6 +18,16 @@ export const metadata = {
 };
 
 export default function BlogIndexPage() {
+  const sortedArticles = [...ARTICLES]
+    .map((article, index) => ({ article, index }))
+    .sort((a, b) => {
+      const dateDiff =
+        new Date(b.article.publishedAt).getTime() - new Date(a.article.publishedAt).getTime();
+      if (!Number.isNaN(dateDiff) && dateDiff !== 0) return dateDiff;
+      return b.index - a.index;
+    })
+    .map(({ article }) => article);
+
   return (
     <div className="bg-background text-foreground min-h-screen pt-[55px] pb-20">
       {/* ── Knowledge Center Hero Banner ── */}
@@ -26,7 +36,7 @@ export default function BlogIndexPage() {
       {/* ── Main Content Container ── */}
       <div className="py-8">
         {/* Search, Popular Searches, Feature Badges, Categories & Articles */}
-        <BlogSearchSection articles={ARTICLES} />
+        <BlogSearchSection articles={sortedArticles} />
 
         {/* ── Tools CTA Banner ── */}
         <div className="mx-auto mt-12 max-w-6xl px-5 sm:px-8 lg:px-10">

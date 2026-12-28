@@ -43,7 +43,7 @@ export function NotificationBell({ variant = "icon" }: { variant?: "icon" | "hea
         {variant === "header" ? (
           <Button
             variant="outline"
-            className="relative h-11 gap-2 rounded-2xl border-white/85 bg-surface-raised px-4 text-[var(--hcf-16302c)] shadow-[0_12px_32px_-8px_rgba(7,40,36,0.28)] hover:border-[#0F8F80] hover:bg-surface-raised"
+            className="relative h-11 gap-2 rounded-2xl border-white/55 bg-surface-raised px-4 text-strong shadow-[0_12px_32px_-8px_rgba(7,40,36,0.28)] hover:border-[#0F8F80] hover:bg-surface-raised dark:border-white/25"
           >
             <ClipboardList className="h-5 w-5 text-[var(--hcf-0a4f49)]" />
             <span className="text-[13.5px] font-bold">Pending Documents</span>
@@ -109,11 +109,11 @@ export function NotificationCenter() {
   return (
     <div className="flex h-full flex-col">
       {/* Header with Title and Counts */}
-      <SheetHeader className="border-b border-line bg-[var(--hcb-fafbfc)] px-7 py-6 text-left">
+      <SheetHeader className="border-b border-line bg-surface-raised px-7 py-6 text-left">
         <div className="flex items-center justify-between gap-3 pr-12">
-          <SheetTitle className="text-[22px] font-bold text-[var(--hcf-16302c)]">Pending Documents</SheetTitle>
+          <SheetTitle className="text-[22px] font-bold text-strong">Pending Documents</SheetTitle>
         </div>
-        <SheetDescription className="text-[13.5px] text-[var(--hcf-526360)]">
+        <SheetDescription className="text-[13.5px] text-subtle">
           {t("documentVaultPage.components.notificationCenter.subtitle")}
         </SheetDescription>
         {sortedNotifications.length > 0 && (
@@ -192,11 +192,11 @@ function NotificationItem({ notification }: { notification: NotificationMessage 
 
   return (
     <div
-      className="flex flex-col gap-3.5 rounded-[20px] border border-[var(--hcl-e2e5e8)] bg-surface-raised p-[18px] shadow-[0_2px_6px_rgba(22,48,44,0.04)] transition-all even:bg-[var(--hcb-f4f6f8)] hover:border-[#0F8F80]/30 hover:shadow-[0_10px_30px_-12px_rgba(22,48,44,0.1)]"
+      className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface-raised p-[18px] shadow-[0_2px_6px_rgba(22,48,44,0.04)] transition-all even:bg-surface hover:border-[#0F8F80]/30 hover:shadow-[0_10px_30px_-12px_rgba(22,48,44,0.1)]"
     >
       <div className="flex items-start gap-3">
         {/* Icon */}
-        <div className="mt-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border border-[var(--hcl-f3ddb0)] bg-[var(--hcb-fff7e6)] text-[#D97706]">
+        <div className="mt-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300">
           {getIcon()}
         </div>
 
@@ -204,14 +204,14 @@ function NotificationItem({ notification }: { notification: NotificationMessage 
         <div className="flex-1 min-w-0">
           {/* Title and Message */}
           <div className="mb-3">
-            <h4 className="text-[14.5px] font-bold leading-[1.35] text-[var(--hcf-16302c)]">{notification.title}</h4>
-            <p className="mt-1 text-[13px] leading-[1.5] text-[var(--hcf-526360)]">
+            <h4 className="text-[14.5px] font-bold leading-[1.35] text-strong">{notification.title}</h4>
+            <p className="mt-1 text-[13px] leading-[1.5] text-subtle">
               {notification.message}
             </p>
           </div>
 
           {/* Actions Row with justify-between */}
-          <div className="flex items-center justify-between gap-3 border-t border-[var(--hcl-edf0f2)] pt-2.5">
+          <div className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
             {/* Upload Document Button - Only show if pending */}
             {!isUploaded && notification.actionRequired && notification.documentDefId && (
               <Button

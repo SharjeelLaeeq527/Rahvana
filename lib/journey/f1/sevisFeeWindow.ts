@@ -8,6 +8,8 @@
  * made late in the day does not shift by a day depending on the viewer's timezone.
  */
 
+import { MS_PER_DAY, isoDay, utcDay } from "./dateOnly";
+
 /** Days a SEVIS fee payment stays usable for the visa application. */
 export const F1_SEVIS_FEE_VALID_DAYS = 365;
 
@@ -17,8 +19,6 @@ export const F1_SEVIS_FEE_VALID_DAYS = 365;
  */
 export const F1_SEVIS_FEE_WARN_DAYS = 30;
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-
 export type SevisFeeWindowStatus = "not_paid" | "valid" | "expiring" | "expired";
 
 export interface SevisFeeWindow {
@@ -27,31 +27,6 @@ export interface SevisFeeWindow {
   expiresOn: string | null;
   /** Whole days from today to expiry (negative once expired), or null when not paid. */
   daysLeft: number | null;
-}
-
-const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-/** Parses a YYYY-MM-DD string or a Date into a UTC midnight timestamp, or null when invalid. */
-function utcDay(value: string | Date | null | undefined): number | null {
-  if (value == null) return null;
-  if (value instanceof Date) {
-    if (Number.isNaN(value.getTime())) return null;
-    return Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
-  }
-  const match = DATE_ONLY.exec(value.trim());
-  if (!match) return null;
-  const [, y, m, d] = match;
-  const ts = Date.UTC(Number(y), Number(m) - 1, Number(d));
-  const back = new Date(ts);
-  // Reject impossible dates such as 2026-02-31 (Date.UTC would roll them over).
-  if (back.getUTCFullYear() !== Number(y) || back.getUTCMonth() !== Number(m) - 1 || back.getUTCDate() !== Number(d)) {
-    return null;
-  }
-  return ts;
-}
-
-function isoDay(ts: number): string {
-  return new Date(ts).toISOString().slice(0, 10);
 }
 
 /**

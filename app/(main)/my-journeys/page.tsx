@@ -1216,7 +1216,7 @@ export default function MyJourneysPage() {
             <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-none sm:gap-3">
               <Button
                 onClick={startNewJourney}
-                className="group h-10 w-full bg-surface-raised px-4 text-sm font-semibold text-[var(--hcf-0a4f49)] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-raised/90 hover:shadow-lg sm:h-11 sm:w-auto sm:px-5"
+                className="group h-10 w-full border border-white/45 bg-white px-4 text-sm font-semibold text-[#0a4f49] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f0faf9] hover:shadow-lg dark:border-white/25 dark:bg-surface-raised dark:text-strong dark:hover:bg-surface-raised/90 sm:h-11 sm:w-auto sm:px-5"
               >
                 <Plus className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
                 Start New Journey

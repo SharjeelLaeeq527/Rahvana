@@ -195,7 +195,7 @@ function useFitToScreen(sideAllowed: boolean) {
 }
 
 export function DesktopDashboard(props: DashboardSkinProps) {
-  const { hero, chapters, path, caseHealth, alerts, tracking, keyDates, groups, personal, actions, nav, journeyId } = props;
+  const { hero, chapters, path, caseHealth, alerts, tracking, keyDates, groups, personal, actions, nav, journeyId, showChapterGuide, onDismissChapterGuide } = props;
   const today = useMemo(() => new Date(), []);
   const [fanOpen, setFanOpen] = useState(false);
   // Community popup: open while set, holding the bubble's position for the grow-in.
@@ -690,37 +690,65 @@ export function DesktopDashboard(props: DashboardSkinProps) {
                     </>
                   );
                   return (
-                    <button
-                      key={c.index}
-                      type="button"
-                      className={`lq${c.status === "current" ? " cur" : ""}${c.status === "locked" ? " lk" : ""}`}
-                      style={{ ["--p" as string]: `${full ? 100 : pct}%`, ["--pf" as string]: full ? 1 : pct / 100 }}
-                      disabled={c.status === "locked"}
-                      onClick={() => actions.onOpenChapter(c.index)}
-                    >
-                      <div className="lq-cc">{inner}</div>
-                      <div
-                        className={`lq-v${full ? " full" : ""}`}
-                        style={
-                          c.status === "locked"
-                            ? { ["--a" as string]: LOCKED_FILL.a, ["--m" as string]: LOCKED_FILL.m, ["--b" as string]: LOCKED_FILL.b }
-                            : { ["--a" as string]: pal.la, ["--m" as string]: pal.lm, ["--b" as string]: pal.lb }
-                        }
-                      >
-                        <svg className="lq-wv lq-w2" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
-                          <path d={wave(1.6, 4.2, 14)} />
-                        </svg>
-                        <svg className="lq-wv" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">
-                          <path d={wave(0, 3.4, 10)} />
-                        </svg>
-                        <div className="lq-cc">{inner}</div>
-                      </div>
-                      {c.limitedAccess && (
-                        <span className="pill" title="Some steps in this chapter need a higher plan">
-                          {side ? "Limited" : "Limited access"}
-                        </span>
+                    <div key={c.index} className={`lq-slot${i === 0 && showChapterGuide ? " guided" : ""}`}>
+                      {i === 0 && showChapterGuide && (
+                        <div className="ch-guide" role="status" aria-live="polite">
+                          <div className="ch-guide-card">
+                            <div className="ch-guide-top">
+                              <span className="ch-guide-badge">Start here</span>
+                              <button
+                                type="button"
+                                className="ch-guide-x"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onDismissChapterGuide?.();
+                                }}
+                                aria-label="Dismiss guide"
+                              >
+                                ×
+                              </button>
+                            </div>
+                            <p className="ch-guide-title">Click here to see the journey</p>
+                            <span className="ch-guide-sub">Open Chapter 1 to explore your steps and roadmap</span>
+                          </div>
+                          <span className="ch-guide-arrow" aria-hidden="true">
+                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+                              <path d="M10 12L1 0H19L10 12Z" fill="currentColor" />
+                            </svg>
+                          </span>
+                        </div>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        className={`lq${c.status === "current" ? " cur" : ""}${c.status === "locked" ? " lk" : ""}`}
+                        style={{ ["--p" as string]: `${full ? 100 : pct}%`, ["--pf" as string]: full ? 1 : pct / 100 }}
+                        disabled={c.status === "locked"}
+                        onClick={() => actions.onOpenChapter(c.index)}
+                      >
+                        <div className="lq-cc">{inner}</div>
+                        <div
+                          className={`lq-v${full ? " full" : ""}`}
+                          style={
+                            c.status === "locked"
+                              ? { ["--a" as string]: LOCKED_FILL.a, ["--m" as string]: LOCKED_FILL.m, ["--b" as string]: LOCKED_FILL.b }
+                              : { ["--a" as string]: pal.la, ["--m" as string]: pal.lm, ["--b" as string]: pal.lb }
+                          }
+                        >
+                          <svg className="lq-wv lq-w2" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+                            <path d={wave(1.6, 4.2, 14)} />
+                          </svg>
+                          <svg className="lq-wv" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">
+                            <path d={wave(0, 3.4, 10)} />
+                          </svg>
+                          <div className="lq-cc">{inner}</div>
+                        </div>
+                        {c.limitedAccess && (
+                          <span className="pill" title="Some steps in this chapter need a higher plan">
+                            {side ? "Limited" : "Limited access"}
+                          </span>
+                        )}
+                      </button>
+                    </div>
                   );
                 })}
               </div>

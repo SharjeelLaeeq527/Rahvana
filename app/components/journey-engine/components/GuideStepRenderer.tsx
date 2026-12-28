@@ -11,6 +11,7 @@ import {
   SevisFeeWindowNotice,
 } from "@/app/components/journey-engine/components/GuideFactBlocks";
 import React, { useState } from "react";
+import { F1StartDateTimelineNotice } from "./F1StartDateTimelineNotice";
 import {
   AlertTriangle,
   CheckCircle,
@@ -525,6 +526,9 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
           </div>
         )}
 
+        {guideData.f1_start_date_timeline && (
+          <F1StartDateTimelineNotice journeyId={state?.backendId ?? null} />
+        )}
         {sevisKey && <SevisFeeWindowNotice paidOn={state?.metadata?.[sevisKey]} />}
         {countDraftItems(guideData) > 0 && (
           <DraftFactsNotice count={countDraftItems(guideData)} />

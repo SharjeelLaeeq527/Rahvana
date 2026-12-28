@@ -1030,6 +1030,7 @@
                 "text": "Save a PDF and print a copy of the confirmation. You need it at the interview and when you check your application status."
               }
             ],
+            "f1_start_date_timeline": {},
             "sevis_fee_window": {
               "metadata_key": "sevisFeePaidOn"
             },
@@ -2329,14 +2330,14 @@
           "id": "III-02",
           "name": "Schedule Visa Interview Appointment",
           "description": "After paying the MRV fee, schedule your visa interview appointment through ustraveldocs.com/pk. U.S. visa interviews for Pakistan are conducted at the U.S. Embassy Islamabad, U.S. Consulate General Karachi, and U.S. Consulate General Lahore.",
-          "info": "Appointment wait times vary. Check current wait times at travel.state.gov/waitingtimes or ustraveldocs.com/pk. Apply well in advance of your I-20 program start date — SEVP recommends applying for the F-1 visa no more than 120 days before your I-20 start date.",
+          "info": "Appointment wait times vary. Check current wait times at travel.state.gov/waitingtimes or ustraveldocs.com/pk. Apply well in advance of your I-20 program start date. Since February 2023 the State Department can issue an F-1 visa up to 365 days before your I-20 program start date (it used to be 120 days), but you still cannot enter the U.S. more than 30 days before that date.",
           "actions": [
             "Log in to ustraveldocs.com/pk using your profile and MRV fee receipt number",
             "Select your preferred consular post (Islamabad, Karachi, or Lahore)",
             "Select an available appointment date and time",
             "Confirm the appointment and save or print the appointment confirmation",
             "Check the current appointment wait time at travel.state.gov/waitingtimes",
-            "Note: you may apply for your F-1 visa up to 120 days before your I-20 program start date — do not schedule earlier than this window per SEVP guidance"
+            "Note: an F-1 visa can be issued up to 365 days before your I-20 program start date, so an interview earlier than that cannot end in a visa"
           ],
           "output": "Visa interview appointment scheduled; appointment confirmation saved",
           "documents": [

@@ -85,7 +85,11 @@ export function isCategoryPrimary(candidate: CandidateLike | null | undefined): 
 
 /** "ir2" for slot 1, "ir2_candidate2" for slot 2. CR-2 maps to the IR-2 journey. */
 export function journeyKeyForSlot(visaCategory: string | null | undefined, slot: number): string {
-  const base = journeyBaseCategory(visaCategory).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const baseCategory = journeyBaseCategory(visaCategory);
+  const base =
+    baseCategory === "F-1 Student Visa"
+      ? "f1"
+      : baseCategory.toLowerCase().replace(/[^a-z0-9]/g, "");
   return slot > 1 ? `${base}_candidate${slot}` : base;
 }
 

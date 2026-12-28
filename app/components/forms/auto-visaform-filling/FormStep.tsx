@@ -10,7 +10,7 @@ import { CustomDropdown, type DropdownOption } from "@/app/components/shared/Cus
 import { US_STATES } from "@/lib/formConfig/constants";
 import { UrduKeyboard } from "@/app/components/shared/UrduKeyboard";
 import { isFieldCritical, getFieldCandidateScope } from "@/lib/formConfig/candidateScope";
-import { getFieldRule, sanitizeFieldInput, validateFieldValue } from "@/lib/forms/fieldValidation";
+import { getDateBounds, getFieldRule, sanitizeFieldInput, validateFieldValue } from "@/lib/forms/fieldValidation";
 
 /* ==================== Input Components ==================== */
 
@@ -451,12 +451,15 @@ export function FormStep({
 
     if (field.type === "date") {
       const error = fieldError(field);
+      const dateBounds = getDateBounds(field);
       return (
         <div>
           <DateInput
             id={`field-${field.key}`}
             name={field.key}
             value={formData[field.key] ?? ""}
+            min={dateBounds.min}
+            max={dateBounds.max}
             onChange={onInputChange}
             onBlur={() => markTouched(field.key)}
             placeholder={field.placeholder}

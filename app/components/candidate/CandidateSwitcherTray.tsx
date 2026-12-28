@@ -13,6 +13,7 @@ import {
   Users,
   Heart,
   Baby,
+  GraduationCap,
   UserPlus,
   Check,
   RefreshCw,
@@ -49,6 +50,7 @@ const RELATION_ICONS: Record<CandidateRelation, React.ComponentType<{ className?
   Child: Baby,
   Sibling: Users,
   Spouse: Heart,
+  Student: GraduationCap,
   Other: Users,
 };
 

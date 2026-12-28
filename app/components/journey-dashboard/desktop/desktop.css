@@ -133,7 +133,19 @@
 
 /* chapter cards (liquid fill) */
 .rvd .th { flex: none; height: 198px; display: grid; gap: 12px; }
-.rvd .lq { position: relative; height: 100%; border-radius: 22px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 1px 0 #14263a26, 0 4px 6px #14263a12; min-width: 0; padding: 0; }
+.rvd .lq-slot { position: relative; height: 100%; min-width: 0; }
+.rvd .lq-slot.guided .lq { box-shadow: 0 0 0 2.5px var(--t1), 0 10px 24px #0d7a7e33; }
+.rvd .ch-guide { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 30; width: 228px; pointer-events: auto; animation: rvd-guide-bob 1.8s ease-in-out infinite; }
+.rvd .ch-guide-card { background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 12px 28px #14263a38; text-align: left; }
+.rvd .ch-guide-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.rvd .ch-guide-badge { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--t1); color: #fff; padding: 2px 7px; border-radius: 999px; }
+.rvd .ch-guide-x { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #ffffffb8; font-size: 14px; line-height: 1; background: transparent; cursor: pointer; }
+.rvd .ch-guide-x:hover { background: #ffffff1f; color: #fff; }
+.rvd .ch-guide-title { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.rvd .ch-guide-sub { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; color: #ffffffb8; }
+.rvd .ch-guide-arrow { display: flex; justify-content: flex-start; padding-left: 28px; color: var(--ink); margin-top: -1px; }
+@keyframes rvd-guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.rvd .lq { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 1px 0 #14263a26, 0 4px 6px #14263a12; min-width: 0; padding: 0; }
 .rvd .lq::after { content: ""; position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 0 0 0 1px #14263a1c; pointer-events: none; z-index: 4; }
 .rvd .lq.cur { background: linear-gradient(180deg, #faf8fd, #efe9f7); }
 .rvd .lq.lk { opacity: .7; }
@@ -1015,6 +1027,32 @@
 .dark .rvd .kr {
   background: var(--surface-2);
   border-color: var(--border-subtle);
+}
+.dark .rvd .lq-slot.guided .lq {
+  box-shadow: 0 0 0 2.5px var(--t1), 0 12px 28px rgba(45, 212, 191, 0.25);
+}
+.dark .rvd .ch-guide-card {
+  background: #172336;
+  color: var(--ink);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+.dark .rvd .ch-guide-badge {
+  background: var(--t1);
+  color: #0b1220;
+}
+.dark .rvd .ch-guide-sub {
+  color: var(--mute);
+}
+.dark .rvd .ch-guide-x {
+  color: var(--mute);
+}
+.dark .rvd .ch-guide-x:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+}
+.dark .rvd .ch-guide-arrow {
+  color: #172336;
 }
 .dark .rvd .ae input {
   background: var(--surface-2);

@@ -57,6 +57,7 @@ const formatCandidateRelation = (rel?: string): string => {
     Child: "Child",
     Sibling: "Sibling",
     Spouse: "Spouse",
+    Student: "Student",
     Other: "Other",
   };
   return map[rel] || rel.replace(/([a-z])([A-Z])/g, "$1 $2");

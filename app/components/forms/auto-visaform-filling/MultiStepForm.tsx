@@ -219,15 +219,19 @@ export function MultiStepForm({
   // so look it up by the active candidate's journey key, not by candidate id / row id.
   const activeKeyForTier = isJourney ? candidateCtx.activeJourneyKey?.toLowerCase() || "" : "";
   const journeyTiersTier = isJourney
-    ? (plan?.journeyTiers?.[activeKeyForTier] ||
-       plan?.journeyTiers?.[activeKeyForTier.replace(/[^a-z0-9]/g, "")])
+    ? plan?.journeyTiers?.[activeKeyForTier] ||
+      plan?.journeyTiers?.[activeKeyForTier.replace(/[^a-z0-9]/g, "")]
     : null;
 
   // In journey mode: use the journey's own tier (journeyTier or journeyContext.subscriptionTier,
   // falling back to activeCandidate.tier or plan.journeyTiers).
   const journeyPlanTier = normalizePlanTier(
     isJourney
-      ? (journeyTier ?? journeyContext?.subscriptionTier ?? candidateTier ?? journeyTiersTier ?? (plan?.tier !== "free" ? plan.tier : "free"))
+      ? (journeyTier ??
+          journeyContext?.subscriptionTier ??
+          candidateTier ??
+          journeyTiersTier ??
+          (plan?.tier !== "free" ? plan.tier : "free"))
       : plan.tier
   );
   const canUseFullFiller = isJourney
@@ -264,10 +268,10 @@ export function MultiStepForm({
   const hasShownInitialIntro = useRef(false);
 
   const activeCandId = isJourney
-    ? (activeCandidate?.id || journeyContext?.candidateId || candidateCtx.activeCandidateId)
+    ? activeCandidate?.id || journeyContext?.candidateId || candidateCtx.activeCandidateId
     : null;
   const activeCategory = isJourney
-    ? (activeCandidate?.visaCategory || journeyContext?.journeyCategory || "IR-5")
+    ? activeCandidate?.visaCategory || journeyContext?.journeyCategory || "IR-5"
     : "";
   // Draft key = the journey key of the candidate in THIS journey's category (its slot),
   // further scoped by `applicantId` when filling per-applicant forms (e.g. F-4 DS-260).
@@ -435,7 +439,10 @@ export function MultiStepForm({
         // Cross-journey siblings only share petitioner/household fields.
         if (isJourney && !normalizedApplicantId) {
           const currentCandId =
-            journeyContext?.candidateId || activeCandidate?.id || candidateCtx?.activeCandidateId || "candidate-1";
+            journeyContext?.candidateId ||
+            activeCandidate?.id ||
+            candidateCtx?.activeCandidateId ||
+            "candidate-1";
           const activeBase = getBaseVisaCategory(
             activeCandidate?.visaCategory || journeyContext?.journeyCategory || "IR-5"
           );
@@ -449,7 +456,10 @@ export function MultiStepForm({
           if (siblingCandidates.length > 0) {
             siblingCandidates.forEach((s) => {
               const sBase = getBaseVisaCategory(s.visaCategory || activeBase);
-              const sKey = getJourneyKeyForCandidate({ ...s, visaCategory: s.visaCategory || activeBase });
+              const sKey = getJourneyKeyForCandidate({
+                ...s,
+                visaCategory: s.visaCategory || activeBase,
+              });
               if (!seenKeys.has(sKey)) {
                 seenKeys.add(sKey);
                 const sName = s.fullName || s.label || s.name?.first || "Another Candidate";
@@ -465,14 +475,34 @@ export function MultiStepForm({
           if (currentCand ? !isCategoryPrimary(currentCand) : currentCandId !== "candidate-1") {
             // Target is this category's Candidate 2 / 3 -> check its Candidate 1 first
             fallbackCandidates.push({ key: normBase, name: "Candidate 1", sameJourney: true });
-            fallbackCandidates.push({ key: `${normBase}-journey`, name: "Candidate 1", sameJourney: true });
+            fallbackCandidates.push({
+              key: `${normBase}-journey`,
+              name: "Candidate 1",
+              sameJourney: true,
+            });
             fallbackCandidates.push({ key: "candidate-1", name: "Candidate 1", sameJourney: true });
-            fallbackCandidates.push({ key: "global", name: "Primary Candidate", sameJourney: true });
+            fallbackCandidates.push({
+              key: "global",
+              name: "Primary Candidate",
+              sameJourney: true,
+            });
           } else {
             // Target is this category's Candidate 1 -> check Candidate 2 / 3
-            fallbackCandidates.push({ key: `${normBase}_candidate2`, name: "Candidate 2", sameJourney: true });
-            fallbackCandidates.push({ key: `${normBase}_candidate-2`, name: "Candidate 2", sameJourney: true });
-            fallbackCandidates.push({ key: `${normBase}_candidate3`, name: "Candidate 3", sameJourney: true });
+            fallbackCandidates.push({
+              key: `${normBase}_candidate2`,
+              name: "Candidate 2",
+              sameJourney: true,
+            });
+            fallbackCandidates.push({
+              key: `${normBase}_candidate-2`,
+              name: "Candidate 2",
+              sameJourney: true,
+            });
+            fallbackCandidates.push({
+              key: `${normBase}_candidate3`,
+              name: "Candidate 3",
+              sameJourney: true,
+            });
             fallbackCandidates.push({ key: "candidate-2", name: "Candidate 2", sameJourney: true });
           }
 
@@ -480,7 +510,11 @@ export function MultiStepForm({
           const crossCategoryBases = ["ir5", "ir1", "ir2", "f4"].filter((b) => b !== normBase);
           crossCategoryBases.forEach((cBase) => {
             fallbackCandidates.push({ key: cBase, name: "Other Journey", sameJourney: false });
-            fallbackCandidates.push({ key: `${cBase}_candidate2`, name: "Other Journey Candidate", sameJourney: false });
+            fallbackCandidates.push({
+              key: `${cBase}_candidate2`,
+              name: "Other Journey Candidate",
+              sameJourney: false,
+            });
           });
 
           fallbackCandidates.forEach((entry) => {
@@ -617,7 +651,10 @@ export function MultiStepForm({
           // Merge inherited fields for any fields that are empty in the current draft
           if (inheritedPayload) {
             Object.entries(inheritedPayload).forEach(([key, value]) => {
-              if (validKeys.has(key) && (!validatedPayload[key] || validatedPayload[key].trim() === "")) {
+              if (
+                validKeys.has(key) &&
+                (!validatedPayload[key] || validatedPayload[key].trim() === "")
+              ) {
                 validatedPayload[key] = value;
               }
             });
@@ -626,7 +663,11 @@ export function MultiStepForm({
           // Journey-mode I-130: auto-seed the relationship from the visa category.
           let journeySkippedRelationship = false;
           if (isJourney && formCode === "i130") {
-            const cat = (journeyContext?.journeyCategory || activeCandidate?.visaCategory || "").toUpperCase();
+            const cat = (
+              journeyContext?.journeyCategory ||
+              activeCandidate?.visaCategory ||
+              ""
+            ).toUpperCase();
             let defaultRel: string | null = null;
             if (cat.includes("IR-5") || cat.includes("IR5")) defaultRel = "Parent";
             else if (
@@ -645,7 +686,10 @@ export function MultiStepForm({
               // are pre-filled from the journey and the user must be able to see and change them.
               journeySkippedRelationship = defaultRel !== "BrotherSister";
             }
-            Object.assign(validatedPayload, applyPrefillToEmptyFields(validatedPayload, journeyPrefill));
+            Object.assign(
+              validatedPayload,
+              applyPrefillToEmptyFields(validatedPayload, journeyPrefill)
+            );
           }
 
           if (isMounted) {
@@ -683,7 +727,11 @@ export function MultiStepForm({
           // skip straight past the locked relationship card (start at question index 1).
           let freshJourneySkippedRelationship = false;
           if (isJourney && formCode === "i130") {
-            const cat = (journeyContext?.journeyCategory || activeCandidate?.visaCategory || "").toUpperCase();
+            const cat = (
+              journeyContext?.journeyCategory ||
+              activeCandidate?.visaCategory ||
+              ""
+            ).toUpperCase();
             let defaultRel: string | null = null;
             if (cat.includes("IR-5") || cat.includes("IR5")) defaultRel = "Parent";
             else if (
@@ -830,8 +878,10 @@ export function MultiStepForm({
           };
         }
         if (activeCandidate.dateOfBirth) candBeneficiary.dateOfBirth = activeCandidate.dateOfBirth;
-        if (activeCandidate.placeOfBirth) candBeneficiary.placeOfBirth = activeCandidate.placeOfBirth;
-        if (activeCandidate.passportNumber) candBeneficiary.passportNumber = activeCandidate.passportNumber;
+        if (activeCandidate.placeOfBirth)
+          candBeneficiary.placeOfBirth = activeCandidate.placeOfBirth;
+        if (activeCandidate.passportNumber)
+          candBeneficiary.passportNumber = activeCandidate.passportNumber;
         if (activeCandidate.cnic) candBeneficiary.cnic = activeCandidate.cnic;
 
         profileForOverride.beneficiary = candBeneficiary;
@@ -845,7 +895,15 @@ export function MultiStepForm({
       return merged;
     });
     setProfileLoaded(true);
-  }, [isJourney, userProfile, isContextProfileLoading, profileLoaded, draftLoaded, activeCandidate, formCode]);
+  }, [
+    isJourney,
+    userProfile,
+    isContextProfileLoading,
+    profileLoaded,
+    draftLoaded,
+    activeCandidate,
+    formCode,
+  ]);
 
   const sections = useMemo(() => {
     if (!config) return [];
@@ -1480,9 +1538,11 @@ export function MultiStepForm({
 
       const isTargetEmpty = !fieldHasAnswer(targetField, formData);
 
-      if (isTargetEmpty && (hasReachedLimit || pastAnchor(targetField?.key))) {
+      if (isFreePreview && isTargetEmpty && (hasReachedLimit || pastAnchor(targetField?.key))) {
         showToast(
-          "Demo limit reached. Upgrade to Premium or Executive to answer more questions.",
+          isJourney
+            ? "Demo limit reached. Upgrade to Premium or Executive to answer more questions."
+            : "Demo limit reached. Unlock this form with credits to answer more questions.",
           "info",
           { duration: 5000 }
         );
@@ -1499,7 +1559,17 @@ export function MultiStepForm({
       setView("form");
       setIsDrawerOpen(false);
     },
-    [hasReachedLimit, pastAnchor, limit, sections, formData, currentStep, showToast]
+    [
+      isJourney,
+      isFreePreview,
+      hasReachedLimit,
+      pastAnchor,
+      limit,
+      sections,
+      formData,
+      currentStep,
+      showToast,
+    ]
   );
 
   const handleGoToStep = useCallback(
@@ -1509,9 +1579,11 @@ export function MultiStepForm({
         (f) => formData[f.key] && formData[f.key].trim() !== ""
       );
 
-      if (!hasAnyAnswered && (hasReachedLimit || stepPastAnchor(step - 1))) {
+      if (isFreePreview && !hasAnyAnswered && (hasReachedLimit || stepPastAnchor(step - 1))) {
         showToast(
-          "Demo limit reached. Upgrade to Premium or Executive to access new sections.",
+          isJourney
+            ? "Demo limit reached. Upgrade to Premium or Executive to access new sections."
+            : "Demo limit reached. Unlock this form with credits to access new sections.",
           "info",
           { duration: 5000 }
         );
@@ -1521,13 +1593,69 @@ export function MultiStepForm({
       setCurrentStep(step);
       setView("form");
     },
-    [hasReachedLimit, stepPastAnchor, limit, sections, formData]
+    [
+      isJourney,
+      isFreePreview,
+      hasReachedLimit,
+      stepPastAnchor,
+      limit,
+      sections,
+      formData,
+      showToast,
+    ]
   );
 
-  const handleEditStep = useCallback((step: number) => {
-    setCurrentStep(step);
-    setView("form");
-  }, []);
+  const handleEditStep = useCallback(
+    (step: number, fieldKey?: string) => {
+      if (!fieldKey) {
+        setCurrentStep(step);
+        setView("form");
+        return;
+      }
+
+      const stepIdx = step - 1;
+      const targetSection = sections[stepIdx];
+      const visibleSectionFields =
+        targetSection?.fields.filter((f) => !f.condition || f.condition(formData)) ?? [];
+
+      const containsKey = (field: ConfigField, key: string): boolean =>
+        field.key === key ||
+        (field.subQuestions ?? []).some((sub) => containsKey(sub as ConfigField, key));
+
+      const questionIdx = visibleSectionFields.findIndex((f) => containsKey(f, fieldKey));
+      if (questionIdx >= 0) {
+        const targetCard = visibleSectionFields[questionIdx];
+        if (targetCard.key !== fieldKey && targetCard.subQuestions?.length) {
+          const applicableSubs = targetCard.subQuestions.filter(
+            (subQ) => !subQ.condition || subQ.condition(formData)
+          );
+          const subIdx = applicableSubs.findIndex((subQ) =>
+            containsKey(subQ as ConfigField, fieldKey)
+          );
+          if (subIdx >= 0) {
+            setProgressiveSubQuestionIndices((prev) => ({
+              ...prev,
+              [targetCard.key]: Math.max(prev[targetCard.key] ?? 0, subIdx),
+            }));
+          }
+        }
+
+        handleJumpToQuestion(stepIdx, questionIdx);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`field-${fieldKey}`);
+            el?.scrollIntoView({ behavior: "smooth", block: "center" });
+            (el as HTMLInputElement | null)?.focus();
+          });
+        });
+        return;
+      }
+
+      setCurrentStep(step);
+      setView("form");
+    },
+    [sections, formData, handleJumpToQuestion]
+  );
 
   // Get intro message from config
   const getSectionIntroMessage = useCallback(
@@ -1765,10 +1893,6 @@ export function MultiStepForm({
       showToast("Please login to save to the Document Vault", "error");
       return;
     }
-    if (!vaultConfig) {
-      showToast("Document Vault is not ready. Please wait a moment.", "error");
-      return;
-    }
     const docDefId = FORM_ID_MAPPING[formCode.toLowerCase()];
     if (!docDefId) {
       showToast(`This form (${formCode}) cannot be saved to the vault automatically yet.`, "error");
@@ -1811,18 +1935,18 @@ export function MultiStepForm({
       }
 
       formDataUpload.append("role", role);
-      formDataUpload.append("caseId", vaultConfig.caseId || "CASE");
+      formDataUpload.append("caseId", vaultConfig?.caseId || "CASE");
       if (draftJourneyKey && draftJourneyKey !== "global") {
         formDataUpload.append("journeyId", draftJourneyKey);
       }
 
       let personName = "Unknown";
-      if (role === "PETITIONER" && vaultConfig.petitionerName) {
-        personName = vaultConfig.petitionerName;
+      if (role === "PETITIONER") {
+        personName = vaultConfig?.petitionerName || userProfile?.full_name || "Petitioner";
       } else if (role === "BENEFICIARY") {
-        personName = activeCandidate?.fullName || vaultConfig.beneficiaryName || "Beneficiary";
-      } else if (role === "HOUSEHOLD_MEMBER" && vaultConfig.jointSponsorName) {
-        personName = vaultConfig.jointSponsorName;
+        personName = activeCandidate?.fullName || vaultConfig?.beneficiaryName || "Beneficiary";
+      } else if (role === "HOUSEHOLD_MEMBER") {
+        personName = vaultConfig?.jointSponsorName || "Household Member";
       }
       formDataUpload.append("personName", personName);
       const isCompleted = currentStep === totalSteps;
@@ -1912,7 +2036,7 @@ export function MultiStepForm({
         {sections.map((section, idx) => {
           const stepNum = idx + 1;
           const label = section.title.replace(/^\d+\.\s*/, "");
-          const isActive = currentStep === stepNum;
+          const isActive = view === "form" && currentStep === stepNum;
 
           const stats = sectionStats[idx] || {
             visibleSectionFields: [],
@@ -1936,7 +2060,8 @@ export function MultiStepForm({
               whileHover={{ x: isSidebarCollapsed ? 0 : 2 }}
               className="group relative w-full cursor-pointer rounded-xl text-left transition-colors"
               style={{
-                backgroundColor: isActive && !isSidebarCollapsed ? "var(--rahvana-primary-pale)" : "transparent",
+                backgroundColor:
+                  isActive && !isSidebarCollapsed ? "var(--rahvana-primary-pale)" : "transparent",
                 boxShadow:
                   isActive && !isSidebarCollapsed
                     ? "inset 0 0 0 1px rgba(13, 115, 119, 0.1)"
@@ -1978,11 +2103,11 @@ export function MultiStepForm({
                     </p>
                     <p className="truncate text-[11px]">
                       {isCompleted ? (
-                        <span className="font-medium text-success">✓ Completed</span>
+                        <span className="text-success font-medium">✓ Completed</span>
                       ) : isSkipped || isUnansweredSkipped ? (
-                        <span className="font-medium text-warning">Skipped</span>
+                        <span className="text-warning font-medium">Skipped</span>
                       ) : isActive ? (
-                        <span className="font-medium text-info">In Progress</span>
+                        <span className="text-info font-medium">In Progress</span>
                       ) : (
                         ""
                       )}
@@ -1999,7 +2124,7 @@ export function MultiStepForm({
                       e.stopPropagation();
                       toggleSectionExpanded(section.title);
                     }}
-                    className="shrink-0 rounded p-1 transition-colors hover:bg-rahvana-primary/15"
+                    className="hover:bg-rahvana-primary/15 shrink-0 rounded p-1 transition-colors"
                     style={{ color: "var(--brand-text)" }}
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -2017,7 +2142,7 @@ export function MultiStepForm({
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="space-y-1 border-t border-rahvana-primary-pale bg-surface px-3 py-2">
+                    <div className="border-rahvana-primary-pale bg-surface space-y-1 border-t px-3 py-2">
                       {visibleSectionFields.map((field, vIdx) => {
                         // Remove numbering from label
                         const cleanLabel = field.label.replace(/^\d+[a-z]?\.\s*/, "");
@@ -2070,10 +2195,60 @@ export function MultiStepForm({
             </motion.div>
           );
         })}
+
+        <div className="mt-2 border-t pt-2" style={{ borderColor: "var(--rahvana-primary-pale)" }}>
+          <motion.div
+            whileHover={{ x: isSidebarCollapsed ? 0 : 2 }}
+            className="group relative w-full cursor-pointer rounded-xl text-left transition-colors"
+            style={{
+              backgroundColor:
+                view === "review" && !isSidebarCollapsed
+                  ? "var(--rahvana-primary-pale)"
+                  : "transparent",
+              boxShadow:
+                view === "review" && !isSidebarCollapsed
+                  ? "inset 0 0 0 1px rgba(13, 115, 119, 0.1)"
+                  : "inset 0 0 0 1px transparent",
+            }}
+            onClick={() => {
+              setView("review");
+              onPick?.();
+            }}
+          >
+            <div className="flex items-center gap-3 px-3 py-2.5">
+              <div
+                className="flex shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-all"
+                style={{
+                  width: 32,
+                  height: 32,
+                  background:
+                    view === "review" ? "var(--rahvana-primary)" : "var(--rahvana-primary-pale)",
+                  color: view === "review" ? "#ffffff" : "var(--brand-text)",
+                }}
+              >
+                <FileText className="h-4 w-4" />
+              </div>
+              {showLabels && (
+                <div className="min-w-0 flex-1">
+                  <p
+                    className="truncate text-sm font-semibold"
+                    style={{
+                      color: view === "review" ? "var(--brand-text)" : "var(--text-strong)",
+                    }}
+                  >
+                    Review &amp; Submit
+                  </p>
+                  <p className="text-subtle text-xs">Check answers &amp; download</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </div>
       </div>
     ),
     [
       sections,
+      view,
       currentStep,
       isSidebarCollapsed,
       expandedSections,
@@ -2092,7 +2267,7 @@ export function MultiStepForm({
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4">
         <Loader size="lg" />
-        <p className="mt-2 text-sm font-medium text-brand-text">
+        <p className="text-brand-text mt-2 text-sm font-medium">
           {user && !draftLoaded
             ? `Restoring your draft for ${formCode.toUpperCase()}...`
             : `Loading ${formCode.toUpperCase()} Form...`}
@@ -2103,46 +2278,49 @@ export function MultiStepForm({
 
   if (!config) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-surface">
-        <div className="max-w-md rounded-2xl border border-danger/25 bg-danger-soft p-10 text-center shadow-sm">
-          <h2 className="mb-3 text-2xl font-bold text-danger">Form Not Found</h2>
+      <div className="bg-surface flex min-h-screen items-center justify-center">
+        <div className="border-danger/25 bg-danger-soft max-w-md rounded-2xl border p-10 text-center shadow-sm">
+          <h2 className="text-danger mb-3 text-2xl font-bold">Form Not Found</h2>
           <p className="text-danger">
             Sorry, the form &quot;<strong>{formCode.toUpperCase()}</strong>
             &quot; is not available yet.
           </p>
-          <p className="mt-4 text-sm text-subtle">Available: I-130, I-130A, I-864, DS-260</p>
+          <p className="text-subtle mt-4 text-sm">Available: I-130, I-130A, I-864, DS-260</p>
         </div>
       </div>
     );
   }
 
   if (totalSteps === 0) {
-    return <div className="py-20 text-center text-subtle">No questions in this form.</div>;
+    return <div className="text-subtle py-20 text-center">No questions in this form.</div>;
   }
 
   return (
-    <div className={`flex w-full flex-col ${isEmbedded ? "min-h-[calc(100vh-160px)]" : "min-h-screen"}`} style={{ backgroundColor: "var(--surface)" }}>
+    <div
+      className={`flex w-full flex-col ${isEmbedded ? "min-h-[calc(100vh-160px)]" : "min-h-screen"}`}
+      style={{ backgroundColor: "var(--surface)" }}
+    >
       {/* Sticky Header */}
       {shouldShowHeader && (
         <Header
-        formTitle={config.formTitle}
-        formSubtitle={config.formSubtitle}
-        onOpenMenu={() => setIsDrawerOpen(true)}
-        showMenu={view === "form"}
-        isAutoSaving={isAutoSaving}
-        lastSavedAt={lastSavedAt}
-        activeCandidate={activeCandidate}
-        candidates={candidates}
-        onSelectCandidate={(id) => setActiveCandidateId(id)}
-        isMultiCandidate={isMultiCandidate}
-        isStandalone={!isJourney}
-        isEmbedded={isEmbedded}
-        onClose={onClose}
-        applicantLabel={
-          normalizedApplicantId
-            ? `${activeApplicantRecord?.fullName || (normalizedApplicantId === "principal" ? "Principal Applicant" : normalizedApplicantId)}${activeApplicantRecord?.relation ? ` (${activeApplicantRecord.relation})` : ""}`
-            : null
-        }
+          formTitle={config.formTitle}
+          formSubtitle={config.formSubtitle}
+          onOpenMenu={() => setIsDrawerOpen(true)}
+          showMenu={view === "form"}
+          isAutoSaving={isAutoSaving}
+          lastSavedAt={lastSavedAt}
+          activeCandidate={activeCandidate}
+          candidates={candidates}
+          onSelectCandidate={(id) => setActiveCandidateId(id)}
+          isMultiCandidate={isMultiCandidate}
+          isStandalone={!isJourney}
+          isEmbedded={isEmbedded}
+          onClose={onClose}
+          applicantLabel={
+            normalizedApplicantId
+              ? `${activeApplicantRecord?.fullName || (normalizedApplicantId === "principal" ? "Principal Applicant" : normalizedApplicantId)}${activeApplicantRecord?.relation ? ` (${activeApplicantRecord.relation})` : ""}`
+              : null
+          }
         />
       )}
 
@@ -2159,7 +2337,7 @@ export function MultiStepForm({
       </MobileBottomSheet>
 
       {/* Main Layout - Centered Content */}
-      <div className="guide-grid-bg flex min-h-0 flex-1 items-stretch justify-center gap-6 px-4 py-0 md:px-8">
+      <div className="flex min-h-0 flex-1 items-stretch justify-center gap-6 px-4 py-0 md:px-8">
         {/* Desktop Sidebar (stays within header/footer zone) */}
         {view === "form" && (
           <motion.div
@@ -2180,7 +2358,9 @@ export function MultiStepForm({
                   isSidebarCollapsed ? "" : "rounded-r-2xl border border-l-0 p-4",
                 ].join(" ")}
                 style={{
-                  backgroundColor: isSidebarCollapsed ? "transparent" : "color-mix(in srgb, var(--surface-raised) 97%, transparent)",
+                  backgroundColor: isSidebarCollapsed
+                    ? "transparent"
+                    : "color-mix(in srgb, var(--surface-raised) 97%, transparent)",
                   borderColor: isSidebarCollapsed ? "transparent" : "var(--rahvana-primary-pale)",
                   backdropFilter: isSidebarCollapsed ? "none" : "blur(10px)",
                   boxShadow: isSidebarCollapsed
@@ -2229,8 +2409,9 @@ export function MultiStepForm({
 
         {/* Right Content Area */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className={`flex w-full flex-1 items-start justify-center ${shouldShowHeader ? "py-6" : "pt-2 pb-6"}`}>
-
+          <div
+            className={`flex w-full flex-1 items-start justify-center ${shouldShowHeader ? "py-6" : "pt-2 pb-6"}`}
+          >
             <div className="w-full max-w-2xl px-4 md:px-0">
               {view === "form" && currentSection && (
                 <>
@@ -2246,9 +2427,9 @@ export function MultiStepForm({
                         className="flex min-h-[60vh] items-center justify-center px-4"
                       >
                         <div className="w-full max-w-2xl">
-                          <div className="rounded-2xl border-2 border-rahvana-primary-light bg-surface-raised p-8 shadow-xl md:p-10">
+                          <div className="border-rahvana-primary-light bg-surface-raised rounded-2xl border-2 p-8 shadow-xl md:p-10">
                             {/* Top Label */}
-                            <p className="rounded-full border border-white/20 bg-surface-raised/10 text-center text-xs font-semibold tracking-[0.2em] text-rahvana-primary-light dark:text-brand-text uppercase sm:text-sm">
+                            <p className="bg-surface-raised/10 text-rahvana-primary-light dark:text-brand-text rounded-full border border-white/20 text-center text-xs font-semibold tracking-[0.2em] uppercase sm:text-sm">
                               Moving on to {currentSection?.title || "Next Section"}
                             </p>
 
@@ -2258,7 +2439,7 @@ export function MultiStepForm({
           </h3> */}
 
                             {/* Message */}
-                            <p className="mt-2 text-center text-xs leading-relaxed font-semibold text-subtle sm:text-sm">
+                            <p className="text-subtle mt-2 text-center text-xs leading-relaxed font-semibold sm:text-sm">
                               {getSectionIntroMessage(currentSection.title).message}
                             </p>
 
@@ -2274,19 +2455,19 @@ export function MultiStepForm({
 
                             {/* Progress */}
                             <div className="mt-6">
-                              <div className="mb-2 flex justify-between text-xs text-subtle">
+                              <div className="text-subtle mb-2 flex justify-between text-xs">
                                 <span>Section Progress</span>
                                 <span>
                                   {currentStep}/{totalSteps}
                                 </span>
                               </div>
-                              <div className="h-2 overflow-hidden rounded-full bg-surface-sunken">
+                              <div className="bg-surface-sunken h-2 overflow-hidden rounded-full">
                                 <motion.div
                                   initial={{ width: 0 }}
                                   animate={{
                                     width: `${(currentStep / totalSteps) * 100}%`,
                                   }}
-                                  className="h-full bg-linear-to-r from-rahvana-primary to-rahvana-secondary"
+                                  className="from-rahvana-primary to-rahvana-secondary h-full bg-linear-to-r"
                                 />
                               </div>
                             </div>
@@ -2302,7 +2483,8 @@ export function MultiStepForm({
                               whileTap={{ scale: 0.98 }}
                               className="mt-8 w-full rounded-xl py-3 font-semibold text-white shadow-md"
                               style={{
-                                background: "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)",
+                                background:
+                                  "linear-gradient(135deg, var(--rahvana-primary) 0%, var(--rahvana-primary-light) 100%)",
                               }}
                             >
                               Continue →
@@ -2325,27 +2507,28 @@ export function MultiStepForm({
                           <motion.div
                             initial={{ opacity: 0, y: -8 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="flex items-start justify-between gap-3 rounded-xl border border-brand/30 bg-linear-to-r from-brand-soft to-success-soft/50 p-3.5 shadow-xs"
+                            className="border-brand/30 from-brand-soft to-success-soft/50 flex items-start justify-between gap-3 rounded-xl border bg-linear-to-r p-3.5 shadow-xs"
                           >
                             <div className="flex items-start gap-2.5">
-                              <div className="rounded-lg bg-brand-soft p-1.5 text-brand-text shrink-0 mt-0.5">
+                              <div className="bg-brand-soft text-brand-text mt-0.5 shrink-0 rounded-lg p-1.5">
                                 <FileText className="h-4 w-4" />
                               </div>
                               <div>
-                                <p className="text-xs font-bold text-strong">
+                                <p className="text-strong text-xs font-bold">
                                   Smart Pre-Fill Active ({inheritedInfo.count} fields copied)
                                 </p>
-                                <p className="text-[11px] text-brand-text leading-relaxed mt-0.5">
-                                  Shared petitioner and household answers were automatically populated from{" "}
-                                  <strong>{inheritedInfo.sourceName}</strong>. Candidate-distinct details (Name, DOB,
-                                  Passport #) are marked with caution badges for individual review.
+                                <p className="text-brand-text mt-0.5 text-[11px] leading-relaxed">
+                                  Shared petitioner and household answers were automatically
+                                  populated from <strong>{inheritedInfo.sourceName}</strong>.
+                                  Candidate-distinct details (Name, DOB, Passport #) are marked with
+                                  caution badges for individual review.
                                 </p>
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => setInheritedInfo(null)}
-                              className="text-xs font-semibold text-brand-text hover:text-strong shrink-0 px-2 py-1 rounded hover:bg-brand-soft"
+                              className="text-brand-text hover:text-strong hover:bg-brand-soft shrink-0 rounded px-2 py-1 text-xs font-semibold"
                             >
                               Dismiss
                             </button>
@@ -2367,15 +2550,17 @@ export function MultiStepForm({
                           activeCandidate={activeCandidate}
                           // The journey's own category decides which relationship the I-130 card offers
                           // (F-4: only Brother or Sister). The candidate's category can be stale.
-                          journeyCategory={isJourney ? journeyContext?.journeyCategory ?? null : null}
+                          journeyCategory={
+                            isJourney ? (journeyContext?.journeyCategory ?? null) : null
+                          }
                         />
 
                         {/* Navigation Buttons */}
-                        <div className="mt-10 flex flex-row items-center justify-between gap-3 border-t border-rahvana-primary-pale pt-6">
+                        <div className="border-rahvana-primary-pale mt-10 flex flex-row items-center justify-between gap-3 border-t pt-6">
                           <button
                             onClick={handlePrevious}
                             disabled={currentStep === 1 && currentQuestionIndex === 0}
-                            className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-medium whitespace-nowrap transition-all hover:border-rahvana-primary dark:hover:border-brand hover:text-brand-text disabled:cursor-not-allowed disabled:opacity-40"
+                            className="hover:border-rahvana-primary dark:hover:border-brand hover:text-brand-text inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-medium whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-40"
                             style={{
                               background: "transparent",
                               color: "var(--text-subtle)",
@@ -2420,7 +2605,7 @@ export function MultiStepForm({
 
               {view === "review" && (
                 <div
-                  className="animated-border rounded-2xl border-2 bg-surface-raised px-4 py-5 md:px-8 md:py-7 -mx-2 md:-mx-8 lg:-mx-16"
+                  className="animated-border bg-surface-raised -mx-2 rounded-2xl border-2 px-4 py-5 md:-mx-8 md:px-8 md:py-7 lg:-mx-16"
                   style={{
                     boxShadow:
                       "0 1px 3px rgba(0,0,0,0.03), 0 12px 40px -16px rgba(13,115,119,0.12)",
@@ -2454,9 +2639,9 @@ export function MultiStepForm({
 
       {saveError && (
         <div className="px-4 pt-1 pb-4 md:px-8">
-          <div className="flex items-center gap-2 rounded-lg border border-danger/25 bg-danger-soft px-3 py-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-danger" />
-            <p className="text-xs text-danger">{saveError}</p>
+          <div className="border-danger/25 bg-danger-soft flex items-center gap-2 rounded-lg border px-3 py-2">
+            <AlertCircle className="text-danger h-4 w-4 shrink-0" />
+            <p className="text-danger text-xs">{saveError}</p>
           </div>
         </div>
       )}

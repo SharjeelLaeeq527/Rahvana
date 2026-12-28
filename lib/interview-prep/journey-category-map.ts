@@ -18,6 +18,7 @@ export const JOURNEY_CATEGORY_MAP: Record<string, string> = {
   'CR-2': 'ir-2-child',
   'F1': 'f1-student',
   'F-1': 'f1-student',
+  'F-1 Student Visa': 'f1-student',
   'F4': 'f4-sibling',
   'F-4': 'f4-sibling',
 };

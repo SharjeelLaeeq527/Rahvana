@@ -26,9 +26,23 @@ interface PageGateProps {
    * account-wide plan. Omit to preserve the current account-plan behavior.
    */
   planTier?: string | null;
+  /**
+   * Render inline inside an existing page layout (e.g. inside Document Vault tabs)
+   * without a full-screen dark backdrop or fixed loading overlay.
+   */
+  embedded?: boolean;
 }
 
-export function PageGate({ feature, children, title, description, planTier, allow, creditUnlock  }: PageGateProps) {
+export function PageGate({
+  feature,
+  children,
+  title,
+  description,
+  planTier,
+  allow,
+  creditUnlock,
+  embedded = false,
+}: PageGateProps) {
   const router = useRouter();
   const accountPlan = usePlan();
   // Reuse the journey plan API when a tier is supplied; otherwise fall back to account plan.
@@ -40,8 +54,15 @@ export function PageGate({ feature, children, title, description, planTier, allo
   // We wrap the loader in a solid page-background screen with z-[9999] to completely mask
   // the header/footer during access verification for a cleaner, premium user experience.
   if (plan.isLoading) {
+    if (embedded) {
+      return (
+        <div className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-3xl border border-line/70 bg-surface-raised/60 p-8">
+          <Loader size="lg" text="Loading..." subText="" />
+        </div>
+      );
+    }
     return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-surface-sunken">
+      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-surface">
         {/* Decorative background elements matching the restricted card screen */}
         <div className="bg-primary/5 pointer-events-none absolute top-0 right-0 h-96 w-96 translate-x-1/3 -translate-y-1/2 rounded-full blur-[100px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/2 rounded-full bg-purple-500/5 blur-[80px]" />
@@ -93,7 +114,13 @@ export function PageGate({ feature, children, title, description, planTier, allo
             bg: "bg-[#f4f7fb] border-[#d0e4f7] dark:bg-surface-sunken dark:border-line-strong",
           };
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-sunken p-6">
+    <div
+      className={
+        embedded
+          ? "relative flex w-full items-center justify-center py-6 sm:py-10"
+          : "relative flex min-h-screen items-center justify-center overflow-hidden bg-surface p-6"
+      }
+    >
       {showUpgradeModal && (
         <UpgradeModal
           feature={feature}
@@ -103,8 +130,12 @@ export function PageGate({ feature, children, title, description, planTier, allo
       )}
 
       {/* Decorative background elements */}
-      <div className="bg-primary/5 pointer-events-none absolute top-0 right-0 h-96 w-96 translate-x-1/3 -translate-y-1/2 rounded-full blur-[100px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/2 rounded-full bg-purple-500/5 blur-[80px]" />
+      {!embedded && (
+        <>
+          <div className="bg-primary/5 pointer-events-none absolute top-0 right-0 h-96 w-96 translate-x-1/3 -translate-y-1/2 rounded-full blur-[100px]" />
+          <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/2 rounded-full bg-purple-500/5 blur-[80px]" />
+        </>
+      )}
 
       <div className="animate-in zoom-in-95 relative z-10 w-full max-w-md rounded-[24px] border border-line bg-surface-raised p-8 text-center shadow-lg duration-500">
         <div className="mb-6 flex justify-center">

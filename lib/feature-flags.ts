@@ -42,6 +42,11 @@ export const F4_SALES_ENABLED =
   (process.env.NEXT_PUBLIC_ENABLE_F4_SALES !== "false" &&
     process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
 
+export const F1_ENABLED =
+  process.env.NEXT_PUBLIC_ENABLE_F1 === "true" ||
+  (process.env.NEXT_PUBLIC_ENABLE_F1 !== "false" &&
+    process.env.NEXT_PUBLIC_ENVIRONMENT !== "production");
+
 /**
  * Dark mode toggle (docs/dark-mode-implementation-plan.md). Same resolution as
  * NEXT_PUBLIC_ENABLE_IR5: "true" forces on, "false" forces off, unset = on

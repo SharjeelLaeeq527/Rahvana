@@ -1571,7 +1571,7 @@ export default function DocumentVaultPage() {
       <div className="mt-[55px] flex min-h-[calc(100vh-55px)] flex-col bg-surface/50">
         {isReloadingDocs ? (
           <div className="flex min-h-[400px] flex-1 flex-col items-center justify-center px-4 py-20">
-            <div className="animate-in fade-in flex flex-col items-center justify-center px-8 py-20 duration-300 dark:bg-slate-900">
+            <div className="animate-in fade-in flex flex-col items-center justify-center px-8 py-20 duration-300">
               <Loader size="md" className="text-primary mb-4" />
               <p className="text-sm font-bold text-strong">
                 Loading Documents...
@@ -1754,63 +1754,63 @@ export default function DocumentVaultPage() {
                 {/* Left Side: Stats & Configuration */}
                 <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-3">
                   {/* Professional Stats Card */}
-                  <Card className="overflow-hidden rounded-[24px] border border-[#0F8F80]/28 bg-gradient-to-br from-[var(--hcb-e8f6f3)] to-[var(--hcb-d8efea)] p-0 text-[var(--hcf-16302c)] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all hover:-translate-y-0.5 hover:border-[#0F8F80]/45 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)]">
+                  <Card className="overflow-hidden rounded-[24px] border border-[#0f8f80]/30 bg-[#e8f6f3] p-0 text-[#0a1128] shadow-[0_10px_30px_-10px_rgba(10,79,73,0.1)] transition-all hover:-translate-y-0.5 hover:border-[#0f8f80]/50 hover:shadow-[0_14px_36px_-10px_rgba(10,79,73,0.16)] dark:border-line dark:bg-surface-raised dark:text-strong dark:shadow-sm dark:hover:border-[#0f8f80]/25 dark:hover:shadow-md">
                     <div className="flex flex-col gap-[18px] p-6">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11.5px] font-bold tracking-[0.06em] text-[var(--hcf-0a4f49)] uppercase">
+                          <span className="text-[11.5px] font-bold tracking-[0.06em] text-[#0a4f49] uppercase dark:text-primary">
                             Progress Update
                           </span>
                         </div>
                         <Badge
                           variant="outline"
-                          className="rounded-full border-0 bg-[#0A4F49]/12 px-2.5 py-1 text-[11.5px] font-extrabold text-[var(--hcf-0a4f49)]"
+                          className="rounded-full border-0 bg-[#0A4F49]/12 px-2.5 py-1 text-[11.5px] font-extrabold text-[#0a4f49] dark:bg-primary/10 dark:text-primary"
                         >
                           {stats.percentComplete}%
                         </Badge>
                       </div>
 
                       <div className="flex items-baseline justify-between">
-                        <div className="font-serif text-[34px] leading-none font-bold text-[var(--hcf-0a4f49)]">
+                        <div className="font-serif text-[34px] leading-none font-bold text-[#0a4f49] dark:text-strong">
                           {stats.uploaded}{" "}
-                          <span className="text-[18px] font-medium text-[var(--hcf-526360)]">
+                          <span className="text-[18px] font-medium text-subtle">
                             / {stats.total}
                           </span>
                         </div>
-                        <span className="text-[12.5px] font-semibold text-[var(--hcf-0f8f80)]">
+                        <span className="text-[12.5px] font-semibold text-[#0f8f80] dark:text-primary">
                           {t("documentVaultPage.page.itemsReady")}
                         </span>
                       </div>
 
                       <Progress
                         value={stats.percentComplete}
-                        className="h-2 bg-[#0A4F49]/12"
+                        className="h-2 bg-[#0A4F49]/12 dark:bg-primary/10"
                         indicatorClassName="bg-gradient-to-r from-[#0F8F80] to-[#0A4F49]"
                       />
 
                       <div className="grid grid-cols-2 gap-2.5">
-                        <div className="flex flex-col rounded-[14px] border border-[#0F8F80]/20 bg-surface-raised/70 p-3 backdrop-blur-sm">
+                        <div className="flex flex-col rounded-[14px] border border-[#0F8F80]/20 bg-white/75 p-3 dark:border-line dark:bg-surface">
                           <p className="text-[10px] font-bold tracking-[0.05em] text-[var(--hcf-526360)] uppercase">
                             {t("documentVaultPage.page.criticalMissing")}
                           </p>
                           <p
-                            className={`mt-1 text-[20px] font-extrabold ${stats.missing > 0 ? "text-[var(--hcf-e11d48)]" : "text-[var(--hcf-16302c)]"}`}
+                            className={`mt-1 text-[20px] font-extrabold ${stats.missing > 0 ? "text-[var(--hcf-e11d48)]" : "text-[#16302c] dark:text-strong"}`}
                           >
                             {stats.missing}
                           </p>
                         </div>
-                        <div className="flex flex-col rounded-[14px] border border-[#0F8F80]/20 bg-surface-raised/70 p-3 backdrop-blur-sm">
+                        <div className="flex flex-col rounded-[14px] border border-[#0F8F80]/20 bg-white/75 p-3 dark:border-line dark:bg-surface">
                           <p className="text-[10px] font-bold tracking-[0.05em] text-[var(--hcf-526360)] uppercase">
                             {t("documentVaultPage.page.alertsExpiring")}
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[var(--hcf-16302c)]">
+                          <p className="mt-1 text-[20px] font-extrabold text-[#16302c] dark:text-strong">
                             {stats.expiring + stats.expired}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-[#0A4F49]/14 px-6 py-4 text-[12px] font-semibold text-[var(--hcf-0a4f49)]">
+                    <div className="flex items-center justify-between border-t border-[#0A4F49]/14 px-6 py-4 text-[12px] font-semibold text-[#0a4f49] dark:border-line dark:text-primary">
                       <div className="flex items-center gap-2">
                         <ShieldCheck className="h-4 w-4" />
                         <span>{t("documentVaultPage.page.bankGradeEncryption")}</span>
@@ -1824,16 +1824,16 @@ export default function DocumentVaultPage() {
             </div> */}
 
                   {/* Mini Tips Card */}
-                  <Card className="rounded-[24px] border border-[var(--hcl-e2e5e8)] bg-surface-raised p-5 shadow-[0_2px_6px_rgba(22,48,44,0.04)]">
+                  <Card className="rounded-[24px] border border-line bg-surface-raised p-5 shadow-[0_2px_6px_rgba(22,48,44,0.04)]">
                     <div className="flex gap-3.5">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[14px] border border-[var(--hcl-f3ddb0)] bg-[var(--hcb-fff7e6)] text-[#D97706]">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[14px] border border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300">
                         <AlertCircle className="h-[18px] w-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[14.5px] font-bold text-[var(--hcf-16302c)]">
+                        <h4 className="text-[14.5px] font-bold text-strong">
                           {t("documentVaultPage.page.nvcTipTitle")}
                         </h4>
-                        <p className="mt-1 text-[13px] leading-[1.5] text-[var(--hcf-526360)]">
+                        <p className="mt-1 text-[13px] leading-[1.5] text-subtle">
                           {t("documentVaultPage.page.nvcTipDesc")}
                         </p>
                       </div>
@@ -1919,7 +1919,7 @@ export default function DocumentVaultPage() {
                     </div>
                   )}
                   <Tabs value={activeTab} className="w-full" onValueChange={setActiveTab}>
-                    <div className="mb-6 flex flex-col justify-between gap-3 rounded-[24px] border border-[var(--hcl-e2e5e8)] bg-surface-raised p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)] xl:mb-8 xl:flex-row xl:items-center">
+                    <div className="mb-6 flex flex-col justify-between gap-3 rounded-[24px] border border-line bg-surface-raised p-3 shadow-[0_2px_6px_rgba(22,48,44,0.04)] xl:mb-8 xl:flex-row xl:items-center">
                       <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
                         <div className="no-scrollbar w-full overflow-x-auto">
                           <TabsList className="inline-flex h-auto min-w-max shrink-0 bg-transparent p-0">
@@ -1958,12 +1958,12 @@ export default function DocumentVaultPage() {
                         </div>
 
                         {/* Move View Switcher here next to tabs */}
-                        <div className="flex shrink-0 gap-0.5 self-start rounded-[14px] border border-[var(--hcl-e2e5e8)] bg-[var(--hcb-f8f9fa)] p-[3px] sm:self-auto">
+                        <div className="flex shrink-0 gap-0.5 self-start rounded-[14px] border border-line bg-surface p-[3px] sm:self-auto">
                           <Button
                             variant={viewMode === "table" ? "secondary" : "ghost"}
                             size="sm"
                             onClick={() => setViewMode("table")}
-                            className={`h-8 w-8 rounded-[10px] p-0 text-[var(--hcf-8a9995)] ${viewMode === "table" ? "bg-surface-raised text-[var(--hcf-0a4f49)] shadow-[0_1px_4px_rgba(0,0,0,0.08)]" : ""}`}
+                            className={`h-8 w-8 rounded-[10px] p-0 text-subtle ${viewMode === "table" ? "bg-surface-raised text-primary shadow-[0_1px_4px_rgba(0,0,0,0.08)]" : ""}`}
                           >
                             <List className="h-4 w-4" />
                           </Button>
@@ -1971,7 +1971,7 @@ export default function DocumentVaultPage() {
                             variant={viewMode === "grid" ? "secondary" : "ghost"}
                             size="sm"
                             onClick={() => setViewMode("grid")}
-                            className={`h-8 w-8 rounded-[10px] p-0 text-[var(--hcf-8a9995)] ${viewMode === "grid" ? "bg-surface-raised text-[var(--hcf-0a4f49)] shadow-[0_1px_4px_rgba(0,0,0,0.08)]" : ""}`}
+                            className={`h-8 w-8 rounded-[10px] p-0 text-subtle ${viewMode === "grid" ? "bg-surface-raised text-primary shadow-[0_1px_4px_rgba(0,0,0,0.08)]" : ""}`}
                           >
                             <LayoutGrid className="h-4 w-4" />
                           </Button>
@@ -1983,7 +1983,7 @@ export default function DocumentVaultPage() {
                           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--hcf-8a9995)]" />
                           <Input
                             placeholder={t("documentVaultPage.page.searchPlaceholder")}
-                            className="h-[38px] w-full rounded-[14px] border-[var(--hcl-e2e5e8)] bg-[var(--hcb-f8f9fa)] pl-9 text-[13px] text-[var(--hcf-16302c)] outline-none focus:border-[#0F8F80] focus:bg-surface-raised focus:ring-[3px] focus:ring-[#0F8F80]/12"
+                            className="h-[38px] w-full rounded-[14px] border-line bg-surface pl-9 text-[13px] text-strong outline-none focus:border-[#0F8F80] focus:bg-surface-raised focus:ring-[3px] focus:ring-[#0F8F80]/12"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                           />
@@ -1999,6 +1999,17 @@ export default function DocumentVaultPage() {
                       </div>
                     </div>
 
+                    <TabsContent
+                      value={activeTab}
+                      className="mt-0 ring-offset-0 focus-visible:ring-0"
+                    >
+                      <PageGate
+                        feature="document_vault"
+                        planTier={activeJourney?.subscription_tier ?? null}
+                        title="Document Vault Locked"
+                        description="Upgrade your plan to organize, track, and securely store your required immigration documents."
+                        embedded
+                      >
                     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between xl:mb-8">
                       <h2 className="flex flex-wrap items-center gap-2 text-xl font-black tracking-tight text-strong sm:gap-3 sm:text-2xl dark:text-white">
                         {activeTab === "all"
@@ -2063,9 +2074,9 @@ export default function DocumentVaultPage() {
                             variant="outline"
                             size="sm"
                             onClick={handleExpandAllCategories}
-                            className="h-8 gap-1.5 rounded-lg border-line bg-surface-raised px-3 text-xs font-semibold text-default shadow-xs transition-all hover:border-[#0A4F49]/30 hover:bg-[var(--hcb-e8f6f6)] hover:text-[var(--hcf-0a4f49)]"
+                            className="h-8 gap-1.5 rounded-lg border-line bg-surface-raised px-3 text-xs font-semibold text-default shadow-xs transition-all hover:border-[#0A4F49]/30 hover:bg-[var(--hcb-e8f6f6)] hover:text-[var(--hcf-0a4f49)] dark:hover:border-primary/40 dark:hover:bg-primary/10 dark:hover:text-primary"
                           >
-                            <ChevronsUpDown className="h-3.5 w-3.5 text-[var(--hcf-0a4f49)]" />
+                            <ChevronsUpDown className="h-3.5 w-3.5 text-[#0a4f49] dark:text-primary" />
                             <span>Expand All</span>
                           </Button>
                           <Button
@@ -2073,25 +2084,15 @@ export default function DocumentVaultPage() {
                             variant="outline"
                             size="sm"
                             onClick={handleCollapseAllCategories}
-                            className="h-8 gap-1.5 rounded-lg border-line bg-surface-raised px-3 text-xs font-semibold text-default shadow-xs transition-all hover:border-[#0A4F49]/30 hover:bg-[var(--hcb-e8f6f6)] hover:text-[var(--hcf-0a4f49)]"
+                            className="h-8 gap-1.5 rounded-lg border-line bg-surface-raised px-3 text-xs font-semibold text-default shadow-xs transition-all hover:border-[#0A4F49]/30 hover:bg-[var(--hcb-e8f6f6)] hover:text-[var(--hcf-0a4f49)] dark:hover:border-primary/40 dark:hover:bg-primary/10 dark:hover:text-primary"
                           >
-                            <ChevronUp className="h-3.5 w-3.5 text-[var(--hcf-0a4f49)]" />
+                            <ChevronUp className="h-3.5 w-3.5 text-[#0a4f49] dark:text-primary" />
                             <span>Collapse All</span>
                           </Button>
                         </div>
                       )}
                     </div>
 
-                    <TabsContent
-                      value={activeTab}
-                      className="mt-0 ring-offset-0 focus-visible:ring-0"
-                    >
-                      <PageGate
-                        feature="document_vault"
-                        planTier={activeJourney?.subscription_tier ?? null}
-                        title="Document Vault Locked"
-                        description="Upgrade your plan to organize, track, and securely store your required immigration documents."
-                      >
                         <div className="space-y-4">
                           {totalVisibleDocsCount === 0 ? (
                             <div className="rounded-3xl border-2 border-dashed border-line bg-surface-raised px-4 py-12 text-center sm:py-20">
