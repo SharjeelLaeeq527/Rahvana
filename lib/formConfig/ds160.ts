@@ -574,6 +574,127 @@ const generateTravelCompanionsFields = (startIndex: number, endIndex: number): F
   return fields;
 };
 
+const generatePreviousVisitsFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const dateKey = i === 1 ? "S06-Q002_DateArrived" : `S06-Q002_DateArrived_${i}`;
+    const lengthKey = i === 1 ? "S06-Q002_LengthOfStay" : `S06-Q002_LengthOfStay_${i}`;
+    const periodKey = i === 1 ? "S06-Q002_TimePeriod" : `S06-Q002_TimePeriod_${i}`;
+
+    fields.push({
+      key: `S06-PreviousVisit_${i}_note`,
+      pdfKey: "",
+      label: `Previous U.S. Visit ${i}`,
+      type: "hidden",
+      section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
+      condition: (data: Record<string, string>) =>
+        data["S06-Q001_EverBeenInUS"] === "Yes" &&
+        Number(data["S06-PreviousVisits_count"]) >= i,
+      subQuestions: [
+        {
+          key: dateKey,
+          pdfKey: dateKey,
+          label: "When did you arrive in the United States?",
+          originalLabel: "Date Arrived",
+          type: "date",
+          section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
+          placeholder: "DD-MMM-YYYY",
+          tooltip: `- Enter the date you arrived in the United States for this visit
+- If you are unsure, provide your best estimate`,
+        },
+        {
+          key: lengthKey,
+          pdfKey: lengthKey,
+          label: "How long did you stay in the United States?",
+          originalLabel: "Length of Stay",
+          type: "text",
+          pattern: "[0-9]*",
+          inputMode: "numeric",
+          section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
+          placeholder: "Enter duration",
+          tooltip: `- Enter the number of days, weeks, months, or years you stayed in the United States`,
+        },
+        {
+          key: periodKey,
+          pdfKey: periodKey,
+          label: "What was the time period of your stay?",
+          originalLabel: "Time Period",
+          type: "dropdown",
+          section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
+          placeholder: "Select time period",
+          options: [
+            { label: "DAY(S)", value: "DAY(S)" },
+            { label: "WEEK(S)", value: "WEEK(S)" },
+            { label: "MONTH(S)", value: "MONTH(S)" },
+            { label: "YEAR(S)", value: "YEAR(S)" },
+          ],
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
+const generateUSDriversLicensesFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const numKey =
+      i === 1 ? "S06-Q004_DriversLicenseNumber" : `S06-Q004_DriversLicenseNumber_${i}`;
+    const unknownKey =
+      i === 1
+        ? "S06-Q004_DriversLicenseNumberUnknown"
+        : `S06-Q004_DriversLicenseNumberUnknown_${i}`;
+    const stateKey =
+      i === 1 ? "S06-Q004_DriversLicenseState" : `S06-Q004_DriversLicenseState_${i}`;
+
+    fields.push({
+      key: `S06-USDriversLicense_${i}_note`,
+      pdfKey: "",
+      label: `U.S. Driver's License ${i}`,
+      type: "hidden",
+      section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+      condition: (data: Record<string, string>) =>
+        data["S06-Q001_EverBeenInUS"] === "Yes" &&
+        data["S06-Q003_HeldUSDriversLicense"] === "Yes" &&
+        Number(data["S06-USDriversLicenses_count"]) >= i,
+      subQuestions: [
+        {
+          key: numKey,
+          pdfKey: numKey,
+          label: "What is your U.S. driver's license number?",
+          originalLabel: "Driver's License Number",
+          type: "text",
+          section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+          placeholder: "Enter driver's license number",
+          tooltip: `- Enter your current or previous U.S. driver's license number
+- Select Do Not Know if you cannot remember it`,
+        },
+        {
+          key: unknownKey,
+          pdfKey: unknownKey,
+          label: "I do not know my driver's license number.",
+          originalLabel: "Do Not Know",
+          type: "checkbox",
+          section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+          tooltip: `- Select this if you cannot remember your U.S. driver's license number`,
+          condition: (data: Record<string, string>) => !data[numKey]?.trim(),
+        },
+        {
+          key: stateKey,
+          pdfKey: stateKey,
+          label: "Which state issued your driver's license?",
+          originalLabel: "State of Driver's License",
+          type: "dropdown",
+          isState: true,
+          section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+          placeholder: "Select state",
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
 export const formFields: Field[] = [
   // ============================================================
   // SECTION 1: PERSONAL INFORMATION 1
@@ -1402,7 +1523,520 @@ export const formFields: Field[] = [
       data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
 
+  // ============================================================
+  // SECTION 5: TRAVEL COMPANIONS
+  // ============================================================
+
+  {
+    key: "S05-Q001_OtherPersonsTraveling",
+    pdfKey: "S05-Q001_OtherPersonsTraveling",
+    label: "Are there other people traveling with you?",
+    originalLabel: "Are there other persons traveling with you?",
+    type: "radio",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "",
+    tooltip: `- Select Yes if you are traveling with family, as part of an organized tour, or with a performing group or athletic team
+- You do not need to list people traveling with you for employment with the same employer`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S05-Q001_OtherPersonsTraveling_Yes" },
+      { label: "No", value: "No", pdfKey: "S05-Q001_OtherPersonsTraveling_No" },
+    ],
+  },
+  {
+    key: "S05-Q002_TravelingAsGroup",
+    pdfKey: "S05-Q002_TravelingAsGroup",
+    label: "Are you traveling as part of a group or organization?",
+    originalLabel: "Are you traveling as part of a group or organization?",
+    type: "radio",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "",
+    tooltip: `- Select Yes if you are traveling as part of an organized group or organization
+- Select No if you are traveling with individual family members or friends`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S05-Q002_TravelingAsGroup_Yes" },
+      { label: "No", value: "No", pdfKey: "S05-Q002_TravelingAsGroup_No" },
+    ],
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes",
+  },
+  {
+    key: "S05-Q003_GroupName",
+    pdfKey: "S05-Q003_GroupName",
+    label: "What is the name of the group or organization you are traveling with?",
+    originalLabel: "Group Name",
+    type: "text",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "Enter group or organization name",
+    tooltip: `- Enter the name of the group or organization you are traveling with`,
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
+      data["S05-Q002_TravelingAsGroup"] === "Yes",
+  },
+  {
+    key: "S05-TravelCompanions_count",
+    pdfKey: "",
+    label: "How many people are traveling with you?",
+    type: "text",
+    section: "SECTION 5: Travel Companions",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3...",
+    tooltip: `- Enter the number of individual companions traveling with you`,
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
+      data["S05-Q002_TravelingAsGroup"] === "No",
+  },
+  ...generateTravelCompanionsFields(1, 9),
+
+  // ============================================================
+  // SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION
+  // ============================================================
+
   // ------------------------------------------------------------
+  // 1. PREVIOUS VISITS TO THE UNITED STATES
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q001_EverBeenInUS",
+    pdfKey: "S06-Q001_EverBeenInUS",
+    label: "Have you ever been in the United States?",
+    originalLabel: "Have you ever been in the U.S.?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information",
+    tooltip: `- Select Yes if you have ever visited or stayed in the United States
+- Select No if you have never been to the United States
+- If Yes, provide details of your last five U.S. visits
+- If you are unsure about exact dates, provide your best estimate`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q001_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q001_No" },
+    ],
+  },
+  {
+    key: "S06-PreviousVisits_count",
+    pdfKey: "",
+    label: "How many times have you visited the United States? (Up to 5 most recent visits)",
+    type: "text",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3... (max 5)",
+    condition: (data: Record<string, string>) => data["S06-Q001_EverBeenInUS"] === "Yes",
+  },
+  ...generatePreviousVisitsFields(1, 5),
+
+  // ------------------------------------------------------------
+  // 2. U.S. DRIVER'S LICENSE
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q003_HeldUSDriversLicense",
+    pdfKey: "S06-Q003_HeldUSDriversLicense",
+    label: "Do you or did you ever hold a U.S. driver's license?",
+    originalLabel: "Do you or did you ever hold a U.S. Driver's License?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+    tooltip: `- Select Yes if you currently hold or previously held a U.S. driver's license
+- Select No if you have never held a U.S. driver's license
+- If Yes, provide the requested license details`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q003_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q003_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q001_EverBeenInUS"] === "Yes",
+  },
+  {
+    key: "S06-USDriversLicenses_count",
+    pdfKey: "",
+    label: "How many U.S. driver's licenses do you hold or have you held?",
+    type: "text",
+    section: "SECTION 6: Previous U.S. Travel Information - Driver's License",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2...",
+    condition: (data: Record<string, string>) =>
+      data["S06-Q001_EverBeenInUS"] === "Yes" &&
+      data["S06-Q003_HeldUSDriversLicense"] === "Yes",
+  },
+  ...generateUSDriversLicensesFields(1, 5),
+
+  // ------------------------------------------------------------
+  // 3. PREVIOUS U.S. VISA
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q005_EverIssuedUSVisa",
+    pdfKey: "S06-Q005_EverIssuedUSVisa",
+    label: "Have you ever been issued a U.S. visa?",
+    originalLabel: "Have you ever been issued a U.S. Visa?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    tooltip: `- Select Yes if you have ever been issued a U.S. visa
+- Include visas issued for tourism, study, employment, or other purposes
+- Select No if you have never been issued a U.S. visa`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q005_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q005_No" },
+    ],
+  },
+  {
+    key: "S06-Q006_PreviousVisaDate",
+    pdfKey: "S06-Q006_PreviousVisaDate",
+    label: "When was your most recent U.S. visa issued?",
+    originalLabel: "Date Last Visa Was Issued",
+    type: "date",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: `- Enter the issue date of your most recently issued U.S. visa
+- Check the issue date printed on your visa
+- Do not enter the expiration date`,
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q007_PreviousVisaNumber",
+    pdfKey: "S06-Q007_PreviousVisaNumber",
+    label: "What is the visa number of your most recent U.S. visa?",
+    originalLabel: "Visa Number",
+    type: "text",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    placeholder: "Enter visa number",
+    tooltip: `- Enter the 8-digit visa number displayed in red on the lower-right side of your U.S. visa
+- For a Border Crossing Card, enter the last 12-digit number of the first line of the machine-readable zone
+- Select Do Not Know if you cannot identify or remember the number`,
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q007_PreviousVisaNumberUnknown",
+    pdfKey: "S06-Q007_PreviousVisaNumberUnknown",
+    label: "I do not know my previous U.S. visa number.",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    tooltip: `- Select this if you do not know or cannot identify your previous U.S. visa number`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
+      !data["S06-Q007_PreviousVisaNumber"]?.trim(),
+  },
+  {
+    key: "S06-Q008_SameVisaType",
+    pdfKey: "S06-Q008_SameVisaType",
+    label: "Are you applying for the same type of visa?",
+    originalLabel: "Are you applying for the same type of visa?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    tooltip: `- Select Yes if you are applying for the same visa category as your previous U.S. visa
+- Select No if you are applying for a different visa category`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q008_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q008_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q009_SameCountryAndResidence",
+    pdfKey: "S06-Q009_SameCountryAndResidence",
+    label:
+      "Are you applying in the same country or location where your previous visa was issued, and is this country or location your place of principal residence?",
+    originalLabel:
+      "Are you applying in the same country or location where the visa above was issued, and is this country or location your place of principal of residence?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    tooltip: `- Select Yes only if both conditions are true:
+  1. You are applying in the same country or location where your previous visa was issued.
+  2. That country or location is your principal place of residence.
+- Otherwise, select No`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q009_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q009_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q010_TenPrinted",
+    pdfKey: "S06-Q010_TenPrinted",
+    label: "Have you been ten-printed?",
+    originalLabel: "Have you been ten-printed?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    tooltip: `- Ten-printed means that you have provided fingerprints for all ten fingers
+- This is different from providing fingerprints for only two fingers
+- Answer according to your previous U.S. visa application experience`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q010_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q010_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q011_VisaLostOrStolen",
+    pdfKey: "S06-Q011_VisaLostOrStolen",
+    label: "Has your U.S. visa ever been lost or stolen?",
+    originalLabel: "Has your U.S. Visa ever been lost or stolen?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q011_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q011_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q012_VisaLostStolenYear",
+    pdfKey: "S06-Q012_VisaLostStolenYear",
+    label: "In which year was your U.S. visa lost or stolen?",
+    originalLabel: "Enter year Visa was lost or stolen",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 4,
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    placeholder: "YYYY",
+    tooltip: `- Enter the year your U.S. visa was lost or stolen`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
+      data["S06-Q011_VisaLostOrStolen"] === "Yes",
+  },
+  {
+    key: "S06-Q013_VisaLostStolenExplain",
+    pdfKey: "S06-Q013_VisaLostStolenExplain",
+    label: "Please explain what happened to your lost or stolen U.S. visa.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    placeholder: "Explain what happened",
+    tooltip: `- Explain when and how your U.S. visa was lost or stolen
+- Provide accurate details`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
+      data["S06-Q011_VisaLostOrStolen"] === "Yes",
+  },
+  {
+    key: "S06-Q014_VisaCancelledOrRevoked",
+    pdfKey: "S06-Q014_VisaCancelledOrRevoked",
+    label: "Has your U.S. visa ever been cancelled or revoked?",
+    originalLabel: "Has your U.S. Visa ever been cancelled or revoked?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q014_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q014_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S06-Q005_EverIssuedUSVisa"] === "Yes",
+  },
+  {
+    key: "S06-Q015_VisaCancelledRevokedExplain",
+    pdfKey: "S06-Q015_VisaCancelledRevokedExplain",
+    label: "Please explain why your U.S. visa was cancelled or revoked.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
+    placeholder: "Explain cancellation or revocation",
+    tooltip: `- Explain the circumstances surrounding the cancellation or revocation of your U.S. visa`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
+      data["S06-Q014_VisaCancelledOrRevoked"] === "Yes",
+  },
+
+  // ------------------------------------------------------------
+  // 4. VISA REFUSALS / DENIED ENTRY
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q016_VisaRefusalOrEntryDenial",
+    pdfKey: "S06-Q016_VisaRefusalOrEntryDenial",
+    label:
+      "Have you ever been refused a U.S. visa, been refused admission to the United States, or withdrawn your application for admission at the port of entry?",
+    originalLabel:
+      "Have you ever been refused a U.S. Visa, or been refused admission to the United States, or withdrawn your application for admission at the port of entry?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Refusals and Denials",
+    tooltip: `- Select Yes if any of the following has happened:
+  - Your U.S. visa application was refused.
+  - You were refused admission to the United States.
+  - You withdrew your application for admission at a U.S. port of entry.
+- Select No only if none of these situations has ever happened`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q016_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q016_No" },
+    ],
+  },
+  {
+    key: "S06-Q017_VisaRefusalExplain",
+    pdfKey: "S06-Q017_VisaRefusalExplain",
+    label: "Please explain the circumstances of your U.S. visa refusal or refusal of admission.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 6: Previous U.S. Travel Information - Refusals and Denials",
+    placeholder: "Explain what happened",
+    tooltip: `- Explain when and where the refusal or withdrawal happened
+- Specify whether it involved a visa application or admission at a U.S. port of entry
+- Include relevant circumstances and outcomes
+- Provide accurate and complete information`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q016_VisaRefusalOrEntryDenial"] === "Yes",
+  },
+
+  // ------------------------------------------------------------
+  // 5. U.S. LEGAL PERMANENT RESIDENCE
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q018_USLegalPermanentResident",
+    pdfKey: "S06-Q018_USLegalPermanentResident",
+    label: "Are you or have you ever been a U.S. legal permanent resident?",
+    originalLabel: "Are you or have you ever been a U.S. legal permanent resident?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Permanent Residence",
+    tooltip: `- Select Yes if you currently hold or previously held U.S. lawful permanent resident status (Green Card)
+- Select No if you have never been a U.S. legal permanent resident`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q018_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q018_No" },
+    ],
+  },
+  {
+    key: "S06-Q019_USPermanentResidentExplain",
+    pdfKey: "S06-Q019_USPermanentResidentExplain",
+    label: "Please explain your U.S. legal permanent resident status.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 6: Previous U.S. Travel Information - Permanent Residence",
+    placeholder: "Explain your permanent resident status",
+    tooltip: `- Explain when you became a U.S. legal permanent resident
+- If you are no longer a permanent resident, explain when and how your status ended
+- Provide relevant details about your immigration history`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q018_USLegalPermanentResident"] === "Yes",
+  },
+
+  // ------------------------------------------------------------
+  // 6. IMMIGRANT PETITION HISTORY
+  // ------------------------------------------------------------
+
+  {
+    key: "S06-Q020_ImmigrantPetitionFiled",
+    pdfKey: "S06-Q020_ImmigrantPetitionFiled",
+    label:
+      "Has anyone ever filed an immigrant petition on your behalf with the United States Citizenship and Immigration Services?",
+    originalLabel:
+      "Has anyone ever filed an immigrant petition on your behalf with the United States Citizenship and Immigration Services?",
+    type: "radio",
+    section: "SECTION 6: Previous U.S. Travel Information - Immigrant Petition History",
+    tooltip: `- Select Yes if someone has ever filed an immigrant petition for you with USCIS
+- This includes petitions filed by family members or employers
+- Select No if nobody has ever filed an immigrant petition on your behalf
+- A petition does not need to have been approved for you to answer Yes`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S06-Q020_Yes" },
+      { label: "No", value: "No", pdfKey: "S06-Q020_No" },
+    ],
+  },
+  {
+    key: "S06-Q021_ImmigrantPetitionExplain",
+    pdfKey: "S06-Q021_ImmigrantPetitionExplain",
+    label: "Please explain the immigrant petition filed on your behalf.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 6: Previous U.S. Travel Information - Immigrant Petition History",
+    placeholder: "Explain the immigrant petition",
+    tooltip: `- Explain who filed the petition on your behalf
+- Include the petition type, if known (for example, Form I-130 or Form I-140)
+- Provide the approximate filing date and outcome, if known
+- Mention whether the petition is pending, approved, denied, or withdrawn`,
+    condition: (data: Record<string, string>) =>
+      data["S06-Q020_ImmigrantPetitionFiled"] === "Yes",
+  },
+
+  {
+    key: "S03-Q001_StreetAddress1",
+    pdfKey: "S03-Q001_StreetAddress1",
+    label: "What is the street address where you will stay in the United States?",
+    originalLabel: "Street Address (Line 1)",
+    type: "text",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Hotel, friend, or relative street address",
+    tooltip: `- Enter the street address in the United States where you plan to stay (hotel, friend, or relative)
+- Include the street number and street name
+- If staying at multiple locations, enter the primary or first address where you will stay`,
+  },
+  {
+    key: "S03-Q002_StreetAddress2",
+    pdfKey: "S03-Q002_StreetAddress2",
+    label:
+      "Do you have any additional address details for where you will stay in the U.S.? (Apartment, suite, room, unit, etc.)",
+    originalLabel: "Street Address (Line 2) *Optional",
+    type: "text",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Apartment, suite, unit, floor, etc.",
+    tooltip: `- This field is optional
+- Enter apartment, suite, unit, room, or other additional address details for your U.S. stay
+- Leave blank if you do not have additional address details`,
+  },
+  {
+    key: "S03-Q003_City",
+    pdfKey: "S03-Q003_City",
+    label: "In which U.S. city will you be staying?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Enter U.S. city",
+    tooltip: `- Enter the U.S. city where your hotel, friend, or relative is located`,
+  },
+  {
+    key: "S03-Q004_StateProvince",
+    pdfKey: "S03-Q004_StateProvince",
+    label: "In which U.S. state will you be staying?",
+    originalLabel: "State",
+    type: "text",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Enter U.S. state",
+    tooltip: `- Enter the U.S. state where you plan to stay
+- If not applicable, select Does Not Apply`,
+  },
+  {
+    key: "S03-Q004_StateProvince_NotApplicable",
+    pdfKey: "S03-Q004_StateProvince_NotApplicable",
+    label: "Does a state not apply to this address?",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 3: Address and Phone - Home Address",
+    condition: (data: Record<string, string>) => !data["S03-Q004_StateProvince"]?.trim(),
+  },
+  {
+    key: "S03-Q005_PostalCode",
+    pdfKey: "S03-Q005_PostalCode",
+    label: "What is the ZIP code for the U.S. address where you will stay?",
+    originalLabel: "ZIP Code (if known)",
+    type: "text",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Enter U.S. ZIP code",
+    tooltip: `- Enter the 5-digit or 9-digit U.S. ZIP code for where you will stay
+- If unknown or not applicable, select Does Not Apply`,
+  },
+  {
+    key: "S03-Q005_PostalCode_NotApplicable",
+    pdfKey: "S03-Q005_PostalCode_NotApplicable",
+    label: "Does a ZIP code not apply or is it unknown?",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 3: Address and Phone - Home Address",
+    condition: (data: Record<string, string>) => !data["S03-Q005_PostalCode"]?.trim(),
+  },
+  {
+    key: "S03-Q006_Country",
+    pdfKey: "S03-Q006_Country",
+    label: "In which country is this stay address located? (Select United States)",
+    originalLabel: "Country/Region",
+    type: "dropdown",
+    section: "SECTION 3: Address and Phone - Home Address",
+    placeholder: "Select United States",
+    tooltip: `- Select United States for the address where you will stay during your U.S. trip`,
+  },
+
+    // ------------------------------------------------------------
   // MAILING ADDRESS
   // ------------------------------------------------------------
 
@@ -1412,7 +2046,7 @@ export const formFields: Field[] = [
     label: "Is your mailing address the same as your home address?",
     originalLabel: "Is your Mailing Address the same as your Home Address?",
     type: "radio",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     tooltip: `- Select Yes if you receive mail at your current home address
 - Select No if you receive mail at a different address
 - If you select No, provide your complete mailing address below`,
@@ -1427,7 +2061,7 @@ export const formFields: Field[] = [
     label: "What is your mailing street address?",
     originalLabel: "Street Address (Line 1)",
     type: "text",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "House number, street name",
     tooltip: `- Enter the street address where you receive mail
 - This should be different from your home address if you selected No above`,
@@ -1439,7 +2073,7 @@ export const formFields: Field[] = [
     label: "Do you have any additional mailing address details? (Apartment, suite, unit, etc.)",
     originalLabel: "Street Address (Line 2) *Optional",
     type: "text",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Apartment, suite, unit, floor, etc.",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
@@ -1449,7 +2083,7 @@ export const formFields: Field[] = [
     label: "In which city or town is your mailing address?",
     originalLabel: "City",
     type: "text",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter city",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
@@ -1459,7 +2093,7 @@ export const formFields: Field[] = [
     label: "What is the state or province of your mailing address?",
     originalLabel: "State/Province",
     type: "text",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter state or province",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
@@ -1469,7 +2103,7 @@ export const formFields: Field[] = [
     label: "Does the state or province of your mailing address not apply?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
@@ -1478,7 +2112,7 @@ export const formFields: Field[] = [
     label: "What is the postal or ZIP code of your mailing address?",
     originalLabel: "Postal Zone/ZIP Code",
     type: "text",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter postal or ZIP code",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
@@ -1488,7 +2122,7 @@ export const formFields: Field[] = [
     label: "Does a postal or ZIP code not apply to your mailing address?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
   {
@@ -1497,7 +2131,7 @@ export const formFields: Field[] = [
     label: "In which country or region is your mailing address?",
     originalLabel: "Country/Region",
     type: "dropdown",
-    section: "SECTION 3: Address and Phone - Mailing Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Select country",
     condition: (data: Record<string, string>) => data["S03-Q007_SameMailingAddress"] === "No",
   },
@@ -1513,7 +2147,7 @@ export const formFields: Field[] = [
     originalLabel: "Primary Phone Number",
     type: "text",
     inputMode: "tel",
-    section: "SECTION 3: Address and Phone - Phone Numbers",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter primary phone number",
     tooltip: `- You must provide a primary phone number
 - Enter the phone number where you are most likely to be reached
@@ -1527,7 +2161,7 @@ export const formFields: Field[] = [
     originalLabel: "Secondary Phone Number",
     type: "text",
     inputMode: "tel",
-    section: "SECTION 3: Address and Phone - Phone Numbers",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter secondary phone number",
     tooltip: `- Enter another phone number where you can be reached
 - This can be an additional mobile number or landline
@@ -1539,7 +2173,7 @@ export const formFields: Field[] = [
     label: "I do not have a secondary phone number.",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Phone Numbers",
+    section: "SECTION 6: Address and Phone",
   },
   {
     key: "S03-Q016_WorkPhone",
@@ -1548,7 +2182,7 @@ export const formFields: Field[] = [
     originalLabel: "Work Phone Number",
     type: "text",
     inputMode: "tel",
-    section: "SECTION 3: Address and Phone - Phone Numbers",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Enter work phone number",
     tooltip: `- Enter the phone number where you can be reached at work
 - This may be an office landline or your official work mobile number
@@ -1560,7 +2194,7 @@ export const formFields: Field[] = [
     label: "I do not have a work phone number.",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Phone Numbers",
+    section: "SECTION 6: Address and Phone",
   },
 
   // ------------------------------------------------------------
@@ -1573,7 +2207,7 @@ export const formFields: Field[] = [
     label: "Have you used any other phone numbers in the last five years?",
     originalLabel: "Have you used any other phone numbers in the last five years?",
     type: "radio",
-    section: "SECTION 3: Address and Phone - Additional Phone Numbers",
+    section: "SECTION 6: Address and Phone",
     tooltip: `- Include phone numbers you have used during the last five years
 - Include old mobile numbers, landlines, and other phone numbers
 - Do not include numbers you have never used
@@ -1588,7 +2222,7 @@ export const formFields: Field[] = [
     pdfKey: "",
     label: "How many additional phone numbers have you used in the last five years?",
     type: "text",
-    section: "SECTION 3: Address and Phone - Additional Phone Numbers",
+    section: "SECTION 6: Address and Phone",
     pattern: "[0-9]*",
     inputMode: "numeric",
     maxLength: 2,
@@ -1609,7 +2243,7 @@ export const formFields: Field[] = [
     originalLabel: "Email Address",
     type: "text",
     inputMode: "email",
-    section: "SECTION 3: Address and Phone - Email Addresses",
+    section: "SECTION 6: Address and Phone",
     placeholder: "example@email.com",
     tooltip: `- You must provide an email address
 - Enter an email address that you can access regularly
@@ -1627,7 +2261,7 @@ export const formFields: Field[] = [
     label: "Have you used any other email addresses in the last five years?",
     originalLabel: "Have you used any other email addresses in the last five years?",
     type: "radio",
-    section: "SECTION 3: Address and Phone - Additional Email Addresses",
+    section: "SECTION 6: Address and Phone",
     tooltip: `- Include other personal email addresses you have used during the last five years
 - You do not need to list accounts designed to be used by multiple users within a business or other organization
 - Select No if you have not used another email address`,
@@ -1641,7 +2275,7 @@ export const formFields: Field[] = [
     pdfKey: "",
     label: "How many additional email addresses have you used in the last five years?",
     type: "text",
-    section: "SECTION 3: Address and Phone - Additional Email Addresses",
+    section: "SECTION 6: Address and Phone",
     pattern: "[0-9]*",
     inputMode: "numeric",
     maxLength: 2,
@@ -1663,7 +2297,7 @@ export const formFields: Field[] = [
     originalLabel:
       "Do you wish to provide information about your presence on any other websites or applications you have used within the last five years to create or share content (photos, videos, status updates, etc.)?",
     type: "radio",
-    section: "SECTION 3: Address and Phone - Social Media Information",
+    section: "SECTION 6: Address and Phone",
     tooltip: `- Include social media platforms and websites where you have created or shared content during the last five years
 - Examples include Facebook, Instagram, YouTube, LinkedIn, and Twitter
 - You are asked for platform names and usernames/identifiers, NOT passwords
@@ -1679,7 +2313,7 @@ export const formFields: Field[] = [
     pdfKey: "",
     label: "How many social media platforms or websites have you used in the last five years?",
     type: "text",
-    section: "SECTION 3: Address and Phone - Social Media Information",
+    section: "SECTION 6: Address and Phone",
     pattern: "[0-9]*",
     inputMode: "numeric",
     maxLength: 2,
@@ -1910,72 +2544,6 @@ export const formFields: Field[] = [
     condition: (data: Record<string, string>) => data["S04-Q011_HasLostOrStolenPassport"] === "Yes",
   },
   ...generateLostPassportsFields(1, 5),
-
-  // ============================================================
-  // SECTION 5: TRAVEL COMPANIONS
-  // ============================================================
-
-  {
-    key: "S05-Q001_OtherPersonsTraveling",
-    pdfKey: "S05-Q001_OtherPersonsTraveling",
-    label: "Are there other people traveling with you?",
-    originalLabel: "Are there other persons traveling with you?",
-    type: "radio",
-    section: "SECTION 5: Travel Companions",
-    placeholder: "",
-    tooltip: `- Select Yes if you are traveling with family, as part of an organized tour, or with a performing group or athletic team
-- You do not need to list people traveling with you for employment with the same employer`,
-    options: [
-      { label: "Yes", value: "Yes", pdfKey: "S05-Q001_OtherPersonsTraveling_Yes" },
-      { label: "No", value: "No", pdfKey: "S05-Q001_OtherPersonsTraveling_No" },
-    ],
-  },
-  {
-    key: "S05-Q002_TravelingAsGroup",
-    pdfKey: "S05-Q002_TravelingAsGroup",
-    label: "Are you traveling as part of a group or organization?",
-    originalLabel: "Are you traveling as part of a group or organization?",
-    type: "radio",
-    section: "SECTION 5: Travel Companions",
-    placeholder: "",
-    tooltip: `- Select Yes if you are traveling as part of an organized group or organization
-- Select No if you are traveling with individual family members or friends`,
-    options: [
-      { label: "Yes", value: "Yes", pdfKey: "S05-Q002_TravelingAsGroup_Yes" },
-      { label: "No", value: "No", pdfKey: "S05-Q002_TravelingAsGroup_No" },
-    ],
-    condition: (data: Record<string, string>) =>
-      data["S05-Q001_OtherPersonsTraveling"] === "Yes",
-  },
-  {
-    key: "S05-Q003_GroupName",
-    pdfKey: "S05-Q003_GroupName",
-    label: "What is the name of the group or organization you are traveling with?",
-    originalLabel: "Group Name",
-    type: "text",
-    section: "SECTION 5: Travel Companions",
-    placeholder: "Enter group or organization name",
-    tooltip: `- Enter the name of the group or organization you are traveling with`,
-    condition: (data: Record<string, string>) =>
-      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
-      data["S05-Q002_TravelingAsGroup"] === "Yes",
-  },
-  {
-    key: "S05-TravelCompanions_count",
-    pdfKey: "",
-    label: "How many people are traveling with you?",
-    type: "text",
-    section: "SECTION 5: Travel Companions",
-    pattern: "[0-9]*",
-    inputMode: "numeric",
-    maxLength: 2,
-    placeholder: "E.g. 1, 2, 3...",
-    tooltip: `- Enter the number of individual companions traveling with you`,
-    condition: (data: Record<string, string>) =>
-      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
-      data["S05-Q002_TravelingAsGroup"] === "No",
-  },
-  ...generateTravelCompanionsFields(1, 9),
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -1998,9 +2566,7 @@ export const pdfSectionTitles: Record<string, string> = {
     "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Home Address": "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Mailing Address": "SECTION 3: ADDRESS AND PHONE INFORMATION",
-  "SECTION 3: Address and Phone - Phone Numbers": "SECTION 3: ADDRESS AND PHONE INFORMATION",
-  "SECTION 3: Address and Phone - Additional Phone Numbers":
-    "SECTION 3: ADDRESS AND PHONE INFORMATION",
+  "SECTION 6: Address and Phone": "SECTION 6: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Email Addresses": "SECTION 3: ADDRESS AND PHONE INFORMATION",
   "SECTION 3: Address and Phone - Additional Email Addresses":
     "SECTION 3: ADDRESS AND PHONE INFORMATION",
@@ -2016,6 +2582,22 @@ export const pdfSectionTitles: Record<string, string> = {
 
   // SECTION 5
   "SECTION 5: Travel Companions": "SECTION 5: TRAVEL COMPANIONS",
+
+  // SECTION 6
+  "SECTION 6: Previous U.S. Travel Information":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Previous Visits":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Driver's License":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Previous Visas":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Refusals and Denials":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Permanent Residence":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information - Immigrant Petition History":
+    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
 };
 
 export const getInitialFormData = () => {
@@ -2075,7 +2657,7 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     message:
       "Let us know whether your mailing address is the same as your home address, or provide a separate mailing address if needed.",
   },
-  "SECTION 3: Address and Phone - Phone Numbers": {
+  "SECTION 7: Passport Information": {
     greeting: "Your contact phone numbers",
     message:
       "Please provide your primary phone number, along with any secondary or work phone numbers you use.",
@@ -2128,6 +2710,41 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "People traveling with you",
     message:
       "Let us know if anyone else is traveling with you on this trip—either as part of an organized group or as individual companions.",
+  },
+  "SECTION 6: Previous U.S. Travel Information": {
+    greeting: "Your previous U.S. travel",
+    message:
+      "Tell us if you have ever visited or stayed in the United States before.",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Previous Visits": {
+    greeting: "Details of your past U.S. visits",
+    message:
+      "Please provide the arrival dates and length of stay for up to your last five visits to the United States.",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Driver's License": {
+    greeting: "U.S. driver's license history",
+    message:
+      "Let us know if you hold or have ever held a U.S. driver's license and provide the license number and issuing state.",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Previous Visas": {
+    greeting: "Your previous U.S. visas",
+    message:
+      "We will ask about any U.S. visas you have been issued in the past, including whether any were lost, stolen, or cancelled.",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Refusals and Denials": {
+    greeting: "Visa refusals and entry denials",
+    message:
+      "Please let us know if you have ever been refused a U.S. visa, refused admission to the U.S., or withdrew your application at a port of entry.",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Permanent Residence": {
+    greeting: "U.S. permanent residence history",
+    message:
+      "Tell us whether you are or have ever been a U.S. lawful permanent resident (Green Card holder).",
+  },
+  "SECTION 6: Previous U.S. Travel Information - Immigrant Petition History": {
+    greeting: "Immigrant petition history",
+    message:
+      "Finally for this section, let us know if anyone has ever filed an immigrant petition on your behalf with USCIS.",
   },
 };
 
