@@ -2592,48 +2592,14 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
       "Let us know if you have ever lost a passport or had one stolen, and provide details if applicable.",
   },
   "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "Your previous U.S. travel",
-    message: "Tell us if you have ever visited or stayed in the United States before.",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "Details of your past U.S. visits",
+    greeting: "Your previous U.S. travel and visa history",
     message:
-      "Please provide the arrival dates and length of stay for up to your last five visits to the United States.",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "U.S. driver's license history",
-    message:
-      "Let us know if you hold or have ever held a U.S. driver's license and provide the license number and issuing state.",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "Your previous U.S. visas",
-    message:
-      "We will ask about any U.S. visas you have been issued in the past, including whether any were lost, stolen, or cancelled.",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "Visa refusals and entry denials",
-    message:
-      "Please let us know if you have ever been refused a U.S. visa, refused admission to the U.S., or withdrew your application at a port of entry.",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "U.S. permanent residence history",
-    message:
-      "Tell us whether you are or have ever been a U.S. lawful permanent resident (Green Card holder).",
-  },
-  "SECTION 5: Previous U.S. Travel Information": {
-    greeting: "Immigrant petition history",
-    message:
-      "Finally for this section, let us know if anyone has ever filed an immigrant petition on your behalf with USCIS.",
+      "Tell us about any past visits to the United States, U.S. driver's licenses, previous U.S. visas, visa refusals, permanent residence, or immigrant petitions.",
   },
   "SECTION 6: Address and Phone": {
-    greeting: "Where do you currently live?",
+    greeting: "Your address, phone, and social media",
     message:
-      "Please enter your current residential home street address, city, state or province, postal code, and country.",
-  },
-  "SECTION 6: Address and Phone": {
-    greeting: "Your contact and social media history",
-    message:
-      "Please provide any additional phone numbers, email addresses, and social media accounts you have used in the last five years.",
+      "Please enter your current home address along with any phone numbers, email addresses, and social media accounts you have used in the last five years.",
   },
   "SECTION 7: Passport Information": {
     greeting: "Your passport or travel document",
