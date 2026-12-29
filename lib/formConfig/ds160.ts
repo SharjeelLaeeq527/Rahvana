@@ -504,6 +504,76 @@ const generatePurposeOfTripFields = (startIndex: number, endIndex: number): Fiel
   return fields;
 };
 
+const generateTravelCompanionsFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const surnameKey =
+      i === 1 ? "S05-Q004_TravelCompanionSurname" : `S05-Q004_TravelCompanionSurname_${i}`;
+    const givenKey =
+      i === 1
+        ? "S05-Q004_TravelCompanionGivenNames"
+        : `S05-Q004_TravelCompanionGivenNames_${i}`;
+    const relationshipKey =
+      i === 1
+        ? "S05-Q004_TravelCompanionRelationship"
+        : `S05-Q004_TravelCompanionRelationship_${i}`;
+
+    fields.push({
+      key: `S05-TravelCompanion_${i}_note`,
+      pdfKey: "",
+      label: `Travel Companion ${i}`,
+      type: "hidden",
+      section: "SECTION 5: Travel Companions",
+      condition: (data: Record<string, string>) =>
+        data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
+        data["S05-Q002_TravelingAsGroup"] === "No" &&
+        Number(data["S05-TravelCompanions_count"]) >= i,
+      subQuestions: [
+        {
+          key: surnameKey,
+          pdfKey: surnameKey,
+          label: "What is this person's last name?",
+          originalLabel: "Surnames of Person Traveling With You",
+          type: "text",
+          section: "SECTION 5: Travel Companions",
+          placeholder: "Enter last name",
+          tooltip: `- Enter the surname or last name of the person traveling with you`,
+        },
+        {
+          key: givenKey,
+          pdfKey: givenKey,
+          label: "What is this person's given name?",
+          originalLabel: "Given Names of Person Traveling With You",
+          type: "text",
+          section: "SECTION 5: Travel Companions",
+          placeholder: "Enter given names",
+          tooltip: `- Enter the first and middle names, if applicable, of the person traveling with you`,
+        },
+        {
+          key: relationshipKey,
+          pdfKey: relationshipKey,
+          label: "What is your relationship with this person?",
+          originalLabel: "Relationship with Person",
+          type: "dropdown",
+          section: "SECTION 5: Travel Companions",
+          placeholder: "Select relationship",
+          tooltip: `- Select how this person is related to you`,
+          options: [
+            { label: "PARENT", value: "PARENT" },
+            { label: "SPOUSE", value: "SPOUSE" },
+            { label: "CHILD", value: "CHILD" },
+            { label: "OTHER RELATIVE", value: "OTHER RELATIVE" },
+            { label: "FRIEND", value: "FRIEND" },
+            { label: "BUSINESS ASSOCIATE", value: "BUSINESS ASSOCIATE" },
+            { label: "OTHER", value: "OTHER" },
+          ],
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
 export const formFields: Field[] = [
   // ============================================================
   // SECTION 1: PERSONAL INFORMATION 1
@@ -1840,6 +1910,72 @@ export const formFields: Field[] = [
     condition: (data: Record<string, string>) => data["S04-Q011_HasLostOrStolenPassport"] === "Yes",
   },
   ...generateLostPassportsFields(1, 5),
+
+  // ============================================================
+  // SECTION 5: TRAVEL COMPANIONS
+  // ============================================================
+
+  {
+    key: "S05-Q001_OtherPersonsTraveling",
+    pdfKey: "S05-Q001_OtherPersonsTraveling",
+    label: "Are there other people traveling with you?",
+    originalLabel: "Are there other persons traveling with you?",
+    type: "radio",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "",
+    tooltip: `- Select Yes if you are traveling with family, as part of an organized tour, or with a performing group or athletic team
+- You do not need to list people traveling with you for employment with the same employer`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S05-Q001_OtherPersonsTraveling_Yes" },
+      { label: "No", value: "No", pdfKey: "S05-Q001_OtherPersonsTraveling_No" },
+    ],
+  },
+  {
+    key: "S05-Q002_TravelingAsGroup",
+    pdfKey: "S05-Q002_TravelingAsGroup",
+    label: "Are you traveling as part of a group or organization?",
+    originalLabel: "Are you traveling as part of a group or organization?",
+    type: "radio",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "",
+    tooltip: `- Select Yes if you are traveling as part of an organized group or organization
+- Select No if you are traveling with individual family members or friends`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S05-Q002_TravelingAsGroup_Yes" },
+      { label: "No", value: "No", pdfKey: "S05-Q002_TravelingAsGroup_No" },
+    ],
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes",
+  },
+  {
+    key: "S05-Q003_GroupName",
+    pdfKey: "S05-Q003_GroupName",
+    label: "What is the name of the group or organization you are traveling with?",
+    originalLabel: "Group Name",
+    type: "text",
+    section: "SECTION 5: Travel Companions",
+    placeholder: "Enter group or organization name",
+    tooltip: `- Enter the name of the group or organization you are traveling with`,
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
+      data["S05-Q002_TravelingAsGroup"] === "Yes",
+  },
+  {
+    key: "S05-TravelCompanions_count",
+    pdfKey: "",
+    label: "How many people are traveling with you?",
+    type: "text",
+    section: "SECTION 5: Travel Companions",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3...",
+    tooltip: `- Enter the number of individual companions traveling with you`,
+    condition: (data: Record<string, string>) =>
+      data["S05-Q001_OtherPersonsTraveling"] === "Yes" &&
+      data["S05-Q002_TravelingAsGroup"] === "No",
+  },
+  ...generateTravelCompanionsFields(1, 9),
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -1877,6 +2013,9 @@ export const pdfSectionTitles: Record<string, string> = {
   "SECTION 4: Passport Information - Place of Issue": "SECTION 4: PASSPORT INFORMATION",
   "SECTION 4: Passport Information - Passport Validity": "SECTION 4: PASSPORT INFORMATION",
   "SECTION 4: Passport Information - Lost or Stolen Passports": "SECTION 4: PASSPORT INFORMATION",
+
+  // SECTION 5
+  "SECTION 5: Travel Companions": "SECTION 5: TRAVEL COMPANIONS",
 };
 
 export const getInitialFormData = () => {
@@ -1984,6 +2123,11 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Lost or stolen passport history",
     message:
       "Let us know if you have ever lost a passport or had one stolen, and provide details if applicable.",
+  },
+  "SECTION 5: Travel Companions": {
+    greeting: "People traveling with you",
+    message:
+      "Let us know if anyone else is traveling with you on this trip—either as part of an organized group or as individual companions.",
   },
 };
 
