@@ -469,7 +469,7 @@ const generatePurposeOfTripFields = (startIndex: number, endIndex: number): Fiel
       pdfKey: "",
       label: `Additional Purpose of Trip ${i}`,
       type: "hidden",
-      section: "TRAVEL INFORMATION - Purpose of Trip",
+      section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
       condition: (data: Record<string, string>) =>
         data["TRAVEL_Q001_HasAdditionalPurpose"] === "Yes" &&
         Number(data["TRAVEL_AdditionalPurpose_count"]) >= i - 1,
@@ -480,7 +480,7 @@ const generatePurposeOfTripFields = (startIndex: number, endIndex: number): Fiel
           label: "What is the additional purpose of your trip to the United States?",
           originalLabel: "Purpose of Trip to the U.S.",
           type: "dropdown",
-          section: "TRAVEL INFORMATION - Purpose of Trip",
+          section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
           placeholder: "Select your visa category",
           tooltip: `- Select "TEMP. BUSINESS PLEASURE VISITOR (B)" if applying for a tourist/business visitor visa
 - If applying for a different visa, select the appropriate visa class from the options`,
@@ -492,7 +492,7 @@ const generatePurposeOfTripFields = (startIndex: number, endIndex: number): Fiel
           label: "Specify your visa category",
           originalLabel: "Specify",
           type: "dropdown",
-          section: "TRAVEL INFORMATION - Purpose of Trip",
+          section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
           placeholder: "Select a specific visa category",
           tooltip: `- Select "BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)" for a standard visitor visa
 - If you have selected a different visa class, select the appropriate option here`,
@@ -510,9 +510,7 @@ const generateTravelCompanionsFields = (startIndex: number, endIndex: number): F
     const surnameKey =
       i === 1 ? "S05-Q004_TravelCompanionSurname" : `S05-Q004_TravelCompanionSurname_${i}`;
     const givenKey =
-      i === 1
-        ? "S05-Q004_TravelCompanionGivenNames"
-        : `S05-Q004_TravelCompanionGivenNames_${i}`;
+      i === 1 ? "S05-Q004_TravelCompanionGivenNames" : `S05-Q004_TravelCompanionGivenNames_${i}`;
     const relationshipKey =
       i === 1
         ? "S05-Q004_TravelCompanionRelationship"
@@ -588,8 +586,7 @@ const generatePreviousVisitsFields = (startIndex: number, endIndex: number): Fie
       type: "hidden",
       section: "SECTION 6: Previous U.S. Travel Information - Previous Visits",
       condition: (data: Record<string, string>) =>
-        data["S06-Q001_EverBeenInUS"] === "Yes" &&
-        Number(data["S06-PreviousVisits_count"]) >= i,
+        data["S06-Q001_EverBeenInUS"] === "Yes" && Number(data["S06-PreviousVisits_count"]) >= i,
       subQuestions: [
         {
           key: dateKey,
@@ -638,14 +635,12 @@ const generatePreviousVisitsFields = (startIndex: number, endIndex: number): Fie
 const generateUSDriversLicensesFields = (startIndex: number, endIndex: number): Field[] => {
   const fields: Field[] = [];
   for (let i = startIndex; i <= endIndex; i++) {
-    const numKey =
-      i === 1 ? "S06-Q004_DriversLicenseNumber" : `S06-Q004_DriversLicenseNumber_${i}`;
+    const numKey = i === 1 ? "S06-Q004_DriversLicenseNumber" : `S06-Q004_DriversLicenseNumber_${i}`;
     const unknownKey =
       i === 1
         ? "S06-Q004_DriversLicenseNumberUnknown"
         : `S06-Q004_DriversLicenseNumberUnknown_${i}`;
-    const stateKey =
-      i === 1 ? "S06-Q004_DriversLicenseState" : `S06-Q004_DriversLicenseState_${i}`;
+    const stateKey = i === 1 ? "S06-Q004_DriversLicenseState" : `S06-Q004_DriversLicenseState_${i}`;
 
     fields.push({
       key: `S06-USDriversLicense_${i}_note`,
@@ -1110,8 +1105,6 @@ export const formFields: Field[] = [
 - Do not select this if you already have a U.S. TIN`,
   },
 
-
-
   // ============================================================
   // TRAVEL INFORMATION - PURPOSE OF TRIP
   // ============================================================
@@ -1122,7 +1115,7 @@ export const formFields: Field[] = [
     label: "What is the purpose of your trip to the United States?",
     originalLabel: "Purpose of Trip to the U.S.",
     type: "dropdown",
-    section: "TRAVEL INFORMATION - Purpose of Trip",
+    section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
     placeholder: "Select your visa category",
     tooltip: `- Select "TEMP. BUSINESS PLEASURE VISITOR (B)" if applying for a tourist/business visitor visa
 - If applying for a different visa, select the appropriate visa class from the options`,
@@ -1134,7 +1127,7 @@ export const formFields: Field[] = [
     label: "Specify your visa category",
     originalLabel: "Specify",
     type: "dropdown",
-    section: "TRAVEL INFORMATION - Purpose of Trip",
+    section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
     placeholder: "Select a specific visa category",
     tooltip: `- Select "BUSINESS & TOURISM (TEMPORARY VISITOR) (B1/B2)" for a standard visitor visa
 - If you have selected a different visa class, select the appropriate option here`,
@@ -1145,7 +1138,7 @@ export const formFields: Field[] = [
     pdfKey: "",
     label: "Do you have another purpose of trip to the United States?",
     type: "radio",
-    section: "TRAVEL INFORMATION - Purpose of Trip",
+    section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
     options: [
       { label: "Yes", value: "Yes" },
       { label: "No", value: "No" },
@@ -1156,13 +1149,12 @@ export const formFields: Field[] = [
     pdfKey: "",
     label: "How many additional purposes of trip do you want to add?",
     type: "text",
-    section: "TRAVEL INFORMATION - Purpose of Trip",
+    section: "SECTION 4: TRAVEL INFORMATION - Purpose of Trip",
     pattern: "[0-9]*",
     inputMode: "numeric",
     maxLength: 2,
     placeholder: "E.g. 1, 2...",
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q001_HasAdditionalPurpose"] === "Yes",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q001_HasAdditionalPurpose"] === "Yes",
   },
   ...generatePurposeOfTripFields(2, 5),
 
@@ -1436,8 +1428,7 @@ export const formFields: Field[] = [
     section: "TRAVEL INFORMATION - Trip Payment",
     placeholder: "Enter payer's last name",
     tooltip: `- Enter the surname or last name of the person paying for your trip`,
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q004_PayerGivenNames",
@@ -1448,8 +1439,7 @@ export const formFields: Field[] = [
     section: "TRAVEL INFORMATION - Trip Payment",
     placeholder: "Enter payer's given names",
     tooltip: `- Enter the first and middle names, if applicable, of the person paying for your trip`,
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q005_PayerTelephone",
@@ -1461,8 +1451,7 @@ export const formFields: Field[] = [
     section: "TRAVEL INFORMATION - Trip Payment",
     placeholder: "Enter telephone number",
     tooltip: `- Enter the telephone number of the person paying for your trip`,
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q006_PayerEmail",
@@ -1475,8 +1464,7 @@ export const formFields: Field[] = [
     placeholder: "Enter email address",
     tooltip: `- Enter the email address of the person paying for your trip
 - If they do not have an email address, select Does Not Apply`,
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q006_PayerEmailNotApplicable",
@@ -1487,8 +1475,7 @@ export const formFields: Field[] = [
     section: "TRAVEL INFORMATION - Trip Payment",
     placeholder: "",
     tooltip: `- Select this option if the person paying for your trip does not have an email address`,
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q007_PayerRelationship",
@@ -1500,8 +1487,7 @@ export const formFields: Field[] = [
     placeholder: "Select relationship",
     tooltip: `- Select how the person paying for your trip is related to you`,
     options: [],
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
   {
     key: "TRAVEL_Q008_PayerSameAddress",
@@ -1519,8 +1505,7 @@ export const formFields: Field[] = [
       { label: "Yes", value: "Yes", pdfKey: "TRAVEL_Q008_PayerSameAddress_Yes" },
       { label: "No", value: "No", pdfKey: "TRAVEL_Q008_PayerSameAddress_No" },
     ],
-    condition: (data: Record<string, string>) =>
-      data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
   },
 
   // ============================================================
@@ -1556,8 +1541,7 @@ export const formFields: Field[] = [
       { label: "Yes", value: "Yes", pdfKey: "S05-Q002_TravelingAsGroup_Yes" },
       { label: "No", value: "No", pdfKey: "S05-Q002_TravelingAsGroup_No" },
     ],
-    condition: (data: Record<string, string>) =>
-      data["S05-Q001_OtherPersonsTraveling"] === "Yes",
+    condition: (data: Record<string, string>) => data["S05-Q001_OtherPersonsTraveling"] === "Yes",
   },
   {
     key: "S05-Q003_GroupName",
@@ -1658,8 +1642,7 @@ export const formFields: Field[] = [
     maxLength: 2,
     placeholder: "E.g. 1, 2...",
     condition: (data: Record<string, string>) =>
-      data["S06-Q001_EverBeenInUS"] === "Yes" &&
-      data["S06-Q003_HeldUSDriversLicense"] === "Yes",
+      data["S06-Q001_EverBeenInUS"] === "Yes" && data["S06-Q003_HeldUSDriversLicense"] === "Yes",
   },
   ...generateUSDriversLicensesFields(1, 5),
 
@@ -1717,8 +1700,7 @@ export const formFields: Field[] = [
     section: "SECTION 6: Previous U.S. Travel Information - Previous Visas",
     tooltip: `- Select this if you do not know or cannot identify your previous U.S. visa number`,
     condition: (data: Record<string, string>) =>
-      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
-      !data["S06-Q007_PreviousVisaNumber"]?.trim(),
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" && !data["S06-Q007_PreviousVisaNumber"]?.trim(),
   },
   {
     key: "S06-Q008_SameVisaType",
@@ -1796,8 +1778,7 @@ export const formFields: Field[] = [
     placeholder: "YYYY",
     tooltip: `- Enter the year your U.S. visa was lost or stolen`,
     condition: (data: Record<string, string>) =>
-      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
-      data["S06-Q011_VisaLostOrStolen"] === "Yes",
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" && data["S06-Q011_VisaLostOrStolen"] === "Yes",
   },
   {
     key: "S06-Q013_VisaLostStolenExplain",
@@ -1810,8 +1791,7 @@ export const formFields: Field[] = [
     tooltip: `- Explain when and how your U.S. visa was lost or stolen
 - Provide accurate details`,
     condition: (data: Record<string, string>) =>
-      data["S06-Q005_EverIssuedUSVisa"] === "Yes" &&
-      data["S06-Q011_VisaLostOrStolen"] === "Yes",
+      data["S06-Q005_EverIssuedUSVisa"] === "Yes" && data["S06-Q011_VisaLostOrStolen"] === "Yes",
   },
   {
     key: "S06-Q014_VisaCancelledOrRevoked",
@@ -1946,97 +1926,106 @@ export const formFields: Field[] = [
 - Include the petition type, if known (for example, Form I-130 or Form I-140)
 - Provide the approximate filing date and outcome, if known
 - Mention whether the petition is pending, approved, denied, or withdrawn`,
-    condition: (data: Record<string, string>) =>
-      data["S06-Q020_ImmigrantPetitionFiled"] === "Yes",
+    condition: (data: Record<string, string>) => data["S06-Q020_ImmigrantPetitionFiled"] === "Yes",
   },
 
+  // ------------------------------------------------------------
+  // 7. HOME ADDRESS
+  // ------------------------------------------------------------
+
   {
-    key: "S03-Q001_StreetAddress1",
-    pdfKey: "S03-Q001_StreetAddress1",
-    label: "What is the street address where you will stay in the United States?",
+    key: "S06-Q022_HomeStreetAddress1",
+    pdfKey: "S06-Q022_HomeStreetAddress1",
+    label: "What is your current home street address?",
     originalLabel: "Street Address (Line 1)",
     type: "text",
-    section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Hotel, friend, or relative street address",
-    tooltip: `- Enter the street address in the United States where you plan to stay (hotel, friend, or relative)
-- Include the street number and street name
-- If staying at multiple locations, enter the primary or first address where you will stay`,
+    section: "SECTION 6: Address and Phone",
+    placeholder: "House number, street name",
+    tooltip: `- Enter your current residential street address
+- Include your house, apartment, building, or street number
+- Use the address where you currently live
+- Do not enter a P.O. Box as your residential address`,
   },
   {
-    key: "S03-Q002_StreetAddress2",
-    pdfKey: "S03-Q002_StreetAddress2",
-    label:
-      "Do you have any additional address details for where you will stay in the U.S.? (Apartment, suite, room, unit, etc.)",
+    key: "S06-Q023_HomeStreetAddress2",
+    pdfKey: "S06-Q023_HomeStreetAddress2",
+    label: "Do you have any additional home address details? (Apartment, suite, unit, etc.)",
     originalLabel: "Street Address (Line 2) *Optional",
     type: "text",
-    section: "SECTION 3: Address and Phone - Home Address",
+    section: "SECTION 6: Address and Phone",
     placeholder: "Apartment, suite, unit, floor, etc.",
     tooltip: `- This field is optional
-- Enter apartment, suite, unit, room, or other additional address details for your U.S. stay
+- Enter apartment, suite, unit, floor, or other additional address details
 - Leave blank if you do not have additional address details`,
   },
   {
-    key: "S03-Q003_City",
-    pdfKey: "S03-Q003_City",
-    label: "In which U.S. city will you be staying?",
+    key: "S06-Q024_HomeCity",
+    pdfKey: "S06-Q024_HomeCity",
+    label: "In which city or town do you currently live?",
     originalLabel: "City",
     type: "text",
-    section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter U.S. city",
-    tooltip: `- Enter the U.S. city where your hotel, friend, or relative is located`,
+    section: "SECTION 6: Address and Phone",
+    placeholder: "Enter your city",
+    tooltip: `- Enter the city or town where you currently live
+- Use the official city name
+- Do not enter your birthplace unless it is also your current residence`,
   },
   {
-    key: "S03-Q004_StateProvince",
-    pdfKey: "S03-Q004_StateProvince",
-    label: "In which U.S. state will you be staying?",
-    originalLabel: "State",
+    key: "S06-Q025_HomeStateProvince",
+    pdfKey: "S06-Q025_HomeStateProvince",
+    label: "What is your state or province of residence?",
+    originalLabel: "State/Province",
     type: "text",
-    section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter U.S. state",
-    tooltip: `- Enter the U.S. state where you plan to stay
-- If not applicable, select Does Not Apply`,
+    section: "SECTION 6: Address and Phone",
+    placeholder: "Enter state or province",
+    tooltip: `- Enter the state, province, or administrative region where you live
+- Use the official name of your region
+- If this information does not apply to your address, select Does Not Apply`,
   },
   {
-    key: "S03-Q004_StateProvince_NotApplicable",
-    pdfKey: "S03-Q004_StateProvince_NotApplicable",
-    label: "Does a state not apply to this address?",
+    key: "S06-Q025_HomeStateProvince_NotApplicable",
+    pdfKey: "S06-Q025_HomeStateProvince_NotApplicable",
+    label: "Does your state or province of residence not apply?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Home Address",
-    condition: (data: Record<string, string>) => !data["S03-Q004_StateProvince"]?.trim(),
+    section: "SECTION 6: Address and Phone",
+    condition: (data: Record<string, string>) => !data["S06-Q025_HomeStateProvince"]?.trim(),
   },
   {
-    key: "S03-Q005_PostalCode",
-    pdfKey: "S03-Q005_PostalCode",
-    label: "What is the ZIP code for the U.S. address where you will stay?",
-    originalLabel: "ZIP Code (if known)",
+    key: "S06-Q026_HomePostalCode",
+    pdfKey: "S06-Q026_HomePostalCode",
+    label: "What is your home postal code or ZIP code?",
+    originalLabel: "Postal Zone/ZIP Code",
     type: "text",
-    section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Enter U.S. ZIP code",
-    tooltip: `- Enter the 5-digit or 9-digit U.S. ZIP code for where you will stay
-- If unknown or not applicable, select Does Not Apply`,
+    section: "SECTION 6: Address and Phone",
+    placeholder: "Enter postal or ZIP code",
+    tooltip: `- Enter the postal or ZIP code for your residential address
+- Use the code assigned to your specific area
+- If your location does not use postal codes, select Does Not Apply`,
   },
   {
-    key: "S03-Q005_PostalCode_NotApplicable",
-    pdfKey: "S03-Q005_PostalCode_NotApplicable",
-    label: "Does a ZIP code not apply or is it unknown?",
+    key: "S06-Q026_HomePostalCode_NotApplicable",
+    pdfKey: "S06-Q026_HomePostalCode_NotApplicable",
+    label: "Does a postal or ZIP code not apply to your home address?",
     originalLabel: "Does Not Apply",
     type: "checkbox",
-    section: "SECTION 3: Address and Phone - Home Address",
-    condition: (data: Record<string, string>) => !data["S03-Q005_PostalCode"]?.trim(),
+    section: "SECTION 6: Address and Phone",
+    condition: (data: Record<string, string>) => !data["S06-Q026_HomePostalCode"]?.trim(),
   },
   {
-    key: "S03-Q006_Country",
-    pdfKey: "S03-Q006_Country",
-    label: "In which country is this stay address located? (Select United States)",
+    key: "S06-Q027_HomeCountry",
+    pdfKey: "S06-Q027_HomeCountry",
+    label: "In which country or region do you currently live?",
     originalLabel: "Country/Region",
     type: "dropdown",
-    section: "SECTION 3: Address and Phone - Home Address",
-    placeholder: "Select United States",
-    tooltip: `- Select United States for the address where you will stay during your U.S. trip`,
+    section: "SECTION 6: Address and Phone",
+    placeholder: "Select your country",
+    tooltip: `- Select the country where your current home address is located
+- This should match the address you entered above
+- Do not automatically select your country of nationality unless you currently live there`,
   },
 
-    // ------------------------------------------------------------
+  // ------------------------------------------------------------
   // MAILING ADDRESS
   // ------------------------------------------------------------
 
@@ -2558,7 +2547,7 @@ export const pdfSectionTitles: Record<string, string> = {
   "SECTION 2: Personal Information - Identification Numbers": "SECTION 2: PERSONAL INFORMATION 2",
 
   // TRAVEL INFORMATION
-  "TRAVEL INFORMATION - Purpose of Trip": "TRAVEL INFORMATION",
+  "SECTION 4: TRAVEL INFORMATION - Purpose of Trip": "TRAVEL INFORMATION",
   "TRAVEL INFORMATION - Trip Payment": "TRAVEL INFORMATION",
 
   // SECTION 3
@@ -2584,8 +2573,7 @@ export const pdfSectionTitles: Record<string, string> = {
   "SECTION 5: Travel Companions": "SECTION 5: TRAVEL COMPANIONS",
 
   // SECTION 6
-  "SECTION 6: Previous U.S. Travel Information":
-    "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Previous U.S. Travel Information": "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
   "SECTION 6: Previous U.S. Travel Information - Previous Visits":
     "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
   "SECTION 6: Previous U.S. Travel Information - Driver's License":
@@ -2598,6 +2586,7 @@ export const pdfSectionTitles: Record<string, string> = {
     "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
   "SECTION 6: Previous U.S. Travel Information - Immigrant Petition History":
     "SECTION 6: PREVIOUS U.S. TRAVEL INFORMATION",
+  "SECTION 6: Address and Phone": "SECTION 6: ADDRESS AND PHONE",
 };
 
 export const getInitialFormData = () => {
@@ -2632,7 +2621,7 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     message:
       "Finally for this section, please provide your national identification number and any U.S. Social Security Number or Taxpayer ID Number if applicable.",
   },
-  "TRAVEL INFORMATION - Purpose of Trip": {
+  "SECTION 4: TRAVEL INFORMATION - Purpose of Trip": {
     greeting: "Purpose of your trip to the U.S.",
     message:
       "Please select the visa category and specific purpose that best match your planned travel to the United States.",
@@ -2713,8 +2702,7 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
   },
   "SECTION 6: Previous U.S. Travel Information": {
     greeting: "Your previous U.S. travel",
-    message:
-      "Tell us if you have ever visited or stayed in the United States before.",
+    message: "Tell us if you have ever visited or stayed in the United States before.",
   },
   "SECTION 6: Previous U.S. Travel Information - Previous Visits": {
     greeting: "Details of your past U.S. visits",
@@ -2745,6 +2733,11 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Immigrant petition history",
     message:
       "Finally for this section, let us know if anyone has ever filed an immigrant petition on your behalf with USCIS.",
+  },
+  "SECTION 6: Address and Phone": {
+    greeting: "Where do you currently live?",
+    message:
+      "Please enter your current residential home street address, city, state or province, postal code, and country.",
   },
 };
 
