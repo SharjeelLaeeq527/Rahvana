@@ -2543,16 +2543,13 @@ export const pdfSectionTitles: Record<string, string> = {
   "SECTION 2: Personal Information": "SECTION 2: PERSONAL INFORMATION 2",
 
   // SECTION 3
-  "SECTION 3: TRAVEL INFORMATION":
-    "SECTION 6: ADDRESS AND PHONE",
+  "SECTION 3: TRAVEL INFORMATION": "SECTION 3: TRAVEL INFORMATION",
 
   // SECTION 4
-  "SECTION 7: Passport Information": "SECTION 7: PASSPORT",
-  
-  // SECTION 5
   "SECTION 4: Travel Companions": "SECTION 4: TRAVEL COMPANIONS",
+  "SECTION 4: Passport Information": "SECTION 4: PASSPORT INFORMATION",
 
-  // SECTION 6
+  // SECTION 5
   "SECTION 5: Previous U.S. Travel Information": "SECTION 5: PREVIOUS U.S. TRAVEL INFORMATION",
   "SECTION 5: Previous U.S. Travel Information - Previous Visits":
     "SECTION 5: PREVIOUS U.S. TRAVEL INFORMATION",
@@ -2566,7 +2563,13 @@ export const pdfSectionTitles: Record<string, string> = {
     "SECTION 5: PREVIOUS U.S. TRAVEL INFORMATION",
   "SECTION 5: Previous U.S. Travel Information - Immigrant Petition History":
     "SECTION 5: PREVIOUS U.S. TRAVEL INFORMATION",
+
+  // SECTION 6
   "SECTION 6: Address and Phone": "SECTION 6: ADDRESS AND PHONE",
+  "SECTION 6: Address and Phone Information": "SECTION 6: ADDRESS AND PHONE",
+
+  // SECTION 7
+  "SECTION 7: Passport Information": "SECTION 7: PASSPORT INFORMATION",
 };
 
 export const getInitialFormData = () => {
@@ -2587,58 +2590,19 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
       "Please tell us about your current nationality, any other nationalities or permanent residences, and your government identification numbers.",
   },
   "SECTION 3: TRAVEL INFORMATION": {
-    greeting: "Your U.S. travel plans",
+    greeting: "Your U.S. travel information",
     message:
-      "Tell us whether you have made specific travel plans, including your planned arrival and departure dates, flights, and the U.S. cities you plan to visit.",
-  },
-  "SECTION 3: TRAVEL INFORMATION": {
-    greeting: "Where will you stay in the U.S.?",
-    message:
-      "Please enter the U.S. address where you plan to stay during your visit (such as a hotel, friend's home, or relative's residence).",
-  },
-  "SECTION 3: TRAVEL INFORMATION": {
-    greeting: "Past phone numbers",
-    message:
-      "If you have used any other phone numbers in the last five years, please list them here.",
-  },
-  "SECTION 3: TRAVEL INFORMATION": {
-    greeting: "Past email addresses",
-    message:
-      "If you have used any other personal email addresses in the last five years, please report them here.",
-  },
-  "SECTION 6: Address and Phone Information": {
-    greeting: "Social media history",
-    message:
-      "Please indicate whether you wish to provide social media platforms and usernames/handles you have used in the last five years.",
-  },
-  "SECTION 3: TRAVEL INFORMATION": {
-    greeting: "Purpose of your trip and trip payment",
-    message:
-      "Please select the visa category and specific purpose for your trip to the United States, and tell us who is funding your travel.",
-  },
-  "SECTION 4: Passport Information - Passport Details": {
-    greeting: "Your passport or travel document",
-    message:
-      "Please provide the type, number, and book number of the passport or travel document you will use to travel to the United States.",
-  },
-  "SECTION 4: Passport Information - Issuing Authority": {
-    greeting: "Who issued your passport?",
-    message: "Select the country or authority that issued your passport or travel document.",
-  },
-  "SECTION 4: Passport Information - Place of Issue": {
-    greeting: "Where was your passport issued?",
-    message:
-      "Tell us the city, state or province (if shown), and country where your passport was physically issued.",
-  },
-  "SECTION 4: Passport Information": {
-    greeting: "Passport issuance and expiration dates",
-    message:
-      "Enter the issue date and expiration date printed on your current passport or travel document.",
+      "Tell us the purpose of your trip, your planned travel dates and flights, where you will stay in the U.S., and who is paying for your trip.",
   },
   "SECTION 4: Travel Companions": {
     greeting: "People traveling with you",
     message:
       "Let us know if anyone else is traveling with you on this trip—either as part of an organized group or as individual companions.",
+  },
+  "SECTION 4: Passport Information": {
+    greeting: "Lost or stolen passport history",
+    message:
+      "Let us know if you have ever lost a passport or had one stolen, and provide details if applicable.",
   },
   "SECTION 5: Previous U.S. Travel Information": {
     greeting: "Your previous U.S. travel",
@@ -2678,6 +2642,16 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Where do you currently live?",
     message:
       "Please enter your current residential home street address, city, state or province, postal code, and country.",
+  },
+  "SECTION 6: Address and Phone Information": {
+    greeting: "Your contact and social media history",
+    message:
+      "Please provide any additional phone numbers, email addresses, and social media accounts you have used in the last five years.",
+  },
+  "SECTION 7: Passport Information": {
+    greeting: "Your passport or travel document",
+    message:
+      "Please provide your passport type, number, issuing authority, place of issue, issuance/expiration dates, and any lost or stolen passport history.",
   },
 };
 
