@@ -1,7 +1,7 @@
 {
   "categorySlug": "f1-student",
-  "version": "2.0.0",
-  "lastUpdated": "2026-03-27",
+  "version": "2.1.0",
+  "lastUpdated": "2026-12-21",
   "questions": [
     {
       "id": "study-why-us",
@@ -898,6 +898,157 @@
         "Have you previously received a visa denial from a different nation?",
         "Is there a record of you being denied a visa by any foreign government?",
         "Have you ever faced a visa rejection from another country's consulate or embassy?"
+      ]
+    },
+    {
+      "id": "intent-home-ties",
+      "category": "Intent and Ties",
+      "question": "What ties do you have to Pakistan that will bring you back after your studies?",
+      "suggestedAnswer": "I have {{home_ties}}, and I plan to return to Pakistan after completing my degree.",
+      "guidance": "Name specific ties you can document: family, a job or business, property. Be specific and consistent with your DS-160.",
+      "tooltip": "Under INA 214(b) the officer must be satisfied you intend to return home. Specific ties help; vague answers do not.",
+      "priority": "high",
+      "variations": [
+        "What keeps you connected to Pakistan?",
+        "What will you come back to in Pakistan?"
+      ]
+    },
+    {
+      "id": "intent-return-plan",
+      "category": "Intent and Ties",
+      "question": "What will you do when you return to Pakistan after your studies?",
+      "suggestedAnswer": "After completing my {{program}}, I plan to {{return_plan}} in Pakistan.",
+      "guidance": "Give a concrete plan: the role, the employer or sector, and roughly when. Avoid plans that depend on staying in the United States.",
+      "tooltip": "Plans that depend on US work or permanent residence are a common reason for refusal under INA 214(b).",
+      "priority": "high",
+      "variations": [
+        "What is your plan after you finish your studies?",
+        "How will you use your degree back home?"
+      ]
+    },
+    {
+      "id": "intent-us-stay",
+      "category": "Intent and Ties",
+      "question": "If you received a job offer in the United States after graduating, what would you do?",
+      "suggestedAnswer": "I would prefer to return home, because my plan is {{return_plan}}. I would only consider a stay that the rules permit.",
+      "guidance": "Answer honestly and do not say you plan to stay in the US. Mention only permitted practical training if it is relevant to you.",
+      "tooltip": "Officers check whether a student intends to immigrate. Honest answers that match your plan are the strongest.",
+      "priority": "high",
+      "variations": [
+        "Would you stay in the US if you were offered a job there?",
+        "What would you do if an employer in the US offered you work?"
+      ]
+    },
+    {
+      "id": "intent-family-property",
+      "category": "Intent and Ties",
+      "question": "Do your parents or other family members live in Pakistan? Do you own property or have other commitments there?",
+      "suggestedAnswer": "My {{family_members}} live in {{city}}, and {{property_or_commitment}}.",
+      "guidance": "Name the family, property, business or other obligations you can show with documents.",
+      "tooltip": "Documented ties are stronger than general statements about returning home.",
+      "priority": "high",
+      "variations": [
+        "Where is your family based?",
+        "What do you own or manage in Pakistan?"
+      ]
+    },
+    {
+      "id": "online-accounts",
+      "category": "Online Presence",
+      "question": "What social media accounts do you use, and what do they show about your studies?",
+      "suggestedAnswer": "I use {{platforms}}. My posts mostly cover {{topics}}.",
+      "guidance": "List every platform you use. Be ready to say which accounts are public. Do not claim you have no accounts.",
+      "tooltip": "The officer may review public social media. Answer factually and do not hide accounts.",
+      "priority": "high",
+      "variations": [
+        "Which social media platforms do you have an account on?",
+        "Are your social media accounts public?"
+      ]
+    },
+    {
+      "id": "online-consistency",
+      "category": "Online Presence",
+      "question": "Does anything on your social media differ from what you wrote on your DS-160?",
+      "suggestedAnswer": "No. My profiles match my application, and I can explain anything the officer asks about them.",
+      "guidance": "Answer truthfully. If something differs, explain it briefly and calmly.",
+      "tooltip": "Conflicts between online profiles and the application raise questions. Check them before the interview.",
+      "priority": "high",
+      "variations": [
+        "Is your online profile consistent with your application?"
+      ]
+    },
+    {
+      "id": "ds160-school-program",
+      "category": "DS-160 Consistency",
+      "question": "Tell me the name of your school and your program, exactly as they appear on your I-20.",
+      "suggestedAnswer": "I will study {{program_name}} at {{school_name}}, starting {{start_date}}.",
+      "guidance": "Use the exact school name, program and start date from your I-20 and DS-160.",
+      "tooltip": "Answers must match the I-20 and the DS-160. Different names or dates are a common follow-up.",
+      "priority": "high",
+      "variations": [
+        "What program are you enrolled in, and when does it start?"
+      ]
+    },
+    {
+      "id": "ds160-cost-funding",
+      "category": "DS-160 Consistency",
+      "question": "How much will your first year cost, and how will you pay for it?",
+      "suggestedAnswer": "The first year costs about {{annual_cost}}, paid from {{funding_source}}.",
+      "guidance": "Use the total from the cost section of your I-20 and the funding source you entered on the DS-160.",
+      "tooltip": "Amounts that differ from the I-20 or DS-160 usually lead to follow-up questions.",
+      "priority": "high",
+      "variations": [
+        "What does your first year cost, and who pays for it?"
+      ]
+    },
+    {
+      "id": "ds160-travel-refusal",
+      "category": "DS-160 Consistency",
+      "question": "Have you travelled outside Pakistan, or been refused a visa before? Tell me the details.",
+      "suggestedAnswer": "{{travel_or_refusal_details}}",
+      "guidance": "Answer exactly as your DS-160 says. If you were refused before, say so and explain what changed.",
+      "tooltip": "Your answer must match your DS-160 travel and visa history.",
+      "priority": "high",
+      "variations": [
+        "Have you ever been to another country?",
+        "Has any country refused your visa application?"
+      ]
+    },
+    {
+      "id": "funding-deposit-source",
+      "category": "Financial Status",
+      "question": "Your bank statement shows a large deposit. Where did that money come from?",
+      "suggestedAnswer": "The deposit came from {{deposit_source}}, and I can show the document.",
+      "guidance": "Name the source and have the document ready. Do not guess.",
+      "tooltip": "Unexplained deposits are a common reason for follow-up questions in a student interview.",
+      "priority": "high",
+      "variations": [
+        "Where did the large deposit in your account come from?"
+      ]
+    },
+    {
+      "id": "funding-sponsor-occupation",
+      "category": "Financial Status",
+      "question": "What does your sponsor do for a living, and what income can they support your studies with?",
+      "suggestedAnswer": "My {{sponsor_relationship}} works as {{sponsor_occupation}}, and can cover the costs in my I-20.",
+      "guidance": "Give the job and a general income level you can support with documents.",
+      "tooltip": "Officers check whether the person paying can afford the studies.",
+      "priority": "high",
+      "variations": [
+        "What is your sponsor's occupation?",
+        "How does your sponsor earn their income?"
+      ]
+    },
+    {
+      "id": "funding-available-funds",
+      "category": "Financial Status",
+      "question": "How much money do you have available for your studies, and in whose name is the account?",
+      "suggestedAnswer": "I have {{available_funds}} in {{account_holder_name}}'s account, which covers my first year.",
+      "guidance": "Quote the amount from your bank statement and say whose name the account is in.",
+      "tooltip": "The amount you state must match the bank statements you bring.",
+      "priority": "high",
+      "variations": [
+        "Whose bank account are you showing, and how much is in it?"
       ]
     }
   ]

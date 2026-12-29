@@ -6,9 +6,9 @@
   "metadata": {
     "version": "1.0.0",
     "questionnaireVersion": "1.0.0",
-    "questionBankVersion": "2.0.0",
+    "questionBankVersion": "2.1.0",
     "estimatedDurationMinutes": 25,
-    "totalQuestions": 55,
+    "totalQuestions": 67,
     "totalIntakeQuestions": 66
   },
   "features": {

@@ -1,4 +1,8 @@
 {
+  "journey_type": "F1",
+  "journey_name": "F-1 Student Visa Journey",
+  "journey_description": "A nonimmigrant student visa journey for Pakistani students, beginning with a school-issued I-20 and stopping at U.S. entry.",
+  "total_estimated_months": 6,
   "title": "F-1 Student Visa Journey",
   "titleUr": "ایف-۱ سٹوڈنٹ ویزا کا سفر",
   "description": "Step-by-step roadmap for Pakistani students pursuing an F-1 nonimmigrant student visa, from school admission through maintaining status in the United States.",
@@ -12,6 +16,2099 @@
     {
       "text": "travel.state.gov",
       "url": "https://travel.state.gov/content/travel/en/us-visas/study.html"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_key": "chapter_2",
+      "chapter_number": 2,
+      "chapter_name": "Chapter 2: Get visa-ready",
+      "chapter_description": "Check eligibility, receive and verify the I-20, pay the required fees, complete the DS-160, and prepare to schedule the interview.",
+      "estimated_duration_months": 1,
+      "display_order": 2,
+      "steps": [
+        {
+          "step_key": "step_2_1",
+          "step_number": 1,
+          "step_name": "Check You Qualify",
+          "step_short_description": "F-1 eligibility screening",
+          "step_description": "Answer six short screens to check the main F-1 eligibility signals before relying on an admission offer or starting the visa application.",
+          "step_type": "quest",
+          "who": "Student",
+          "where": "Rahvana",
+          "timeline": "20 minutes",
+          "dependencies": [],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 1,
+          "actions": [
+            "Confirm the intended program and level of study",
+            "Verify the school is SEVP-certified",
+            "Confirm the program requires full-time study",
+            "Screen available funding sources",
+            "Capture dependents and who will pay",
+            "Record any prior refusal, overstay, or arrest for review"
+          ],
+          "output": "Pass, caution, review, or stop result, plus F-1 eligibility flags",
+          "quest_data": {
+            "id": "f1-eligibility-suite",
+            "title": "Check You Qualify",
+            "subtitle": "This is an educational screening, not an official visa decision.",
+            "quests": [
+              {
+                "id": "program",
+                "title": "Program type",
+                "subtitle": "Confirm that the academic program fits F-1 status.",
+                "screens": [
+                  {
+                    "id": "program_level",
+                    "label": "Program",
+                    "question": "What level or type of study are you pursuing?",
+                    "helper": "F-1 is for full-time academic, school, or language study.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "University, college, high school, private elementary school, or language program",
+                        "value": "academic",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Vocational or other non-academic school",
+                        "value": "vocational",
+                        "outcome": "stop",
+                        "sub": "A vocational program may require M-1 status, not F-1."
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "school",
+                "title": "School approval",
+                "subtitle": "The school must be certified to enroll international students.",
+                "screens": [
+                  {
+                    "id": "school_sevp",
+                    "label": "SEVP certification",
+                    "question": "Is the school SEVP-certified?",
+                    "helper": "Check the school in the DHS Study in the States school search.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "caution",
+                        "sub": "Check the official school search before continuing."
+                      },
+                      {
+                        "label": "No",
+                        "value": "no",
+                        "outcome": "stop",
+                        "sub": "A school that is not SEVP-certified cannot issue an I-20."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "study_load",
+                "title": "Study load",
+                "subtitle": "F-1 status requires a full course of study.",
+                "screens": [
+                  {
+                    "id": "full_time",
+                    "label": "Enrollment",
+                    "question": "Is the program a full-time course of study?",
+                    "helper": "Do not use a visitor visa for credit study.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Yes, full-time",
+                        "value": "yes",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Part-time or mainly recreational",
+                        "value": "part_time",
+                        "outcome": "stop",
+                        "sub": "F-1 requires a full course of study."
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "funding",
+                "title": "Funding",
+                "subtitle": "Identify a believable source of funds for the first year and later years.",
+                "screens": [
+                  {
+                    "id": "funding_source",
+                    "label": "Funding",
+                    "question": "Can you cover the first year and name a believable source for later years?",
+                    "helper": "Own or family funds, scholarship, assistantship, and an existing approved loan may count.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Own/family funds, scholarship, assistantship, or existing loan",
+                        "value": "available",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "A loan is only planned or not approved",
+                        "value": "planned_loan",
+                        "outcome": "caution",
+                        "sub": "A planned loan does not establish available funds."
+                      },
+                      {
+                        "label": "No believable source for later years",
+                        "value": "later_years",
+                        "outcome": "caution"
+                      },
+                      {
+                        "label": "Not sure or no plan",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "post_study_plan",
+                "title": "Plans after studies",
+                "subtitle": "F-1 is a nonimmigrant classification.",
+                "screens": [
+                  {
+                    "id": "return_plan",
+                    "label": "Return plan",
+                    "question": "What do you plan to do after your program?",
+                    "helper": "A clear, credible plan to leave the United States is important.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "Return home or pursue a clear overseas plan",
+                        "value": "return",
+                        "outcome": "next"
+                      },
+                      {
+                        "label": "Not sure yet",
+                        "value": "unsure",
+                        "outcome": "caution"
+                      },
+                      {
+                        "label": "Plan to settle permanently in the United States",
+                        "value": "settle",
+                        "outcome": "review",
+                        "sub": "Discuss your options with a qualified immigration attorney before applying."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "history",
+                "title": "Prior immigration history",
+                "subtitle": "Record anything that may require closer legal or documentary review.",
+                "screens": [
+                  {
+                    "id": "prior_issues",
+                    "label": "History",
+                    "question": "Have you had a prior U.S. visa refusal, overstay, or arrest?",
+                    "helper": "Gather records and seek legal advice before applying if any answer is yes.",
+                    "type": "single",
+                    "options": [
+                      {
+                        "label": "No",
+                        "value": "none",
+                        "outcome": "pass"
+                      },
+                      {
+                        "label": "Yes",
+                        "value": "yes",
+                        "outcome": "review"
+                      },
+                      {
+                        "label": "Not sure",
+                        "value": "unsure",
+                        "outcome": "review"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "risk_signals": {
+            "disclaimer": "These are screening signals, not an official eligibility determination.",
+            "patterns": [
+              {
+                "id": "vocational_program",
+                "title": "Vocational program",
+                "severity": "critical",
+                "advisory": "A vocational program may require M-1 status rather than F-1."
+              },
+              {
+                "id": "school_not_sevp",
+                "title": "School not SEVP-certified",
+                "severity": "critical",
+                "advisory": "The school cannot issue an I-20."
+              },
+              {
+                "id": "part_time_study",
+                "title": "Part-time or recreational study",
+                "severity": "critical",
+                "advisory": "F-1 status requires a full course of study."
+              },
+              {
+                "id": "planned_loan",
+                "title": "Loan not yet approved",
+                "severity": "warning",
+                "advisory": "A planned loan does not establish available funds."
+              },
+              {
+                "id": "unclear_return_plan",
+                "title": "Unclear plan after studies",
+                "severity": "warning",
+                "advisory": "The officer may ask for a credible plan to leave the United States."
+              },
+              {
+                "id": "prior_issue",
+                "title": "Prior refusal, overstay, or arrest",
+                "severity": "critical",
+                "advisory": "Gather records and obtain legal advice before applying."
+              }
+            ]
+          },
+          "relevant_tools": [
+            {
+              "label": "Study in the States School Search",
+              "href": "https://studyinthestates.dhs.gov/school-search",
+              "type": "guide"
+            }
+          ]
+        },
+        {
+          "step_key": "step_2_2",
+          "step_number": 2,
+          "step_name": "Receive Your I-20",
+          "step_short_description": "School issues the Certificate of Eligibility",
+          "step_description": "The DSO at your school issues Form I-20 after you accept the offer and provide the funding proof the school requests.",
+          "step_type": "guide",
+          "who": "Student and school DSO",
+          "where": "School admissions portal or email",
+          "timeline": "Days to weeks, set by the school",
+          "dependencies": [],
+          "visible_when": {},
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 2,
+          "actions": [
+            "Accept the school offer and pay any required deposit",
+            "Send the funding proof requested by the school",
+            "Request a separate I-20 for each spouse or child who will apply",
+            "Download or receive the I-20 PDF or courier copy",
+            "Print and sign the student attestation",
+            "Confirm the DSO or school official signed the form"
+          ],
+          "output": "Signed I-20 and SEVIS ID beginning with N",
+          "warn": "Only the school can issue an I-20. Never pay an agent for an I-20, and do not proceed with a typo or unrealistic date.",
+          "documents": [
+            "Signed Form I-20",
+            "SEVIS ID"
+          ],
+          "guide_data": {
+            "title": "Receive your Form I-20",
+            "subtitle": "Your school's Designated School Official (DSO) creates your I-20 after admission and review of your funding documents.",
+            "chips": [
+              {
+                "label": "Student",
+                "type": "role"
+              },
+              {
+                "label": "School-issued form",
+                "type": "status"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Only your school can issue the I-20",
+              "body": "The I-20 is created by the school's DSO in SEVIS. Do not pay an agent who claims they can issue or guarantee one."
+            },
+            "guide_steps": [
+              {
+                "label": "Before requesting",
+                "title": "Accept the admission offer",
+                "text": "Follow your school's instructions to accept the offer and pay any required enrollment deposit. Ask the international student office what it needs to start the I-20 request."
+              },
+              {
+                "label": "Funding",
+                "title": "Send the school's requested financial evidence",
+                "text": "Provide the bank, scholarship, assistantship, or sponsor documents requested by the school. Requirements and acceptable formats vary by institution."
+              },
+              {
+                "label": "Family",
+                "title": "Request dependent I-20s separately",
+                "text": "If a spouse or child will accompany you in F-2 status, ask the DSO how to request a separate dependent I-20 for each eligible family member."
+              },
+              {
+                "label": "Review",
+                "title": "Download, print, and sign your I-20",
+                "text": "Keep the complete I-20. Read the student attestation, sign it as instructed, and confirm the school official has signed the form too.",
+                "note": "The SEVIS ID begins with N. Keep it private and use it only where required for your student process.",
+                "url": "https://studyinthestates.dhs.gov/students/understanding-your-form-i-20",
+                "link_label": "Read the official I-20 explanation"
+              }
+            ],
+            "disclaimer": "School-specific instructions control the I-20 request and document format."
+          },
+          "official_source": "https://studyinthestates.dhs.gov/students/understanding-your-form-i-20"
+        },
+        {
+          "step_key": "step_2_3",
+          "step_number": 3,
+          "step_name": "Check the I-20",
+          "step_short_description": "Compare I-20 details against your records",
+          "step_description": "Check every key I-20 field against your passport and admission letter. Ask the DSO for a corrected I-20 before paying or applying.",
+          "step_type": "guide",
+          "who": "Student",
+          "where": "I-20 and passport",
+          "timeline": "Same day",
+          "dependencies": [
+            "step_2_2"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 3,
+          "actions": [
+            "Compare the SEVIS ID with the record that will be used for fee payment",
+            "Compare full name, date of birth, country of birth, and citizenship against the passport",
+            "Compare school name and code with the school you will attend",
+            "Compare program level, start date, and end date with the admission letter",
+            "Compare cost and funding with money you can actually show",
+            "Confirm both student and school signatures are present",
+            "Email the DSO for corrections; do not alter the I-20 yourself"
+          ],
+          "output": "I-20 verified or correction request sent to the DSO",
+          "tool_data": {
+            "id": "f1-i20-checker",
+            "type": "f1_i20_checker",
+            "implementation_status": "planned",
+            "title": "I-20 Detail Checker",
+            "subtitle": "Compare the student's I-20 with their passport, admission offer, and funding records.",
+            "guide_card": {
+              "title": "How to check your I-20",
+              "subtitle": "A guided field-by-field comparison, with a clear DSO correction path for mismatches."
+            },
+            "comparison_fields": [
+              {
+                "key": "full_name",
+                "label": "Full legal name",
+                "compare": [
+                  "i20",
+                  "passport"
+                ],
+                "mismatch_action": "Ask your DSO to correct the I-20."
+              },
+              {
+                "key": "date_of_birth",
+                "label": "Date of birth",
+                "compare": [
+                  "i20",
+                  "passport"
+                ],
+                "mismatch_action": "Ask your DSO to correct the I-20."
+              },
+              {
+                "key": "birth_country_and_citizenship",
+                "label": "Country of birth and citizenship",
+                "compare": [
+                  "i20",
+                  "passport"
+                ],
+                "mismatch_action": "Ask your DSO to correct the I-20."
+              },
+              {
+                "key": "school_and_code",
+                "label": "School name and school code",
+                "compare": [
+                  "i20",
+                  "admission_offer"
+                ]
+              },
+              {
+                "key": "program_level",
+                "label": "Program and education level",
+                "compare": [
+                  "i20",
+                  "admission_offer"
+                ]
+              },
+              {
+                "key": "program_dates",
+                "label": "Program start and end dates",
+                "compare": [
+                  "i20",
+                  "admission_offer"
+                ]
+              },
+              {
+                "key": "cost_and_funding",
+                "label": "Estimated costs and funding",
+                "compare": [
+                  "i20",
+                  "funding_records"
+                ]
+              },
+              {
+                "key": "signatures",
+                "label": "Student and school official signatures",
+                "compare": [
+                  "i20"
+                ]
+              }
+            ],
+            "result_states": [
+              "match",
+              "needs_correction",
+              "needs_review"
+            ],
+            "mismatch_behavior": {
+              "message": "Ask your DSO to correct it.",
+              "do_not_allow_mark_verified_until_resolved": true
+            },
+            "data_handling": {
+              "do_not_store_passport_number": true,
+              "do_not_log_document_contents": true,
+              "confirm_upload_and_retention_design_before_implementation": true
+            },
+            "tutorial_steps": [
+              {
+                "label": "Step 1 of 4, Prepare your records",
+                "heading": "Gather the documents to compare",
+                "screenTitle": "Prepare your records",
+                "instruction": "Have your I-20, passport, admission offer, and funding documents available. The checker should explain which record is the source for each field.",
+                "url": "I-20 Checker"
+              },
+              {
+                "label": "Step 2 of 4, Check identity",
+                "heading": "Compare identity details",
+                "screenTitle": "Identity details",
+                "instruction": "Compare full legal name, date of birth, country of birth, and citizenship against the passport.",
+                "url": "I-20 Checker, Identity"
+              },
+              {
+                "label": "Step 3 of 4, Check school and program",
+                "heading": "Compare the school, program, dates, and costs",
+                "screenTitle": "School and program",
+                "instruction": "Compare the school name and code, program level, program dates, estimated costs, and listed funding with the admission and financial records.",
+                "url": "I-20 Checker, Program"
+              },
+              {
+                "label": "Step 4 of 4, Resolve mismatches",
+                "heading": "Ask the DSO to correct errors",
+                "screenTitle": "Review mismatches",
+                "instruction": "Show each mismatch with the I-20 value and comparison value. Tell the student to request a corrected I-20 from the DSO; never suggest editing the form.",
+                "url": "I-20 Checker, Results"
+              }
+            ],
+            "tutorial_assets": {
+              "status": "not_created",
+              "planned": [
+                "I-20 Checker, Identity",
+                "I-20 Checker, Program",
+                "I-20 Checker, Results"
+              ]
+            }
+          },
+          "guide_data": {
+            "title": "Check the details on your I-20",
+            "subtitle": "Compare the form with your passport and admission offer before paying the SEVIS fee or submitting a visa application.",
+            "chips": [
+              {
+                "label": "Check every field",
+                "type": "role"
+              },
+              {
+                "label": "Correct errors before applying",
+                "type": "urgent"
+              }
+            ],
+            "warning_banner": {
+              "type": "warning",
+              "text": "If any information is wrong, ask your DSO to correct and reissue the I-20. Do not edit the form yourself."
+            },
+            "guide_steps": [
+              {
+                "label": "Identity",
+                "title": "Match your name and birth details",
+                "text": "Compare your full name, date of birth, country of birth, and citizenship with your passport. Check spelling and order carefully."
+              },
+              {
+                "label": "School and program",
+                "title": "Confirm the school and program information",
+                "text": "Check the school name and code, program level, major or course of study, and any campus details against your admission information."
+              },
+              {
+                "label": "Dates and finances",
+                "title": "Check the program dates and estimated costs",
+                "text": "Compare the start and end dates with the school's offer and confirm the listed expenses and funding sources are consistent with the evidence you can provide."
+              },
+              {
+                "label": "SEVIS and signatures",
+                "title": "Check the SEVIS ID and signatures",
+                "text": "Make sure the SEVIS ID is legible and starts with N. Confirm the required school official and student signatures are present before using the form.",
+                "url": "https://studyinthestates.dhs.gov/students/understanding-your-form-i-20",
+                "link_label": "Read the official I-20 explanation"
+              }
+            ]
+          },
+          "documents": [
+            "Form I-20",
+            "Passport",
+            "Admission letter"
+          ]
+        },
+        {
+          "step_key": "step_2_4",
+          "step_number": 4,
+          "step_name": "Pay the SEVIS I-901 Fee",
+          "step_short_description": "Pay through the official DHS fee system",
+          "step_description": "Use the SEVIS ID and school code from the I-20 to pay the SEVIS I-901 fee through the official U.S. government system.",
+          "step_type": "guide",
+          "who": "Student or authorized payer",
+          "where": "Department of Homeland Security - Form I-901",
+          "timeline": "15 minutes",
+          "fee": "$350 for F-1; F-2 dependents pay no SEVIS I-901 fee",
+          "dependencies": [
+            "step_2_2",
+            "step_2_3"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 4,
+          "actions": [
+            "Open the official DHS Form I-901 payment page",
+            "Enter the name exactly as shown on the I-20",
+            "Enter date of birth, address, email, SEVIS ID, and school code",
+            "Choose F-1 as the visa class",
+            "Pay by an accepted method and save the receipt",
+            "Upload or otherwise save the I-901 receipt in the Document Vault"
+          ],
+          "output": "I-901 receipt saved",
+          "warn": "Pay at least 3 business days before the interview. The name and SEVIS ID must match exactly. Use only the official DHS site.",
+          "documents": [
+            "I-901 receipt",
+            "Form I-20"
+          ],
+          "guide_data": {
+            "title": "Pay the SEVIS I-901 fee",
+            "subtitle": "Use the official DHS I-901 fee system and the information from your I-20.",
+            "chips": [
+              {
+                "label": "F-1 student",
+                "type": "role"
+              },
+              {
+                "label": "$350 fee",
+                "type": "deadline"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Pay early enough for the receipt to be available",
+              "body": "The fee should be paid at least 3 business days before the visa interview. Check the official payment site for current processing and payment details."
+            },
+            "guide_steps": [
+              {
+                "label": "1",
+                "title": "Open the official Form I-901 payment site",
+                "text": "Use the Department of Homeland Security's I-901 fee payment site. Avoid look-alike sites or agents who charge extra to submit payment.",
+                "url": "https://www.fmjfee.com/i901fee/index.html",
+                "link_label": "Open official I-901 payment"
+              },
+              {
+                "label": "2",
+                "title": "Enter details exactly as on your I-20",
+                "text": "Use the SEVIS ID and school code shown on your I-20. Carefully enter your name and date of birth as requested by the official form."
+              },
+              {
+                "label": "3",
+                "title": "Pay and keep the receipt",
+                "text": "Review the payment details before submitting. Download and print the I-901 receipt, then keep a copy with your visa documents and save it in your Document Vault."
+              },
+              {
+                "label": "Dependents",
+                "title": "Check the fee rule for each family member",
+                "text": "F-2 dependents do not pay a separate I-901 SEVIS fee. Each dependent still needs their own required visa application and supporting documents."
+              }
+            ],
+            "disclaimer": "Fee amounts and payment options can change. Confirm the current amount and instructions on the official I-901 site before paying."
+          },
+          "official_source": "https://fmjfee.com/i901fee/index.html"
+        },
+        {
+          "step_key": "step_2_5",
+          "step_number": 5,
+          "step_name": "Fill in the DS-160",
+          "step_short_description": "Prepare and submit a separate application for each applicant",
+          "step_description": "Complete the DS-160 on the Consular Electronic Application Center and print the barcode confirmation page.",
+          "step_type": "guide",
+          "who": "Student",
+          "where": "ceac.state.gov",
+          "timeline": "1-2 hours",
+          "dependencies": [
+            "step_2_2",
+            "step_2_3"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 2,
+          "is_required": true,
+          "display_order": 5,
+          "actions": [
+            "Open the DS-160 and choose the planned interview location",
+            "Save the Application ID immediately",
+            "Complete personal details, travel plans and school, travel history, address, phone, email, social media, passport, U.S. contact, family, work and education, and security questions",
+            "Upload a compliant photo; bring a printed photo if the upload fails",
+            "Complete the social media checklist: list every platform and handle and set applicable profiles to public",
+            "Compare every answer with the I-20 and passport",
+            "Submit and print the barcode confirmation page"
+          ],
+          "output": "DS-160 submitted, confirmation page printed, and Application ID saved",
+          "warn": "Answer truthfully and consistently. The DS-160 confirmation page is required at the interview.",
+          "tool_data": {
+            "id": "f1-ds160-prep",
+            "type": "f1_ds160_prep",
+            "implementation_status": "planned",
+            "title": "DS-160 Preparation Workspace",
+            "subtitle": "Prepare answers in DS-160 section order, check them against the passport and I-20, and track completion before opening CEAC.",
+            "guide_card": {
+              "title": "DS-160 preparation guide",
+              "subtitle": "A private worksheet for organizing answers; the applicant still reviews and submits the official DS-160 on CEAC."
+            },
+            "sections": [
+              "personal_information",
+              "travel_information_and_school",
+              "travel_history",
+              "address_phone_and_email",
+              "social_media",
+              "passport",
+              "u_s_contact",
+              "family",
+              "work_and_education",
+              "security_and_background"
+            ],
+            "consistency_checks": [
+              {
+                "field": "name_and_birth_details",
+                "compare": [
+                  "passport",
+                  "i20"
+                ]
+              },
+              {
+                "field": "school_and_program",
+                "compare": [
+                  "i20",
+                  "admission_offer"
+                ]
+              },
+              {
+                "field": "program_dates_and_funding",
+                "compare": [
+                  "i20",
+                  "funding_records"
+                ]
+              }
+            ],
+            "application_id": {
+              "prompt": "Save your DS-160 Application ID now. The form can time out.",
+              "allow_resume_reminder": true,
+              "confirm_secure_storage_design_before_persistence": true
+            },
+            "social_media_checklist": {
+              "fields": [
+                "platform",
+                "handle",
+                "visibility_status"
+              ],
+              "visibility_options": [
+                "public",
+                "not_public",
+                "not_applicable"
+              ],
+              "blocking_before_interview_booking": true,
+              "requires_official_policy_review": true
+            },
+            "dependents": {
+              "each_applicant_completes_separate_ds160": true,
+              "do_not_copy_primary_applicant_answers_without_review": true
+            },
+            "launch_module": {
+              "icon": "form",
+              "eyebrow": "Official application",
+              "heading": "Complete the DS-160 on CEAC",
+              "features": [
+                "Save the Application ID before entering detailed answers",
+                "Use the passport and I-20 for consistency checks",
+                "Each visa applicant needs a separate DS-160"
+              ],
+              "button_label": "Open the official DS-160",
+              "href": "https://ceac.state.gov/genniv/",
+              "note": "The F-1 preparation workspace is planned. This link opens the official application; Rahvana does not submit it for you."
+            },
+            "tutorial_steps": [
+              {
+                "label": "Step 1 of 5, Start the DS-160",
+                "heading": "Start the official DS-160",
+                "screenTitle": "Consular Electronic Application Center",
+                "instruction": "Open CEAC, select the planned interview location, begin a new application, and record the Application ID before answering questions.",
+                "url": "https://ceac.state.gov/genniv/"
+              },
+              {
+                "label": "Step 2 of 5, Prepare answers by section",
+                "heading": "Work through each section",
+                "screenTitle": "DS-160 sections",
+                "instruction": "Prepare personal, travel, school, contact, social media, passport, family, work, education, and security/background information in the order requested by the form.",
+                "url": "DS-160 Preparation Workspace"
+              },
+              {
+                "label": "Step 3 of 5, Check consistency",
+                "heading": "Compare answers with source documents",
+                "screenTitle": "Consistency review",
+                "instruction": "Compare identity details with the passport and school/program details with the I-20 and admission offer. Resolve errors with the document issuer before submitting.",
+                "url": "DS-160 Preparation Workspace, Review"
+              },
+              {
+                "label": "Step 4 of 5, Complete social media details",
+                "heading": "Review requested social media information",
+                "screenTitle": "Social media checklist",
+                "instruction": "Record each platform and handle requested by the current form. Verify privacy instructions against current official guidance before treating visibility as a blocking requirement.",
+                "url": "DS-160 Preparation Workspace, Social Media"
+              },
+              {
+                "label": "Step 5 of 5, Review and submit",
+                "heading": "Sign, submit, and save confirmation",
+                "screenTitle": "DS-160 confirmation",
+                "instruction": "Review every answer, electronically sign and submit the DS-160, then save the barcode confirmation page and Application ID.",
+                "url": "DS-160 Confirmation"
+              }
+            ],
+            "tutorial_assets": {
+              "status": "not_created",
+              "planned": [
+                "DS-160 Preparation Workspace",
+                "Consistency Review",
+                "Social Media Checklist",
+                "DS-160 Confirmation"
+              ]
+            },
+            "data_handling": {
+              "do_not_log_passport_or_ds160_answers": true,
+              "confirm_encryption_and_retention_design_before_persistence": true
+            }
+          },
+          "guide_data": {
+            "title": "Prepare and submit your DS-160",
+            "subtitle": "Complete the online nonimmigrant visa application accurately, one section at a time.",
+            "chips": [
+              {
+                "label": "Allow 1-2 hours",
+                "type": "deadline"
+              },
+              {
+                "label": "Save your Application ID",
+                "type": "urgent"
+              }
+            ],
+            "warning_banner": {
+              "type": "warning",
+              "text": "The DS-160 can time out. Write down the Application ID and save often so you can retrieve your application."
+            },
+            "cta": {
+              "label": "Open the official DS-160",
+              "href": "https://ceac.state.gov/genniv/"
+            },
+            "guide_steps": [
+              {
+                "label": "Start",
+                "title": "Choose the interview location and save your ID",
+                "text": "Start the DS-160 through CEAC. Select the post where you expect to apply and record the Application ID before continuing."
+              },
+              {
+                "label": "Work through the form",
+                "title": "Follow the sections in order",
+                "text": "Prepare personal and travel details, school information, travel history, addresses and contact details, social media, passport, U.S. contact, family, work and education, and security/background answers."
+              },
+              {
+                "label": "Social media",
+                "title": "List the accounts requested by the form",
+                "text": "For each platform requested, enter the account identifier accurately. Do not omit an account because it is inactive if the form's instructions require it."
+              },
+              {
+                "label": "Review and submit",
+                "title": "Check consistency, sign, and print",
+                "text": "Compare your answers against your passport, I-20, and other records. Submit only after reviewing, then print or save the barcode confirmation page.",
+                "note": "If the photo upload does not work, follow the current official photo instructions and bring a printed photo if required."
+              }
+            ],
+            "disclaimer": "Answer truthfully. The DS-160 is an official application; Rahvana provides preparation guidance and does not complete or submit it for you."
+          },
+          "documents": [
+            "DS-160 confirmation page",
+            "Passport",
+            "Form I-20"
+          ]
+        },
+        {
+          "step_key": "step_2_6",
+          "step_number": 6,
+          "step_name": "Pay the Visa Application Fee",
+          "step_short_description": "Pay the MRV fee through the official Pakistan appointment system",
+          "step_description": "Pay the non-refundable visa application fee after completing the DS-160 and keep the receipt for interview scheduling.",
+          "step_type": "guide",
+          "who": "Student and any family member applying for a visa",
+          "where": "Pakistan official visa appointment profile",
+          "timeline": "Same day",
+          "fee": "$185 MRV application fee; verify current amount",
+          "dependencies": [
+            "step_2_5"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 6,
+          "actions": [
+            "Open the Pakistan appointment system from an official U.S. Embassy or USTravelDocs page",
+            "Verify the current fee and accepted payment methods",
+            "Pay under your own profile and save the receipt",
+            "Record the receipt number and payment date",
+            "Check whether the fee receipt expires before the planned interview"
+          ],
+          "output": "MRV fee paid and receipt saved",
+          "warn": "The fee is generally non-refundable and is valid for 365 days from the receipt date. Do not use third-party payment links.",
+          "notes": "Needs more research before launch: exact payment page, accepted methods, receipt flow, Visa Integrity Fee collection in Pakistan, and any issuance fee.",
+          "documents": [
+            "MRV fee receipt"
+          ],
+          "guide_data": {
+            "title": "Pay the visa application fee",
+            "subtitle": "After completing the DS-160, follow the official U.S. visa appointment instructions for Pakistan and save the fee receipt.",
+            "chips": [
+              {
+                "label": "Non-refundable",
+                "type": "urgent"
+              },
+              {
+                "label": "Verify before paying",
+                "type": "deadline"
+              }
+            ],
+            "warning_banner": {
+              "type": "warning",
+              "text": "Payment instructions and fees can change. Start from official U.S. Embassy or USTravelDocs pages and confirm the current amount, payment method, and receipt validity before paying."
+            },
+            "guide_steps": [
+              {
+                "label": "Official instructions",
+                "title": "Start from an official Pakistan visa page",
+                "text": "Open the U.S. Embassy Pakistan student visa information and follow its current link to the appointment system. Do not use a payment link sent by an agent.",
+                "url": "https://pk.usembassy.gov/visas/nonimmigrant-visas/student-visas/",
+                "link_label": "Open U.S. Embassy Pakistan student visa information"
+              },
+              {
+                "label": "Before payment",
+                "title": "Verify all fees and local payment instructions",
+                "text": "Confirm the current MRV fee, accepted payment channels, how the receipt is issued, and the period in which it can be used to schedule an interview."
+              },
+              {
+                "label": "Save proof",
+                "title": "Keep the receipt and payment reference",
+                "text": "Save a digital copy of the receipt, payment date, and transaction or receipt number. Keep the receipt with the DS-160 confirmation and interview documents."
+              },
+              {
+                "label": "Research required",
+                "title": "Confirm Pakistan-specific fee details",
+                "text": "Before publishing definitive instructions, verify whether the Visa Integrity Fee is collected in Pakistan, the exact payment flow, any issuance fee, and the current receipt validity."
+              }
+            ],
+            "disclaimer": "The listed fee is a planning estimate from the supplied implementation notes, not a live quote. Confirm the current fee in the official appointment system."
+          },
+          "official_source": "https://pk.usembassy.gov/visas/nonimmigrant-visas/student-visas/"
+        }
+      ]
+    },
+    {
+      "chapter_key": "chapter_3",
+      "chapter_number": 3,
+      "chapter_name": "Chapter 3: Interview and Departure",
+      "chapter_description": "Book and attend the F-1 visa interview, record the outcome, get your passport back and prepare to travel.",
+      "timeline": "After your DS-160 and SEVIS fee are complete",
+      "estimated_duration_months": 2,
+      "display_order": 3,
+      "steps": [
+        {
+          "step_key": "step_3_f1_booking",
+          "step_number": 1,
+          "step_name": "Book Your Visa Interview",
+          "step_short_description": "Create your profile and book the F-1 interview",
+          "step_description": "Book your F-1 visa interview through the official appointment system for Pakistan. Choose the F-1 visa class and your interview post, then save your confirmation. Interview waivers are not available for F-1 applicants, so you must attend in person.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [],
+          "visible_when": {},
+          "estimated_duration_days": 7,
+          "is_required": true,
+          "display_order": 1,
+          "actions": [
+            "Open the official U.S. visa appointment system for Pakistan (link from the U.S. Mission Pakistan website)",
+            "Create your profile or sign in",
+            "Select F-1 as the visa class and choose your interview post",
+            "Check current wait times on travel.state.gov before you choose a date",
+            "Choose an available date that fits your I-20 program start date",
+            "Save and print your appointment confirmation"
+          ],
+          "guide_data": {
+            "title": "Book Your F-1 Visa Interview",
+            "subtitle": "Book only through the official appointment system. Wait times change, so check them before you pick a date.",
+            "chips": [
+              {
+                "label": "Booking",
+                "type": "purple"
+              },
+              {
+                "label": "In person only",
+                "type": "amber"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Plan for an in-person interview",
+              "body": "F-1 applicants are expected to attend in person. The waiver rule is a draft item below, so confirm it before you plan."
+            },
+            "warning_banner": {
+              "text": "Have your DS-160 confirmation and your SEVIS fee receipt ready before you book. Keep your I-20 start date in mind when you choose a day."
+            },
+            "guide_steps": [
+              {
+                "title": "Create your profile",
+                "text": "Sign in to the official appointment system for Pakistan, or create a profile with your passport details exactly as they appear in your passport."
+              },
+              {
+                "title": "Choose F-1 and your post",
+                "text": "Select the F-1 visa class and the interview post listed for you. If your post is not the one you expected, check the Mission website before you continue."
+              },
+              {
+                "title": "Check wait times",
+                "text": "Wait times are published on travel.state.gov and change often. Check them yourself rather than relying on an old date from another applicant."
+              },
+              {
+                "title": "Pick a date",
+                "text": "Choose a date that leaves enough time before your program start date for the visa to be issued, printed and returned to you."
+              },
+              {
+                "title": "Save your confirmation",
+                "text": "Save a PDF and print a copy of the confirmation. You need it at the interview and when you check your application status."
+              }
+            ],
+            "f1_start_date_timeline": {},
+            "sevis_fee_window": {
+              "metadata_key": "sevisFeePaidOn"
+            },
+            "disclaimer": "Rahvana provides structured guidance only. Follow the current instructions of the U.S. Mission Pakistan and the official appointment system. This is not legal advice.",
+            "fact_cards": [
+              {
+                "id": "mrv-fee",
+                "label": "Visa application (MRV) fee",
+                "value": "US$185",
+                "note": "Amount taken from the F-1 implementation plan. A search result showed a different amount, so confirm the current fee on the official appointment system before you pay.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              },
+              {
+                "id": "fee-validity",
+                "label": "Fee receipt validity",
+                "value": "365 days (draft)",
+                "note": "The receipt is expected to be valid for 365 days from payment. Confirm this on the official site.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              },
+              {
+                "id": "visa-integrity-fee",
+                "label": "Visa Integrity Fee",
+                "value": "Amount and start date to confirm",
+                "note": "A Visa Integrity Fee may apply to visa issuance. The amount, and whether it is collected at the Pakistan posts yet, have not been confirmed. Do not pay it until the official Mission website says how to pay.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              },
+              {
+                "id": "reciprocity-fee",
+                "label": "Visa issuance (reciprocity) fee",
+                "value": "To confirm for Pakistan",
+                "note": "The reciprocity page for Pakistan lists the issuance fee for each visa class. The F-1 entry has not been read from the official page yet.",
+                "status": "draft",
+                "source_url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html",
+                "source_label": "travel.state.gov, Pakistan reciprocity",
+                "last_verified_at": null
+              },
+              {
+                "id": "interview-waiver",
+                "label": "Interview waiver",
+                "value": "Not expected for F-1 (draft)",
+                "note": "F-1 applicants are expected to attend in person. Confirm the current waiver rules on the official Mission website.",
+                "status": "draft",
+                "source_url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "source_label": "travel.state.gov, student visa",
+                "last_verified_at": null
+              }
+            ],
+            "official_references": [
+              {
+                "label": "U.S. visa appointment system for Pakistan (USTravelDocs)",
+                "url": "https://www.ustraveldocs.com/pk/en/",
+                "status": "draft",
+                "last_verified_at": null,
+                "note": "Booking link to check before use"
+              },
+              {
+                "label": "U.S. Mission Pakistan, nonimmigrant visas",
+                "url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "status": "draft",
+                "last_verified_at": null
+              },
+              {
+                "label": "Student visa (travel.state.gov)",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "status": "draft",
+                "last_verified_at": null
+              },
+              {
+                "label": "Visa reciprocity and fees for Pakistan (travel.state.gov)",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ]
+          }
+        },
+        {
+          "step_key": "step_3_f1_documents",
+          "step_number": 2,
+          "step_name": "Gather Your Interview Documents",
+          "step_short_description": "Check every document before the interview",
+          "step_description": "Collect the originals and copies listed for your interview. Tick each item when it is ready. Scan everything and keep it in your Document Vault so you can find it quickly.",
+          "step_type": "tool",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_booking"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 3,
+          "is_required": true,
+          "display_order": 2,
+          "actions": [
+            "Collect your passport and a photocopy of its biographic page",
+            "Collect your DS-160 confirmation page and MRV fee receipt",
+            "Collect your original Form I-20 signed by your DSO and your SEVIS fee receipt",
+            "Collect your school admission letter and any funding letter",
+            "Collect transcripts, diplomas and English test score reports",
+            "Collect financial documents and proof of ties to Pakistan"
+          ],
+          "tool_data": {
+            "type": "gathering_checklist",
+            "doc_gathering": {
+              "groups": [
+                {
+                  "id": "identity-visa",
+                  "label": "Identity and visa forms",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "passport",
+                      "icon": "passport",
+                      "title": "Passport and copy of the biographic page",
+                      "sub": "Valid passport with at least one blank page, plus a photocopy of the biographic page",
+                      "sections": [
+                        {
+                          "t": "What to bring",
+                          "c": "<p>Bring your passport. Bring a clear photocopy of the biographic page. Check the official instructions for passport validity before you travel.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ds160",
+                      "icon": "filecheck",
+                      "title": "DS-160 Confirmation Page",
+                      "sub": "The confirmation page that shows your application ID and barcode",
+                      "sections": [
+                        {
+                          "t": "What to bring",
+                          "c": "<p>Bring the printed confirmation page from the DS-160 you submitted. Keep a copy in your Document Vault.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "mrv-receipt",
+                      "icon": "receipt",
+                      "title": "MRV Visa Fee Payment Receipt",
+                      "sub": "Proof that the visa application fee was paid",
+                      "sections": [
+                        {
+                          "t": "What to bring",
+                          "c": "<p>Bring the payment receipt for the visa application fee. Confirm the fee and payment methods on the official Mission website before you pay.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "appointment",
+                      "icon": "flag",
+                      "title": "Visa Interview Appointment",
+                      "sub": "The confirmation you saved when you booked",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "id": "school",
+                  "label": "School and SEVIS documents",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "i20",
+                      "icon": "file-text",
+                      "title": "Original Form I-20",
+                      "sub": "Signed by your DSO, with your SEVIS ID",
+                      "sections": [
+                        {
+                          "t": "Check before the interview",
+                          "c": "<p>Check that your name, date of birth, school, program and dates match your passport and your DS-160.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sevis-receipt",
+                      "icon": "receipt",
+                      "title": "SEVIS I-901 Fee Receipt",
+                      "sub": "Proof that the SEVIS fee was paid",
+                      "sections": []
+                    },
+                    {
+                      "id": "admission",
+                      "icon": "book",
+                      "title": "School admission letter",
+                      "sub": "Letter confirming your admission to the program",
+                      "sections": []
+                    },
+                    {
+                      "id": "funding",
+                      "icon": "banknote",
+                      "title": "Scholarship Letter",
+                      "sub": "Only if you have a scholarship, assistantship or other funding",
+                      "sections": []
+                    },
+                    {
+                      "id": "loan",
+                      "icon": "banknote",
+                      "title": "Loan Approval Letter",
+                      "sub": "Only if you have a student loan",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "id": "academic",
+                  "label": "Academic records",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "transcripts",
+                      "icon": "file-text",
+                      "title": "Academic transcripts",
+                      "sub": "Official transcripts from every school you attended",
+                      "sections": []
+                    },
+                    {
+                      "id": "diplomas",
+                      "icon": "file-check",
+                      "title": "Diplomas and degree certificates",
+                      "sub": "Copies of your completed degrees",
+                      "sections": []
+                    },
+                    {
+                      "id": "test-scores",
+                      "icon": "languages",
+                      "title": "English and standardized test scores",
+                      "sub": "Score reports your school asked for",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "id": "financial",
+                  "label": "Financial documents",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "bank-statements",
+                      "icon": "landmark",
+                      "title": "Bank statements",
+                      "sub": "Statements for the accounts that cover your studies",
+                      "sections": [
+                        {
+                          "t": "Check before the interview",
+                          "c": "<p>Be ready to explain every large or unusual deposit with a document.</p>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sponsor-letter",
+                      "icon": "mail",
+                      "title": "Financial Sponsor Letter",
+                      "sub": "Only if someone else pays for your studies",
+                      "sections": []
+                    },
+                    {
+                      "id": "income-proof",
+                      "icon": "briefcase",
+                      "title": "Sponsor income proof",
+                      "sub": "Employment letter, tax returns or business papers of the person who pays",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ties",
+                  "label": "Ties to Pakistan",
+                  "badge": "Recommended",
+                  "items": [
+                    {
+                      "id": "employment-letter",
+                      "icon": "briefcase",
+                      "title": "Employment or study commitment",
+                      "sub": "Letter from your employer or from your current institution",
+                      "sections": []
+                    },
+                    {
+                      "id": "property",
+                      "icon": "home",
+                      "title": "Proof of Home Country Ties",
+                      "sub": "Papers showing property, family or other commitments in Pakistan",
+                      "sections": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "disclaimer": "Rahvana provides structured guidance only. The U.S. Mission Pakistan publishes the official list of required documents and whether originals or copies are needed. Follow that list. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_interview_prep",
+          "step_number": 3,
+          "step_name": "Prepare for Your Interview",
+          "step_short_description": "Practice with the F-1 interview question bank",
+          "step_description": "Practice answers to the questions a student visa officer is likely to ask. Focus on a clear study plan, who pays for your studies, your ties to Pakistan and your plans after graduation.",
+          "step_type": "tool",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_documents"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 5,
+          "is_required": true,
+          "display_order": 3,
+          "actions": [
+            "Practice why you chose this school and this program",
+            "Explain who pays for your studies and what they do",
+            "Explain your academic background briefly",
+            "Explain your plans after graduation and your ties to Pakistan",
+            "Check that every answer matches your DS-160"
+          ],
+          "tool_data": {
+            "type": "interview_prep",
+            "chips": [
+              {
+                "label": "Interview Prep",
+                "type": "purple"
+              },
+              {
+                "label": "Practice Tool",
+                "type": "sky"
+              },
+              {
+                "label": "Build Confidence",
+                "type": "green"
+              }
+            ],
+            "launch_module": {
+              "title": "Rahvana Interview Prep Tool",
+              "heading": "Practice questions, check facts, build confidence",
+              "icon": "message",
+              "cues": [
+                "Practice why you chose this school and program",
+                "Be ready to explain who pays for your studies and what they do",
+                "Explain your academic background in a few clear sentences",
+                "Explain your plans after graduation and your home ties",
+                "Keep your answers short and consistent with your DS-160"
+              ]
+            },
+            "readiness_grid": [
+              {
+                "title": "Review before your interview",
+                "items": [
+                  "DS-160 answers: know what you submitted, including education, travel and family details",
+                  "School and program: know the school name, program, start date and why you chose it",
+                  "Funding: know who pays, their occupation and where the money comes from",
+                  "Plans: know what you will do after graduation and how it connects to Pakistan"
+                ]
+              }
+            ],
+            "disclaimer": "Practice answers should be truthful. Do not memorize a script. Officers can tell when answers do not match the documents."
+          }
+        },
+        {
+          "step_key": "step_3_f1_interview_day",
+          "step_number": 4,
+          "step_name": "Interview Day Guide",
+          "step_short_description": "What to bring and what to expect",
+          "step_description": "Plan your day around the interview. Bring the documents from your checklist, arrive early and answer briefly and truthfully.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_interview_prep"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 4,
+          "actions": [
+            "Arrive early for security screening",
+            "Bring the originals and copies listed on the current Mission list",
+            "Check the current rules on phones and other electronics before you go",
+            "Answer briefly and truthfully",
+            "Keep any paper the officer gives you"
+          ],
+          "guide_data": {
+            "title": "Interview Day Guide",
+            "subtitle": "Interviews are often a few minutes long. Clear, short and truthful answers work best.",
+            "chips": [
+              {
+                "label": "Interview Day",
+                "type": "purple"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Answer only what you are asked",
+              "body": "Listen to the full question, pause, then answer it. Offer extra detail only if the officer asks for it."
+            },
+            "warning_banner": {
+              "text": "The list of originals and copies, and the rules for phones and electronics, are still being confirmed against the official Mission instructions. Check them before you go."
+            },
+            "guide_steps": [
+              {
+                "title": "Arrive early",
+                "text": "Allow time for security screening. Follow the instructions of the staff at the gate."
+              },
+              {
+                "title": "Bring your documents",
+                "text": "Bring the originals and copies on your checklist. Keep them in one folder in the order your checklist lists them."
+              },
+              {
+                "title": "Check the electronics rule",
+                "text": "Confirm the current rule for phones and other devices on the official Mission website before you travel to the interview."
+              },
+              {
+                "title": "Answer the officer",
+                "text": "Speak clearly. If you do not understand a question, ask for it to be repeated."
+              },
+              {
+                "title": "Keep the paper you receive",
+                "text": "If you are given a 221(g) notice or a refusal letter, keep it safe. You will need it for the next steps."
+              }
+            ],
+            "sevis_fee_window": {
+              "metadata_key": "sevisFeePaidOn"
+            },
+            "disclaimer": "Rahvana provides structured guidance only. Follow the instructions of the U.S. Mission Pakistan on the day. This is not legal advice.",
+            "fact_cards": [
+              {
+                "id": "originals-copies",
+                "label": "Originals and copies",
+                "value": "Bring originals, plus copies",
+                "note": "Bring the original documents listed on your checklist and a copy of each. Whether a specific document must be an original is not yet confirmed for each post.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              },
+              {
+                "id": "must-bring",
+                "label": "Papers to bring",
+                "value": "Appointment letter, DS-160 confirmation, MRV receipt, photo, passports",
+                "note": "Search results list these for Pakistan interviews: the appointment letter, DS-160 confirmation page, a photo, current and old passports, and the original fee receipt. Confirm against the official list.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              },
+              {
+                "id": "electronics",
+                "label": "Phones and electronics",
+                "value": "Check the official rule before you go",
+                "note": "The rule for phones and other electronics at the Mission has not been read from the official page yet. Do not assume a device is allowed.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              },
+              {
+                "id": "late-arrival",
+                "label": "Late arrival",
+                "value": "May require rescheduling (draft)",
+                "note": "A search result said arriving more than 30 minutes late can mean rescheduling. Not yet confirmed.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              }
+            ],
+            "location_cards": [
+              {
+                "id": "islamabad",
+                "name": "U.S. Embassy, Islamabad",
+                "status": "draft",
+                "summary": "Interview post for applicants in Islamabad and the posts it covers. Confirm your post on your appointment letter.",
+                "points": [
+                  "Use the arrival time and address printed on your appointment letter.",
+                  "Search results said Islamabad accepts F, M, J and B1/B2 applicants. Confirm the current list before you book.",
+                  "Check the Embassy's current rules on bags and electronics before you go."
+                ],
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "last_verified_at": null
+              },
+              {
+                "id": "karachi",
+                "name": "U.S. Consulate General, Karachi",
+                "status": "draft",
+                "summary": "Interview post for applicants in Karachi. Each post sets its own arrival rules, so do not apply another post's rules here.",
+                "points": [
+                  "Use the arrival time and address printed on your appointment letter.",
+                  "Confirm the Consulate's current rules on bags and electronics before you go.",
+                  "Arrive before the time on your letter so you can clear security."
+                ],
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "last_verified_at": null
+              }
+            ],
+            "official_references": [
+              {
+                "label": "U.S. Mission Pakistan, visa information",
+                "url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "status": "draft",
+                "last_verified_at": null
+              },
+              {
+                "label": "U.S. visa appointment system for Pakistan (USTravelDocs)",
+                "url": "https://www.ustraveldocs.com/pk/en/",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ]
+          }
+        },
+        {
+          "step_key": "step_3_f1_outcome",
+          "step_number": 5,
+          "step_name": "Record Your Interview Outcome",
+          "step_short_description": "Tell us what the officer decided",
+          "step_description": "Record the result of your interview. Your selection shows the next steps that apply to your case.",
+          "step_type": "tool",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_interview_day"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 5,
+          "actions": [
+            "Select the outcome the officer gave you",
+            "If you received a refusal, read the written refusal letter carefully",
+            "Follow the next steps shown for your outcome"
+          ],
+          "tool_data": {
+            "type": "interview_outcome",
+            "chips": [
+              {
+                "label": "Post-Interview",
+                "type": "purple"
+              },
+              {
+                "label": "Outcome Tracking",
+                "type": "sky"
+              }
+            ],
+            "outcomes": [
+              {
+                "id": "approved",
+                "label": "Approved",
+                "description": "The officer approved your visa application. The Embassy keeps your passport to print the visa, then returns it through the pick-up or delivery option you registered.",
+                "icon": "check-circle"
+              },
+              {
+                "id": "221g",
+                "label": "221(g) notice",
+                "description": "The officer issued a 221(g) notice. This is not a final denial. Your case may need more documents or further review. Read the notice and follow its instructions.",
+                "badge": "More steps ahead",
+                "badgeType": "amber",
+                "icon": "clipboard"
+              },
+              {
+                "id": "refused",
+                "label": "Refused (INA 214(b))",
+                "description": "The officer was not satisfied that you intend to return to Pakistan after your studies (INA 214(b)). This is the most common reason for an F-1 refusal. You may reapply with new evidence of your home ties and your return plan. Confirm with your DSO before you reapply. Whether the SEVIS fee must be paid again for a new application is not yet confirmed. Ask your DSO.",
+                "icon": "x-circle"
+              }
+            ],
+            "followup_221g": {
+              "title": "What best describes your 221(g) situation?",
+              "subtitle": "Your answer shows which next steps apply to your case.",
+              "options": [
+                {
+                  "id": "docs_requested",
+                  "label": "I was asked to submit documents or information",
+                  "sub": "The officer gave you a 221(g) notice that lists documents or information to send"
+                },
+                {
+                  "id": "further_review",
+                  "label": "My case was placed in further review",
+                  "sub": "No specific documents were listed, and the case needs more time"
+                },
+                {
+                  "id": "both",
+                  "label": "Both: documents requested and further review",
+                  "sub": "Documents were listed and the case also needs further review"
+                },
+                {
+                  "id": "not_sure_subtype",
+                  "label": "I am not sure",
+                  "sub": "Show the general next steps for a 221(g) case"
+                }
+              ]
+            },
+            "disclaimer": "Rahvana provides structured guidance only. Your written notice or refusal letter is the official record. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_221g_docs",
+          "step_number": 6,
+          "step_name": "221(g): Send the Documents Requested",
+          "step_short_description": "Follow the list in your notice",
+          "step_description": "Your 221(g) notice lists what the Embassy needs. Send exactly what it asks for, by the method it gives, and keep proof.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_outcome"
+          ],
+          "visible_when": {
+            "interviewOutcome": "221g",
+            "outcome221gSubtype": [
+              "docs_requested",
+              "both"
+            ]
+          },
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 6,
+          "actions": [
+            "Read the notice and list each item requested",
+            "Gather the items, using originals where the notice asks for them",
+            "Submit by the method the notice or the official Mission website gives",
+            "Keep copies and proof of everything you send"
+          ],
+          "guide_data": {
+            "title": "221(g): Send the Documents Requested",
+            "subtitle": "This guide does not replace your notice. Follow the notice and the official Mission instructions.",
+            "chips": [
+              {
+                "label": "221(g)",
+                "type": "amber"
+              },
+              {
+                "label": "Documents",
+                "type": "purple"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Read the notice first",
+              "body": "Your written 221(g) notice is the official record. It lists what to send and how."
+            },
+            "fact_cards": [
+              {
+                "id": "submission-method",
+                "label": "How to send the documents",
+                "value": "As the notice says",
+                "note": "The submission method is not confirmed in this guide. Use the method printed on your notice or on the official Mission website.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              },
+              {
+                "id": "processing-time",
+                "label": "How long it takes",
+                "value": "Varies, no fixed date",
+                "note": "No processing time is promised here. Check the status and your notice for updates.",
+                "status": "draft",
+                "source_url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "source_label": "U.S. Mission Pakistan, visa information",
+                "last_verified_at": null
+              }
+            ],
+            "guide_steps": [
+              {
+                "title": "Read the notice",
+                "text": "Check exactly which documents or information are requested, and any deadline or method printed on it."
+              },
+              {
+                "title": "Gather the items",
+                "text": "Collect each item on the list. Send originals only where the notice asks for them, and keep copies."
+              },
+              {
+                "title": "Submit as instructed",
+                "text": "Use the method the notice or the official Mission website gives. Do not send documents to an address you cannot confirm."
+              },
+              {
+                "title": "Keep proof",
+                "text": "Keep a copy of everything you send and any receipt or confirmation."
+              },
+              {
+                "title": "Check your status",
+                "text": "Check your case status through the official channels. Timelines vary, so plan around the start date on your I-20."
+              }
+            ],
+            "official_references": [
+              {
+                "label": "U.S. Mission Pakistan, visa information",
+                "url": "https://pk.usembassy.gov/nonimmigrant-visas/",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Your 221(g) notice and the official Mission instructions are the authority. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_221g_review",
+          "step_number": 7,
+          "step_name": "221(g): Your Case Is in Further Review",
+          "step_short_description": "Stay reachable and talk to your DSO",
+          "step_description": "Further review has no published end date. Keep your contact details current and plan around your I-20 start date.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_outcome"
+          ],
+          "visible_when": {
+            "interviewOutcome": "221g",
+            "outcome221gSubtype": [
+              "further_review",
+              "both",
+              "not_sure_subtype"
+            ]
+          },
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 7,
+          "actions": [
+            "Keep your 221(g) notice safe",
+            "Check your email, including spam, for messages from the Embassy",
+            "Keep your contact details correct",
+            "Talk to your DSO before you change any travel or start-date plans"
+          ],
+          "guide_data": {
+            "title": "221(g): Your Case Is in Further Review",
+            "subtitle": "Further review can take time. Stay reachable and keep your plans flexible.",
+            "chips": [
+              {
+                "label": "221(g)",
+                "type": "amber"
+              },
+              {
+                "label": "Further review",
+                "type": "sky"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "No published end date",
+              "body": "Further review has no fixed timeline. Be cautious of anyone who promises a faster result."
+            },
+            "fact_cards": [
+              {
+                "id": "review-timeline",
+                "label": "How long review takes",
+                "value": "No fixed date",
+                "note": "The Embassy does not publish a fixed end date for further review. Plan around your I-20 start date.",
+                "status": "draft",
+                "source_url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "source_label": "travel.state.gov, student visa",
+                "last_verified_at": null
+              }
+            ],
+            "guide_steps": [
+              {
+                "title": "Keep your notice",
+                "text": "Keep your 221(g) notice with your travel documents."
+              },
+              {
+                "title": "Watch your email",
+                "text": "Check your email, including your spam folder, for messages about your case."
+              },
+              {
+                "title": "Keep contact details correct",
+                "text": "Make sure your email and phone number are correct, and tell the Embassy if they change."
+              },
+              {
+                "title": "Talk to your DSO",
+                "text": "Your DSO can confirm your SEVIS record and help you plan the start date."
+              }
+            ],
+            "official_references": [
+              {
+                "label": "Student visa (travel.state.gov)",
+                "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Follow the instructions of the U.S. Mission Pakistan. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_passport_return",
+          "step_number": 8,
+          "step_name": "Get Your Passport Back",
+          "step_short_description": "Track the return and check your visa",
+          "step_description": "After approval the Embassy keeps your passport to print the visa. Track its return, then check the visa before you travel.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_outcome"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 14,
+          "is_required": true,
+          "display_order": 8,
+          "actions": [
+            "Track the return with the tracking number or pick-up option you registered",
+            "Check your name, visa class F-1 and validity dates on the visa",
+            "Report any error to the Embassy as soon as you notice it",
+            "Keep the passport and visa safe until you travel"
+          ],
+          "guide_data": {
+            "title": "Get Your Passport Back",
+            "subtitle": "Track the return, then check the visa before you plan travel.",
+            "chips": [
+              {
+                "label": "Passport Return",
+                "type": "green"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "Check the visa as soon as it arrives",
+              "body": "Errors are easier to fix early. Check the name, the visa class and the validity dates the day you receive the passport."
+            },
+            "warning_banner": {
+              "text": "How the return works and whether a courier fee applies are still being confirmed against the official post. Follow the official instructions."
+            },
+            "guide_steps": [
+              {
+                "title": "Track the return",
+                "text": "Use the tracking number or pick-up option you registered. Keep the confirmation for your records."
+              },
+              {
+                "title": "Check the visa",
+                "text": "Confirm your name, the visa class (F-1) and the validity dates printed in your passport."
+              },
+              {
+                "title": "Report errors",
+                "text": "If anything is wrong, contact the Embassy through the official channel as soon as you notice it."
+              },
+              {
+                "title": "Keep it safe",
+                "text": "Keep the passport and visa with your travel documents. Do not give them to anyone who is not the Embassy or your school."
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Follow the official instructions of the U.S. Mission Pakistan. This is not legal advice.",
+            "fact_cards": [
+              {
+                "id": "return-method",
+                "label": "How the passport comes back",
+                "value": "Confirm your option on the applicant portal",
+                "note": "Passports are returned through the official applicant portal. The delivery and pick-up options are not yet confirmed from the official page.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              },
+              {
+                "id": "courier-fee",
+                "label": "Courier or delivery fee",
+                "value": "Not hardcoded (to confirm)",
+                "note": "Courier charges are set by the courier, not by Rahvana. Check the amount on the official portal before you pay anything.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              },
+              {
+                "id": "delivery-address",
+                "label": "Delivery address",
+                "value": "Enter exactly as your passport shows it",
+                "note": "Use the address you entered on your DS-160 and check that the house number, city and postcode are correct. Confirm the current instructions on the official portal.",
+                "status": "draft",
+                "source_url": "https://www.ustraveldocs.com/pk/en/",
+                "source_label": "USTravelDocs Pakistan (official portal)",
+                "last_verified_at": null
+              }
+            ],
+            "official_references": [
+              {
+                "label": "U.S. visa applicant portal for Pakistan (USTravelDocs)",
+                "url": "https://www.ustraveldocs.com/pk/en/",
+                "status": "draft",
+                "last_verified_at": null
+              }
+            ]
+          }
+        },
+        {
+          "step_key": "step_3_f1_polio",
+          "step_number": 9,
+          "step_name": "Polio Vaccination for Departure",
+          "step_short_description": "Pakistan's outbound polio requirement",
+          "step_description": "Pakistan requires proof of polio vaccination from travellers leaving the country. This is a Pakistan departure requirement. It is not a U.S. F-1 visa requirement.",
+          "step_type": "guide",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_passport_return"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 1,
+          "is_required": true,
+          "display_order": 9,
+          "actions": [
+            "Get vaccinated between four weeks and 12 months before you travel",
+            "Get the digital certificate from NADRA NIMS or the Pak Vaccination Pass app",
+            "If you were not vaccinated in that window, use the airport polio counter before departure"
+          ],
+          "guide_data": {
+            "title": "Polio Vaccination for Departure from Pakistan",
+            "subtitle": "Outbound travellers need proof of polio vaccination at departure. Plan this before you book flights.",
+            "chips": [
+              {
+                "label": "Pakistan Departure",
+                "type": "amber"
+              }
+            ],
+            "alert": {
+              "type": "info",
+              "heading": "A Pakistan departure requirement, not a U.S. visa requirement",
+              "body": "The official Pakistan page covers travellers leaving Pakistan. Proof is not needed when entering Pakistan."
+            },
+            "guide_steps": [
+              {
+                "title": "Timing",
+                "text": "Vaccinate between four weeks and 12 months before international travel. The vaccination certificate is valid for one year."
+              },
+              {
+                "title": "Get vaccinated",
+                "text": "Take the polio drops (bOPV or IPV) at a District Health Office. This applies to all international travellers from Pakistan, of all ages."
+              },
+              {
+                "title": "Get the certificate",
+                "text": "Get the digital certificate from the NADRA NIMS portal or the Pak Vaccination Pass app (Android and iOS). The official page states a fee of Rs100 to download it."
+              },
+              {
+                "title": "Urgent option",
+                "text": "If you were not vaccinated in the last four weeks to 12 months, vaccinate at the polio counter at the international airport before departure. You are issued a certificate there after vaccination."
+              }
+            ],
+            "citations": [
+              {
+                "text": "Pakistan polio vaccination certificate (official page)",
+                "link": "https://www.poliofreepakistan.gov.pk/certificate/vaccination-certificate",
+                "verified_on": "2026-12-21"
+              },
+              {
+                "text": "NADRA NIMS portal (linked from the official page, not separately read)",
+                "link": "https://nims.nadra.gov.pk/nims/",
+                "verified_on": null
+              }
+            ],
+            "disclaimer": "Rahvana provides structured guidance only. Confirm the current requirement with the official Pakistan polio programme before you travel. This is not legal advice."
+          }
+        },
+        {
+          "step_key": "step_3_f1_flight_prep",
+          "step_number": 10,
+          "step_name": "Prepare for Your Flight",
+          "step_short_description": "Documents to carry and things to arrange before you fly",
+          "step_description": "Pack your documents in your hand luggage, arrange the items your school requires and check the entry window for your I-20.",
+          "step_type": "tool",
+          "who": "beneficiary",
+          "where": "Visa applicant (student), U.S. Embassy or Consulate in Pakistan",
+          "dependencies": [
+            "step_3_f1_polio"
+          ],
+          "visible_when": {},
+          "estimated_duration_days": 7,
+          "is_required": true,
+          "display_order": 10,
+          "actions": [
+            "Pack your passport with the F-1 visa and your original I-20 in hand luggage",
+            "Arrange your school immunization form and health insurance enrollment",
+            "Confirm your housing and your arrival date against your I-20",
+            "Check the polio certificate requirement for departure before you travel"
+          ],
+          "tool_data": {
+            "type": "gathering_checklist",
+            "doc_gathering": {
+              "groups": [
+                {
+                  "id": "hand-luggage",
+                  "label": "Carry in hand luggage",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "passport-visa",
+                      "icon": "passport",
+                      "title": "Passport with the F-1 visa",
+                      "sub": "Keep it with you for the whole journey",
+                      "sections": []
+                    },
+                    {
+                      "id": "i20-original",
+                      "icon": "file-text",
+                      "title": "Original Form I-20",
+                      "sub": "Signed by your DSO",
+                      "sections": []
+                    },
+                    {
+                      "id": "sevis-receipt-copy",
+                      "icon": "receipt",
+                      "title": "SEVIS I-901 receipt (copy)",
+                      "sub": "Keep a copy with your travel documents",
+                      "sections": []
+                    },
+                    {
+                      "id": "admission-copy",
+                      "icon": "book",
+                      "title": "Admission letter (copy)",
+                      "sub": "Keep a copy with your travel documents",
+                      "sections": []
+                    },
+                    {
+                      "id": "ds160-copy",
+                      "icon": "filecheck",
+                      "title": "DS-160 confirmation (copy)",
+                      "sub": "Keep a copy with your travel documents",
+                      "sections": []
+                    },
+                    {
+                      "id": "medicines",
+                      "icon": "syringe",
+                      "title": "Essential medicines with prescriptions",
+                      "sub": "Carry them in hand luggage with a doctor letter where needed",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "id": "before-you-fly",
+                  "label": "Before you fly",
+                  "badge": "Required",
+                  "items": [
+                    {
+                      "id": "immunization",
+                      "icon": "shield-check",
+                      "title": "School immunization form",
+                      "sub": "Completed as your school requires",
+                      "sections": []
+                    },
+                    {
+                      "id": "insurance",
+                      "icon": "heart",
+                      "title": "Health insurance enrollment",
+                      "sub": "Proof of the insurance your school requires",
+                      "sections": []
+                    },
+                    {
+                      "id": "housing",
+                      "icon": "home",
+                      "title": "Housing confirmation",
+                      "sub": "Dormitory or off-campus housing confirmation",
+                      "sections": []
+                    },
+                    {
+                      "id": "entry-window",
+                      "icon": "clipboard",
+                      "title": "Arrival date within the entry window",
+                      "sub": "Check the entry window for your I-20 start date",
+                      "sections": []
+                    },
+                    {
+                      "id": "polio",
+                      "icon": "polio",
+                      "title": "Polio certificate for departure",
+                      "sub": "Pakistan departure requirement (see the polio step above)",
+                      "sections": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "disclaimer": "Rahvana provides structured guidance only. Your school and the U.S. Mission Pakistan set the exact requirements. Confirm each item with them. This is not legal advice."
+          }
+        }
+      ]
     }
   ],
   "stages": [
@@ -94,11 +2191,11 @@
           "info": "The I-20 is issued and maintained in SEVIS (Student and Exchange Visitor Information System). Your I-20 includes a SEVIS ID number (beginning with \"N\") that you will need throughout the process.",
           "actions": [
             "Review the I-20 for accuracy: your full legal name (must match passport), date of birth, school, program, program start date, and program end date",
-            "Confirm the SEVIS ID number (starts with \"N\") \u2014 record this number securely",
+            "Confirm the SEVIS ID number (starts with \"N\") — record this number securely",
             "Confirm the issued I-20 lists the correct school and level of study",
             "If any information is incorrect, contact your DSO immediately for a correction before proceeding",
-            "Review the I-20 student copy signature page \u2014 the DSO must have signed it",
-            "Store the original I-20 safely \u2014 you will need it throughout your F-1 status"
+            "Review the I-20 student copy signature page — the DSO must have signed it",
+            "Store the original I-20 safely — you will need it throughout your F-1 status"
           ],
           "output": "Form I-20 received, all details verified as correct, SEVIS ID recorded"
         }
@@ -129,7 +2226,7 @@
           "id": "II-01",
           "name": "Pay the SEVIS I-901 Fee",
           "description": "Before applying for an F-1 visa, you must pay the SEVIS I-901 fee at fmjfee.com. This fee supports the SEVIS database. Payment confirmation is required for the visa application.",
-          "warn": "Pay the SEVIS fee using the SEVIS ID (beginning with \"N\") from your I-20. The current fee amount is listed at fmjfee.com \u2014 verify before paying. Fees are subject to change.",
+          "warn": "Pay the SEVIS fee using the SEVIS ID (beginning with \"N\") from your I-20. The current fee amount is listed at fmjfee.com — verify before paying. Fees are subject to change.",
           "actions": [
             "Visit fmjfee.com to pay the SEVIS I-901 fee",
             "Enter your SEVIS ID (from your I-20) and personal information exactly as they appear on your I-20",
@@ -139,7 +2236,10 @@
             "Bring the payment receipt to your visa interview"
           ],
           "output": "SEVIS I-901 fee paid; payment receipt saved",
-          "documents": ["Form I-20", "SEVIS I-901 fee payment receipt"]
+          "documents": [
+            "Form I-20",
+            "SEVIS I-901 fee payment receipt"
+          ]
         },
         {
           "id": "II-02",
@@ -171,18 +2271,20 @@
         {
           "id": "II-03",
           "name": "Complete Form DS-160 (Online Nonimmigrant Visa Application)",
-          "description": "Form DS-160 is the online nonimmigrant visa application submitted at the Consular Electronic Application Center (CEAC). Complete it carefully and accurately \u2014 it is reviewed by the consular officer.",
+          "description": "Form DS-160 is the online nonimmigrant visa application submitted at the Consular Electronic Application Center (CEAC). Complete it carefully and accurately — it is reviewed by the consular officer.",
           "actions": [
             "Go to ceac.state.gov and start a new DS-160 application",
             "Select the correct U.S. embassy or consulate in Pakistan where you will apply (Islamabad, Karachi, or Lahore)",
             "Complete all required fields accurately and consistently with your other documents",
             "Upload a compliant passport-style photograph meeting the specifications at travel.state.gov/photos",
-            "Review all answers carefully before submitting \u2014 mistakes can cause delays",
-            "Submit the DS-160 and print the confirmation page (barcode page) \u2014 you will need this at your interview",
+            "Review all answers carefully before submitting — mistakes can cause delays",
+            "Submit the DS-160 and print the confirmation page (barcode page) — you will need this at your interview",
             "Save your DS-160 application ID in case you need to retrieve or update your application"
           ],
           "output": "DS-160 submitted; confirmation barcode page printed and saved",
-          "documents": ["DS-160 confirmation page"]
+          "documents": [
+            "DS-160 confirmation page"
+          ]
         }
       ]
     },
@@ -211,32 +2313,36 @@
           "id": "III-01",
           "name": "Pay the MRV Visa Application Fee",
           "description": "The Machine Readable Visa (MRV) fee is required to schedule a visa interview appointment. This fee is non-refundable. Pay through the official U.S. visa appointment portal for Pakistan (CGI Federal at ustraveldocs.com/pk).",
-          "warn": "Verify the current MRV fee at ustraveldocs.com/pk before paying \u2014 fee amounts can change. Do not pay through third-party sites.",
+          "warn": "Verify the current MRV fee at ustraveldocs.com/pk before paying — fee amounts can change. Do not pay through third-party sites.",
           "actions": [
             "Go to ustraveldocs.com/pk and create an account or log in",
-            "Select Pakistan and the visa category (Student \u2013 F)",
+            "Select Pakistan and the visa category (Student – F)",
             "Verify the current MRV fee amount and pay using an accepted payment method",
-            "Save the MRV fee payment receipt and transaction number \u2014 you will need it to schedule your appointment",
+            "Save the MRV fee payment receipt and transaction number — you will need it to schedule your appointment",
             "Note: MRV fees are generally non-refundable and non-transferable; confirm the policy on the payment portal"
           ],
           "output": "MRV visa application fee paid; payment receipt and transaction number saved",
-          "documents": ["MRV fee payment receipt"]
+          "documents": [
+            "MRV fee payment receipt"
+          ]
         },
         {
           "id": "III-02",
           "name": "Schedule Visa Interview Appointment",
           "description": "After paying the MRV fee, schedule your visa interview appointment through ustraveldocs.com/pk. U.S. visa interviews for Pakistan are conducted at the U.S. Embassy Islamabad, U.S. Consulate General Karachi, and U.S. Consulate General Lahore.",
-          "info": "Appointment wait times vary. Check current wait times at travel.state.gov/waitingtimes or ustraveldocs.com/pk. Apply well in advance of your I-20 program start date \u2014 SEVP recommends applying for the F-1 visa no more than 120 days before your I-20 start date.",
+          "info": "Appointment wait times vary. Check current wait times at travel.state.gov/waitingtimes or ustraveldocs.com/pk. Apply well in advance of your I-20 program start date. Since February 2023 the State Department can issue an F-1 visa up to 365 days before your I-20 program start date (it used to be 120 days), but you still cannot enter the U.S. more than 30 days before that date.",
           "actions": [
             "Log in to ustraveldocs.com/pk using your profile and MRV fee receipt number",
             "Select your preferred consular post (Islamabad, Karachi, or Lahore)",
             "Select an available appointment date and time",
             "Confirm the appointment and save or print the appointment confirmation",
             "Check the current appointment wait time at travel.state.gov/waitingtimes",
-            "Note: you may apply for your F-1 visa up to 120 days before your I-20 program start date \u2014 do not schedule earlier than this window per SEVP guidance"
+            "Note: an F-1 visa can be issued up to 365 days before your I-20 program start date, so an interview earlier than that cannot end in a visa"
           ],
           "output": "Visa interview appointment scheduled; appointment confirmation saved",
-          "documents": ["Visa appointment confirmation letter"]
+          "documents": [
+            "Visa appointment confirmation letter"
+          ]
         },
         {
           "id": "III-03",
@@ -261,7 +2367,7 @@
           "id": "III-04",
           "name": "Attend the Visa Interview",
           "description": "Appear at the designated U.S. Embassy or Consulate in Pakistan for your interview. Answer all questions from the consular officer honestly and clearly. The officer will primarily assess your nonimmigrant intent and eligibility.",
-          "info": "F-1 applicants must demonstrate nonimmigrant intent \u2014 that you intend to study and return home after completing your program. The consular officer may ask about your program of study, funding, ties to Pakistan, and plans after graduation. Answer confidently and truthfully.",
+          "info": "F-1 applicants must demonstrate nonimmigrant intent — that you intend to study and return home after completing your program. The consular officer may ask about your program of study, funding, ties to Pakistan, and plans after graduation. Answer confidently and truthfully.",
           "actions": [
             "Arrive at the consulate location at the time specified",
             "Bring all assembled documents in an organized manner",
@@ -279,7 +2385,7 @@
           "actions": [
             "Track your passport return through the tracking system",
             "Upon receipt, verify the visa stamp: name, date of birth, visa type (F-1), number of entries, and visa expiration date",
-            "Confirm the visa start date \u2014 you may NOT enter the U.S. more than 30 days before your I-20 program start date on an F-1 visa",
+            "Confirm the visa start date — you may NOT enter the U.S. more than 30 days before your I-20 program start date on an F-1 visa",
             "Report any errors on the visa to the consulate immediately",
             "Store your passport and I-20 together safely for travel"
           ],
@@ -336,7 +2442,7 @@
           "description": "Carry all required immigration documents in your carry-on baggage. These documents are essential for CBP inspection upon arrival in the United States.",
           "actions": [
             "Valid Pakistani passport with F-1 visa stamp",
-            "Original Form I-20 (signed by DSO) \u2014 carry in carry-on",
+            "Original Form I-20 (signed by DSO) — carry in carry-on",
             "SEVIS I-901 fee payment receipt",
             "School acceptance letter",
             "Financial documentation",
@@ -407,7 +2513,9 @@
             "If there is any error on the I-94, contact CBP promptly to correct it"
           ],
           "output": "I-94 retrieved; confirms F-1 admission and D/S",
-          "documents": ["electronic I-94 Form"]
+          "documents": [
+            "electronic I-94 Form"
+          ]
         },
         {
           "id": "V-03",
@@ -468,7 +2576,7 @@
             "If you transfer to a new school: follow the official SEVIS transfer process through your DSO",
             "If you change your major or level of study: obtain an updated I-20 from your DSO",
             "Ensure your U.S. residential address is always current with your DSO",
-            "Your passport must remain valid \u2014 renew it at the Pakistani Embassy/Consulate in the U.S. well before it expires"
+            "Your passport must remain valid — renew it at the Pakistani Embassy/Consulate in the U.S. well before it expires"
           ],
           "output": "I-20 current and accurate; address updated with DSO; passport valid"
         },
@@ -502,8 +2610,8 @@
         {
           "id": "VI-05",
           "name": "Explore OPT (Optional Practical Training)",
-          "description": "F-1 students may apply for OPT \u2014 temporary employment authorization directly related to their major area of study.",
-          "info": "OPT applications are filed with USCIS and must be submitted through your DSO. Apply well in advance \u2014 USCIS processing can take several months.",
+          "description": "F-1 students may apply for OPT — temporary employment authorization directly related to their major area of study.",
+          "info": "OPT applications are filed with USCIS and must be submitted through your DSO. Apply well in advance — USCIS processing can take several months.",
           "actions": [
             "Consult your DSO about OPT eligibility and timing",
             "Determine if you want pre-completion or post-completion OPT",
@@ -521,7 +2629,7 @@
           "description": "After completing your F-1 program (or OPT), you have a 60-day grace period during which you may prepare to depart, change visa status, or transfer to another school. You may not work during this grace period unless otherwise authorized.",
           "actions": [
             "Confirm your program completion date (listed on I-20)",
-            "After program completion: you have a 60-day grace period \u2014 use it to prepare for departure, apply for a change of status, or transfer to another school program",
+            "After program completion: you have a 60-day grace period — use it to prepare for departure, apply for a change of status, or transfer to another school program",
             "During the 60-day grace period you may not work",
             "If you intend to remain in the U.S. after the grace period: consult an immigration attorney or your DSO about a change of status",
             "If departing the U.S.: ensure you depart within the 60-day grace period",
@@ -546,5 +2654,11 @@
     "English Proficiency Results (IELTS/TOEFL)",
     "Biometric Passport Photos",
     "Scholarship Award Letter (if applicable)"
-  ]
+  ],
+  "content_review": {
+    "status": "pending_fact_check",
+    "reviewer": null,
+    "reviewed_at": null,
+    "notes": "Chapter 3 written Dec 2026 from docs/rahvana-f1-implementation.md. Fact cards and location cards are status draft (not yet checked against official sources), except the polio page, which is verified. Verify before launch: MRV fee amount (plan says US$185; a search result showed US$160); fee receipt validity; Visa Integrity Fee amount and whether Pakistan posts collect it; reciprocity fee for F-1; appointment system link; passport return options and courier rules; Islamabad and Karachi arrival rules and accepted visa classes; electronics rule; originals vs copies list. Official pages were blocked (403/404) during the Dec 2026 research pass. Chapters 1 and 2 are owned by other developers and are not in this file yet."
+  }
 }
