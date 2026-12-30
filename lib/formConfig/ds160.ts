@@ -2533,6 +2533,225 @@ export const formFields: Field[] = [
     condition: (data: Record<string, string>) => data["S04-Q011_HasLostOrStolenPassport"] === "Yes",
   },
   ...generateLostPassportsFields(1, 5),
+
+  // ============================================================
+  // SECTION 8: U.S. POINT OF CONTACT INFORMATION
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // 1. CONTACT PERSON
+  // ------------------------------------------------------------
+
+  {
+    key: "S07-Q001_ContactSurname",
+    pdfKey: "S07-Q001_ContactSurname",
+    label: "What is the last name of your contact person in the United States?",
+    originalLabel: "Surnames",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter contact's last name",
+    tooltip: `- Enter the surname of the person you know or plan to visit in the United States
+- Use the spelling of their name as they normally use it
+- If you do not know a contact person, select Do Not Know`,
+    condition: (data: Record<string, string>) =>
+      data["S07-Q003_ContactPersonUnknown"] !== "Yes" &&
+      data["S07-Q003_ContactPersonUnknown"] !== "true",
+  },
+  {
+    key: "S07-Q002_ContactGivenNames",
+    pdfKey: "S07-Q002_ContactGivenNames",
+    label: "What are the given names of your contact person in the United States?",
+    originalLabel: "Given Names",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter contact's given names",
+    tooltip: `- Enter the first and middle names, if applicable, of your U.S. contact person
+- Do Not Know can be selected if you do not know the person's identity`,
+    condition: (data: Record<string, string>) =>
+      data["S07-Q003_ContactPersonUnknown"] !== "Yes" &&
+      data["S07-Q003_ContactPersonUnknown"] !== "true",
+  },
+  {
+    key: "S07-Q003_ContactPersonUnknown",
+    pdfKey: "S07-Q003_ContactPersonUnknown",
+    label: "I do not know my U.S. contact person's name.",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    tooltip: `- Select this if you do not personally know an individual in the United States who can serve as your contact
+- You can still provide an organization name, such as a hotel, company, or school
+- Do not invent a contact person's name`,
+  },
+
+  // ------------------------------------------------------------
+  // 2. ORGANIZATION NAME
+  // ------------------------------------------------------------
+
+  {
+    key: "S07-Q004_OrganizationName",
+    pdfKey: "S07-Q004_OrganizationName",
+    label: "What is the name of the organization you are visiting in the United States?",
+    originalLabel: "Organization Name",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter organization name",
+    tooltip: `- Enter the name of the company, school, hotel, or organization you plan to visit
+- If you do not know the organization name, select Do Not Know
+- You may provide an organization even if you have also entered an individual contact person`,
+    condition: (data: Record<string, string>) =>
+      data["S07-Q005_OrganizationUnknown"] !== "Yes" &&
+      data["S07-Q005_OrganizationUnknown"] !== "true",
+  },
+  {
+    key: "S07-Q005_OrganizationUnknown",
+    pdfKey: "S07-Q005_OrganizationUnknown",
+    label: "I do not know the organization name.",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    tooltip: `- Select this if you do not know the name of an organization to provide
+- This is separate from the Do Not Know option for the contact person`,
+  },
+
+  // ------------------------------------------------------------
+  // 3. RELATIONSHIP TO YOU
+  // ------------------------------------------------------------
+
+  {
+    key: "S07-Q006_ContactRelationship",
+    pdfKey: "S07-Q006_ContactRelationship",
+    label: "What is your relationship to your U.S. contact person?",
+    originalLabel: "Relationship to You",
+    type: "dropdown",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Select relationship",
+    tooltip: `- Select the relationship that best describes your connection with your U.S. contact
+- Choose U.S. PETITIONER if the person is your U.S. immigration petitioner
+- Select OTHER if none of the available options accurately describes your relationship`,
+    options: [
+      { label: "RELATIVE", value: "RELATIVE", pdfKey: "S07-Q006_RELATIVE" },
+      { label: "SPOUSE", value: "SPOUSE", pdfKey: "S07-Q006_SPOUSE" },
+      { label: "FRIEND", value: "FRIEND", pdfKey: "S07-Q006_FRIEND" },
+      {
+        label: "BUSINESS ASSOCIATE",
+        value: "BUSINESS ASSOCIATE",
+        pdfKey: "S07-Q006_BUSINESS_ASSOCIATE",
+      },
+      { label: "EMPLOYER", value: "EMPLOYER", pdfKey: "S07-Q006_EMPLOYER" },
+      {
+        label: "SCHOOL OFFICIAL",
+        value: "SCHOOL OFFICIAL",
+        pdfKey: "S07-Q006_SCHOOL_OFFICIAL",
+      },
+      {
+        label: "U.S. PETITIONER",
+        value: "U.S. PETITIONER",
+        pdfKey: "S07-Q006_US_PETITIONER",
+      },
+      { label: "OTHER", value: "OTHER", pdfKey: "S07-Q006_OTHER" },
+    ],
+  },
+
+  // ------------------------------------------------------------
+  // 4. ADDRESS AND PHONE NUMBER OF POINT OF CONTACT
+  // ------------------------------------------------------------
+
+  {
+    key: "S07-Q007_ContactStreetAddress1",
+    pdfKey: "S07-Q007_ContactStreetAddress1",
+    label: "What is the street address of your U.S. contact?",
+    originalLabel: "U.S. Street Address (Line 1)",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter street address",
+    tooltip: `- Enter the primary street address of your U.S. contact or organization
+- Include the house or building number and street name
+- Use the actual U.S. address`,
+  },
+  {
+    key: "S07-Q008_ContactStreetAddress2",
+    pdfKey: "S07-Q008_ContactStreetAddress2",
+    label: "Do you have any additional address details? (Optional)",
+    originalLabel: "U.S. Street Address (Line 2) (Optional)",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Apartment, suite, unit, building, etc.",
+    tooltip: `- Enter additional address information if needed
+- Include apartment, suite, floor, or unit number
+- This field is optional`,
+  },
+  {
+    key: "S07-Q009_ContactCity",
+    pdfKey: "S07-Q009_ContactCity",
+    label: "In which city is your U.S. contact located?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter city",
+    tooltip: `- Enter the city where your U.S. contact or organization is located
+- Use the official city name`,
+  },
+  {
+    key: "S07-Q010_ContactState",
+    pdfKey: "S07-Q010_ContactState",
+    label: "In which U.S. state is your contact located?",
+    originalLabel: "State",
+    type: "dropdown",
+    isState: true,
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Select state",
+    tooltip: "Select the U.S. state where your contact's address is located.",
+  },
+  {
+    key: "S07-Q011_ContactZipCode",
+    pdfKey: "S07-Q011_ContactZipCode",
+    label: "What is the ZIP Code of your U.S. contact's address?",
+    originalLabel: "ZIP Code (if known)",
+    type: "text",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "e.g., 55555 or 55555-5555",
+    tooltip: `- Enter the ZIP Code of your U.S. contact's address
+- You may enter a five-digit ZIP Code or a nine-digit ZIP+4 code
+- Provide your best available information`,
+  },
+  {
+    key: "S07-Q012_ContactPhone",
+    pdfKey: "S07-Q012_ContactPhone",
+    label: "What is the telephone number of your U.S. contact?",
+    originalLabel: "Phone Number",
+    type: "text",
+    inputMode: "tel",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter U.S. phone number",
+    tooltip: `- Enter the telephone number of your U.S. contact or organization
+- Include the area code
+- Double-check the number before continuing`,
+  },
+  {
+    key: "S07-Q013_ContactEmail",
+    pdfKey: "S07-Q013_ContactEmail",
+    label: "What is the email address of your U.S. contact?",
+    originalLabel: "Email Address",
+    type: "text",
+    inputMode: "email",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    placeholder: "Enter email address",
+    tooltip: `- Enter the email address of your U.S. contact or organization
+- Make sure the email address is accurate
+- If no email address is available, select Does Not Apply`,
+  },
+  {
+    key: "S07-Q014_ContactEmailNotApplicable",
+    pdfKey: "S07-Q014_ContactEmailNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 8: U.S. Point of Contact Information",
+    tooltip:
+      "Select this option if your U.S. contact or organization does not have an email address.",
+    condition: (data: Record<string, string>) =>
+      !data["S07-Q013_ContactEmail"]?.trim(),
+  },
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -2557,6 +2776,8 @@ export const pdfSectionTitles: Record<string, string> = {
 
   // SECTION 7
   "SECTION 7: Passport Information": "SECTION 7: PASSPORT INFORMATION",
+  "SECTION 8: U.S. Point of Contact Information":
+    "SECTION 8: U.S. POINT OF CONTACT INFORMATION",
 };
 
 export const getInitialFormData = () => {
@@ -2605,6 +2826,11 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Your passport or travel document",
     message:
       "Please provide your passport type, number, issuing authority, place of issue, issuance/expiration dates, and any lost or stolen passport history.",
+  },
+  "SECTION 8: U.S. Point of Contact Information": {
+    greeting: "Your U.S. point of contact",
+    message:
+      "Please provide the name, organization, relationship, address, and contact details for your point of contact in the United States.",
   },
 };
 
