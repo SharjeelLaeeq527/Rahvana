@@ -525,6 +525,44 @@ function rowText(row: VisualRow): string {
   return row.text.replace(/\s+/g, " ").trim();
 }
 
+function isNameCandidate(value: string): boolean {
+  return (
+    /^[A-Z][A-Z '-]{1,35}$/i.test(value) &&
+    !/\b(PASSPORT|ISLAMIC|REPUBLIC|PAK|PAKISTAN|PAKISTANI|NATIONALITY|SURNAME|GIVEN|NAMES?|FAMILY|FIRST|LAST|DATE|BIRTH|SEX|EXPIRY|ISSUE|AUTHORITY|COUNTRY|CODE|TYPE)\b/i.test(
+      value
+    ) &&
+    !/\d/.test(value)
+  );
+}
+
+function extractLabeledName(
+  rows: VisualRow[],
+  labelPattern: RegExp
+): { labelRow: VisualRow | null; value: string | null } {
+  const labelRow = rows.find((row) => labelPattern.test(rowText(row))) ?? null;
+  if (!labelRow) return { labelRow: null, value: null };
+
+  const text = rowText(labelRow);
+  const labelMatch = labelPattern.exec(text);
+  const inlineValue = labelMatch
+    ? cleanValue(text.slice(labelMatch.index + labelMatch[0].length))
+    : null;
+  if (inlineValue && isNameCandidate(inlineValue)) {
+    return { labelRow, value: inlineValue };
+  }
+
+  const nearbyName = rows
+    .filter(
+      (row) =>
+        row.top > labelRow.top &&
+        row.top - labelRow.top <= 45 &&
+        Math.abs(row.left - labelRow.left) <= 160 &&
+        isNameCandidate(rowText(row))
+    )
+    .sort((a, b) => a.top - b.top)[0];
+
+  return { labelRow, value: nearbyName ? rowText(nearbyName) : null };
+}
 
 function extractCnicFromRow(row: VisualRow): string | null {
   const text = rowText(row);
@@ -731,25 +769,27 @@ function extractVisualFields(
     /\bPAKISTANI\b/i.test(rowText(row))
   );
 
-  const nameRows = visualRows.filter((row) => {
-    const text = rowText(row);
-
-    return (
-      /^[A-Z][A-Z '-]{1,35}$/i.test(text) &&
-      !/\b(PAKISTANI|PAKISTAN|RAWALPINDI|ISLAM|AUTHORITY)\b/i.test(text) &&
-      !/\d/.test(text)
-    );
-  });
-
-  // In this layout the first two standalone name rows are surname
-  // and given names, respectively.
-  const surname = nameRows[0]
-    ? rowText(nameRows[0])
-    : null;
-
-  const givenNames = nameRows[1]
-    ? rowText(nameRows[1])
-    : null;
+  const nameRows = visualRows.filter((row) => isNameCandidate(rowText(row)));
+  const surnameLabel = extractLabeledName(
+    visualRows,
+    /\b(?:SURNAME|FAMILY(?:\s+NAME)?|LAST(?:\s+NAME)?)\b/i
+  );
+  const givenNamesLabel = extractLabeledName(
+    visualRows,
+    /\b(?:GIVEN(?:\s+NAMES?)?|FIRST(?:\s+NAMES?)?|FORENAMES?)\b/i
+  );
+  const nameRowBeforeGivenLabel = givenNamesLabel.labelRow
+    ? [...nameRows]
+        .reverse()
+        .find((row) => row.top < givenNamesLabel.labelRow!.top)
+    : nameRows[0];
+  const surname =
+    surnameLabel.value ??
+    (nameRowBeforeGivenLabel ? rowText(nameRowBeforeGivenLabel) : null);
+  const givenNames =
+    givenNamesLabel.value ??
+    nameRows.find((row) => rowText(row) !== surname)?.text ??
+    null;
 
   const placeRow = visualRows.find((row) =>
     /\b[A-Z][A-Z .'-]{2,}\s*,?\s*PAK\b/i.test(rowText(row))
@@ -807,13 +847,13 @@ export function parsePassportText(
     null;
 
   const surname =
-    visual.surname ??
     mrz.surname.value ??
+    visual.surname ??
     null;
 
   const givenNames =
-    visual.givenNames ??
     mrz.givenNames.value ??
+    visual.givenNames ??
     null;
 
   const nationality =

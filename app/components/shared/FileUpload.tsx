@@ -37,6 +37,7 @@ interface FileUploadProps {
   buttonText?: string;
   helperText?: string;
   icon?: React.ReactNode;
+  completedLabel?: string;
 
   // Show image preview when an image is uploaded.
   showPreview?: boolean;
@@ -58,6 +59,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
   buttonText = "Browse files",
   helperText = "Supported files will depend on the selected file type",
   icon,
+  completedLabel,
 
   showPreview = false,
 }) => {
@@ -69,6 +71,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
   const isPremium = variant === "premium";
   const hasFiles = uploadedFiles.length > 0;
+  const hasCompletedUpload = !hasFiles && Boolean(completedLabel);
 
   const handleFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -213,7 +216,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         onDrop={handleDrop}
         style={{ minHeight: height }}
         className={`relative flex w-full flex-col justify-center overflow-hidden rounded-2xl transition-all duration-300 ${
-          hasFiles
+          hasFiles || hasCompletedUpload
             ? "border border-brand/25 bg-brand-soft/40 p-4"
             : isPremium
               ? `cursor-pointer border ${
@@ -229,14 +232,14 @@ const FileUpload: React.FC<FileUploadProps> = ({
         }`}
       >
         {/* BACKGROUND DECORATION */}
-        {!hasFiles && (
+        {!hasFiles && !hasCompletedUpload && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -right-16 -top-16 h-32 w-32 rounded-full bg-brand/[0.025]" />
             <div className="absolute -bottom-20 -left-16 h-36 w-36 rounded-full bg-brand/[0.025]" />
           </div>
         )}
 
-        {!hasFiles ? (
+        {!hasFiles && !hasCompletedUpload ? (
           // EMPTY / UPLOAD STATE
           <div className="relative z-10 flex flex-col items-center justify-center">
             {/* ICON */}
@@ -334,7 +337,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               {helperText}
             </p>
           </div>
-        ) : (
+        ) : hasFiles ? (
           // UPLOADED STATE
           <div className="w-full">
             {uploadedFiles.map((file, index) => {
@@ -409,6 +412,35 @@ const FileUpload: React.FC<FileUploadProps> = ({
                   : "File ready to upload"}
               </span>
 
+              <button
+                type="button"
+                onClick={handleBrowse}
+                className="text-[11px] font-semibold text-brand transition-colors hover:text-brand/80"
+              >
+                Change file
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full">
+            <div
+              className={`flex items-center gap-3 rounded-xl border border-line bg-surface-raised ${
+                isPremium ? "p-3.5 sm:p-4" : "p-3"
+              }`}
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <CheckCircle2 className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1 text-left">
+                <p className="truncate text-sm font-semibold text-strong">{completedLabel}</p>
+                <span className="mt-1 flex items-center gap-1 text-[11px] font-medium text-brand">
+                  <CheckCircle2 className="h-3 w-3" />
+                  Processed
+                </span>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between px-1">
+              <span className="text-[11px] text-subtle">You can upload a replacement document.</span>
               <button
                 type="button"
                 onClick={handleBrowse}

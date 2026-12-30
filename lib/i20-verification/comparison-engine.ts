@@ -77,21 +77,61 @@ function normalizeCountry(value: unknown): string | null {
   return aliases[normalized] ?? normalized;
 }
 
-function normalizedDate(value: unknown): string | null {
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? trimmed : null;
+function normalizeDateText(value: string): string | null {
+  const trimmed = value.trim();
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (isoMatch) {
+    return isoDate(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
   }
-  if (!value || typeof value !== "object") return null;
 
-  const record = value as { iso?: unknown; normalized?: unknown };
-  const date =
-    typeof record.iso === "string"
-      ? record.iso
-      : typeof record.normalized === "string"
-        ? record.normalized
-        : null;
-  return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  const numericMatch = trimmed.match(/^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})$/);
+  if (!numericMatch) return null;
+
+  const first = Number(numericMatch[1]);
+  const second = Number(numericMatch[3]);
+  const year = Number(numericMatch[4]);
+  const month = first > 12 && second <= 12 ? second : first;
+  const day = first > 12 && second <= 12 ? first : second;
+  return isoDate(year, month, day);
+}
+
+function isoDate(year: number, month: number, day: number): string | null {
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  const normalized =
+    `${String(year).padStart(4, "0")}-` +
+    `${String(month).padStart(2, "0")}-` +
+    String(day).padStart(2, "0");
+  const date = new Date(`${normalized}T00:00:00.000Z`);
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() + 1 !== month ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return normalized;
+}
+
+function normalizedDate(value: unknown): string | null {
+  if (typeof value === "string") return normalizeDateText(value);
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+
+  const record = value as {
+    iso?: unknown;
+    normalized?: unknown;
+    raw?: unknown;
+    original?: unknown;
+  };
+  for (const candidate of [record.iso, record.normalized, record.raw, record.original]) {
+    if (typeof candidate !== "string") continue;
+    const date = normalizeDateText(candidate);
+    if (date) return date;
+  }
+
+  return null;
 }
 
 function readableDate(value: unknown): string | null {
