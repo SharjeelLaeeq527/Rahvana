@@ -19,6 +19,12 @@ export const TOOL_THEMES: Record<ToolThemeKey, ToolThemePalette> = {
     accentDark: "#5A1F30",
     accentTint: "#F7E6EA",
   },
+  // I-20 Verification: Deep teal / document review
+  i20: {
+    accent: "#0F8F80",
+    accentDark: "#123B38",
+    accentTint: "#E4F2EF",
+  },
   // Interview Prep: Regal Purple
   interview: {
     accent: "#6A4C93",
