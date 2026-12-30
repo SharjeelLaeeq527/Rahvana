@@ -690,6 +690,219 @@ const generateUSDriversLicensesFields = (startIndex: number, endIndex: number): 
   return fields;
 };
 
+const generateImmediateRelativesFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const surnameKey = i === 1 ? "S08-Q022_RelativeSurname" : `S08-Q022_RelativeSurname_${i}`;
+    const givenKey =
+      i === 1 ? "S08-Q022_RelativeGivenNames" : `S08-Q022_RelativeGivenNames_${i}`;
+    const relationshipKey =
+      i === 1 ? "S08-Q022_RelativeRelationship" : `S08-Q022_RelativeRelationship_${i}`;
+    const statusKey = i === 1 ? "S08-Q022_RelativeStatus" : `S08-Q022_RelativeStatus_${i}`;
+
+    fields.push({
+      key: `S08-ImmediateRelative_${i}_note`,
+      pdfKey: "",
+      label: `Immediate Relative in U.S. ${i}`,
+      type: "hidden",
+      section: "SECTION 9: Family Information - Immediate Relatives",
+      condition: (data: Record<string, string>) =>
+        data["S08-Q021_ImmediateRelativesInUS"] === "Yes" &&
+        Number(data["S08-ImmediateRelatives_count"]) >= i,
+      subQuestions: [
+        {
+          key: surnameKey,
+          pdfKey: surnameKey,
+          label: "What is your relative's last name?",
+          originalLabel: "Surnames",
+          type: "text",
+          section: "SECTION 9: Family Information - Immediate Relatives",
+          placeholder: "Enter last name",
+        },
+        {
+          key: givenKey,
+          pdfKey: givenKey,
+          label: "What are your relative's given names?",
+          originalLabel: "Given Names",
+          type: "text",
+          section: "SECTION 9: Family Information - Immediate Relatives",
+          placeholder: "Enter given names",
+        },
+        {
+          key: relationshipKey,
+          pdfKey: relationshipKey,
+          label: "What is your relationship to this relative?",
+          originalLabel: "Relationship to You",
+          type: "dropdown",
+          section: "SECTION 9: Family Information - Immediate Relatives",
+          placeholder: "Select relationship",
+          options: [
+            { label: "SPOUSE", value: "SPOUSE" },
+            { label: "FIANCE/FIANCEE", value: "FIANCE/FIANCEE" },
+            { label: "CHILD", value: "CHILD" },
+            { label: "SIBLING", value: "SIBLING" },
+          ],
+        },
+        {
+          key: statusKey,
+          pdfKey: statusKey,
+          label: "What is your relative's immigration status in the United States?",
+          originalLabel: "Relative's Status",
+          type: "dropdown",
+          section: "SECTION 9: Family Information - Immediate Relatives",
+          placeholder: "Select immigration status",
+          options: [
+            { label: "U.S. CITIZEN", value: "U.S. CITIZEN" },
+            {
+              label: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+              value: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+            },
+            { label: "NONIMMIGRANT", value: "NONIMMIGRANT" },
+            { label: "OTHER/I DON'T KNOW", value: "OTHER/I DON'T KNOW" },
+          ],
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
+const generateFormerSpousesFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const suffix = i === 1 ? "" : `_${i}`;
+    const surnameKey = `S08-Q051_FormerSpouseSurname${suffix}`;
+    const givenKey = `S08-Q051_FormerSpouseGivenNames${suffix}`;
+    const dobKey = `S08-Q051_FormerSpouseDOB${suffix}`;
+    const nationalityKey = `S08-Q051_FormerSpouseNationality${suffix}`;
+    const birthCityKey = `S08-Q051_FormerSpouseBirthCity${suffix}`;
+    const birthCityUnknownKey = `S08-Q051_FormerSpouseBirthCityUnknown${suffix}`;
+    const birthCountryKey = `S08-Q051_FormerSpouseBirthCountry${suffix}`;
+    const marriageDateKey = `S08-Q051_DateOfMarriage${suffix}`;
+    const marriageEndDateKey = `S08-Q051_DateMarriageEnded${suffix}`;
+    const howEndedKey = `S08-Q051_HowMarriageEnded${suffix}`;
+    const terminatedCountryKey = `S08-Q051_MarriageTerminatedCountry${suffix}`;
+
+    fields.push({
+      key: `S08-FormerSpouse_${i}_note`,
+      pdfKey: "",
+      label: `Former Spouse ${i}`,
+      type: "hidden",
+      section: "SECTION 12: Family Information - Former Spouse",
+      condition: (data: Record<string, string>) =>
+        data["S08-Q049_HasFormerSpouses"] === "Yes" &&
+        Number(data["S08-Q050_NumberOfFormerSpouses"]) >= i,
+      subQuestions: [
+        {
+          key: surnameKey,
+          pdfKey: surnameKey,
+          label: "What was your former spouse's last name?",
+          originalLabel: "Surnames",
+          type: "text",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Former spouse's last name",
+        },
+        {
+          key: givenKey,
+          pdfKey: givenKey,
+          label: "What were your former spouse's given names?",
+          originalLabel: "Given Names",
+          type: "text",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Former spouse's given names",
+        },
+        {
+          key: dobKey,
+          pdfKey: dobKey,
+          label: "What was your former spouse's date of birth?",
+          originalLabel: "Date of Birth",
+          type: "date",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "DD-MMM-YYYY",
+        },
+        {
+          key: nationalityKey,
+          pdfKey: nationalityKey,
+          label: "What was your former spouse's nationality?",
+          originalLabel: "Country/Region of Origin (Nationality)",
+          type: "dropdown",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Select nationality",
+          options: [],
+        },
+        {
+          key: birthCityKey,
+          pdfKey: birthCityKey,
+          label: "In which city or town was your former spouse born?",
+          originalLabel: "City",
+          type: "text",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Enter city of birth",
+        },
+        {
+          key: birthCityUnknownKey,
+          pdfKey: birthCityUnknownKey,
+          label: "Do Not Know",
+          originalLabel: "Do Not Know",
+          type: "checkbox",
+          section: "SECTION 12: Family Information - Former Spouse",
+          condition: (data: Record<string, string>) => !data[birthCityKey]?.trim(),
+        },
+        {
+          key: birthCountryKey,
+          pdfKey: birthCountryKey,
+          label: "In which country or region was your former spouse born?",
+          originalLabel: "Country/Region",
+          type: "dropdown",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Select country/region",
+          options: [],
+        },
+        {
+          key: marriageDateKey,
+          pdfKey: marriageDateKey,
+          label: "When did you marry your former spouse?",
+          originalLabel: "Date of Marriage",
+          type: "date",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "DD-MMM-YYYY",
+        },
+        {
+          key: marriageEndDateKey,
+          pdfKey: marriageEndDateKey,
+          label: "When did your marriage with this spouse end?",
+          originalLabel: "Date Marriage Ended",
+          type: "date",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "DD-MMM-YYYY",
+        },
+        {
+          key: howEndedKey,
+          pdfKey: howEndedKey,
+          label: "How did your marriage end?",
+          originalLabel: "How the Marriage Ended",
+          type: "textarea",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Briefly explain how the marriage ended",
+          tooltip: `- Briefly explain whether the marriage ended through divorce, annulment, or another circumstance
+- Provide accurate information consistent with your legal documents`,
+        },
+        {
+          key: terminatedCountryKey,
+          pdfKey: terminatedCountryKey,
+          label: "In which country or region was your marriage terminated?",
+          originalLabel: "Country/Region Marriage was Terminated",
+          type: "dropdown",
+          section: "SECTION 12: Family Information - Former Spouse",
+          placeholder: "Select country/region",
+          options: [],
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
 export const formFields: Field[] = [
   // ============================================================
   // SECTION 1: PERSONAL INFORMATION 1
@@ -1486,9 +1699,29 @@ export const formFields: Field[] = [
     section: "SECTION 3: TRAVEL INFORMATION",
     placeholder: "Select relationship",
     tooltip: `- Select how the person paying for your trip is related to you`,
-    options: [],
-    condition: (data: Record<string, string>) => data["TRAVEL_Q002_Payer"] === "OTHER PERSON",
+    options: [
+        { label: "PARENT", value: "PARENT" },
+            { label: "SPOUSE", value: "SPOUSE" },
+            { label: "CHILD", value: "CHILD" },
+            { label: "OTHER RELATIVE", value: "OTHER RELATIVE" },
+            { label: "FRIEND", value: "FRIEND" },
+            { label: "BUSINESS ASSOCIATE", value: "BUSINESS ASSOCIATE" },
+            { label: "OTHER", value: "OTHER" },
+    ],
   },
+  {
+    key: "TRAVEL_Q007_PayerRelationshipOther",
+    pdfKey: "TRAVEL_Q007_PayerRelationshipOther",
+    label: "Please specify your relationship to the person paying for your trip.",
+    originalLabel: "Other Relationship",
+    type: "text",
+    section: "SECTION 3: TRAVEL INFORMATION",
+    placeholder: "Specify relationship",
+    tooltip: `- Specify how the person paying for your trip is related to you`,
+    condition: (data: Record<string, string>) =>
+      data["TRAVEL_Q007_PayerRelationship"] === "OTHER",
+  },
+
   {
     key: "TRAVEL_Q008_PayerSameAddress",
     pdfKey: "TRAVEL_Q008_PayerSameAddress",
@@ -2752,6 +2985,706 @@ export const formFields: Field[] = [
     condition: (data: Record<string, string>) =>
       !data["S07-Q013_ContactEmail"]?.trim(),
   },
+
+  // ============================================================
+  // SECTION 9: FAMILY INFORMATION - RELATIVES
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // 1. FATHER'S INFORMATION
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q001_FatherSurname",
+    pdfKey: "S08-Q001_FatherSurname",
+    label: "What is your father's last name?",
+    originalLabel: "Surnames",
+    type: "text",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Father's last name",
+    tooltip:
+      "Enter your biological father's surname. If you are adopted, provide your adoptive father's information. Select Do Not Know if you do not know his surname.",
+  },
+  {
+    key: "S08-Q002_FatherSurnameUnknown",
+    pdfKey: "S08-Q002_FatherSurnameUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q001_FatherSurname"]?.trim(),
+  },
+  {
+    key: "S08-Q003_FatherGivenNames",
+    pdfKey: "S08-Q003_FatherGivenNames",
+    label: "What are your father's given names?",
+    originalLabel: "Given Names",
+    type: "text",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Father's given names",
+    tooltip: "Enter your father's first and middle names, if applicable.",
+  },
+  {
+    key: "S08-Q004_FatherGivenNamesUnknown",
+    pdfKey: "S08-Q004_FatherGivenNamesUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q003_FatherGivenNames"]?.trim(),
+  },
+  {
+    key: "S08-Q005_FatherDOB",
+    pdfKey: "S08-Q005_FatherDOB",
+    label: "What is your father's date of birth?",
+    originalLabel: "Date of Birth",
+    type: "date",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "DD-MMM-YYYY",
+    tooltip:
+      "Enter your father's date of birth. Select Do Not Know if you do not know his exact date of birth.",
+  },
+  {
+    key: "S08-Q006_FatherDOBUnknown",
+    pdfKey: "S08-Q006_FatherDOBUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q005_FatherDOB"]?.trim(),
+  },
+  {
+    key: "S08-Q007_FatherLiving",
+    pdfKey: "S08-Q007_FatherLiving",
+    label: "Is your father still living?",
+    originalLabel: "Is your father still living?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Relatives",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q007_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q007_No" },
+    ],
+  },
+  {
+    key: "S08-Q008_FatherDeathYear",
+    pdfKey: "S08-Q008_FatherDeathYear",
+    label: "In which year did your father pass away?",
+    originalLabel: "Year of Death",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 4,
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "YYYY",
+    tooltip: "Enter the year your father passed away.",
+    condition: (data: Record<string, string>) => data["S08-Q007_FatherLiving"] === "No",
+  },
+  {
+    key: "S08-Q009_FatherInUS",
+    pdfKey: "S08-Q009_FatherInUS",
+    label: "Is your father currently in the United States?",
+    originalLabel: "Is your father in the U.S.?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Relatives",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q009_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q009_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S08-Q007_FatherLiving"] === "Yes",
+  },
+  {
+    key: "S08-Q010_FatherStatus",
+    pdfKey: "S08-Q010_FatherStatus",
+    label: "What is your father's immigration status in the United States?",
+    originalLabel: "Father's Status",
+    type: "dropdown",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Select immigration status",
+    options: [
+      { label: "U.S. CITIZEN", value: "U.S. CITIZEN" },
+      {
+        label: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+        value: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+      },
+      { label: "NONIMMIGRANT", value: "NONIMMIGRANT" },
+      { label: "OTHER/I DON'T KNOW", value: "OTHER/I DON'T KNOW" },
+    ],
+    condition: (data: Record<string, string>) =>
+      data["S08-Q007_FatherLiving"] === "Yes" && data["S08-Q009_FatherInUS"] === "Yes",
+  },
+
+  // ------------------------------------------------------------
+  // 2. MOTHER'S INFORMATION
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q011_MotherSurname",
+    pdfKey: "S08-Q011_MotherSurname",
+    label: "What is your mother's last name?",
+    originalLabel: "Surnames",
+    type: "text",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Mother's last name",
+    tooltip:
+      "Enter your biological mother's surname. If you are adopted, provide your adoptive mother's information.",
+  },
+  {
+    key: "S08-Q012_MotherSurnameUnknown",
+    pdfKey: "S08-Q012_MotherSurnameUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q011_MotherSurname"]?.trim(),
+  },
+  {
+    key: "S08-Q013_MotherGivenNames",
+    pdfKey: "S08-Q013_MotherGivenNames",
+    label: "What are your mother's given names?",
+    originalLabel: "Given Names",
+    type: "text",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Mother's given names",
+    tooltip: "Enter your mother's first and middle names, if applicable.",
+  },
+  {
+    key: "S08-Q014_MotherGivenNamesUnknown",
+    pdfKey: "S08-Q014_MotherGivenNamesUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q013_MotherGivenNames"]?.trim(),
+  },
+  {
+    key: "S08-Q015_MotherDOB",
+    pdfKey: "S08-Q015_MotherDOB",
+    label: "What is your mother's date of birth?",
+    originalLabel: "Date of Birth",
+    type: "date",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "DD-MMM-YYYY",
+  },
+  {
+    key: "S08-Q016_MotherDOBUnknown",
+    pdfKey: "S08-Q016_MotherDOBUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 9: Family Information - Relatives",
+    condition: (data: Record<string, string>) => !data["S08-Q015_MotherDOB"]?.trim(),
+  },
+  {
+    key: "S08-Q017_MotherLiving",
+    pdfKey: "S08-Q017_MotherLiving",
+    label: "Is your mother still living?",
+    originalLabel: "Is your mother still living?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Relatives",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q017_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q017_No" },
+    ],
+  },
+  {
+    key: "S08-Q018_MotherDeathYear",
+    pdfKey: "S08-Q018_MotherDeathYear",
+    label: "In which year did your mother pass away?",
+    originalLabel: "Year of Death",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 4,
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "YYYY",
+    condition: (data: Record<string, string>) => data["S08-Q017_MotherLiving"] === "No",
+  },
+  {
+    key: "S08-Q019_MotherInUS",
+    pdfKey: "S08-Q019_MotherInUS",
+    label: "Is your mother currently in the United States?",
+    originalLabel: "Is your mother in the U.S.?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Relatives",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q019_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q019_No" },
+    ],
+    condition: (data: Record<string, string>) => data["S08-Q017_MotherLiving"] === "Yes",
+  },
+  {
+    key: "S08-Q020_MotherStatus",
+    pdfKey: "S08-Q020_MotherStatus",
+    label: "What is your mother's immigration status in the United States?",
+    originalLabel: "Mother's Status",
+    type: "dropdown",
+    section: "SECTION 9: Family Information - Relatives",
+    placeholder: "Select immigration status",
+    options: [
+      { label: "U.S. CITIZEN", value: "U.S. CITIZEN" },
+      {
+        label: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+        value: "U.S. LEGAL PERMANENT RESIDENT (LPR)",
+      },
+      { label: "NONIMMIGRANT", value: "NONIMMIGRANT" },
+      { label: "OTHER/I DON'T KNOW", value: "OTHER/I DON'T KNOW" },
+    ],
+    condition: (data: Record<string, string>) =>
+      data["S08-Q017_MotherLiving"] === "Yes" && data["S08-Q019_MotherInUS"] === "Yes",
+  },
+
+  // ------------------------------------------------------------
+  // 3. IMMEDIATE RELATIVES IN THE UNITED STATES
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q021_ImmediateRelativesInUS",
+    pdfKey: "S08-Q021_ImmediateRelativesInUS",
+    label: "Do you have any immediate relatives, not including parents, in the United States?",
+    originalLabel:
+      "Do you have any immediate relatives, not including parents, in the United States?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Immediate Relatives",
+    tooltip: `Immediate relatives for this question means:
+- Fiancé or fiancée
+- Spouse (husband or wife)
+- Child (son or daughter)
+- Sibling (brother or sister)
+
+Select Yes if you have any of these relatives in the United States.`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q021_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q021_No" },
+    ],
+  },
+  {
+    key: "S08-ImmediateRelatives_count",
+    pdfKey: "",
+    label: "How many immediate relatives do you have in the United States?",
+    type: "text",
+    section: "SECTION 9: Family Information - Immediate Relatives",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    placeholder: "E.g. 1, 2, 3...",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q021_ImmediateRelativesInUS"] === "Yes",
+  },
+  ...generateImmediateRelativesFields(1, 9),
+
+  // ------------------------------------------------------------
+  // 4. OTHER RELATIVES IN THE UNITED STATES
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q023_OtherRelativesInUS",
+    pdfKey: "S08-Q023_OtherRelativesInUS",
+    label: "Do you have any other relatives in the United States?",
+    originalLabel: "Do you have any other relatives in the United States?",
+    type: "radio",
+    section: "SECTION 9: Family Information - Other Relatives",
+    tooltip:
+      "This question covers relatives other than your parents and the immediate relatives listed in the previous question, such as grandparents, aunts, uncles, cousins, or in-laws.",
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q023_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q023_No" },
+    ],
+  },
+
+  // ============================================================
+  // SECTION 10: FAMILY INFORMATION - SPOUSE
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // 1. SPOUSE'S FULL NAME
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q024_SpouseSurname",
+    pdfKey: "S08-Q024_SpouseSurname",
+    label: "What is your spouse's last name (including maiden name)?",
+    originalLabel: "Spouse's Surnames",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Spouse's last name",
+    tooltip: `- Enter your current spouse's surname
+- Include your spouse's maiden name where applicable
+- Enter the name even if your spouse will not travel with you`,
+  },
+  {
+    key: "S08-Q025_SpouseGivenNames",
+    pdfKey: "S08-Q025_SpouseGivenNames",
+    label: "What are your spouse's given names?",
+    originalLabel: "Spouse's Given Names",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Spouse's first and middle names",
+    tooltip: "Enter your spouse's first and middle names, as applicable.",
+  },
+  {
+    key: "S08-Q026_SpouseDOB",
+    pdfKey: "S08-Q026_SpouseDOB",
+    label: "What is your spouse's date of birth?",
+    originalLabel: "Spouse's Date of Birth",
+    type: "date",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: "Enter your spouse's date of birth using the format shown in the form.",
+  },
+  {
+    key: "S08-Q027_SpouseNationality",
+    pdfKey: "S08-Q027_SpouseNationality",
+    label: "What is your spouse's nationality?",
+    originalLabel: "Spouse's Country/Region of Origin (Nationality)",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Enter nationality",
+    tooltip: "Select your spouse's country or region of nationality.",
+  },
+
+  // ------------------------------------------------------------
+  // 2. SPOUSE'S PLACE OF BIRTH
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q028_SpouseBirthCity",
+    pdfKey: "S08-Q028_SpouseBirthCity",
+    label: "In which city or town was your spouse born?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Enter city of birth",
+    tooltip: "Enter the city or town where your spouse was born.",
+  },
+  {
+    key: "S08-Q029_SpouseBirthCityUnknown",
+    pdfKey: "S08-Q029_SpouseBirthCityUnknown",
+    label: "Do Not Know",
+    originalLabel: "Do Not Know",
+    type: "checkbox",
+    section: "SECTION 10: Family Information - Spouse",
+    tooltip: "Select this if you do not know your spouse's city of birth.",
+    condition: (data: Record<string, string>) => !data["S08-Q028_SpouseBirthCity"]?.trim(),
+  },
+  {
+    key: "S08-Q030_SpouseBirthCountry",
+    pdfKey: "S08-Q030_SpouseBirthCountry",
+    label: "In which country or region was your spouse born?",
+    originalLabel: "Country/Region",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Select country/region",
+    tooltip: "Select the country or region where your spouse was born.",
+  },
+
+  // ------------------------------------------------------------
+  // 3. SPOUSE'S ADDRESS
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q031_SpouseAddressType",
+    pdfKey: "S08-Q031_SpouseAddressType",
+    label: "Where does your spouse currently live?",
+    originalLabel: "Spouse's Address",
+    type: "dropdown",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Select spouse's address",
+    tooltip: `- Select the option that best describes your spouse's current residential address
+- If your spouse lives with you, select SAME AS HOME ADDRESS
+- If your spouse lives at a different address, select OTHER (SPECIFY ADDRESS)`,
+    options: [
+      {
+        label: "SAME AS HOME ADDRESS",
+        value: "SAME AS HOME ADDRESS",
+        pdfKey: "S08-Q031_SAME_AS_HOME_ADDRESS",
+      },
+      {
+        label: "SAME AS MAILING ADDRESS",
+        value: "SAME AS MAILING ADDRESS",
+        pdfKey: "S08-Q031_SAME_AS_MAILING_ADDRESS",
+      },
+      {
+        label: "SAME AS U.S. CONTACT ADDRESS",
+        value: "SAME AS U.S. CONTACT ADDRESS",
+        pdfKey: "S08-Q031_SAME_AS_US_CONTACT_ADDRESS",
+      },
+      {
+        label: "DO NOT KNOW",
+        value: "DO NOT KNOW",
+        pdfKey: "S08-Q031_DO_NOT_KNOW",
+      },
+      {
+        label: "OTHER (SPECIFY ADDRESS)",
+        value: "OTHER (SPECIFY ADDRESS)",
+        pdfKey: "S08-Q031_OTHER",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------
+  // 4. SPOUSE'S ADDRESS - ADDITIONAL DETAILS
+  // Display only when OTHER (SPECIFY ADDRESS) is selected.
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q032_SpouseStreetAddress1",
+    pdfKey: "S08-Q032_SpouseStreetAddress1",
+    label: "What is your spouse's street address?",
+    originalLabel: "Street Address (Line 1)",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Street address",
+    tooltip: `- Enter your spouse's residential street address
+- Include house or building number and street name
+- P.O. Box numbers are not allowed`,
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+  {
+    key: "S08-Q033_SpouseStreetAddress2",
+    pdfKey: "S08-Q033_SpouseStreetAddress2",
+    label: "Does your spouse's address have additional details? (Optional)",
+    originalLabel: "Street Address (Line 2)",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Apartment, suite, unit, building, etc.",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+  {
+    key: "S08-Q034_SpouseCity",
+    pdfKey: "S08-Q034_SpouseCity",
+    label: "In which city does your spouse live?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Enter city",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+  {
+    key: "S08-Q035_SpouseStateProvince",
+    pdfKey: "S08-Q035_SpouseStateProvince",
+    label: "In which state or province does your spouse live?",
+    originalLabel: "State/Province",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Enter state or province",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+  {
+    key: "S08-Q036_SpouseStateNotApplicable",
+    pdfKey: "S08-Q036_SpouseStateNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 10: Family Information - Spouse",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)" &&
+      !data["S08-Q035_SpouseStateProvince"]?.trim(),
+  },
+  {
+    key: "S08-Q037_SpousePostalCode",
+    pdfKey: "S08-Q037_SpousePostalCode",
+    label: "What is the postal code or ZIP Code of your spouse's address?",
+    originalLabel: "Postal Zone/ZIP Code",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Enter postal code",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+  {
+    key: "S08-Q038_SpousePostalCodeNotApplicable",
+    pdfKey: "S08-Q038_SpousePostalCodeNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 10: Family Information - Spouse",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)" &&
+      !data["S08-Q037_SpousePostalCode"]?.trim(),
+  },
+  {
+    key: "S08-Q039_SpouseAddressCountry",
+    pdfKey: "S08-Q039_SpouseAddressCountry",
+    label: "In which country or region does your spouse live?",
+    originalLabel: "Country/Region",
+    type: "text",
+    section: "SECTION 10: Family Information - Spouse",
+    placeholder: "Select country/region",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q031_SpouseAddressType"] === "OTHER (SPECIFY ADDRESS)",
+  },
+
+  // ============================================================
+  // SECTION 11: FAMILY INFORMATION - FIANCÉ / FIANCÉE
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // 1. FIANCÉ / FIANCÉE FULL NAME
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q040_FianceSurname",
+    pdfKey: "S08-Q040_FianceSurname",
+    label: "What is your fiancé(e)'s last name (including maiden name)?",
+    originalLabel: "Fiancé/Fiancée's Surnames",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Fiancé(e)'s last name",
+    tooltip: `- Enter your fiancé(e)'s surname
+- Include maiden name where applicable
+- Use the spelling shown on their official documents`,
+  },
+  {
+    key: "S08-Q041_FianceGivenNames",
+    pdfKey: "S08-Q041_FianceGivenNames",
+    label: "What are your fiancé(e)'s given names?",
+    originalLabel: "Fiancé/Fiancée's Given Names",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Fiancé(e)'s first and middle names",
+    tooltip: "Enter your fiancé(e)'s first and middle names, if applicable.",
+  },
+  {
+    key: "S08-Q042_FianceDOB",
+    pdfKey: "S08-Q042_FianceDOB",
+    label: "What is your fiancé(e)'s date of birth?",
+    originalLabel: "Fiancé/Fiancée's Date of Birth",
+    type: "date",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "DD-MMM-YYYY",
+    tooltip: "Enter your fiancé(e)'s date of birth in the format shown on the DS-160.",
+  },
+
+  // ------------------------------------------------------------
+  // 2. FIANCÉ / FIANCÉE ADDRESS
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q043_FianceStreetAddress1",
+    pdfKey: "S08-Q043_FianceStreetAddress1",
+    label: "What is your fiancé(e)'s street address?",
+    originalLabel: "Street Address (Line 1)",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "House number and street name",
+    tooltip: `- Enter your fiancé(e)'s residential street address
+- Include the house or building number and street name
+- P.O. Box numbers are not allowed`,
+  },
+  {
+    key: "S08-Q044_FianceStreetAddress2",
+    pdfKey: "S08-Q044_FianceStreetAddress2",
+    label: "Does your fiancé(e)'s address have additional details? (Optional)",
+    originalLabel: "Street Address (Line 2) (Optional)",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Apartment, suite, unit, building, etc.",
+  },
+  {
+    key: "S08-Q045_FianceCity",
+    pdfKey: "S08-Q045_FianceCity",
+    label: "In which city does your fiancé(e) live?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Enter city",
+  },
+  {
+    key: "S08-Q046_FianceStateProvince",
+    pdfKey: "S08-Q046_FianceStateProvince",
+    label: "In which state or province does your fiancé(e) live?",
+    originalLabel: "State/Province",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Enter state or province",
+  },
+  {
+    key: "S08-Q046_FianceStateProvinceNotApplicable",
+    pdfKey: "S08-Q046_FianceStateProvinceNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    condition: (data: Record<string, string>) =>
+      !data["S08-Q046_FianceStateProvince"]?.trim(),
+  },
+  {
+    key: "S08-Q047_FiancePostalCode",
+    pdfKey: "S08-Q047_FiancePostalCode",
+    label: "What is the postal code or ZIP Code of your fiancé(e)'s address?",
+    originalLabel: "Postal Zone/ZIP Code",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Enter postal code or ZIP Code",
+  },
+  {
+    key: "S08-Q047_FiancePostalCodeNotApplicable",
+    pdfKey: "S08-Q047_FiancePostalCodeNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    condition: (data: Record<string, string>) =>
+      !data["S08-Q047_FiancePostalCode"]?.trim(),
+  },
+
+  // ------------------------------------------------------------
+  // 3. FIANCÉ / FIANCÉE OCCUPATION
+  // ------------------------------------------------------------
+
+  {
+    key: "S08-Q048_FianceOccupation",
+    pdfKey: "S08-Q048_FianceOccupation",
+    label: "What is your fiancé(e)'s occupation?",
+    originalLabel: "Fiancé/Fiancée's Occupation",
+    type: "text",
+    section: "SECTION 11: Family Information - Fiancé/Fiancée",
+    placeholder: "Enter occupation",
+    tooltip:
+      "Select the occupation that best describes your fiancé(e)'s current work or employment situation.",
+  },
+
+  // ============================================================
+  // SECTION 12: FAMILY INFORMATION - FORMER SPOUSE
+  // ============================================================
+
+  {
+    key: "S08-Q049_HasFormerSpouses",
+    pdfKey: "S08-Q049_HasFormerSpouses",
+    label: "Have you ever been married before?",
+    originalLabel: "Do you have any former spouses?",
+    type: "radio",
+    section: "SECTION 12: Family Information - Former Spouse",
+    tooltip: `- Select Yes if you have had one or more previous marriages
+- Select No if you have never had a previous spouse
+- This includes marriages that ended through divorce, annulment, or death`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q049_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q049_No" },
+    ],
+  },
+  {
+    key: "S08-Q050_NumberOfFormerSpouses",
+    pdfKey: "S08-Q050_NumberOfFormerSpouses",
+    label: "How many former spouses have you had?",
+    originalLabel: "Number of Former Spouses",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    section: "SECTION 12: Family Information - Former Spouse",
+    placeholder: "Enter number",
+    tooltip: `- Enter the total number of your former spouses
+- Include all previous marriages, not just your most recent marriage
+- Add the details of each former spouse separately`,
+    condition: (data: Record<string, string>) =>
+      data["S08-Q049_HasFormerSpouses"] === "Yes",
+  },
+  ...generateFormerSpousesFields(1, 5),
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -2778,6 +3711,24 @@ export const pdfSectionTitles: Record<string, string> = {
   "SECTION 7: Passport Information": "SECTION 7: PASSPORT INFORMATION",
   "SECTION 8: U.S. Point of Contact Information":
     "SECTION 8: U.S. POINT OF CONTACT INFORMATION",
+
+  // SECTION 9
+  "SECTION 9: Family Information - Relatives": "SECTION 9: FAMILY INFORMATION - RELATIVES",
+  "SECTION 9: Family Information - Immediate Relatives":
+    "SECTION 9: FAMILY INFORMATION - RELATIVES",
+  "SECTION 9: Family Information - Other Relatives":
+    "SECTION 9: FAMILY INFORMATION - RELATIVES",
+
+  // SECTION 10
+  "SECTION 10: Family Information - Spouse": "SECTION 10: FAMILY INFORMATION - SPOUSE",
+
+  // SECTION 11
+  "SECTION 11: Family Information - Fiancé/Fiancée":
+    "SECTION 11: FAMILY INFORMATION - FIANCÉ/FIANCÉE",
+
+  // SECTION 12
+  "SECTION 12: Family Information - Former Spouse":
+    "SECTION 12: FAMILY INFORMATION - FORMER SPOUSE",
 };
 
 export const getInitialFormData = () => {
@@ -2831,6 +3782,36 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Your U.S. point of contact",
     message:
       "Please provide the name, organization, relationship, address, and contact details for your point of contact in the United States.",
+  },
+  "SECTION 9: Family Information - Relatives": {
+    greeting: "Your parents' information",
+    message:
+      "Please provide your father's and mother's names, dates of birth, and whether they are living or currently in the United States.",
+  },
+  "SECTION 9: Family Information - Immediate Relatives": {
+    greeting: "Immediate relatives in the U.S.",
+    message:
+      "Tell us if you have a spouse, fiancé(e), child, or sibling currently in the United States.",
+  },
+  "SECTION 9: Family Information - Other Relatives": {
+    greeting: "Other relatives in the U.S.",
+    message:
+      "Let us know if you have any other relatives (such as grandparents, aunts, uncles, or cousins) in the United States.",
+  },
+  "SECTION 10: Family Information - Spouse": {
+    greeting: "Your spouse's information",
+    message:
+      "Please provide your spouse's full name, date of birth, nationality, place of birth, and current residential address.",
+  },
+  "SECTION 11: Family Information - Fiancé/Fiancée": {
+    greeting: "Your fiancé(e)'s information",
+    message:
+      "Please provide your fiancé(e)'s full name, date of birth, current residential address, and occupation.",
+  },
+  "SECTION 12: Family Information - Former Spouse": {
+    greeting: "Previous marriages",
+    message:
+      "Let us know if you have any former spouses and, if so, provide details about each previous marriage.",
   },
 };
 
