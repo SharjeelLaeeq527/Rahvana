@@ -903,6 +903,136 @@ const generateFormerSpousesFields = (startIndex: number, endIndex: number): Fiel
   return fields;
 };
 
+const generateChildrenFields = (startIndex: number, endIndex: number): Field[] => {
+  const fields: Field[] = [];
+  for (let i = startIndex; i <= endIndex; i++) {
+    const suffix = i === 1 ? "" : `_${i}`;
+    const surnameKey = `S08-Q058_ChildSurname${suffix}`;
+    const givenKey = `S08-Q058_ChildGivenNames${suffix}`;
+    const dobKey = `S08-Q058_ChildDOB${suffix}`;
+    const birthCityKey = `S08-Q058_ChildBirthCity${suffix}`;
+    const birthCityUnknownKey = `S08-Q058_ChildBirthCityUnknown${suffix}`;
+    const birthStateKey = `S08-Q058_ChildBirthStateProvince${suffix}`;
+    const birthStateNAKey = `S08-Q058_ChildBirthStateProvinceNotApplicable${suffix}`;
+    const birthCountryKey = `S08-Q058_ChildBirthCountry${suffix}`;
+    const travelingWithKey = `S08-Q058_ChildTravelingWithApplicant${suffix}`;
+    const travelingLaterKey = `S08-Q058_ChildTravelingLater${suffix}`;
+
+    fields.push({
+      key: `S08-Child_${i}_note`,
+      pdfKey: "",
+      label: `Child ${i}`,
+      type: "hidden",
+      section: "SECTION 14: Family Information - Children",
+      condition: (data: Record<string, string>) =>
+        data["S08-Q056_HasChildren"] === "Yes" &&
+        Number(data["S08-Q057_NumberOfChildren"]) >= i,
+      subQuestions: [
+        {
+          key: surnameKey,
+          pdfKey: surnameKey,
+          label: "What is your child's last name?",
+          originalLabel: "Surnames",
+          type: "text",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "Child's last name",
+          tooltip: "Enter your child's surname.",
+        },
+        {
+          key: givenKey,
+          pdfKey: givenKey,
+          label: "What are your child's given names?",
+          originalLabel: "Given Names",
+          type: "text",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "Child's first and middle names",
+          tooltip: "Enter your child's first and middle names.",
+        },
+        {
+          key: dobKey,
+          pdfKey: dobKey,
+          label: "When was your child born?",
+          originalLabel: "Date of Birth",
+          type: "date",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "DD-MMM-YYYY",
+        },
+        {
+          key: birthCityKey,
+          pdfKey: birthCityKey,
+          label: "In which city or town was your child born?",
+          originalLabel: "City",
+          type: "text",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "Enter city of birth",
+        },
+        {
+          key: birthCityUnknownKey,
+          pdfKey: birthCityUnknownKey,
+          label: "Do Not Know",
+          originalLabel: "Do Not Know",
+          type: "checkbox",
+          section: "SECTION 14: Family Information - Children",
+          condition: (data: Record<string, string>) => !data[birthCityKey]?.trim(),
+        },
+        {
+          key: birthStateKey,
+          pdfKey: birthStateKey,
+          label: "In which state or province was your child born?",
+          originalLabel: "State/Province",
+          type: "text",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "Enter state or province",
+        },
+        {
+          key: birthStateNAKey,
+          pdfKey: birthStateNAKey,
+          label: "Does Not Apply",
+          originalLabel: "Does Not Apply",
+          type: "checkbox",
+          section: "SECTION 14: Family Information - Children",
+          condition: (data: Record<string, string>) => !data[birthStateKey]?.trim(),
+        },
+        {
+          key: birthCountryKey,
+          pdfKey: birthCountryKey,
+          label: "In which country or region was your child born?",
+          originalLabel: "Country/Region",
+          type: "dropdown",
+          section: "SECTION 14: Family Information - Children",
+          placeholder: "Select country/region",
+          options: [],
+        },
+        {
+          key: travelingWithKey,
+          pdfKey: travelingWithKey,
+          label: "Is this child traveling to the United States with you?",
+          originalLabel: "Is this child traveling to the United States with you?",
+          type: "radio",
+          section: "SECTION 14: Family Information - Children",
+          options: [
+            { label: "Yes", value: "Yes", pdfKey: `${travelingWithKey}_Yes` },
+            { label: "No", value: "No", pdfKey: `${travelingWithKey}_No` },
+          ],
+        },
+        {
+          key: travelingLaterKey,
+          pdfKey: travelingLaterKey,
+          label: "Is this child traveling to the U.S. at a later date to join you?",
+          originalLabel: "Is this child traveling to the U.S. at a later date to join you?",
+          type: "radio",
+          section: "SECTION 14: Family Information - Children",
+          options: [
+            { label: "Yes", value: "Yes", pdfKey: `${travelingLaterKey}_Yes` },
+            { label: "No", value: "No", pdfKey: `${travelingLaterKey}_No` },
+          ],
+        },
+      ],
+    });
+  }
+  return fields;
+};
+
 export const formFields: Field[] = [
   // ============================================================
   // SECTION 1: PERSONAL INFORMATION 1
@@ -3685,6 +3815,396 @@ Select Yes if you have any of these relatives in the United States.`,
       data["S08-Q049_HasFormerSpouses"] === "Yes",
   },
   ...generateFormerSpousesFields(1, 5),
+
+  // ============================================================
+  // SECTION 13: FAMILY INFORMATION - DECEASED SPOUSE
+  // ============================================================
+
+  {
+    key: "S08-Q052_DeceasedSpouseSurname",
+    pdfKey: "S08-Q052_DeceasedSpouseSurname",
+    label: "What was your deceased spouse's last name?",
+    originalLabel: "Surnames",
+    type: "text",
+    section: "SECTION 13: Family Information - Deceased Spouse",
+    placeholder: "Last name",
+    condition: (data: Record<string, string>) =>
+      data["S01-Q011_MaritalStatus"]?.toUpperCase() === "WIDOWED",
+  },
+  {
+    key: "S08-Q053_DeceasedSpouseGivenNames",
+    pdfKey: "S08-Q053_DeceasedSpouseGivenNames",
+    label: "What were your deceased spouse's given names?",
+    originalLabel: "Given Names",
+    type: "text",
+    section: "SECTION 13: Family Information - Deceased Spouse",
+    placeholder: "First and middle names",
+    condition: (data: Record<string, string>) =>
+      data["S01-Q011_MaritalStatus"]?.toUpperCase() === "WIDOWED",
+  },
+  {
+    key: "S08-Q054_DateOfMarriage",
+    pdfKey: "S08-Q054_DateOfMarriage",
+    label: "When did you marry your deceased spouse?",
+    originalLabel: "Date of Marriage",
+    type: "date",
+    section: "SECTION 13: Family Information - Deceased Spouse",
+    placeholder: "DD-MMM-YYYY",
+    condition: (data: Record<string, string>) =>
+      data["S01-Q011_MaritalStatus"]?.toUpperCase() === "WIDOWED",
+  },
+  {
+    key: "S08-Q055_DateSpouseDied",
+    pdfKey: "S08-Q055_DateSpouseDied",
+    label: "When did your spouse pass away?",
+    originalLabel: "Date Spouse Died",
+    type: "date",
+    section: "SECTION 13: Family Information - Deceased Spouse",
+    placeholder: "DD-MMM-YYYY",
+    condition: (data: Record<string, string>) =>
+      data["S01-Q011_MaritalStatus"]?.toUpperCase() === "WIDOWED",
+  },
+
+  // ============================================================
+  // SECTION 14: FAMILY INFORMATION - CHILDREN
+  // ============================================================
+
+  {
+    key: "S08-Q056_HasChildren",
+    pdfKey: "S08-Q056_HasChildren",
+    label: "Do you have any children?",
+    originalLabel: "Do you have any children?",
+    type: "radio",
+    section: "SECTION 14: Family Information - Children",
+    tooltip: `- Select Yes if you have any children.
+- Select No if you do not have any children.
+- Include children regardless of whether they are traveling with you.`,
+    options: [
+      { label: "Yes", value: "Yes", pdfKey: "S08-Q056_Yes" },
+      { label: "No", value: "No", pdfKey: "S08-Q056_No" },
+    ],
+  },
+  {
+    key: "S08-Q057_NumberOfChildren",
+    pdfKey: "S08-Q057_NumberOfChildren",
+    label: "How many children do you have?",
+    originalLabel: "Number of children",
+    type: "text",
+    pattern: "[0-9]*",
+    inputMode: "numeric",
+    maxLength: 2,
+    section: "SECTION 14: Family Information - Children",
+    placeholder: "Enter number of children",
+    condition: (data: Record<string, string>) =>
+      data["S08-Q056_HasChildren"] === "Yes",
+  },
+  ...generateChildrenFields(1, 5),
+
+  // ============================================================
+  // SECTION 15: WORK / EDUCATION / TRAINING - PRESENT
+  // ============================================================
+
+  // ------------------------------------------------------------
+  // 1. PRIMARY OCCUPATION
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q001_PrimaryOccupation",
+    pdfKey: "S09-Q001_PrimaryOccupation",
+    label: "What is your primary occupation?",
+    originalLabel: "Primary Occupation",
+    type: "dropdown",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Select your primary occupation",
+    tooltip: `Select the category that best describes your current primary activity.
+
+- Choose your actual current occupation, not simply your educational qualification.
+- If you are not currently working, select NOT EMPLOYED.
+- If you are studying, select STUDENT.
+- If your occupation does not fit another category, select OTHER.`,
+    options: [
+      { label: "AGRICULTURE", value: "AGRICULTURE" },
+      { label: "ARTIST/PERFORMER", value: "ARTIST/PERFORMER" },
+      { label: "BUSINESS", value: "BUSINESS" },
+      { label: "COMMUNICATIONS", value: "COMMUNICATIONS" },
+      { label: "COMPUTER SCIENCE", value: "COMPUTER SCIENCE" },
+      { label: "CULINARY/FOOD SERVICES", value: "CULINARY/FOOD SERVICES" },
+      { label: "EDUCATION", value: "EDUCATION" },
+      { label: "ENGINEERING", value: "ENGINEERING" },
+      { label: "GOVERNMENT", value: "GOVERNMENT" },
+      { label: "HOMEMAKER", value: "HOMEMAKER" },
+      { label: "LEGAL PROFESSION", value: "LEGAL PROFESSION" },
+      { label: "MEDICAL/HEALTH", value: "MEDICAL/HEALTH" },
+      { label: "MILITARY", value: "MILITARY" },
+      { label: "NATURAL SCIENCE", value: "NATURAL SCIENCE" },
+      { label: "NOT EMPLOYED", value: "NOT EMPLOYED" },
+      { label: "PHYSICAL SCIENCES", value: "PHYSICAL SCIENCES" },
+      { label: "RELIGIOUS VOCATION", value: "RELIGIOUS VOCATION" },
+      { label: "RESEARCH", value: "RESEARCH" },
+      { label: "RETIRED", value: "RETIRED" },
+      { label: "SOCIAL SCIENCE", value: "SOCIAL SCIENCE" },
+      { label: "STUDENT", value: "STUDENT" },
+      { label: "OTHER", value: "OTHER" },
+    ],
+  },
+
+  // ------------------------------------------------------------
+  // 2. SPECIFY OTHER
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q002_SpecifyOther",
+    pdfKey: "S09-Q002_SpecifyOther",
+    label: "Please specify your occupation.",
+    originalLabel: "Specify Other",
+    type: "textarea",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Describe your occupation",
+    condition: (data: Record<string, string>) =>
+      data["S09-Q001_PrimaryOccupation"] === "OTHER",
+  },
+
+  // ------------------------------------------------------------
+  // 3. EXPLAIN CURRENT SITUATION
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q003_ExplainNotEmployed",
+    pdfKey: "S09-Q003_ExplainNotEmployed",
+    label: "Please explain your current situation.",
+    originalLabel: "Explain",
+    type: "textarea",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Explain your current situation",
+    condition: (data: Record<string, string>) =>
+      data["S09-Q001_PrimaryOccupation"] === "NOT EMPLOYED",
+  },
+
+  // ------------------------------------------------------------
+  // 4. PRESENT EMPLOYER OR SCHOOL NAME
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q004_PresentEmployerSchoolName",
+    pdfKey: "S09-Q004_PresentEmployerSchoolName",
+    label: "What is the name of your current employer or school?",
+    originalLabel: "Present Employer or School Name",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter employer or school name",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+
+  // ------------------------------------------------------------
+  // 5. PRESENT EMPLOYER OR SCHOOL ADDRESS
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q005_EmployerStreetAddress1",
+    pdfKey: "S09-Q005_EmployerStreetAddress1",
+    label: "What is the street address of your employer or school?",
+    originalLabel: "Street Address (Line 1)",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Street address",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q006_EmployerStreetAddress2",
+    pdfKey: "S09-Q006_EmployerStreetAddress2",
+    label: "Does the address have additional details? (Optional)",
+    originalLabel: "Street Address (Line 2) *Optional",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Apartment, suite, unit, building, etc.",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q007_EmployerCity",
+    pdfKey: "S09-Q007_EmployerCity",
+    label: "In which city is your employer or school located?",
+    originalLabel: "City",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter city",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q008_EmployerStateProvince",
+    pdfKey: "S09-Q008_EmployerStateProvince",
+    label: "In which state or province is your employer or school located?",
+    originalLabel: "State/Province",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter state or province",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q009_EmployerStateNotApplicable",
+    pdfKey: "S09-Q009_EmployerStateNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 15: Work / Education / Training - Present",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ) &&
+      !data["S09-Q008_EmployerStateProvince"]?.trim(),
+  },
+  {
+    key: "S09-Q010_EmployerPostalCode",
+    pdfKey: "S09-Q010_EmployerPostalCode",
+    label: "What is the postal code or ZIP Code of your employer or school?",
+    originalLabel: "Postal Zone/ZIP Code",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter postal code",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q011_EmployerPostalNotApplicable",
+    pdfKey: "S09-Q011_EmployerPostalNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 15: Work / Education / Training - Present",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ) &&
+      !data["S09-Q010_EmployerPostalCode"]?.trim(),
+  },
+  {
+    key: "S09-Q012_EmployerPhone",
+    pdfKey: "S09-Q012_EmployerPhone",
+    label: "What is the phone number of your employer or school?",
+    originalLabel: "Phone Number",
+    type: "text",
+    inputMode: "tel",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter phone number",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q013_EmployerCountry",
+    pdfKey: "S09-Q013_EmployerCountry",
+    label: "In which country or region is your employer or school located?",
+    originalLabel: "Country/Region",
+    type: "dropdown",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Select country/region",
+    options: [],
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+
+  // ------------------------------------------------------------
+  // 6. START DATE
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q014_EmploymentStartDate",
+    pdfKey: "S09-Q014_EmploymentStartDate",
+    label: "When did you start working at this employer or attending this school?",
+    originalLabel: "Start Date",
+    type: "date",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "DD-MMM-YYYY",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+
+  // ------------------------------------------------------------
+  // 7. MONTHLY INCOME
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q015_MonthlyIncome",
+    pdfKey: "S09-Q015_MonthlyIncome",
+    label: "What is your monthly income in your local currency?",
+    originalLabel: "Monthly Income in Local Currency (if employed)",
+    type: "text",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Enter monthly income",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
+  {
+    key: "S09-Q016_IncomeNotApplicable",
+    pdfKey: "S09-Q016_IncomeNotApplicable",
+    label: "Does Not Apply",
+    originalLabel: "Does Not Apply",
+    type: "checkbox",
+    section: "SECTION 15: Work / Education / Training - Present",
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ) &&
+      !data["S09-Q015_MonthlyIncome"]?.trim(),
+  },
+
+  // ------------------------------------------------------------
+  // 8. DUTIES / RESPONSIBILITIES
+  // ------------------------------------------------------------
+
+  {
+    key: "S09-Q017_CurrentDuties",
+    pdfKey: "S09-Q017_CurrentDuties",
+    label: "Briefly describe your duties or responsibilities.",
+    originalLabel: "Briefly describe your duties:",
+    type: "textarea",
+    section: "SECTION 15: Work / Education / Training - Present",
+    placeholder: "Describe your current job duties or responsibilities",
+    tooltip: `- Briefly explain your main responsibilities.
+- Use simple, factual language.
+- If you are a student, describe your course of study or educational activities where applicable.`,
+    condition: (data: Record<string, string>) =>
+      Boolean(data["S09-Q001_PrimaryOccupation"]) &&
+      !["HOMEMAKER", "NOT EMPLOYED", "RETIRED"].includes(
+        data["S09-Q001_PrimaryOccupation"]
+      ),
+  },
 ];
 
 export const pdfSectionTitles: Record<string, string> = {
@@ -3729,6 +4249,17 @@ export const pdfSectionTitles: Record<string, string> = {
   // SECTION 12
   "SECTION 12: Family Information - Former Spouse":
     "SECTION 12: FAMILY INFORMATION - FORMER SPOUSE",
+
+  // SECTION 13
+  "SECTION 13: Family Information - Deceased Spouse":
+    "SECTION 13: FAMILY INFORMATION - DECEASED SPOUSE",
+
+  // SECTION 14
+  "SECTION 14: Family Information - Children": "SECTION 14: FAMILY INFORMATION - CHILDREN",
+
+  // SECTION 15
+  "SECTION 15: Work / Education / Training - Present":
+    "SECTION 15: WORK / EDUCATION / TRAINING - PRESENT",
 };
 
 export const getInitialFormData = () => {
@@ -3812,6 +4343,21 @@ export const sectionIntroMessages: Record<string, { greeting: string; message: s
     greeting: "Previous marriages",
     message:
       "Let us know if you have any former spouses and, if so, provide details about each previous marriage.",
+  },
+  "SECTION 13: Family Information - Deceased Spouse": {
+    greeting: "Deceased spouse's information",
+    message:
+      "Please provide your deceased spouse's full name, date of marriage, and date of death.",
+  },
+  "SECTION 14: Family Information - Children": {
+    greeting: "Your children's information",
+    message:
+      "Let us know if you have any children and, if so, provide their personal details, birth information, and travel plans.",
+  },
+  "SECTION 15: Work / Education / Training - Present": {
+    greeting: "Your current work or education",
+    message:
+      "Please tell us about your primary occupation and, if employed or studying, your current employer or school details.",
   },
 };
 
