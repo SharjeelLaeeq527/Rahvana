@@ -60,9 +60,27 @@ const TITLE_FALLBACK: Record<string, string> = {
   "case-manager": "Dedicated Case Manager",
 };
 
+const FREE_TOOL_DETAILS: Record<string, { title: string; copy: string }> = {
+  "i20-document-verification": {
+    title: "I-20 Fact Check",
+    copy: "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review.",
+  },
+};
+
 function getAddon(slug: string): AddonMeta | undefined {
   const a = ADDONS.find((x) => x.id === slug);
-  if (!a) return undefined;
+  if (!a) {
+    const freeTool = FREE_TOOL_DETAILS[slug];
+    if (!freeTool) return undefined;
+    return {
+      title: freeTool.title,
+      price: 0,
+      unit: "free",
+      copy: freeTool.copy,
+      note: "",
+      kind: "tools",
+    };
+  }
   return {
     title: (a as { title?: string }).title ?? TITLE_FALLBACK[slug] ?? slug,
     price: a.price,
@@ -206,25 +224,29 @@ export default async function ResourceDetailPage({
               <p className="text-muted-foreground mt-5 text-[13px]">No reviews yet</p>
             )}
 
-            {/* Price — credits only, no $ price anywhere (per product decision) */}
-            <div className="mt-9 flex items-center gap-3.5">
-              <span
-                className="text-[44px] font-bold leading-none tracking-tight"
-                style={{ fontFamily: SERIF, color: TEAL_DARK }}
-              >
-                {credits}
-              </span>
-              <div className="flex items-center gap-2">
-                <CreditTypeIcon kind={addon.kind} size={38} />
-                <span className="text-muted-foreground flex flex-col text-[13px] font-medium leading-tight">
-                  <span className="font-semibold text-foreground/85">credits</span>
-                  {/* The Smart Form Filler is unlocked one form at a time. */}
-                  {walletItem?.resourceId === SMART_FORM_TOOL_ID && <span>per form unlock</span>}
-                  {/* Photo Booth is sold in packs of 2 photos. */}
-                  {walletItem?.resourceId === PHOTO_BOOTH_TOOL_ID && <span>for 2 photos</span>}
+            {/* Paid resources show credits; free tools are labeled without a price. */}
+            {addon.price > 0 ? (
+              <div className="mt-9 flex items-center gap-3.5">
+                <span
+                  className="text-[44px] font-bold leading-none tracking-tight"
+                  style={{ fontFamily: SERIF, color: TEAL_DARK }}
+                >
+                  {credits}
                 </span>
+                <div className="flex items-center gap-2">
+                  <CreditTypeIcon kind={addon.kind} size={38} />
+                  <span className="text-muted-foreground flex flex-col text-[13px] font-medium leading-tight">
+                    <span className="font-semibold text-foreground/85">credits</span>
+                    {/* The Smart Form Filler is unlocked one form at a time. */}
+                    {walletItem?.resourceId === SMART_FORM_TOOL_ID && <span>per form unlock</span>}
+                    {/* Photo Booth is sold in packs of 2 photos. */}
+                    {walletItem?.resourceId === PHOTO_BOOTH_TOOL_ID && <span>for 2 photos</span>}
+                  </span>
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="text-brand-text mt-7 text-sm font-semibold">Free to use</p>
+            )}
             {/* ORIGINAL $ price display (removed — page shows credits only):
                 <div className="mt-9 flex items-baseline gap-2.5">
                   <span className="text-[42px] leading-none" style={{ fontFamily: SERIF, color: TEAL_DARK }}>
@@ -233,7 +255,9 @@ export default async function ResourceDetailPage({
                   <span className="text-muted-foreground text-[14px]">{addon.unit}</span>
                 </div>
             */}
-            {addon.note && <p className="text-muted-foreground mt-2 text-[13px]">{addon.note}</p>}
+            {addon.price > 0 && addon.note && (
+              <p className="text-muted-foreground mt-2 text-[13px]">{addon.note}</p>
+            )}
 
             {/* CTAs — Explore + Preview (add-to-cart / checkout removed per product decision) */}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -262,8 +286,9 @@ export default async function ResourceDetailPage({
             </div>
 
             <p className="text-muted-foreground mt-7 text-[12.5px]">
-              No full plan required &nbsp;·&nbsp; Paid with Rahvana credits &nbsp;·&nbsp; Built
-              around your case
+              {addon.price === 0
+                ? "No full plan required · Free to use · Built around your case"
+                : "No full plan required · Paid with Rahvana credits · Built around your case"}
             </p>
           </div>
 

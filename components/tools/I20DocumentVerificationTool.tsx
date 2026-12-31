@@ -45,6 +45,7 @@ interface Props extends ToolModeProps {
 type ReviewMap = Record<string, FieldReview>;
 type DocumentKind = "i20" | "passport" | "admission";
 type FundingSource = Exclude<FinancialInformation["primaryFundingSource"], "">;
+const ARRIVAL_CONTACT_FIELDS = ["contactName", "office"] as const;
 
 const FUNDING_SOURCE_OPTIONS: Array<{ value: FundingSource; label: string }> = [
   { value: "personal_savings", label: "Personal savings" },
@@ -147,7 +148,29 @@ function editableValue(value: unknown): string {
   return "";
 }
 
-function displayValue(value: unknown): string {
+function isStringifiedObjectValue(value: unknown): value is Record<string, unknown> {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      (value as Record<string, unknown>).raw === "[object Object]"
+  );
+}
+
+function dateEditorValue(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "";
+
+  const record = value as Record<string, unknown>;
+  if (typeof record.iso === "string") return record.iso;
+  return typeof record.normalized === "string" ? record.normalized : "";
+}
+
+function displayValue(value: unknown, originalValue?: unknown): string {
+  if (isStringifiedObjectValue(value) && originalValue !== undefined) {
+    return displayValue(originalValue);
+  }
+
   if (value == null) return "Not detected";
   if (typeof value === "string" || typeof value === "number") return String(value);
 
@@ -193,21 +216,52 @@ function hasReviewableValue(value: unknown): boolean {
   return Object.values(record).some(hasReviewableValue);
 }
 
-function valueFromEditor(draft: unknown, originalValue: unknown, fieldKey: string): unknown {
+export function valueFromEditor(
+  draft: unknown,
+  originalValue: unknown,
+  fieldKey: string
+): unknown {
+  if (JSON.stringify(draft) === JSON.stringify(originalValue)) return originalValue;
+
   if (fieldKey.endsWith("schoolContactUponArrival")) {
     if (!draft || typeof draft !== "object" || Array.isArray(draft)) return null;
     return Object.fromEntries(
-      Object.entries(draft).map(([key, value]) => [
-        key,
-        typeof value === "string" ? value.trim() || null : value,
-      ])
+      ARRIVAL_CONTACT_FIELDS.map((key) => {
+        const value = (draft as Record<string, unknown>)[key];
+        return [key, typeof value === "string" ? value.trim() || null : value ?? null] as const;
+      })
     );
+  }
+
+  if (fieldKey.includes("Date") || fieldKey.includes("date")) {
+    // Handle date fields - if it's a simple string from date picker, preserve it
+    if (typeof draft === "string") {
+      const trimmed = draft.trim();
+      if (!trimmed) return null;
+      // If original has iso/normalized structure, preserve that structure
+      if (originalValue && typeof originalValue === "object" && !Array.isArray(originalValue)) {
+        const original = originalValue as Record<string, unknown>;
+        if ("iso" in original || "normalized" in original) {
+          return {
+            ...original,
+            iso: trimmed,
+            normalized: trimmed,
+            raw: trimmed,
+          };
+        }
+      }
+      return trimmed;
+    }
+    // Otherwise fall through to handle object structure
   }
 
   if (fieldKey.startsWith("financials.") && !fieldKey.endsWith("Period")) {
     const raw = String(draft ?? "").trim();
     const amount = raw.replace(/[$,\s]/g, "");
     const numericValue = amount ? Number(amount) : null;
+    if (amount && (numericValue === null || !Number.isFinite(numericValue))) {
+      throw new Error("Enter a valid amount.");
+    }
     const original =
       originalValue && typeof originalValue === "object" && !Array.isArray(originalValue)
         ? (originalValue as Record<string, unknown>)
@@ -275,6 +329,7 @@ function FieldReviewRow({
   label,
   field,
   editing,
+  disabled,
   draft,
   onDraftChange,
 }: {
@@ -282,6 +337,7 @@ function FieldReviewRow({
   label: string;
   field: FieldReview;
   editing: boolean;
+  disabled: boolean;
   draft: unknown;
   onDraftChange: (value: unknown) => void;
 }) {
@@ -297,12 +353,9 @@ function FieldReviewRow({
     draft && typeof draft === "object" && !Array.isArray(draft)
       ? (draft as Record<string, unknown>)
       : {};
-  const contactLabels: Record<string, string> = {
-    contactName: "Contact name",
+  const contactLabels: Record<(typeof ARRIVAL_CONTACT_FIELDS)[number], string> = {
+    contactName: "Name",
     office: "Office",
-    email: "Email",
-    phone: "Phone",
-    arrivalInstructions: "Arrival instructions",
   };
 
   return (
@@ -324,25 +377,15 @@ function FieldReviewRow({
               <label key={key} className="text-tool-muted block text-xs font-semibold">
                 {contactLabel}
                 {editing ? (
-                  key === "arrivalInstructions" ? (
-                    <textarea
-                      value={value}
-                      onChange={(event) =>
-                        onDraftChange({ ...contactDraft, [key]: event.target.value })
-                      }
-                      rows={3}
-                      className="border-tool-line bg-tool-card-sunken text-tool-ink mt-1.5 min-h-11 w-full rounded-xl border px-3.5 py-2.5 text-sm font-normal outline-none focus:border-[var(--tool-accent)]"
-                    />
-                  ) : (
-                    <input
-                      value={value}
-                      onChange={(event) =>
-                        onDraftChange({ ...contactDraft, [key]: event.target.value })
-                      }
-                      aria-label={contactLabel}
-                      className="border-tool-line bg-tool-card-sunken text-tool-ink mt-1.5 min-h-11 w-full rounded-xl border px-3.5 text-sm font-normal outline-none focus:border-[var(--tool-accent)]"
-                    />
-                  )
+                  <input
+                    value={value}
+                    onChange={(event) =>
+                      onDraftChange({ ...contactDraft, [key]: event.target.value })
+                    }
+                    aria-label={contactLabel}
+                    disabled={disabled}
+                    className="border-tool-line bg-tool-card-sunken text-tool-ink mt-1.5 min-h-11 w-full rounded-xl border px-3.5 text-sm font-normal outline-none focus:border-[var(--tool-accent)]"
+                  />
                 ) : (
                   <span className="bg-tool-card-sunken text-tool-ink mt-1 block rounded-xl px-3.5 py-2.5 text-sm leading-relaxed font-normal">
                     {value || "Not provided"}
@@ -359,14 +402,26 @@ function FieldReviewRow({
           }`}
         >
           {editing ? (
-            <input
-              value={String(draft ?? "")}
-              onChange={(event) => onDraftChange(event.target.value)}
-              aria-label={label}
-              className="placeholder:text-tool-muted w-full bg-transparent outline-none"
-            />
+            fieldKey.includes("dateOfBirth") || fieldKey.includes("Date") || fieldKey.includes("date") ? (
+              <input
+                type="date"
+                value={dateEditorValue(draft)}
+                onChange={(event) => onDraftChange(event.target.value)}
+                disabled={disabled}
+                aria-label={label}
+                className="placeholder:text-tool-muted w-full bg-transparent outline-none"
+              />
+            ) : (
+              <input
+                value={editableValue(draft)}
+                onChange={(event) => onDraftChange(event.target.value)}
+                disabled={disabled}
+                aria-label={label}
+                className="placeholder:text-tool-muted w-full bg-transparent outline-none"
+              />
+            )
           ) : (
-            <span>{displayValue(field.value)}</span>
+            <span>{displayValue(field.value, field.originalValue)}</span>
           )}
         </div>
       )}
@@ -386,82 +441,145 @@ function FieldReviewRow({
   );
 }
 
-function createFieldDraft(key: string, value: unknown): unknown {
+function createFieldDraft(key: string, value: unknown, originalValue?: unknown): unknown {
+  const safeValue = isStringifiedObjectValue(value) ? (originalValue ?? null) : value;
+
   if (key.endsWith("schoolContactUponArrival")) {
-    return value && typeof value === "object" && !Array.isArray(value)
-      ? { ...(value as Record<string, unknown>) }
-      : {
-          contactName: null,
-          office: null,
-          email: null,
-          phone: null,
-          arrivalInstructions: null,
-        };
+    const contact =
+      safeValue && typeof safeValue === "object" && !Array.isArray(safeValue)
+        ? (safeValue as Record<string, unknown>)
+        : {};
+    return Object.fromEntries(
+      ARRIVAL_CONTACT_FIELDS.map((field) => [field, contact[field] ?? null] as const)
+    );
   }
 
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? { ...(value as Record<string, unknown>) }
-    : editableValue(value);
+  return safeValue && typeof safeValue === "object" && !Array.isArray(safeValue)
+    ? { ...(safeValue as Record<string, unknown>) }
+    : editableValue(safeValue);
 }
 
 // Component: ReviewSection
 function ReviewSection({
   title,
   entries,
-  defaultOpen = false,
+  open,
+  onOpenChange,
   onSave,
   onConfirm,
 }: {
   title: string;
   entries: Array<[string, FieldReview]>;
-  defaultOpen?: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   onSave: (fields: Array<[string, FieldReview]>) => Promise<void>;
   onConfirm: (fields: Array<[string, FieldReview]>) => Promise<void>;
 }) {
   const { showToast } = useToast();
   const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [drafts, setDrafts] = useState<Record<string, unknown>>({});
+  const [currentEntries, setCurrentEntries] = useState(entries);
+
+  // Update currentEntries when entries prop changes
+  React.useEffect(() => {
+    setCurrentEntries(entries);
+    // Reset drafts when section is not being edited
+    if (!editing) {
+      setDrafts({});
+    }
+  }, [entries, editing]);
 
   const startEditing = () => {
     setDrafts(
-      Object.fromEntries(entries.map(([key, field]) => [key, createFieldDraft(key, field.value)]))
+      Object.fromEntries(
+        currentEntries.map(([key, field]) => [
+          key,
+          createFieldDraft(key, field.value, field.originalValue),
+        ])
+      )
     );
     setEditing(true);
   };
 
-  const save = () => {
-    const updated = entries.map(([key, field]) => {
-      const value = valueFromEditor(drafts[key], field.value, key);
-      const changed = JSON.stringify(value) !== JSON.stringify(field.value);
-      return [
-        key,
-        {
-          ...field,
-          value,
-          status: changed ? "user_corrected" : field.status,
-        },
-      ] as [string, FieldReview];
-    });
-    void onSave(updated)
-      .then(() => setEditing(false))
-      .catch((caught: unknown) =>
-        showToast(caught instanceof Error ? caught.message : "Unable to save section.", "error")
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const updated = currentEntries.map(([key, field]) => {
+        const hadStringifiedObject = isStringifiedObjectValue(field.value);
+        const startingValue = hadStringifiedObject ? field.originalValue : field.value;
+        const draft = hadStringifiedObject
+          ? createFieldDraft(key, startingValue)
+          : drafts[key];
+        const value = valueFromEditor(draft, startingValue, key);
+        const changed =
+          !hadStringifiedObject && JSON.stringify(value) !== JSON.stringify(field.value);
+        return [
+          key,
+          {
+            ...field,
+            value,
+            status: changed ? "user_corrected" : field.status,
+          },
+        ] as [string, FieldReview];
+      });
+      await onSave(updated);
+      setCurrentEntries(updated);
+      setDrafts({});
+      setEditing(false);
+      showToast("Section saved.", "success");
+    } catch (caught: unknown) {
+      showToast(caught instanceof Error ? caught.message : "Unable to save section.", "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const confirm = async () => {
+    if (saving) return;
+    const updated = currentEntries.map(([key, field]) => [
+      key,
+      !hasReviewableValue(field.value)
+        ? field
+        : { ...field, status: "user_confirmed" },
+    ] as [string, FieldReview]);
+
+    setSaving(true);
+    try {
+      await onConfirm(updated);
+      setCurrentEntries(updated);
+      showToast("Section confirmed.", "success");
+    } catch (caught: unknown) {
+      showToast(
+        caught instanceof Error ? caught.message : "Unable to confirm section.",
+        "error"
       );
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
     <details
-      open={defaultOpen}
+      open={open}
       className="group border-tool-line bg-tool-card overflow-hidden rounded-2xl border"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden">
+      <summary
+        aria-expanded={open}
+        onClick={(event) => {
+          event.preventDefault();
+          onOpenChange(!open);
+        }}
+        className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"
+      >
         <span className="flex min-w-0 items-center gap-3">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--tool-accent-tint)] text-[var(--tool-accent-ink)]">
             <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
           </span>
           <span className="text-tool-ink truncate text-sm font-bold">{title}</span>
           <span className="bg-tool-card-sunken text-tool-muted rounded-full px-2 py-1 text-[10px] font-semibold">
-            {entries.length}
+            {currentEntries.length}
           </span>
         </span>
         <span className="sr-only">Toggle {title}</span>
@@ -473,49 +591,37 @@ function ReviewSection({
             <>
               <button
                 type="button"
-                onClick={() => setEditing(false)}
-                className="border-tool-line text-tool-muted hover:bg-tool-card-sunken min-h-9 rounded-lg border px-3 text-xs font-semibold"
+                disabled={saving}
+                onClick={() => {
+                  setEditing(false);
+                  setDrafts({});
+                }}
+                className="border-tool-line text-tool-muted hover:bg-tool-card-sunken min-h-9 rounded-lg border px-3 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="button"
-                onClick={save}
-                className="min-h-9 rounded-lg bg-[var(--tool-accent-btn)] px-3 text-xs font-semibold text-white hover:opacity-90"
+                disabled={saving}
+                onClick={() => void save()}
+                className="min-h-9 rounded-lg bg-[var(--tool-accent-btn)] px-3 text-xs font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Save changes
+                {saving ? "Saving..." : "Save changes"}
               </button>
             </>
           ) : (
             <>
               <button
                 type="button"
-                onClick={(event) => {
-                  event.preventDefault();
-                  void onConfirm(
-                    entries.map(([key, field]) => [
-                      key,
-                      !hasReviewableValue(field.value)
-                        ? field
-                        : { ...field, status: "user_confirmed" },
-                    ])
-                  ).catch((caught: unknown) =>
-                    showToast(
-                      caught instanceof Error ? caught.message : "Unable to confirm section.",
-                      "error"
-                    )
-                  );
-                }}
-                className="border-tool-line text-tool-ink hover:bg-tool-card-sunken min-h-9 rounded-lg border px-3 text-xs font-semibold"
+                disabled={saving}
+                onClick={() => void confirm()}
+                className="border-tool-line text-tool-ink hover:bg-tool-card-sunken min-h-9 rounded-lg border px-3 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Confirm section
+                {saving ? "Saving..." : "Confirm section"}
               </button>
               <button
                 type="button"
-                onClick={(event) => {
-                  event.preventDefault();
-                  startEditing();
-                }}
+                onClick={startEditing}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--tool-accent-btn)] px-3 text-xs font-semibold text-white hover:opacity-90"
               >
                 <Pencil className="h-3.5 w-3.5" />
@@ -524,14 +630,15 @@ function ReviewSection({
             </>
           )}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {entries.map(([key, field]) => (
+        <div className="grid gap-3">
+          {currentEntries.map(([key, field]) => (
             <FieldReviewRow
               key={key}
               fieldKey={key}
               label={sectionLabel(key.split(".").slice(1).join(".") || key)}
               field={field}
               editing={editing}
+              disabled={saving}
               draft={editing ? drafts[key] : field.value}
               onDraftChange={(value) => setDrafts((current) => ({ ...current, [key]: value }))}
             />
@@ -557,6 +664,10 @@ export default function I20DocumentVerificationTool({
 
   // Document states
   const [step, setStep] = useState(1);
+  const [expandedReviewGroup, setExpandedReviewGroup] = useState<{
+    scope: string;
+    key: string | null;
+  } | null>(null);
   const [i20, setI20] = useState<I20SessionFields>({});
   const [passport, setPassport] = useState<PassportSessionFields>({});
   const [admission, setAdmission] = useState<AdmissionSessionFields>({});
@@ -660,6 +771,7 @@ export default function I20DocumentVerificationTool({
     sessionCreationPromise.current = null;
     setSessionId(null);
     setStep(1);
+    setExpandedReviewGroup(null);
     setI20({});
     setPassport({});
     setAdmission({});
@@ -730,15 +842,17 @@ export default function I20DocumentVerificationTool({
       const fields = flattenExtraction(data.extracted, source);
 
       if (source === "i20") {
-        setI20(fields);
         await persist(fields, passport, admission, financial, 1);
+        setI20(fields);
       } else if (source === "passport") {
-        setPassport(fields);
         await persist(i20, fields, admission, financial, 2);
+        setPassport(fields);
       } else {
-        setAdmission(fields);
         await persist(i20, passport, fields, financial, 3);
+        setAdmission(fields);
       }
+      setReport(null);
+      setSelectedReportVersion(null);
 
       showToast(
         `${kind === "i20" ? "I-20" : kind === "passport" ? "Passport" : "Admission letter"} extracted successfully.`,
@@ -757,8 +871,7 @@ export default function I20DocumentVerificationTool({
   // Update review section
   const setReviewSection = async (
     source: "i20" | "passport" | "admission",
-    updates: Array<[string, FieldReview]>,
-    action: "saved" | "confirmed"
+    updates: Array<[string, FieldReview]>
   ) => {
     const updateMap = (current: ReviewMap) => ({
       ...current,
@@ -767,24 +880,26 @@ export default function I20DocumentVerificationTool({
 
     if (source === "i20") {
       const next = updateMap(i20);
-      setI20(next);
       await persist(next);
+      setI20(next);
     } else if (source === "passport") {
       const next = updateMap(passport);
-      setPassport(next);
       await persist(i20, next);
+      setPassport(next);
     } else {
       const next = updateMap(admission);
-      setAdmission(next);
       await persist(i20, passport, next);
+      setAdmission(next);
     }
-
-    showToast(action === "saved" ? "Section saved." : "Section confirmed.", "success");
+    setReport(null);
+    setSelectedReportVersion(null);
   };
 
   // Update financial
   const updateFinancial = (next: FinancialInformation) => {
     setFinancial(next);
+    setReport(null);
+    setSelectedReportVersion(null);
     persist(i20, passport, admission, next, 4).catch((error) =>
       showToast(error instanceof Error ? error.message : "Failed to save", "error")
     );
@@ -857,6 +972,9 @@ export default function I20DocumentVerificationTool({
       setAdmission(restrictReviewFields(state.admissionLetter ?? {}, "admission_letter"));
       setFinancial(restrictFinancialInformation(state.financialInformation));
       setStep(session.current_step ?? 1);
+      setI20File(null);
+      setPassportFile(null);
+      setAdmissionFile(null);
 
       const versions: ReportVersion[] = Array.isArray(session.i20_verification_reports)
         ? session.i20_verification_reports
@@ -919,6 +1037,12 @@ export default function I20DocumentVerificationTool({
       entries,
     }));
   }, [activeMap, activeSource]);
+
+  const reviewAccordionScope = `${step}:${activeSource}`;
+  const expandedReviewGroupKey =
+    expandedReviewGroup?.scope === reviewAccordionScope
+      ? expandedReviewGroup.key
+      : activeGroups[0]?.key ?? null;
 
   const completedCount =
     (Object.keys(i20).length > 0 ? 1 : 0) +
@@ -1116,22 +1240,6 @@ export default function I20DocumentVerificationTool({
           </div>
         )}
 
-        {/* Trust / Privacy Note (Steps 1–4 only) */}
-        {step < 5 && (
-          <div className="border-tool-line bg-tool-card flex items-start gap-2.5 rounded-xl border px-3.5 py-3">
-            <ShieldCheck
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tool-accent-ink)]"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-tool-ink text-xs font-semibold">Original values preserved</p>
-              <p className="text-tool-muted mt-0.5 text-[11px] leading-relaxed">
-                Your edits are stored separately from the original OCR extraction.
-              </p>
-            </div>
-          </div>
-        )}
-
         {/* Recommended next steps (Step 5 report view) */}
         {step === 5 && report && report.recommendedNextSteps.length > 0 && (
           <div className="border-tool-line bg-tool-card rounded-xl border px-4 py-3.5">
@@ -1185,6 +1293,11 @@ export default function I20DocumentVerificationTool({
                 accept=".pdf,image/jpeg,image/png"
                 multiple={false}
                 file={step === 1 ? i20File : step === 2 ? passportFile : admissionFile}
+                completedLabel={
+                  Object.keys(step === 1 ? i20 : step === 2 ? passport : admission).length > 0
+                    ? `${activeDocumentTitle} processed in this draft`
+                    : undefined
+                }
                 height="230px"
                 variant="premium"
                 showPreview
@@ -1233,24 +1346,28 @@ export default function I20DocumentVerificationTool({
               </div>
 
               <div className="space-y-3">
-                {activeGroups.map((group, index) => (
+                {activeGroups.map((group) => (
                   <ReviewSection
                     key={group.key}
                     title={group.title}
                     entries={group.entries}
-                    defaultOpen={index === 0}
+                    open={expandedReviewGroupKey === group.key}
+                    onOpenChange={(open) =>
+                      setExpandedReviewGroup({
+                        scope: reviewAccordionScope,
+                        key: open ? group.key : null,
+                      })
+                    }
                     onSave={(updates) =>
                       setReviewSection(
                         activeSource as "i20" | "passport" | "admission",
-                        updates,
-                        "saved"
+                        updates
                       )
                     }
                     onConfirm={(updates) =>
                       setReviewSection(
                         activeSource as "i20" | "passport" | "admission",
-                        updates,
-                        "confirmed"
+                        updates
                       )
                     }
                   />
@@ -1425,33 +1542,36 @@ export default function I20DocumentVerificationTool({
           Back
         </button>
 
-        {step < 5 ? (
-          <button
-            type="button"
-            onClick={() => {
-              const next = step + 1;
-              persist(i20, passport, admission, financial, next)
-                .then(() => setStep(next))
-                .catch((error) =>
-                  showToast(error instanceof Error ? error.message : "Save failed", "error")
-                );
-            }}
-            disabled={!canContinue || loading}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--tool-accent-btn)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Continue
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={startOver}
-            className="border-tool-line text-tool-ink hover:bg-tool-card-sunken inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition"
-          >
-            <RotateCcw className="h-4 w-4" />
-            Start over
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {step === 5 && report && (
+            <button
+              type="button"
+              onClick={startOver}
+              className="border-tool-line text-tool-ink hover:bg-tool-card-sunken inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Start over
+            </button>
+          )}
+          {step < 5 && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = step + 1;
+                persist(i20, passport, admission, financial, next)
+                  .then(() => setStep(next))
+                  .catch((error) =>
+                    showToast(error instanceof Error ? error.message : "Save failed", "error")
+                  );
+              }}
+              disabled={!canContinue || loading}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--tool-accent-btn)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Continue
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

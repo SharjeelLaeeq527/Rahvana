@@ -10,7 +10,7 @@ jest.mock("@/app/context/LanguageContext", () => ({ useLanguage: () => ({ t: (k:
 jest.mock("@/app/context/PlanContext", () => ({
   usePlan: () => ({
     isLoading: false,
-    isLocked: () => true,
+    isLocked: (feature: string) => feature !== "i20_document_verification",
     journeyTiers: {},
     entitlement: () => ({ upgradeTarget: "premium" }),
   }),
@@ -75,4 +75,21 @@ test("tool cards carry the theme of the tool they open", () => {
   expect(html).toContain("--cat-accent:#6A4C93"); // Interview Prep
   expect(html).toContain("--cat-accent:#9A4130"); // 221(g)
   expect(html).toContain("--cat-accent:#A8455E"); // Photo Booth
+});
+
+test("I-20 Fact Check uses the standard My Resources tool card actions", () => {
+  const html = render(ToolsPage, true);
+  expect(html).toContain("I-20 Fact Check");
+  expect(html).toContain("Check your documents. Know what needs attention.");
+  expect(html).not.toContain("Review your I-20 alongside your passport");
+  expect(html).toContain('href="/i20-document-verification"');
+  expect(html).toContain("toolsPage.openTool");
+  expect(html).toContain("--cat-accent:#0F8F80");
+});
+
+test("standalone tools catalog uses the I-20 Fact Check description", () => {
+  const html = render(ToolsPage, false);
+  expect(html).toContain(
+    "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review."
+  );
 });
