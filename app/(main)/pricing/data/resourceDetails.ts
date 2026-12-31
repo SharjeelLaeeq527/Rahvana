@@ -1,7 +1,7 @@
 // ─── Resource / Tool detail content ──────────────────────────────────────────
-// Rich, e-commerce-style content for each purchasable add-on. Price, unit and
-// note live in `pricing.ts` (ADDONS) — this file holds only the marketing /
-// product-page copy, media and reviews. Keyed by ADDON.id (== URL slug).
+// Rich detail-page content for resources. Price, unit and note for purchasable
+// items live in `pricing.ts` (ADDONS); this file holds the page copy, media and
+// reviews. Keys match resource slugs.
 //
 // Media `src` paths point at /public/assets/images/tools/<slug>/...  — drop the
 // real screenshots there and they appear automatically. Until then the gallery
@@ -149,6 +149,84 @@ export const RESOURCE_DETAILS: Record<string, ResourceDetail> = {
       imgFile("221g-second_Sub_img.jpg", "221(g) Action Planner detail view"),
     ],
     related: ["doc-review", "consultation", "case-strength"],
+  },
+
+  // ───────────────────────────────────────────────────────────────────────────
+  "i20-document-verification": {
+    slug: "i20-document-verification",
+    badge: "F-1 Student Visa",
+    tagline: "Check your documents. Know what needs attention.",
+    overview: [
+      "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review.",
+      "The tool extracts document details for you to review, lets you correct fields before comparison, and creates a report that highlights possible mismatches and missing information. It is a preparation aid, not a government verification or a determination of document authenticity.",
+    ],
+    highlights: [
+      {
+        icon: "Files",
+        title: "Compare key documents",
+        text: "Review details across your I-20, passport, admission letter, and funding information.",
+      },
+      {
+        icon: "ScanText",
+        title: "Review extracted details",
+        text: "Check extracted values and correct them before generating the report.",
+      },
+      {
+        icon: "ListChecks",
+        title: "See what needs attention",
+        text: "Surface potential inconsistencies, missing details, and fields that need further review.",
+      },
+      {
+        icon: "History",
+        title: "Return to past reviews",
+        text: "Reopen previous verification sessions and review their reports.",
+      },
+    ],
+    steps: [
+      {
+        title: "Add your documents",
+        text: "Upload your I-20, passport, admission letter, and relevant funding information.",
+      },
+      {
+        title: "Review extracted details",
+        text: "Check each value and correct anything that was not extracted accurately.",
+      },
+      {
+        title: "Compare and review",
+        text: "Generate a report of potential inconsistencies, missing details, and items to check.",
+      },
+      {
+        title: "Decide what to follow up",
+        text: "Use the report as a preparation checklist and confirm important questions with your school or a qualified adviser.",
+      },
+    ],
+    audience: [
+      "F-1 students preparing their documents",
+      "Applicants who want to cross-check their I-20 against other records",
+      "Students reviewing personal, school, program, and funding details before travel",
+    ],
+    outcomes: [
+      "A comparison of details across the selected documents",
+      "Potential inconsistencies and missing fields to review",
+      "A saved report and verification history",
+      "A clear list of questions to follow up on",
+    ],
+    faqs: [
+      [
+        "Does this verify my I-20 or passport with the government?",
+        "No. It compares document information you provide and does not verify government records or document authenticity.",
+      ],
+      [
+        "What documents can I compare?",
+        "The workflow supports an I-20, passport, admission letter, and funding information.",
+      ],
+      [
+        "Can I correct extracted information?",
+        "Yes. You can review and correct extracted values before generating the report.",
+      ],
+    ],
+    media: [],
+    related: [],
   },
 
   // ───────────────────────────────────────────────────────────────────────────

@@ -812,7 +812,7 @@ export const JOURNEY_DETAILS: Record<JourneySlug, JourneyDetailContent> = {
     slug: "f-1",
     code: "F-1",
     title: "F-1 Student Visa Journey",
-    subtitle: "For international students planning to study full-time in the United States",
+    subtitle: "For students pursuing higher education in the U.S.",
     summary:
       "A nonimmigrant visa pathway for students accepted into an eligible U.S. academic program. Navigate school admission, Form I-20, SEVIS, DS-160, the visa interview and departure.",
     heroEyebrow: "Student visa category",

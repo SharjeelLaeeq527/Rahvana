@@ -513,6 +513,7 @@ export const SERVICE_FLOW_HREF: Record<string, string> = {
 // guides point at their live app/guide routes here.
 export const RESOURCE_LAUNCH_HREF: Record<string, string> = {
   "221g": "/221g-action-planner",
+  "i20-document-verification": "/i20-document-verification",
   "interview-prep": "/interview-prep",
   photo: "/passport",
   smart: "/visa-forms",
