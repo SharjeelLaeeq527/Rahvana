@@ -51,7 +51,7 @@ describe("F1StartDateTimelineView", () => {
     expect(html).toContain("Apr 16, 2027"); // safe booking (45-day default wait)
     expect(html).toContain("Jun 15, 2027"); // last possible booking
     expect(html).toContain("Jul 21, 2027"); // earliest entry
-    expect(html).toContain("Change start date");
+    expect(html).toContain("Change program start date");
     expect(html).not.toContain('type="date"');
   });
 
@@ -90,17 +90,17 @@ describe("F1StartDateTimelineNotice gating", () => {
     expect(renderToStaticMarkup(React.createElement(F1StartDateTimelineNotice, { journeyId: null }))).toBe("");
   });
 
-  it("is configured only on the F-1 booking step", () => {
+  it("is configured only on the F-1 I-20 and booking steps", () => {
     const dir = path.join(process.cwd(), "data", "visa-category");
     const hits: string[] = [];
     for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
       const json = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
       for (const chapter of json.chapters ?? []) {
         for (const step of chapter.steps ?? []) {
-          if (step.guide_data?.f1_start_date_timeline) hits.push(`${file}:${step.step_key}`);
+          if (step.guide_data?.f1_start_date_timeline || step.guide_data?.f1_program_start_date) hits.push(`${file}:${step.step_key}`);
         }
       }
     }
-    expect(hits).toEqual(["f-1.json:step_3_f1_booking"]);
+    expect(hits).toEqual(["f-1.json:step_2_2", "f-1.json:step_3_f1_booking"]);
   });
 });

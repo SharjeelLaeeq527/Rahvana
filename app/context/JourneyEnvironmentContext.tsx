@@ -34,13 +34,15 @@ const STANDALONE_DEFAULTS: JourneyEnvironmentContextType = {
 };
 
 // ── Slug Resolution ──────────────────────────────────────────────────────────
-// Maps URL slug → data key. Mirrors page.tsx L125-130 mapping.
+// Maps URL slug → data key. Must cover every slug in page.tsx JOURNEY_SLUG_TO_DATA_KEY
+// (checked by __tests__/journey/slug-maps.test.ts).
 
-const SLUG_TO_DATA_KEY: Record<string, string> = {
+export const SLUG_TO_DATA_KEY: Record<string, string> = {
   "ir1-journey": "ir-1",
   "ir5-journey": "ir-5",
   "ir2-journey": "ir-2",
   "f4-journey": "f-4",
+  "f1-journey": "f-1",
   "f1": "f-1",
   "germany-student": "germany-student-journey",
   "ir-1": "ir-1",

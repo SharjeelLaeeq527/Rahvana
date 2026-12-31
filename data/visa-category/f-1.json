@@ -334,6 +334,7 @@
             "SEVIS ID"
           ],
           "guide_data": {
+            "f1_program_start_date": {},
             "title": "Receive your Form I-20",
             "subtitle": "Your school's Designated School Official (DSO) creates your I-20 after admission and review of your funding documents.",
             "chips": [
@@ -990,21 +991,6 @@
           "guide_data": {
             "title": "Book Your F-1 Visa Interview",
             "subtitle": "Book only through the official appointment system. Wait times change, so check them before you pick a date.",
-            "chips": [
-              {
-                "label": "Booking",
-                "type": "purple"
-              },
-              {
-                "label": "In person only",
-                "type": "amber"
-              }
-            ],
-            "alert": {
-              "type": "info",
-              "heading": "Plan for an in-person interview",
-              "body": "F-1 applicants are expected to attend in person. The waiver rule is a draft item below, so confirm it before you plan."
-            },
             "warning_banner": {
               "text": "Have your DS-160 confirmation and your SEVIS fee receipt ready before you book. Keep your I-20 start date in mind when you choose a day."
             },

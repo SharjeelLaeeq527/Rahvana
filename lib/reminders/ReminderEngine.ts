@@ -62,6 +62,12 @@ export class ReminderEngine {
 
     this.defaultJourneyHref = getJourneyHrefByType(journey?.journey_type);
 
+    // A student visa has no USCIS petition, NVC fee or medical exam, so these checks (written for
+    // immigrant visas) must not run for F-1. Its reminders are the f1_* registry entries.
+    const isF1 = getBaseVisaCategory(journey?.journey_type ?? "") === "F-1 Student Visa";
+    const immigrantOnly = (check: () => Promise<ReminderCandidate[]>) =>
+      isF1 ? Promise.resolve<ReminderCandidate[]>([]) : check();
+
     const [
       missingDocReminders,
       appointmentApproachingReminders,
@@ -77,11 +83,11 @@ export class ReminderEngine {
       this.checkMissingDocuments(journeyId),
       this.checkAppointmentsApproaching(journeyId),
       this.checkPoliceCertificatePending(journeyId),
-      this.checkReceiptNotCaptured(journeyId),
-      this.checkNvcFeeNotConfirmed(journeyId),
-      this.checkAccountSetupIncomplete(journeyId),
+      immigrantOnly(() => this.checkReceiptNotCaptured(journeyId)),
+      immigrantOnly(() => this.checkNvcFeeNotConfirmed(journeyId)),
+      immigrantOnly(() => this.checkAccountSetupIncomplete(journeyId)),
       this.checkAbandonedToolSessions(journeyId),
-      this.checkAppointmentNotRecorded(journeyId),
+      immigrantOnly(() => this.checkAppointmentNotRecorded(journeyId)),
       this.checkTrackingStatusUpdates(journeyId),
       this.checkStep2GatheringPending(journeyId),
     ]);

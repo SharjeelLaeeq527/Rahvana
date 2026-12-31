@@ -14,6 +14,8 @@ import { syncCaseDataToProfile, syncProfileToCaseData } from "@/lib/autoFill/jou
 import type { ApplicantStepState, ApplicantStepStatus } from "@/types/applicant";
 import { getAllActiveSteps } from "@/app/components/journey-engine/journeyHelpers";
 import { getAllActiveSteps as getAllActiveStepsLegacy } from "@/app/components/journey-spouse/journeyHelpers";
+import { stepNeedsF1StartDate } from "@/lib/journey/f1/dashboardTimeline";
+import { fetchF1Details } from "@/lib/journey/f1/useF1StartDate";
 import {
   applicantProgressErrorMessage,
   findPendingPrerequisite,
@@ -128,6 +130,7 @@ export function useWizard(options: UseWizardOptions = {}) {
   // Abort controller ref — cancelled on unmount to silence "Failed to fetch"
   // errors caused by in-flight requests surviving hot-reloads or navigation.
   const abortControllerRef = useRef<AbortController | null>(null);
+  const startDateCheckRef = useRef(false);
   useEffect(() => {
     return () => {
       abortControllerRef.current?.abort();
@@ -492,6 +495,25 @@ export function useWizard(options: UseWizardOptions = {}) {
         if (!currentState.backendId) {
           console.warn("[useWizard] toggleComplete: No backendId found");
           return;
+        }
+
+        // F-1: the I-20 program start date drives the whole timeline, so the step that asks for
+        // it (and the booking step) cannot be finished without it.
+        if (!isCompleted && stepNeedsF1StartDate(activeRoadmap, stepKey)) {
+          if (startDateCheckRef.current) return; // a second click must not toggle twice
+          startDateCheckRef.current = true;
+          try {
+            const { programStartDate } = await fetchF1Details(currentState.backendId);
+            if (!programStartDate) {
+              showToast("Add your program start date on this step first.", "error", { duration: 5000 });
+              return;
+            }
+          } catch {
+            showToast("We could not check your program start date. Please try again.", "error", { duration: 5000 });
+            return;
+          } finally {
+            startDateCheckRef.current = false;
+          }
         }
 
         let stepUuid = currentState.stepMap[stepKey];

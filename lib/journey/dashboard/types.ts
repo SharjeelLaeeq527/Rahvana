@@ -111,7 +111,7 @@ export interface DashboardAlert {
   fix?: string;
   chapterIndex: number;
   stepIndex: number;
-  /** Score-drop meta alert: its action opens the case analysis, not a step. */
+  /** Not tied to a step: the action opens the case analysis. */
   kind?: "score-drop";
 }
 
@@ -122,7 +122,8 @@ export interface DashboardFact {
   copy?: boolean;
 }
 
-export type TrackingStageKey = "petition" | "nvc" | "medical" | "interview" | "result";
+/** "i20" is F-1 only (see lib/journey/f1/dashboardTimeline.ts). */
+export type TrackingStageKey = "i20" | "petition" | "nvc" | "medical" | "interview" | "result";
 
 export interface DashboardTrackingStage {
   key: TrackingStageKey;

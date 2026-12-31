@@ -6,7 +6,6 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import f1 from "@/data/visa-category/f-1.json";
 import { GuideStepRenderer } from "@/app/components/journey-engine/components/GuideStepRenderer";
-import { countDraftItems } from "@/app/components/journey-engine/components/GuideFactBlocks";
 
 type GuideStep = { step_key: string; step_name: string; step_description: string; guide_data?: unknown };
 const steps = (f1 as unknown as { chapters: Array<{ chapter_key: string; steps: GuideStep[] }> }).chapters.find((c) => c.chapter_key === "chapter_3")!.steps;
@@ -24,13 +23,14 @@ function render(key: string) {
 }
 
 describe("F-1 Chapter 3 fact blocks render", () => {
-  it("shows the draft notice and the MRV fee as a draft card on the booking step", () => {
+  it("shows the MRV fee collapsed, marked not confirmed once, with no pills", () => {
     const html = render("step_3_f1_booking");
-    expect(html).toContain("Draft information.");
+    expect(html).toContain("<details");
+    expect(html.match(/not\s+confirmed yet/g)).toHaveLength(1);
+    expect(html).not.toMatch(/>Draft</);
     expect(html).toContain("Visa application (MRV) fee");
     expect(html).toContain("US$185");
-    expect(html).toContain("Official references");
-    expect(html).toContain("Not yet checked against an official source");
+    expect(html).toContain("Official links");
   });
 
   it("renders Islamabad and Karachi location cards on the interview day step", () => {
@@ -53,14 +53,9 @@ describe("F-1 Chapter 3 fact blocks render", () => {
     }
   });
 
-  it("counts draft items for the notice", () => {
-    expect(countDraftItems(guideStep("step_3_f1_booking").guide_data)).toBe(5 + 4);
-    expect(countDraftItems(undefined)).toBe(0);
-  });
-
   it("leaves guides without fact blocks unchanged", () => {
     const html = render("step_3_f1_polio");
-    expect(html).not.toContain("Draft information.");
+    expect(html).not.toContain("confirmed yet");
     expect(html).toContain("Polio Vaccination for Departure from Pakistan");
   });
 });

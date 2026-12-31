@@ -3,8 +3,6 @@
 
 import { JOURNEY_STEP_SHELL } from "@/app/components/journey-engine/viewSpacing";
 import {
-  countDraftItems,
-  DraftFactsNotice,
   FactCards,
   LocationCards,
   OfficialReferences,
@@ -12,6 +10,7 @@ import {
 } from "@/app/components/journey-engine/components/GuideFactBlocks";
 import React, { useState } from "react";
 import { F1StartDateTimelineNotice } from "./F1StartDateTimelineNotice";
+import { readF1JourneyFacts } from "@/lib/journey/f1/dashboardTimeline";
 import {
   AlertTriangle,
   CheckCircle,
@@ -526,16 +525,15 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
           </div>
         )}
 
-        {guideData.f1_start_date_timeline && (
-          <F1StartDateTimelineNotice journeyId={state?.backendId ?? null} />
+        {(guideData.f1_program_start_date || guideData.f1_start_date_timeline) && (
+          <F1StartDateTimelineNotice
+            journeyId={state?.backendId ?? null}
+            facts={readF1JourneyFacts({}, state ?? {})}
+          />
         )}
         {sevisKey && <SevisFeeWindowNotice paidOn={state?.metadata?.[sevisKey]} />}
-        {countDraftItems(guideData) > 0 && (
-          <DraftFactsNotice count={countDraftItems(guideData)} />
-        )}
         {guideData.alert && <AlertBanner alert={guideData.alert} />}
         {guideData.warning_banner && <WarningBanner text={guideData.warning_banner.text} />}
-        {guideData.fact_cards && <FactCards facts={guideData.fact_cards} />}
         {guideData.location_cards && <LocationCards locations={guideData.location_cards} />}
         {guideData.noid_vs_rfe && <NoidVsRfe data={guideData.noid_vs_rfe} />}
         {guideData.common_rfe_reasons && (
@@ -545,6 +543,7 @@ export const GuideStepRenderer: React.FC<GuideStepRendererProps> = ({
         {guideData.guide_steps && guideData.guide_steps.length > 0 && (
           <GuideSteps steps={guideData.guide_steps} />
         )}
+        {guideData.fact_cards && <FactCards facts={guideData.fact_cards} />}
         {guideData.official_references && (
           <OfficialReferences references={guideData.official_references} />
         )}

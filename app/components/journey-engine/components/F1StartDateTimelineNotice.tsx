@@ -7,103 +7,47 @@
  * Reads the I-20 program start date from the EXISTING `f1_journey_details.program_start_date`
  * column through `/api/journeys/[id]/f1-details` (no second date field anywhere), and lets the
  * student enter it there when it is missing. The math lives in
- * `lib/journey/f1/startDateTimeline.ts`.
+ * `lib/journey/f1/startDateTimeline.ts`, loading / saving in `lib/journey/f1/useF1StartDate.ts`.
+ * The dashboard only displays the date (Case tracking box, `buildF1Tracking`).
  *
  * Shown only on an F-1 journey: the container returns null unless the journey environment's data
  * key is "f-1" (the API route also refuses non-F-1 journeys).
  */
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
 import {
   F1_TIMELINE_DEFAULTS,
   f1StartDateTimeline,
   type F1StartDateTimeline,
-  type F1VisaOutcome,
 } from "@/lib/journey/f1/startDateTimeline";
+import {
+  F1_ESTIMATE_NOTE,
+  F1_TIMELINE_HEADING,
+  f1TimelineMessage,
+  formatF1Date,
+} from "@/lib/journey/f1/startDateTimelineCopy";
+import type { F1JourneyFacts } from "@/lib/journey/f1/dashboardTimeline";
+import {
+  useF1StartDate,
+  type F1DetailsSnapshot,
+  type F1LoadState as LoadState,
+} from "@/lib/journey/f1/useF1StartDate";
 import { utcDay } from "@/lib/journey/f1/dateOnly";
 
 const F1_DATA_KEY = "f-1";
 
-interface F1DetailsSnapshot {
-  programStartDate: string | null;
-  interviewDate: string | null;
-  visaOutcome: F1VisaOutcome | null;
-}
-
-type LoadState = "loading" | "ready" | "error";
-
-// ─── Copy ─────────────────────────────────────────────────────────────────────
-
-const fmt = (iso: string) => {
-  const ts = utcDay(iso);
-  if (ts == null) return iso;
-  return new Date(ts).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-};
-
 const TONE: Record<F1StartDateTimeline["status"], string> = {
-  no_start_date: "border-line bg-surface text-default",
-  too_early: "border-info bg-info-soft text-info",
-  on_track: "border-success bg-success-soft text-success",
-  tight: "border-warning bg-warning-soft text-warning",
-  start_date_at_risk: "border-danger bg-danger-soft text-danger",
-  start_date_passed: "border-danger bg-danger-soft text-danger",
-  visa_approved: "border-success bg-success-soft text-success",
-  refused: "border-line bg-surface text-default",
+  no_start_date: "text-strong",
+  too_early: "text-info",
+  interview_booked: "text-info",
+  on_track: "text-success",
+  tight: "text-warning",
+  start_date_at_risk: "text-danger",
+  start_date_passed: "text-danger",
+  visa_approved: "text-success",
+  refused: "text-strong",
 };
-
-const HEADING: Record<F1StartDateTimeline["status"], string> = {
-  no_start_date: "Add your I-20 program start date",
-  too_early: "Too early for a visa",
-  on_track: "On track",
-  tight: "Time is tight",
-  start_date_at_risk: "Start date at risk",
-  start_date_passed: "Program start date has passed",
-  visa_approved: "Visa approved",
-  refused: "Start date planning paused",
-};
-
-/** Main sentence for a computed timeline. Exported for tests. */
-export function f1TimelineMessage(t: F1StartDateTimeline, interviewDate: string | null): string {
-  const d = t.dates;
-  if (!d) return "Enter the program start date shown on your I-20 to see by when you should book.";
-  const start = fmt(d.programStartDate);
-  switch (t.status) {
-    case "too_early":
-      return t.basis === "interview" && interviewDate
-        ? `Your interview on ${fmt(interviewDate)} is before ${fmt(d.issuanceWindowOpens)}, the first day an F-1 visa can be issued for a ${start} start. Choose a later date.`
-        : `An F-1 visa can be issued from ${fmt(d.issuanceWindowOpens)}, 365 days before your ${start} start. Choose an interview on or after that date.`;
-    case "on_track":
-      return t.basis === "interview" && interviewDate
-        ? `Your interview on ${fmt(interviewDate)} leaves time for passport return, travel and possible further review before ${start}.`
-        : `Book your interview by ${fmt(d.latestSafeBookingDate)} to leave room for passport return, travel and possible further review before ${start}.`;
-    case "tight":
-      if (t.basis === "administrative_processing")
-        return `Your case is in further review, which has no fixed end date. To start on ${start}, your passport should be back by about ${fmt(d.latestInterviewDate)}. Keep your DSO informed.`;
-      return t.basis === "interview" && interviewDate
-        ? `Your interview on ${fmt(interviewDate)} leaves enough time only if there is no further review. Keep your DSO informed.`
-        : `The safe booking date (${fmt(d.latestSafeBookingDate)}) has passed. Book by ${fmt(d.lastPossibleBookingDate)} at the latest. If your case goes into further review, you may miss your ${start} start.`;
-    case "start_date_at_risk":
-      if (t.basis === "administrative_processing")
-        return `Your case is still in further review and there may not be enough time left for passport return and travel before ${start}. Talk to your DSO about a later start date.`;
-      return t.basis === "interview" && interviewDate
-        ? `Your interview on ${fmt(interviewDate)} is after ${fmt(d.latestInterviewDate)}, the last date that leaves time for passport return and travel before ${start}. Talk to your DSO about a later start date.`
-        : `Even with no further review, an interview booked now may not leave enough time before ${start}. Talk to your DSO about a later start date.`;
-    case "start_date_passed":
-      return `Your program start date (${start}) has passed. Contact your DSO about a new start date and an updated I-20.`;
-    case "visa_approved":
-      return `You may enter the U.S. from ${fmt(d.earliestEntryDate)}, 30 days before your ${start} start. Entering earlier is not allowed on an F-1 visa.`;
-    case "refused":
-      return "Your visa was refused, so the start date plan no longer applies. Talk to your DSO about your I-20 and next steps.";
-    default:
-      return "";
-  }
-}
 
 // ─── Presentational view (no fetching; tested with static render) ─────────────
 
@@ -131,7 +75,6 @@ export function F1StartDateTimelineView({
 }: F1StartDateTimelineViewProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
-  const [localDate, setLocalDate] = useState<string | null>(null);
 
   if (loadState === "loading") {
     return (
@@ -155,12 +98,12 @@ export function F1StartDateTimelineView({
     );
   }
 
-  // Unsaved journeys can still preview the plan with a date that is kept on this screen only.
-  const programStartDate = details?.programStartDate ?? localDate;
+  const programStartDate = details?.programStartDate ?? null;
   const timeline = f1StartDateTimeline({
     programStartDate,
     interviewDate: details?.interviewDate ?? null,
     visaOutcome: details?.visaOutcome ?? null,
+    interviewBooked: details?.interviewBooked,
     today,
   });
   const showForm = timeline.status === "no_start_date" || editing;
@@ -169,50 +112,23 @@ export function F1StartDateTimelineView({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draftValid) return;
-    if (canSave && onSave) onSave(draft);
-    else setLocalDate(draft);
+    onSave?.(draft);
     setEditing(false);
   };
 
   const d = timeline.dates;
-  const showBookingDates =
-    d && timeline.basis === "booking" && ["on_track", "tight", "too_early"].includes(timeline.status);
+  const showBookingDates = d && timeline.basis === "booking";
 
   return (
     <section
       role="status"
-      aria-label="F-1 start date timeline"
-      className={`mb-4 rounded-xl border p-3 text-[12.5px] leading-[1.6] ${TONE[timeline.status]}`}
+      aria-label="Program start date"
+      className="mb-6 rounded-2xl border border-line bg-surface-raised p-5 text-[13.5px] leading-[1.6] text-default"
     >
-      <p>
-        <strong className="font-semibold">{HEADING[timeline.status]}.</strong>{" "}
-        {f1TimelineMessage(timeline, details?.interviewDate ?? null)}
-      </p>
-
-      {d && (
-        <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-default sm:grid-cols-2">
-          <div>
-            <dt className="inline text-subtle">Program start (I-20): </dt>
-            <dd className="inline font-semibold">{fmt(d.programStartDate)}</dd>
-          </div>
-          <div>
-            <dt className="inline text-subtle">Earliest U.S. entry: </dt>
-            <dd className="inline font-semibold">{fmt(d.earliestEntryDate)}</dd>
-          </div>
-          {showBookingDates && (
-            <>
-              <div>
-                <dt className="inline text-subtle">Safe booking date: </dt>
-                <dd className="inline font-semibold">{fmt(d.latestSafeBookingDate)}</dd>
-              </div>
-              <div>
-                <dt className="inline text-subtle">Last possible booking date: </dt>
-                <dd className="inline font-semibold">{fmt(d.lastPossibleBookingDate)}</dd>
-              </div>
-            </>
-          )}
-        </dl>
-      )}
+      <h2 className={`text-[15px] font-bold ${TONE[timeline.status]}`}>
+        {F1_TIMELINE_HEADING[timeline.status]}
+      </h2>
+      <p className="mt-1">{f1TimelineMessage(timeline, details?.interviewDate ?? null)}</p>
 
       {showForm ? (
         <form onSubmit={submit} className="mt-3 flex flex-wrap items-end gap-2 text-default">
@@ -255,101 +171,65 @@ export function F1StartDateTimelineView({
             setDraft(programStartDate ?? "");
             setEditing(true);
           }}
-          className="mt-2 text-[12px] font-semibold underline"
+          className="mt-2 text-[12.5px] font-semibold text-brand-text underline"
         >
-          Change start date
+          Change program start date
         </button>
       )}
 
       {saveError && <p className="mt-2 text-[12px] font-semibold text-danger">{saveError}</p>}
 
-      {d && (
-        <p className="mt-2 text-[11.5px] text-subtle">
-          Based on an estimated {timeline.appointmentWaitDays}-day appointment wait (check the
-          current wait on travel.state.gov), {F1_TIMELINE_DEFAULTS.passportReturnDays} days for
-          passport return and {F1_TIMELINE_DEFAULTS.travelPrepDays} days to prepare for travel. The
-          safe date also keeps {F1_TIMELINE_DEFAULTS.adminProcessingRiskBufferDays} days in case of
-          further review (221(g)). That is a safety margin, not a processing time.
-        </p>
+      {d && !showForm && (
+        <details className="mt-3 text-[12.5px] text-subtle">
+          <summary className="cursor-pointer font-semibold">All dates and how we worked them out</summary>
+          <dl className="mt-2 space-y-1">
+            {(
+              [
+                ["Program start", d.programStartDate],
+                ...(showBookingDates
+                  ? [
+                      ["Recommended to book by", d.latestSafeBookingDate],
+                      ["Latest estimated booking date", d.lastPossibleBookingDate],
+                    ]
+                  : []),
+                ["Earliest U.S. entry", d.earliestEntryDate],
+              ] as [string, string][]
+            ).map(([label, date]) => (
+              <div key={label} className="flex justify-between gap-4">
+                <dt>{label}</dt>
+                <dd className="font-semibold text-default">{formatF1Date(date)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2">
+            {showBookingDates && `${F1_ESTIMATE_NOTE} `}
+            Based on an estimated {timeline.appointmentWaitDays}-day appointment wait (check the
+            current wait on travel.state.gov), {F1_TIMELINE_DEFAULTS.passportReturnDays} days for
+            passport return and {F1_TIMELINE_DEFAULTS.travelPrepDays} days to prepare for travel. The
+            recommended date also keeps {F1_TIMELINE_DEFAULTS.adminProcessingRiskBufferDays} days in case of
+            further review (221(g)). That is a safety margin, not a processing time.
+          </p>
+        </details>
       )}
     </section>
   );
 }
 
-// ─── Container (fetch + save) ─────────────────────────────────────────────────
+// ─── Container ────────────────────────────────────────────────────────────────
 
-function toSnapshot(raw: unknown): F1DetailsSnapshot {
-  const row = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const str = (v: unknown) => (typeof v === "string" && v ? v : null);
-  return {
-    programStartDate: str(row.program_start_date),
-    interviewDate: str(row.interview_date),
-    visaOutcome: str(row.visa_outcome) as F1VisaOutcome | null,
-  };
-}
-
-export function F1StartDateTimelineNotice({ journeyId }: { journeyId?: string | null }) {
+export function F1StartDateTimelineNotice({
+  journeyId,
+  facts,
+}: {
+  journeyId?: string | null;
+  facts?: F1JourneyFacts;
+}) {
   const { journeyDataKey } = useJourneyEnvironment();
   const isF1 = journeyDataKey === F1_DATA_KEY;
-
-  const [loadState, setLoadState] = useState<LoadState>(journeyId ? "loading" : "ready");
-  const [details, setDetails] = useState<F1DetailsSnapshot | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    if (!journeyId) {
-      setLoadState("ready");
-      return;
-    }
-    setLoadState("loading");
-    try {
-      const res = await fetch(`/api/journeys/${journeyId}/f1-details`, { cache: "no-store" });
-      if (!res.ok) throw new Error(String(res.status));
-      const body = await res.json();
-      setDetails(toSnapshot(body?.data));
-      setLoadState("ready");
-    } catch {
-      setLoadState("error");
-    }
-  }, [journeyId]);
-
-  useEffect(() => {
-    if (isF1) void load();
-  }, [isF1, load]);
-
-  const save = useCallback(
-    async (programStartDate: string) => {
-      if (!journeyId) return;
-      setSaving(true);
-      setSaveError(null);
-      try {
-        const res = await fetch(`/api/journeys/${journeyId}/f1-details`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ program_start_date: programStartDate }),
-        });
-        if (!res.ok) {
-          const body = await res.json().catch(() => null);
-          setSaveError(
-            res.status === 400 && typeof body?.error === "string" && body.error.includes("program_end_date")
-              ? "This start date is after the program end date saved for your I-20. Check both dates."
-              : "Could not save the date. Please try again."
-          );
-          return;
-        }
-        setDetails((prev) => ({
-          interviewDate: prev?.interviewDate ?? null,
-          visaOutcome: prev?.visaOutcome ?? null,
-          programStartDate,
-        }));
-      } catch {
-        setSaveError("Could not save the date. Please try again.");
-      } finally {
-        setSaving(false);
-      }
-    },
-    [journeyId]
+  const { loadState, details, canSave, saving, saveError, save, reload } = useF1StartDate(
+    journeyId,
+    isF1,
+    facts
   );
 
   if (!isF1) return null;
@@ -358,11 +238,11 @@ export function F1StartDateTimelineNotice({ journeyId }: { journeyId?: string | 
     <F1StartDateTimelineView
       loadState={loadState}
       details={details}
-      canSave={Boolean(journeyId)}
+      canSave={canSave}
       saving={saving}
       saveError={saveError}
       onSave={save}
-      onRetry={load}
+      onRetry={reload}
     />
   );
 }

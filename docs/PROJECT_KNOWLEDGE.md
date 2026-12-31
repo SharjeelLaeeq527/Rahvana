@@ -187,11 +187,11 @@ risk rules come from the category's case-strength profile.
 `app/(tools)/(visa)/visa-category/[visa-journey]/page.tsx`. It does NOT load JSON
 dynamically: it statically imports the journeys it serves through **`JOURNEY_DATA_MAP`**
 (today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to data keys
-(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`, `f4-journey`->`f-4`, `f1`->`f-1`,
+(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`, `f4-journey`->`f-4`, `f1-journey`->`f-1`,
 `germany-student`->`germany-student-journey`). If `isJourneySlug(slug)` matches a
 marketing slug it renders `JourneyDetailPage` first. **Adding a category = a JSON file +
 a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see below);
-the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layout.tsx` ->
+the two slug maps must stay in sync (`__tests__/journey/slug-maps.test.ts`).** Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the
@@ -207,8 +207,16 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
   program start: 365-day issuance window, 30-day entry window, configurable 221(g) risk buffer, "start date
   at risk" status) is `lib/journey/f1/startDateTimeline.ts`, kept separate from the IR-1
   `lib/ir1-engine/timelineEstimator.ts`; shared date-only parsing is `lib/journey/f1/dateOnly.ts`.
-  It is shown only on `step_3_f1_booking` (`guide_data.f1_start_date_timeline` -> `F1StartDateTimelineNotice`), reading
-  and saving `f1_journey_details.program_start_date` via `/api/journeys/[id]/f1-details`. (The IR-1 estimator itself is
+  The date is asked on the I-20 step (`guide_data.f1_program_start_date`, `step_2_2`) and shown again on
+  `step_3_f1_booking` (`guide_data.f1_start_date_timeline`), both through `F1StartDateTimelineNotice`; `useWizard.toggleComplete`
+  refuses to complete either step until it is saved (`stepNeedsF1StartDate`). It is stored only in
+  `f1_journey_details.program_start_date` (`lib/journey/f1/useF1StartDate.ts` -> `/api/journeys/[id]/f1-details`). The F-1
+  dashboard's Case tracking box uses its own stages (Start date, Interview, Result: `buildF1Tracking`, passed as
+  `trackingOverride`; display only, the date is never asked there), plus a banner alert (opens the I-20 step) when the status is
+  tight / at risk / passed. Reminders are the `f1_*` entries of `REMINDER_REGISTRY`: `f1ReminderMetadata`
+  (`lib/journey/f1/reminderFacts.ts`) turns the saved date, booking and outcome into the metadata keys they trigger on, and the
+  details PATCH schedules them at once. `ReminderEngine` skips its USCIS / NVC / medical checks for F-1. The visa outcome
+  comes from the journey metadata (`readF1JourneyFacts`), because the outcome tool does not write that table. (The IR-1 estimator itself is
   not rendered anywhere today: its only UI, `VisaTicker`, was removed from both dashboards in Nov 2026.)
 - IR-5 is production-gated by `IR5_ENABLED` (`lib/feature-flags.ts`); on prod, `ir-5`
   redirects to `ir1-journey`. F-4 is gated the same way by `F4_ENABLED`

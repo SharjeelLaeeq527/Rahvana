@@ -76,6 +76,8 @@ export const F1_TIMELINE_DEFAULTS: Readonly<F1TimelineConfig> = Object.freeze({
  * - `no_start_date`: no readable program start date. Ask for the I-20 date, show nothing else.
  * - `too_early`: a slot booked today would land before the 365-day issuance window opens. Not a
  *   problem, just wait (or book a later date).
+ * - `interview_booked`: the interview is booked but its date is not recorded, so booking deadlines
+ *   no longer apply and the interview date itself cannot be judged.
  * - `on_track`: there is still time to book (or the booked interview leaves) room for the
  *   administrative processing risk buffer.
  * - `tight`: the safe date has passed but the hard deadline has not. Fine if there is no further
@@ -89,6 +91,7 @@ export const F1_TIMELINE_DEFAULTS: Readonly<F1TimelineConfig> = Object.freeze({
 export type F1TimelineStatus =
   | "no_start_date"
   | "too_early"
+  | "interview_booked"
   | "on_track"
   | "tight"
   | "start_date_at_risk"
@@ -108,6 +111,8 @@ export interface F1TimelineInput {
   programStartDate: string | null | undefined;
   /** Booked (or held) interview date, YYYY-MM-DD, when known. */
   interviewDate?: string | null;
+  /** The interview is booked, even when its date is not recorded. */
+  interviewBooked?: boolean;
   /** Current appointment wait for the applicant's post, in days (from travel.state.gov). */
   appointmentWaitDays?: number | null;
   visaOutcome?: F1VisaOutcome | null;
@@ -235,7 +240,10 @@ export function f1StartDateTimeline(input: F1TimelineInput): F1StartDateTimeline
     return result("start_date_at_risk", "interview");
   }
 
-  // 4. Not booked yet: judge today against the booking deadlines.
+  // 4. Booked, date unknown: never tell the student to book again.
+  if (input.interviewBooked) return result("interview_booked", "none");
+
+  // 5. Not booked yet: judge today against the booking deadlines.
   if (now + appointmentWaitDays * MS_PER_DAY < issuanceOpens) return result("too_early", "booking");
   if (now <= latestSafeBooking) return result("on_track", "booking");
   if (now <= lastPossibleBooking) return result("tight", "booking");

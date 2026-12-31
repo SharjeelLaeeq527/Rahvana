@@ -78,3 +78,36 @@ export function pruneHiddenQuestAnswers<T extends QuestAnswers>(
   }
   return kept as T;
 }
+
+type QuestOutcome = "pass" | "caution" | "review" | "stop";
+const OUTCOME_ORDER: QuestOutcome[] = ["pass", "caution", "review", "stop"];
+const OUTCOME_TEXT: Record<QuestOutcome, { title: string; body: string }> = {
+  pass: { title: "Looks good", body: "Nothing in your answer needs attention here." },
+  caution: { title: "Check this first", body: "Sort this out before you continue." },
+  review: { title: "Needs a closer look", body: "Get this reviewed before you apply." },
+  stop: { title: "This may stop your application", body: "Resolve this before you go any further." },
+};
+
+/**
+ * Result of a quest that has no `result_logic`: the most serious outcome among the chosen
+ * options, explained by that option's own `sub` text when it has one.
+ */
+export function questResultFromOutcomes(
+  screens: { id: string; options: { value: string; outcome?: string; sub?: string }[] }[],
+  answers: QuestAnswers
+): { state: QuestOutcome; title: string; body: string } {
+  let worst: QuestOutcome = "pass";
+  let sub: string | undefined;
+  for (const screen of screens) {
+    const answer = answers[screen.id];
+    const chosen = Array.isArray(answer) ? answer : [answer];
+    for (const option of screen.options.filter((o) => chosen.includes(o.value))) {
+      const outcome = OUTCOME_ORDER.find((o) => o === option.outcome) ?? "pass";
+      if (OUTCOME_ORDER.indexOf(outcome) > OUTCOME_ORDER.indexOf(worst)) {
+        worst = outcome;
+        sub = option.sub;
+      }
+    }
+  }
+  return { state: worst, title: OUTCOME_TEXT[worst].title, body: sub || OUTCOME_TEXT[worst].body };
+}

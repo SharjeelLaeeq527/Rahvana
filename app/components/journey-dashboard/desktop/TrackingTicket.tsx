@@ -204,7 +204,7 @@ export function TrackingTicket({
           </div>
         )}
 
-        <div className="dt-ms" role="tablist" aria-label="Tracking stages">
+        <div className="dt-ms" style={stages.length < 5 ? { gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` } : undefined} role="tablist" aria-label="Tracking stages">
           {stages.map((s, i) => (
             <button
               key={s.key}

@@ -27,6 +27,7 @@ import {
 } from "@/lib/journey/dashboard/buildDashboardModel";
 import { useUscisLiveCheck } from "./useUscisLiveCheck";
 import { useDashboardPersonal } from "./useDashboardPersonal";
+import type { DashboardTracking } from "@/lib/journey/dashboard/types";
 import type { DashboardActions, JourneyDashboardProps } from "./JourneyDashboard";
 
 /**
@@ -67,6 +68,8 @@ export interface JourneyDashboardInputs {
   };
   issues: AggregatedIssue[];
   receiptRecord: ReceiptRecord | null | undefined;
+  /** Category-specific Case tracking stages (F-1); replaces the generic petition / NVC ones. */
+  trackingOverride?: DashboardTracking | null;
   nvcCaseNum?: string;
   nvcInvoice?: string;
   interviewAttended: boolean;
@@ -95,7 +98,7 @@ export function useJourneyDashboardProps(i: JourneyDashboardInputs): JourneyDash
   const groups = useMemo(() => getJourneyAppGroups(category), [category]);
 
   const { data, state, helpers, nextAction } = i;
-  const { stepLock } = i;
+  const { stepLock, trackingOverride } = i;
   const path = useMemo(
     () => buildPath(data, state, helpers, nextAction, stepLock),
     [data, state, helpers, nextAction, stepLock]
@@ -168,8 +171,10 @@ export function useJourneyDashboardProps(i: JourneyDashboardInputs): JourneyDash
     [state.metadata, i.receiptRecord, i.nvcCaseNum, i.nvcInvoice, i.interviewAttended, i.isApPhase, i.isApprovedPhase, i.isJourneyComplete, today]
   );
   const tracking = useMemo(
-    () => (trackingBase.ap ? { ...trackingBase, ap: { ...trackingBase.ap, step: apStep } } : trackingBase),
-    [trackingBase, apStep]
+    () =>
+      trackingOverride ??
+      (trackingBase.ap ? { ...trackingBase, ap: { ...trackingBase.ap, step: apStep } } : trackingBase),
+    [trackingOverride, trackingBase, apStep]
   );
   const liveCheck = useUscisLiveCheck(tracking.receipt?.number, state.backendId || undefined, i.updateMetadata);
   // USCIS status tracking is the same plan feature as on the roadmap step (tracker_reminders).
