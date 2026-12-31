@@ -42,6 +42,9 @@ const PdfToolkitTool = React.lazy(() => import("@/components/tools/PdfToolkitToo
 const SnapAndSignTool = React.lazy(() => import("@/components/tools/SnapAndSignTool"));
 const DqStatusCheckTool = React.lazy(() => import("@/components/tools/DqStatusCheckTool"));
 const CspaAgeCheckerTool = React.lazy(() => import("@/components/tools/CspaAgeCheckerTool"));
+const I20DocumentVerificationTool = React.lazy(
+  () => import("@/components/tools/I20DocumentVerificationTool")
+);
 const MedicalAppointmentTool = React.lazy(
   () => import("@/components/tools/MedicalAppointmentTool")
 );
@@ -705,6 +708,16 @@ export function EmbeddedToolContainer({
             mode="journey"
             journeyContext={journeyContext}
             journeyTier={effectiveJourneyTier}
+          />
+        );
+
+      case "i20_verification":
+        return (
+          <I20DocumentVerificationTool
+            mode="journey"
+            journeyContext={journeyContext}
+            journeyTier={effectiveJourneyTier}
+            showHeader={false}
           />
         );
 

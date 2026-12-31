@@ -24,6 +24,7 @@ import {
   Files,
   PenTool,
   Wand2,
+  FileCheck2,
 } from "lucide-react";
 import { ir1journeyHref } from "@/lib/constants/routes";
 
@@ -608,6 +609,13 @@ export const NAV_DATA: Record<string, NavSection> = {
         id: "docs-pdfs",
         label: "Docs & PDFs",
         items: [
+          {
+            icon: <FileCheck2 className="h-5 w-5 text-teal-600 dark:text-teal-400" />,
+            title: "I-20 Fact Check",
+            description:
+              "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review.",
+            href: "/i20-document-verification",
+          },
           {
             icon: <Camera className="h-5 w-5 text-rose-600 dark:text-rose-400" />,
             title: "Photo Booth",

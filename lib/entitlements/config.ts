@@ -318,6 +318,14 @@ export const ENTITLEMENTS: Record<string, TierMap> = {
     executive: full(),
   },
 
+  // I20 Document Verification Tool
+  i20_document_verification: {
+    free: full(),
+    basic: full(),
+    premium: full(),
+    executive: full(),
+  },
+
   /** PDF Tool Kit — merge, edit, compress PDF documents. */
   pdf_toolkit: {
     free: lockedBuy(ADDON.pdfToolKit, "basic"),

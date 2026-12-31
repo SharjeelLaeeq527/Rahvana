@@ -30,6 +30,7 @@ export const TOOL_CARD_PALETTES: Record<string, CatalogPalette> = {
   "sponsorship-calculator": TOOL_THEMES.sponsor,
   "queue-watch": TOOL_THEMES.dq,
   "uscis-case-status": TOOL_THEMES.uscis,
+  "i20-document-verification": TOOL_THEMES.i20,
   "photo-booth": TOOL_THEMES.photo,
   "pdf-toolkit": TOOL_THEMES.pdf,
   "snap-sign": TOOL_THEMES.sign,
