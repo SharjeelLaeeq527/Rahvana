@@ -187,11 +187,11 @@ risk rules come from the category's case-strength profile.
 `app/(tools)/(visa)/visa-category/[visa-journey]/page.tsx`. It does NOT load JSON
 dynamically: it statically imports the journeys it serves through **`JOURNEY_DATA_MAP`**
 (today `ir-1`, `ir-5`, `ir-2`, `f-4`, `f-1`, `germany-student-journey`) and maps URL slugs to data keys
-(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`, `f4-journey`->`f-4`, `f1`->`f-1`,
+(`ir1-journey`->`ir-1`, `ir5-journey`->`ir-5`, `ir2-journey`->`ir-2`, `f4-journey`->`f-4`, `f1-journey`->`f-1`,
 `germany-student`->`germany-student-journey`). If `isJourneySlug(slug)` matches a
 marketing slug it renders `JourneyDetailPage` first. **Adding a category = a JSON file +
 a `JOURNEY_DATA_MAP` entry + the slug map in `JourneyEnvironmentContext` (see below);
-the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layout.tsx` ->
+the two slug maps must stay in sync (`__tests__/journey/slug-maps.test.ts`).** Pages are wrapped by `[visa-journey]/layout.tsx` ->
 `JourneyLayoutClient.tsx`, which provides the `JourneyEnvironmentProvider`. Renderers:
 
 - `ir-1` / `cr-1` -> **`RoadmapLayoutSpouse`** (`app/components/journey-spouse/`) — the
@@ -199,8 +199,25 @@ the two slug maps must stay in sync.** Pages are wrapped by `[visa-journey]/layo
 - Any JSON with a `chapters[]` array (IR-5 today, future categories) ->
   **`RoadmapLayoutEngine`** (`app/components/journey-engine/`) — the generic
   chapters-schema renderer (internally "V3"; still types data as `RoadmapDataV3`).
-- Old `stages`-schema journeys (student visas f-1, germany, ...) -> inline **legacy
-  `Wizard`** fallback in the same page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`).
+- Old `stages`-schema journeys (germany, ...) -> inline **legacy `Wizard`** fallback in the same
+  page file (uses `ProgressTree`/`StepDetail`/`DocumentVault`). F-1 moved to the chapters schema in
+  Dec 2026 (Chapter 3 only so far; Chapters 1 and 2 are in progress, legacy stages content is in
+  git history at commit `5b2014a7`). F-1 step keys are `step_3_f1_*`; the SEVIS 365-day window
+  helper is `lib/journey/f1/sevisFeeWindow.ts`. The F-1 start date timeline (back-planned from the I-20
+  program start: 365-day issuance window, 30-day entry window, configurable 221(g) risk buffer, "start date
+  at risk" status) is `lib/journey/f1/startDateTimeline.ts`, kept separate from the IR-1
+  `lib/ir1-engine/timelineEstimator.ts`; shared date-only parsing is `lib/journey/f1/dateOnly.ts`.
+  The date is asked on the I-20 step (`guide_data.f1_program_start_date`, `step_2_2`) and shown again on
+  `step_3_f1_booking` (`guide_data.f1_start_date_timeline`), both through `F1StartDateTimelineNotice`; `useWizard.toggleComplete`
+  refuses to complete either step until it is saved (`stepNeedsF1StartDate`). It is stored only in
+  `f1_journey_details.program_start_date` (`lib/journey/f1/useF1StartDate.ts` -> `/api/journeys/[id]/f1-details`). The F-1
+  dashboard's Case tracking box uses its own stages (Start date, Interview, Result: `buildF1Tracking`, passed as
+  `trackingOverride`; display only, the date is never asked there), plus a banner alert (opens the I-20 step) when the status is
+  tight / at risk / passed. Reminders are the `f1_*` entries of `REMINDER_REGISTRY`: `f1ReminderMetadata`
+  (`lib/journey/f1/reminderFacts.ts`) turns the saved date, booking and outcome into the metadata keys they trigger on, and the
+  details PATCH schedules them at once. `ReminderEngine` skips its USCIS / NVC / medical checks for F-1. The visa outcome
+  comes from the journey metadata (`readF1JourneyFacts`), because the outcome tool does not write that table. (The IR-1 estimator itself is
+  not rendered anywhere today: its only UI, `VisaTicker`, was removed from both dashboards in Nov 2026.)
 - IR-5 is production-gated by `IR5_ENABLED` (`lib/feature-flags.ts`); on prod, `ir-5`
   redirects to `ir1-journey`. F-4 is gated the same way by `F4_ENABLED`
   (`NEXT_PUBLIC_ENABLE_F4`); with the flag off `getJourneyHrefByType` returns `""` for F-4.
@@ -1328,6 +1345,9 @@ translation documents, profiles/roles, `visa_security` questions, interview-prep
 anon writes on `profiles`/`user_profiles` and authenticated writes on `feature_usage`,
 tightened policies on `police_verification_requests`, `app_notifications`,
 `interview_categories`.
+`20261228_01_harden_feature_usage_rpc` makes `increment_feature_usage_atomic` service_role only
+(it takes `p_user_id`), safe for two simultaneous first uses, and never allowed with a limit <= 0.
+Apply it AFTER the app release whose `/api/feature-usage` calls it with the service-role client.
 
 **Removed migration files (Oct 2026).** Deleting a file never changes a database it already ran
 on (there is no Supabase CLI migration tracking; files are applied by hand), so these were dropped
@@ -1384,7 +1404,7 @@ Python backend. Highlights:
 | `create-pdf`, `convert-pdf`                                                           | PDF generation/conversion                                                                                                                                                                                                                                                                                                                                                                                                                  | Python backend                   |
 | `admin/*`                                                                             | `appointments`, `police-verifications`, `reviews`, `visa-cases`, guide feedback, `announce-feature`, `announce-blog`, `blog-comments`, `audit-logs`, `account-deletion-feedback`, `logout` (translation admin lives under `document-translation/*`)                                                                                                                                                                                        | Supabase, Resend                 |
 | `dev/*`                                                                               | dev-only debug (`debug-reminders`, `seed-notifications`); hard-404 in production                                                                                                                                                                                                                                                                                                                                                           | Supabase                         |
-| `analytics`, `notifications`, `feature-usage`, `feedback`, `reviews`                  | GA4 + app telemetry/feedback (feedback also -> Google Sheets). `feature-usage` resolves the tier server-side from `scope` (`lib/usage/resolveUsageTier.ts`: `journey` = owned journey's tier, `standalone` = no plan + legacy add-on pools, Photo Booth credit packs of 2 photos, default = account tier); a client `tier` is ignored                                                                                                      | GA4, Supabase, Sheets            |
+| `analytics`, `notifications`, `feature-usage`, `feedback`, `reviews`                  | GA4 + app telemetry/feedback (feedback also -> Google Sheets). `feature-usage` resolves the tier server-side from `scope` (`lib/usage/resolveUsageTier.ts`: `journey` = owned journey's tier, `standalone` = no plan + legacy add-on pools, Photo Booth credit packs of 2 photos, default = account tier); a client `tier` is ignored. POST spends through `consumeFeatureCredit` (shared with journey services); a failed profile read is a 500, never "free"                                                                                                      | GA4, Supabase, Sheets            |
 | `v1/journeys/[id]/*`, `v2/ir1-estimate`                                               | RESTful journey-scoped resources; IR-1 estimate                                                                                                                                                                                                                                                                                                                                                                                            | Supabase, ir1-engine             |
 
 **Conventions:** auth via Supabase session; shared guards in `lib/api/authGuards.ts` (required

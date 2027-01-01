@@ -3,6 +3,8 @@
 // ============================================================
 
 import { SupabaseClient } from "@supabase/supabase-js";
+import { getBaseVisaCategory } from "@/lib/candidate/visaCategory";
+import { f1ReminderMetadata } from "@/lib/journey/f1/reminderFacts";
 import {
   REMINDER_REGISTRY,
   getRemindersForStep,
@@ -232,7 +234,7 @@ export class UnifiedReminderEngine {
   // ─────────────────────────────────────────────────────────
   private async _fetchJourneyState(journeyId: string): Promise<JourneyState> {
     const [journeyResult, stepsResult, ceacResult, caseDataResult] = await Promise.allSettled([
-      this.supabase.from("journeys").select("metadata").eq("id", journeyId).single(),
+      this.supabase.from("journeys").select("metadata, journey_type").eq("id", journeyId).single(),
       this.supabase
         .from("steps")
         .select("step_key, status, completed_at, chapters!inner(journey_id)")
@@ -275,6 +277,17 @@ export class UnifiedReminderEngine {
           completedStepDates[step.step_key] = step.completed_at ?? null;
         }
       }
+    }
+
+    const journeyType =
+      journeyResult.status === "fulfilled" ? journeyResult.value.data?.journey_type : null;
+    if (journeyType && getBaseVisaCategory(journeyType) === "F-1 Student Visa") {
+      const { data: details } = await this.supabase
+        .from("f1_journey_details")
+        .select("program_start_date, interview_date, visa_outcome")
+        .eq("journey_id", journeyId)
+        .maybeSingle();
+      Object.assign(metadata, f1ReminderMetadata(details, completedStepKeys, metadata));
     }
 
     const ceacStatus =
@@ -468,6 +481,18 @@ export class UnifiedReminderEngine {
           .replace(/^(IR|CR)(\d)$/, "$1-$2")} • `
       : "";
 
+    // The delivered reminder is de-duplicated on this count, so a reminder scheduled again after
+    // its date changed needs a new number or the bell would silently skip it.
+    let earlierRuns = 0;
+    if (def.trigger.type === "metadata_date_set") {
+      const { count } = await this.supabase
+        .from("ceac_scheduled_notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("journey_id", journeyId)
+        .eq("reminder_id", def.id);
+      earlierRuns = count ?? 0;
+    }
+
     await this.supabase.from("ceac_scheduled_notifications").insert({
       journey_id: journeyId,
       reminder_id: def.id,
@@ -480,7 +505,7 @@ export class UnifiedReminderEngine {
       status: "pending",
       is_recurring: !!def.recurring,
       interval_days: def.recurring?.intervalDays ?? null,
-      recurrence_count: 0,
+      recurrence_count: earlierRuns,
       reminder_origin: "journey",
       step_trigger_key: def.trigger.type === "step_completed" ? getStepKey(def.trigger) : null,
     });

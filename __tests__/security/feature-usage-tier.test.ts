@@ -127,12 +127,24 @@ describe('resolveUsageTier', () => {
 
 describe('/api/feature-usage route', () => {
   let tables: Record<string, Row[]>
+  let profileError: { message: string } | null = null
   const usageCalls: unknown[][] = []
 
   beforeAll(() => {
     jest.resetModules()
     jest.doMock('@/lib/supabase/server', () => ({
-      createClient: async () => fakeSupabase(tables, { user: { id: 'user-1' } }).client,
+      createClient: async () => {
+        const { client } = fakeSupabase(tables, { user: { id: 'user-1' } })
+        const from = client.from
+        client.from = (table: string) => {
+          const builder = from(table)
+          if (table === 'user_profiles' && profileError) {
+            builder.maybeSingle = async () => ({ data: null, error: profileError })
+          }
+          return builder
+        }
+        return client
+      },
     }))
     jest.doMock('@/lib/security/session-guard', () => ({
       requireActiveSession: async () => ({
@@ -159,6 +171,7 @@ describe('/api/feature-usage route', () => {
 
   beforeEach(() => {
     usageCalls.length = 0
+    profileError = null
     tables = {
       user_profiles: [{ id: 'user-1', subscription_tier: 'free', profile_details: { purchased_addons: [] } }],
       journeys,
@@ -200,5 +213,43 @@ describe('/api/feature-usage route', () => {
       })
     )
     expect(res.status).toBe(403)
+  })
+
+  it.each([
+    ['malformed JSON', 'not json'],
+    ['null', 'null'],
+    ['no feature', '{}'],
+    ['a blank feature', JSON.stringify({ feature: '  ' })],
+    // Would match the entitlement but be counted under a different usage key.
+    ['an array feature', JSON.stringify({ feature: ['photo_booth'] })],
+    ['a non-string journeyId', JSON.stringify({ feature: 'photo_booth', journeyId: 5 })],
+  ])('POST with %s is a 400', async (_name, body) => {
+    const { POST } = await route()
+    const res = await POST(new Request('http://localhost/api/feature-usage', { method: 'POST', body }))
+    expect(res.status).toBe(400)
+  })
+
+  it('a failed profile read is a 500, not a decision made as a free user', async () => {
+    profileError = { message: 'db down' }
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {})
+    const { GET, POST } = await route()
+    const get = await GET(new Request('http://localhost/api/feature-usage?feature=photo_booth'))
+    const post = await POST(
+      new Request('http://localhost/api/feature-usage', {
+        method: 'POST',
+        body: JSON.stringify({ feature: 'photo_booth' }),
+      })
+    )
+    log.mockRestore()
+    expect([get.status, post.status]).toEqual([500, 500])
+    expect(usageCalls).toHaveLength(0)
+  })
+
+  it('a user with no profile row yet is treated as free', async () => {
+    tables.user_profiles = []
+    const { GET } = await route()
+    const res = await GET(new Request('http://localhost/api/feature-usage?feature=photo_booth'))
+    expect(res.status).toBe(200)
+    expect(usageCalls[0][2]).toBe('free')
   })
 })

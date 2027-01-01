@@ -14,6 +14,7 @@ import {
   nextVisibleQuestScreen,
   previousVisibleQuestScreen,
   pruneHiddenQuestAnswers,
+  questResultFromOutcomes,
   visibleQuestScreenIndexes,
 } from "@/lib/journey/questScreens";
 
@@ -47,6 +48,8 @@ export function QuestRenderer({
   journeyType,
   onLaunchTool,
 }: QuestRendererProps) {
+  // Six "Not started" pills on an untouched list say nothing the open circles do not.
+  const isF1 = getBaseVisaCategory(journeyType) === "F-1 Student Visa";
   const [activeQuestId, setActiveQuestId] = useState<string | null>(null);
   const [currentScreenIdx, setCurrentScreenIdx] = useState(0);
 
@@ -188,7 +191,10 @@ export function QuestRenderer({
       ...questAnswers,
     };
 
-    const result = evaluateLogic(logic, allAnswers);
+    // F-1 quests carry no result_logic: their options' outcomes decide the result.
+    const result = logic
+      ? evaluateLogic(logic, allAnswers)
+      : questResultFromOutcomes(activeQuest.screens, questAnswers);
 
     setQuestResults((prev) => {
       const next = { ...prev, [activeQuest.id]: result };
@@ -407,12 +413,14 @@ export function QuestRenderer({
                 </div>
 
                 {/* Badge — hidden on xs, visible from sm */}
+                {!(isF1 && meta.label === "Not started") && (
                 <div
                   className={`hidden shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap sm:flex sm:text-[12px] ${statusTheme.badge}`}
                 >
                   <span className="leading-none">{meta.icon}</span>
                   {meta.label}
                 </div>
+                )}
 
                 {/* xs-only: just the icon */}
                 <div className={`flex shrink-0 sm:hidden ${meta.color}`}>{meta.icon}</div>

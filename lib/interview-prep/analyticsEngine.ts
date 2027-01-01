@@ -8,6 +8,9 @@
  * - Canonical data model
  */
 
+import { buildF1SessionFeedback, type F1SessionFeedback } from "./f1/sessionFeedback";
+import type { Ds160ReferenceFacts } from "./f1/ds160Consistency";
+
 export type SessionEndReason = "completed" | "aborted_focus" | "aborted_manual" | "aborted_time";
 
 export interface SessionEvent {
@@ -52,6 +55,8 @@ export interface SessionReport {
   sessionEndReason: SessionEndReason;
   metrics: SessionMetrics;
   insights: SessionInsights;
+  /** F-1 brevity and intent coaching. Null unless the session answered F-1 questions. */
+  f1: F1SessionFeedback | null;
   validity: {
     isFullSession: boolean;
     isStatisticallyValid: boolean;
@@ -331,7 +336,8 @@ export function generateSessionInsights(
  */
 export function generateSessionReport(
   session: InterviewSession,
-  totalQuestionsAvailable: number
+  totalQuestionsAvailable: number,
+  ds160Facts?: Ds160ReferenceFacts | null
 ): SessionReport {
   const metrics = computeSessionMetrics(session, totalQuestionsAvailable);
   const insights = generateSessionInsights(session, metrics);
@@ -340,6 +346,7 @@ export function generateSessionReport(
     sessionEndReason: session.sessionEndReason,
     metrics,
     insights,
+    f1: buildF1SessionFeedback(session.events, ds160Facts),
     validity: {
       isFullSession: metrics.isFullSession,
       isStatisticallyValid: metrics.isStatisticallyValid,

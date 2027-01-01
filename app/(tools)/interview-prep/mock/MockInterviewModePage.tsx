@@ -9,6 +9,8 @@ import { usePlan } from "@/app/context/PlanContext";
 import { hasPurchasedAddon } from "@/lib/entitlements/helpers";
 import { useVoiceEngine } from "@/lib/interview-prep/useVoiceEngine";
 import { useQuestionSpeech } from "@/lib/interview-prep/useQuestionSpeech";
+import { F1_FEEDBACK_QUESTION_IDS } from "@/lib/interview-prep/f1/sessionFeedback";
+import type { Ds160ReferenceFacts } from "@/lib/interview-prep/f1/ds160Consistency";
 import {
   generateSessionReport,
   type InterviewSession,
@@ -55,6 +57,17 @@ interface QuestionRecord {
 }
 
 const EXECUTIVE_TOTAL_SECONDS = 15 * 60;
+
+const DS160_FIELD_INPUTS: ReadonlyArray<{
+  key: keyof Ds160ReferenceFacts;
+  label: string;
+  type: "text" | "date";
+}> = [
+  { key: "schoolName", label: "School name", type: "text" },
+  { key: "programName", label: "Program name", type: "text" },
+  { key: "startDate", label: "Program start date", type: "date" },
+  { key: "annualCost", label: "Annual education cost (USD)", type: "text" },
+];
 
 const formatTime = (seconds: number) => {
   const safeSeconds = Math.max(0, seconds);
@@ -180,6 +193,12 @@ export function MockInterviewModePage({
   const [sessionEndReason, setSessionEndReason] = useState<SessionEndReason | null>(null);
   const [editedTranscript, setEditedTranscript] = useState<string>("");
   const [isEditingTranscript, setIsEditingTranscript] = useState(false);
+  // F-1 only: optional DS-160 reference details. In memory for this session; never saved.
+  const [ds160Facts, setDs160Facts] = useState<Ds160ReferenceFacts>({});
+  const isF1Session = useMemo(
+    () => questions.some((question) => F1_FEEDBACK_QUESTION_IDS.includes(question.id)),
+    [questions]
+  );
 
   const {
     canvasRef: waveformCanvasRef,
@@ -857,6 +876,34 @@ export function MockInterviewModePage({
               ))}
             </div>
 
+            {isF1Session && (
+              <div className="mb-8 rounded-xl border border-line bg-surface p-4">
+                <h3 className="text-sm font-semibold text-strong">
+                  DS-160 Reference Details (optional)
+                </h3>
+                <p className="mt-1 mb-3 text-xs text-subtle">
+                  Enter what you wrote on your DS-160 to check your answers against it. These
+                  values stay only in this session. They are not saved anywhere. Leave a field
+                  blank to skip that check.
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {DS160_FIELD_INPUTS.map((field) => (
+                    <label key={field.key} className="block text-xs text-subtle">
+                      {field.label}
+                      <input
+                        type={field.type}
+                        value={ds160Facts[field.key] ?? ""}
+                        onChange={(e) =>
+                          setDs160Facts((prev) => ({ ...prev, [field.key]: e.target.value }))
+                        }
+                        className="mt-1 w-full rounded-lg border border-line bg-surface-raised px-3 py-2 text-sm text-default"
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mb-8 rounded-xl border border-brand/15 bg-rahvana-primary-pale/60 p-4">
               <p className="text-sm leading-relaxed text-default">
                 <span className="font-semibold text-brand-text">
@@ -1020,7 +1067,11 @@ export function MockInterviewModePage({
 
     // Generate robust report
     const session = buildSessionLog();
-    const report = generateSessionReport(session, interviewQuestions.length);
+    const report = generateSessionReport(
+      session,
+      interviewQuestions.length,
+      isF1Session ? ds160Facts : null
+    );
 
     const { metrics, insights, validity } = report;
 
@@ -1096,6 +1147,121 @@ export function MockInterviewModePage({
                       : " partial"}{" "}
                   session. Complete future sessions for comprehensive feedback.
                 </p>
+              </div>
+            )}
+
+            {/* F-1 feedback: brevity and 214(b) intent coaching (practice only) */}
+            {report.f1 && (
+              <div className="mb-6 rounded-2xl border border-line bg-surface p-5">
+                <h3 className="mb-1 text-sm font-semibold tracking-wide text-strong uppercase">
+                  F-1 Answer Feedback
+                </h3>
+                <p className="mb-4 text-xs text-subtle">
+                  Practice coaching only. It does not predict your visa decision.
+                </p>
+                <div className="mb-4 flex items-baseline gap-2">
+                  <span className="text-2xl font-semibold text-strong">
+                    {report.f1.averageBrevity}
+                  </span>
+                  <span className="text-sm text-subtle">
+                    / 100 average brevity (target: 15 to 60 words per answer)
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  {report.f1.answers.map((answer) => {
+                    const questionText =
+                      interviewQuestions.find((q) => q.id === answer.questionId)?.question ??
+                      answer.questionId;
+                    const bandLabel =
+                      answer.brevity.band === "target"
+                        ? "On target"
+                        : answer.brevity.band === "short"
+                          ? "Too short"
+                          : "Too long";
+                    return (
+                      <div
+                        key={answer.questionId}
+                        className="rounded-lg border border-line bg-surface-raised p-3 text-sm"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <p className="text-strong">{questionText}</p>
+                          <span
+                            className={
+                              answer.brevity.band === "target"
+                                ? "shrink-0 rounded-full bg-success-soft px-2 py-0.5 text-xs text-success"
+                                : "shrink-0 rounded-full bg-warning-soft px-2 py-0.5 text-xs text-warning"
+                            }
+                          >
+                            {bandLabel} ({answer.brevity.wordCount} words)
+                          </span>
+                        </div>
+                        {answer.intent && (
+                          <p className="mt-2 text-xs text-subtle">
+                            Return plan: {answer.intent.hasReturnPlan ? "named" : "not named"}.
+                            Home ties named:{" "}
+                            {answer.intent.homeTiesNamed.length > 0
+                              ? answer.intent.homeTiesNamed.join(", ")
+                              : "none"}
+                            .
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-4 rounded-lg border border-line bg-surface-raised p-3">
+                  <h4 className="mb-2 text-xs font-semibold tracking-wide text-strong uppercase">
+                    DS-160 consistency
+                  </h4>
+                  {report.f1.ds160Status === "no_details" && (
+                    <p className="text-sm text-subtle">
+                      DS-160 consistency feedback is unavailable. Enter your DS-160 reference
+                      details before the session to get this check.
+                    </p>
+                  )}
+                  {report.f1.ds160Status === "no_matching_answers" && (
+                    <p className="text-sm text-subtle">
+                      Unavailable for this session: none of the DS-160 questions with a reference
+                      detail were answered.
+                    </p>
+                  )}
+                  {report.f1.ds160Status === "checked" &&
+                    report.f1.answers
+                      .filter((a) => a.ds160)
+                      .map((a) => (
+                        <div key={a.questionId} className="mb-2 text-sm">
+                          <p className="text-default">
+                            {interviewQuestions.find((q) => q.id === a.questionId)?.question ??
+                              a.questionId}
+                          </p>
+                          <ul className="mt-1 space-y-1">
+                            {a.ds160!.checks.map((check) => (
+                              <li
+                                key={check.field}
+                                className={check.found ? "text-success" : "text-warning"}
+                              >
+                                {DS160_FIELD_INPUTS.find((f) => f.key === check.field)?.label}:{" "}
+                                {check.found
+                                  ? "matches your answer"
+                                  : "not found in your answer, re-check it against your DS-160"}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                </div>
+                {report.f1.intentTips.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="mb-2 text-xs font-semibold tracking-wide text-strong uppercase">
+                      Intent coaching
+                    </h4>
+                    <ul className="list-inside list-disc space-y-1 text-sm text-default">
+                      {report.f1.intentTips.map((tip) => (
+                        <li key={tip}>{tip}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
 

@@ -21,6 +21,10 @@ import { Phase2Modal } from "./components/Phase2Modal";
 import { EvidenceQuestionnaireModal } from "./components/EvidenceQuestionnaireModal";
 import { CSADrawer } from "./components/CSADrawer";
 import { JourneyDashboard } from "@/app/components/journey-dashboard/JourneyDashboard";
+import { useJourneyEnvironment } from "@/app/context/JourneyEnvironmentContext";
+import { useF1StartDate } from "@/lib/journey/f1/useF1StartDate";
+import { f1StartDateTimeline } from "@/lib/journey/f1/startDateTimeline";
+import { buildF1Tracking, f1TimelineAlert, readF1JourneyFacts } from "@/lib/journey/f1/dashboardTimeline";
 import { useJourneyDashboardProps } from "@/app/components/journey-dashboard/useJourneyDashboardProps";
 import { EvidenceGapEngine, EVIDENCE_QUESTIONNAIRE } from "@/lib/journey/evidence-gap";
 import type { EvidenceGapAnalysis } from "@/lib/journey/evidence-gap";
@@ -632,10 +636,34 @@ export function DashboardView({
     };
   }, [scoreDropBand]);
 
-  // The Alert Center list, with the score-drop meta-alert first when present.
+  // ── F-1 start date timeline ───────────────────────────────────────────────
+  // Display only: the date is asked in the I-20 step, the Case tracking box just shows it and what
+  // is left of it. Nothing loads for other categories.
+  const { journeyDataKey } = useJourneyEnvironment();
+  const isF1Journey = journeyDataKey === "f-1";
+  const f1Facts = useMemo(() => readF1JourneyFacts(data, state), [data, state]);
+  const f1Source = useF1StartDate(state.backendId, isF1Journey, f1Facts);
+  const f1Timeline = useMemo(() => f1StartDateTimeline(f1Source.details), [f1Source.details]);
+  const f1Alert = useMemo(
+    () =>
+      isF1Journey && !state.metadata?.journeyCompletedAt && f1Source.loadState === "ready"
+        ? f1TimelineAlert(f1Timeline, f1Source.details.interviewDate, data)
+        : null,
+    [isF1Journey, state.metadata?.journeyCompletedAt, f1Source.loadState, f1Source.details.interviewDate, f1Timeline, data]
+  );
+  const f1Tracking = useMemo(
+    () => (isF1Journey ? buildF1Tracking(f1Timeline, f1Facts, f1Source.loadState) : null),
+    [isF1Journey, f1Timeline, f1Facts, f1Source.loadState]
+  );
+
+  // The Alert Center list, with the meta-alerts (F-1 start date, score drop) first when present.
   const displayedAlertIssues = useMemo<AggregatedIssue[]>(
-    () => (scoreDropIssue ? [scoreDropIssue, ...alertCenterIssues] : alertCenterIssues),
-    [scoreDropIssue, alertCenterIssues]
+    () => [
+      ...(f1Alert ? [f1Alert] : []),
+      ...(scoreDropIssue ? [scoreDropIssue] : []),
+      ...alertCenterIssues,
+    ],
+    [f1Alert, scoreDropIssue, alertCenterIssues]
   );
 
   const trackingStatus = useMemo(
@@ -867,6 +895,7 @@ export function DashboardView({
       consistencyTotal: phase2Questions.length,
     },
     issues: displayedAlertIssues,
+    trackingOverride: f1Tracking,
     receiptRecord,
     nvcCaseNum,
     nvcInvoice,
@@ -894,9 +923,9 @@ export function DashboardView({
   return (
     <div className="rv-dash-bg relative flex-1 px-2 py-3 sm:px-4">
       {upgradeModalFeature && (
-        <UpgradeModal
+        <JourneyUpgradeModal
           feature={upgradeModalFeature}
-          currentTier={effectiveTier}
+          journeyTier={effectiveTier}
           onClose={() => setUpgradeModalFeature(null)}
         />
       )}

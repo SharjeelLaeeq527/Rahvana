@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import {
   getF1RouteContext,
   f1DetailsPatchSchema,
@@ -7,6 +8,21 @@ import {
   hasOrderedDates,
   parseF1Body,
 } from "@/lib/f1/api";
+import { UnifiedReminderEngine } from "@/lib/notifications/UnifiedReminderEngine";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+
+/** Schedules the start date reminders right away; a failure must not fail the save. */
+function syncReminders(journeyId: string) {
+  after(async () => {
+    try {
+      const engine = new UnifiedReminderEngine(supabaseAdmin);
+      await engine.checkAndScheduleAll(journeyId);
+      await engine.runSuppression(journeyId);
+    } catch (error) {
+      console.error("[f1-details.PATCH] reminder sync failed:", error);
+    }
+  });
+}
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -64,6 +80,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         .maybeSingle();
       if (error) throw error;
       if (!data) return f1Json({ error: "F-1 details not found." }, 404);
+      syncReminders(context.journey.id);
       return f1Json({ success: true, data });
     }
 
@@ -73,6 +90,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       .select("journey_id, created_at, updated_at")
       .single();
     if (error) throw error;
+    syncReminders(context.journey.id);
     return f1Json({ success: true, data });
   } catch (error) {
     return f1ErrorResponse("f1-details.PATCH", error);

@@ -139,11 +139,18 @@ describe('/api/feature-usage standalone Photo Booth', () => {
         return packClient(tables)
       },
     }))
+    jest.doMock('@/lib/security/session-guard', () => ({
+      requireActiveSession: async () => ({
+        ok: true,
+        context: { user: { id: 'user-1' }, sessionId: 'active-session' },
+      }),
+    }))
   })
 
   afterAll(() => {
     jest.dontMock('@/lib/supabase/server')
     jest.dontMock('@/lib/supabase/admin')
+    jest.dontMock('@/lib/security/session-guard')
   })
 
   beforeEach(() => {
@@ -180,6 +187,57 @@ describe('/api/feature-usage standalone Photo Booth', () => {
     expect(third).toMatchObject({ allowed: false, remaining: 0 })
     expect(third.unlimited).toBeUndefined()
     expect(tables.standalone_unlocked_resources[0].status).toBe('revoked')
+  })
+
+  it('spends the legacy add-on photos once the pack is used up, with totals that add up', async () => {
+    tables.user_profiles[0].profile_details = { purchased_addons: ['photo'] }
+    const get = async () =>
+      (
+        await (
+          await route().GET(
+            new Request('http://localhost/api/feature-usage?feature=photo_booth&scope=standalone')
+          )
+        ).json()
+      ).data.usage
+
+    expect(await get()).toEqual({ allowed: true, used: 0, limit: 4, remaining: 4 })
+    for (const remaining of [3, 2, 1, 0]) {
+      expect(await (await spend()).json()).toEqual({
+        success: true,
+        allowed: true,
+        used: 4 - remaining,
+        limit: 4,
+        remaining,
+      })
+    }
+    expect(await (await spend()).json()).toMatchObject({ allowed: false, used: 4, remaining: 0 })
+    expect(await get()).toEqual({ allowed: false, used: 4, limit: 4, remaining: 0 })
+    expect(
+      Object.fromEntries(tables.feature_usage.map((r) => [r.feature_key, r.usage_count]))
+    ).toEqual({ [PHOTO_BOOTH_WALLET_USAGE_KEY]: 2, 'photo_booth:addon': 2 })
+  })
+
+  it('journey scope: Premium stops at its 2 photos, Executive is unlimited and counts nothing', async () => {
+    const id = '11111111-1111-4111-8111-111111111111'
+    const post = async () =>
+      (
+        await route().POST(
+          new Request('http://localhost/api/feature-usage', {
+            method: 'POST',
+            body: JSON.stringify({ feature: 'photo_booth', scope: 'journey', journeyId: id }),
+          })
+        )
+      ).json()
+    tables.journeys = [{ id, user_id: 'user-1', journey_type: 'IR1', subscription_tier: 'premium' }]
+    expect(await post()).toEqual({ success: true, allowed: true, used: 1, limit: 2, remaining: 1 })
+    expect(await post()).toMatchObject({ allowed: true, used: 2, remaining: 0 })
+    expect(await post()).toMatchObject({ allowed: false, used: 2, remaining: 0 })
+
+    tables.journeys[0].subscription_tier = 'executive'
+    expect(await post()).toEqual({ success: true, allowed: true, unlimited: true })
+    expect(tables.feature_usage).toEqual([
+      { user_id: 'user-1', feature_key: 'photo_booth', usage_count: 2 },
+    ])
   })
 })
 
