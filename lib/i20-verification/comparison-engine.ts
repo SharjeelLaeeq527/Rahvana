@@ -403,16 +403,32 @@ function financialComparison(
   const estimatedCurrency =
     amountCurrency(valueOf(estimatedTotalField)) ??
     (estimatedCosts == null ? null : "USD");
+  
   const fundingAmount = financial.availableFundingAmount;
   const fundingCurrency = financial.currency || null;
+  
+  // Use converted amount if PKR with conversion available
+  const fundingAmountInUsd =
+    fundingCurrency === "PKR" && financial.convertedAmountUsd
+      ? financial.convertedAmountUsd
+      : fundingCurrency === "USD"
+        ? fundingAmount
+        : null;
+  
   const sameCurrency =
     estimatedCurrency !== null &&
     fundingCurrency !== null &&
-    estimatedCurrency === fundingCurrency;
+    (estimatedCurrency === fundingCurrency ||
+      (fundingCurrency === "PKR" && estimatedCurrency === "USD" && fundingAmountInUsd !== null));
+  
   const difference =
     estimatedCosts !== null && fundingAmount !== null && sameCurrency
-      ? { amount: fundingAmount - estimatedCosts, currency: fundingCurrency }
+      ? {
+          amount: fundingCurrency === "PKR" ? fundingAmountInUsd! - estimatedCosts : fundingAmount - estimatedCosts,
+          currency: "USD",
+        }
       : null;
+  
   const sourceA = {
     label: "I-20 estimated total",
     value:
@@ -420,12 +436,17 @@ function financialComparison(
         ? null
         : { amount: estimatedCosts, currency: estimatedCurrency },
   };
+  
   const sourceB = {
     label: "Applicant-reported funding",
     value:
       fundingAmount === null
         ? null
-        : { amount: fundingAmount, currency: fundingCurrency },
+        : {
+            amount: fundingAmount,
+            currency: fundingCurrency,
+            convertedAmountUsd: fundingCurrency === "PKR" ? financial.convertedAmountUsd : undefined,
+          },
   };
 
   let status: ComparisonStatus;
@@ -456,14 +477,21 @@ function financialComparison(
   } else if (!sameCurrency) {
     status = "not_comparable";
     availabilityReason = "not_comparable";
-    explanation = `The I-20 amount is in ${estimatedCurrency ?? "an unknown currency"} and the applicant-reported amount is in ${fundingCurrency ?? "an unknown currency"}. No conversion was applied.`;
-    recommendedAction = "Confirm the amounts use the same currency before interpreting their difference.";
+    explanation =
+      fundingCurrency === "PKR" && !financial.convertedAmountUsd
+        ? `The I-20 amount is in ${estimatedCurrency ?? "an unknown currency"} and the applicant-reported amount is in PKR. The PKR amount could not be converted to USD for comparison.`
+        : `The I-20 amount is in ${estimatedCurrency ?? "an unknown currency"} and the applicant-reported amount is in ${fundingCurrency ?? "an unknown currency"}. No conversion was applied.`;
+    recommendedAction =
+      fundingCurrency === "PKR" && !financial.convertedAmountUsd
+        ? "Please wait for the exchange rate to load, or refresh the exchange rate."
+        : "Confirm the amounts use the same currency before interpreting their difference.";
   } else {
     status = "needs_review";
+    const comparisonAmount = fundingCurrency === "PKR" ? fundingAmountInUsd! : fundingAmount;
     explanation =
-      fundingAmount >= estimatedCosts
-        ? "The applicant-reported amount is at least the I-20 estimate. This is a self-reported figure, not verified financial evidence."
-        : "The applicant-reported amount is below the I-20 estimate. This is a self-reported figure, not verified financial evidence.";
+      comparisonAmount >= estimatedCosts
+        ? `The applicant-reported amount (${fundingCurrency === "PKR" ? `Rs ${fundingAmount} ≈ $${fundingAmountInUsd}` : `$${fundingAmount}`}) is at least the I-20 estimate. This is a self-reported figure, not verified financial evidence.`
+        : `The applicant-reported amount (${fundingCurrency === "PKR" ? `Rs ${fundingAmount} ≈ $${fundingAmountInUsd}` : `$${fundingAmount}`}) is below the I-20 estimate. This is a self-reported figure, not verified financial evidence.`;
     recommendedAction =
       "Review the I-20 figures and any supporting financial evidence; the applicant-reported amount alone does not verify available funds.";
   }
