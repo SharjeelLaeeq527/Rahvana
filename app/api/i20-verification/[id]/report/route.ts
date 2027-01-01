@@ -43,8 +43,12 @@ const reportSchema = z.object({
       z.literal(""),
     ]),
     availableFundingAmount: z.number().nonnegative().nullable(),
-    currency: z.literal("USD"),
+    currency: z.enum(["USD", "PKR"]),
     sponsorRelationship: z.string(),
+    convertedAmountUsd: z.number().nonnegative().optional(),
+    exchangeRatePkrPerUsd: z.number().nonnegative().optional(),
+    exchangeEffectiveAt: z.string().optional(),
+    exchangeProvider: z.literal("twelvedata").optional(),
   }),
 });
 
