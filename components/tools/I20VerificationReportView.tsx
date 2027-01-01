@@ -25,7 +25,7 @@ import type {
   ComparisonStatus,
   VerificationReport,
 } from "@/lib/i20-verification/types";
-import I20AnnotatedPdfViewer from "../../../Docs/I20 Fact Check/I20AnnotatedPdfViewer";
+// import I20AnnotatedPdfViewer from "./I20AnnotatedPdfViewer";
 
 export interface ReportVersion {
   id: string;
@@ -698,9 +698,9 @@ export default function I20VerificationReportView({
         </section>
       )}
 
-      {i20PdfUrl && (
+      {/* {i20PdfUrl && (
         <I20AnnotatedPdfViewer url={i20PdfUrl} findings={comparisons} />
-      )}
+      )} */}
 
       {/* Footer Disclaimer */}
       <footer className="flex items-start gap-2 text-[11px] leading-relaxed text-tool-muted">

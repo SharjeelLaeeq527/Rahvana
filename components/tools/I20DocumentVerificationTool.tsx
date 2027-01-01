@@ -18,6 +18,7 @@ import {
 
 import FileUpload from "@/app/components/shared/FileUpload";
 import { CustomDropdown } from "@/app/components/shared/CustomDropdown";
+import CurrencyInput from "@/app/components/shared/CurrencyInput";
 import { useToast } from "@/app/components/shared/ToastProvider";
 import type { ToolModeProps } from "@/types/tool-mode";
 import type {
@@ -672,6 +673,7 @@ export default function I20DocumentVerificationTool({
   const [passport, setPassport] = useState<PassportSessionFields>({});
   const [admission, setAdmission] = useState<AdmissionSessionFields>({});
   const [financial, setFinancial] = useState<FinancialInformation>(EMPTY_FINANCIAL);
+  const [fundingError, setFundingError] = useState<string>("");
 
   // Loading & UI states
   const [loading, setLoading] = useState(false);
@@ -896,13 +898,27 @@ export default function I20DocumentVerificationTool({
   };
 
   // Update financial
-  const updateFinancial = (next: FinancialInformation) => {
-    setFinancial(next);
-    setReport(null);
-    setSelectedReportVersion(null);
-    persist(i20, passport, admission, next, 4).catch((error) =>
-      showToast(error instanceof Error ? error.message : "Failed to save", "error")
-    );
+  const updateFinancial = (updates: Partial<FinancialInformation>) => {
+    setFinancial((prev) => {
+      const next = { ...prev, ...updates };
+      
+      // Validate funding amount
+      if (next.availableFundingAmount !== null && next.availableFundingAmount <= 0) {
+        setFundingError("Funding amount must be greater than 0");
+      } else {
+        setFundingError("");
+      }
+      
+      // Persist changes
+      persist(i20, passport, admission, next, 4).catch((error) =>
+        showToast(error instanceof Error ? error.message : "Failed to save", "error")
+      );
+      
+      setReport(null);
+      setSelectedReportVersion(null);
+      
+      return next;
+    });
   };
 
   // Generate report
@@ -1127,7 +1143,7 @@ export default function I20DocumentVerificationTool({
       stepNumber: 4,
       label: "Funding estimate",
       detail: fundingComplete
-        ? `$${financial.availableFundingAmount?.toLocaleString("en-US")} USD`
+        ? `${financial.currency === "USD" ? "$" : "Rs"} ${financial.availableFundingAmount?.toLocaleString("en-US")} ${financial.currency}`
         : "Applicant-provided",
       done: fundingComplete,
     },
@@ -1139,7 +1155,7 @@ export default function I20DocumentVerificationTool({
         {step === 5 && report ? "Documents reviewed" : "Verification status"}
       </p>
       <h2 className="text-tool-ink mt-1 font-serif text-2xl font-semibold tracking-tight">
-        {step === 5 ? (report ? "Review inputs" : "Ready to generate") : `${activeDocumentTitle} review`}
+        {step === 5 ? (report ? "Review inputs" : "Ready to generate") : `${activeDocumentTitle} Review`}
       </h2>
       <p className="text-tool-muted mt-1.5 text-xs leading-relaxed">
         {step <= 3
@@ -1404,48 +1420,44 @@ export default function I20DocumentVerificationTool({
                 onChange={(value) => {
                   if (!isFundingSource(value)) return;
                   updateFinancial({
-                    ...financial,
                     primaryFundingSource: value,
                     sponsorRelationship: "",
                   });
                 }}
                 options={FUNDING_SOURCE_OPTIONS}
                 placeholder="Select source"
-                triggerClassName="min-h-11 rounded-xl border border-tool-line bg-tool-card-sunken text-tool-ink shadow-none hover:bg-tool-card-sunken"
+                triggerClassName="min-h-[62px] rounded-2xl border border-tool-line bg-tool-card-sunken text-tool-ink shadow-none hover:bg-tool-card-sunken focus:border-[var(--tool-accent)]"
               />
             </div>
 
             <div>
-              <label
-                className="text-tool-ink mb-2 block text-sm font-semibold"
-                htmlFor="available-funding-amount"
-              >
-                Available funding (USD)
-              </label>
-              <div className="border-tool-line bg-tool-card-sunken flex min-h-11 items-center overflow-hidden rounded-xl border focus-within:border-[var(--tool-accent)] focus-within:ring-2 focus-within:ring-[var(--tool-accent)]/15">
-                <span className="text-tool-muted pl-3.5 text-sm font-semibold">$</span>
-                <input
-                  id="available-funding-amount"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={financial.availableFundingAmount ?? ""}
-                  onChange={(event) => {
-                    const entered = event.target.value;
-                    const amount = entered === "" ? null : Number(entered);
+              <CurrencyInput
+                label="Available funding"
+                value={financial.availableFundingAmount}
+                currency={financial.currency as "USD" | "PKR"}
+                error={fundingError}
+                onAmountChange={(amount) => {
+                  updateFinancial({
+                    availableFundingAmount: amount,
+                  });
+                }}
+                onCurrencyChange={(curr) => {
+                  updateFinancial({
+                    currency: curr,
+                    availableFundingAmount:
+                      curr === "USD" ? financial.availableFundingAmount : null,
+                    convertedAmountUsd: null,
+                  });
+                }}
+                onConvertedAmount={(convertedUsd) => {
+                  if (financial.currency === "PKR" && convertedUsd !== null) {
                     updateFinancial({
-                      ...financial,
-                      availableFundingAmount:
-                        amount !== null && Number.isFinite(amount) && amount >= 0 ? amount : null,
-                      currency: "USD",
+                      convertedAmountUsd: convertedUsd,
                     });
-                  }}
-                  className="text-tool-ink min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm outline-none"
-                />
-                <span className="bg-tool-card text-tool-muted mr-3 rounded-md px-2 py-1 text-[10px] font-bold tracking-wide">
-                  USD
-                </span>
-              </div>
+                  }
+                }}
+                showConversionInfo={true}
+              />
             </div>
 
             {sponsorDetailsRequired && (
@@ -1460,10 +1472,10 @@ export default function I20DocumentVerificationTool({
                   id="funding-sponsor-details"
                   value={financial.sponsorRelationship}
                   onChange={(event) => {
-                    updateFinancial({ ...financial, sponsorRelationship: event.target.value });
+                    updateFinancial({ sponsorRelationship: event.target.value });
                   }}
                   placeholder="For example, father, relative, or sponsoring organization"
-                  className="border-tool-line bg-tool-card-sunken text-tool-ink min-h-11 w-full rounded-xl border px-3.5 text-sm outline-none focus:border-[var(--tool-accent)]"
+                  className="border-tool-line bg-tool-card-sunken text-tool-ink min-h-[62px] w-full rounded-2xl border px-3.5 py-3 text-sm outline-none focus:border-[var(--tool-accent)] focus:ring-4 focus:ring-[var(--tool-accent)]/10"
                 />
               </div>
             )}
