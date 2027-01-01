@@ -25,6 +25,8 @@ export const DARK_READY_PREFIXES: readonly string[] = [
   "/signature-image-processing",
   "/cspa-age-checker",
   "/case-status",
+  "/ocr-document-testing",
+  "/i20-document-verification",
   // Phase 6: guides (shared wizard shell + each guide's steps)
   "/guides/passport-guide",
   "/guides/police-verification-guide",

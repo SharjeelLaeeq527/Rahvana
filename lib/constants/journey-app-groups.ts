@@ -85,6 +85,16 @@ export const JOURNEY_APP_GROUPS: AppGroup[] = [
         category: "tools",
         componentKey: "visa_forms",
       },
+      {
+        id: "i20-document-verification",
+        label: "I-20 Fact Check",
+        description:
+          "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review.",
+        iconName: "FileCheck2",
+        category: "tools",
+        componentKey: "i20_verification",
+        visaCategories: ["F1"],
+      },
     ],
   },
   {
@@ -233,6 +243,7 @@ export const TOOL_FEATURE_MAP: Record<string, string | null> = {
   snap_and_sign: "snap_sign",
   visa_forms: "smart_form_filler",
   passport_ocr: "document_vault",
+  i20_verification: "i20_document_verification",
 
   // Guides
   passport_guide: "guide_passport",

@@ -42,6 +42,7 @@ export interface ToolThemePalette {
 export type ToolThemeKey =
   | "sponsor"
   | "photo"
+  | "i20"
   | "interview"
   | "g221"
   | "cspa"

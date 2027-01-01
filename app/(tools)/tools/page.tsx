@@ -11,6 +11,7 @@ import {
   CalendarCheck,
   Camera,
   Files,
+  FileCheck2,
   PenTool,
   Wand2,
   Lock,
@@ -55,6 +56,7 @@ interface Tool {
   id: string;
   title: string;
   description: string;
+  tagline?: string;
   category: ToolCategory;
   href: string;
   icon: React.ElementType; // Added for Lucide icons
@@ -204,6 +206,19 @@ const TOOLS: Tool[] = [
     entitlementFeature: "pdf_toolkit",
   },
   {
+    id: "i20-document-verification",
+    title: "I-20 Fact Check",
+    tagline: "Check your documents. Know what needs attention.",
+    description:
+      "Review your I-20 alongside your passport, admission letter, and funding information to identify potential inconsistencies, missing details, and information that may need further review.",
+    category: "Docs & PDFs",
+    href: "/i20-document-verification",
+    icon: FileCheck2,
+    iconSrc: "/icons/checklist.svg",
+    badge: "Live",
+    entitlementFeature: "i20_document_verification",
+  },
+  {
     id: "snap-sign",
     title: "Snap & Sign",
     description: "Create a clean digital signature for your forms.",
@@ -289,6 +304,7 @@ export default function ToolsPage({ isEmbedded = false }: { isEmbedded?: boolean
       key={tool.id}
       tool={tool}
       index={index}
+      isEmbedded={isEmbedded}
       onLockedClick={(feature) => setUpgradeModalFeature(feature)}
       onLaunch={(item) => setLaunchTarget({ item, href: tool.href })}
     />
@@ -391,6 +407,7 @@ const QUICK_ACCESS_ICONS: Record<string, string> = {
   "cspa-age-checker": "Clock",
   "photo-booth": "Camera",
   "pdf-toolkit": "Files",
+  "i20-document-verification": "FileCheck2",
   "snap-sign": "PenTool",
   "form-forge": "Wand2",
 };
@@ -399,11 +416,13 @@ const QUICK_ACCESS_ICONS: Record<string, string> = {
 function ToolCard({
   tool,
   index,
+  isEmbedded,
   onLockedClick,
   onLaunch,
 }: {
   tool: Tool;
   index: number;
+  isEmbedded: boolean;
   onLockedClick: (feature: string) => void;
   onLaunch: (item: WalletCatalogItem) => void;
 }) {
@@ -450,6 +469,7 @@ function ToolCard({
   const catKey = `toolsPage.categories.${tool.category}`;
   const title = t(titleKey) && t(titleKey) !== titleKey ? t(titleKey) : tool.title;
   const description = t(descKey) && t(descKey) !== descKey ? t(descKey) : tool.description;
+  const cardDescription = isEmbedded ? (tool.tagline ?? description) : description;
   const category = t(catKey) && t(catKey) !== catKey ? t(catKey) : tool.category;
 
   const footer =
@@ -516,7 +536,7 @@ function ToolCard({
       icon={<Icon />}
       eyebrow={category}
       title={title}
-      description={description}
+      description={cardDescription}
       locked={isRouteLocked || isResultLocked}
       disabled={tool.disabled}
       index={index}
