@@ -45,7 +45,7 @@ const reportSchema = z.object({
     availableFundingAmount: z.number().nonnegative().nullable(),
     currency: z.enum(["USD", "PKR"]),
     sponsorRelationship: z.string(),
-    convertedAmountUsd: z.number().nonnegative().optional(),
+    convertedAmountUsd: z.number().nonnegative().nullable().optional(),
     exchangeRatePkrPerUsd: z.number().nonnegative().optional(),
     exchangeEffectiveAt: z.string().optional(),
     exchangeProvider: z.literal("twelvedata").optional(),
