@@ -30,12 +30,47 @@ export async function GET(request: NextRequest) {
   if (id) {
     const { data, error } = await supabase
       .from("i20_verification_sessions")
-      .select("*, i20_verification_documents(*), i20_verification_reports(*)")
+      .select(
+        "*, i20_verification_documents(id, document_type, version, original_extraction, reviewed_fields, processing_metadata, created_at, updated_at), i20_verification_reports(*)",
+      )
       .eq("id", id)
+      .eq("user_id", auth.user.id)
       .maybeSingle();
     if (error) return NextResponse.json({ error: "Unable to load verification session" }, { status: 500 });
     if (!data) return NextResponse.json({ error: "Verification session not found" }, { status: 404 });
-    return NextResponse.json({ session: data });
+
+    const { data: i20Document, error: documentError } = await supabase
+      .from("i20_verification_documents")
+      .select("storage_path, processing_metadata")
+      .eq("session_id", id)
+      .eq("document_type", "i20")
+      .not("storage_path", "is", null)
+      .order("version", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (documentError) {
+      return NextResponse.json({ error: "Unable to load I-20 preview metadata" }, { status: 500 });
+    }
+
+    const metadata =
+      i20Document?.processing_metadata &&
+      typeof i20Document.processing_metadata === "object" &&
+      !Array.isArray(i20Document.processing_metadata)
+        ? (i20Document.processing_metadata as Record<string, unknown>)
+        : {};
+    const allowedPreviewTypes = ["application/pdf", "image/jpeg", "image/png"];
+    const i20PreviewMimeType =
+      typeof metadata.mimeType === "string" && allowedPreviewTypes.includes(metadata.mimeType)
+        ? metadata.mimeType
+        : null;
+
+    return NextResponse.json({
+      session: {
+        ...data,
+        i20PreviewAvailable: Boolean(i20Document?.storage_path),
+        i20PreviewMimeType,
+      },
+    });
   }
 
   const { data, error } = await supabase

@@ -33,7 +33,7 @@ export interface FinancialInformation {
   availableFundingAmount: number | null;
   currency: "USD" | "PKR";
   sponsorRelationship: string;
-  convertedAmountUsd?: number;
+  convertedAmountUsd?: number | null;
   exchangeRatePkrPerUsd?: number;
   exchangeEffectiveAt?: string;
   exchangeProvider?: "twelvedata";
